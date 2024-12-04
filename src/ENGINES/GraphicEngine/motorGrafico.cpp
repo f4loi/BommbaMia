@@ -184,8 +184,11 @@ void ElMotorRaylib::dibujaHud()
     INPUTS  -> Seguro que necesita alguno, por ahora no sabes
     OUPUTS  -> NO
     */
-void ElMotorRaylib::gameRender()
+void ElMotorRaylib::gameRender(EntityManager &em)
 {
+     em.forEach(EntityType::PLAYER, [this, &em](const Entity &e) {
+        this->dibujaEntidad(em, e);  // Llama al método para dibujar la entidad
+    });
 }
 
 /*

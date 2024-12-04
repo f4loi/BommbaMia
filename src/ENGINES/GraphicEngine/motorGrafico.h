@@ -26,7 +26,7 @@ struct ElMotorRaylib {
     void dibujaEntidad(EntityManager &em, Entity const& e);
     void dibujaMapa();
     void dibujaHud();
-    void gameRender();
+    void gameRender(EntityManager &em);
     void menuRender();
 
 
