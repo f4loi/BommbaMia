@@ -35,6 +35,9 @@ void EntityManager::drawAll()
     }
 }
 
+
+
+
 void EntityManager::eraseEntity(int entityId)
 {
     auto it = std::find_if(entities_.begin(), entities_.end(),
@@ -45,5 +48,23 @@ void EntityManager::eraseEntity(int entityId)
         fisicas.erase(it->fisica_key);
         renders.erase(it->render_key);
         entities_.erase(it);
+    }
+}
+
+
+std::vector<Entity> EntityManager::getEntities(){
+    return entities_;
+}
+
+
+
+void EntityManager::forEach(EntityType tipo, std::function<void(const Entity&)> func)
+{
+    for (const auto &e : entities_)
+    {
+        if (e.type == tipo)  // Filtra por tipo de entidad
+        {
+            func(e);  // Aplica la función a la entidad si coincide con el tipo
+        }
     }
 }

@@ -11,7 +11,7 @@ struct fisicaComponent
 
 struct renderComponent
 {
-    float size{1.0f};   // Tamaño del cubo
+    float size{2.0f};   // Tamaño del cubo
     Color color{WHITE}; // Color del cubo
 };
 

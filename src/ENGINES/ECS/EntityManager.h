@@ -5,6 +5,7 @@
 #include "Components.h"
 #include "entity.h"
 #include "slotmap.hpp"
+#include <functional>
 
 class EntityManager
 {
@@ -14,6 +15,8 @@ public:
     void createEntityComponents(Entity &entity, const fisicaComponent &fisica, const renderComponent &render);
     void drawAll();
     void eraseEntity(int entityId);
+    std::vector<Entity> getEntities();
+    void forEach(EntityType tipo, std::function<void(const Entity&)> func);
 
     Slotmap<fisicaComponent, 100> fisicas;
     Slotmap<renderComponent, 100> renders;

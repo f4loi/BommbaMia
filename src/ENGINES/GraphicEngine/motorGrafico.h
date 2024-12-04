@@ -7,6 +7,7 @@
 //#include <memory>
 //#include <cstdint>
 #include <string>
+#include "../ECS/EntityManager.h"
 
 struct Entity;
 
@@ -22,7 +23,7 @@ struct ElMotorRaylib {
     void closeMotor();
     void empezarEscena();
     void acabarEscena();
-    void dibujaEntidad(Entity const&, int);
+    void dibujaEntidad(EntityManager &em, Entity const& e);
     void dibujaMapa();
     void dibujaHud();
     void gameRender();
