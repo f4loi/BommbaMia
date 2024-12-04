@@ -1,9 +1,9 @@
 #include "juego.h"
 
 /* 
-    Constructor. Crea el motor tambien y pone la variable de juego a true.
+    Constructor. Crea el motor tambien y pone la variable de juego a true. Relacion de aspecto 16:9
     */
-Juego::Juego() : motorRaylib(1600, 900, "Mi Juego"), jugando(true) {}
+Juego::Juego() : motorRaylib(1280, 720, "Mi Juego"), jugando(true) {}
 
 /*
     Destructor
