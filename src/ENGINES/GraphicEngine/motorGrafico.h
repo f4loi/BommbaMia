@@ -28,11 +28,14 @@ struct ElMotorRaylib {
     void dibujaHud();
     void gameRender(EntityManager &em);
     void menuRender();
+    void iniciarMotor();
+    void configurarCamara();
 
 
 private:
     int width_{}, height_{};
     std::string const nombre_{};
+    Camera3D camera_;
 };
 
 #endif // MOTORRAYLIB_H

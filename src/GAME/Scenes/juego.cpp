@@ -29,27 +29,15 @@ void Juego::iniciar()
 
 void Juego::game()
 {
-    // El ciclo del juego
+    motorRaylib.iniciarMotor();
+    
     while (motorRaylib.run() && jugando)
     {
         motorRaylib.empezarEscena(); // Inicia el dibujo de la escena
-
-        // Definir la cámara 3D
-        Camera3D camera = {0};
-        camera.position = (Vector3){0.0f, 30.0f, 30.0f}; // Posición de la cámara
-        camera.target = (Vector3){0.0f, 0.0f, 0.0f};     // El objetivo de la cámara
-        camera.up = (Vector3){0.0f, 1.0f, 0.0f};         // Dirección hacia arriba
-        camera.fovy = 45.0f;                             // Campo de visión
-        camera.projection = CAMERA_PERSPECTIVE;          // Proyección en perspectiva
-
-        BeginMode3D(camera);
-
+    
         motorRaylib.gameRender(em);
-
-        //EndMode3D();
 
         motorRaylib.acabarEscena(); // Termina el dibujo de la escena
 
-        // Aquí puedes agregar más lógica como manejo de entradas, colisiones, etc.
     }
 }

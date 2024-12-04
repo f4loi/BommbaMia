@@ -10,9 +10,7 @@
                n: nombre
     OUTPUTS -> Solo lanza un error si algo falla.
     */
-ElMotorRaylib::ElMotorRaylib(int const w, int const h, const std::string &n)
-    : width_(w), height_(h), nombre_(n)
-{
+ElMotorRaylib::ElMotorRaylib(int const w, int const h, const std::string &n) : width_(w), height_(h), nombre_(n) {
     InitWindow(width_, height_, nombre_.c_str());
     if (!IsWindowReady())
     {
@@ -25,8 +23,7 @@ ElMotorRaylib::ElMotorRaylib(int const w, int const h, const std::string &n)
     INPUTS  -> NO
     OUTPUTS -> TAMPOCO
     */
-ElMotorRaylib::~ElMotorRaylib()
-{
+ElMotorRaylib::~ElMotorRaylib() {
     CloseWindow();
 }
 
@@ -36,8 +33,7 @@ ElMotorRaylib::~ElMotorRaylib()
     OUTPUTS -> boolean false: la ventana esta cerrada
                        true : la ventana esta abierta
     */
-bool ElMotorRaylib::run()
-{
+bool ElMotorRaylib::run() {
     return !WindowShouldClose();
 }
 
@@ -46,8 +42,7 @@ bool ElMotorRaylib::run()
     INPUTS  -> NO
     OUTPUTS -> TAMPOCO
     */
-void ElMotorRaylib::closeMotor()
-{
+void ElMotorRaylib::closeMotor() {
     CloseWindow(); // Liberar los recursos de Raylib
 }
 
@@ -56,8 +51,7 @@ void ElMotorRaylib::closeMotor()
     INPUTS  -> NO
     OUTPUTS -> TAMPOCO
     */
-void ElMotorRaylib::empezarEscena()
-{
+void ElMotorRaylib::empezarEscena() {
     BeginDrawing();
     ClearBackground(RAYWHITE);
 }
@@ -67,8 +61,7 @@ void ElMotorRaylib::empezarEscena()
     INPUTS  -> NO
     OUTPUTS -> TAMPOCO
     */
-void ElMotorRaylib::acabarEscena()
-{
+void ElMotorRaylib::acabarEscena() {
     EndDrawing();
 }
 
@@ -80,8 +73,7 @@ void ElMotorRaylib::acabarEscena()
                    la propia entidad
     OUTPUTS -> No devueve nada. Solo dibuja
     */
-void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
-{
+void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e) {
     auto &fisica = em.fisicas.get(e.fisica_key); // Componente de física
     auto &render = em.renders.get(e.render_key); // Componente de render
 
@@ -108,8 +100,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
 constexpr Vector3 SUELO_CENTER{0.0f, -1.0f, 0.0f};
 constexpr Vector2 SUELO_SIZE{35.0f, 35.0f};
 
-void ElMotorRaylib::dibujaMapa()
-{
+void ElMotorRaylib::dibujaMapa() {
     DrawPlane(SUELO_CENTER, SUELO_SIZE, DARKGRAY); // Suelo
 
     Vector3 aux{2.0f, 2.0f, 2.0f};
@@ -154,8 +145,7 @@ void ElMotorRaylib::dibujaMapa()
     */
 float tiempoRestante = 10.0f;
 
-void ElMotorRaylib::dibujaHud()
-{
+void ElMotorRaylib::dibujaHud() {
 
     Vector2 arriba_izquierda = {20, 320};
     Vector2 arriba_derecha = {110, 320};
@@ -184,9 +174,8 @@ void ElMotorRaylib::dibujaHud()
     INPUTS  -> Seguro que necesita alguno, por ahora no sabes
     OUPUTS  -> NO
     */
-void ElMotorRaylib::gameRender(EntityManager &em)
-{
-    //BeginMode3D(camera_);
+void ElMotorRaylib::gameRender(EntityManager &em) {
+    BeginMode3D(camera_);
     dibujaMapa();
      em.forEach(EntityType::PLAYER, [this, &em](const Entity &e) {
         this->dibujaEntidad(em, e);  // Llama al método para dibujar la entidad
@@ -195,12 +184,23 @@ void ElMotorRaylib::gameRender(EntityManager &em)
     dibujaHud();
 }
 
+void ElMotorRaylib::configurarCamara() {
+    camera_.position = (Vector3){0.0f, 30.0f, 30.0f}; // Posición de la cámara
+    camera_.target = (Vector3){0.0f, 0.0f, 0.0f};     // El objetivo de la cámara
+    camera_.up = (Vector3){0.0f, 1.0f, 0.0f};         // Dirección hacia arriba
+    camera_.fovy = 45.0f;                             // Campo de visión
+    camera_.projection = CAMERA_PERSPECTIVE;          // Proyección en perspectiva
+}
+
+void ElMotorRaylib::iniciarMotor() {
+    configurarCamara();
+}
+
 /*
     Render del menu [MENU]. Los apartados de arriba solo sirven para dibujar cosas concretas. Una vez actualizados los parametros se pinta
     todo a la vez. Los render son las unicas llamadas al motorGrafico que pueden hacer el resto de archivos. Actualiza el dibujado de TODO.
     INPUTS  -> Seguro que necesita alguno, por ahora no sabes
     OUPUTS  -> NO
     */
-void ElMotorRaylib::menuRender()
-{
+void ElMotorRaylib::menuRender() {
 }
