@@ -1,5 +1,6 @@
 #include <iostream>
 #include "src/GAME/Scenes/juego.h"
+#include "src/GAME/Scenes/menu.h"
 
 /*
     Desde el main unicamente se llamara al Manejador de Escenas para controlar el juego.
@@ -8,10 +9,12 @@
     */
 int main() {
     Juego juego;
-
     juego.iniciar();
-
     juego.game();
+
+    //Menu menu;
+    //menu.iniciarMenu();
+    //menu.bucleMenu();
 
     return 0;
 }
