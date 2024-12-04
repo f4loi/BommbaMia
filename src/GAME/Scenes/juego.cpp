@@ -46,7 +46,7 @@ void Juego::game()
 
         motorRaylib.gameRender(em);
 
-        EndMode3D();
+        //EndMode3D();
 
         motorRaylib.acabarEscena(); // Termina el dibujo de la escena
 

@@ -186,9 +186,13 @@ void ElMotorRaylib::dibujaHud()
     */
 void ElMotorRaylib::gameRender(EntityManager &em)
 {
+    //BeginMode3D(camera_);
+    dibujaMapa();
      em.forEach(EntityType::PLAYER, [this, &em](const Entity &e) {
         this->dibujaEntidad(em, e);  // Llama al método para dibujar la entidad
     });
+    EndMode3D();
+    dibujaHud();
 }
 
 /*
