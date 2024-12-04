@@ -182,6 +182,9 @@ void ElMotorRaylib::gameRender(EntityManager &em) {
     });
     EndMode3D();
     dibujaHud();
+    // Mostrar el FPS
+    DrawText("Welcome to the third dimension!", 10, 40, 20, DARKGRAY);
+    DrawFPS(10, 10);
 }
 
 void ElMotorRaylib::configurarCamara() {
@@ -193,6 +196,7 @@ void ElMotorRaylib::configurarCamara() {
 }
 
 void ElMotorRaylib::iniciarMotor() {
+    SetTargetFPS(60);  // Establecer los FPS deseados
     configurarCamara();
 }
 

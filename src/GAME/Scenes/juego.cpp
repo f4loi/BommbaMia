@@ -1,18 +1,21 @@
 #include "juego.h"
 
-Juego::Juego() : motorRaylib(800, 600, "Mi Juego"), jugando(true)
-{
-    // Aquí puedes inicializar cualquier cosa adicional
+/* 
+    Constructor. Crea el motor tambien y pone la variable de juego a true.
+    */
+Juego::Juego() : motorRaylib(800, 600, "Mi Juego"), jugando(true) {}
+
+/*
+    Destructor
+    */
+Juego::~Juego() {
+    motorRaylib.closeMotor(); 
 }
 
-Juego::~Juego()
-{
-    // Aquí puedes limpiar los recursos si es necesario
-    motorRaylib.closeMotor(); // Cierra el motor gráfico cuando termine el juego
-}
-
-void Juego::iniciar()
-{
+/*
+    Inicializador del juego. En este momento crea dos entidades e inicializa el motor grafico.
+    */
+void Juego::iniciar() {
     // Inicialización del juego, carga de entidades, etc.
     // Si se requiere, crea algunas entidades y asigna sus componentes
     Entity &player = em.createEntity(EntityType::PLAYER);
@@ -25,19 +28,25 @@ void Juego::iniciar()
     fisicaComponent fisicaNpc{5.0f, 0.0f, 5.0f}; // Posición del NPC
     renderComponent renderNpc{1.5f, RED};        // Tamaño y color
     em.createEntityComponents(npc, fisicaNpc, renderNpc);
+
+    motorRaylib.iniciarMotor();
 }
 
-void Juego::game()
-{
-    motorRaylib.iniciarMotor();
-    
+/*
+    BUCLE DE JUEGO. 
+    El orden del bucle tiene que ser:
+                            -> REVISAR INPUTS       (gameplay)
+                            -> UPDATE PLAYER        (gameplay) [ambos se pueden unir en una sola llamada para simplificar]
+                            -> REVISA FISICAS PJ    (fisicas)
+                            -> UPDATE IA            (ia)
+                            -> REVISA FISICAS NPC   (fisicas)
+                            -> RENDER               (motorGrafico)
+    */
+void Juego::game() {   
     while (motorRaylib.run() && jugando)
     {
-        motorRaylib.empezarEscena(); // Inicia el dibujo de la escena
-    
+        motorRaylib.empezarEscena(); 
         motorRaylib.gameRender(em);
-
-        motorRaylib.acabarEscena(); // Termina el dibujo de la escena
-
+        motorRaylib.acabarEscena(); 
     }
 }
