@@ -3,7 +3,7 @@
 /* 
     Constructor. Crea el motor tambien y pone la variable de juego a true.
     */
-Juego::Juego() : motorRaylib(800, 600, "Mi Juego"), jugando(true) {}
+Juego::Juego() : motorRaylib(1600, 900, "Mi Juego"), jugando(true) {}
 
 /*
     Destructor
