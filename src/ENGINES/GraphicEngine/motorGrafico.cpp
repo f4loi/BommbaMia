@@ -187,16 +187,22 @@ void ElMotorRaylib::gameRender(EntityManager &em) {
     DrawFPS(10, 10);
 }
 
+/*
+    Configura la variable camera_ del motor. Se utiliza en el init.
+    */
 void ElMotorRaylib::configurarCamara() {
-    camera_.position = (Vector3){0.0f, 30.0f, 30.0f}; // Posición de la cámara
+    camera_.position = (Vector3){0.0f, 50.0f, 40.0f}; // Posición de la cámara
     camera_.target = (Vector3){0.0f, 0.0f, 0.0f};     // El objetivo de la cámara
     camera_.up = (Vector3){0.0f, 1.0f, 0.0f};         // Dirección hacia arriba
     camera_.fovy = 45.0f;                             // Campo de visión
     camera_.projection = CAMERA_PERSPECTIVE;          // Proyección en perspectiva
 }
 
+/*
+    Init del motorGrafico. Establece la tasa de FPS y configura la camara.
+    */
 void ElMotorRaylib::iniciarMotor() {
-    SetTargetFPS(60);  // Establecer los FPS deseados
+    SetTargetFPS(60);  
     configurarCamara();
 }
 
