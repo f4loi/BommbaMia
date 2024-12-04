@@ -1,0 +1,37 @@
+#ifndef MOTORRAYLIB_H
+#define MOTORRAYLIB_H
+
+#include "raylib.h"
+#include <stdexcept>
+//#include <iostream>
+//#include <memory>
+//#include <cstdint>
+#include <string>
+
+struct Entity;
+
+struct ElMotorRaylib {
+    // Constructor
+    ElMotorRaylib(int const w, int const h, const std::string& n);
+
+    // Destructor
+    ~ElMotorRaylib();
+
+    // Funciones del motor
+    bool run();
+    void closeMotor();
+    void empezarEscena();
+    void acabarEscena();
+    void dibujaEntidad(Entity const&, int);
+    void dibujaMapa();
+    void dibujaHud();
+    void gameRender();
+    void menuRender();
+
+
+private:
+    int width_{}, height_{};
+    std::string const nombre_{};
+};
+
+#endif // MOTORRAYLIB_H
