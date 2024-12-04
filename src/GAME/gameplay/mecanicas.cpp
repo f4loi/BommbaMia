@@ -8,7 +8,7 @@
 
 
 /*
-    Comprueba si se a tocado algunas teclas del teclado.
+    Comprueba si se a tocado algunas teclas del teclado y realiza las acciones correspondientes.
     INPUTS  -> La entidad que controla el jugador y el Entitimanager
     OUPUTS  -> NO
     */
@@ -31,7 +31,23 @@ void InputsKeyboared(EntityManager &em, Entity& jugador ){
     if (IsKeyDown(KEY_DOWN)){
         fisica.az = 0.2f;
     } 
+    if (IsKeyDown(KEY_A)) {
+       // creaBomba(jugador, em);
+    }
 
+    
+    // Mover la entidad con la velocidad calculada
+    move(ControlDeAcceleraccion(fisica),jugador, em);
+    
+
+}
+
+/*
+    Comprueba la acceleraccion y la actualiza para que no se salga de su rango
+    INPUTS  -> El componente de fisicas del player
+    OUPUTS  -> Vector3 de las velocidades
+    */
+Vector3 ControlDeAcceleraccion(fisicaComponent& fisica){
     fisica.vx = std::clamp(fisica.vx + fisica.ax, - fisicaComponent::MAX_V,fisicaComponent::MAX_V);
     fisica.vz = std::clamp(fisica.vz + fisica.az, - fisicaComponent::MAX_V,fisicaComponent::MAX_V);
     // Aplicar desaceleración cuando no se esté presionando ninguna tecla
@@ -54,15 +70,11 @@ void InputsKeyboared(EntityManager &em, Entity& jugador ){
     fisica.vx = std::clamp(fisica.vx, -fisicaComponent::MAX_V, fisicaComponent::MAX_V);
     fisica.vz = std::clamp(fisica.vz, -fisicaComponent::MAX_V, fisicaComponent::MAX_V);
 
-    // Mostrar información de depuración
-   // std::cout << "Aceleración - ax: " << entity.ax << ", ay: " << entity.ay << std::endl;
-   // std::cout << "Velocidad - vx: " << entity.vx << ", vy: " << entity.vy << std::endl;
-
-    // Mover la entidad con la velocidad calculada
-    move((Vector3){ fisica.vx, 0.0f, fisica.vz },jugador, em);
-    
-
+    return { fisica.vx, 0.0f, fisica.vz };
 }
+
+
+
 
 /*
     Actualiza las posiciones de las entidades.
@@ -79,7 +91,7 @@ void move(Vector3 delta, Entity& jugador, EntityManager& em) {
 
 /*
     Realiza todas las funciones de gameplay
-    INPUTS  -> La entidad que controla el jugador y el Entitimanager
+    INPUTS  -> El Entitimanager
     OUPUTS  -> NO
     */
 void gameplay(EntityManager& em){
@@ -91,4 +103,18 @@ void gameplay(EntityManager& em){
             break; // Salir del bucle después de encontrar el jugador
         }
     }
+}
+
+/*
+    Crea una entidad de tipo bomba
+    INPUTS  -> La entidad que controla el jugador y el Entitimanager
+    OUPUTS  -> NO
+    */
+void creaBomba(const Entity& jugador, EntityManager& em) {
+    auto &fisica = em.fisicas.get(jugador.fisica_key);
+
+    Entity &bomba = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaBomba{fisica.x, fisica.y, fisica.z}; // Posición inicial
+    renderComponent renderBomba{2.0f, BLACK};           // Tamaño y color
+    em.createEntityComponents(bomba, fisicaBomba, renderBomba);
 }
