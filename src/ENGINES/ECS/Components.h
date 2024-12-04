@@ -4,8 +4,10 @@
 #include "raylib.h" // Para usar `Color`
 
 struct fisicaComponent {
-    float x{}, y{}, z{};    // Posición
-    float vx{}, vy{}, vz{}; // Velocidad
+     float x{}, y{}, z{};    // Posición
+    float vx{0.0f}, vy{}, vz{0.0f}; // Velocidad
+    float ax{0.0f}, az{0.0f};       // Acceleracion
+    static constexpr float MAX_V {0.4f};
 };
 
 struct renderComponent {

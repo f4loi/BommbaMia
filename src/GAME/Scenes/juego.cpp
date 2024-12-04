@@ -1,4 +1,5 @@
 #include "juego.h"
+#include "../gameplay/mecanicas.h"
 
 /* 
     Constructor. Crea el motor tambien y pone la variable de juego a true. Relacion de aspecto 16:9
@@ -45,6 +46,7 @@ void Juego::iniciar() {
 void Juego::game() {   
     while (motorRaylib.run() && jugando)
     {
+        gameplay(em);
         motorRaylib.empezarEscena(); 
         motorRaylib.gameRender(em);
         motorRaylib.acabarEscena(); 
