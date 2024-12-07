@@ -30,7 +30,12 @@ struct ElMotorRaylib {
     void menuRender();
     void iniciarMotor();
     void configurarCamara();
-
+    void DibujarCubo(Vector3 , double , double , double , Color );
+    void DibujarAlambresCubo(Vector3 , double , double , double , Color );
+    void DibujarEsfera(Vector3 , double , Color );
+    void DibujarPlanos(Vector3 , Vector2 , Color );
+    void DibujarTriangulos(Vector2 , Vector2 ,Vector2 , Color );
+    void DibujarTextos(std::string ,int  ,int  ,int  , Color );
 
 private:
     int width_{}, height_{};

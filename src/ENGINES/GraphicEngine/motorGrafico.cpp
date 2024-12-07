@@ -2,6 +2,7 @@
 #include "../ECS/entity.h"
 #include "../ECS/EntityManager.h"
 #include <vector>
+#include <string>
 
 /*
     Constructor del motor. Se le pasa el tamaño de la ventana [int, int] y el nombre (const&) de la ventana
@@ -79,12 +80,12 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e) {
 
     if (e.type == EntityType::PLAYER)
     {
-        DrawCube({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
-        DrawCubeWires({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, DARKBLUE);
+        DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
+        DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, DARKBLUE);
     }
     else if (e.type == EntityType::NPC)
     {
-        DrawSphere({fisica.x, fisica.y, fisica.z}, render.size, render.color);
+        DibujarEsfera({fisica.x, fisica.y, fisica.z}, render.size, render.color);
     }
 }
 
@@ -101,7 +102,7 @@ constexpr Vector3 SUELO_CENTER{0.0f, -1.0f, 0.0f};
 constexpr Vector2 SUELO_SIZE{35.0f, 35.0f};
 
 void ElMotorRaylib::dibujaMapa() {
-    DrawPlane(SUELO_CENTER, SUELO_SIZE, DARKGRAY); // Suelo
+    DibujarPlanos(SUELO_CENTER, SUELO_SIZE, DARKGRAY); // Suelo
 
     Vector3 aux{2.0f, 2.0f, 2.0f};
 
@@ -121,16 +122,16 @@ void ElMotorRaylib::dibujaMapa() {
     {
         for (int j = 0; j < altura_size; j++)
         {
-            DrawCube(position[queFila], 2.0f, 2.0f, 2.0f, BLACK);
-            DrawCubeWires(position[queFila], 2.0f, 2.0f, 2.0f, YELLOW);
+            DibujarCubo(position[queFila], 2.0f, 2.0f, 2.0f, BLACK);
+            DibujarAlambresCubo(position[queFila], 2.0f, 2.0f, 2.0f, YELLOW);
 
             position[queFila].z += aux.z;
         }
         queFila++;
         for (int j = 0; j < anchura_size; j++)
         {
-            DrawCube(position[queFila], 2.0f, 2.0f, 2.0f, BLACK);
-            DrawCubeWires(position[queFila], 2.0f, 2.0f, 2.0f, YELLOW);
+            DibujarCubo(position[queFila], 2.0f, 2.0f, 2.0f, BLACK);
+            DibujarAlambresCubo(position[queFila], 2.0f, 2.0f, 2.0f, YELLOW);
 
             position[queFila].x += aux.x;
         }
@@ -152,12 +153,12 @@ void ElMotorRaylib::dibujaHud() {
     Vector2 abajo_izquierda = {70, 420};
     Vector2 abajo_derecha = {160, 420};
 
-    DrawTriangle(arriba_derecha, abajo_izquierda, abajo_derecha, BLUE);
-    DrawTriangle(arriba_derecha, arriba_izquierda, abajo_izquierda, BLUE);
+    DibujarTriangulos(arriba_derecha, abajo_izquierda, abajo_derecha, BLUE);
+    DibujarTriangulos(arriba_derecha, arriba_izquierda, abajo_izquierda, BLUE);
 
-    DrawText("H", 60, 325, 35, YELLOW);
-    DrawText("U", 80, 355, 35, YELLOW);
-    DrawText("D", 100, 385, 35, YELLOW);
+    DibujarTextos("H", 60, 325, 35, YELLOW);
+    DibujarTextos("U", 80, 355, 35, YELLOW);
+    DibujarTextos("D", 100, 385, 35, YELLOW);
 
     tiempoRestante = tiempoRestante - 0.01f;
     if (tiempoRestante < 0.0f)
@@ -165,7 +166,7 @@ void ElMotorRaylib::dibujaHud() {
 
     char textoTiempo[64];
     snprintf(textoTiempo, sizeof(textoTiempo), "%.2f s", tiempoRestante);
-    DrawText(textoTiempo, 350, 2, 40, BLACK);
+    DibujarTextos(textoTiempo, 350, 2, 40, BLACK);
 }
 
 /*
@@ -183,7 +184,7 @@ void ElMotorRaylib::gameRender(EntityManager &em) {
     EndMode3D();
     dibujaHud();
     // Mostrar el FPS
-    DrawText("Welcome to the third dimension!", 10, 40, 20, DARKGRAY);
+    DibujarTextos("Welcome to the third dimension!", 10, 40, 20, DARKGRAY);
     DrawFPS(10, 10);
 }
 
@@ -202,7 +203,7 @@ void ElMotorRaylib::configurarCamara() {
     Init del motorGrafico. Establece la tasa de FPS y configura la camara.
     */
 void ElMotorRaylib::iniciarMotor() {
-    SetTargetFPS(60);  
+    SetTargetFPS(60);  //seria crear otra en nuestro motor
     configurarCamara();
 }
 
@@ -213,4 +214,61 @@ void ElMotorRaylib::iniciarMotor() {
     OUPUTS  -> NO
     */
 void ElMotorRaylib::menuRender() {
+}
+
+
+
+/*
+APARTIR DE AQUI FUNCIONES PARA CREAR EL MOTOR ESTILO FACHADA, ES DECIR TODAS LAS FUNCIONES QUE SE USAN DIRECTAMENTE DE RAYLIB SE CAMBIAN POR ESTAS
+(Para en el futuro cambiar solo estas funciones y no tocar el codigo de arriba)
+Color es una clase del motor raylib, habria que crearlo tambien
+*/
+
+/*
+    Pinta el cubo con la funcion de raylib
+    INPUTS  -> Vector3(posicion donde se pintara), double, double, double, Color
+    OUPUTS  -> NO
+    */
+void ElMotorRaylib::DibujarCubo(Vector3 position, double width, double height, double length, Color color){
+    DrawCube({position.x, position.y, position.z}, width, height, length, color);
+}
+
+/*
+    Pinta el "alambre" del cubo con la funcion de raylib
+    INPUTS  -> Vector3(posicion donde se pintara), double, double, double, Color
+    OUPUTS  -> NO
+    */
+void ElMotorRaylib::DibujarAlambresCubo(Vector3 position, double width, double height, double length, Color color){
+    DrawCubeWires({position.x, position.y, position.z}, width, height, length, color);
+}
+
+/*
+    Pinta una esfera con la funcion de raylib
+    INPUTS  -> Vector3(posicion donde se pintara), double(radio), Color
+    OUPUTS  -> NO
+    */
+void ElMotorRaylib::DibujarEsfera(Vector3 position, double width, Color color){
+    DrawSphere({position.x, position.y, position.z}, width, color);
+}
+
+/*
+    Pinta un plano con la funcion de raylib
+    INPUTS  -> Vector3(posicion donde se pintara), vector2(tamaño), Color
+    OUPUTS  -> NO
+    */
+void ElMotorRaylib::DibujarPlanos(Vector3 SUELO_CENTRO, Vector2 SUELO_TAMANYO, Color color){
+    DrawPlane(SUELO_CENTRO, SUELO_TAMANYO, DARKGRAY); 
+}
+
+/*
+    Pinta un triangulo con la funcion de raylib
+    INPUTS  -> Vector2, vector2, vector2, Color
+    OUPUTS  -> NO
+    */
+void ElMotorRaylib::DibujarTriangulos(Vector2 ard, Vector2 abi,Vector2 abd, Color color){
+    DrawTriangle(ard, abi, abd, BLUE);
+}
+
+void ElMotorRaylib::DibujarTextos(std::string texto,int x ,int y ,int TamanyoFuente , Color color){
+    DrawText(texto.c_str(), x, y, TamanyoFuente, color);
 }
