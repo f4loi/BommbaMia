@@ -3,6 +3,26 @@
 #include "../ECS/EntityManager.h"
 #include <vector>
 #include <string>
+#include <iostream>
+
+// Inicialización de miembros estáticos
+ElMotorRaylib* ElMotorRaylib::instancia_ = nullptr;
+
+/*
+    Constructor del motor. Se le pasa el tamaño de la ventana [int, int] y el nombre (const&) de la ventana
+    INPUTS  -> w: anchura
+               h: altura
+               n: nombre
+    OUTPUTS -> Instancia del motor(solo existe uno, si ya existe un error).
+    */
+ElMotorRaylib& ElMotorRaylib::CrearMotor(int const w, int const h, const std::string& n){
+    if (!instancia_) { // Si no existe una instancia, creamos una
+        instancia_ = new ElMotorRaylib(w, h, n);
+    }else{
+         throw std::runtime_error("Ya existe un motor Raylib");
+    }
+    return *instancia_;
+}
 
 /*
     Constructor del motor. Se le pasa el tamaño de la ventana [int, int] y el nombre (const&) de la ventana
@@ -26,6 +46,7 @@ ElMotorRaylib::ElMotorRaylib(int const w, int const h, const std::string &n) : w
     */
 ElMotorRaylib::~ElMotorRaylib() {
     CloseWindow();
+    instancia_ = nullptr;
 }
 
 /*

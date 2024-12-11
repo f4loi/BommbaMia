@@ -3,20 +3,13 @@
 
 #include "raylib.h"
 #include <stdexcept>
-//#include <iostream>
-//#include <memory>
-//#include <cstdint>
 #include <string>
 #include "../ECS/EntityManager.h"
 
-struct Entity;
-
-struct ElMotorRaylib {
-    // Constructor
-    ElMotorRaylib(int const w, int const h, const std::string& n);
-
-    // Destructor
-    ~ElMotorRaylib();
+class ElMotorRaylib{
+    public:
+    static ElMotorRaylib& CrearMotor(int const w, int const h, const std::string& n);
+    ~ElMotorRaylib(); // Destructor para limpiar los recursos
 
     // Funciones del motor
     bool run();
@@ -37,10 +30,15 @@ struct ElMotorRaylib {
     void DibujarTriangulos(Vector2 , Vector2 ,Vector2 , Color );
     void DibujarTextos(std::string ,int  ,int  ,int  , Color );
 
-private:
+    private:
     int width_{}, height_{};
     std::string const nombre_{};
-    Camera3D camera_;
+    Camera3D camera_;   //tendremos que hacer nuestra clase propia de camara
+    static ElMotorRaylib* instancia_;
+
+    // Funciones del motor
+    ElMotorRaylib(int const w, int const h, const std::string& n);  // Constructor, privado para que sea singleton
+   
 };
 
 #endif // MOTORRAYLIB_H
