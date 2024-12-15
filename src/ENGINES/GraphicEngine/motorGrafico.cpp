@@ -127,7 +127,6 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
             DibujarCubo(centro, 2.0f, 2.0f, 2.0f, RED);
             DibujarAlambresCubo(centro, 2.0f, 2.0f, 2.0f, YELLOW);
             // Dibujar cruz de explosión
-            std::cout << "Renderizando jugador con rango de explosión: " << fisica.expRange << std::endl;
             for (int i = 1; i <= fisica.expRange; ++i)
             {
                 Vector3 posDerecha = {fisica.x + i * 2.0f, fisica.y, fisica.z};
