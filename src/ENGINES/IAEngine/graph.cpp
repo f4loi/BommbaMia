@@ -4,7 +4,7 @@
 #include <iostream>
 #include <iomanip>
 
-// ============= Clase Conexion ============= //
+//=============Clase Conexion=============//
 Conexion::Conexion(Nodo* from, Nodo* to, double coste)
     : fromNodo(from), toNodo(to), coste(coste) {}
 
@@ -19,9 +19,9 @@ Nodo* Conexion::getTo() const {
 double Conexion::getCoste() const {
     return coste;
 }
-// __________________________________________ //
+//________________________________________//
 
-// ============= Clase Nodo ============= //
+//=============Clase Nodo=============//
 Nodo::Nodo(int identificador) : id(identificador) {}
 
 Nodo::~Nodo() {
@@ -50,9 +50,9 @@ void Nodo::addConexion(Nodo* toNodo, double coste) {
         throw std::runtime_error("La conexión ya existe entre estos nodos.");
     }
 }
-// ____________________________________ //
+//____________________________________//
 
-// ============= Clase Grafo ============= //
+//=============Clase Grafo=============//
 Grafo::~Grafo() {
     for (auto node : nodos) {
         delete node;
@@ -60,7 +60,9 @@ Grafo::~Grafo() {
 }
 
 std::vector<Conexion*> Grafo::getConexiones(Nodo* fromNodo) const {
-    if(!fromNodo) throw std::runtime_error("El nodo proporcionado es NULL.");
+
+    if( !fromNodo ) throw std::runtime_error("El nodo proporcionado es NULO.");
+
     return fromNodo->getConexiones();
 }
 
@@ -78,6 +80,16 @@ Nodo* Grafo::crearNodo(int id) {
     Nodo* nodo = new Nodo(id);
     nodos.push_back(nodo);
     return nodo;
+}
+
+// IMPLEMENTACIÓN DE getNodoById
+Nodo* Grafo::getNodoById(int id) const {
+    for (auto nodo : nodos) {
+        if (nodo->getId() == id) {
+            return nodo;
+        }
+    }
+    return nullptr;
 }
 
 void Grafo::inicializar() {
@@ -111,15 +123,14 @@ void Grafo::inicializar() {
         }
     }
 
-    // Añadir conexiones (verificamos límites para no salir del rango)
     for (int i = 0; i < 13; ++i) {
         for (int j = 0; j < 11; ++j) {
-            if (matrizNodos[i][j] != nullptr) {
-                if (i+1 < 13 && matrizNodos[i+1][j] != nullptr) {
+            if( matrizNodos[i][j] != nullptr ) {
+                if( i+1 < 13 && matrizNodos[i+1][j] != nullptr ) {
                     matrizNodos[i][j]->addConexion(matrizNodos[i+1][j], 1.0);
                     matrizNodos[i+1][j]->addConexion(matrizNodos[i][j], 1.0);
                 }
-                if (j+1 < 11 && matrizNodos[i][j+1] != nullptr) {
+                if( j+1 < 11 && matrizNodos[i][j+1] != nullptr ) {
                     matrizNodos[i][j]->addConexion(matrizNodos[i][j+1], 1.0);
                     matrizNodos[i][j+1]->addConexion(matrizNodos[i][j], 1.0);
                 }
@@ -127,9 +138,9 @@ void Grafo::inicializar() {
         }
     }
 
+    
 
-    // =======================================================================
-    // Opcional: imprimir la matriz de nodos (IDs)
+    // (Opcional) Imprimir para verificar
     std::cout << "Matriz de Nodos (ID):" << std::endl;
     for (int i = 0; i < 13; ++i) {
         for (int j = 0; j < 11; ++j) {
@@ -157,3 +168,5 @@ void Grafo::inicializar() {
         }
     }
 }
+
+

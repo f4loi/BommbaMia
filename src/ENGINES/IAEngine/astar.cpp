@@ -1,5 +1,10 @@
 #include "astar.h"
+#include "graph.h"
+#include <algorithm>
+#include <stdexcept>
+#include <iostream>
 
+// NodoRecord almacena información temporal sobre el camino para A*
 struct NodoRecord {
     Nodo* nodo;
     Conexion* conexion;
@@ -11,45 +16,45 @@ struct NodoRecord {
     }
 
     bool operator==(const NodoRecord& otro) const {
-        return  nodo == otro.nodo, 
-                conexion == otro.conexion, 
-                costSoFar == otro.costSoFar;
+        // Uso de && en lugar de comas para comparar correctamente todas las condiciones
+        return (nodo == otro.nodo) && (conexion == otro.conexion) && (costSoFar == otro.costSoFar);
     }
 };
 
+// Clase de apoyo para almacenar los registros (record) de A*
 class PathFindingList {
-    private:
-        std::vector<NodoRecord> records;
+private:
+    std::vector<NodoRecord> records;
 
-    public:
-        void add(NodoRecord& nuevoRecord) {
-            records.push_back(nuevoRecord);
-        }
+public:
+    void add(NodoRecord& nuevoRecord) {
+        records.push_back(nuevoRecord);
+    }
 
-        void remove(NodoRecord& borraRecord) {
-            records.erase(std::remove(records.begin(), records.end(), borraRecord), records.end());
-        }
+    void remove(NodoRecord& borraRecord) {
+        records.erase(std::remove(records.begin(), records.end(), borraRecord), records.end());
+    }
 
-        NodoRecord* find(Nodo* nodo) {
-            auto it = std::find_if(records.begin(), records.end(), [nodo](const NodoRecord& record) {
-                return record.nodo == nodo;
-            });
-            return it != records.end() ? &(*it) : nullptr;
-        }
+    NodoRecord* find(Nodo* nodo) {
+        auto it = std::find_if(records.begin(), records.end(), [nodo](const NodoRecord& record) {
+            return record.nodo == nodo;
+        });
+        return it != records.end() ? &(*it) : nullptr;
+    }
 
-        bool contain(Nodo* nodo) const {
-            return std::any_of(records.begin(), records.end(), [nodo](const NodoRecord& record) {
-                return record.nodo == nodo;
-            });
-        }
+    bool contain(Nodo* nodo) const {
+        return std::any_of(records.begin(), records.end(), [nodo](const NodoRecord& record) {
+            return record.nodo == nodo;
+        });
+    }
 
-        NodoRecord smallestElement() const {
-            return *std::min_element(records.begin(), records.end());
-        }
+    NodoRecord smallestElement() const {
+        return *std::min_element(records.begin(), records.end());
+    }
 
-        bool empty() const {
-            return records.empty();
-        }
+    bool empty() const {
+        return records.empty();
+    }
 };
 
 std::vector<Conexion*> AStar::pathfindAStar(Grafo& grafo, Nodo* start, Nodo* goal, const Heuristics& heurisico) {
@@ -63,60 +68,78 @@ std::vector<Conexion*> AStar::pathfindAStar(Grafo& grafo, Nodo* start, Nodo* goa
     startRecord.estimatedCost = heurisico.estimate(start, goal);
 
     open.add(startRecord);
+
     NodoRecord nodoActual;
 
-    while( !open.empty() ) {                    //Mientras que la lista de abiertos este llena iteramos
-        nodoActual = open.smallestElement();    //Nuestro nodo a calcular siempre sera el mas pequeño en la lista de abiertos, que suspuestamente deberia ser el mejor
-        if( nodoActual.nodo == goal ) break;    //Si llegamos al nodo goal se cerramos algoritmo.
+    // Bucle principal de A*
+    while(!open.empty()) {
+        nodoActual = open.smallestElement();
+        if(nodoActual.nodo == goal) {
+            // Si llegamos al goal, salimos del bucle
+            break;
+        }
 
-        auto conexiones = grafo.getConexiones(nodoActual.nodo); //Devuelve un vector con punteros a todas las conexiones de el nodo a calcular.
+        auto conexiones = grafo.getConexiones(nodoActual.nodo);
 
-        for ( auto conexion : conexiones ) {    //Iteramos con cada conexcion del nodo a calcular
+        for (auto conexion : conexiones) {
             Nodo* nodoFinal = conexion->getTo();
-            double costeNodoFinal = nodoActual.costSoFar + conexion->getCoste();    //Coste hasta desde el actual hasta su conexion
+            double costeNodoFinal = nodoActual.costSoFar + conexion->getCoste();
 
             NodoRecord* recordNodoFinal = nullptr;
-            double  heuristicoNodoFinal = 0;
+            double heuristicoNodoFinal = 0;
 
-            if( closed.contain(nodoFinal) ) {       //Si el nodo conectado estaba ya en la lista cerrada...
+            if (closed.contain(nodoFinal)) {
+                // Si el nodo conectado está en la lista cerrada
                 recordNodoFinal = closed.find(nodoFinal);
-                if ( recordNodoFinal->costSoFar <= costeNodoFinal ) continue;  
+                if (recordNodoFinal->costSoFar <= costeNodoFinal) continue;
+                // Si encontramos uno mejor, lo quitamos de la cerrada
                 closed.remove(*recordNodoFinal);
                 heuristicoNodoFinal = recordNodoFinal->estimatedCost - recordNodoFinal->costSoFar;
 
-            } else if( open.contain(nodoFinal)) {   //Si el nodo conectado estaba ya en la lista abierta...
-                recordNodoFinal = closed.find(nodoFinal);
-                if ( recordNodoFinal->costSoFar <= costeNodoFinal ) continue;  
-
+            } else if (open.contain(nodoFinal)) {
+                // Si el nodo conectado está en la lista abierta (corrección: buscar en open, no en closed)
+                recordNodoFinal = open.find(nodoFinal);
+                if (recordNodoFinal->costSoFar <= costeNodoFinal) continue;
                 heuristicoNodoFinal = recordNodoFinal->estimatedCost - recordNodoFinal->costSoFar;
 
-            }else {                                 //Si no se encuentra en ninguna lista...
+            } else {
+                // Si el nodo no está ni en la abierta ni en la cerrada, creamos un nuevo record
                 recordNodoFinal = new NodoRecord();
                 recordNodoFinal->nodo = nodoFinal;
                 heuristicoNodoFinal = heurisico.estimate(nodoFinal, goal);
             }
 
+            // Actualizamos los valores del record
             recordNodoFinal->costSoFar = costeNodoFinal;
             recordNodoFinal->conexion = conexion;
             recordNodoFinal->estimatedCost = costeNodoFinal + heuristicoNodoFinal;
 
-            if( !open.contain(nodoFinal)) {
+            // Si el nodo no está en la lista abierta, lo añadimos
+            if (!open.contain(nodoFinal)) {
                 open.add(*recordNodoFinal);
             }
         }
 
+        // Movemos nodoActual de la lista abierta a la cerrada
         open.remove(nodoActual);
         closed.add(nodoActual);
     }
 
+    // Si no llegamos al goal, no hay camino
     if (nodoActual.nodo != goal) return {};
 
+    // Reconstruimos el camino recorriendo los nodos desde el goal hacia atrás
     std::vector<Conexion*> camino;
-
-    while( nodoActual.nodo != start ) {
+    while (nodoActual.nodo != start) {
         camino.push_back(nodoActual.conexion);
         nodoActual.nodo = nodoActual.conexion->getFrom();
-        nodoActual = *closed.find(nodoActual.nodo);
+        // Buscamos el record del nodo anterior en la cerrada para continuar
+        NodoRecord* anterior = closed.find(nodoActual.nodo);
+        if (!anterior) {
+            // Si por alguna razón no encontramos el anterior, no hay camino válido
+            return {};
+        }
+        nodoActual = *anterior;
     }
 
     std::reverse(camino.begin(), camino.end());
