@@ -1,5 +1,10 @@
 #include "juego.h"
 #include "../gameplay/mecanicas.h"
+#include "../../ENGINES/IAEngine/graph.h"
+
+
+
+
 
 /* 
     Constructor. Crea el motor tambien y pone la variable de juego a true. Relacion de aspecto 16:9
@@ -30,6 +35,12 @@ void Juego::iniciar() {
     renderComponent renderNpc{1.5f, RED};        // Tamaño y color
     em.createEntityComponents(npc, fisicaNpc, renderNpc);
 
+
+    Grafo grafo;
+    grafo.inicializar(); // Aquí creas el grafo con nodos y conexiones
+
+
+
     motorRaylib.iniciarMotor();
 }
 
@@ -52,3 +63,38 @@ void Juego::game() {
         motorRaylib.acabarEscena(); 
     }
 }
+
+// // Crear el grafo
+//     Graph graph;
+//     Node* nodeA = graph.createNode(1);
+//     Node* nodeB = graph.createNode(2);
+//     Node* nodeC = graph.createNode(3);
+//     Node* nodeD = graph.createNode(4);
+
+//     nodeA->addConnection(nodeB, 1.0);
+//     nodeB->addConnection(nodeC, 2.0);
+//     nodeA->addConnection(nodeC, 2.5);
+//     nodeC->addConnection(nodeD, 1.0);
+
+//     // Usar una heurística simple (distancia estimada)
+//     class SimpleHeuristic : public Heuristic {
+//     public:
+//         double estimate(Node* current, Node* goal) const override {
+//             return 0;  // Heurística trivial, equivalente a Dijkstra.
+//         }
+//     };
+
+//     SimpleHeuristic heuristic;
+//     auto path = AStar::pathfindAStar(graph, nodeA, nodeD, heuristic);
+
+//     // Mostrar el resultado en consola
+//     if (path.empty()) {
+//         std::cout << "No se encontró un camino." << std::endl;
+//     } else {
+//         std::cout << "Camino encontrado: " << std::endl;
+//         for (auto connection : path) {
+//             std::cout << connection->getFromNode()->getId() << " -> "
+//                       << connection->getToNode()->getId() << " (Cost: "
+//                       << connection->getCost() << ")" << std::endl;
+//         }
+//     }
