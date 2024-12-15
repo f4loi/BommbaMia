@@ -1,6 +1,7 @@
 #include "EntityManager.h"
 #include "raylib.h"
 #include <algorithm>
+#include <iostream>
 
 /*
 EntityManager::EntityManager
@@ -76,32 +77,77 @@ OUTPUTS: Ninguno.
 */
 void EntityManager::eraseEntity(int entityId)
 {
+    std::cout << "Intentando borrar entidad con ID: " << entityId << std::endl;
+
     auto it = std::find_if(entities_.begin(), entities_.end(),
                            [entityId](const Entity &e)
                            { return e.id == entityId; });
 
     if (it != entities_.end())
     {
-        // Si la entidad tiene componentes válidos, los elimina del Slotmap
-        if (fisicas.is_valid(it->fisica_key))
+        std::cout << "Entidad encontrada. Tipo: " << static_cast<int>(it->type) << std::endl;
+
+        // Si es una bomba, decrementar el contador de su dueño
+        if (it->type == EntityType::BOMBA)
         {
-            fisicas.erase(it->fisica_key);
-        }
-        if (renders.is_valid(it->render_key))
-        {
-            renders.erase(it->render_key);
-        }
-        if (powerUps.is_valid(it->powerUp_key))
-        {
-            powerUps.erase(it->powerUp_key);
+            auto &bombFisica = fisicas.get(it->fisica_key);
+            std::cout << "La entidad es una bomba. Propietario ID: " << bombFisica.ownerId << std::endl;
+
+            try
+            {
+                Entity &owner = getEntity(bombFisica.ownerId);
+                auto &ownerFisica = fisicas.get(owner.fisica_key);
+
+                if (ownerFisica.bombsPlaced > 0)
+                {
+                    ownerFisica.bombsPlaced--;
+                    std::cout << "Reduciendo bombas colocadas por el propietario. Bombas restantes: " << ownerFisica.bombsPlaced << std::endl;
+                }
+            }
+            catch (const std::runtime_error &e)
+            {
+                std::cerr << "Error: Propietario de la bomba no encontrado. Detalle: " << e.what() << std::endl;
+            }
         }
 
-        // Borra la entidad del vector de entidades
+        // Borrar los componentes de la entidad
+        if (fisicas.is_valid(it->fisica_key))
+        {
+            std::cout << "Borrando componente físico de la entidad." << std::endl;
+            fisicas.erase(it->fisica_key);
+        }
+        else
+        {
+            std::cerr << "Advertencia: Componente físico no válido al intentar borrar." << std::endl;
+        }
+
+        if (renders.is_valid(it->render_key))
+        {
+            std::cout << "Borrando componente de render de la entidad." << std::endl;
+            renders.erase(it->render_key);
+        }
+        else
+        {
+            std::cerr << "Advertencia: Componente de render no válido al intentar borrar." << std::endl;
+        }
+
+        if (powerUps.is_valid(it->powerUp_key))
+        {
+            std::cout << "Borrando componente de power-up de la entidad." << std::endl;
+            powerUps.erase(it->powerUp_key);
+        }
+        else
+        {
+            std::cerr << "Advertencia: Componente de power-up no válido al intentar borrar." << std::endl;
+        }
+
+        // Borrar la entidad del vector
         entities_.erase(it);
+        std::cout << "Entidad con ID " << entityId << " borrada correctamente." << std::endl;
     }
     else
     {
-        throw std::runtime_error("Entity with specified ID not found!"); // Error si no se encuentra la entidad
+        std::cerr << "Error: Entidad con ID " << entityId << " no encontrada para borrar." << std::endl;
     }
 }
 
