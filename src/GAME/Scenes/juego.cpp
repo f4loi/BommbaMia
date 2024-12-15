@@ -105,6 +105,7 @@ void Juego::game()
 
         // Comienza una nueva escena para renderizar
         motorRaylib.empezarEscena();
+        motorRaylib.dibujaBloquesDestruibles(em);
 
         // Actualiza las físicas de las entidades
         physics.update(em);
