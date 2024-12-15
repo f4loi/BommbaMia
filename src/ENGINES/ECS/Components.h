@@ -19,7 +19,7 @@ struct fisicaComponent
 {
     // Posición actual en el espacio tridimensional
     float x{}, y{}, z{};
-    
+  
     // Posición anterior, útil para detectar cambios o aplicar lógica de movimiento
     float prev_x{}, prev_y{}, prev_z{};
     
@@ -47,7 +47,7 @@ struct fisicaComponent
     // Método para actualizar la caja delimitadora según la posición y tamaño de la entidad
     void updateBoundingBox()
     {
-        float reduccion = 0.6f; // Escala para reducir el tamaño de la caja respecto a la entidad
+        float reduccion = 0.95f; // Escala para reducir el tamaño de la caja respecto a la entidad
         boundingBox.min = {x - (size.x * reduccion) / 2.0f,
                            y - (size.y * reduccion) / 2.0f,
                            z - (size.z * reduccion) / 2.0f};

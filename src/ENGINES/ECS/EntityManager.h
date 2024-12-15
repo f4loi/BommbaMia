@@ -26,7 +26,6 @@ public:
      * OUTPUTS: Ninguno.
      */
     EntityManager(std::size_t defaultSize = 100);
-
     /*
      * Método: createEntity
      * ---------------------
@@ -37,7 +36,6 @@ public:
      *   - Referencia a la entidad recién creada.
      */
     Entity &createEntity(EntityType type);
-
     /*
      * Método: createEntityComponents
      * -------------------------------
@@ -50,7 +48,6 @@ public:
      * OUTPUTS: Ninguno.
      */
     void createEntityComponents(Entity &entity, const fisicaComponent &fisica, const renderComponent &render, const powerUpComponent &powerUp);
-
     /*
      * Método: drawAll
      * ----------------
@@ -59,7 +56,6 @@ public:
      * OUTPUTS: Ninguno.
      */
     void drawAll();
-
     /*
      * Método: eraseEntity
      * --------------------
@@ -69,7 +65,6 @@ public:
      * OUTPUTS: Ninguno.
      */
     void eraseEntity(int entityId);
-
     /*
      * Método: getEntities
      * --------------------
@@ -79,7 +74,6 @@ public:
      *   - Vector que contiene todas las entidades.
      */
     std::vector<Entity> getEntities();
-
     /*
      * Método: forEach
      * ----------------
@@ -90,7 +84,6 @@ public:
      * OUTPUTS: Ninguno.
      */
     void forEach(EntityType tipo, std::function<void(Entity&)> func);
-
     /*
      * Método: getEntityOfType
      * ------------------------
@@ -102,7 +95,7 @@ public:
      * EXCEPCIÓN: Lanza std::runtime_error si no se encuentra ninguna entidad del tipo especificado.
      */
     Entity& getEntityOfType(EntityType tipo);
-
+    std::vector<Entity> getEntitiesByType(EntityType tipo);
     /*
      * Método: getEntity
      * ------------------
@@ -114,7 +107,6 @@ public:
      * EXCEPCIÓN: Lanza std::runtime_error si no se encuentra ninguna entidad con el ID especificado.
      */
     Entity& getEntity(int entityId);
-
     /*
      * Slotmaps para la gestión de componentes
      * ----------------------------------------

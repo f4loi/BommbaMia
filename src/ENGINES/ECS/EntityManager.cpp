@@ -205,6 +205,34 @@ Entity &EntityManager::getEntityOfType(EntityType tipo)
     }
 }
 
+
+/*
+EntityManager::getEntitiesByType
+--------------------------------
+Devuelve todas las entidades de un tipo específico.
+INPUTS:
+  
+tipo: Tipo de entidad a buscar (EntityType).
+OUTPUTS:
+  
+std::vector<Entity>: Vector con todas las entidades del tipo especificado.
+*/
+std::vector<Entity> EntityManager::getEntitiesByType(EntityType tipo)
+{
+    std::vector<Entity> result; // Vector para almacenar las entidades encontradas
+
+    // Iterar sobre todas las entidades y filtrar por tipo
+    for (const auto &entity : entities_)
+    {
+        if (entity.type == tipo)
+        {
+            result.push_back(entity);
+        }
+    }
+
+    return result; // Devuelve el vector con las entidades encontradas
+}
+
 /*
 EntityManager::getEntity
 Obtiene una entidad basada en su identificador único.
