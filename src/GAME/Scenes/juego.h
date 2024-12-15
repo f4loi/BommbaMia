@@ -31,12 +31,12 @@ public:
     ~Juego();
 
     /*
-        Método: iniciar
-        ----------------
-        Inicializa el juego creando las entidades iniciales, configurando el motor
-        gráfico y cualquier otra lógica de configuración inicial necesaria.
+        Método: iniciarTodo
+        --------------------
+        Punto de entrada principal para inicializar todos los subsistemas del juego.
+        Coordina la inicialización de entidades, IA, motor gráfico y otros componentes.
     */
-    void iniciar();
+    void iniciarTodo();
 
     /*
         Método: game
@@ -54,6 +54,21 @@ public:
     int seleccionActual = 0;
 
 private:
+    /*
+        Método: iniciarEntidades
+        -------------------------
+        Inicializa las entidades principales del juego, como el jugador.
+    */
+    void iniciarEntidades();
+
+    /*
+        Método: iniciarIA
+        ------------------
+        Configura el sistema de IA, incluyendo la inicialización del grafo
+        y la ejecución de ejemplos de búsqueda de caminos.
+    */
+    void iniciarIA();
+
     /*
         Atributo: em (EntityManager)
         -----------------------------

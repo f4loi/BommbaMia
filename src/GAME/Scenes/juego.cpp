@@ -26,12 +26,11 @@ Juego::~Juego()
 /* ===================== MÉTODO DE INICIALIZACIÓN ===================== */
 
 /*
-    Juego::iniciar
-    ---------------
-    Inicializa el juego creando entidades, configurando el motor gráfico y
-    generando un grafo para la IA, con ejemplo de búsqueda de camino utilizando A*.
+    Juego::iniciarEntidades
+    ------------------------
+    Inicializa las entidades principales del juego, como el jugador.
 */
-void Juego::iniciar()
+void Juego::iniciarEntidades()
 {
     // Creación del jugador
     Entity &player = em.createEntity(EntityType::PLAYER);
@@ -40,7 +39,15 @@ void Juego::iniciar()
     powerUpComponent powerBloque{};                     // Componente de power-up vacío
 
     em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque);
+}
 
+/*
+    Juego::iniciarIA
+    -----------------
+    Inicializa el grafo para la IA y ejecuta un ejemplo de búsqueda de caminos con A*.
+*/
+void Juego::iniciarIA()
+{
     // Inicialización del grafo
     Grafo grafo;
     grafo.inicializar(); // Crea nodos y conexiones del grafo
@@ -77,9 +84,26 @@ void Juego::iniciar()
                       << connection->getCoste() << ")" << std::endl;
         }
     }
+}
 
-    // Iniciar el motor gráfico
+/*
+    Juego::iniciarTodo
+    -------------------
+    Coordina la inicialización de todos los subsistemas y elementos del juego.
+    Incluye la inicialización de entidades, IA, motor gráfico y otros subsistemas.
+*/
+void Juego::iniciarTodo()
+{
+    // Inicializar entidades principales
+    iniciarEntidades();
+
+    // Inicializar el sistema de IA
+    iniciarIA();
+
+    // Inicializar el motor gráfico
     motorRaylib.iniciarMotor();
+
+    // Dibujar bloques destruibles al inicio
     motorRaylib.dibujaBloquesDestruibles(em);
 }
 
@@ -106,7 +130,6 @@ void Juego::game()
 
         // Comienza una nueva escena para renderizar
         motorRaylib.empezarEscena();
-        
 
         // Actualiza las físicas de las entidades
         physics.update(em);
@@ -118,49 +141,3 @@ void Juego::game()
         motorRaylib.acabarEscena();
     }
 }
-
-/* ===================== CÓDIGO DE EJEMPLO COMENTADO ===================== */
-
-// Ejemplo de grafo y búsqueda de caminos con A*:
-// Este código crea un grafo con nodos conectados y utiliza A* para encontrar un camino.
-// 
-// Graph graph;
-// Node* nodeA = graph.createNode(1);
-// Node* nodeB = graph.createNode(2);
-// Node* nodeC = graph.createNode(3);
-// Node* nodeD = graph.createNode(4);
-
-// // Conexiones entre nodos
-// nodeA->addConnection(nodeB, 1.0);
-// nodeB->addConnection(nodeC, 2.0);
-// nodeA->addConnection(nodeC, 2.5);
-// nodeC->addConnection(nodeD, 1.0);
-
-// // Heurística trivial para A*
-// class SimpleHeuristic : public Heuristic
-// {
-// public:
-//     double estimate(Node* current, Node* goal) const override
-//     {
-//         return 0; // Heurística trivial (equivalente a Dijkstra)
-//     }
-// };
-
-// SimpleHeuristic heuristic;
-// auto path = AStar::pathfindAStar(graph, nodeA, nodeD, heuristic);
-
-// // Imprimir el resultado
-// if (path.empty())
-// {
-//     std::cout << "No se encontró un camino." << std::endl;
-// }
-// else
-// {
-//     std::cout << "Camino encontrado: " << std::endl;
-//     for (auto connection : path)
-//     {
-//         std::cout << connection->getFromNode()->getId() << " -> "
-//                   << connection->getToNode()->getId() << " (Cost: "
-//                   << connection->getCost() << ")" << std::endl;
-//     }
-// }

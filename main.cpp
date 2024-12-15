@@ -9,7 +9,7 @@
     */
 int main() {
     Juego juego;
-    juego.iniciar();
+    juego.iniciarTodo();
     juego.game();
 
     //Menu menu;
