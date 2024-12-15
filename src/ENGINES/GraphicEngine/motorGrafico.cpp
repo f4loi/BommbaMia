@@ -424,6 +424,11 @@ void ElMotorRaylib::menuRender()
 {
 }
 
+/*
+    Controla el tiempo de la partida en curso
+    INPUTS  -> NO
+    OUPUTS  -> NO
+    */
 void ElMotorRaylib::manejarTiempoJuego()
 {
     if (compruebaJuego)
@@ -437,6 +442,11 @@ void ElMotorRaylib::manejarTiempoJuego()
     }
 }
 
+/*
+    Pinta el tiempo de la partida en curso
+    INPUTS  -> NO
+    OUPUTS  -> NO
+    */
 void ElMotorRaylib::PintaTiempoJuego()
 {
     int segundosTotalesJuego = minutosDeJuego * 60;
@@ -513,10 +523,36 @@ void ElMotorRaylib::DibujarTriangulos(Vector2 ard, Vector2 abi, Vector2 abd, Col
     DrawTriangle(ard, abi, abd, BLUE);
 }
 
+/*
+    Pinta los textos con la funcion de raylib
+    INPUTS  -> Vector2, vector2, vector2, Color
+    OUPUTS  -> NO
+    */
 void ElMotorRaylib::DibujarTextos(std::string texto, int x, int y, int TamanyoFuente, Color color)
 {
     DrawText(texto.c_str(), x, y, TamanyoFuente, color);
 }
+
+/*
+    Pinta una linea3D con la funcion de raylib
+    INPUTS  -> Vector2, vector2, vector2, Color
+    OUPUTS  -> NO
+    */
+void ElMotorRaylib::DibujarLinea3D(Vector3 startPos, Vector3 endPos, Color color)
+{
+    DrawLine3D(startPos, endPos, color);
+}
+
+/*
+    Pinta un rectangulo con la funcion de raylib
+    INPUTS  -> Vector2, vector2, vector2, Color
+    OUPUTS  -> NO
+    */
+void ElMotorRaylib::DibujarRectangulo(int posX, int posY, int width, int height, Color color)
+{
+    DrawRectangle(posX, posY , width, height, color);
+}
+
 
 /*
     Empieza el modo 3d para poder pintar con la funcion de raylib
@@ -547,27 +583,27 @@ void ElMotorRaylib::dibujarCuadricula(float tileSize, int gridWidth, int gridHei
     for (int i = 0; i <= gridWidth; i++)
     {
         float x = -halfWidth + i * tileSize;
-        DrawLine3D({x, 0, -halfHeight}, {x, 0, halfHeight}, RED);
+        DibujarLinea3D({x, 0, -halfHeight}, {x, 0, halfHeight}, RED);
     }
 
     // Líneas horizontales
     for (int i = 0; i <= gridHeight; i++)
     {
         float z = -halfHeight + i * tileSize;
-        DrawLine3D({-halfWidth, 0, z}, {halfWidth, 0, z}, RED);
+        DibujarLinea3D({-halfWidth, 0, z}, {halfWidth, 0, z}, RED);
     }
 }
 
 void ElMotorRaylib::dibujaDebugInfo(EntityManager &em)
 {
-    int screenWidth = GetScreenWidth(); // Obtener el ancho de la ventana
+    int screenWidth = GetAnchuraPantalla(); // Obtener el ancho de la ventana
     int posX = screenWidth - 300;       // Posicionar el debug a la derecha
     int offsetY = 20;                   // Desplazamiento vertical inicial
     int lineHeight = 25;                // Altura entre líneas
     int fontSize = 20;                  // Tamaño de la fuente
 
     // Dibujar información general del juego
-    DrawText("=== Debug Info ===", posX, offsetY, fontSize, BLACK);
+    DibujarTextos("=== Debug Info ===", posX, offsetY, fontSize, BLACK);
     offsetY += lineHeight;
 
     // Iterar sobre las entidades de tipo PLAYER y BOMBA
@@ -599,22 +635,22 @@ void ElMotorRaylib::dibujaDebugInfo(EntityManager &em)
         // Mostrar la información de la entidad
         char info[256];
         snprintf(info, sizeof(info), "ID: %d | Tipo: %s", entity.id, entityType.c_str());
-        DrawText(info, posX, offsetY, fontSize, DARKGRAY);
+        DibujarTextos(info, posX, offsetY, fontSize, DARKGRAY);
         offsetY += lineHeight;
 
         snprintf(info, sizeof(info), "Pos: (%.2f, %.2f, %.2f)", fisica.x, fisica.y, fisica.z);
-        DrawText(info, posX, offsetY, fontSize, DARKGRAY);
+        DibujarTextos(info, posX, offsetY, fontSize, DARKGRAY);
         offsetY += lineHeight;
 
         snprintf(info, sizeof(info), "Vida: %.1f | Bombas: %d/%d", fisica.vida, fisica.bombsPlaced, fisica.maxBombs);
-        DrawText(info, posX, offsetY, fontSize, DARKGRAY);
+        DibujarTextos(info, posX, offsetY, fontSize, DARKGRAY);
         offsetY += lineHeight;
 
         // Mostrar el rango de explosión si es un PLAYER
         if (entity.type == EntityType::PLAYER)
         {
             snprintf(info, sizeof(info), "Rango de explosion: %d", fisica.expRange);
-            DrawText(info, posX, offsetY, fontSize, BLUE);
+            DibujarTextos(info, posX, offsetY, fontSize, BLUE);
             offsetY += lineHeight;
         }
 
@@ -624,7 +660,7 @@ void ElMotorRaylib::dibujaDebugInfo(EntityManager &em)
             snprintf(info, sizeof(info), "Exploding: %s | Lifetime: %.2f",
                      fisica.isExploding ? "Yes" : "No",
                      fisica.lifetime);
-            DrawText(info, posX, offsetY, fontSize, GRAY);
+            DibujarTextos(info, posX, offsetY, fontSize, GRAY);
             offsetY += lineHeight;
         }
     }
@@ -633,7 +669,7 @@ void ElMotorRaylib::dibujaDebugInfo(EntityManager &em)
 void ElMotorRaylib::dibujaMenuPowerUps(int seleccionActual)
 {
     int posX = 20;                      // Posición X del menú
-    int posY = GetScreenHeight() - 400; // Posición Y del menú (parte inferior)
+    int posY = GetAlturaPantalla() - 400; // Posición Y del menú (parte inferior)
     int ancho = 200;                    // Ancho del menú
     int altoElemento = 40;              // Altura de cada elemento
     int espaciado = 10;                 // Espaciado entre elementos
@@ -650,13 +686,31 @@ void ElMotorRaylib::dibujaMenuPowerUps(int seleccionActual)
         "Speed Down"};
 
     // Dibujar el fondo del menú
-    DrawRectangle(posX - 10, posY - 10, ancho + 20, (altoElemento + espaciado) * powerUps.size() + 20, LIGHTGRAY);
+    DibujarRectangulo(posX - 10, posY - 10, ancho + 20, (altoElemento + espaciado) * powerUps.size() + 20, LIGHTGRAY);
 
     // Dibujar cada opción del menú
     for (int i = 0; i < powerUps.size(); i++)
     {
         Color color = (i == seleccionActual) ? YELLOW : DARKGRAY; // Resaltar la opción seleccionada
-        DrawRectangle(posX, posY + i * (altoElemento + espaciado), ancho, altoElemento, color);
-        DrawText(powerUps[i].c_str(), posX + 10, posY + i * (altoElemento + espaciado) + 10, fontSize, BLACK);
+        DibujarRectangulo(posX, posY + i * (altoElemento + espaciado), ancho, altoElemento, color);
+        DibujarTextos(powerUps[i].c_str(), posX + 10, posY + i * (altoElemento + espaciado) + 10, fontSize, BLACK);
     }
 }
+
+
+/*
+    Devuelve la altura de la pantalla
+    INPUTS  -> NO
+    OUPUTS  -> int
+    */
+int ElMotorRaylib::GetAlturaPantalla(){
+    return height_;
+    }
+/*
+    Devuelve la anchura de la pantalla
+    INPUTS  -> NO
+    OUPUTS  -> int
+    */
+int ElMotorRaylib::GetAnchuraPantalla(){
+    return width_;
+    }
