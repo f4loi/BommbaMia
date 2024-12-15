@@ -39,9 +39,7 @@ void Juego::iniciar() {
 
     Grafo grafo;
     grafo.inicializar(); // Aquí creas el grafo con nodos y conexiones
-
-
-
+    
     // Suponiendo que grafo ya se ha inicializado
     Nodo* start = grafo.getNodoById(0);    // nodo con ID 0, por ejemplo
     Nodo* goal = grafo.getNodoById(93);   // otro nodo que sepas que existe
