@@ -242,3 +242,115 @@ void MoveOrDie(EntityManager &em)
         fisica.prev_x = fisica.x;
         fisica.prev_z = fisica.z; });
 }
+
+/*
+    tocaBomba
+    ---------
+    Verifica si una bomba en explosión está dentro del rango de otra bomba.
+    INPUTS:
+        - explodingBomb: Componente físico de la bomba que está explotando.
+        - otherBomb: Componente físico de otra bomba a verificar.
+    OUTPUTS:
+        - bool: True si las bombas están dentro del rango de explosión, False en caso contrario.
+*/
+bool tocaBomba(const fisicaComponent &explodingBomb, const fisicaComponent &otherBomb)
+{
+    float dx = std::abs(explodingBomb.x - otherBomb.x); // Distancia en el eje X
+    float dz = std::abs(explodingBomb.z - otherBomb.z); // Distancia en el eje Z
+
+    // Verificar si están alineadas en un eje y dentro del rango de explosión
+    return ((dx == 0 && dz <= explodingBomb.expRange * 2.0f) ||
+            (dz == 0 && dx <= explodingBomb.expRange * 2.0f));
+}
+
+/*
+    aplicarPowerUp
+    ---------------
+    Aplica un power-up específico al jugador, modificando sus atributos.
+    INPUTS:
+        - jugador: Referencia a la entidad del jugador.
+        - tipo: Tipo de power-up a aplicar.
+        - em: Referencia al EntityManager.
+    OUTPUTS: Ninguno.
+*/
+void aplicarPowerUp(Entity &jugador, PowerUpType tipo, EntityManager &em)
+{
+    auto &fisica = em.fisicas.get(jugador.fisica_key);
+
+    switch (tipo)
+    {
+    case PowerUpType::BOMB_UP:
+        fisica.maxBombs += 1; // Incrementar bombas máximas
+        break;
+
+    case PowerUpType::BOMB_DOWN:
+        if (fisica.maxBombs > 0)
+            fisica.maxBombs -= 1; // Reducir bombas máximas con mínimo de 0
+        break;
+
+    case PowerUpType::EXP_RANGE_UP:
+        if (fisica.expRange < 9)
+            fisica.expRange += 1; // Incrementar rango de explosión con máximo de 9
+        break;
+
+    case PowerUpType::EXP_RANGE_DOWN:
+        if (fisica.expRange > 0)
+            fisica.expRange -= 1; // Reducir rango de explosión con mínimo de 0
+        break;
+
+    case PowerUpType::EXP_RANGE_MAX:
+        fisica.expRange = 9; // Establecer rango de explosión al máximo
+        break;
+
+    case PowerUpType::SPEED_UP:
+        fisica.maxSpeed += 0.1f; // Incrementar velocidad máxima
+        break;
+
+    case PowerUpType::SPEED_DOWN:
+        if (fisica.maxSpeed > 1.0f)
+            fisica.maxSpeed -= 0.1f; // Reducir velocidad máxima con mínimo de 1.0
+        break;
+
+    default:
+        break;
+    }
+}
+
+/*
+    gestionarMenuPowerUps
+    ----------------------
+    Gestiona la navegación y selección del menú de power-ups.
+    INPUTS:
+        - seleccionActual: Índice del elemento actualmente seleccionado en el menú.
+        - jugador: Referencia a la entidad del jugador.
+        - em: Referencia al EntityManager.
+    OUTPUTS: Ninguno.
+*/
+void gestionarMenuPowerUps(int &seleccionActual, Entity &jugador, EntityManager &em)
+{
+    // Lista de power-ups disponibles
+    std::vector<PowerUpType> powerUps = {
+        PowerUpType::BOMB_UP,
+        PowerUpType::BOMB_DOWN,
+        PowerUpType::EXP_RANGE_UP,
+        PowerUpType::EXP_RANGE_DOWN,
+        PowerUpType::EXP_RANGE_MAX,
+        PowerUpType::SPEED_UP,
+        PowerUpType::SPEED_DOWN};
+
+    // Navegar por el menú
+    if (IsKeyPressed(KEY_M)) // Avanzar en el menú
+    {
+        seleccionActual = (seleccionActual + 1) % powerUps.size();
+    }
+    if (IsKeyPressed(KEY_N)) // Retroceder en el menú
+    {
+        seleccionActual = (seleccionActual - 1 + powerUps.size()) % powerUps.size();
+    }
+
+    // Aplicar el power-up seleccionado
+    if (IsKeyPressed(KEY_ENTER))
+    {
+        aplicarPowerUp(jugador, powerUps[seleccionActual], em);
+    }
+}
