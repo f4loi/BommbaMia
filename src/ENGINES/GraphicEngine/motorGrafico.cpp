@@ -6,7 +6,7 @@
 #include <iostream>
 
 // Inicialización de miembros estáticos
-ElMotorRaylib* ElMotorRaylib::instancia_ = nullptr;
+ElMotorRaylib *ElMotorRaylib::instancia_ = nullptr;
 
 /*
     Constructor del motor. Se le pasa el tamaño de la ventana [int, int] y el nombre (const&) de la ventana
@@ -15,11 +15,15 @@ ElMotorRaylib* ElMotorRaylib::instancia_ = nullptr;
                n: nombre
     OUTPUTS -> Instancia del motor(solo existe uno, si ya existe un error).
     */
-ElMotorRaylib& ElMotorRaylib::CrearMotor(int const w, int const h, const std::string& n){
-    if (!instancia_) { // Si no existe una instancia, creamos una
+ElMotorRaylib &ElMotorRaylib::CrearMotor(int const w, int const h, const std::string &n)
+{
+    if (!instancia_)
+    { // Si no existe una instancia, creamos una
         instancia_ = new ElMotorRaylib(w, h, n);
-    }else{
-         throw std::runtime_error("Ya existe un motor Raylib");
+    }
+    else
+    {
+        throw std::runtime_error("Ya existe un motor Raylib");
     }
     return *instancia_;
 }
@@ -31,7 +35,8 @@ ElMotorRaylib& ElMotorRaylib::CrearMotor(int const w, int const h, const std::st
                n: nombre
     OUTPUTS -> Solo lanza un error si algo falla.
     */
-ElMotorRaylib::ElMotorRaylib(int const w, int const h, const std::string &n) : width_(w), height_(h), nombre_(n) {
+ElMotorRaylib::ElMotorRaylib(int const w, int const h, const std::string &n) : width_(w), height_(h), nombre_(n)
+{
     InitWindow(width_, height_, nombre_.c_str());
     if (!IsWindowReady())
     {
@@ -44,7 +49,8 @@ ElMotorRaylib::ElMotorRaylib(int const w, int const h, const std::string &n) : w
     INPUTS  -> NO
     OUTPUTS -> TAMPOCO
     */
-ElMotorRaylib::~ElMotorRaylib() {
+ElMotorRaylib::~ElMotorRaylib()
+{
     CloseWindow();
     instancia_ = nullptr;
 }
@@ -55,7 +61,8 @@ ElMotorRaylib::~ElMotorRaylib() {
     OUTPUTS -> boolean false: la ventana esta cerrada
                        true : la ventana esta abierta
     */
-bool ElMotorRaylib::run() {
+bool ElMotorRaylib::run()
+{
     return !WindowShouldClose();
 }
 
@@ -64,7 +71,8 @@ bool ElMotorRaylib::run() {
     INPUTS  -> NO
     OUTPUTS -> TAMPOCO
     */
-void ElMotorRaylib::closeMotor() {
+void ElMotorRaylib::closeMotor()
+{
     CloseWindow(); // Liberar los recursos de Raylib
 }
 
@@ -73,7 +81,8 @@ void ElMotorRaylib::closeMotor() {
     INPUTS  -> NO
     OUTPUTS -> TAMPOCO
     */
-void ElMotorRaylib::empezarEscena() {
+void ElMotorRaylib::empezarEscena()
+{
     BeginDrawing();
     ClearBackground(RAYWHITE);
 }
@@ -83,7 +92,8 @@ void ElMotorRaylib::empezarEscena() {
     INPUTS  -> NO
     OUTPUTS -> TAMPOCO
     */
-void ElMotorRaylib::acabarEscena() {
+void ElMotorRaylib::acabarEscena()
+{
     EndDrawing();
 }
 
@@ -95,21 +105,58 @@ void ElMotorRaylib::acabarEscena() {
                    la propia entidad
     OUTPUTS -> No devueve nada. Solo dibuja
     */
-void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e) {
-    auto &fisica = em.fisicas.get(e.fisica_key); // Componente de física
-    auto &render = em.renders.get(e.render_key); // Componente de render
+void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
+{
+    auto &fisica = em.fisicas.get(e.fisica_key);
+    auto &render = em.renders.get(e.render_key);
 
     if (e.type == EntityType::PLAYER)
     {
         DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
         DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, DARKBLUE);
     }
-    else if (e.type == EntityType::NPC)
+    else if (e.type == EntityType::BOMBA)
     {
-        DibujarEsfera({fisica.x, fisica.y, fisica.z}, render.size, render.color);
+        if (!fisica.isExploding)
+        {
+            DibujarEsfera({fisica.x, fisica.y, fisica.z}, render.size, render.color);
+        }
+        else
+        {
+            Vector3 centro = {fisica.x, fisica.y, fisica.z};
+            DibujarCubo(centro, 2.0f, 2.0f, 2.0f, RED);
+            DibujarAlambresCubo(centro, 2.0f, 2.0f, 2.0f, YELLOW);
+            // Dibujar cruz de explosión
+            std::cout << "Renderizando jugador con rango de explosión: " << fisica.expRange << std::endl;
+            for (int i = 1; i <= fisica.expRange; ++i)
+            {
+                Vector3 posDerecha = {fisica.x + i * 2.0f, fisica.y, fisica.z};
+                DibujarCubo(posDerecha, 2.0f, 2.0f, 2.0f, RED);
+                DibujarAlambresCubo(posDerecha, 2.0f, 2.0f, 2.0f, YELLOW);
+
+                // Izquierda
+                Vector3 posIzquierda = {fisica.x - i * 2.0f, fisica.y, fisica.z};
+                DibujarCubo(posIzquierda, 2.0f, 2.0f, 2.0f, RED);
+                DibujarAlambresCubo(posIzquierda, 2.0f, 2.0f, 2.0f, YELLOW);
+
+                // Arriba
+                Vector3 posArriba = {fisica.x, fisica.y, fisica.z - i * 2.0f};
+                DibujarCubo(posArriba, 2.0f, 2.0f, 2.0f, RED);
+                DibujarAlambresCubo(posArriba, 2.0f, 2.0f, 2.0f, YELLOW);
+
+                // Abajo
+                Vector3 posAbajo = {fisica.x, fisica.y, fisica.z + i * 2.0f};
+                DibujarCubo(posAbajo, 2.0f, 2.0f, 2.0f, RED);
+                DibujarAlambresCubo(posAbajo, 2.0f, 2.0f, 2.0f, YELLOW);
+            }
+        }
+    }
+    else if (e.type == EntityType::DESTRUIBLE)
+    {
+        DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
+        DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, BLACK);
     }
 }
-
 /*
         Pinta el mapa. Crea un vector de posiciones (position) y lo llena con la posicion del primera cubo de cada
         hilera. El primero de arriba, abajo izqueirda y derecha. Luego en un bucle le va sumando la posicion para
@@ -119,25 +166,33 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e) {
         OUTPUTS -> TAMPOCO
     */
 
-constexpr Vector3 SUELO_CENTER{0.0f, -1.0f, 0.0f};
+constexpr Vector3 SUELO_CENTER{0.0f, -0.05f, 0.0f};
 constexpr Vector2 SUELO_SIZE{35.0f, 35.0f};
 
-void ElMotorRaylib::dibujaMapa() {
+void ElMotorRaylib::dibujaMapa()
+{
     DibujarPlanos(SUELO_CENTER, SUELO_SIZE, DARKGRAY); // Suelo
+
+    // Parámetros de la cuadrícula
+    float tileSize = 2.0f; // Tamaño de cada tile
+    int gridWidth = 13;    // Número de tiles en la anchura
+    int gridHeight = 11;   // Número de tiles en la altura
+    // Dibuja la cuadrícula sobre el mapa
+    dibujarCuadricula(tileSize, gridWidth, gridHeight);
 
     Vector3 aux{2.0f, 2.0f, 2.0f};
 
-    Vector3 pos_derecha{17.0f, 0.0f, -17.0f};
-    Vector3 pos_izquierda{-17.0f, 0.0f, -17.0f};
-    Vector3 pos_arriba{-15.0f, 0.0f, -17.0f};
-    Vector3 pos_abajo{-15.0f, 0.0f, 17.0f};
+    Vector3 pos_derecha{14.0f, 0.0f, -14.0f};
+    Vector3 pos_izquierda{-14.0f, 0.0f, -14.0f};
+    Vector3 pos_arriba{-12.0f, 0.0f, -12.0f};
+    Vector3 pos_abajo{-12.0f, 0.0f, 12.0f};
 
     std::vector<Vector3> position = {pos_derecha, pos_arriba, pos_izquierda, pos_abajo};
 
     int TOTAL_SIZE = 7;
     int queFila = 0;
-    int altura_size = 18;  // 18
-    int anchura_size = 16; // 16
+    int altura_size = 15;  // 18
+    int anchura_size = 13; // 16
 
     for (int i = 0; queFila < 4; i++)
     {
@@ -158,6 +213,125 @@ void ElMotorRaylib::dibujaMapa() {
         }
         queFila++;
     }
+    dibujaBloquesNoDestruibles();
+}
+
+/*
+    Dibuja LOS BLOQUES NO DESTRUIBLES DEL MAPA, los de los bordes no
+    INPUTS  -> NO
+    OUTPUTS -> NO
+    */
+void ElMotorRaylib::dibujaBloquesNoDestruibles()
+{
+    int ancho = 6;
+    int alto = 5;
+    Vector3 InicioBloquesNo{-10.0f, 0.0f, -8.0f};
+    for (int i = 0; i < alto; i++)
+    {
+        for (int j = 0; j < ancho; j++)
+        {
+            DibujarCubo({InicioBloquesNo.x + (4.0f * j), InicioBloquesNo.y, InicioBloquesNo.z}, 2.0f, 2.0f, 2.0f, GRAY);
+            DibujarAlambresCubo({InicioBloquesNo.x + (4.0f * j), InicioBloquesNo.y, InicioBloquesNo.z}, 2.0f, 2.0f, 2.0f, BLACK);
+        }
+        InicioBloquesNo.z = InicioBloquesNo.z + 4.0f;
+    }
+}
+
+/*
+    Algoritmo que dibuja todos los bloques destruibles
+    INPUTS  -> el EntityManager para poder crear las entidades
+    OUTPUTS -> NO
+    */
+void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em)
+{
+    Vector3 InicioBloques{-8.0f, 0.0f, -10.0f};
+    int alto = 11;
+    int ancho = 9;
+    for (int i = 0; i < alto; i++)
+    {
+        for (int j = 0; j < ancho; j++)
+        {
+            Entity &bloque = em.createEntity(EntityType::DESTRUIBLE);
+
+            // Dibuja de seguido o saltandose uno si el bloque es par
+            float bloqueX;
+            if (i % 2 == 0)
+            {
+                bloqueX = InicioBloques.x + (2.0f * j);
+            }
+            else
+            {
+                bloqueX = InicioBloques.x + (2.0f * j);
+                j++;
+            }
+            float bloqueY = InicioBloques.y;
+            float bloqueZ = InicioBloques.z;
+
+            fisicaComponent fisicaBloque{bloqueX, bloqueY, bloqueZ}; // Ajustar posición Y si necesario
+            renderComponent renderBloque{2.0f, BROWN};
+            powerUpComponent powerBloque{};
+
+            em.createEntityComponents(bloque, fisicaBloque, renderBloque, powerBloque);
+        }
+        InicioBloques.z = InicioBloques.z + 2.0f;
+    }
+
+    /*CODIGO PARA PINTAR LOS BLOQUES QUE FALTAN PERO FALTA AUMENTAR LAS ENTIDADES
+
+        //bloques faltantes lado izquierdo
+         Vector3 InicioBloques2{-12.0f, 0.0f, -6.0f};
+         alto = 7;
+         ancho = 2;
+        for(int i = 0; i < alto; i ++){
+            for(int j = 0; j < ancho; j ++){
+            Entity &bloque = em.createEntity(EntityType::DESTRUIBLE);
+
+            // Dibuja de seguido o saltandose uno si el bloque es par
+            float bloqueX;
+            if(i % 2 == 0){
+            bloqueX = InicioBloques2.x + (2.0f * j);
+            }else{
+            bloqueX = InicioBloques2.x + (2.0f * j);
+            j++;
+            }
+            float bloqueY = InicioBloques2.y;
+            float bloqueZ = InicioBloques2.z;
+
+            fisicaComponent fisicaBloque{bloqueX, bloqueY, bloqueZ}; // Ajustar posición Y si necesario
+            renderComponent renderBloque{2.0f, BROWN};
+
+            em.createEntityComponents(bloque, fisicaBloque, renderBloque);
+        }
+        InicioBloques2.z = InicioBloques2.z + 2.0f;
+        }
+        //bloques faltantes lado derecho
+        Vector3 InicioBloques3{12.0f, 0.0f, -6.0f};
+         alto = 7;
+         ancho = 2;
+        for(int i = 0; i < alto; i ++){
+            for(int j = 0; j < ancho; j ++){
+            Entity &bloque = em.createEntity(EntityType::DESTRUIBLE);
+
+            // Dibuja de seguido o saltandose uno si el bloque es par
+            float bloqueX;
+            if(i % 2 == 0){
+            bloqueX = InicioBloques3.x + (-2.0f * j);
+            }else{
+            bloqueX = InicioBloques3.x + (-2.0f * j);
+            j++;
+            }
+            float bloqueY = InicioBloques3.y;
+            float bloqueZ = InicioBloques3.z;
+
+            fisicaComponent fisicaBloque{bloqueX, bloqueY, bloqueZ}; // Ajustar posición Y si necesario
+            renderComponent renderBloque{2.0f, BROWN};
+
+            em.createEntityComponents(bloque, fisicaBloque, renderBloque);
+        }
+        InicioBloques3.z = InicioBloques3.z + 2.0f;
+        }
+
+        */
 }
 
 /*
@@ -167,7 +341,8 @@ void ElMotorRaylib::dibujaMapa() {
     */
 float tiempoRestante = 10.0f;
 
-void ElMotorRaylib::dibujaHud() {
+void ElMotorRaylib::dibujaHud()
+{
 
     Vector2 arriba_izquierda = {20, 320};
     Vector2 arriba_derecha = {110, 320};
@@ -181,13 +356,7 @@ void ElMotorRaylib::dibujaHud() {
     DibujarTextos("U", 80, 355, 35, YELLOW);
     DibujarTextos("D", 100, 385, 35, YELLOW);
 
-    tiempoRestante = tiempoRestante - 0.01f;
-    if (tiempoRestante < 0.0f)
-        tiempoRestante = 0.0f;
-
-    char textoTiempo[64];
-    snprintf(textoTiempo, sizeof(textoTiempo), "%.2f s", tiempoRestante);
-    DibujarTextos(textoTiempo, 350, 2, 40, BLACK);
+    PintaTiempoJuego();
 }
 
 /*
@@ -196,24 +365,40 @@ void ElMotorRaylib::dibujaHud() {
     INPUTS  -> Seguro que necesita alguno, por ahora no sabes
     OUPUTS  -> NO
     */
-void ElMotorRaylib::gameRender(EntityManager &em) {
-    BeginMode3D(camera_);
+void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual)
+{
+    EmpezarModo3D();
     dibujaMapa();
-     em.forEach(EntityType::PLAYER, [this, &em](const Entity &e) {
-        this->dibujaEntidad(em, e);  // Llama al método para dibujar la entidad
-    });
-    EndMode3D();
+    em.forEach(EntityType::PLAYER, [this, &em](const Entity &e)
+               {
+                   auto &fisica = em.fisicas.get(e.fisica_key);
+                   this->dibujaEntidad(em, e); });
+
+    // Renderizar bombas
+    em.forEach(EntityType::BOMBA, [this, &em](const Entity &e)
+               { this->dibujaEntidad(em, e); });
+
+    // Renderizar bloques destruibles
+    em.forEach(EntityType::DESTRUIBLE, [this, &em](const Entity &e)
+               { this->dibujaEntidad(em, e); });
+
+    AcabarModo3D();
+
+    manejarTiempoJuego();
+
     dibujaHud();
-    // Mostrar el FPS
-    DibujarTextos("Welcome to the third dimension!", 10, 40, 20, DARKGRAY);
+    dibujaDebugInfo(em);
+    dibujaMenuPowerUps(seleccionActual);
+
     DrawFPS(10, 10);
 }
 
 /*
     Configura la variable camera_ del motor. Se utiliza en el init.
     */
-void ElMotorRaylib::configurarCamara() {
-    camera_.position = (Vector3){0.0f, 50.0f, 40.0f}; // Posición de la cámara
+void ElMotorRaylib::configurarCamara()
+{
+    camera_.position = (Vector3){0.0f, 50.0f, 14.0f}; // Posición de la cámara
     camera_.target = (Vector3){0.0f, 0.0f, 0.0f};     // El objetivo de la cámara
     camera_.up = (Vector3){0.0f, 1.0f, 0.0f};         // Dirección hacia arriba
     camera_.fovy = 45.0f;                             // Campo de visión
@@ -223,9 +408,11 @@ void ElMotorRaylib::configurarCamara() {
 /*
     Init del motorGrafico. Establece la tasa de FPS y configura la camara.
     */
-void ElMotorRaylib::iniciarMotor() {
-    SetTargetFPS(60);  //seria crear otra en nuestro motor
+void ElMotorRaylib::iniciarMotor()
+{
+    SetTargetFPS(60); // seria crear otra en nuestro motor
     configurarCamara();
+    compruebaJuego = true;
 }
 
 /*
@@ -234,10 +421,42 @@ void ElMotorRaylib::iniciarMotor() {
     INPUTS  -> Seguro que necesita alguno, por ahora no sabes
     OUPUTS  -> NO
     */
-void ElMotorRaylib::menuRender() {
+void ElMotorRaylib::menuRender()
+{
 }
 
+void ElMotorRaylib::manejarTiempoJuego()
+{
+    if (compruebaJuego)
+    {
+        contadorCuadrosJuego++;
+        if (contadorCuadrosJuego >= cuadrosMaximosJuego)
+        {
+            compruebaJuego = false;
+            // contadorCuadrosJuego = 0;
+        }
+    }
+}
 
+void ElMotorRaylib::PintaTiempoJuego()
+{
+    int segundosTotalesJuego = minutosDeJuego * 60;
+    float tiempoRestante = segundosTotalesJuego - (float)contadorCuadrosJuego / 60.0f;
+
+    if (tiempoRestante < 0.0f)
+        tiempoRestante = 0.0f;
+
+    // Convierte el tiempo restante en minutos y segundos
+    int minutosRestantes = (int)tiempoRestante / 60;
+    int segundosRestantes = (int)tiempoRestante % 60;
+
+    // Formatea el texto del tiempo
+    char textoTiempo[64];
+    snprintf(textoTiempo, sizeof(textoTiempo), "Tiempo de JUEGO: %02d:%02d", minutosRestantes, segundosRestantes);
+
+    // Dibuja el texto en pantalla
+    DrawText(textoTiempo, 100, 10, 20, RED);
+}
 
 /*
 APARTIR DE AQUI FUNCIONES PARA CREAR EL MOTOR ESTILO FACHADA, ES DECIR TODAS LAS FUNCIONES QUE SE USAN DIRECTAMENTE DE RAYLIB SE CAMBIAN POR ESTAS
@@ -250,7 +469,8 @@ Color es una clase del motor raylib, habria que crearlo tambien
     INPUTS  -> Vector3(posicion donde se pintara), double, double, double, Color
     OUPUTS  -> NO
     */
-void ElMotorRaylib::DibujarCubo(Vector3 position, double width, double height, double length, Color color){
+void ElMotorRaylib::DibujarCubo(Vector3 position, double width, double height, double length, Color color)
+{
     DrawCube({position.x, position.y, position.z}, width, height, length, color);
 }
 
@@ -259,7 +479,8 @@ void ElMotorRaylib::DibujarCubo(Vector3 position, double width, double height, d
     INPUTS  -> Vector3(posicion donde se pintara), double, double, double, Color
     OUPUTS  -> NO
     */
-void ElMotorRaylib::DibujarAlambresCubo(Vector3 position, double width, double height, double length, Color color){
+void ElMotorRaylib::DibujarAlambresCubo(Vector3 position, double width, double height, double length, Color color)
+{
     DrawCubeWires({position.x, position.y, position.z}, width, height, length, color);
 }
 
@@ -268,7 +489,8 @@ void ElMotorRaylib::DibujarAlambresCubo(Vector3 position, double width, double h
     INPUTS  -> Vector3(posicion donde se pintara), double(radio), Color
     OUPUTS  -> NO
     */
-void ElMotorRaylib::DibujarEsfera(Vector3 position, double width, Color color){
+void ElMotorRaylib::DibujarEsfera(Vector3 position, double width, Color color)
+{
     DrawSphere({position.x, position.y, position.z}, width, color);
 }
 
@@ -277,8 +499,9 @@ void ElMotorRaylib::DibujarEsfera(Vector3 position, double width, Color color){
     INPUTS  -> Vector3(posicion donde se pintara), vector2(tamaño), Color
     OUPUTS  -> NO
     */
-void ElMotorRaylib::DibujarPlanos(Vector3 SUELO_CENTRO, Vector2 SUELO_TAMANYO, Color color){
-    DrawPlane(SUELO_CENTRO, SUELO_TAMANYO, DARKGRAY); 
+void ElMotorRaylib::DibujarPlanos(Vector3 SUELO_CENTRO, Vector2 SUELO_TAMANYO, Color color)
+{
+    DrawPlane(SUELO_CENTRO, SUELO_TAMANYO, DARKGRAY);
 }
 
 /*
@@ -286,10 +509,155 @@ void ElMotorRaylib::DibujarPlanos(Vector3 SUELO_CENTRO, Vector2 SUELO_TAMANYO, C
     INPUTS  -> Vector2, vector2, vector2, Color
     OUPUTS  -> NO
     */
-void ElMotorRaylib::DibujarTriangulos(Vector2 ard, Vector2 abi,Vector2 abd, Color color){
+void ElMotorRaylib::DibujarTriangulos(Vector2 ard, Vector2 abi, Vector2 abd, Color color)
+{
     DrawTriangle(ard, abi, abd, BLUE);
 }
 
-void ElMotorRaylib::DibujarTextos(std::string texto,int x ,int y ,int TamanyoFuente , Color color){
+void ElMotorRaylib::DibujarTextos(std::string texto, int x, int y, int TamanyoFuente, Color color)
+{
     DrawText(texto.c_str(), x, y, TamanyoFuente, color);
+}
+
+/*
+    Empieza el modo 3d para poder pintar con la funcion de raylib
+    INPUTS  -> NO
+    OUPUTS  -> NO
+    */
+void ElMotorRaylib::EmpezarModo3D()
+{
+    BeginMode3D(camera_);
+}
+
+/*
+    Acaba el modo 3d para poder pintar con la funcion de raylib
+    INPUTS  -> NO
+    OUPUTS  -> NO
+    */
+void ElMotorRaylib::AcabarModo3D()
+{
+    EndMode3D();
+}
+
+void ElMotorRaylib::dibujarCuadricula(float tileSize, int gridWidth, int gridHeight)
+{
+    float halfWidth = gridWidth * tileSize * 0.5f;
+    float halfHeight = gridHeight * tileSize * 0.5f;
+
+    // Líneas verticales
+    for (int i = 0; i <= gridWidth; i++)
+    {
+        float x = -halfWidth + i * tileSize;
+        DrawLine3D({x, 0, -halfHeight}, {x, 0, halfHeight}, RED);
+    }
+
+    // Líneas horizontales
+    for (int i = 0; i <= gridHeight; i++)
+    {
+        float z = -halfHeight + i * tileSize;
+        DrawLine3D({-halfWidth, 0, z}, {halfWidth, 0, z}, RED);
+    }
+}
+
+void ElMotorRaylib::dibujaDebugInfo(EntityManager &em)
+{
+    int screenWidth = GetScreenWidth(); // Obtener el ancho de la ventana
+    int posX = screenWidth - 300;       // Posicionar el debug a la derecha
+    int offsetY = 20;                   // Desplazamiento vertical inicial
+    int lineHeight = 25;                // Altura entre líneas
+    int fontSize = 20;                  // Tamaño de la fuente
+
+    // Dibujar información general del juego
+    DrawText("=== Debug Info ===", posX, offsetY, fontSize, BLACK);
+    offsetY += lineHeight;
+
+    // Iterar sobre las entidades de tipo PLAYER y BOMBA
+    auto entities = em.getEntities();
+    for (const auto &entity : entities)
+    {
+        // Filtrar solo PLAYER y BOMBA
+        if (entity.type != EntityType::PLAYER && entity.type != EntityType::BOMBA)
+        {
+            continue;
+        }
+
+        auto &fisica = em.fisicas.get(entity.fisica_key);
+
+        std::string entityType;
+        switch (entity.type)
+        {
+        case EntityType::PLAYER:
+            entityType = "Player";
+            break;
+        case EntityType::BOMBA:
+            entityType = "Bomba";
+            break;
+        default:
+            entityType = "Unknown";
+            break;
+        }
+
+        // Mostrar la información de la entidad
+        char info[256];
+        snprintf(info, sizeof(info), "ID: %d | Tipo: %s", entity.id, entityType.c_str());
+        DrawText(info, posX, offsetY, fontSize, DARKGRAY);
+        offsetY += lineHeight;
+
+        snprintf(info, sizeof(info), "Pos: (%.2f, %.2f, %.2f)", fisica.x, fisica.y, fisica.z);
+        DrawText(info, posX, offsetY, fontSize, DARKGRAY);
+        offsetY += lineHeight;
+
+        snprintf(info, sizeof(info), "Vida: %.1f | Bombas: %d/%d", fisica.vida, fisica.bombsPlaced, fisica.maxBombs);
+        DrawText(info, posX, offsetY, fontSize, DARKGRAY);
+        offsetY += lineHeight;
+
+        // Mostrar el rango de explosión si es un PLAYER
+        if (entity.type == EntityType::PLAYER)
+        {
+            snprintf(info, sizeof(info), "Rango de explosion: %d", fisica.expRange);
+            DrawText(info, posX, offsetY, fontSize, BLUE);
+            offsetY += lineHeight;
+        }
+
+        // Debug específico de bombas
+        if (entity.type == EntityType::BOMBA)
+        {
+            snprintf(info, sizeof(info), "Exploding: %s | Lifetime: %.2f",
+                     fisica.isExploding ? "Yes" : "No",
+                     fisica.lifetime);
+            DrawText(info, posX, offsetY, fontSize, GRAY);
+            offsetY += lineHeight;
+        }
+    }
+}
+
+void ElMotorRaylib::dibujaMenuPowerUps(int seleccionActual)
+{
+    int posX = 20;                      // Posición X del menú
+    int posY = GetScreenHeight() - 400; // Posición Y del menú (parte inferior)
+    int ancho = 200;                    // Ancho del menú
+    int altoElemento = 40;              // Altura de cada elemento
+    int espaciado = 10;                 // Espaciado entre elementos
+    int fontSize = 20;                  // Tamaño de la fuente
+
+    // Lista de nombres de power-ups
+    std::vector<std::string> powerUps = {
+        "Bomb Up",
+        "Bomb Down",
+        "Exp Range Up",
+        "Exp Range Down",
+        "Exp Range Max",
+        "Speed Up",
+        "Speed Down"};
+
+    // Dibujar el fondo del menú
+    DrawRectangle(posX - 10, posY - 10, ancho + 20, (altoElemento + espaciado) * powerUps.size() + 20, LIGHTGRAY);
+
+    // Dibujar cada opción del menú
+    for (int i = 0; i < powerUps.size(); i++)
+    {
+        Color color = (i == seleccionActual) ? YELLOW : DARKGRAY; // Resaltar la opción seleccionada
+        DrawRectangle(posX, posY + i * (altoElemento + espaciado), ancho, altoElemento, color);
+        DrawText(powerUps[i].c_str(), posX + 10, posY + i * (altoElemento + espaciado) + 10, fontSize, BLACK);
+    }
 }

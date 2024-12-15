@@ -3,127 +3,162 @@
 #include "../../ENGINES/IAEngine/graph.h"
 #include "../../ENGINES/IAEngine/astar.h"
 
+/* ===================== CONSTRUCTOR Y DESTRUCTOR ===================== */
 
-
-
-
-/* 
-    Constructor. Crea el motor tambien y pone la variable de juego a true. Relacion de aspecto 16:9
-    */
+/*
+    Juego::Juego
+    -------------
+    Constructor que inicializa el motor gráfico y configura el estado del juego como activo.
+    Utiliza una resolución de 1280x720 con una relación de aspecto 16:9.
+*/
 Juego::Juego() : motorRaylib(ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia")), jugando(true) {}
 
 /*
-    Destructor
-    */
-Juego::~Juego() {
-    motorRaylib.closeMotor(); 
+    Juego::~Juego
+    --------------
+    Destructor que cierra el motor gráfico y libera los recursos asociados.
+*/
+Juego::~Juego()
+{
+    motorRaylib.closeMotor();
 }
 
+/* ===================== MÉTODO DE INICIALIZACIÓN ===================== */
+
 /*
-    Inicializador del juego. En este momento crea dos entidades e inicializa el motor grafico.
-    */
-void Juego::iniciar() {
-    // Inicialización del juego, carga de entidades, etc.
-    // Si se requiere, crea algunas entidades y asigna sus componentes
+    Juego::iniciar
+    ---------------
+    Inicializa el juego creando entidades, configurando el motor gráfico y
+    generando un grafo para la IA, con ejemplo de búsqueda de camino utilizando A*.
+*/
+void Juego::iniciar()
+{
+    // Creación del jugador
     Entity &player = em.createEntity(EntityType::PLAYER);
-    fisicaComponent fisicaJugador{0.0f, 0.0f, 0.0f}; // Posición inicial
+    fisicaComponent fisicaJugador{-12.0f, 0.0f, -10.0f}; // Posición inicial
     renderComponent renderJugador{2.0f, BLUE};           // Tamaño y color
-    em.createEntityComponents(player, fisicaJugador, renderJugador);
+    powerUpComponent powerBloque{};                     // Componente de power-up vacío
 
-    // Puedes crear más entidades (NPCs, obstáculos, etc.) aquí
-    Entity &npc = em.createEntity(EntityType::NPC);
-    fisicaComponent fisicaNpc{5.0f, 0.0f, 5.0f}; // Posición del NPC
-    renderComponent renderNpc{1.5f, RED};        // Tamaño y color
-    em.createEntityComponents(npc, fisicaNpc, renderNpc);
+    em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque);
 
-
+    // Inicialización del grafo
     Grafo grafo;
-    grafo.inicializar(); // Aquí creas el grafo con nodos y conexiones
-    
-    // Suponiendo que grafo ya se ha inicializado
-    Nodo* start = grafo.getNodoById(0);    // nodo con ID 0, por ejemplo
-    Nodo* goal = grafo.getNodoById(93);   // otro nodo que sepas que existe
+    grafo.inicializar(); // Crea nodos y conexiones del grafo
 
-    // Usar una heurística simple (distancia estimada)
-    class SimpleHeuristic : public Heuristics {
+    // Definición de nodos de inicio y objetivo
+    Nodo *start = grafo.getNodoById(0); // Nodo de inicio (ID: 0)
+    Nodo *goal = grafo.getNodoById(93); // Nodo objetivo (ID: 93)
+
+    // Heurística simple para A*
+    class SimpleHeuristic : public Heuristics
+    {
     public:
-        double estimate(Nodo* current, Nodo* goal) const override {
-            return 0;  // Heurística trivial, equivalente a Dijkstra.
+        double estimate(Nodo *current, Nodo *goal) const override
+        {
+            return 0; // Heurística trivial (equivalente a Dijkstra)
         }
     };
 
     SimpleHeuristic heuristic;
     auto path = AStar::pathfindAStar(grafo, start, goal, heuristic);
 
-    // Mostrar el resultado en consola
-    if (path.empty()) {
+    // Mostrar el camino encontrado en consola
+    if (path.empty())
+    {
         std::cout << "No se encontró un camino." << std::endl;
-    } else {
+    }
+    else
+    {
         std::cout << "Camino encontrado: " << std::endl;
-        for (auto connection : path) {
+        for (auto connection : path)
+        {
             std::cout << connection->getFrom()->getId() << " -> "
-                    << connection->getTo()->getId() << " (Cost: "
-                    << connection->getCoste() << ")" << std::endl;
+                      << connection->getTo()->getId() << " (Cost: "
+                      << connection->getCoste() << ")" << std::endl;
         }
     }
 
-
-
-
+    // Iniciar el motor gráfico
     motorRaylib.iniciarMotor();
 }
 
+/* ===================== BUCLE PRINCIPAL DEL JUEGO ===================== */
+
 /*
-    BUCLE DE JUEGO. 
-    El orden del bucle tiene que ser:
-                            -> REVISAR INPUTS       (gameplay)
-                            -> UPDATE PLAYER        (gameplay) [ambos se pueden unir en una sola llamada para simplificar]
-                            -> REVISA FISICAS PJ    (fisicas)
-                            -> UPDATE IA            (ia)
-                            -> REVISA FISICAS NPC   (fisicas)
-                            -> RENDER               (motorGrafico)
-    */
-void Juego::game() {   
+    Juego::game
+    -----------
+    Bucle principal del juego. Gestiona las mecánicas de gameplay, actualiza las físicas,
+    y renderiza el contenido en pantalla.
+    Secuencia del bucle:
+        1. Revisar entradas y mecánicas del jugador (gameplay).
+        2. Actualizar físicas del jugador.
+        3. Actualizar IA si es necesario.
+        4. Renderizar todos los elementos en pantalla.
+*/
+void Juego::game()
+{
     while (motorRaylib.run() && jugando)
     {
-        gameplay(em);
-        motorRaylib.empezarEscena(); 
-        motorRaylib.gameRender(em);
-        motorRaylib.acabarEscena(); 
+        // Obtiene al jugador y gestiona las mecánicas
+        Entity &player = em.getEntityOfType(EntityType::PLAYER);
+        gameplay(em, seleccionActual, player); // Procesa inputs y menú
+
+        // Comienza una nueva escena para renderizar
+        motorRaylib.empezarEscena();
+
+        // Actualiza las físicas de las entidades
+        physics.update(em);
+
+        // Renderiza el contenido en pantalla
+        motorRaylib.gameRender(em, seleccionActual);
+
+        // Finaliza la escena
+        motorRaylib.acabarEscena();
     }
 }
 
-// // Crear el grafo
-//     Graph graph;
-//     Node* nodeA = graph.createNode(1);
-//     Node* nodeB = graph.createNode(2);
-//     Node* nodeC = graph.createNode(3);
-//     Node* nodeD = graph.createNode(4);
+/* ===================== CÓDIGO DE EJEMPLO COMENTADO ===================== */
 
-//     nodeA->addConnection(nodeB, 1.0);
-//     nodeB->addConnection(nodeC, 2.0);
-//     nodeA->addConnection(nodeC, 2.5);
-//     nodeC->addConnection(nodeD, 1.0);
+// Ejemplo de grafo y búsqueda de caminos con A*:
+// Este código crea un grafo con nodos conectados y utiliza A* para encontrar un camino.
+// 
+// Graph graph;
+// Node* nodeA = graph.createNode(1);
+// Node* nodeB = graph.createNode(2);
+// Node* nodeC = graph.createNode(3);
+// Node* nodeD = graph.createNode(4);
 
-//     // Usar una heurística simple (distancia estimada)
-//     class SimpleHeuristic : public Heuristic {
-//     public:
-//         double estimate(Node* current, Node* goal) const override {
-//             return 0;  // Heurística trivial, equivalente a Dijkstra.
-//         }
-//     };
+// // Conexiones entre nodos
+// nodeA->addConnection(nodeB, 1.0);
+// nodeB->addConnection(nodeC, 2.0);
+// nodeA->addConnection(nodeC, 2.5);
+// nodeC->addConnection(nodeD, 1.0);
 
-//     SimpleHeuristic heuristic;
-//     auto path = AStar::pathfindAStar(graph, nodeA, nodeD, heuristic);
-
-//     // Mostrar el resultado en consola
-//     if (path.empty()) {
-//         std::cout << "No se encontró un camino." << std::endl;
-//     } else {
-//         std::cout << "Camino encontrado: " << std::endl;
-//         for (auto connection : path) {
-//             std::cout << connection->getFromNode()->getId() << " -> "
-//                       << connection->getToNode()->getId() << " (Cost: "
-//                       << connection->getCost() << ")" << std::endl;
-//         }
+// // Heurística trivial para A*
+// class SimpleHeuristic : public Heuristic
+// {
+// public:
+//     double estimate(Node* current, Node* goal) const override
+//     {
+//         return 0; // Heurística trivial (equivalente a Dijkstra)
 //     }
+// };
+
+// SimpleHeuristic heuristic;
+// auto path = AStar::pathfindAStar(graph, nodeA, nodeD, heuristic);
+
+// // Imprimir el resultado
+// if (path.empty())
+// {
+//     std::cout << "No se encontró un camino." << std::endl;
+// }
+// else
+// {
+//     std::cout << "Camino encontrado: " << std::endl;
+//     for (auto connection : path)
+//     {
+//         std::cout << connection->getFromNode()->getId() << " -> "
+//                   << connection->getToNode()->getId() << " (Cost: "
+//                   << connection->getCost() << ")" << std::endl;
+//     }
+// }

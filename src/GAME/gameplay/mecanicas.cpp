@@ -1,120 +1,244 @@
 #include "mecanicas.h"
-#include <cmath>  // Si necesitas funciones matemáticas
+#include <cmath> // Para funciones matemáticas
 #include <stdexcept>
 #include <iostream>
 #include <algorithm>
 #include "../ECS/entity.h"
 #include "../ECS/EntityManager.h"
-
+#include <chrono>
 
 /*
-    Comprueba si se a tocado algunas teclas del teclado y realiza las acciones correspondientes.
-    INPUTS  -> La entidad que controla el jugador y el Entitimanager
-    OUPUTS  -> NO
-    */
-void InputsKeyboared(EntityManager &em, Entity& jugador ){
-    auto &fisica = em.fisicas.get(jugador.fisica_key); // Componente de física, obtengo las fisicas del player
-    
-    //reseteo la acceleracion
+    InputsKeyboared
+    ----------------
+    Detecta las entradas del teclado y realiza las acciones correspondientes para el jugador.
+    INPUTS:
+        - em: Referencia al EntityManager.
+        - jugador: Referencia a la entidad controlada por el jugador.
+    OUTPUTS: Ninguno.
+*/
+void InputsKeyboared(EntityManager &em, Entity &jugador)
+{
+    auto &fisica = em.fisicas.get(jugador.fisica_key); // Obtiene el componente físico del jugador.
+
+    // Resetear aceleraciones.
     fisica.ax = 0.0f;
     fisica.az = 0.0f;
 
-    if (IsKeyDown(KEY_RIGHT)){
-        fisica.ax = 0.2f;
-    } 
-    if (IsKeyDown(KEY_LEFT)){
-        fisica.ax = -0.2f;
-    } 
-    if (IsKeyDown(KEY_UP)){
-        fisica.az = -0.2f;
-    } 
-    if (IsKeyDown(KEY_DOWN)){
-        fisica.az = 0.2f;
-    } 
-    if (IsKeyDown(KEY_A)) {
-       // creaBomba(jugador, em);
+    // Controlar el retraso para acciones específicas.
+    if (fisica.delay > 0.0f)
+    {
+        fisica.delay -= GetFrameTime();
     }
 
-    
-    // Mover la entidad con la velocidad calculada
-    move(ControlDeAcceleraccion(fisica),jugador, em);
-    
+    // Detectar entradas del teclado y actualizar aceleraciones.
+    if (IsKeyDown(KEY_RIGHT))
+        fisica.ax = 0.05f;
+    if (IsKeyDown(KEY_LEFT))
+        fisica.ax = -0.05f;
+    if (IsKeyDown(KEY_UP))
+        fisica.az = -0.05f;
+    if (IsKeyDown(KEY_DOWN))
+        fisica.az = 0.05f;
 
+    // Colocar bomba con la tecla "A".
+    if (IsKeyDown(KEY_A) && fisica.delay <= 0.0f)
+    {
+        creaBomba(jugador, em);
+        fisica.delay = 0.5f;
+    }
+
+    // Aplicar power-up con la tecla "L".
+    if (IsKeyPressed(KEY_L))
+    {
+        aplicarPowerUp(jugador, PowerUpType::BOMB_UP, em);
+    }
+
+    // Mover la entidad.
+    move(ControlDeAcceleraccion(fisica), jugador, em);
 }
 
 /*
-    Comprueba la acceleraccion y la actualiza para que no se salga de su rango
-    INPUTS  -> El componente de fisicas del player
-    OUPUTS  -> Vector3 de las velocidades
-    */
-Vector3 ControlDeAcceleraccion(fisicaComponent& fisica){
-    fisica.vx = std::clamp(fisica.vx + fisica.ax, - fisicaComponent::MAX_V,fisicaComponent::MAX_V);
-    fisica.vz = std::clamp(fisica.vz + fisica.az, - fisicaComponent::MAX_V,fisicaComponent::MAX_V);
-    // Aplicar desaceleración cuando no se esté presionando ninguna tecla
-    if (fisica.ax == 0.0f && fisica.vx > 0) {
-        fisica.vx = 0.0f;  // Desacelerar en positivo (hacia la derecha)
-    } 
-    else if (fisica.ax == 0.0f && fisica.vx < 0) {
-            fisica.vx = 0.0f;  // Desacelerar en positivo (hacia la derecha)
-    } 
-    // Desaceleración en el eje Y
-    else if (fisica.az == 0.0f && fisica.vz > 0) {
-            fisica.vz = 0.0f;  // Desacelerar en positivo (hacia arriba)
-        } 
-    else if (fisica.az == 0.0f && fisica.vz < 0) {
-            fisica.vz = 0.0f;  // Desacelerar en positivo (hacia arriba)
-        } 
-    
+    ControlDeAcceleraccion
+    ------------------------
+    Controla la aceleración y velocidad del jugador, asegurándose de que se mantengan dentro de un rango válido.
+    INPUTS:
+        - fisica: Referencia al componente físico del jugador.
+    OUTPUTS:
+        - Vector3 con las velocidades actualizadas.
+*/
+Vector3 ControlDeAcceleraccion(fisicaComponent &fisica)
+{
+    // Actualizar velocidades con las aceleraciones
+    fisica.vx = std::clamp(fisica.vx + fisica.ax, -fisica.maxSpeed, fisica.maxSpeed);
+    fisica.vz = std::clamp(fisica.vz + fisica.az, -fisica.maxSpeed, fisica.maxSpeed);
 
-    // Asegurar que la velocidad no siga creciendo más allá de los límites
-    fisica.vx = std::clamp(fisica.vx, -fisicaComponent::MAX_V, fisicaComponent::MAX_V);
-    fisica.vz = std::clamp(fisica.vz, -fisicaComponent::MAX_V, fisicaComponent::MAX_V);
+    // Aplicar desaceleración si no hay entrada en los ejes
+    if (fisica.ax == 0.0f)
+        fisica.vx = 0.0f;
+    if (fisica.az == 0.0f)
+        fisica.vz = 0.0f;
 
-    return { fisica.vx, 0.0f, fisica.vz };
+    return {fisica.vx, 0.0f, fisica.vz};
 }
 
-
-
-
 /*
-    Actualiza las posiciones de las entidades.
-    INPUTS  -> La entidad que controla el jugador y el Entitimanager
-    OUPUTS  -> NO
-    */
-void move(Vector3 delta, Entity& jugador, EntityManager& em) {
+    move
+    ----
+    Actualiza la posición de la entidad en función de un delta de movimiento.
+    INPUTS:
+        - delta: Vector3 con los desplazamientos en cada eje.
+        - jugador: Referencia a la entidad controlada.
+        - em: Referencia al EntityManager.
+    OUTPUTS: Ninguno.
+*/
+void move(Vector3 delta, Entity &jugador, EntityManager &em)
+{
     auto &fisica = em.fisicas.get(jugador.fisica_key);
-
     fisica.x += delta.x;
     fisica.y += delta.y;
     fisica.z += delta.z;
 }
 
 /*
-    Realiza todas las funciones de gameplay
-    INPUTS  -> El Entitimanager
-    OUPUTS  -> NO
-    */
-void gameplay(EntityManager& em){
-    //InputsKeyboared(jugador, em);
-    std::vector<Entity> entities = em.getEntities();
-     for (Entity& entity : entities) {
-        if (entity.type == EntityType::PLAYER) {
+    gameplay
+    ---------
+    Ejecuta todas las funciones relacionadas con el gameplay, incluyendo entrada del jugador,
+    actualización de bombas y gestión del menú de power-ups.
+    INPUTS:
+        - em: Referencia al EntityManager.
+        - seleccionActual: Índice del elemento seleccionado en el menú de power-ups.
+        - jugador: Referencia al jugador.
+    OUTPUTS: Ninguno.
+*/
+void gameplay(EntityManager &em, int &seleccionActual, Entity &jugador)
+{
+    float deltaTime = GetFrameTime();
+    auto entities = em.getEntities();
+
+    // Manejar los inputs del jugador
+    for (auto &entity : entities)
+    {
+        if (entity.type == EntityType::PLAYER)
+        {
             InputsKeyboared(em, entity);
-            break; // Salir del bucle después de encontrar el jugador
+            gestionarMenuPowerUps(seleccionActual, entity, em);
+            break;
         }
+    }
+
+    // Actualizar bombas
+    std::vector<int> entitiesToRemove;
+    for (auto &e : entities)
+    {
+        if (e.type == EntityType::BOMBA)
+        {
+            auto &fisica = em.fisicas.get(e.fisica_key);
+            if (!fisica.isExploding)
+            {
+                fisica.lifetime -= deltaTime;
+                if (fisica.lifetime <= 0.0f)
+                {
+                    fisica.isExploding = true;
+                    fisica.lifetime = fisica.explosionDuration;
+                }
+            }
+            else
+            {
+                // Propagar explosiones
+                for (auto &other : entities)
+                {
+                    if (other.type == EntityType::BOMBA && other.id != e.id)
+                    {
+                        auto &otherFisica = em.fisicas.get(other.fisica_key);
+                        if (!otherFisica.isExploding && tocaBomba(fisica, otherFisica))
+                        {
+                            otherFisica.isExploding = true;
+                            otherFisica.lifetime = otherFisica.explosionDuration;
+                        }
+                    }
+                }
+
+                fisica.lifetime -= deltaTime;
+                if (fisica.lifetime <= 0.0f)
+                {
+                    entitiesToRemove.push_back(e.id);
+                }
+            }
+        }
+    }
+
+    // Eliminar bombas marcadas para eliminación
+    for (int id : entitiesToRemove)
+    {
+        em.eraseEntity(id);
+    }
+
+    // Penalizar al jugador si no se mueve
+    MoveOrDie(em);
+}
+
+/*
+    creaBomba
+    ---------
+    Crea una bomba si el jugador no ha alcanzado el límite máximo de bombas activas.
+    INPUTS:
+        - jugador: Referencia a la entidad del jugador.
+        - em: Referencia al EntityManager.
+    OUTPUTS: Ninguno.
+*/
+void creaBomba(const Entity &jugador, EntityManager &em)
+{
+    auto &fisica = em.fisicas.get(jugador.fisica_key);
+
+    if (fisica.bombsPlaced < fisica.maxBombs)
+    {
+        Entity &bomba = em.createEntity(EntityType::BOMBA);
+
+        const float tileSize = 2.0f;
+
+        float bombaX = round(fisica.x / tileSize) * tileSize;
+        float bombaZ = round(fisica.z / tileSize) * tileSize;
+
+        fisicaComponent fisicaBomba{bombaX, fisica.y, bombaZ};
+        renderComponent renderBomba{1.0f, RED};
+        powerUpComponent powerBloque{};
+
+        fisicaBomba.expRange = fisica.expRange; // Copia el rango del jugador
+        fisicaBomba.ownerId = jugador.id;
+        fisicaBomba.lifetime = 3.0f; // La bomba se auto-destruye en 3 segundos
+
+        em.createEntityComponents(bomba, fisicaBomba, renderBomba, powerBloque);
+
+        fisica.bombsPlaced++;
     }
 }
 
 /*
-    Crea una entidad de tipo bomba
-    INPUTS  -> La entidad que controla el jugador y el Entitimanager
-    OUPUTS  -> NO
-    */
-void creaBomba(const Entity& jugador, EntityManager& em) {
-    auto &fisica = em.fisicas.get(jugador.fisica_key);
+    MoveOrDie
+    ---------
+    Reduce la vida del jugador si no se mueve, o la aumenta si se mueve.
+    INPUTS:
+        - em: Referencia al EntityManager.
+    OUTPUTS: Ninguno.
+*/
+void MoveOrDie(EntityManager &em)
+{
+    em.forEach(EntityType::PLAYER, [&em](const Entity &entidad)
+               {
+        auto &fisica = em.fisicas.get(entidad.fisica_key);
 
-    Entity &bomba = em.createEntity(EntityType::PLAYER);
-    fisicaComponent fisicaBomba{fisica.x, fisica.y, fisica.z}; // Posición inicial
-    renderComponent renderBomba{2.0f, BLACK};           // Tamaño y color
-    em.createEntityComponents(bomba, fisicaBomba, renderBomba);
+        if (fisica.x == fisica.prev_x && fisica.z == fisica.prev_z)
+        {
+            if (fisica.vida > 0.0f)
+            {
+                fisica.vida -= 1.0f;
+            }
+        }
+        else
+        {
+            fisica.vida = std::min(fisica.vida + 1.0f, 200.0f);
+        }
+
+        fisica.prev_x = fisica.x;
+        fisica.prev_z = fisica.z; });
 }
