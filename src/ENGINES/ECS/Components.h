@@ -2,6 +2,7 @@
 #define COMPONENTS_H
 
 #include "raylib.h" // Para usar `Color`
+#include <string>   // Para usar `std::string`
 
 /*------------------ COMPONENTES DE FÍSICA ------------------
  * Este componente se utiliza para representar la posición, velocidad, aceleración,
@@ -99,6 +100,14 @@ enum class PowerUpType
 struct powerUpComponent
 {
     PowerUpType type; // Tipo de power-up
+};
+
+struct soundComponent {
+    std::string eventPath; // Ruta del evento de FMOD (por ejemplo: "event:/Explosion")
+    bool playOnce{false};  // Indica si el sonido debe reproducirse una vez
+    bool looping{false};   // Indica si el sonido debe repetirse en bucle
+    bool isPlaying{false}; // Estado del sonido (si está activo o no)
+    float volume{1.0f};    // Volumen del sonido (0.0f a 1.0f)
 };
 
 #endif // COMPONENTS_H

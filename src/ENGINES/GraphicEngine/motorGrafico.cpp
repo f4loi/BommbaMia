@@ -274,8 +274,10 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em)
             fisicaComponent fisicaBloque{bloqueX, bloqueY, bloqueZ}; // Ajustar posición Y si necesario
             renderComponent renderBloque{2.0f, BROWN};
             powerUpComponent powerBloque{};
+            soundComponent soundBloque{};
 
-            em.createEntityComponents(bloque, fisicaBloque, renderBloque, powerBloque);
+
+            em.createEntityComponents(bloque, fisicaBloque, renderBloque, powerBloque, soundBloque);
         }
         InicioBloques.z = InicioBloques.z + 2.0f;
     }

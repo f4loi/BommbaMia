@@ -40,12 +40,14 @@ INPUTS:
   - powerUp: Componente de Power-Up (powerUpComponent).
 OUTPUTS: Ninguno.
 */
-void EntityManager::createEntityComponents(Entity &entity, const fisicaComponent &fisica, const renderComponent &render, const powerUpComponent &powerUp)
+void EntityManager::createEntityComponents(Entity &entity, const fisicaComponent &fisica, const renderComponent &render, const powerUpComponent &powerUp, const soundComponent &sound)
 {
     // Asocia los componentes con claves únicas generadas por el Slotmap
     entity.fisica_key = fisicas.push_back(fisica);
     entity.render_key = renders.push_back(render);
     entity.powerUp_key = powerUps.push_back(powerUp);
+    entity.sound_key = sounds.push_back(sound);
+
 }
 
 /*
@@ -135,6 +137,11 @@ void EntityManager::eraseEntity(int entityId)
         {
             std::cout << "Borrando componente de power-up de la entidad." << std::endl;
             powerUps.erase(it->powerUp_key);
+        }
+        if (sounds.is_valid(it->sound_key))
+        {
+            std::cout << "Borrando componente de power-up de la entidad." << std::endl;
+            sounds.erase(it->sound_key);
         }
         else
         {

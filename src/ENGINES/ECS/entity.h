@@ -40,6 +40,8 @@ struct Entity
     typename Slotmap<renderComponent, 100>::key_type render_key; // Clave para el componente de renderizado, que define cómo se dibuja la entidad.
 
     typename Slotmap<powerUpComponent, 100>::key_type powerUp_key; // Clave para el componente de power-up, que gestiona ventajas temporales.
+
+    typename Slotmap<soundComponent, 100>::key_type sound_key; // Clave para el componente de power-up, que gestiona ventajas temporales.
 };
 
 #endif // ENTITY_H

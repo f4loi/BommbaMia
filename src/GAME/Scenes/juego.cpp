@@ -11,7 +11,11 @@
     Constructor que inicializa el motor gráfico y configura el estado del juego como activo.
     Utiliza una resolución de 1280x720 con una relación de aspecto 16:9.
 */
-Juego::Juego() : motorRaylib(ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia")), jugando(true) {}
+Juego::Juego() : motorRaylib(ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia")),
+                 jugando(true),
+                 audioSystem(em) // Inicializa el sistema de sonido con EntityManager
+{
+}
 
 /*
     Juego::~Juego
@@ -21,6 +25,7 @@ Juego::Juego() : motorRaylib(ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia")),
 Juego::~Juego()
 {
     motorRaylib.closeMotor();
+    audioSystem.shutdown(); // Liberar recursos del sistema de sonido
 }
 
 /* ===================== MÉTODO DE INICIALIZACIÓN ===================== */
@@ -36,15 +41,16 @@ void Juego::iniciarEntidades()
     Entity &player = em.createEntity(EntityType::PLAYER);
     fisicaComponent fisicaJugador{-12.0f, 0.0f, -10.0f}; // Posición inicial
     renderComponent renderJugador{2.0f, BLUE};           // Tamaño y color
-    powerUpComponent powerBloque{};                     // Componente de power-up vacío
+    powerUpComponent powerBloque{};                      // Componente de power-up vacío
+    soundComponent soundJugador{};                       // Componente de sonido vacío
 
     Entity &npc = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaNpc{12.0f, 0.0f, 10.0f}; // Posición inicial
-    renderComponent renderNpc{2.0f, RED};           // Tamaño y color
+    renderComponent renderNpc{2.0f, RED};          // Tamaño y color
+    soundComponent soundNpc{};                     // Componente de sonido vacío
 
-
-    em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque);
-    em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloque);
+    em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador);
+    em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloque, soundNpc);
 }
 
 /*
@@ -59,7 +65,7 @@ void Juego::iniciarIA()
     grafo.inicializar(); // Crea nodos y conexiones del grafo
 
     // Definición de nodos de inicio y objetivo
-    Nodo *start = grafo.getNodoById(0); // Nodo de inicio (ID: 0)
+    Nodo *start = grafo.getNodoById(0);  // Nodo de inicio (ID: 0)
     Nodo *goal = grafo.getNodoById(112); // Nodo objetivo (ID: 93)
 
     // Heurística simple para A*
@@ -109,8 +115,16 @@ void Juego::iniciarTodo()
     // Inicializar el motor gráfico
     motorRaylib.iniciarMotor();
 
+    audioSystem.init();
+
+    // Cargar el banco de cadenas
+    audioSystem.loadBank("/home/f4loi/Escritorio/ABP/JUEGO/almond_studio_abp24/assets/music/prueba/Build/Desktop/Gameplay.strings.bank");
+
+    // Cargar el banco principal
+    audioSystem.loadBank("/home/f4loi/Escritorio/ABP/JUEGO/almond_studio_abp24/assets/music/prueba/Build/Desktop/Gameplay.bank");
+
     // Dibujar bloques destruibles al inicio
-    //motorRaylib.dibujaBloquesDestruibles(em);
+    // motorRaylib.dibujaBloquesDestruibles(em);
 }
 
 /* ===================== BUCLE PRINCIPAL DEL JUEGO ===================== */
@@ -132,13 +146,14 @@ void Juego::game()
     {
         // Obtiene al jugador y gestiona las mecánicas
         Entity &player = em.getEntityOfType(EntityType::PLAYER);
-        gameplay(em, seleccionActual, player); // Procesa inputs y menú
+        gameplay(em, seleccionActual, player, audioSystem); // Procesa inputs y menú
 
         // Comienza una nueva escena para renderizar
         motorRaylib.empezarEscena();
 
         // Actualiza las físicas de las entidades
         physics.update(em);
+        audioSystem.update();
 
         // Renderiza el contenido en pantalla
         motorRaylib.gameRender(em, seleccionActual);

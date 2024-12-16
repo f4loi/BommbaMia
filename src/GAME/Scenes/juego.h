@@ -1,9 +1,10 @@
 #ifndef JUEGO_H
 #define JUEGO_H
 
-#include "../../ENGINES/ECS/EntityManager.h"         // Gestión de entidades
+#include "../../ENGINES/ECS/EntityManager.h"          // Gestión de entidades
 #include "../../ENGINES/GraphicEngine/motorGrafico.h" // Motor gráfico
-#include "../../ENGINES/FisEngine/fisicas.h"         // Motor de físicas
+#include "../../ENGINES/FisEngine/fisicas.h"          // Motor de físicas
+#include "../../ENGINES/musicEngine/audioManager.h"   // Motor de audio
 
 /*
     Clase: Juego
@@ -89,6 +90,17 @@ private:
         ------------------
         Indica si el juego está activo. Se utiliza para controlar el bucle principal.
     */
+
+    /*
+         Atributo: audioSystem (AudioSystem)
+         ------------------------------------
+         Sistema de sonido que gestiona la reproducción de eventos y el manejo
+         de bancos de sonido a través de FMOD.
+     */
+    AudioSystem audioSystem;
+
+
+    
     bool jugando;
 
     /*

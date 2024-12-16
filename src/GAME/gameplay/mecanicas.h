@@ -2,6 +2,7 @@
 #define MECANICAS_H
 
 #include "../../ENGINES/ECS/EntityManager.h"
+#include "../../ENGINES/musicEngine/audioManager.h"   // Motor de audio
 
 
 
@@ -63,7 +64,7 @@ void creaBomba(const Entity &jugador, EntityManager &em);
         - Entity& jugador: Referencia al jugador.
     OUTPUTS: Ninguno.
 */
-void gameplay(EntityManager &em, int &seleccionActual, Entity &jugador);
+void gameplay(EntityManager &em, int &seleccionActual, Entity &jugador, AudioSystem &audioSystem);
 
 /*
     countActiveBombs

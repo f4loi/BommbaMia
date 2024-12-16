@@ -112,7 +112,7 @@ void move(Vector3 delta, Entity &jugador, EntityManager &em)
         - jugador: Referencia al jugador.
     OUTPUTS: Ninguno.
 */
-void gameplay(EntityManager &em, int &seleccionActual, Entity &jugador)
+void gameplay(EntityManager &em, int &seleccionActual, Entity &jugador, AudioSystem &audioSystem)
 {
     float deltaTime = GetFrameTime();
     auto entities = em.getEntities();
@@ -156,12 +156,15 @@ void gameplay(EntityManager &em, int &seleccionActual, Entity &jugador)
         if (e.type == EntityType::BOMBA)
         {
             auto &fisica = em.fisicas.get(e.fisica_key);
+            auto &sound = em.sounds.get(e.sound_key); // Accede al componente de sonido
             if (!fisica.isExploding)
             {
                 fisica.lifetime -= deltaTime;
                 if (fisica.lifetime <= 0.0f)
                 {
                     fisica.isExploding = true;
+                    // Reproducir sonido de explosión
+                    audioSystem.playEvent(sound.eventPath);
                     fisica.lifetime = fisica.explosionDuration;
                 }
             }
@@ -184,6 +187,7 @@ void gameplay(EntityManager &em, int &seleccionActual, Entity &jugador)
                 fisica.lifetime -= deltaTime;
                 if (fisica.lifetime <= 0.0f)
                 {
+
                     entitiesToRemove.push_back(e.id);
                 }
             }
@@ -225,12 +229,20 @@ void creaBomba(const Entity &jugador, EntityManager &em)
         fisicaComponent fisicaBomba{bombaX, fisica.y, bombaZ};
         renderComponent renderBomba{1.0f, RED};
         powerUpComponent powerBloque{};
+        soundComponent soundBomba{
+            "event:/Gameplay/Explosion", // Ruta del evento
+            false,                       // No reproducir inmediatamente
+            false,                       // No en bucle
+            false,                       // No está reproduciendo todavía
+            1.0f                         // Volumen predeterminado
+        };
 
         fisicaBomba.expRange = fisica.expRange; // Copia el rango del jugador
         fisicaBomba.ownerId = jugador.id;
         fisicaBomba.lifetime = 3.0f; // La bomba se auto-destruye en 3 segundos
+        
 
-        em.createEntityComponents(bomba, fisicaBomba, renderBomba, powerBloque);
+        em.createEntityComponents(bomba, fisicaBomba, renderBomba, powerBloque, soundBomba);
 
         fisica.bombsPlaced++;
     }
