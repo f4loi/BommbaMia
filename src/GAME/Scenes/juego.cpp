@@ -38,7 +38,13 @@ void Juego::iniciarEntidades()
     renderComponent renderJugador{2.0f, BLUE};           // Tamaño y color
     powerUpComponent powerBloque{};                     // Componente de power-up vacío
 
+    Entity &npc = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaNpc{12.0f, 0.0f, 10.0f}; // Posición inicial
+    renderComponent renderNpc{2.0f, RED};           // Tamaño y color
+
+
     em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque);
+    em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloque);
 }
 
 /*
@@ -54,7 +60,7 @@ void Juego::iniciarIA()
 
     // Definición de nodos de inicio y objetivo
     Nodo *start = grafo.getNodoById(0); // Nodo de inicio (ID: 0)
-    Nodo *goal = grafo.getNodoById(93); // Nodo objetivo (ID: 93)
+    Nodo *goal = grafo.getNodoById(112); // Nodo objetivo (ID: 93)
 
     // Heurística simple para A*
     class SimpleHeuristic : public Heuristics
@@ -104,7 +110,7 @@ void Juego::iniciarTodo()
     motorRaylib.iniciarMotor();
 
     // Dibujar bloques destruibles al inicio
-    motorRaylib.dibujaBloquesDestruibles(em);
+    //motorRaylib.dibujaBloquesDestruibles(em);
 }
 
 /* ===================== BUCLE PRINCIPAL DEL JUEGO ===================== */

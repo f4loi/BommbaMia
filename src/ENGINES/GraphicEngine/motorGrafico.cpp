@@ -155,6 +155,11 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
         DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
         DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, BLACK);
     }
+    else if (e.type == EntityType::NPC)
+    {
+        DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
+        DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, RED);
+    }
 }
 /*
         Pinta el mapa. Crea un vector de posiciones (position) y lo llena con la posicion del primera cubo de cada
@@ -381,6 +386,9 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual)
     em.forEach(EntityType::DESTRUIBLE, [this, &em](const Entity &e)
                { this->dibujaEntidad(em, e); });
 
+    em.forEach(EntityType::NPC, [this, &em](const Entity &e)
+               { this->dibujaEntidad(em, e); });
+
     AcabarModo3D();
 
     manejarTiempoJuego();
@@ -550,9 +558,8 @@ void ElMotorRaylib::DibujarLinea3D(Vector3 startPos, Vector3 endPos, Color color
     */
 void ElMotorRaylib::DibujarRectangulo(int posX, int posY, int width, int height, Color color)
 {
-    DrawRectangle(posX, posY , width, height, color);
+    DrawRectangle(posX, posY, width, height, color);
 }
-
 
 /*
     Empieza el modo 3d para poder pintar con la funcion de raylib
@@ -597,10 +604,10 @@ void ElMotorRaylib::dibujarCuadricula(float tileSize, int gridWidth, int gridHei
 void ElMotorRaylib::dibujaDebugInfo(EntityManager &em)
 {
     int screenWidth = GetAnchuraPantalla(); // Obtener el ancho de la ventana
-    int posX = screenWidth - 300;       // Posicionar el debug a la derecha
-    int offsetY = 20;                   // Desplazamiento vertical inicial
-    int lineHeight = 25;                // Altura entre líneas
-    int fontSize = 20;                  // Tamaño de la fuente
+    int posX = screenWidth - 300;           // Posicionar el debug a la derecha
+    int offsetY = 20;                       // Desplazamiento vertical inicial
+    int lineHeight = 25;                    // Altura entre líneas
+    int fontSize = 20;                      // Tamaño de la fuente
 
     // Dibujar información general del juego
     DibujarTextos("=== Debug Info ===", posX, offsetY, fontSize, BLACK);
@@ -668,12 +675,12 @@ void ElMotorRaylib::dibujaDebugInfo(EntityManager &em)
 
 void ElMotorRaylib::dibujaMenuPowerUps(int seleccionActual)
 {
-    int posX = 20;                      // Posición X del menú
+    int posX = 20;                        // Posición X del menú
     int posY = GetAlturaPantalla() - 400; // Posición Y del menú (parte inferior)
-    int ancho = 200;                    // Ancho del menú
-    int altoElemento = 40;              // Altura de cada elemento
-    int espaciado = 10;                 // Espaciado entre elementos
-    int fontSize = 20;                  // Tamaño de la fuente
+    int ancho = 200;                      // Ancho del menú
+    int altoElemento = 40;                // Altura de cada elemento
+    int espaciado = 10;                   // Espaciado entre elementos
+    int fontSize = 20;                    // Tamaño de la fuente
 
     // Lista de nombres de power-ups
     std::vector<std::string> powerUps = {
@@ -697,20 +704,21 @@ void ElMotorRaylib::dibujaMenuPowerUps(int seleccionActual)
     }
 }
 
-
 /*
     Devuelve la altura de la pantalla
     INPUTS  -> NO
     OUPUTS  -> int
     */
-int ElMotorRaylib::GetAlturaPantalla(){
+int ElMotorRaylib::GetAlturaPantalla()
+{
     return height_;
-    }
+}
 /*
     Devuelve la anchura de la pantalla
     INPUTS  -> NO
     OUPUTS  -> int
     */
-int ElMotorRaylib::GetAnchuraPantalla(){
+int ElMotorRaylib::GetAnchuraPantalla()
+{
     return width_;
-    }
+}

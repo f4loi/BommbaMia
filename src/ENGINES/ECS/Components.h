@@ -5,7 +5,7 @@
 
 /*------------------ COMPONENTES DE FÍSICA ------------------
  * Este componente se utiliza para representar la posición, velocidad, aceleración,
- * y otros aspectos físicos de una entidad. También incluye información sobre bombas 
+ * y otros aspectos físicos de una entidad. También incluye información sobre bombas
  * y colisiones.
  */
 
@@ -19,25 +19,25 @@ struct fisicaComponent
 {
     // Posición actual en el espacio tridimensional
     float x{}, y{}, z{};
-  
+
     // Posición anterior, útil para detectar cambios o aplicar lógica de movimiento
     float prev_x{}, prev_y{}, prev_z{};
-    
+
     // Velocidad en los ejes X, Y y Z
     float vx{0.0f}, vy{}, vz{0.0f};
-    
+
     // Aceleración en los ejes X y Z (Y suele ser constante o controlada por gravedad)
     float ax{0.0f}, az{0.0f};
-    
+
     // Velocidad máxima permitida
     float maxSpeed{0.2f};
-    
+
     // Tiempo de retraso entre ciertas acciones, como colocar bombas
     float delay{0.5f};
-    
+
     // Vida de la entidad (puede decrecer con daño o tiempo)
     float vida{200};
-    
+
     // Tamaño del objeto en el espacio tridimensional
     Vector3 size{2.0f, 2.0f, 2.0f};
 
@@ -47,7 +47,7 @@ struct fisicaComponent
     // Método para actualizar la caja delimitadora según la posición y tamaño de la entidad
     void updateBoundingBox()
     {
-        float reduccion = 0.95f; // Escala para reducir el tamaño de la caja respecto a la entidad
+        float reduccion = 0.90f; // Escala para reducir el tamaño de la caja respecto a la entidad
         boundingBox.min = {x - (size.x * reduccion) / 2.0f,
                            y - (size.y * reduccion) / 2.0f,
                            z - (size.z * reduccion) / 2.0f};
@@ -68,7 +68,7 @@ struct fisicaComponent
 };
 
 /*------------------ COMPONENTES DE RENDERIZADO ------------------
- * Este componente se utiliza para renderizar las entidades en pantalla. 
+ * Este componente se utiliza para renderizar las entidades en pantalla.
  * Define cómo se ven las entidades en términos de tamaño y color.
  */
 
@@ -79,8 +79,8 @@ struct renderComponent
 };
 
 /* ------------------ COMPONENTES DE POWER-UPS ------------------
- * Este componente representa un power-up, que son objetos que el jugador 
- * puede recoger para obtener ventajas como aumentar el rango de explosión 
+ * Este componente representa un power-up, que son objetos que el jugador
+ * puede recoger para obtener ventajas como aumentar el rango de explosión
  * o incrementar la velocidad.
  */
 
@@ -99,7 +99,6 @@ enum class PowerUpType
 struct powerUpComponent
 {
     PowerUpType type; // Tipo de power-up
-    float duration;   // Duración del efecto del power-up en segundos
 };
 
 #endif // COMPONENTS_H
