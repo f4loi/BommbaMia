@@ -7,6 +7,8 @@
 #include "../ECS/EntityManager.h"
 #include <chrono>
 
+bool npcMovementEnabled = true; // Movimiento activado por defecto
+
 /*
     InputsKeyboared
     ----------------
@@ -123,6 +125,27 @@ void gameplay(EntityManager &em, int &seleccionActual, Entity &jugador)
             InputsKeyboared(em, entity);
             gestionarMenuPowerUps(seleccionActual, entity, em);
             break;
+        }
+    }
+
+    // Alternar el movimiento del NPC con la tecla P
+    if (IsKeyPressed(KEY_P))
+    {
+        npcMovementEnabled = !npcMovementEnabled; // Cambiar estado de movimiento del NPC
+        std::cout << "Movimiento de NPC: " << (npcMovementEnabled ? "Activado" : "Desactivado") << std::endl;
+    }
+
+    // Mover NPCs si el movimiento está habilitado
+    if (npcMovementEnabled)
+    {
+        for (auto &entity : entities)
+        {
+            if (entity.type == EntityType::NPC)
+            {
+                // Seleccionar un objetivo (puede ser el jugador u otra lógica)
+                Vector3 direccion = calcularMovimientoNPC(entity, jugador, em);
+                moverNPC(entity, direccion, em);
+            }
         }
     }
 
@@ -353,4 +376,45 @@ void gestionarMenuPowerUps(int &seleccionActual, Entity &jugador, EntityManager 
     {
         aplicarPowerUp(jugador, powerUps[seleccionActual], em);
     }
+}
+
+Vector3 calcularMovimientoNPC(const Entity &npc, const Entity &objetivo, EntityManager &em)
+{
+    // Obtiene el componente físico del NPC y del objetivo
+    auto &fisicaNPC = em.fisicas.get(npc.fisica_key);
+    auto &fisicaObjetivo = em.fisicas.get(objetivo.fisica_key);
+
+    // Calcula las diferencias en posición
+    float dx = fisicaObjetivo.x - fisicaNPC.x;
+    float dz = fisicaObjetivo.z - fisicaNPC.z;
+
+    // Normaliza la dirección para mantener una velocidad constante
+    float magnitud = std::sqrt(dx * dx + dz * dz);
+    if (magnitud > 0.0f)
+    {
+        dx /= magnitud;
+        dz /= magnitud;
+    }
+
+    // Aplica la aceleración máxima del NPC
+    float ax = dx * fisicaNPC.maxSpeed;
+    float az = dz * fisicaNPC.maxSpeed;
+
+    return {ax, 0.0f, az};
+}
+
+void moverNPC(Entity &npc, Vector3 direccion, EntityManager &em)
+{
+    auto &fisica = em.fisicas.get(npc.fisica_key);
+
+    // Actualiza la aceleración y la velocidad del NPC
+    fisica.ax = direccion.x;
+    fisica.az = direccion.z;
+
+    fisica.vx = std::clamp(fisica.vx + fisica.ax, -fisica.maxSpeed, fisica.maxSpeed);
+    fisica.vz = std::clamp(fisica.vz + fisica.az, -fisica.maxSpeed, fisica.maxSpeed);
+
+    // Aplica el movimiento al NPC
+    fisica.x += fisica.vx;
+    fisica.z += fisica.vz;
 }

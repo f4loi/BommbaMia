@@ -3,6 +3,10 @@
 
 #include "../../ENGINES/ECS/EntityManager.h"
 
+
+
+extern bool npcMovementEnabled;
+
 /*
     InputsKeyboared
     ----------------
@@ -119,5 +123,8 @@ void aplicarPowerUp(Entity &jugador, PowerUpType tipo, EntityManager &em);
     OUTPUTS: Ninguno.
 */
 void gestionarMenuPowerUps(int &seleccionActual, Entity &jugador, EntityManager &em);
+
+Vector3 calcularMovimientoNPC(const Entity &npc, const Entity &objetivo, EntityManager &em);
+void moverNPC(Entity &npc, Vector3 direccion, EntityManager &em);
 
 #endif // MECANICAS_H
