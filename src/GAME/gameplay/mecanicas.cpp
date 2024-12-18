@@ -9,6 +9,138 @@
 
 bool npcMovementEnabled = true; // Movimiento activado por defecto
 
+/*===============METODOS PARA GAMEPLAY===================*/
+void manejarInputsJugador(EntityManager &em, int &seleccionActual, Entity &jugador)
+{
+    auto entities = em.getEntities();
+    for (auto &entity : entities)
+    {
+        if (entity.type == EntityType::PLAYER)
+        {
+            InputsKeyboared(em, entity);
+            gestionarMenuPowerUps(seleccionActual, entity, em);
+            break;
+        }
+    }
+}
+
+void alternarMovimientoNPC(bool &npcMovementEnabled)
+{
+    if (IsKeyPressed(KEY_P))
+    {
+        npcMovementEnabled = !npcMovementEnabled;
+    }
+}
+
+void moverNPCs(EntityManager &em, bool npcMovementEnabled, Entity &jugador)
+{
+    if (npcMovementEnabled)
+    {
+        auto entities = em.getEntities();
+        for (auto &entity : entities)
+        {
+            if (entity.type == EntityType::NPC)
+            {
+                Vector3 direccion = calcularMovimientoNPC(entity, jugador, em);
+                moverNPC(entity, direccion, em);
+            }
+        }
+    }
+}
+
+void actualizarBombas(EntityManager &em, AudioSystem &audioSystem, float deltaTime, std::vector<int> &entitiesToRemove)
+{
+    auto entities = em.getEntities();
+    for (auto &e : entities)
+    {
+        if (e.type == EntityType::BOMBA)
+        {
+            auto &fisica = em.fisicas.get(e.fisica_key);
+            auto &sound = em.sounds.get(e.sound_key);
+            auto pos = em.getTilePosition({fisica.x, fisica.y, fisica.z});
+            std::cout << "posicion de la bomba: " << pos.x << " " << pos.y << std::endl;
+
+            if (!fisica.isExploding)
+            {
+                fisica.lifetime -= deltaTime;
+                if (fisica.lifetime <= 0.0f)
+                {
+                    fisica.isExploding = true;
+                    audioSystem.playEvent(sound.eventPath);
+                    fisica.lifetime = fisica.explosionDuration;
+                }
+            }
+            else
+            {
+                propagarExplosiones(em, e);
+                fisica.lifetime -= deltaTime;
+                if (fisica.lifetime <= 0.0f)
+                {
+                    entitiesToRemove.push_back(e.id);
+                }
+            }
+        }
+    }
+}
+
+void eliminarEntidades(EntityManager &em, const std::vector<int> &entitiesToRemove)
+{
+    for (int id : entitiesToRemove)
+    {
+        em.eraseEntity(id);
+    }
+}
+
+void propagarExplosiones(EntityManager &em, const Entity &e)
+{
+    // Obtén el componente físico de la bomba que está explotando
+    auto &fisica = em.fisicas.get(e.fisica_key);
+
+    // Recorre todas las entidades
+    auto entities = em.getEntities();
+    for (auto &other : entities)
+    {
+        // Verifica si es otra bomba y no es la misma que está explotando
+        if (other.type == EntityType::BOMBA && other.id != e.id)
+        {
+            auto &otherFisica = em.fisicas.get(other.fisica_key); // Obtén la física de la otra bomba
+            if (!otherFisica.isExploding && tocaBomba(fisica, otherFisica))
+            {
+                // Marca la otra bomba como explotando
+                otherFisica.isExploding = true;
+                otherFisica.lifetime = otherFisica.explosionDuration;
+            }
+        }
+    }
+}
+
+/*
+    gameplay
+    ---------
+    Ejecuta todas las funciones relacionadas con el gameplay, incluyendo entrada del jugador,
+    actualización de bombas y gestión del menú de power-ups.
+    INPUTS:
+        - em: Referencia al EntityManager.
+        - seleccionActual: Índice del elemento seleccionado en el menú de power-ups.
+        - jugador: Referencia al jugador.
+    OUTPUTS: Ninguno.
+*/
+void gameplay(EntityManager &em, int &seleccionActual, Entity &jugador, AudioSystem &audioSystem)
+{
+    float deltaTime = GetFrameTime();
+    static bool npcMovementEnabled = true; // Inicializar si es necesario
+    std::vector<int> entitiesToRemove;
+
+    manejarInputsJugador(em, seleccionActual, jugador);
+    alternarMovimientoNPC(npcMovementEnabled);
+    moverNPCs(em, npcMovementEnabled, jugador);
+    actualizarBombas(em, audioSystem, deltaTime, entitiesToRemove);
+    eliminarEntidades(em, entitiesToRemove);
+    MoveOrDie(em);
+}
+
+/*======================================================================================================*/
+
 /*
     InputsKeyboared
     ----------------
@@ -102,110 +234,6 @@ void move(Vector3 delta, Entity &jugador, EntityManager &em)
 }
 
 /*
-    gameplay
-    ---------
-    Ejecuta todas las funciones relacionadas con el gameplay, incluyendo entrada del jugador,
-    actualización de bombas y gestión del menú de power-ups.
-    INPUTS:
-        - em: Referencia al EntityManager.
-        - seleccionActual: Índice del elemento seleccionado en el menú de power-ups.
-        - jugador: Referencia al jugador.
-    OUTPUTS: Ninguno.
-*/
-void gameplay(EntityManager &em, int &seleccionActual, Entity &jugador, AudioSystem &audioSystem)
-{
-    float deltaTime = GetFrameTime();
-    auto entities = em.getEntities();
-
-    // Manejar los inputs del jugador
-    for (auto &entity : entities)
-    {
-        if (entity.type == EntityType::PLAYER)
-        {
-            InputsKeyboared(em, entity);
-            gestionarMenuPowerUps(seleccionActual, entity, em);
-            break;
-        }
-    }
-
-    // Alternar el movimiento del NPC con la tecla P
-    if (IsKeyPressed(KEY_P))
-    {
-        npcMovementEnabled = !npcMovementEnabled; // Cambiar estado de movimiento del NPC
-    }
-
-    // Mover NPCs si el movimiento está habilitado
-    if (npcMovementEnabled)
-    {
-        for (auto &entity : entities)
-        {
-            if (entity.type == EntityType::NPC)
-            {
-                // Seleccionar un objetivo (puede ser el jugador u otra lógica)
-                Vector3 direccion = calcularMovimientoNPC(entity, jugador, em);
-                moverNPC(entity, direccion, em);
-            }
-        }
-    }
-
-    // Actualizar bombas
-    std::vector<int> entitiesToRemove;
-    for (auto &e : entities)
-    {
-        if (e.type == EntityType::BOMBA)
-        {
-            auto &fisica = em.fisicas.get(e.fisica_key);
-            auto &sound = em.sounds.get(e.sound_key); // Accede al componente de sonido
-            auto pos=em.getTilePosition({fisica.x,fisica.y,fisica.z});
-            std::cout<<"posicion de la bomba: "<<pos.x<<" "<<pos.y<<std::endl;
-            if (!fisica.isExploding)
-            {
-                fisica.lifetime -= deltaTime;
-                if (fisica.lifetime <= 0.0f)
-                {
-                    fisica.isExploding = true;
-                    // Reproducir sonido de explosión
-                    audioSystem.playEvent(sound.eventPath);
-                    fisica.lifetime = fisica.explosionDuration;
-                }
-            }
-            else
-            {
-                // Propagar explosiones
-                for (auto &other : entities)
-                {
-                    if (other.type == EntityType::BOMBA && other.id != e.id)
-                    {
-                        auto &otherFisica = em.fisicas.get(other.fisica_key);
-                        if (!otherFisica.isExploding && tocaBomba(fisica, otherFisica))
-                        {
-                            otherFisica.isExploding = true;
-                            otherFisica.lifetime = otherFisica.explosionDuration;
-                        }
-                    }
-                }
-
-                fisica.lifetime -= deltaTime;
-                if (fisica.lifetime <= 0.0f)
-                {
-
-                    entitiesToRemove.push_back(e.id);
-                }
-            }
-        }
-    }
-
-    // Eliminar bombas marcadas para eliminación
-    for (int id : entitiesToRemove)
-    {
-        em.eraseEntity(id);
-    }
-
-    // Penalizar al jugador si no se mueve
-    MoveOrDie(em);
-}
-
-/*
     creaBomba
     ---------
     Crea una bomba si el jugador no ha alcanzado el límite máximo de bombas activas.
@@ -241,7 +269,6 @@ void creaBomba(const Entity &jugador, EntityManager &em)
         fisicaBomba.expRange = fisica.expRange; // Copia el rango del jugador
         fisicaBomba.ownerId = jugador.id;
         fisicaBomba.lifetime = 3.0f; // La bomba se auto-destruye en 3 segundos
-        
 
         em.createEntityComponents(bomba, fisicaBomba, renderBomba, powerBloque, soundBomba);
 
@@ -414,9 +441,6 @@ Vector3 calcularMovimientoNPC(const Entity &npc, const Entity &objetivo, EntityM
     float az = dz * fisicaNPC.maxSpeed;
 
     return {ax, 0.0f, az};
-
-
-
 }
 
 void moverNPC(Entity &npc, Vector3 direccion, EntityManager &em)

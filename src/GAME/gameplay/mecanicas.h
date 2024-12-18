@@ -2,9 +2,7 @@
 #define MECANICAS_H
 
 #include "../../ENGINES/ECS/EntityManager.h"
-#include "../../ENGINES/musicEngine/audioManager.h"   // Motor de audio
-
-
+#include "../../ENGINES/musicEngine/audioManager.h" // Motor de audio
 
 extern bool npcMovementEnabled;
 
@@ -18,6 +16,103 @@ extern bool npcMovementEnabled;
     OUTPUTS: Ninguno.
 */
 void InputsKeyboared(EntityManager &em, Entity &jugador);
+
+/*
+    manejarInputsJugador
+    ---------------------
+    Maneja los inputs específicos del jugador y las acciones relacionadas, como la gestión
+    del menú de power-ups.
+    INPUTS:
+        - EntityManager& em: Referencia al gestor de entidades.
+        - int& seleccionActual: Índice del elemento seleccionado en el menú de power-ups.
+        - Entity& jugador: Referencia al jugador.
+    OUTPUTS: Ninguno.
+*/
+void manejarInputsJugador(EntityManager &em, int &seleccionActual, Entity &jugador);
+
+/*
+    alternarMovimientoNPC
+    ----------------------
+    Alterna el estado de movimiento de los NPCs con la tecla P.
+    INPUTS:
+        - bool& npcMovementEnabled: Referencia al estado de movimiento de los NPCs.
+    OUTPUTS: Ninguno.
+*/
+void alternarMovimientoNPC(bool &npcMovementEnabled);
+
+/*
+    moverNPCs
+    ---------
+    Mueve los NPCs habilitados hacia un objetivo específico.
+    INPUTS:
+        - EntityManager& em: Referencia al gestor de entidades.
+        - bool npcMovementEnabled: Estado del movimiento de los NPCs.
+        - Entity& jugador: Referencia al jugador como objetivo.
+    OUTPUTS: Ninguno.
+*/
+void moverNPCs(EntityManager &em, bool npcMovementEnabled, Entity &jugador);
+
+/*
+    actualizarBombas
+    -----------------
+    Actualiza el estado de las bombas, incluyendo la propagación de explosiones.
+    INPUTS:
+        - EntityManager& em: Referencia al gestor de entidades.
+        - AudioSystem& audioSystem: Sistema de audio para reproducir sonidos.
+        - float deltaTime: Tiempo transcurrido desde el último frame.
+        - std::vector<int>& entitiesToRemove: Lista de IDs de entidades a eliminar.
+    OUTPUTS: Ninguno.
+*/
+void actualizarBombas(EntityManager &em, AudioSystem &audioSystem, float deltaTime, std::vector<int> &entitiesToRemove);
+
+/*
+    eliminarEntidades
+    ------------------
+    Elimina entidades del EntityManager basándose en una lista de IDs.
+    INPUTS:
+        - EntityManager& em: Referencia al gestor de entidades.
+        - const std::vector<int>& entitiesToRemove: Lista de IDs de entidades a eliminar.
+    OUTPUTS: Ninguno.
+*/
+void eliminarEntidades(EntityManager &em, const std::vector<int> &entitiesToRemove);
+
+/*
+    propagarExplosiones
+    --------------------
+    Propaga las explosiones de una bomba a otras bombas cercanas.
+    INPUTS:
+        - EntityManager& em: Referencia al gestor de entidades.
+        - const Entity& e: Referencia a la entidad de la bomba en explosión.
+        - FisicaComponent& fisica: Componente físico de la bomba en explosión.
+    OUTPUTS: Ninguno.
+*/
+void propagarExplosiones(EntityManager &em, const Entity &e);
+
+
+/*
+    calcularMovimientoNPC
+    ----------------------
+    Calcula el vector de movimiento para un NPC hacia un objetivo.
+    INPUTS:
+        - const Entity& npc: Referencia al NPC.
+        - const Entity& objetivo: Referencia al objetivo.
+        - EntityManager& em: Referencia al gestor de entidades.
+    OUTPUTS:
+        - Vector3: Vector de dirección calculado.
+*/
+Vector3 calcularMovimientoNPC(const Entity &npc, const Entity &objetivo, EntityManager &em);
+
+/*
+    moverNPC
+    --------
+    Mueve un NPC basado en un vector de dirección.
+    INPUTS:
+        - Entity& npc: Referencia al NPC.
+        - Vector3 direccion: Vector de movimiento.
+        - EntityManager& em: Referencia al gestor de entidades.
+    OUTPUTS: Ninguno.
+*/
+void moverNPC(Entity &npc, Vector3 direccion, EntityManager &em);
 
 /*
     ControlDeAcceleraccion
@@ -62,6 +157,7 @@ void creaBomba(const Entity &jugador, EntityManager &em);
         - EntityManager& em: Referencia al gestor de entidades.
         - int& seleccionActual: Índice del elemento seleccionado en el menú de power-ups.
         - Entity& jugador: Referencia al jugador.
+        - AudioSystem& audioSystem: Sistema de audio.
     OUTPUTS: Ninguno.
 */
 void gameplay(EntityManager &em, int &seleccionActual, Entity &jugador, AudioSystem &audioSystem);
@@ -124,8 +220,5 @@ void aplicarPowerUp(Entity &jugador, PowerUpType tipo, EntityManager &em);
     OUTPUTS: Ninguno.
 */
 void gestionarMenuPowerUps(int &seleccionActual, Entity &jugador, EntityManager &em);
-
-Vector3 calcularMovimientoNPC(const Entity &npc, const Entity &objetivo, EntityManager &em);
-void moverNPC(Entity &npc, Vector3 direccion, EntityManager &em);
 
 #endif // MECANICAS_H
