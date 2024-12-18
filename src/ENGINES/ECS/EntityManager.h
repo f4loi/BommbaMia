@@ -2,10 +2,10 @@
 #define ENTITYMANAGER_H
 
 #include <vector>
-#include "Components.h"    // Incluye las definiciones de componentes
-#include "entity.h"        // Incluye la definición de entidades
-#include "slotmap.hpp"     // Incluye la estructura de Slotmap para gestionar componentes
-#include <functional>      // Permite usar std::function para aplicar funciones a entidades
+#include "Components.h" // Incluye las definiciones de componentes
+#include "entity.h"     // Incluye la definición de entidades
+#include "slotmap.hpp"  // Incluye la estructura de Slotmap para gestionar componentes
+#include <functional>   // Permite usar std::function para aplicar funciones a entidades
 
 /*
  * Clase EntityManager
@@ -83,7 +83,7 @@ public:
      *   - func: Función (std::function<void(Entity&)>) a aplicar a cada entidad del tipo especificado.
      * OUTPUTS: Ninguno.
      */
-    void forEach(EntityType tipo, std::function<void(Entity&)> func);
+    void forEach(EntityType tipo, std::function<void(Entity &)> func);
     /*
      * Método: getEntityOfType
      * ------------------------
@@ -94,7 +94,7 @@ public:
      *   - Referencia a la entidad encontrada.
      * EXCEPCIÓN: Lanza std::runtime_error si no se encuentra ninguna entidad del tipo especificado.
      */
-    Entity& getEntityOfType(EntityType tipo);
+    Entity &getEntityOfType(EntityType tipo);
     std::vector<Entity> getEntitiesByType(EntityType tipo);
     /*
      * Método: getEntity
@@ -106,7 +106,7 @@ public:
      *   - Referencia a la entidad encontrada.
      * EXCEPCIÓN: Lanza std::runtime_error si no se encuentra ninguna entidad con el ID especificado.
      */
-    Entity& getEntity(int entityId);
+    Entity &getEntity(int entityId);
     /*
      * Slotmaps para la gestión de componentes
      * ----------------------------------------
@@ -116,9 +116,12 @@ public:
      *   - Componentes de renderizado (`renders`): Definen la apariencia de las entidades.
      *   - Componentes de power-ups (`powerUps`): Representan ventajas recolectables.
      */
-    Slotmap<fisicaComponent, 100> fisicas;        // Gestor de componentes físicos
-    Slotmap<renderComponent, 100> renders;       // Gestor de componentes de renderizado
-    Slotmap<powerUpComponent, 100> powerUps;     // Gestor de componentes de power-ups
+
+    Vector2 getTilePosition(Vector3 position);
+
+    Slotmap<fisicaComponent, 100> fisicas;   // Gestor de componentes físicos
+    Slotmap<renderComponent, 100> renders;   // Gestor de componentes de renderizado
+    Slotmap<powerUpComponent, 100> powerUps; // Gestor de componentes de power-ups
     Slotmap<soundComponent, 100> sounds;     // Gestor de componentes de power-ups
 
 private:
@@ -128,6 +131,8 @@ private:
      * Almacena todas las entidades activas en el juego.
      */
     std::vector<Entity> entities_;
+
+    int TILE_SIZE = 2.0f;
 
     /*
      * ID único para cada entidad

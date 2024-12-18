@@ -2,6 +2,7 @@
 #include "raylib.h"
 #include <algorithm>
 #include <iostream>
+#include <cmath>
 
 /*
 EntityManager::EntityManager
@@ -262,4 +263,13 @@ Entity &EntityManager::getEntity(int entityId)
     {
         throw std::runtime_error("Entity with specified ID not found!"); // Lanza una excepción si no se encuentra
     }
+}
+
+
+Vector2 EntityManager::getTilePosition(Vector3 position)
+{
+    Vector2 tilePos;
+    tilePos.x = std::round(position.x / TILE_SIZE);
+    tilePos.y = std::round(position.z / TILE_SIZE);
+    return tilePos;
 }

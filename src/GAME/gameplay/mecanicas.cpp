@@ -132,7 +132,6 @@ void gameplay(EntityManager &em, int &seleccionActual, Entity &jugador, AudioSys
     if (IsKeyPressed(KEY_P))
     {
         npcMovementEnabled = !npcMovementEnabled; // Cambiar estado de movimiento del NPC
-        std::cout << "Movimiento de NPC: " << (npcMovementEnabled ? "Activado" : "Desactivado") << std::endl;
     }
 
     // Mover NPCs si el movimiento está habilitado
@@ -157,6 +156,8 @@ void gameplay(EntityManager &em, int &seleccionActual, Entity &jugador, AudioSys
         {
             auto &fisica = em.fisicas.get(e.fisica_key);
             auto &sound = em.sounds.get(e.sound_key); // Accede al componente de sonido
+            auto pos=em.getTilePosition({fisica.x,fisica.y,fisica.z});
+            std::cout<<"posicion de la bomba: "<<pos.x<<" "<<pos.y<<std::endl;
             if (!fisica.isExploding)
             {
                 fisica.lifetime -= deltaTime;
@@ -413,6 +414,9 @@ Vector3 calcularMovimientoNPC(const Entity &npc, const Entity &objetivo, EntityM
     float az = dz * fisicaNPC.maxSpeed;
 
     return {ax, 0.0f, az};
+
+
+
 }
 
 void moverNPC(Entity &npc, Vector3 direccion, EntityManager &em)
