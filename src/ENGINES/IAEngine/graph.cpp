@@ -22,7 +22,7 @@ double Conexion::getCoste() const {
 //________________________________________//
 
 //=============Clase Nodo=============//
-Nodo::Nodo(int identificador) : id(identificador) {}
+Nodo::Nodo(int id, int posX, int posY) : id(id), posX(posX), posY(posY) {}
 
 Nodo::~Nodo() {
     for (auto conn : conexiones) {
@@ -34,11 +34,24 @@ int Nodo::getId() const {
     return id;
 }
 
+int Nodo::getPosX() const {
+    return posX;
+}
+
+int Nodo::getPosY() const {
+    return posY;
+}
+
+// void Nodo::addConexion(Nodo* toNode, double cost) {
+//     conexiones.push_back(new Conexion(this, toNode, cost));
+// }
+
 const std::vector<Conexion*>& Nodo::getConexiones() const {
     return conexiones;
 }
 
 void Nodo::addConexion(Nodo* toNodo, double coste) {
+
     auto it = std::find_if(conexiones.begin(), conexiones.end(),
         [toNodo](Conexion* conn) {
             return conn->getTo() == toNodo;
@@ -66,7 +79,8 @@ std::vector<Conexion*> Grafo::getConexiones(Nodo* fromNodo) const {
     return fromNodo->getConexiones();
 }
 
-Nodo* Grafo::crearNodo(int id) {
+Nodo* Grafo::crearNodo(int id, int posX, int posY) {
+    // std::cout<<"Crear NODO\n";
     // Verificar si un nodo con el mismo ID ya existe
     auto it = std::find_if(nodos.begin(), nodos.end(),
         [id](Nodo* nodo) {
@@ -77,7 +91,8 @@ Nodo* Grafo::crearNodo(int id) {
         throw std::runtime_error("Un nodo con este ID ya existe.");
     }
 
-    Nodo* nodo = new Nodo(id);
+    // Crear el nodo con id, posX y posY
+    Nodo* nodo = new Nodo(id, posX, posY);
     nodos.push_back(nodo);
     return nodo;
 }
@@ -92,58 +107,76 @@ Nodo* Grafo::getNodoById(int id) const {
     return nullptr;
 }
 
+Nodo* Grafo::getNodoByPos(int getX, int getY) const {
+    for (auto nodo : nodos) {
+        if ( nodo->getPosX() == getX ) {
+            if ( nodo->getPosY() == getY ) {
+                return nodo;
+            }
+        }
+    }
+    return nullptr;
+}
+
 void Grafo::inicializar() {
     std::vector<std::vector<int>> mapaMatriz = {
-        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
-        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
-        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
-        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
-        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
-        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
-        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
     };
 
-    std::vector<std::vector<Nodo*>> matrizNodos(13, std::vector<Nodo*>(11, nullptr));
+    int fil = mapaMatriz.size();
+    int col = mapaMatriz[0].size();
+    
+    std::vector<std::vector<Nodo*>> matrizNodos(fil, std::vector<Nodo*>(col, nullptr));
     int contadorNodo = 0;
-
-    for (int i = 0; i < 13; ++i) {
-        for (int j = 0; j < 11; ++j) {
+    
+    for (int i = 0; i < fil; ++i) {
+        for (int j = 0; j < col; ++j) {
             if (mapaMatriz[i][j] == 1) {
-                matrizNodos[i][j] = crearNodo(contadorNodo);
+                matrizNodos[i][j] = crearNodo(contadorNodo, i, j);
                 contadorNodo++;
-            } else {
-                matrizNodos[i][j] = nullptr;
             }
         }
     }
 
-    for (int i = 0; i < 13; ++i) {
-        for (int j = 0; j < 11; ++j) {
-            if( matrizNodos[i][j] != nullptr ) {
-                if( i+1 < 13 && matrizNodos[i+1][j] != nullptr ) {
-                    matrizNodos[i][j]->addConexion(matrizNodos[i+1][j], 1.0);
-                    matrizNodos[i+1][j]->addConexion(matrizNodos[i][j], 1.0);
-                }
-                if( j+1 < 11 && matrizNodos[i][j+1] != nullptr ) {
-                    matrizNodos[i][j]->addConexion(matrizNodos[i][j+1], 1.0);
-                    matrizNodos[i][j+1]->addConexion(matrizNodos[i][j], 1.0);
-                }
-            }
-        }
-    }
+
+    std::cout<<"Nodos creados \n";
 
     
+    for (int i = 0; i < fil; ++i) {
+        for (int j = 0; j < col; ++j) {
+            if (matrizNodos[i][j] != nullptr) {
+                if (i > 0 && matrizNodos[i-1][j] != nullptr) {
+                    matrizNodos[i][j]->addConexion(matrizNodos[i-1][j], 1.0);
+                }
+                if (i < 10 && matrizNodos[i+1][j] != nullptr) {
+                    matrizNodos[i][j]->addConexion(matrizNodos[i+1][j], 1.0);
+                }
+                if (j > 0 && matrizNodos[i][j-1] != nullptr) {
+                    matrizNodos[i][j]->addConexion(matrizNodos[i][j-1], 1.0);
+                }
+                if (j < 12 && matrizNodos[i][j+1] != nullptr) {
+                    matrizNodos[i][j]->addConexion(matrizNodos[i][j+1], 1.0);
+                }
+            }
+        }
+    }
+
+    std::cout<<"Conexiones creadas\n";
 
     // (Opcional) Imprimir para verificar
     std::cout << "Matriz de Nodos (ID):" << std::endl;
-    for (int i = 0; i < 13; ++i) {
-        for (int j = 0; j < 11; ++j) {
+    for (int i = 0; i < fil; ++i) {
+        for (int j = 0; j < col; ++j) {
             if (matrizNodos[i][j] != nullptr) {
                 std::cout << std::setw(3) << matrizNodos[i][j]->getId() << " ";
             } else {
@@ -154,8 +187,8 @@ void Grafo::inicializar() {
     }
 
     std::cout << "\nConexiones de cada nodo:" << std::endl;
-    for (int i = 0; i < 13; ++i) {
-        for (int j = 0; j < 11; ++j) {
+    for (int i = 0; i < fil; ++i) {
+        for (int j = 0; j < col; ++j) {
             Nodo* nodo = matrizNodos[i][j];
             if (nodo != nullptr) {
                 std::cout << "Nodo " << nodo->getId() << " conectado con: ";

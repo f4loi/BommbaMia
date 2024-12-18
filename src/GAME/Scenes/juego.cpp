@@ -69,25 +69,20 @@ void Juego::iniciarIA()
     Nodo *goal = grafo.getNodoById(112); // Nodo objetivo (ID: 93)
 
     // Heurística simple para A*
-    class SimpleHeuristic : public Heuristics
-    {
+    class SimpleHeuristic : public Heuristics {
     public:
+        // Heurística trivial (equivalente a Dijkstra)
         double estimate(Nodo *current, Nodo *goal) const override
-        {
-            return 0; // Heurística trivial (equivalente a Dijkstra)
-        }
+        { return 0; }
     };
 
     SimpleHeuristic heuristic;
     auto path = AStar::pathfindAStar(grafo, start, goal, heuristic);
 
     // Mostrar el camino encontrado en consola
-    if (path.empty())
-    {
+    if (path.empty()) {
         std::cout << "No se encontró un camino." << std::endl;
-    }
-    else
-    {
+    } else {
         std::cout << "Camino encontrado: " << std::endl;
         for (auto connection : path)
         {
