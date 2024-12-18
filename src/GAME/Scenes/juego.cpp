@@ -118,10 +118,10 @@ void Juego::iniciarTodo()
     audioSystem.init();
 
     // Cargar el banco de cadenas
-    audioSystem.loadBank("/home/f4loi/Escritorio/ABP/JUEGO/almond_studio_abp24/assets/music/prueba/Build/Desktop/Gameplay.strings.bank");
+    audioSystem.loadBank("../assets/music/prueba/Build/Desktop/Gameplay.strings.bank");
 
     // Cargar el banco principal
-    audioSystem.loadBank("/home/f4loi/Escritorio/ABP/JUEGO/almond_studio_abp24/assets/music/prueba/Build/Desktop/Gameplay.bank");
+    audioSystem.loadBank("../assets/music/prueba/Build/Desktop/Gameplay.bank");
 
     // Dibujar bloques destruibles al inicio
     // motorRaylib.dibujaBloquesDestruibles(em);
