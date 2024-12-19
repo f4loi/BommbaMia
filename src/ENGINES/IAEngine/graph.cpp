@@ -5,6 +5,7 @@
 #include <iomanip>
 
 //=============Clase Conexion=============//
+
 Conexion::Conexion(Nodo* from, Nodo* to, double coste)
     : fromNodo(from), toNodo(to), coste(coste) {}
 
@@ -19,9 +20,11 @@ Nodo* Conexion::getTo() const {
 double Conexion::getCoste() const {
     return coste;
 }
+
 //________________________________________//
 
 //=============Clase Nodo=============//
+
 Nodo::Nodo(int id, int posX, int posY) : id(id), posX(posX), posY(posY) {}
 
 Nodo::~Nodo() {
@@ -66,6 +69,7 @@ void Nodo::addConexion(Nodo* toNodo, double coste) {
 //____________________________________//
 
 //=============Clase Grafo=============//
+
 Grafo::~Grafo() {
     for (auto node : nodos) {
         delete node;
@@ -97,7 +101,6 @@ Nodo* Grafo::crearNodo(int id, int posX, int posY) {
     return nodo;
 }
 
-// IMPLEMENTACIÓN DE getNodoById
 Nodo* Grafo::getNodoById(int id) const {
     for (auto nodo : nodos) {
         if (nodo->getId() == id) {
@@ -148,10 +151,8 @@ void Grafo::inicializar() {
         }
     }
 
+    std::cout<<"[Nodos creados] \n";
 
-    std::cout<<"Nodos creados \n";
-
-    
     for (int i = 0; i < fil; ++i) {
         for (int j = 0; j < col; ++j) {
             if (matrizNodos[i][j] != nullptr) {
@@ -170,8 +171,7 @@ void Grafo::inicializar() {
             }
         }
     }
-
-    std::cout<<"Conexiones creadas\n";
+    std::cout<<"[Conexiones creadas]\n";
 
     // (Opcional) Imprimir para verificar
     std::cout << "Matriz de Nodos (ID):" << std::endl;
@@ -186,20 +186,20 @@ void Grafo::inicializar() {
         std::cout << std::endl;
     }
 
-    std::cout << "\nConexiones de cada nodo:" << std::endl;
-    for (int i = 0; i < fil; ++i) {
-        for (int j = 0; j < col; ++j) {
-            Nodo* nodo = matrizNodos[i][j];
-            if (nodo != nullptr) {
-                std::cout << "Nodo " << nodo->getId() << " conectado con: ";
-                const auto& conexiones = nodo->getConexiones();
-                for (auto& conexion : conexiones) {
-                    std::cout << "(" << conexion->getTo()->getId() << ", peso=" << conexion->getCoste() << ") ";
-                }
-                std::cout << std::endl;
-            }
-        }
-    }
+    // std::cout << "\nConexiones de cada nodo:" << std::endl;
+    // for (int i = 0; i < fil; ++i) {
+    //     for (int j = 0; j < col; ++j) {
+    //         Nodo* nodo = matrizNodos[i][j];
+    //         if (nodo != nullptr) {
+    //             std::cout << "Nodo " << nodo->getId() << " conectado con: ";
+    //             const auto& conexiones = nodo->getConexiones();
+    //             for (auto& conexion : conexiones) {
+    //                 std::cout << "(" << conexion->getTo()->getId() << ", peso=" << conexion->getCoste() << ") ";
+    //             }
+    //             std::cout << std::endl;
+    //         }
+    //     }
+    // }
 }
 
 
