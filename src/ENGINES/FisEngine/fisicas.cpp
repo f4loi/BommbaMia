@@ -376,6 +376,7 @@ std::vector<Entity> Physics::calcularExplosion(EntityManager &em, fisicaComponen
     std::vector<Entity> bloquesDestruibles = em.getEntitiesByType(EntityType::DESTRUIBLE);
     std::vector<Vector3> posicionesIrrompibles = getPosicionesCubos();
     std::vector<Entity> bombas = em.getEntitiesByType(EntityType::BOMBA);
+    std::vector<Entity> NPCs = em.getEntitiesByType(EntityType::NPC);
 
     float tileSize = 2.0f;
     int range = bomba.expRange;
@@ -459,7 +460,7 @@ std::vector<Entity> Physics::calcularExplosion(EntityManager &em, fisicaComponen
                     int entidadTileZ = (int)(round(physEntidad.z / tileSize));
 
                     if (checkX == entidadTileX && checkZ == entidadTileZ) {
-                        //Aqui es donde tendría que poner que el npc o el player mueran
+                        physEntidad.vida = 0.0f;
                         bloqueEncontrado = true;
                         break;
                     }
