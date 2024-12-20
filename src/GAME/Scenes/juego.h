@@ -42,6 +42,8 @@ public:
     */
     void iniciarTodo();
 
+    void comprobarEscena(EntityManager&, Entity&);
+
     /*
         Método: bucleJuegoUpdate
         -------------

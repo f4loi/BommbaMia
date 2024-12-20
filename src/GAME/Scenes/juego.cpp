@@ -165,6 +165,20 @@ void Juego::bucleJuegoUpdate(){
         // Actualiza las físicas de las entidades
         physics.update(em);
         audioSystem.update();
+
+        comprobarEscena(em, player);
+ }
+
+ void Juego::comprobarEscena(EntityManager& em, Entity& p)  {
+    auto &fisica = em.fisicas.get(p.fisica_key);
+    if(fisica.vida == 0.0f) {
+        //SALTAR A ANIMACION FIN DE NIVEL
+        this->getESM()->cambiarEstado("Menu");
+    }
+
+    /*if() {
+        //SALTAR A ANIMACION FIN DE NIVEL
+    }*/
  }
   
 void Juego::bucleJuegoRender(){
