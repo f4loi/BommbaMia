@@ -101,6 +101,7 @@ void Juego::iniciarIA()
 */
 void Juego::iniciarTodo()
 {
+    compruebaJuego = true;
     ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");//coge la instancia unica del motor
     // Inicializar entidades principales
     iniciarEntidades();
@@ -151,7 +152,7 @@ void Juego::game()
         audioSystem.update();
 
         // Renderiza el contenido en pantalla
-        motorRaylib.gameRender(em, seleccionActual);
+        motorRaylib.gameRender(em, seleccionActual, tiempoRestante);
 
         // Finaliza la escena
         motorRaylib.acabarEscena();
@@ -169,6 +170,30 @@ void Juego::bucleJuegoUpdate(){
         comprobarEscena(em, player);
  }
 
+  bool Juego::getTiempo() {
+
+    int segundosTotalesJuego = minutosDeJuego * 6;
+    tiempoRestante = segundosTotalesJuego - (float)contadorCuadrosJuego / 60.0f;
+
+
+    if (tiempoRestante < 0.0f)
+        tiempoRestante = 0.0f;
+
+    if (compruebaJuego)
+    {
+        contadorCuadrosJuego++;
+        if (contadorCuadrosJuego >= cuadrosMaximosJuego)
+        {
+            compruebaJuego = false;
+        }
+    }
+
+    if(tiempoRestante == 0) {
+        return false;
+    }
+    return true;
+}
+
  void Juego::comprobarEscena(EntityManager& em, Entity& p)  {
     auto &fisica = em.fisicas.get(p.fisica_key);
     if(fisica.vida == 0.0f) {
@@ -176,10 +201,14 @@ void Juego::bucleJuegoUpdate(){
         this->getESM()->cambiarEstado("Menu");
     }
 
-    /*if() {
+    if(getTiempo() == false) {
         //SALTAR A ANIMACION FIN DE NIVEL
-    }*/
+        this->getESM()->cambiarEstado("Menu");
+    }
  }
+
+
+    
   
 void Juego::bucleJuegoRender(){
      ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");//coge la instancia unica del motor
@@ -189,7 +218,7 @@ void Juego::bucleJuegoRender(){
         
 
         // Renderiza el contenido en pantalla
-        motorRaylib.gameRender(em, seleccionActual);
+        motorRaylib.gameRender(em, seleccionActual, tiempoRestante);
 
         // Finaliza la escena
         motorRaylib.acabarEscena();

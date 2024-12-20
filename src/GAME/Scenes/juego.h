@@ -19,6 +19,7 @@
 class Juego : public Escena
 {
 public:
+float tiempoRestante;
     /*
         Constructor: Juego
         -------------------
@@ -43,6 +44,8 @@ public:
     void iniciarTodo();
 
     void comprobarEscena(EntityManager&, Entity&);
+
+    bool getTiempo();
 
     /*
         Método: bucleJuegoUpdate
@@ -84,6 +87,11 @@ public:
     };
 
 private:
+
+    int minutosDeJuego = 1;
+    int contadorCuadrosJuego = 0;
+    const int cuadrosMaximosJuego = 10800; // Máximo de cuadros por partida (equivalente a 3 minutos)
+    bool compruebaJuego;
     /*
         Método: iniciarEntidades
         -------------------------

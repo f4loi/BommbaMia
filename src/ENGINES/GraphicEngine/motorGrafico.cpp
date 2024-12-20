@@ -341,9 +341,8 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em)
     INPUTS  -> PARAMETROS -> Contador de tiempo, Powerups a mostrar en el hud (FUEGOS, BOMBAS, BOTAS)...
     OUTPUTS -> NO
     */
-float tiempoRestante = 10.0f;
 
-void ElMotorRaylib::dibujaHud()
+void ElMotorRaylib::dibujaHud(float r)
 {
 
     Vector2 arriba_izquierda = {20, 320};
@@ -358,7 +357,7 @@ void ElMotorRaylib::dibujaHud()
     DibujarTextos("U", 80, 355, 35, YELLOW);
     DibujarTextos("D", 100, 385, 35, YELLOW);
 
-    PintaTiempoJuego();
+    PintaTiempoJuego(r);
 }
 
 /*
@@ -367,7 +366,7 @@ void ElMotorRaylib::dibujaHud()
     INPUTS  -> Seguro que necesita alguno, por ahora no sabes
     OUPUTS  -> NO
     */
-void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual)
+void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r)
 {
     EmpezarModo3D();
     dibujaMapa();
@@ -389,9 +388,9 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual)
 
     AcabarModo3D();
 
-    manejarTiempoJuego();
+    //manejarTiempoJuego();
 
-    dibujaHud();
+    dibujaHud(r);
     dibujaDebugInfo(em);
     dibujaMenuPowerUps(seleccionActual);
 
@@ -417,7 +416,6 @@ void ElMotorRaylib::iniciarMotor()
 {
     SetTargetFPS(60); // seria crear otra en nuestro motor
     configurarCamara();
-    compruebaJuego = true;
 }
 
 /*
@@ -472,7 +470,7 @@ void ElMotorRaylib::menuRender(int OpcionSeleccionada)
     Controla el tiempo de la partida en curso
     INPUTS  -> NO
     OUPUTS  -> NO
-    */
+    
 void ElMotorRaylib::manejarTiempoJuego()
 {
     if (compruebaJuego)
@@ -484,24 +482,25 @@ void ElMotorRaylib::manejarTiempoJuego()
             // contadorCuadrosJuego = 0;
         }
     }
-}
+}*/
 
 /*
     Pinta el tiempo de la partida en curso
     INPUTS  -> NO
     OUPUTS  -> NO
     */
-void ElMotorRaylib::PintaTiempoJuego()
-{
-    int segundosTotalesJuego = minutosDeJuego * 60;
-    float tiempoRestante = segundosTotalesJuego - (float)contadorCuadrosJuego / 60.0f;
 
-    if (tiempoRestante < 0.0f)
-        tiempoRestante = 0.0f;
+void ElMotorRaylib::PintaTiempoJuego(float r)
+{
+    //int segundosTotalesJuego = minutosDeJuego * 60;
+    //float tiempoRestante = segundosTotalesJuego - (float)contadorCuadrosJuego / 60.0f;
+    //
+    //if (tiempoRestante < 0.0f)
+    //    tiempoRestante = 0.0f;
 
     // Convierte el tiempo restante en minutos y segundos
-    int minutosRestantes = (int)tiempoRestante / 60;
-    int segundosRestantes = (int)tiempoRestante % 60;
+    int minutosRestantes = (int)r / 60;
+    int segundosRestantes = (int)r % 60;
 
     // Formatea el texto del tiempo
     char textoTiempo[64];

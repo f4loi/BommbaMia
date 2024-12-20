@@ -106,7 +106,7 @@ public:
         ------------------
         Renderiza el HUD del juego, incluyendo un contador de tiempo y otros elementos gráficos.
     */
-    void dibujaHud();
+    void dibujaHud(float);
 
     /*
         Método: gameRender
@@ -117,7 +117,7 @@ public:
             - em: EntityManager con las entidades del juego.
             - seleccionActual: Elemento seleccionado en el menú de power-ups.
     */
-    void gameRender(EntityManager &em, int seleccionActual);
+    void gameRender(EntityManager &em, int seleccionActual, float);
 
     /*
         Método: menuRender
@@ -196,7 +196,7 @@ public:
         -------------------------
         Renderiza el tiempo restante del juego en pantalla.
     */
-    void PintaTiempoJuego();
+    void PintaTiempoJuego(float);
 
     /*
         Métodos de modo 3D
@@ -235,11 +235,11 @@ private:
     // Cámara 3D
     Camera3D camera_;
 
-    // Variables para la gestión del tiempo de juego
+    /* Variables para la gestión del tiempo de juego
     int contadorCuadrosJuego = 0;
     const int cuadrosMaximosJuego = 10800; // Máximo de cuadros por partida (equivalente a 3 minutos)
     bool compruebaJuego;
-    int minutosDeJuego = 3;
+    int minutosDeJuego = 3;*/
 
     // Instancia única del motor (Singleton)
     static ElMotorRaylib *instancia_;
