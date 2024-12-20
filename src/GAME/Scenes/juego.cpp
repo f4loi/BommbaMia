@@ -28,6 +28,18 @@ Juego::~Juego()
     audioSystem.shutdown(); // Liberar recursos del sistema de sonido
 }
 
+void Juego::reset() {
+    auto entities = em.getEntities();
+
+    for(auto& e : entities) {
+        em.eraseEntity(e.getId());
+    }
+
+    this->iniciarEntidades();
+    minutosDeJuego = 3;
+    contadorCuadrosJuego = 0;
+}
+
 /* ===================== MÉTODO DE INICIALIZACIÓN ===================== */
 
 /*
@@ -172,7 +184,7 @@ void Juego::bucleJuegoUpdate(){
 
   bool Juego::getTiempo() {
 
-    int segundosTotalesJuego = minutosDeJuego * 6;
+    int segundosTotalesJuego = minutosDeJuego * 60;
     tiempoRestante = segundosTotalesJuego - (float)contadorCuadrosJuego / 60.0f;
 
 
@@ -198,11 +210,13 @@ void Juego::bucleJuegoUpdate(){
     auto &fisica = em.fisicas.get(p.fisica_key);
     if(fisica.vida == 0.0f) {
         //SALTAR A ANIMACION FIN DE NIVEL
+        this->reset();
         this->getESM()->cambiarEstado("Menu");
     }
 
     if(getTiempo() == false) {
         //SALTAR A ANIMACION FIN DE NIVEL
+        this->reset();
         this->getESM()->cambiarEstado("Menu");
     }
  }

@@ -86,9 +86,11 @@ float tiempoRestante;
        bucleJuegoRender();
     };
 
+    void reset();
+
 private:
 
-    int minutosDeJuego = 1;
+    int minutosDeJuego = 3;
     int contadorCuadrosJuego = 0;
     const int cuadrosMaximosJuego = 10800; // Máximo de cuadros por partida (equivalente a 3 minutos)
     bool compruebaJuego;

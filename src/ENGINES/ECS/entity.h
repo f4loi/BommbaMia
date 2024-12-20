@@ -31,6 +31,10 @@ struct Entity
 
     EntityType type; // Tipo de entidad, basado en la enumeración `EntityType`.
 
+    int getId(){
+        return id;
+    };
+
     // Claves para acceder a los diferentes componentes asociados a la entidad.
     // Estas claves son generadas por el `Slotmap` y permiten acceder a los datos 
     // almacenados en las estructuras de componentes correspondientes.
@@ -43,5 +47,6 @@ struct Entity
 
     typename Slotmap<soundComponent, 100>::key_type sound_key; // Clave para el componente de power-up, que gestiona ventajas temporales.
 };
+
 
 #endif // ENTITY_H
