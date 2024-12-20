@@ -21,10 +21,6 @@ ElMotorRaylib &ElMotorRaylib::CrearMotor(int const w, int const h, const std::st
     { // Si no existe una instancia, creamos una
         instancia_ = new ElMotorRaylib(w, h, n);
     }
-    else
-    {
-        throw std::runtime_error("Ya existe un motor Raylib");
-    }
     return *instancia_;
 }
 
@@ -427,11 +423,49 @@ void ElMotorRaylib::iniciarMotor()
 /*
     Render del menu [MENU]. Los apartados de arriba solo sirven para dibujar cosas concretas. Una vez actualizados los parametros se pinta
     todo a la vez. Los render son las unicas llamadas al motorGrafico que pueden hacer el resto de archivos. Actualiza el dibujado de TODO.
-    INPUTS  -> Seguro que necesita alguno, por ahora no sabes
+    INPUTS  -> El numero de la opcion seleccionada en el menu
     OUPUTS  -> NO
     */
-void ElMotorRaylib::menuRender()
+void ElMotorRaylib::menuRender(int OpcionSeleccionada)
 {
+     // Fondo del menú
+    ClearBackground(DARKBLUE); // Fondo azul oscuro
+
+    // Título del menú
+    const char* titulo = "BOMMBAMIA!";
+    int tituloSize = 40;
+    int tituloX = (width_ / 2) - (MeasureText(titulo, tituloSize) / 2);
+    int tituloY = 100;
+    DibujarTextos(titulo, tituloX, tituloY, tituloSize, WHITE);
+
+    // Opciones del menú
+    const char* opcionJugar = "1. JUGAR";
+    const char* opcionSalir = "2. SALIR";
+    int opcionSize = 30;
+    int espacioOpciones = 50;
+
+    // Coordenadas para las opciones
+    int opcionJugarX = (width_ / 2) - (MeasureText(opcionJugar, opcionSize) / 2);
+    int opcionSalirX = (width_ / 2) - (MeasureText(opcionSalir, opcionSize) / 2);
+
+    int opcionJugarY = tituloY + 100;
+    int opcionSalirY = opcionJugarY + espacioOpciones;
+
+    // Dibujar las opciones
+    if(OpcionSeleccionada == 0){
+        DibujarTextos("1. JUGAR", opcionJugarX, opcionJugarY, opcionSize + 10, WHITE);
+    }else{
+        DibujarTextos("1. JUGAR", opcionJugarX, opcionJugarY, opcionSize, LIGHTGRAY);
+    }
+
+     if(OpcionSeleccionada == 1){
+        DibujarTextos("2. SALIR", opcionSalirX, opcionSalirY, opcionSize + 10, WHITE);
+    }else{
+        DibujarTextos("2. SALIR", opcionSalirX, opcionSalirY, opcionSize, LIGHTGRAY);
+    }
+    
+    
+
 }
 
 /*

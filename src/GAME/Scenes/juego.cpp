@@ -11,8 +11,7 @@
     Constructor que inicializa el motor gráfico y configura el estado del juego como activo.
     Utiliza una resolución de 1280x720 con una relación de aspecto 16:9.
 */
-Juego::Juego() : motorRaylib(ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia")),
-                 jugando(true),
+Juego::Juego() : jugando(true),
                  audioSystem(em) // Inicializa el sistema de sonido con EntityManager
 {
 }
@@ -24,6 +23,7 @@ Juego::Juego() : motorRaylib(ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia")),
 */
 Juego::~Juego()
 {
+    ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");//coge la instancia unica del motor
     motorRaylib.closeMotor();
     audioSystem.shutdown(); // Liberar recursos del sistema de sonido
 }
@@ -101,6 +101,7 @@ void Juego::iniciarIA()
 */
 void Juego::iniciarTodo()
 {
+    ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");//coge la instancia unica del motor
     // Inicializar entidades principales
     iniciarEntidades();
 
@@ -137,8 +138,7 @@ void Juego::iniciarTodo()
 */
 void Juego::game()
 {
-    while (motorRaylib.run() && jugando)
-    {
+    ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");//coge la instancia unica del motor
         // Obtiene al jugador y gestiona las mecánicas
         Entity &player = em.getEntityOfType(EntityType::PLAYER);
         gameplay(em, seleccionActual, player, audioSystem); // Procesa inputs y menú
@@ -155,5 +155,28 @@ void Juego::game()
 
         // Finaliza la escena
         motorRaylib.acabarEscena();
-    }
+}
+
+
+void Juego::bucleJuegoUpdate(){
+     // Obtiene al jugador y gestiona las mecánicas
+        Entity &player = em.getEntityOfType(EntityType::PLAYER);
+        gameplay(em, seleccionActual, player, audioSystem); // Procesa inputs y menú
+        // Actualiza las físicas de las entidades
+        physics.update(em);
+        audioSystem.update();
+ }
+  
+void Juego::bucleJuegoRender(){
+     ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");//coge la instancia unica del motor
+        // Comienza una nueva escena para renderizar
+        motorRaylib.empezarEscena();
+
+        
+
+        // Renderiza el contenido en pantalla
+        motorRaylib.gameRender(em, seleccionActual);
+
+        // Finaliza la escena
+        motorRaylib.acabarEscena();
 }

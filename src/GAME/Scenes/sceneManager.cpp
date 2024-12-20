@@ -1,0 +1,52 @@
+#include "sceneManager.h"
+
+/* ===================== CONSTRUCTOR Y DESTRUCTOR ===================== */
+
+/*
+    SceneManager::SceneManager
+    -------------
+   
+*/
+    SceneManager::SceneManager()
+    {
+        est= "Menu";
+        estado = 0;
+    }
+
+
+/*
+    SceneManager::~SceneManager
+    --------------
+    
+*/
+    SceneManager::~SceneManager()
+    {
+        
+    }
+
+//funcion para cambiar los estados
+    void SceneManager::cambiarEstado(std::string estadoRecibido) {
+        if(estadoRecibido=="Menu"){
+            //this->ActualmenteUsada = menu;
+            est= "Menu";
+            estado = 0;
+        }
+        
+        if(estadoRecibido=="Juego"){
+        // this->ActualmenteUsada = juego;
+            est= "Juego";
+            estado = 1;
+        }
+    }
+
+    void SceneManager::actualizar() {
+        if (ActualmenteUsada) {
+            ActualmenteUsada->update(); // Actualiza la escena actual
+        }
+    }
+
+    void SceneManager::renderizar() {
+        if (ActualmenteUsada) {
+            ActualmenteUsada->render(); // Renderiza la escena actual
+        }
+    }

@@ -5,6 +5,9 @@
 #include "../../ENGINES/GraphicEngine/motorGrafico.h" // Motor gráfico
 #include "../../ENGINES/FisEngine/fisicas.h"          // Motor de físicas
 #include "../../ENGINES/musicEngine/audioManager.h"   // Motor de audio
+#include "escena.h"  
+#include "sceneManager.h" 
+#include "../gameplay/mecanicas.h"
 
 /*
     Clase: Juego
@@ -13,7 +16,7 @@
     el bucle principal y los recursos necesarios como el motor gráfico, el motor
     de físicas y el gestor de entidades.
 */
-class Juego
+class Juego : public Escena
 {
 public:
     /*
@@ -40,6 +43,19 @@ public:
     void iniciarTodo();
 
     /*
+        Método: bucleJuegoUpdate
+        -------------
+        COntiene todas las funciones que actualizan el menu
+    */
+     void bucleJuegoUpdate(); // Método para actualizar la escena
+    /*
+        Método: bucleJuegoRender
+        -------------
+        COntiene todas las funciones de render del menu
+    */
+    void bucleJuegoRender(); // Método para renderizar la escena
+
+    /*
         Método: game
         -------------
         Ejecuta el bucle principal del juego. En este método se gestionan las
@@ -53,6 +69,17 @@ public:
         Índice del elemento actualmente seleccionado en el menú de power-ups.
     */
     int seleccionActual = 0;
+
+    /*CLASES VIRTUALES DE LA CLASE ESCENA SOBREESCRITAS*/
+    void init() override {
+        iniciarTodo();
+    };
+    void update() override {
+       bucleJuegoUpdate();
+    };
+    void render() override {
+       bucleJuegoRender();
+    };
 
 private:
     /*
@@ -77,13 +104,6 @@ private:
     */
     EntityManager em;
 
-    /*
-        Atributo: motorRaylib (ElMotorRaylib)
-        --------------------------------------
-        Motor gráfico que se encarga de renderizar las entidades y otros elementos
-        en pantalla utilizando Raylib.
-    */
-    ElMotorRaylib motorRaylib;
 
     /*
         Atributo: jugando

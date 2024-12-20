@@ -124,7 +124,7 @@ public:
         -------------------
         Renderiza el menú del juego.
     */
-    void menuRender();
+    void menuRender(int );
 
     /*
         Método: iniciarMotor
