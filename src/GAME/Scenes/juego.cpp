@@ -51,7 +51,7 @@ void Juego::iniciarEntidades()
 {
     // Creación del jugador
     Entity &player = em.createEntity(EntityType::PLAYER);
-    fisicaComponent fisicaJugador{-12.0f, 0.0f, -10.0f}; // Posición inicial
+    fisicaComponent fisicaJugador{0.0f, 0.0f, 0.0f}; // Posición inicial
     renderComponent renderJugador{2.0f, BLUE};           // Tamaño y color
     powerUpComponent powerBloque{};                      // Componente de power-up vacío
     soundComponent soundJugador{};                       // Componente de sonido vacío
@@ -133,7 +133,7 @@ void Juego::iniciarTodo()
     audioSystem.loadBank("../assets/music/prueba/Build/Desktop/Gameplay.bank");
 
     // Dibujar bloques destruibles al inicio
-    // motorRaylib.dibujaBloquesDestruibles(em);
+    motorRaylib.dibujaBloquesDestruibles(em);
 }
 
 /* ===================== BUCLE PRINCIPAL DEL JUEGO ===================== */
@@ -221,9 +221,6 @@ void Juego::bucleJuegoUpdate(){
     }
  }
 
-
-    
-  
 void Juego::bucleJuegoRender(){
      ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");//coge la instancia unica del motor
         // Comienza una nueva escena para renderizar

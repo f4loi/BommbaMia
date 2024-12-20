@@ -166,7 +166,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
         OUTPUTS -> TAMPOCO
     */
 
-constexpr Vector3 SUELO_CENTER{0.0f, -0.05f, 0.0f};
+constexpr Vector3 SUELO_CENTER{12.0f, -0.05f, 10.0f};
 constexpr Vector2 SUELO_SIZE{35.0f, 35.0f};
 
 void ElMotorRaylib::dibujaMapa()
@@ -182,10 +182,10 @@ void ElMotorRaylib::dibujaMapa()
 
     Vector3 aux{2.0f, 2.0f, 2.0f};
 
-    Vector3 pos_derecha{14.0f, 0.0f, -14.0f};
-    Vector3 pos_izquierda{-14.0f, 0.0f, -14.0f};
-    Vector3 pos_arriba{-12.0f, 0.0f, -12.0f};
-    Vector3 pos_abajo{-12.0f, 0.0f, 12.0f};
+    Vector3 pos_derecha{26.0f, 0.0f, -4.0f};
+    Vector3 pos_izquierda{-2.0f, 0.0f, -4.0f};
+    Vector3 pos_arriba{0.0f, 0.0f, -2.0f};
+    Vector3 pos_abajo{0.0f, 0.0f, 22.0f};
 
     std::vector<Vector3> position = {pos_derecha, pos_arriba, pos_izquierda, pos_abajo};
 
@@ -225,7 +225,7 @@ void ElMotorRaylib::dibujaBloquesNoDestruibles()
 {
     int ancho = 6;
     int alto = 5;
-    Vector3 InicioBloquesNo{-10.0f, 0.0f, -8.0f};
+    Vector3 InicioBloquesNo{2.0f, 0.0f, 2.0f};
     for (int i = 0; i < alto; i++)
     {
         for (int j = 0; j < ancho; j++)
@@ -244,7 +244,7 @@ void ElMotorRaylib::dibujaBloquesNoDestruibles()
     */
 void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em)
 {
-    Vector3 InicioBloques{-8.0f, 0.0f, -10.0f};
+    Vector3 InicioBloques{4.0f, 0.0f, 0.0f};
     int alto = 11;
     int ancho = 9;
     for (int i = 0; i < alto; i++)
@@ -402,8 +402,8 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r)
     */
 void ElMotorRaylib::configurarCamara()
 {
-    camera_.position = (Vector3){0.0f, 50.0f, 14.0f}; // Posición de la cámara
-    camera_.target = (Vector3){0.0f, 0.0f, 0.0f};     // El objetivo de la cámara
+    camera_.position = (Vector3){10.0f, 50.0f, 23.0f}; // Posición de la cámara
+    camera_.target = (Vector3){10.0f, 0.0f, 9.0f};     // El objetivo de la cámara
     camera_.up = (Vector3){0.0f, 1.0f, 0.0f};         // Dirección hacia arriba
     camera_.fovy = 45.0f;                             // Campo de visión
     camera_.projection = CAMERA_PERSPECTIVE;          // Proyección en perspectiva
@@ -618,21 +618,22 @@ void ElMotorRaylib::AcabarModo3D()
 
 void ElMotorRaylib::dibujarCuadricula(float tileSize, int gridWidth, int gridHeight)
 {
-    float halfWidth = gridWidth * tileSize * 0.5f;
-    float halfHeight = gridHeight * tileSize * 0.5f;
+    // Ajustar el origen de la cuadrícula al sistema donde (0,0) está en la esquina superior izquierda
+    float startX = -1.0f;  // Origen en X (sin desplazamiento en este caso)
+    float startZ = -1.0f;  // Origen en Z (sin desplazamiento en este caso)
 
     // Líneas verticales
     for (int i = 0; i <= gridWidth; i++)
     {
-        float x = -halfWidth + i * tileSize;
-        DibujarLinea3D({x, 0, -halfHeight}, {x, 0, halfHeight}, RED);
+        float x = startX + i * tileSize;
+        DibujarLinea3D({x, 0, startZ}, {x, 0, startZ + gridHeight * tileSize}, RED);
     }
 
     // Líneas horizontales
     for (int i = 0; i <= gridHeight; i++)
     {
-        float z = -halfHeight + i * tileSize;
-        DibujarLinea3D({-halfWidth, 0, z}, {halfWidth, 0, z}, RED);
+        float z = startZ + i * tileSize;
+        DibujarLinea3D({startX, 0, z}, {startX + gridWidth * tileSize, 0, z}, RED);
     }
 }
 
