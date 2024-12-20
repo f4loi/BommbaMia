@@ -50,6 +50,8 @@ void Juego::reset() {
     Inicializa las entidades principales del juego, como el jugador.
 */
 void Juego::iniciarEntidades() {
+
+    //contadorEnemigosVivos = 0;
     // Creación del jugador
     Entity &player = em.createEntity(EntityType::PLAYER);
     fisicaComponent fisicaJugador{0.0f, 0.0f, 0.0f}; // Posición inicial
@@ -58,7 +60,7 @@ void Juego::iniciarEntidades() {
     soundComponent soundJugador{};                       // Componente de sonido vacío
 
     Entity &npc = em.createEntity(EntityType::NPC);
-    fisicaComponent fisicaNpc{12.0f, 0.0f, 10.0f}; // Posición inicial
+    fisicaComponent fisicaNpc{24.0f, 0.0f, 20.0f}; // Posición inicial
     renderComponent renderNpc{2.0f, RED};          // Tamaño y color
     soundComponent soundNpc{};                     // Componente de sonido vacío
 
@@ -205,6 +207,7 @@ void Juego::bucleJuegoUpdate() {
 }
 
  void Juego::comprobarEscena(EntityManager& em, Entity& p)  {
+    int contadorEnemigosVivos = 0;
     auto &fisica = em.fisicas.get(p.fisica_key);
     if(fisica.vida == 0.0f) {
         //SALTAR A ANIMACION FIN DE NIVEL
@@ -214,6 +217,20 @@ void Juego::bucleJuegoUpdate() {
 
     if(getTiempo() == false) {
         //SALTAR A ANIMACION FIN DE NIVEL
+        this->reset();
+        this->getESM()->cambiarEstado("Menu");
+    }
+    
+    std::vector<Entity> NPCs = em.getEntitiesByType(EntityType::NPC);
+    for(auto& e : NPCs) {
+        auto &fisica = em.fisicas.get(e.fisica_key);
+        if(fisica.vida != 0) {
+            contadorEnemigosVivos++;
+        }
+    }
+
+    if(contadorEnemigosVivos == 0)
+    {
         this->reset();
         this->getESM()->cambiarEstado("Menu");
     }
