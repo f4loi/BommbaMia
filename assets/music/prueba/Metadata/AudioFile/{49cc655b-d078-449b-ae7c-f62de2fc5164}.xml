@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{49cc655b-d078-449b-ae7c-f62de2fc5164}">
+		<property name="assetPath">
+			<value>500673__simoneyoh3998__moderate-bomb-explosion.mp3</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>2.0375510204081633</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{57c42c8a-6f63-419b-9a4a-de7610d465c6}</destination>
+		</relationship>
+	</object>
+</objects>

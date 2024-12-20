@@ -1,0 +1,234 @@
+#include "juego.h"
+#include "../gameplay/mecanicas.h"
+#include "../../ENGINES/IAEngine/graph.h"
+#include "../../ENGINES/IAEngine/astar.h"
+
+/* ===================== CONSTRUCTOR Y DESTRUCTOR ===================== */
+
+/*
+    Juego::Juego
+    -------------
+    Constructor que inicializa el motor gráfico y configura el estado del juego como activo.
+    Utiliza una resolución de 1280x720 con una relación de aspecto 16:9.
+*/
+Juego::Juego() : jugando(true),
+                 audioSystem(em) // Inicializa el sistema de sonido con EntityManager
+{
+}
+
+/*
+    Juego::~Juego
+    --------------
+    Destructor que cierra el motor gráfico y libera los recursos asociados.
+*/
+Juego::~Juego() {
+    ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");//coge la instancia unica del motor
+    motorRaylib.closeMotor();
+    audioSystem.shutdown(); // Liberar recursos del sistema de sonido
+}
+
+void Juego::reset() {
+    auto entities = em.getEntities();
+
+    for(auto& e : entities) {
+        em.eraseEntity(e.getId());
+    }
+
+    this->iniciarEntidades();
+    ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");//coge la instancia unica del motor
+    motorRaylib.dibujaBloquesDestruibles(em);
+
+    minutosDeJuego = 3;
+    contadorCuadrosJuego = 0;
+}
+
+/* ===================== MÉTODO DE INICIALIZACIÓN ===================== */
+
+/*
+    Juego::iniciarEntidades
+    ------------------------
+    Inicializa las entidades principales del juego, como el jugador.
+*/
+void Juego::iniciarEntidades() {
+    // Creación del jugador
+    Entity &player = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaJugador{0.0f, 0.0f, 0.0f}; // Posición inicial
+    renderComponent renderJugador{2.0f, BLUE};           // Tamaño y color
+    powerUpComponent powerBloque{};                      // Componente de power-up vacío
+    soundComponent soundJugador{};                       // Componente de sonido vacío
+
+    Entity &npc = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaNpc{12.0f, 0.0f, 10.0f}; // Posición inicial
+    renderComponent renderNpc{2.0f, RED};          // Tamaño y color
+    soundComponent soundNpc{};                     // Componente de sonido vacío
+
+    em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador);
+    em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloque, soundNpc);
+}
+
+/*
+    Juego::iniciarIA
+    -----------------
+    Inicializa el grafo para la IA y ejecuta un ejemplo de búsqueda de caminos con A*.
+*/
+void Juego::iniciarIA() {
+    // Inicialización del grafo
+    Grafo grafo;
+    grafo.inicializar(); // Crea nodos y conexiones del grafo
+
+    // Definición de nodos de inicio y objetivo
+    Nodo *start = grafo.getNodoById(0);  // Nodo de inicio (ID: 0)
+    Nodo *goal = grafo.getNodoById(112); // Nodo objetivo (ID: 93)
+
+    // Heurística simple para A*
+    class SimpleHeuristic : public Heuristics {
+    public:
+        // Heurística trivial (equivalente a Dijkstra)
+        double estimate(Nodo *current, Nodo *goal) const override
+        { return 0; }
+    };
+
+    SimpleHeuristic heuristic;
+    auto path = AStar::pathfindAStar(grafo, start, goal, heuristic);
+
+    // Mostrar el camino encontrado en consola
+    if (path.empty()) {
+        std::cout << "No se encontró un camino." << std::endl;
+    } else {
+        std::cout << "Camino encontrado: " << std::endl;
+        for (auto connection : path)
+        {
+            std::cout << connection->getFrom()->getId() << " -> "
+                      << connection->getTo()->getId() << " (Cost: "
+                      << connection->getCoste() << ")" << std::endl;
+        }
+    }
+}
+
+/*
+    Juego::iniciarTodo
+    -------------------
+    Coordina la inicialización de todos los subsistemas y elementos del juego.
+    Incluye la inicialización de entidades, IA, motor gráfico y otros subsistemas.
+*/
+void Juego::iniciarTodo() {
+    compruebaJuego = true;
+    ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");//coge la instancia unica del motor
+    // Inicializar entidades principales
+    iniciarEntidades();
+
+    // Inicializar el sistema de IA
+    iniciarIA();
+
+    // Inicializar el motor gráfico
+    motorRaylib.iniciarMotor();
+
+    audioSystem.init();
+
+    // Cargar el banco de cadenas
+    audioSystem.loadBank("../assets/music/prueba/Build/Desktop/Gameplay.strings.bank");
+
+    // Cargar el banco principal
+    audioSystem.loadBank("../assets/music/prueba/Build/Desktop/Gameplay.bank");
+
+    // Dibujar bloques destruibles al inicio
+    motorRaylib.dibujaBloquesDestruibles(em);
+}
+
+/* ===================== BUCLE PRINCIPAL DEL JUEGO ===================== */
+
+/*
+    Juego::game
+    -----------
+    Bucle principal del juego. Gestiona las mecánicas de gameplay, actualiza las físicas,
+    y renderiza el contenido en pantalla.
+    Secuencia del bucle:
+        1. Revisar entradas y mecánicas del jugador (gameplay).
+        2. Actualizar físicas del jugador.
+        3. Actualizar IA si es necesario.
+        4. Renderizar todos los elementos en pantalla.
+*/
+void Juego::game() {
+    ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");//coge la instancia unica del motor
+        // Obtiene al jugador y gestiona las mecánicas
+        Entity &player = em.getEntityOfType(EntityType::PLAYER);
+        gameplay(em, seleccionActual, player, audioSystem); // Procesa inputs y menú
+
+        // Comienza una nueva escena para renderizar
+        motorRaylib.empezarEscena();
+
+        // Actualiza las físicas de las entidades
+        physics.update(em);
+        audioSystem.update();
+
+        // Renderiza el contenido en pantalla
+        motorRaylib.gameRender(em, seleccionActual, tiempoRestante);
+
+        // Finaliza la escena
+        motorRaylib.acabarEscena();
+}
+
+
+void Juego::bucleJuegoUpdate() {
+     // Obtiene al jugador y gestiona las mecánicas
+        Entity &player = em.getEntityOfType(EntityType::PLAYER);
+        gameplay(em, seleccionActual, player, audioSystem); // Procesa inputs y menú
+        // Actualiza las físicas de las entidades
+        physics.update(em);
+        audioSystem.update();
+
+        comprobarEscena(em, player);
+}
+
+  bool Juego::getTiempo() {
+
+    int segundosTotalesJuego = minutosDeJuego * 60;
+    tiempoRestante = segundosTotalesJuego - (float)contadorCuadrosJuego / 60.0f;
+
+
+    if (tiempoRestante < 0.0f)
+        tiempoRestante = 0.0f;
+
+    if (compruebaJuego)
+    {
+        contadorCuadrosJuego++;
+        if (contadorCuadrosJuego >= cuadrosMaximosJuego)
+        {
+            compruebaJuego = false;
+        }
+    }
+
+    if(tiempoRestante == 0) {
+        return false;
+    }
+    return true;
+}
+
+ void Juego::comprobarEscena(EntityManager& em, Entity& p)  {
+    auto &fisica = em.fisicas.get(p.fisica_key);
+    if(fisica.vida == 0.0f) {
+        //SALTAR A ANIMACION FIN DE NIVEL
+        this->reset();
+        this->getESM()->cambiarEstado("Menu");
+    }
+
+    if(getTiempo() == false) {
+        //SALTAR A ANIMACION FIN DE NIVEL
+        this->reset();
+        this->getESM()->cambiarEstado("Menu");
+    }
+ }
+
+void Juego::bucleJuegoRender(){
+     ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");//coge la instancia unica del motor
+        // Comienza una nueva escena para renderizar
+        motorRaylib.empezarEscena();
+
+        
+
+        // Renderiza el contenido en pantalla
+        motorRaylib.gameRender(em, seleccionActual, tiempoRestante);
+
+        // Finaliza la escena
+        motorRaylib.acabarEscena();
+}

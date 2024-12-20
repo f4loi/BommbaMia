@@ -1,0 +1,248 @@
+#ifndef MOTORRAYLIB_H
+#define MOTORRAYLIB_H
+
+#include "raylib.h"               // Biblioteca gráfica Raylib
+#include <stdexcept>              // Manejo de excepciones
+#include <string>                 // Uso de cadenas de texto
+#include "../ECS/EntityManager.h" // Gestión de entidades del juego
+
+/*
+    Clase: ElMotorRaylib
+    ---------------------
+    Clase singleton que encapsula las funciones principales del motor gráfico utilizando Raylib.
+    Se encarga de inicializar la ventana, renderizar entidades, gestionar la cámara y dibujar elementos
+    como el mapa, HUD, y otros gráficos en pantalla.
+*/
+class ElMotorRaylib
+{
+public:
+    /*
+        Método: CrearMotor
+        -------------------
+        Método estático para inicializar una instancia única del motor gráfico.
+        INPUTS:
+            - w: Ancho de la ventana (int).
+            - h: Alto de la ventana (int).
+            - n: Nombre de la ventana (std::string).
+        OUTPUT:
+            - Referencia a la instancia única del motor gráfico.
+        EXCEPCIÓN: Lanza std::runtime_error si ya existe una instancia del motor.
+    */
+    static ElMotorRaylib &CrearMotor(int const w, int const h, const std::string &n);
+
+    /*
+        Destructor: ~ElMotorRaylib
+        ---------------------------
+        Destructor que cierra la ventana y libera los recursos asociados al motor gráfico.
+    */
+    ~ElMotorRaylib();
+
+    /*
+        Método: run
+        ------------
+        Verifica si la ventana está abierta.
+        OUTPUT:
+            - true: La ventana sigue abierta.
+            - false: La ventana está cerrada.
+    */
+    bool run();
+
+    /*
+        Método: closeMotor
+        -------------------
+        Cierra el motor gráfico y libera los recursos asociados.
+    */
+    void closeMotor();
+
+    /*
+        Método: empezarEscena
+        ----------------------
+        Inicia el proceso de renderizado de una escena y limpia el fondo.
+    */
+    void empezarEscena();
+
+    /*
+        Método: acabarEscena
+        ---------------------
+        Finaliza el proceso de renderizado de una escena.
+    */
+    void acabarEscena();
+
+    /*
+        Método: dibujaEntidad
+        ----------------------
+        Renderiza una entidad en función de su tipo (jugador, bomba, bloque destructible).
+        INPUTS:
+            - em: EntityManager que gestiona las entidades.
+            - e: Referencia constante a la entidad a renderizar.
+    */
+    void dibujaEntidad(EntityManager &em, Entity const &e);
+
+    /*
+        Método: dibujaMapa
+        -------------------
+        Renderiza el mapa, incluyendo el suelo, la cuadrícula, y los bloques.
+    */
+    void dibujaMapa();
+
+    /*
+        Método: dibujaBloquesNoDestruibles
+        -----------------------------------
+        Renderiza los bloques que no se pueden destruir.
+    */
+    void dibujaBloquesNoDestruibles();
+
+    /*
+        Método: dibujaBloquesDestruibles
+        ---------------------------------
+        Renderiza los bloques destruibles.
+        INPUTS:
+            - em: EntityManager para gestionar las entidades de los bloques destruibles.
+    */
+    void dibujaBloquesDestruibles(EntityManager &em);
+
+    /*
+        Método: dibujaHud
+        ------------------
+        Renderiza el HUD del juego, incluyendo un contador de tiempo y otros elementos gráficos.
+    */
+    void dibujaHud(float);
+
+    /*
+        Método: gameRender
+        -------------------
+        Renderiza todos los elementos del juego, incluyendo el mapa, las entidades, el HUD,
+        y otros elementos en pantalla.
+        INPUTS:
+            - em: EntityManager con las entidades del juego.
+            - seleccionActual: Elemento seleccionado en el menú de power-ups.
+    */
+    void gameRender(EntityManager &em, int seleccionActual, float);
+
+    /*
+        Método: menuRender
+        -------------------
+        Renderiza el menú del juego.
+    */
+    void menuRender(int );
+
+    /*
+        Método: iniciarMotor
+        ---------------------
+        Inicializa el motor gráfico configurando la cámara y estableciendo los FPS objetivo.
+    */
+    void iniciarMotor();
+
+    /*
+        Método: configurarCamara
+        -------------------------
+        Configura la posición, objetivo, y proyección de la cámara.
+    */
+    void configurarCamara();
+
+    /*
+        Métodos de renderizado básicos (Fachada)
+        ----------------------------------------
+        Métodos que encapsulan las funciones de Raylib para facilitar el renderizado de cubos, esferas,
+        planos, triángulos, textos, lineas3D y rectangulos. Permiten modificar fácilmente la implementación sin afectar el resto del código.
+    */
+    void DibujarCubo(Vector3 position, double width, double height, double length, Color color);
+    void DibujarAlambresCubo(Vector3 position, double width, double height, double length, Color color);
+    void DibujarEsfera(Vector3 position, double radius, Color color);
+    void DibujarPlanos(Vector3 center, Vector2 size, Color color);
+    void DibujarTriangulos(Vector2 p1, Vector2 p2, Vector2 p3, Color color);
+    void DibujarTextos(std::string texto, int x, int y, int tamanyoFuente, Color color);
+    void DibujarLinea3D(Vector3 startPos, Vector3 endPos, Color color);
+    void DibujarRectangulo(int posX, int posY, int width, int height, Color color);
+
+    /*
+        Método: dibujarCuadricula
+        --------------------------
+        Renderiza una cuadrícula sobre el mapa.
+        INPUTS:
+            - tileSize: Tamaño de cada celda de la cuadrícula.
+            - gridWidth: Número de celdas en el ancho.
+            - gridHeight: Número de celdas en el alto.
+    */
+    void dibujarCuadricula(float tileSize, int gridWidth, int gridHeight);
+
+    /*
+        Método: dibujaDebugInfo
+        ------------------------
+        Renderiza información de depuración sobre las entidades.
+        INPUTS:
+            - em: EntityManager que gestiona las entidades del juego.
+    */
+    void dibujaDebugInfo(EntityManager &em);
+
+    /*
+        Método: dibujaMenuPowerUps
+        ---------------------------
+        Renderiza el menú de selección de power-ups.
+        INPUTS:
+            - seleccionActual: Índice del elemento actualmente seleccionado.
+    */
+    void dibujaMenuPowerUps(int seleccionActual);
+
+    /*
+        Método: manejarTiempoJuego
+        ---------------------------
+        Actualiza el tiempo restante del juego.
+    */
+    void manejarTiempoJuego();
+
+    /*
+        Método: PintaTiempoJuego
+        -------------------------
+        Renderiza el tiempo restante del juego en pantalla.
+    */
+    void PintaTiempoJuego(float);
+
+    /*
+        Métodos de modo 3D
+        -------------------
+        Inician y finalizan el modo 3D para renderizar escenas tridimensionales.
+    */
+    void EmpezarModo3D();
+    void AcabarModo3D();
+
+     /*
+        Métodos gettters
+        -------------------
+        DevuelvenVariables del juego;
+    */
+    int GetAlturaPantalla();
+    int GetAnchuraPantalla();
+
+private:
+    /*
+        Constructor: ElMotorRaylib
+        ---------------------------
+        Constructor privado para garantizar que la clase siga el patrón singleton.
+        INPUTS:
+            - w: Ancho de la ventana (int).
+            - h: Alto de la ventana (int).
+            - n: Nombre de la ventana (std::string).
+    */
+    ElMotorRaylib(int const w, int const h, const std::string &n);
+
+    // Dimensiones de la ventana
+    int width_{}, height_{};
+
+    // Nombre de la ventana
+    std::string const nombre_{};
+
+    // Cámara 3D
+    Camera3D camera_;
+
+    /* Variables para la gestión del tiempo de juego
+    int contadorCuadrosJuego = 0;
+    const int cuadrosMaximosJuego = 10800; // Máximo de cuadros por partida (equivalente a 3 minutos)
+    bool compruebaJuego;
+    int minutosDeJuego = 3;*/
+
+    // Instancia única del motor (Singleton)
+    static ElMotorRaylib *instancia_;
+};
+
+#endif // MOTORRAYLIB_H
