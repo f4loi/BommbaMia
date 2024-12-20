@@ -1,16 +1,76 @@
 #include "fisicas.h"
 
-
-
 void Physics::update(EntityManager &em){
     Entity& player = em.getEntityOfType(EntityType::PLAYER);
+    auto &fisicasPlayer = em.fisicas.get(player.fisica_key); // obtengo los componentes fisicos de la entidad (PLAYER)
+    fisicasPlayer.updateBoundingBox();
 
-    auto &fisicas = em.fisicas.get(player.fisica_key); // obtengo los componentes fisicos de la entidad (PLAYER)
-    fisicas.updateBoundingBox();
+    Entity& npc = em.getEntityOfType(EntityType::NPC);
+    auto &fisicasNPC = em.fisicas.get(npc.fisica_key); // obtengo los componentes fisicos de la entidad (PLAYER)
+    fisicasNPC.updateBoundingBox();
+
+    //alinearMovimiento(fisicasPlayer);
 
     irrompibleCollision(em, player);
     destruibleCollision(em, player);
+
+    irrompibleCollision(em, npc);
+    destruibleCollision(em, npc);
+
+    bombaBloqueRompible(em);
+
+    //Si la bomba no esta explotando, reseteo explosionPropagated
+    if (!fisicasPlayer.isExploding) {
+        fisicasPlayer.explosionPropagated = false;
+    }
 }
+
+
+/*
+    Maneja el movimiento de la entidad y prioriza un eje si hay un vector diagonal
+    INPUT: fisicaComponent
+    Output: nada
+*/
+void Physics::alinearMovimiento(fisicaComponent &fisicas) {
+    const float tileSize = 2.0f;
+
+    Vector3 alignedPosition = alinearAlTile({fisicas.x, fisicas.y, fisicas.z}, tileSize);
+
+    // Detectar si estamos alineados
+    bool isAlignedX = fabs(fisicas.x - alignedPosition.x) < 0.01f;
+    bool isAlignedZ = fabs(fisicas.z - alignedPosition.z) < 0.01f;
+
+    // si no está completamente alineados
+    if (!isAlignedX && !isAlignedZ) {
+        if (fabs(fisicas.vx) > fabs(fisicas.vz)) {
+            // Priorizar movimiento en X
+            fisicas.vz = 00.0f;
+        } else {
+            // Priorizar movimiento en Z
+            fisicas.vx = 0.0f;
+        }
+    }
+
+    // Alinear completamente si estamos cerca del centro
+    if (isAlignedX) fisicas.x = alignedPosition.x;
+    if (isAlignedZ) fisicas.z = alignedPosition.z;
+}
+
+
+
+/*
+    Toma la posicion de la entidad y redondea la posicion en los ejes x, z
+    INPUT: const Vector3, float
+    OUTPUT: Vector3
+*/
+Vector3 Physics::alinearAlTile(const Vector3& position, float tileSize) {
+    return Vector3{
+        static_cast<float>(round(position.x / tileSize) * tileSize),
+        position.y,
+        static_cast<float>(round(position.z / tileSize) * tileSize)
+    };
+}
+
 
 
 
@@ -81,42 +141,6 @@ Vector3 Physics::checkCollisionDirection(BoundingBOX& box1, BoundingBOX& box2) {
 
 
 
-
-
-/*
-    No deja avanzar a la entidad que se le pase por parematro en la dirección que haya chocado
-    INPUT: EntityManager y Entity y la dirección de la colisión tnato en x como en z
-    OUTPUT: nada
-*/
-void Physics::manageCollision(EntityManager &em, Entity &e, float dirColisionX, float dirColisionZ) {
-    auto &player = em.fisicas.get(e.fisica_key);    // obtengo los componentes fisicos de la entidad (PLAYER)
-
-    // Ajustar la posición del jugador según la dirección de la colisión:
-    // Si hay colisión en el eje X
-    if (dirColisionX != 0.0f) {
-        if (dirColisionX > 0) {
-            player.x = player.boundingBox.max.x; // Colisión por la derecha
-        } else {
-            player.x = player.boundingBox.min.x; // Colisión por la izquierda
-        }
-        player.vx = 0.0f;
-    }
-
-    // Si hay colisión en el eje Z
-    if (dirColisionZ != 0.0f) {
-        if (dirColisionZ > 0) {
-            player.z = player.boundingBox.max.z; // Colisión por abajo
-        } else {
-            player.z = player.boundingBox.min.z; // Colisión por arriba
-        }
-        player.vz = 0.0f;
-    }
-}
-
-
-
-
-
 /*
     Detecta las colisiones con los limites del mapa y los bloques NO destruibles
     INPUT: EntityManager y Entity
@@ -125,7 +149,7 @@ void Physics::manageCollision(EntityManager &em, Entity &e, float dirColisionX, 
 void Physics::irrompibleCollision(EntityManager &em, Entity &e){
     auto &player = em.fisicas.get(e.fisica_key); // obtengo los componentes fisicos de la entidad (PLAYER)
     BoundingBOX boundingBox = player.boundingBox;
-    std::vector<Vector3> posiciones = getPosicionesCubos();
+    std::vector<Vector3> posiciones = getPosicionesCubos(); //obtengo las posiciones de los bloques irrompibles
 
 
     bool colision = false;
@@ -146,8 +170,7 @@ void Physics::irrompibleCollision(EntityManager &em, Entity &e){
         }
     }
     if (colision) {
-        manageCollision(em, e, dirColision.x, dirColision.z);
-        snapToClosestCell(em, e, dirColision.x, dirColision.z);
+        mapCollision(em, e, dirColision.x, dirColision.z);
     }
 }
 
@@ -164,18 +187,51 @@ void Physics::destruibleCollision(EntityManager &em, Entity &e){
     bool colision = false;
     Vector3 dirColision{0.0f, 0.0f, 0.0f};
 
-
     for(const Entity &entidad : vectorBloquesDestruibles){
         auto &physEntidad = em.fisicas.get(entidad.fisica_key);
+        physEntidad.updateBoundingBox();
         if(checkBoxesCollision(player.boundingBox, physEntidad.boundingBox)){
-            std::cout << "colisiona" << std::endl;
             colision = true;
             dirColision = checkCollisionDirection(player.boundingBox, physEntidad.boundingBox);
             break;
         }
     }
     if (colision) {
-        manageCollision(em, e, dirColision.x, dirColision.z);
+        mapCollision(em, e, dirColision.x, dirColision.z);
+    }
+}
+
+
+
+
+
+/*
+    Método que hace la interacción entre bombas y bloques destruibles.
+    Cuando una bomba está explotando y no ha propagado su explosoín aún,
+    calcula qué bloques destruibles debe eliminar llamando a calcularExplosión.
+    INPUT: EntityManager
+    OUTPUT: nada
+*/
+
+void Physics::bombaBloqueRompible(EntityManager &em) {
+    std::vector<Entity> bombas = em.getEntitiesByType(EntityType::BOMBA);
+    std::vector<Entity> bloquesAEliminar;
+
+    for (Entity &bomba : bombas) {
+        auto &fisicaBomba = em.fisicas.get(bomba.fisica_key);
+
+        if (fisicaBomba.isExploding && !fisicaBomba.explosionPropagated) {
+            fisicaBomba.explosionPropagated = true;
+
+            std::vector<Entity> bloques = calcularExplosion(em, fisicaBomba);
+            for (const auto &bloque : bloques) {
+                bloquesAEliminar.push_back(bloque);
+            }
+        }
+    }
+
+    for(Entity &aux : bloquesAEliminar){
+        em.eraseEntity(aux.id);
     }
 }
 
@@ -185,32 +241,29 @@ void Physics::destruibleCollision(EntityManager &em, Entity &e){
 /*
     METODO PROVISONAL
     Metodo que crea y devuelve las posiciones de los límites y de los cubos no destruibles
-    INPUT: las dos BoudningBOX que queremos ver si colisionan
-    OUTPUT: true -> colisionan
-            false-> NO colisionan
+    INPUT: nada
+    OUTPUT: el vector con las posiciones de los bloques NO rompibles
 */
 std::vector<Vector3> Physics::getPosicionesCubos() {
     std::vector<Vector3> posiciones;
 
     // Parámetros de la cuadrícula
     float tileSize = 2.0f;
-    int gridWidth = 13;    // Número de tiles en la anchura
-    int gridHeight = 11;   // Número de tiles en la altura
 
-    // Lógica para el primer método: dibujaMapa
+    // Lógica para los bloques de los bordes
     Vector3 aux{2.0f, 2.0f, 2.0f};
-
-    Vector3 pos_derecha{14.0f, 0.0f, -14.0f};
-    Vector3 pos_izquierda{-14.0f, 0.0f, -14.0f};
-    Vector3 pos_arriba{-12.0f, 0.0f, -12.0f};
-    Vector3 pos_abajo{-12.0f, 0.0f, 12.0f};
+    Vector3 pos_derecha{26.0f, 0.0f, -4.0f};
+    Vector3 pos_izquierda{-2.0f, 0.0f, -4.0f};
+    Vector3 pos_arriba{0.0f, 0.0f, -2.0f};
+    Vector3 pos_abajo{0.0f, 0.0f, 22.0f};
 
     std::vector<Vector3> position = {pos_derecha, pos_arriba, pos_izquierda, pos_abajo};
 
-    int altura_size = 15; // Altura de los bloques
-    int anchura_size = 13; // Anchura de los bloques
+    int altura_size = 15;  // Número de bloques en altura (Z)
+    int anchura_size = 13; // Número de bloques en anchura (X)
     int queFila = 0;
 
+    // Añadir posiciones de los bloques de los bordes
     for (int i = 0; queFila < 4; i++) {
         for (int j = 0; j < altura_size; j++) {
             posiciones.push_back(position[queFila]);
@@ -224,10 +277,10 @@ std::vector<Vector3> Physics::getPosicionesCubos() {
         queFila++;
     }
 
-    // Para los bloques NO desturibles
-    int ancho = 6;
-    int alto = 5;
-    Vector3 InicioBloquesNo{-10.0f, 0.0f, -8.0f};
+    // Lógica para los bloques no destruibles dentro del mapa
+    int ancho = 6;  // Número de bloques no destruibles en X
+    int alto = 5;   // Número de bloques no destruibles en Z
+    Vector3 InicioBloquesNo{2.0f, 0.0f, 2.0f};
 
     for (int i = 0; i < alto; i++) {
         for (int j = 0; j < ancho; j++) {
@@ -242,51 +295,27 @@ std::vector<Vector3> Physics::getPosicionesCubos() {
 
 
 /*
-    METODO PROVISONAL -> ESTE MÉTODO DEBERÍA ESTAR EN ENTITYMANAGER.CPP
-    (Mejor dicho uno que sea getEntitysByType, porque ahora mismo existe ese método pero solo te devuleve el primero que encuentra)
-    Descripción: Metodo devuelve un vector con los bloques destruibles.
-    INPUT: EntityManager
-    OUTPUT: El vector con los bloques destruibles
-*/
-std::vector<Entity> Physics::getBloquesDestruibles(EntityManager &em){
-    std::vector<Entity> vectorEntities;
-    vectorEntities=em.getEntities();
-
-    std::vector<Entity> vectorBloquesDestruibles;
-
-    for(const Entity& entidad : vectorEntities){
-        if(entidad.type == EntityType::DESTRUIBLE){
-            vectorBloquesDestruibles.push_back(entidad);
-        }
-    }
-
-    return vectorBloquesDestruibles;
-}
-
-
-
-/*
     METODO PROVISONAL: no las debo generar aqui
     Método que genera y devuelve una lista de las coordenadas
     INPUT: nada
     OUTPUT: posiciones centrales de todas las celdas del grid.
 */
 std::vector<Vector3> Physics::getGridCoordinates() {
-    // Define los parámetros del grid
-    float tileSize = 2.0f; // Tamaño de cada celda
-    int gridWidth = 13;    // Número de celdas en el eje X
-    int gridHeight = 11;   // Número de celdas en el eje Z
+    float tileSize = 2.0f;
+    int gridWidth = 13;
+    int gridHeight = 11;
 
-    float halfWidth = gridWidth * tileSize * 0.5f;
-    float halfHeight = gridHeight * tileSize * 0.5f;
+    //origen de la cuadrícula
+    float startX = -1.0f;
+    float startZ = -1.0f;
 
     std::vector<Vector3> gridCoordinates;
 
-    // Generar las coordenadas centrales de cada celda
+    //generar las coordenadas centrales de cada celda
     for (int z = 0; z < gridHeight; z++) {
         for (int x = 0; x < gridWidth; x++) {
-            float coordX = -halfWidth + (x * tileSize) + (tileSize * 0.5f);
-            float coordZ = -halfHeight + (z * tileSize) + (tileSize * 0.5f);
+            float coordX = startX + (x * tileSize) + (tileSize * 0.5f); // Ajuste al centro
+            float coordZ = startZ + (z * tileSize) + (tileSize * 0.5f); // Ajuste al centro
             gridCoordinates.push_back(Vector3{coordX, 0.0f, coordZ});
         }
     }
@@ -297,12 +326,13 @@ std::vector<Vector3> Physics::getGridCoordinates() {
 
 
 
+
 /*
     Método que ajusta la posición del jugador al centro de la celda más cercana
     INPUT: EntityManager, Entity, dirColisionX, dirColisionZ
     OUTPUT: Ninguno
 */
-void Physics::snapToClosestCell(EntityManager &em, Entity &player, float dirColisionX, float dirColisionZ) {
+void Physics::mapCollision(EntityManager &em, Entity &player, float dirColisionX, float dirColisionZ) {
     auto &fisicas = em.fisicas.get(player.fisica_key);
     std::vector<Vector3> gridCoordinates = getGridCoordinates();
 
@@ -311,7 +341,7 @@ void Physics::snapToClosestCell(EntityManager &em, Entity &player, float dirColi
     float minDistance = std::numeric_limits<float>::max();  //valor máximo que puede almacenar un float (para que cualquier distnacia calculada sea menor)
 
     for (const auto &cell : gridCoordinates) {
-        float distance = 
+        float distance =
             std::pow(fisicas.x - cell.x, 2) +
             std::pow(fisicas.z - cell.z, 2);
 
@@ -321,11 +351,125 @@ void Physics::snapToClosestCell(EntityManager &em, Entity &player, float dirColi
         }
     }
 
-    // Ajustar la posición del jugador al centro de la celda más cercana
+    // Ajustar la posición del jugador al centro dependiendo si choca por izq/drch o arriba/abajo
+    //izq/drch
     if (dirColisionX != 0.0f) {
         fisicas.x = closestCell.x;
     }
+    //arriba/abajo
     if (dirColisionZ != 0.0f) {
         fisicas.z = closestCell.z;
     }
+}
+
+
+/*
+    Método que calcula qué bloques destructibles son alcanzados por la explosión
+    Cuando encuentra un bloque destruible para el rango de la explosión en esa direccion.
+    También hace que si una explosión toca una bomba, esta explote
+    EN GENERAL SE OCUPA DE CUALQUIER COSA QUE PASA CON LAS EXPLOSIONES
+    INPUT: EntityManager y fisicaComponent
+    OUTPUT: std::vector<Entity> con los bloques destruibles a eliminar
+*/
+std::vector<Entity> Physics::calcularExplosion(EntityManager &em, fisicaComponent &bomba) {
+    std::vector<Entity> bloquesAEliminar;
+    std::vector<Entity> bloquesDestruibles = em.getEntitiesByType(EntityType::DESTRUIBLE);
+    std::vector<Vector3> posicionesIrrompibles = getPosicionesCubos();
+    std::vector<Entity> bombas = em.getEntitiesByType(EntityType::BOMBA);
+
+    float tileSize = 2.0f;
+    int range = bomba.expRange;
+
+    // Definir direcciones de propagación
+    std::vector<std::pair<int, int>> direcciones = {
+        {1, 0},   // Derecha
+        {-1, 0},  // Izquierda
+        {0, 1},   // Abajo
+        {0, -1}   // Arriba
+    };
+
+    for (std::pair<int, int> dir : direcciones) {
+        int dx = dir.first;
+        int dz = dir.second;
+
+        for (int step = 1; step <= range; step++) {
+            int checkX = (int)round(bomba.x / tileSize) + dx * step;
+            int checkZ = (int)round(bomba.z / tileSize) + dz * step;
+
+            bool bloqueEncontrado = false;
+
+            // Verificar bloques irrompibles
+            for (const Vector3 &pos : posicionesIrrompibles) {
+                int irrompibleTileX = (int)(round(pos.x / tileSize));
+                int irrompibleTileZ = (int)(round(pos.z / tileSize));
+
+                if (checkX == irrompibleTileX && checkZ == irrompibleTileZ) {
+                    bloqueEncontrado = true;
+                    break;
+                }
+            }
+            if (bloqueEncontrado) {
+                break;
+            }
+
+            // Verificar bloques destruibles
+            for (Entity &destruible : bloquesDestruibles) {
+                auto &physBloque = em.fisicas.get(destruible.fisica_key);
+
+                int destruibleTileX = (int)(round(physBloque.x / tileSize));
+                int destruibleTileZ = (int)(round(physBloque.z / tileSize));
+
+                if (checkX == destruibleTileX && checkZ == destruibleTileZ) {
+                    bloquesAEliminar.push_back(destruible);
+                    bloqueEncontrado = true;
+                    break;
+                }
+            }
+            if (bloqueEncontrado) {
+                break;
+            }
+
+            // Verificar otras bombas
+            for (Entity &bombaEntidad : bombas) {
+                auto &physBomba = em.fisicas.get(bombaEntidad.fisica_key);
+
+                int bombaTileX = (int)(round(physBomba.x / tileSize));
+                int bombaTileZ = (int)(round(physBomba.z / tileSize));
+
+                if (checkX == bombaTileX && checkZ == bombaTileZ) {
+                    // Marcar bomba para explotar pero detener la propagación
+                    if (!physBomba.isExploding) {
+                        physBomba.isExploding = true;
+                        physBomba.lifetime = physBomba.explosionDuration;
+                    }
+                    bloqueEncontrado = true;
+                    break;
+                }
+            }
+            if (bloqueEncontrado) {
+                break;
+            }
+
+            // Verificar otras entidades como el player o NPCs (si corresponde)
+            for (Entity &entidad : em.getEntities()) {
+                if (entidad.type == EntityType::PLAYER || entidad.type == EntityType::NPC) {
+                    auto &physEntidad = em.fisicas.get(entidad.fisica_key);
+
+                    int entidadTileX = (int)(round(physEntidad.x / tileSize));
+                    int entidadTileZ = (int)(round(physEntidad.z / tileSize));
+
+                    if (checkX == entidadTileX && checkZ == entidadTileZ) {
+                        //Aqui es donde tendría que poner que el npc o el player mueran
+                        bloqueEncontrado = true;
+                        break;
+                    }
+                }
+            }
+            if (bloqueEncontrado) {
+                break;
+            }
+        }
+    }
+
+    return bloquesAEliminar;
 }

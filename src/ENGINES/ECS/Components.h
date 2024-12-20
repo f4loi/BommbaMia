@@ -66,6 +66,7 @@ struct fisicaComponent
     int bombsPlaced{0};            // Bombas actualmente colocadas por la entidad
     int ownerId{-1};               // Identificador de la entidad que colocó la bomba
     float lifetime{-1.0f};         // Tiempo de vida restante de la bomba
+    bool explosionPropagated{false};
 };
 
 /*------------------ COMPONENTES DE RENDERIZADO ------------------

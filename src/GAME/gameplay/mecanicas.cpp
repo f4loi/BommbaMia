@@ -72,7 +72,6 @@ void actualizarBombas(EntityManager &em, AudioSystem &audioSystem, float deltaTi
             }
             else
             {
-                propagarExplosiones(em, e);
                 fisica.lifetime -= deltaTime;
                 if (fisica.lifetime <= 0.0f)
                 {
@@ -88,29 +87,6 @@ void eliminarEntidades(EntityManager &em, const std::vector<int> &entitiesToRemo
     for (int id : entitiesToRemove)
     {
         em.eraseEntity(id);
-    }
-}
-
-void propagarExplosiones(EntityManager &em, const Entity &e)
-{
-    // Obtén el componente físico de la bomba que está explotando
-    auto &fisica = em.fisicas.get(e.fisica_key);
-
-    // Recorre todas las entidades
-    auto entities = em.getEntities();
-    for (auto &other : entities)
-    {
-        // Verifica si es otra bomba y no es la misma que está explotando
-        if (other.type == EntityType::BOMBA && other.id != e.id)
-        {
-            auto &otherFisica = em.fisicas.get(other.fisica_key); // Obtén la física de la otra bomba
-            if (!otherFisica.isExploding && tocaBomba(fisica, otherFisica))
-            {
-                // Marca la otra bomba como explotando
-                otherFisica.isExploding = true;
-                otherFisica.lifetime = otherFisica.explosionDuration;
-            }
-        }
     }
 }
 
@@ -316,15 +292,6 @@ void MoveOrDie(EntityManager &em)
     OUTPUTS:
         - bool: True si las bombas están dentro del rango de explosión, False en caso contrario.
 */
-bool tocaBomba(const fisicaComponent &explodingBomb, const fisicaComponent &otherBomb)
-{
-    float dx = std::abs(explodingBomb.x - otherBomb.x); // Distancia en el eje X
-    float dz = std::abs(explodingBomb.z - otherBomb.z); // Distancia en el eje Z
-
-    // Verificar si están alineadas en un eje y dentro del rango de explosión
-    return ((dx == 0 && dz <= explodingBomb.expRange * 2.0f) ||
-            (dz == 0 && dx <= explodingBomb.expRange * 2.0f));
-}
 
 /*
     aplicarPowerUp

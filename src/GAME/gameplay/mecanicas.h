@@ -86,7 +86,6 @@ void eliminarEntidades(EntityManager &em, const std::vector<int> &entitiesToRemo
         - FisicaComponent& fisica: Componente físico de la bomba en explosión.
     OUTPUTS: Ninguno.
 */
-void propagarExplosiones(EntityManager &em, const Entity &e);
 
 
 /*
@@ -185,17 +184,6 @@ int countActiveBombs(const Entity &entity, EntityManager &em);
 */
 void MoveOrDie(EntityManager &em);
 
-/*
-    tocaBomba
-    ---------
-    Verifica si una bomba en explosión está dentro del rango de otra bomba.
-    INPUTS:
-        - const fisicaComponent& explodingBomb: Componente físico de la bomba en explosión.
-        - const fisicaComponent& otherBomb: Componente físico de otra bomba.
-    OUTPUTS:
-        - bool: True si están dentro del rango de explosión, False en caso contrario.
-*/
-bool tocaBomba(const fisicaComponent &explodingBomb, const fisicaComponent &otherBomb);
 
 /*
     aplicarPowerUp

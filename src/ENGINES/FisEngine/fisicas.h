@@ -14,16 +14,23 @@
 struct Physics{
 
     void update(EntityManager &em);
+    //
+    void alinearMovimiento(fisicaComponent &fisicas);
+    Vector3 alinearAlTile(const Vector3& position, float tileSize);
+    //
     bool checkBoxesCollision(BoundingBOX &box1, BoundingBOX &box2);
     Vector3 checkCollisionDirection(BoundingBOX& box1, BoundingBOX& box2);
     void irrompibleCollision(EntityManager &em, Entity &e);
     void destruibleCollision(EntityManager &em, Entity &e);
-    void manageCollision(EntityManager &em, Entity &e, float colisionX, float colisionZ);
+    void bombaBloqueRompible(EntityManager &em);
     std::vector<Vector3> getPosicionesCubos();
-    std::vector<Entity> getBloquesDestruibles(EntityManager &em);
     std::vector<Vector3> getGridCoordinates();
-    void snapToClosestCell(EntityManager &em, Entity &player, float dirColisionX, float dirColisionZ);
+    void mapCollision(EntityManager &em, Entity &player, float dirColisionX, float dirColisionZ);
+    std::vector<Entity> calcularExplosion(EntityManager &em, fisicaComponent &bomba);
 
+
+    //private:
+    //std::vector<float> posicionesCubosIrrompibles;
 };
 
 
