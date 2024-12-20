@@ -21,8 +21,7 @@ Juego::Juego() : jugando(true),
     --------------
     Destructor que cierra el motor gráfico y libera los recursos asociados.
 */
-Juego::~Juego()
-{
+Juego::~Juego() {
     ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");//coge la instancia unica del motor
     motorRaylib.closeMotor();
     audioSystem.shutdown(); // Liberar recursos del sistema de sonido
@@ -36,6 +35,9 @@ void Juego::reset() {
     }
 
     this->iniciarEntidades();
+    ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");//coge la instancia unica del motor
+    motorRaylib.dibujaBloquesDestruibles(em);
+
     minutosDeJuego = 3;
     contadorCuadrosJuego = 0;
 }
@@ -47,8 +49,7 @@ void Juego::reset() {
     ------------------------
     Inicializa las entidades principales del juego, como el jugador.
 */
-void Juego::iniciarEntidades()
-{
+void Juego::iniciarEntidades() {
     // Creación del jugador
     Entity &player = em.createEntity(EntityType::PLAYER);
     fisicaComponent fisicaJugador{0.0f, 0.0f, 0.0f}; // Posición inicial
@@ -70,8 +71,7 @@ void Juego::iniciarEntidades()
     -----------------
     Inicializa el grafo para la IA y ejecuta un ejemplo de búsqueda de caminos con A*.
 */
-void Juego::iniciarIA()
-{
+void Juego::iniciarIA() {
     // Inicialización del grafo
     Grafo grafo;
     grafo.inicializar(); // Crea nodos y conexiones del grafo
@@ -111,8 +111,7 @@ void Juego::iniciarIA()
     Coordina la inicialización de todos los subsistemas y elementos del juego.
     Incluye la inicialización de entidades, IA, motor gráfico y otros subsistemas.
 */
-void Juego::iniciarTodo()
-{
+void Juego::iniciarTodo() {
     compruebaJuego = true;
     ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");//coge la instancia unica del motor
     // Inicializar entidades principales
@@ -149,8 +148,7 @@ void Juego::iniciarTodo()
         3. Actualizar IA si es necesario.
         4. Renderizar todos los elementos en pantalla.
 */
-void Juego::game()
-{
+void Juego::game() {
     ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");//coge la instancia unica del motor
         // Obtiene al jugador y gestiona las mecánicas
         Entity &player = em.getEntityOfType(EntityType::PLAYER);
@@ -171,7 +169,7 @@ void Juego::game()
 }
 
 
-void Juego::bucleJuegoUpdate(){
+void Juego::bucleJuegoUpdate() {
      // Obtiene al jugador y gestiona las mecánicas
         Entity &player = em.getEntityOfType(EntityType::PLAYER);
         gameplay(em, seleccionActual, player, audioSystem); // Procesa inputs y menú
@@ -180,7 +178,7 @@ void Juego::bucleJuegoUpdate(){
         audioSystem.update();
 
         comprobarEscena(em, player);
- }
+}
 
   bool Juego::getTiempo() {
 
