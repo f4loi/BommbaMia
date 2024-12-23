@@ -14,7 +14,7 @@ int main() {
     ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     SceneManager ESM;  //creamos el manegador de escenas
     //creamos las escenas del juego
-    Juego juego;
+    Juego juego(motorRaylib);
     Menu menu;
     //inicializa las escenas
     juego.init();

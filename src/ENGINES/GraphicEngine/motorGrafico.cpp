@@ -104,6 +104,7 @@ void ElMotorRaylib::acabarEscena()
 void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
 {
     auto &fisica = em.fisicas.get(e.fisica_key);
+    auto &bomb = em.bombs.get(e.bomb_key);
     auto &render = em.renders.get(e.render_key);
 
     if (e.type == EntityType::PLAYER)
@@ -113,7 +114,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
     }
     else if (e.type == EntityType::BOMBA)
     {
-        if (!fisica.isExploding)
+        if (!bomb.isExploding)
         {
             DibujarEsfera({fisica.x, fisica.y, fisica.z}, render.size, render.color);
         }
@@ -123,7 +124,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
             DibujarCubo(centro, 2.0f, 2.0f, 2.0f, RED);
             DibujarAlambresCubo(centro, 2.0f, 2.0f, 2.0f, YELLOW);
             // Dibujar cruz de explosión
-            for (int i = 1; i <= fisica.expRange; ++i)
+            for (int i = 1; i <= bomb.expRange; ++i)
             {
                 Vector3 posDerecha = {fisica.x + i * 2.0f, fisica.y, fisica.z};
                 DibujarCubo(posDerecha, 2.0f, 2.0f, 2.0f, RED);
@@ -663,6 +664,7 @@ void ElMotorRaylib::dibujaDebugInfo(EntityManager &em)
         }
 
         auto &fisica = em.fisicas.get(entity.fisica_key);
+        auto &bomb = em.bombs.get(entity.bomb_key);
 
         std::string entityType;
         switch (entity.type)
@@ -688,14 +690,14 @@ void ElMotorRaylib::dibujaDebugInfo(EntityManager &em)
         DibujarTextos(info, posX, offsetY, fontSize, DARKGRAY);
         offsetY += lineHeight;
 
-        snprintf(info, sizeof(info), "Vida: %.1f | Bombas: %d/%d", fisica.vida, fisica.bombsPlaced, fisica.maxBombs);
+        snprintf(info, sizeof(info), "Vida: %.1f | Bombas: %d/%d", fisica.vida, bomb.bombsPlaced, bomb.maxBombs);
         DibujarTextos(info, posX, offsetY, fontSize, DARKGRAY);
         offsetY += lineHeight;
 
         // Mostrar el rango de explosión si es un PLAYER
         if (entity.type == EntityType::PLAYER)
         {
-            snprintf(info, sizeof(info), "Rango de explosion: %d", fisica.expRange);
+            snprintf(info, sizeof(info), "Rango de explosion: %d", bomb.expRange);
             DibujarTextos(info, posX, offsetY, fontSize, BLUE);
             offsetY += lineHeight;
         }
@@ -704,8 +706,8 @@ void ElMotorRaylib::dibujaDebugInfo(EntityManager &em)
         if (entity.type == EntityType::BOMBA)
         {
             snprintf(info, sizeof(info), "Exploding: %s | Lifetime: %.2f",
-                     fisica.isExploding ? "Yes" : "No",
-                     fisica.lifetime);
+                     bomb.isExploding ? "Yes" : "No",
+                     bomb.lifetime);
             DibujarTextos(info, posX, offsetY, fontSize, GRAY);
             offsetY += lineHeight;
         }
