@@ -3,7 +3,7 @@
 #include "src/GAME/Scenes/menu.h"
 #include "src/GAME/Scenes/sceneManager.h"
 #include "src/GAME/Scenes/escena.h"
-#include "src/ENGINES/GraphicEngine/motorGrafico.h" // Motor gráfico
+#include "src/Sys/RenderSystem.h"
 
 /*
     Desde el main unicamente se llamara al Manejador de Escenas para controlar el juego.

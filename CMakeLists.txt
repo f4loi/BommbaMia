@@ -16,7 +16,8 @@ file(GLOB_RECURSE SOURCES "${SRC_DIR}/*.cpp")
 
 # Incluye los directorios para cabeceras
 include_directories(
-    "${SRC_DIR}/ENGINES/ECS"
+    "${SRC_DIR}/Sys/"
+    "${SRC_DIR}/AlmondGE"
     "${SRC_DIR}/ENGINES/FisEngine"
     "${SRC_DIR}/ENGINES/GraphicEngine"
     "${SRC_DIR}/ENGINES/IAEngine"
@@ -24,6 +25,8 @@ include_directories(
     "${SRC_DIR}/ENGINES/musicEngine"
     "${SRC_DIR}/GAME/gameplay"
     "${SRC_DIR}/GAME/Scenes"
+    "${SRC_DIR}/CMP"
+    
     "${CMAKE_SOURCE_DIR}/fmod/api/core/inc"    # Cabeceras de FMOD core
     "${CMAKE_SOURCE_DIR}/fmod/api/studio/inc"  # Cabeceras de FMOD studio
 )

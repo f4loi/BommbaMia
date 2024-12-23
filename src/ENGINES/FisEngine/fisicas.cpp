@@ -3,6 +3,7 @@
 void Physics::update(EntityManager &em){
     Entity& player = em.getEntityOfType(EntityType::PLAYER);
     auto &fisicasPlayer = em.fisicas.get(player.fisica_key); // obtengo los componentes fisicos de la entidad (PLAYER)
+    auto &bombPlayer = em.bombs.get(player.bomb_key); // obtengo los componentes fisicos de la entidad (PLAYER)
     fisicasPlayer.updateBoundingBox();
 
     Entity& npc = em.getEntityOfType(EntityType::NPC);
@@ -20,8 +21,8 @@ void Physics::update(EntityManager &em){
     bombaBloqueRompible(em);
 
     //Si la bomba no esta explotando, reseteo explosionPropagated
-    if (!fisicasPlayer.isExploding) {
-        fisicasPlayer.explosionPropagated = false;
+    if (!bombPlayer.isExploding) {
+        bombPlayer.explosionPropagated = false;
     }
 }
 
@@ -219,11 +220,12 @@ void Physics::bombaBloqueRompible(EntityManager &em) {
 
     for (Entity &bomba : bombas) {
         auto &fisicaBomba = em.fisicas.get(bomba.fisica_key);
+        auto &bombBomba = em.bombs.get(bomba.bomb_key);
 
-        if (fisicaBomba.isExploding && !fisicaBomba.explosionPropagated) {
-            fisicaBomba.explosionPropagated = true;
+        if (bombBomba.isExploding && !bombBomba.explosionPropagated) {
+            bombBomba.explosionPropagated = true;
 
-            std::vector<Entity> bloques = calcularExplosion(em, fisicaBomba);
+            std::vector<Entity> bloques = calcularExplosion(em, fisicaBomba, bombBomba);
             for (const auto &bloque : bloques) {
                 bloquesAEliminar.push_back(bloque);
             }
@@ -371,7 +373,7 @@ void Physics::mapCollision(EntityManager &em, Entity &player, float dirColisionX
     INPUT: EntityManager y fisicaComponent
     OUTPUT: std::vector<Entity> con los bloques destruibles a eliminar
 */
-std::vector<Entity> Physics::calcularExplosion(EntityManager &em, fisicaComponent &bomba) {
+std::vector<Entity> Physics::calcularExplosion(EntityManager &em, fisicaComponent &bomba, bombaComponent &bombaPOS) {
     std::vector<Entity> bloquesAEliminar;
     std::vector<Entity> bloquesDestruibles = em.getEntitiesByType(EntityType::DESTRUIBLE);
     std::vector<Vector3> posicionesIrrompibles = getPosicionesCubos();
@@ -379,7 +381,7 @@ std::vector<Entity> Physics::calcularExplosion(EntityManager &em, fisicaComponen
     std::vector<Entity> NPCs = em.getEntitiesByType(EntityType::NPC);
 
     float tileSize = 2.0f;
-    int range = bomba.expRange;
+    int range = bombaPOS.expRange;
 
     // Definir direcciones de propagación
     std::vector<std::pair<int, int>> direcciones = {
@@ -433,15 +435,16 @@ std::vector<Entity> Physics::calcularExplosion(EntityManager &em, fisicaComponen
             // Verificar otras bombas
             for (Entity &bombaEntidad : bombas) {
                 auto &physBomba = em.fisicas.get(bombaEntidad.fisica_key);
+                auto &bombBomba = em.bombs.get(bombaEntidad.bomb_key);
 
                 int bombaTileX = (int)(round(physBomba.x / tileSize));
                 int bombaTileZ = (int)(round(physBomba.z / tileSize));
 
                 if (checkX == bombaTileX && checkZ == bombaTileZ) {
                     // Marcar bomba para explotar pero detener la propagación
-                    if (!physBomba.isExploding) {
-                        physBomba.isExploding = true;
-                        physBomba.lifetime = physBomba.explosionDuration;
+                    if (!bombBomba.isExploding) {
+                        bombBomba.isExploding = true;
+                        bombBomba.lifetime = bombBomba.explosionDuration;
                     }
                     bloqueEncontrado = true;
                     break;

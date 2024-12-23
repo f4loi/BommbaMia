@@ -1,8 +1,7 @@
 #ifndef JUEGO_H
 #define JUEGO_H
 
-#include "../../ENGINES/ECS/EntityManager.h"          // Gestión de entidades
-#include "../../ENGINES/GraphicEngine/motorGrafico.h" // Motor gráfico
+#include "../AlmondGE/EntityManager.h"          // Gestión de entidades
 #include "../../ENGINES/FisEngine/fisicas.h"          // Motor de físicas
 #include "../../ENGINES/musicEngine/audioManager.h"   // Motor de audio
 #include "escena.h"  

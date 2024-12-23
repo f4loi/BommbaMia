@@ -1,7 +1,7 @@
 #ifndef MECANICAS_H
 #define MECANICAS_H
 
-#include "../../ENGINES/ECS/EntityManager.h"
+#include "../../AlmondGE/EntityManager.h"
 #include "../../ENGINES/musicEngine/audioManager.h" // Motor de audio
 
 extern bool npcMovementEnabled;

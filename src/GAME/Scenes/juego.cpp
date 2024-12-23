@@ -2,6 +2,10 @@
 #include "../gameplay/mecanicas.h"
 #include "../../ENGINES/IAEngine/graph.h"
 #include "../../ENGINES/IAEngine/astar.h"
+#include "../../Sys/RenderSystem.h" // Motor gráfico
+
+
+RenderSystem renderSys;
 
 /* ===================== CONSTRUCTOR Y DESTRUCTOR ===================== */
 
@@ -164,7 +168,7 @@ void Juego::game() {
         audioSystem.update();
 
         // Renderiza el contenido en pantalla
-        motorRaylib.gameRender(em, seleccionActual, tiempoRestante);
+       renderSys.RenderUpdate(seleccionActual, tiempoRestante);
 
         // Finaliza la escena
         motorRaylib.acabarEscena();

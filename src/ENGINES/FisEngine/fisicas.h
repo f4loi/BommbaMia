@@ -1,7 +1,7 @@
 #ifndef PHYSICSENGINE_H
 #define PHYSICSENGINE_H
 
-#include "../ECS/EntityManager.h"
+#include "../AlmondGE/EntityManager.h"
 #include "../ECS/entity.h"
 #include <string>
 #include <iostream>
@@ -26,7 +26,7 @@ struct Physics{
     std::vector<Vector3> getPosicionesCubos();
     std::vector<Vector3> getGridCoordinates();
     void mapCollision(EntityManager &em, Entity &player, float dirColisionX, float dirColisionZ);
-    std::vector<Entity> calcularExplosion(EntityManager &em, fisicaComponent &bomba);
+    std::vector<Entity> calcularExplosion(EntityManager &em, fisicaComponent &bomba, bombaComponent &bombaPOS);
 
 
     //private:

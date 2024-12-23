@@ -1,10 +1,8 @@
-#ifndef ENTITYMANAGER_H
-#define ENTITYMANAGER_H
+#pragma once
 
+#include "../CMP/Entity.h"
+#include "../utils/slotmap.hpp"  // Incluye la estructura de Slotmap para gestionar componentes
 #include <vector>
-#include "Components.h" // Incluye las definiciones de componentes
-#include "entity.h"     // Incluye la definición de entidades
-#include "slotmap.hpp"  // Incluye la estructura de Slotmap para gestionar componentes
 #include <functional>   // Permite usar std::function para aplicar funciones a entidades
 
 /*
@@ -123,6 +121,7 @@ public:
     Slotmap<renderComponent, 100> renders;   // Gestor de componentes de renderizado
     Slotmap<powerUpComponent, 100> powerUps; // Gestor de componentes de power-ups
     Slotmap<soundComponent, 100> sounds;     // Gestor de componentes de power-ups
+    Slotmap<bombaComponent, 100> bombs;     // Gestor de componentes de power-ups
 
 private:
     /*
@@ -143,4 +142,4 @@ private:
     int nextId;
 };
 
-#endif // ENTITYMANAGER_H
+

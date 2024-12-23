@@ -1,6 +1,6 @@
 #include "motorGrafico.h"
 #include "../ECS/entity.h"
-#include "../ECS/EntityManager.h"
+#include "../AlmondGE/EntityManager.h"
 #include <vector>
 #include <string>
 #include <iostream>

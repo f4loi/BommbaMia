@@ -4,7 +4,7 @@
 #include "raylib.h"               // Biblioteca gráfica Raylib
 #include <stdexcept>              // Manejo de excepciones
 #include <string>                 // Uso de cadenas de texto
-#include "../ECS/EntityManager.h" // Gestión de entidades del juego
+#include "../AlmondGE/EntityManager.h" // Gestión de entidades del juego
 
 /*
     Clase: ElMotorRaylib
