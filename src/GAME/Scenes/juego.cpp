@@ -55,6 +55,20 @@ void Juego::reset()
     ------------------------
     Inicializa las entidades principales del juego, como el jugador.
 */
+
+ // Heurística simple
+    class SimpleHeuristic : public Heuristics {
+    public:
+        double estimate(Nodo *current, Nodo *goal) const override {
+            double dx = current->getPosX() - goal->getPosX();
+            double dy = current->getPosY() - goal->getPosY();
+            return sqrt(dx * dx + dy * dy); // Distancia euclidiana
+        }
+    };
+
+    SimpleHeuristic heuristic;
+
+
 void Juego::iniciarEntidades()
 {
 
@@ -88,17 +102,7 @@ void Juego::iniciarIA() {
     Nodo *start = iaSystem.obtenerNodoPorId(0);    // Nodo de inicio
     Nodo *goal = iaSystem.obtenerNodoPorId(112);  // Nodo objetivo
 
-    // Heurística simple
-    class SimpleHeuristic : public Heuristics {
-    public:
-        double estimate(Nodo *current, Nodo *goal) const override {
-            double dx = current->getPosX() - goal->getPosX();
-            double dy = current->getPosY() - goal->getPosY();
-            return sqrt(dx * dx + dy * dy); // Distancia euclidiana
-        }
-    };
-
-    SimpleHeuristic heuristic;
+   
 
     // Encuentra el camino usando el sistema de IA
     auto path = iaSystem.encontrarCamino(0, 112, heuristic);
@@ -182,13 +186,37 @@ void Juego::game()
     motorRaylib.acabarEscena();
 }
 
-void Juego::bucleJuegoUpdate()
-{
+void Juego::bucleJuegoUpdate() {
     // Obtiene al jugador y gestiona las mecánicas
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
-    gameplay(em, seleccionActual, player, audioSystem); // Procesa inputs y menú
-    // Actualiza las físicas de las entidades
+    gameplay(em, seleccionActual, player, audioSystem);
+
+    // Actualiza las físicas
     physics.update(em);
+
+    // Ejemplo de uso del sistema de IA para mover un NPC hacia el jugador
+    Entity &npc = em.getEntityOfType(EntityType::NPC);
+    auto &fisicaNPC = em.fisicas.get(npc.fisica_key);
+    auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
+
+    // Encuentra los nodos más cercanos al NPC y al jugador
+    Nodo *npcNodo = iaSystem.obtenerNodoPorId((int)round(fisicaNPC.x / 2.0) + (int)round(fisicaNPC.z / 2.0) * 13);
+    Nodo *playerNodo = iaSystem.obtenerNodoPorId((int)round(fisicaPlayer.x / 2.0) + (int)round(fisicaPlayer.z / 2.0) * 13);
+
+    if (npcNodo && playerNodo) {
+        SimpleHeuristic heuristic;
+        auto path = iaSystem.encontrarCamino(npcNodo->getId(), playerNodo->getId(), heuristic);
+
+        if (!path.empty()) {
+            // Mover el NPC al primer nodo del camino
+            Conexion *primeraConexion = path.front();
+            Nodo *siguienteNodo = primeraConexion->getTo();
+            fisicaNPC.x = siguienteNodo->getPosX() * 2.0f;
+            fisicaNPC.z = siguienteNodo->getPosY() * 2.0f;
+        }
+    }
+
+    // Actualiza el sistema de audio
     audioSystem.update();
 
     comprobarEscena(em, player);
