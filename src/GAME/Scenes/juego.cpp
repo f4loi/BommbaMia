@@ -1,6 +1,8 @@
 #include "juego.h"
-#include "../gameplay/mecanicas.h"
-#include "../../Sys/RenderSystem.h" // Motor gráfico
+#include "../../Sys/GameplaySystem.h" // Mecánicas de juego
+#include "../../Sys/RenderSystem.h"    // Motor gráfico
+#include "../../Sys/IAsystem.h"        // Sistema de IA
+#include "../../Sys/FisicaSystem.h"    // Sistema de físicas
 #include "escena.h"
 #include "sceneManager.h"
 
@@ -13,10 +15,21 @@
     Utiliza una resolución de 1280x720 con una relación de aspecto 16:9.
 */
 Juego::Juego(ElMotorRaylib &motorRaylib)
-    : motorRaylib(motorRaylib), // Inicialización de la referencia al motor gráfico
+    : motorRaylib(motorRaylib),
       renderSys(motorRaylib, em),
       jugando(true),
-      audioSystem(em) {
+      audioSystem(em),
+      // Aquí se inicializan los sistemas
+      physics(),
+      iaSystem(),
+      bombSystem(),       
+      gameplay(em),
+      seleccionActual(0),
+      tiempoRestante(0.0f),
+      minutosDeJuego(3),
+      contadorCuadrosJuego(0),
+      compruebaJuego(true)
+{
 }
 
 /*
@@ -170,7 +183,7 @@ void Juego::game()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia"); // coge la instancia unica del motor
     // Obtiene al jugador y gestiona las mecánicas
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
-    gameplay(em, seleccionActual, player, audioSystem); // Procesa inputs y menú
+    
 
     // Comienza una nueva escena para renderizar
     motorRaylib.empezarEscena();
@@ -189,7 +202,7 @@ void Juego::game()
 void Juego::bucleJuegoUpdate() {
     // Obtiene al jugador y gestiona las mecánicas
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
-    gameplay(em, seleccionActual, player, audioSystem);
+    
 
     // Actualiza las físicas
     physics.update(em);

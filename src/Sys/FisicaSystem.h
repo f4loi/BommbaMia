@@ -9,7 +9,8 @@
 #include <algorithm>
 #include <cmath>
 
-class FisicaSystem {
+class FisicaSystem
+{
 public:
     void update(EntityManager &em);
     void alinearMovimiento(fisicaComponent &fisicas);
@@ -23,6 +24,7 @@ public:
     std::vector<Vector3> getGridCoordinates();
     void mapCollision(EntityManager &em, Entity &player, float dirColisionX, float dirColisionZ);
     std::vector<Entity> calcularExplosion(EntityManager &em, fisicaComponent &bomba, bombaComponent &bombaPOS);
+    void moverEntidad(EntityManager &em, Entity &e, float ax, float az);
 };
 
 #endif // FISICASYSTEM_H

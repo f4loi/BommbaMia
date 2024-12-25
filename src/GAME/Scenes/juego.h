@@ -1,15 +1,23 @@
-#include "../../Sys/IAsystem.h" // Incluye el nuevo sistema de IA
-#include "../../Sys/FisicaSystem.h"
+#ifndef JUEGO_H
+#define JUEGO_H
+
+#include "../../Sys/GameplaySystem.h" // Mecánicas de juego
+#include "../../Sys/RenderSystem.h"    // Motor gráfico
+#include "../../Sys/IAsystem.h"        // Sistema de IA
+#include "../../Sys/FisicaSystem.h"    // Sistema de físicas
+#include "../../Sys/BombSystem.h"
 #include "../../ENGINES/musicEngine/audioManager.h"
 
 class Juego : public Escena {
 private:
     ElMotorRaylib &motorRaylib;
+    BombSystem bombSystem;
+    GameplaySystem gameplay;
     RenderSystem renderSys;
     EntityManager em;
     AudioSystem audioSystem;
     FisicaSystem physics;
-    IASystem iaSystem; // Nueva instancia del sistema de IA
+    IASystem iaSystem;
     bool jugando;
     int seleccionActual;
     float tiempoRestante;
@@ -18,18 +26,22 @@ private:
     const int cuadrosMaximosJuego = 10800;
     bool compruebaJuego;
 
+    void manejarInput(); // Manejar las entradas del jugador
+
 public:
     Juego(ElMotorRaylib &motorRaylib);
     ~Juego();
 
-    void init();             // Inicializar el juego
-    void reset();            // Resetear el juego
-    void iniciarEntidades(); // Inicializar entidades
-    void iniciarIA();        // Inicializar IA
-    void iniciarTodo();      // Inicializar todos los subsistemas
-    void game();             // Bucle principal del juego
-    void bucleJuegoUpdate(); // Actualizar la lógica del juego
-    void bucleJuegoRender(); // Renderizar la escena del juego
-    bool getTiempo();        // Obtener tiempo restante
-    void comprobarEscena(EntityManager &em, Entity &p); // Comprobar la escena
+    void init();
+    void reset();
+    void iniciarEntidades();
+    void iniciarIA();
+    void iniciarTodo();
+    void game();
+    void bucleJuegoUpdate();
+    void bucleJuegoRender();
+    bool getTiempo();
+    void comprobarEscena(EntityManager &em, Entity &p);
 };
+
+#endif

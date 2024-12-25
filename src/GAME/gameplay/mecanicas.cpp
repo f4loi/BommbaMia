@@ -10,19 +10,19 @@
 bool npcMovementEnabled = true; // Movimiento activado por defecto
 
 /*===============METODOS PARA GAMEPLAY===================*/
-void manejarInputsJugador(EntityManager &em, int &seleccionActual, Entity &jugador)
-{
-    auto entities = em.getEntities();
-    for (auto &entity : entities)
-    {
-        if (entity.type == EntityType::PLAYER)
-        {
-            InputsKeyboared(em, entity);
-            gestionarMenuPowerUps(seleccionActual, entity, em);
-            break;
-        }
-    }
-}
+// void manejarInputsJugador(EntityManager &em, int &seleccionActual, Entity &jugador)
+// {
+//     auto entities = em.getEntities();
+//     for (auto &entity : entities)
+//     {
+//         if (entity.type == EntityType::PLAYER)
+//         {
+//             InputsKeyboared(em, entity);
+//             gestionarMenuPowerUps(seleccionActual, entity, em);
+//             break;
+//         }
+//     }
+// }
 
 void alternarMovimientoNPC(bool &npcMovementEnabled)
 {
@@ -48,47 +48,47 @@ void moverNPCs(EntityManager &em, bool npcMovementEnabled, Entity &jugador)
     }
 }
 
-void actualizarBombas(EntityManager &em, AudioSystem &audioSystem, float deltaTime, std::vector<int> &entitiesToRemove)
-{
-    auto entities = em.getEntities();
-    for (auto &e : entities)
-    {
-        if (e.type == EntityType::BOMBA)
-        {
-            auto &fisica = em.fisicas.get(e.fisica_key);
-            auto &sound = em.sounds.get(e.sound_key);
-            auto pos = em.getTilePosition({fisica.x, fisica.y, fisica.z});
-            std::cout << "posicion de la bomba: " << pos.x << " " << pos.y << std::endl;
+// void actualizarBombas(EntityManager &em, AudioSystem &audioSystem, float deltaTime, std::vector<int> &entitiesToRemove)
+// {
+//     auto entities = em.getEntities();
+//     for (auto &e : entities)
+//     {
+//         if (e.type == EntityType::BOMBA)
+//         {
+//             auto &fisica = em.fisicas.get(e.fisica_key);
+//             auto &sound = em.sounds.get(e.sound_key);
+//             auto pos = em.getTilePosition({fisica.x, fisica.y, fisica.z});
+//             std::cout << "posicion de la bomba: " << pos.x << " " << pos.y << std::endl;
 
-            if (!fisica.isExploding)
-            {
-                fisica.lifetime -= deltaTime;
-                if (fisica.lifetime <= 0.0f)
-                {
-                    fisica.isExploding = true;
-                    audioSystem.playEvent(sound.eventPath);
-                    fisica.lifetime = fisica.explosionDuration;
-                }
-            }
-            else
-            {
-                fisica.lifetime -= deltaTime;
-                if (fisica.lifetime <= 0.0f)
-                {
-                    entitiesToRemove.push_back(e.id);
-                }
-            }
-        }
-    }
-}
+//             if (!fisica.isExploding)
+//             {
+//                 fisica.lifetime -= deltaTime;
+//                 if (fisica.lifetime <= 0.0f)
+//                 {
+//                     fisica.isExploding = true;
+//                     audioSystem.playEvent(sound.eventPath);
+//                     fisica.lifetime = fisica.explosionDuration;
+//                 }
+//             }
+//             else
+//             {
+//                 fisica.lifetime -= deltaTime;
+//                 if (fisica.lifetime <= 0.0f)
+//                 {
+//                     entitiesToRemove.push_back(e.id);
+//                 }
+//             }
+//         }
+//     }
+// }
 
-void eliminarEntidades(EntityManager &em, const std::vector<int> &entitiesToRemove)
-{
-    for (int id : entitiesToRemove)
-    {
-        em.eraseEntity(id);
-    }
-}
+// void eliminarEntidades(EntityManager &em, const std::vector<int> &entitiesToRemove)
+// {
+//     for (int id : entitiesToRemove)
+//     {
+//         em.eraseEntity(id);
+//     }
+// }
 
 /*
     gameplay
@@ -126,46 +126,46 @@ void gameplay(EntityManager &em, int &seleccionActual, Entity &jugador, AudioSys
         - jugador: Referencia a la entidad controlada por el jugador.
     OUTPUTS: Ninguno.
 */
-void InputsKeyboared(EntityManager &em, Entity &jugador)
-{
-    auto &fisica = em.fisicas.get(jugador.fisica_key); // Obtiene el componente físico del jugador.
+// void InputsKeyboared(EntityManager &em, Entity &jugador)
+// {
+//     auto &fisica = em.fisicas.get(jugador.fisica_key); // Obtiene el componente físico del jugador.
 
-    // Resetear aceleraciones.
-    fisica.ax = 0.0f;
-    fisica.az = 0.0f;
+//     // Resetear aceleraciones.
+//     fisica.ax = 0.0f;
+//     fisica.az = 0.0f;
 
-    // Controlar el retraso para acciones específicas.
-    if (fisica.delay > 0.0f)
-    {
-        fisica.delay -= GetFrameTime();
-    }
+//     // Controlar el retraso para acciones específicas.
+//     if (fisica.delay > 0.0f)
+//     {
+//         fisica.delay -= GetFrameTime();
+//     }
 
-    // Detectar entradas del teclado y actualizar aceleraciones.
-    if (IsKeyDown(KEY_RIGHT))
-        fisica.ax = 0.05f;
-    if (IsKeyDown(KEY_LEFT))
-        fisica.ax = -0.05f;
-    if (IsKeyDown(KEY_UP))
-        fisica.az = -0.05f;
-    if (IsKeyDown(KEY_DOWN))
-        fisica.az = 0.05f;
+//     // Detectar entradas del teclado y actualizar aceleraciones.
+//     if (IsKeyDown(KEY_RIGHT))
+//         fisica.ax = 0.05f;
+//     if (IsKeyDown(KEY_LEFT))
+//         fisica.ax = -0.05f;
+//     if (IsKeyDown(KEY_UP))
+//         fisica.az = -0.05f;
+//     if (IsKeyDown(KEY_DOWN))
+//         fisica.az = 0.05f;
 
-    // Colocar bomba con la tecla "A".
-    if (IsKeyDown(KEY_A) && fisica.delay <= 0.0f)
-    {
-        creaBomba(jugador, em);
-        fisica.delay = 0.5f;
-    }
+//     // Colocar bomba con la tecla "A".
+//     if (IsKeyDown(KEY_A) && fisica.delay <= 0.0f)
+//     {
+//         creaBomba(jugador, em);
+//         fisica.delay = 0.5f;
+//     }
 
-    // Aplicar power-up con la tecla "L".
-    if (IsKeyPressed(KEY_L))
-    {
-        aplicarPowerUp(jugador, PowerUpType::BOMB_UP, em);
-    }
+//     // Aplicar power-up con la tecla "L".
+//     if (IsKeyPressed(KEY_L))
+//     {
+//         aplicarPowerUp(jugador, PowerUpType::BOMB_UP, em);
+//     }
 
-    // Mover la entidad.
-    move(ControlDeAcceleraccion(fisica), jugador, em);
-}
+//     // Mover la entidad.
+//     move(ControlDeAcceleraccion(fisica), jugador, em);
+// }
 
 /*
     ControlDeAcceleraccion
@@ -218,39 +218,39 @@ void move(Vector3 delta, Entity &jugador, EntityManager &em)
         - em: Referencia al EntityManager.
     OUTPUTS: Ninguno.
 */
-void creaBomba(const Entity &jugador, EntityManager &em)
-{
-    auto &fisica = em.fisicas.get(jugador.fisica_key);
+// void creaBomba(const Entity &jugador, EntityManager &em)
+// {
+//     auto &fisica = em.fisicas.get(jugador.fisica_key);
 
-    if (fisica.bombsPlaced < fisica.maxBombs)
-    {
-        Entity &bomba = em.createEntity(EntityType::BOMBA);
+//     if (fisica.bombsPlaced < fisica.maxBombs)
+//     {
+//         Entity &bomba = em.createEntity(EntityType::BOMBA);
 
-        const float tileSize = 2.0f;
+//         const float tileSize = 2.0f;
 
-        float bombaX = round(fisica.x / tileSize) * tileSize;
-        float bombaZ = round(fisica.z / tileSize) * tileSize;
+//         float bombaX = round(fisica.x / tileSize) * tileSize;
+//         float bombaZ = round(fisica.z / tileSize) * tileSize;
 
-        fisicaComponent fisicaBomba{bombaX, fisica.y, bombaZ};
-        renderComponent renderBomba{1.0f, RED};
-        powerUpComponent powerBloque{};
-        soundComponent soundBomba{
-            "event:/Gameplay/Explosion", // Ruta del evento
-            false,                       // No reproducir inmediatamente
-            false,                       // No en bucle
-            false,                       // No está reproduciendo todavía
-            1.0f                         // Volumen predeterminado
-        };
+//         fisicaComponent fisicaBomba{bombaX, fisica.y, bombaZ};
+//         renderComponent renderBomba{1.0f, RED};
+//         powerUpComponent powerBloque{};
+//         soundComponent soundBomba{
+//             "event:/Gameplay/Explosion", // Ruta del evento
+//             false,                       // No reproducir inmediatamente
+//             false,                       // No en bucle
+//             false,                       // No está reproduciendo todavía
+//             1.0f                         // Volumen predeterminado
+//         };
 
-        fisicaBomba.expRange = fisica.expRange; // Copia el rango del jugador
-        fisicaBomba.ownerId = jugador.id;
-        fisicaBomba.lifetime = 3.0f; // La bomba se auto-destruye en 3 segundos
+//         fisicaBomba.expRange = fisica.expRange; // Copia el rango del jugador
+//         fisicaBomba.ownerId = jugador.id;
+//         fisicaBomba.lifetime = 3.0f; // La bomba se auto-destruye en 3 segundos
 
-        em.createEntityComponents(bomba, fisicaBomba, renderBomba, powerBloque, soundBomba);
+//         em.createEntityComponents(bomba, fisicaBomba, renderBomba, powerBloque, soundBomba);
 
-        fisica.bombsPlaced++;
-    }
-}
+//         fisica.bombsPlaced++;
+//     }
+// }
 
 /*
     MoveOrDie
@@ -303,125 +303,125 @@ void MoveOrDie(EntityManager &em)
         - em: Referencia al EntityManager.
     OUTPUTS: Ninguno.
 */
-void aplicarPowerUp(Entity &jugador, PowerUpType tipo, EntityManager &em)
-{
-    auto &fisica = em.fisicas.get(jugador.fisica_key);
+// void aplicarPowerUp(Entity &jugador, PowerUpType tipo, EntityManager &em)
+// {
+//     auto &fisica = em.fisicas.get(jugador.fisica_key);
 
-    switch (tipo)
-    {
-    case PowerUpType::BOMB_UP:
-        fisica.maxBombs += 1; // Incrementar bombas máximas
-        break;
+//     switch (tipo)
+//     {
+//     case PowerUpType::BOMB_UP:
+//         fisica.maxBombs += 1; // Incrementar bombas máximas
+//         break;
 
-    case PowerUpType::BOMB_DOWN:
-        if (fisica.maxBombs > 0)
-            fisica.maxBombs -= 1; // Reducir bombas máximas con mínimo de 0
-        break;
+//     case PowerUpType::BOMB_DOWN:
+//         if (fisica.maxBombs > 0)
+//             fisica.maxBombs -= 1; // Reducir bombas máximas con mínimo de 0
+//         break;
 
-    case PowerUpType::EXP_RANGE_UP:
-        if (fisica.expRange < 9)
-            fisica.expRange += 1; // Incrementar rango de explosión con máximo de 9
-        break;
+//     case PowerUpType::EXP_RANGE_UP:
+//         if (fisica.expRange < 9)
+//             fisica.expRange += 1; // Incrementar rango de explosión con máximo de 9
+//         break;
 
-    case PowerUpType::EXP_RANGE_DOWN:
-        if (fisica.expRange > 0)
-            fisica.expRange -= 1; // Reducir rango de explosión con mínimo de 0
-        break;
+//     case PowerUpType::EXP_RANGE_DOWN:
+//         if (fisica.expRange > 0)
+//             fisica.expRange -= 1; // Reducir rango de explosión con mínimo de 0
+//         break;
 
-    case PowerUpType::EXP_RANGE_MAX:
-        fisica.expRange = 9; // Establecer rango de explosión al máximo
-        break;
+//     case PowerUpType::EXP_RANGE_MAX:
+//         fisica.expRange = 9; // Establecer rango de explosión al máximo
+//         break;
 
-    case PowerUpType::SPEED_UP:
-        fisica.maxSpeed += 0.1f; // Incrementar velocidad máxima
-        break;
+//     case PowerUpType::SPEED_UP:
+//         fisica.maxSpeed += 0.1f; // Incrementar velocidad máxima
+//         break;
 
-    case PowerUpType::SPEED_DOWN:
-        if (fisica.maxSpeed > 1.0f)
-            fisica.maxSpeed -= 0.1f; // Reducir velocidad máxima con mínimo de 1.0
-        break;
+//     case PowerUpType::SPEED_DOWN:
+//         if (fisica.maxSpeed > 1.0f)
+//             fisica.maxSpeed -= 0.1f; // Reducir velocidad máxima con mínimo de 1.0
+//         break;
 
-    default:
-        break;
-    }
-}
+//     default:
+//         break;
+//     }
+// }
 
-/*
-    gestionarMenuPowerUps
-    ----------------------
-    Gestiona la navegación y selección del menú de power-ups.
-    INPUTS:
-        - seleccionActual: Índice del elemento actualmente seleccionado en el menú.
-        - jugador: Referencia a la entidad del jugador.
-        - em: Referencia al EntityManager.
-    OUTPUTS: Ninguno.
-*/
-void gestionarMenuPowerUps(int &seleccionActual, Entity &jugador, EntityManager &em)
-{
-    // Lista de power-ups disponibles
-    std::vector<PowerUpType> powerUps = {
-        PowerUpType::BOMB_UP,
-        PowerUpType::BOMB_DOWN,
-        PowerUpType::EXP_RANGE_UP,
-        PowerUpType::EXP_RANGE_DOWN,
-        PowerUpType::EXP_RANGE_MAX,
-        PowerUpType::SPEED_UP,
-        PowerUpType::SPEED_DOWN};
+// /*
+//     gestionarMenuPowerUps
+//     ----------------------
+//     Gestiona la navegación y selección del menú de power-ups.
+//     INPUTS:
+//         - seleccionActual: Índice del elemento actualmente seleccionado en el menú.
+//         - jugador: Referencia a la entidad del jugador.
+//         - em: Referencia al EntityManager.
+//     OUTPUTS: Ninguno.
+// */
+// void gestionarMenuPowerUps(int &seleccionActual, Entity &jugador, EntityManager &em)
+// {
+//     // Lista de power-ups disponibles
+//     std::vector<PowerUpType> powerUps = {
+//         PowerUpType::BOMB_UP,
+//         PowerUpType::BOMB_DOWN,
+//         PowerUpType::EXP_RANGE_UP,
+//         PowerUpType::EXP_RANGE_DOWN,
+//         PowerUpType::EXP_RANGE_MAX,
+//         PowerUpType::SPEED_UP,
+//         PowerUpType::SPEED_DOWN};
 
-    // Navegar por el menú
-    if (IsKeyPressed(KEY_M)) // Avanzar en el menú
-    {
-        seleccionActual = (seleccionActual + 1) % powerUps.size();
-    }
-    if (IsKeyPressed(KEY_N)) // Retroceder en el menú
-    {
-        seleccionActual = (seleccionActual - 1 + powerUps.size()) % powerUps.size();
-    }
+//     // Navegar por el menú
+//     if (IsKeyPressed(KEY_M)) // Avanzar en el menú
+//     {
+//         seleccionActual = (seleccionActual + 1) % powerUps.size();
+//     }
+//     if (IsKeyPressed(KEY_N)) // Retroceder en el menú
+//     {
+//         seleccionActual = (seleccionActual - 1 + powerUps.size()) % powerUps.size();
+//     }
 
-    // Aplicar el power-up seleccionado
-    if (IsKeyPressed(KEY_ENTER))
-    {
-        aplicarPowerUp(jugador, powerUps[seleccionActual], em);
-    }
-}
+//     // Aplicar el power-up seleccionado
+//     if (IsKeyPressed(KEY_ENTER))
+//     {
+//         aplicarPowerUp(jugador, powerUps[seleccionActual], em);
+//     }
+// }
 
-Vector3 calcularMovimientoNPC(const Entity &npc, const Entity &objetivo, EntityManager &em)
-{
-    // Obtiene el componente físico del NPC y del objetivo
-    auto &fisicaNPC = em.fisicas.get(npc.fisica_key);
-    auto &fisicaObjetivo = em.fisicas.get(objetivo.fisica_key);
+// Vector3 calcularMovimientoNPC(const Entity &npc, const Entity &objetivo, EntityManager &em)
+// {
+//     // Obtiene el componente físico del NPC y del objetivo
+//     auto &fisicaNPC = em.fisicas.get(npc.fisica_key);
+//     auto &fisicaObjetivo = em.fisicas.get(objetivo.fisica_key);
 
-    // Calcula las diferencias en posición
-    float dx = fisicaObjetivo.x - fisicaNPC.x;
-    float dz = fisicaObjetivo.z - fisicaNPC.z;
+//     // Calcula las diferencias en posición
+//     float dx = fisicaObjetivo.x - fisicaNPC.x;
+//     float dz = fisicaObjetivo.z - fisicaNPC.z;
 
-    // Normaliza la dirección para mantener una velocidad constante
-    float magnitud = std::sqrt(dx * dx + dz * dz);
-    if (magnitud > 0.0f)
-    {
-        dx /= magnitud;
-        dz /= magnitud;
-    }
+//     // Normaliza la dirección para mantener una velocidad constante
+//     float magnitud = std::sqrt(dx * dx + dz * dz);
+//     if (magnitud > 0.0f)
+//     {
+//         dx /= magnitud;
+//         dz /= magnitud;
+//     }
 
-    // Aplica la aceleración máxima del NPC
-    float ax = dx * fisicaNPC.maxSpeed;
-    float az = dz * fisicaNPC.maxSpeed;
+//     // Aplica la aceleración máxima del NPC
+//     float ax = dx * fisicaNPC.maxSpeed;
+//     float az = dz * fisicaNPC.maxSpeed;
 
-    return {ax, 0.0f, az};
-}
+//     return {ax, 0.0f, az};
+// }
 
-void moverNPC(Entity &npc, Vector3 direccion, EntityManager &em)
-{
-    auto &fisica = em.fisicas.get(npc.fisica_key);
+// void moverNPC(Entity &npc, Vector3 direccion, EntityManager &em)
+// {
+//     auto &fisica = em.fisicas.get(npc.fisica_key);
 
-    // Actualiza la aceleración y la velocidad del NPC
-    fisica.ax = direccion.x;
-    fisica.az = direccion.z;
+//     // Actualiza la aceleración y la velocidad del NPC
+//     fisica.ax = direccion.x;
+//     fisica.az = direccion.z;
 
-    fisica.vx = std::clamp(fisica.vx + fisica.ax, -fisica.maxSpeed, fisica.maxSpeed);
-    fisica.vz = std::clamp(fisica.vz + fisica.az, -fisica.maxSpeed, fisica.maxSpeed);
+//     fisica.vx = std::clamp(fisica.vx + fisica.ax, -fisica.maxSpeed, fisica.maxSpeed);
+//     fisica.vz = std::clamp(fisica.vz + fisica.az, -fisica.maxSpeed, fisica.maxSpeed);
 
-    // Aplica el movimiento al NPC
-    fisica.x += fisica.vx;
-    fisica.z += fisica.vz;
-}
+//     // Aplica el movimiento al NPC
+//     fisica.x += fisica.vx;
+//     fisica.z += fisica.vz;
+// }

@@ -75,6 +75,7 @@
         "typeinfo": "cpp",
         "variant": "cpp",
         "expected": "cpp",
-        "print": "cpp"
+        "print": "cpp",
+        "hash_map": "cpp"
     }
 }
