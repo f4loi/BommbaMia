@@ -47,8 +47,14 @@ public:
     void comprobarEscena(EntityManager &em, Entity &p);
 
     // Implementaciones de funciones virtuales de Escena
-    void update() override;
-    void render() override;
+    void update() override
+    {
+        bucleJuegoUpdate();
+    };
+    void render() override
+    {
+        bucleJuegoRender();
+    };
 };
 
 #endif
