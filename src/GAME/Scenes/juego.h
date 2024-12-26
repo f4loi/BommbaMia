@@ -8,6 +8,8 @@
 #include "../../Sys/BombSystem.h"
 #include "../../Sys/InputSystem.h"
 #include "../../ENGINES/musicEngine/audioManager.h"
+#include "../../GAME/Scenes/escena.h"
+#include "../../GAME/Scenes/sceneManager.h"
 
 class Juego : public Escena
 {

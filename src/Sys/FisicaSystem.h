@@ -2,7 +2,6 @@
 #define FISICASYSTEM_H
 
 #include "../AlmondGE/EntityManager.h"
-#include "../CMP/Entity.h"
 #include <string>
 #include <iostream>
 #include <vector>

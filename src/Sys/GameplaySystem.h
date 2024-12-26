@@ -2,7 +2,6 @@
 #define GAMEPLAYSYSTEM_H
 
 #include "../AlmondGE/EntityManager.h"
-#include "../CMP/Entity.h"
 #include "../CMP/PowerupComponent.h" // Incluye el archivo donde está PowerUpType
 
 class GameplaySystem {

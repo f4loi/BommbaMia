@@ -16,22 +16,19 @@ file(GLOB_RECURSE SOURCES "${SRC_DIR}/*.cpp")
 
 # Incluye los directorios para cabeceras
 include_directories(
-    "${SRC_DIR}/Sys/"
+    "${SRC_DIR}/Sys"
     "${SRC_DIR}/AlmondGE"
-    "${SRC_DIR}/ENGINES/FisEngine"
     "${SRC_DIR}/ENGINES/GraphicEngine"
-    "${SRC_DIR}/ENGINES/IAEngine"
-    "${SRC_DIR}/ENGINES/triggerManager"
     "${SRC_DIR}/ENGINES/musicEngine"
     "${SRC_DIR}/GAME/Scenes"
     "${SRC_DIR}/CMP"
-    
+    "${SRC_DIR}/utils"
     "${CMAKE_SOURCE_DIR}/fmod/api/core/inc"    # Cabeceras de FMOD core
     "${CMAKE_SOURCE_DIR}/fmod/api/studio/inc"  # Cabeceras de FMOD studio
 )
 
-# Ejecutable principal
-add_executable(${PROJECT_NAME} main.cpp ${SOURCES})
+# Añade el archivo main.cpp explícitamente al ejecutable
+add_executable(${PROJECT_NAME} ${CMAKE_SOURCE_DIR}/main.cpp ${SOURCES})
 
 # Configuración de FMOD
 set(FMOD_CORE_LIB "${CMAKE_SOURCE_DIR}/fmod/api/core/lib/x86_64")    # Ruta a las bibliotecas core

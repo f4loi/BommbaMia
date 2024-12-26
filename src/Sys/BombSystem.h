@@ -2,7 +2,6 @@
 #define BOMBSYSTEM_H
 
 #include "../AlmondGE/EntityManager.h"
-#include "../CMP/Entity.h"
 #include "../ENGINES/musicEngine/audioManager.h"
 
 class BombSystem {

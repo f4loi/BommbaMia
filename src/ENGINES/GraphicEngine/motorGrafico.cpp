@@ -1,5 +1,5 @@
 #include "motorGrafico.h"
-#include "../ECS/entity.h"
+#include "../CMP/Entity.h"
 #include "../AlmondGE/EntityManager.h"
 #include <vector>
 #include <string>

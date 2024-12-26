@@ -181,25 +181,25 @@ void Juego::iniciarTodo()
         3. Actualizar IA si es necesario.
         4. Renderizar todos los elementos en pantalla.
 */
-void Juego::game()
-{
-    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia"); // coge la instancia unica del motor
-    // Obtiene al jugador y gestiona las mecánicas
-    Entity &player = em.getEntityOfType(EntityType::PLAYER);
+// void Juego::game()
+// {
+//     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia"); // coge la instancia unica del motor
+//     // Obtiene al jugador y gestiona las mecánicas
+//     Entity &player = em.getEntityOfType(EntityType::PLAYER);
 
-    // Comienza una nueva escena para renderizar
-    motorRaylib.empezarEscena();
+//     // Comienza una nueva escena para renderizar
+//     motorRaylib.empezarEscena();
 
-    // Actualiza las físicas de las entidades
-    physics.update(em);
-    audioSystem.update();
+//     // Actualiza las físicas de las entidades
+//     physics.update(em);
+//     audioSystem.update();
 
-    // Renderiza el contenido en pantalla
-    renderSys.RenderUpdate(seleccionActual, tiempoRestante);
+//     // Renderiza el contenido en pantalla
+//     renderSys.RenderUpdate(seleccionActual, tiempoRestante);
 
-    // Finaliza la escena
-    motorRaylib.acabarEscena();
-}
+//     // Finaliza la escena
+//     motorRaylib.acabarEscena();
+// }
 
 void Juego::bucleJuegoUpdate()
 {
@@ -329,11 +329,3 @@ void Juego::init()
 
 
 
-
-void Juego::update() {
-    bucleJuegoUpdate(); // Reutiliza tu método para actualizar el estado del juego
-}
-
-void Juego::render() {
-    bucleJuegoRender(); // Reutiliza tu método para renderizar el estado del juego
-}
