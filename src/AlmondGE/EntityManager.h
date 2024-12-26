@@ -5,6 +5,7 @@
 #include <vector>
 #include <functional>   // Permite usar std::function para aplicar funciones a entidades
 #include "../utils/miVector2.h"
+#include "../utils/miVector3.h"
 
 /*
  * Clase EntityManager
@@ -116,7 +117,7 @@ public:
      *   - Componentes de power-ups (`powerUps`): Representan ventajas recolectables.
      */
 
-    MiVector2 getTilePosition(Vector3 position);
+    MiVector2 getTilePosition(MiVector3 position);
 
     Slotmap<fisicaComponent, 100> fisicas;   // Gestor de componentes físicos
     Slotmap<renderComponent, 100> renders;   // Gestor de componentes de renderizado

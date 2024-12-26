@@ -155,27 +155,27 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
         else
         {
             MiColor colorPersonalizado(0, 82, 172, 255 );
-            Vector3 centro = {fisica.x, fisica.y, fisica.z};
+            MiVector3 centro = {fisica.x, fisica.y, fisica.z};
             DibujarCubo(centro, 2.0f, 2.0f, 2.0f, MY_RED);
             DibujarAlambresCubo(centro, 2.0f, 2.0f, 2.0f, MY_YELLOW);
             // Dibujar cruz de explosión
             for (int i = 1; i <= bomb.expRange; ++i)
             {
-                Vector3 posDerecha = {fisica.x + i * 2.0f, fisica.y, fisica.z};
+                MiVector3 posDerecha = {fisica.x + i * 2.0f, fisica.y, fisica.z};
                 DibujarCubo(posDerecha, 2.0f, 2.0f, 2.0f, MY_RED);
                 DibujarAlambresCubo(posDerecha, 2.0f, 2.0f, 2.0f, MY_YELLOW);
 
                 // Izquierda
-                Vector3 posIzquierda = {fisica.x - i * 2.0f, fisica.y, fisica.z};
+                MiVector3 posIzquierda = {fisica.x - i * 2.0f, fisica.y, fisica.z};
                 DibujarCubo(posIzquierda, 2.0f, 2.0f, 2.0f, MY_RED);
                 DibujarAlambresCubo(posIzquierda, 2.0f, 2.0f, 2.0f, MY_YELLOW);
                 // Arriba
-                Vector3 posArriba = {fisica.x, fisica.y, fisica.z - i * 2.0f};
+                MiVector3 posArriba = {fisica.x, fisica.y, fisica.z - i * 2.0f};
                 DibujarCubo(posArriba, 2.0f, 2.0f, 2.0f, MY_RED);
                 DibujarAlambresCubo(posArriba, 2.0f, 2.0f, 2.0f, MY_YELLOW);
 
                 // Abajo
-                Vector3 posAbajo = {fisica.x, fisica.y, fisica.z + i * 2.0f};
+                MiVector3 posAbajo = {fisica.x, fisica.y, fisica.z + i * 2.0f};
                 DibujarCubo(posAbajo, 2.0f, 2.0f, 2.0f, MY_RED);
                 DibujarAlambresCubo(posAbajo, 2.0f, 2.0f, 2.0f, MY_YELLOW);
             }
@@ -208,7 +208,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
 
 void ElMotorRaylib::dibujaMapa()
 {
-    Vector3 SUELO_CENTER{12.0f, -0.05f, 10.0f};
+    MiVector3 SUELO_CENTER{12.0f, -0.05f, 10.0f};
     MiVector2 SUELO_SIZE2{35.0f, 35.0f};
     DibujarPlanos(SUELO_CENTER, SUELO_SIZE2, MY_DARKGRAY); // Suelo
 
@@ -219,14 +219,14 @@ void ElMotorRaylib::dibujaMapa()
     // Dibuja la cuadrícula sobre el mapa
     dibujarCuadricula(tileSize, gridWidth, gridHeight);
 
-    Vector3 aux{2.0f, 2.0f, 2.0f};
+    MiVector3 aux{2.0f, 2.0f, 2.0f};
 
-    Vector3 pos_derecha{26.0f, 0.0f, -4.0f};
-    Vector3 pos_izquierda{-2.0f, 0.0f, -4.0f};
-    Vector3 pos_arriba{0.0f, 0.0f, -2.0f};
-    Vector3 pos_abajo{0.0f, 0.0f, 22.0f};
+    MiVector3 pos_derecha{26.0f, 0.0f, -4.0f};
+    MiVector3 pos_izquierda{-2.0f, 0.0f, -4.0f};
+    MiVector3 pos_arriba{0.0f, 0.0f, -2.0f};
+    MiVector3 pos_abajo{0.0f, 0.0f, 22.0f};
 
-    std::vector<Vector3> position = {pos_derecha, pos_arriba, pos_izquierda, pos_abajo};
+    std::vector<MiVector3> position = {pos_derecha, pos_arriba, pos_izquierda, pos_abajo};
 
     int TOTAL_SIZE = 7;
     int queFila = 0;
@@ -264,7 +264,7 @@ void ElMotorRaylib::dibujaBloquesNoDestruibles()
 {
     int ancho = 6;
     int alto = 5;
-    Vector3 InicioBloquesNo{2.0f, 0.0f, 2.0f};
+    MiVector3 InicioBloquesNo{2.0f, 0.0f, 2.0f};
     for (int i = 0; i < alto; i++)
     {
         for (int j = 0; j < ancho; j++)
@@ -283,7 +283,7 @@ void ElMotorRaylib::dibujaBloquesNoDestruibles()
     */
 void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em)
 {
-    Vector3 InicioBloques{4.0f, 0.0f, 0.0f};
+    MiVector3 InicioBloques{4.0f, 0.0f, 0.0f};
     int alto = 11;
     int ancho = 9;
     for (int i = 0; i < alto; i++)
@@ -320,7 +320,7 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em)
     /*CODIGO PARA PINTAR LOS BLOQUES QUE FALTAN PERO FALTA AUMENTAR LAS ENTIDADES
 
         //bloques faltantes lado izquierdo
-         Vector3 InicioBloques2{-12.0f, 0.0f, -6.0f};
+         MiVector3 InicioBloques2{-12.0f, 0.0f, -6.0f};
          alto = 7;
          ancho = 2;
         for(int i = 0; i < alto; i ++){
@@ -346,7 +346,7 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em)
         InicioBloques2.z = InicioBloques2.z + 2.0f;
         }
         //bloques faltantes lado derecho
-        Vector3 InicioBloques3{12.0f, 0.0f, -6.0f};
+        MiVector3 InicioBloques3{12.0f, 0.0f, -6.0f};
          alto = 7;
          ancho = 2;
         for(int i = 0; i < alto; i ++){
@@ -561,10 +561,11 @@ Color es una clase del motor raylib, habria que crearlo tambien
     INPUTS  -> Vector3(posicion donde se pintara), double, double, double, Color
     OUPUTS  -> NO
     */
-void ElMotorRaylib::DibujarCubo(Vector3 position, double width, double height, double length, MiColor color)
+void ElMotorRaylib::DibujarCubo(MiVector3 position, double width, double height, double length, MiColor color)
 {
+    Vector3 vectorRaylib = {position.x, position.y, position.z};
     Color ColorRaylib = {color.r, color.g, color.b, color.a};
-    DrawCube({position.x, position.y, position.z}, width, height, length, ColorRaylib);
+    DrawCube({vectorRaylib.x, vectorRaylib.y, vectorRaylib.z}, width, height, length, ColorRaylib);
 }
 
 /*
@@ -572,10 +573,11 @@ void ElMotorRaylib::DibujarCubo(Vector3 position, double width, double height, d
     INPUTS  -> Vector3(posicion donde se pintara), double, double, double, Color
     OUPUTS  -> NO
     */
-void ElMotorRaylib::DibujarAlambresCubo(Vector3 position, double width, double height, double length, MiColor color)
+void ElMotorRaylib::DibujarAlambresCubo(MiVector3 position, double width, double height, double length, MiColor color)
 {
+    Vector3 vectorRaylib = {position.x, position.y, position.z};
     Color ColorRaylib = {color.r, color.g, color.b, color.a}; 
-    DrawCubeWires({position.x, position.y, position.z}, width, height, length, ColorRaylib);
+    DrawCubeWires({vectorRaylib.x, vectorRaylib.y, vectorRaylib.z}, width, height, length, ColorRaylib);
 }
 
 /*
@@ -583,10 +585,11 @@ void ElMotorRaylib::DibujarAlambresCubo(Vector3 position, double width, double h
     INPUTS  -> Vector3(posicion donde se pintara), double(radio), Color
     OUPUTS  -> NO
     */
-void ElMotorRaylib::DibujarEsfera(Vector3 position, double width, MiColor color)
+void ElMotorRaylib::DibujarEsfera(MiVector3 position, double width, MiColor color)
 {
+    Vector3 vectorRaylib = {position.x, position.y, position.z};
     Color ColorRaylib = {color.r, color.g, color.b, color.a}; 
-    DrawSphere({position.x, position.y, position.z}, width, ColorRaylib);
+    DrawSphere({vectorRaylib.x, vectorRaylib.y, vectorRaylib.z}, width, ColorRaylib);
 }
 
 /*
@@ -594,11 +597,12 @@ void ElMotorRaylib::DibujarEsfera(Vector3 position, double width, MiColor color)
     INPUTS  -> Vector3(posicion donde se pintara), vector2(tamaño), Color
     OUPUTS  -> NO
     */
-void ElMotorRaylib::DibujarPlanos(Vector3 SUELO_CENTRO, MiVector2 SUELO_TAMANYO, MiColor color)
+void ElMotorRaylib::DibujarPlanos(MiVector3 SUELO_CENTRO, MiVector2 SUELO_TAMANYO, MiColor color)
 {
+    Vector3 vectorRaylib = {SUELO_CENTRO.x, SUELO_CENTRO.y, SUELO_CENTRO.z};
     Vector2 SUELO_SIZE{SUELO_TAMANYO.x,SUELO_TAMANYO.y};
     Color ColorRaylib = {color.r, color.g, color.b, color.a}; 
-    DrawPlane(SUELO_CENTRO, SUELO_SIZE, ColorRaylib);
+    DrawPlane(vectorRaylib, SUELO_SIZE, ColorRaylib);
 }
 
 /*
@@ -631,10 +635,12 @@ void ElMotorRaylib::DibujarTextos(std::string texto, int x, int y, int TamanyoFu
     INPUTS  -> Vector2, vector2, vector2, Color
     OUPUTS  -> NO
     */
-void ElMotorRaylib::DibujarLinea3D(Vector3 startPos, Vector3 endPos, MiColor color)
+void ElMotorRaylib::DibujarLinea3D(MiVector3 startPos, MiVector3 endPos, MiColor color)
 {
+    Vector3 vectorRaylib = {startPos.x, startPos.y, startPos.z};
+    Vector3 vectorRaylib2 = {endPos.x, endPos.y, endPos.z};
     Color ColorRaylib = {color.r, color.g, color.b, color.a}; 
-    DrawLine3D(startPos, endPos, ColorRaylib);
+    DrawLine3D(vectorRaylib, vectorRaylib2, ColorRaylib);
 }
 
 /*

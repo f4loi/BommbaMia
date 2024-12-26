@@ -42,7 +42,7 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
 void FisicaSystem::alinearMovimiento(fisicaComponent &fisicas)
 {
     const float tileSize = 2.0f; // Tamaño de cada celda en la cuadrícula
-    Vector3 alignedPosition = alinearAlTile({fisicas.x, fisicas.y, fisicas.z}, tileSize);
+    MiVector3 alignedPosition = alinearAlTile({fisicas.x, fisicas.y, fisicas.z}, tileSize);
     bool isAlignedX = fabs(fisicas.x - alignedPosition.x) < 0.01f;
     bool isAlignedZ = fabs(fisicas.z - alignedPosition.z) < 0.01f;
 
@@ -64,9 +64,9 @@ void FisicaSystem::alinearMovimiento(fisicaComponent &fisicas)
 }
 
 // Calcula la posición alineada a la cuadrícula
-Vector3 FisicaSystem::alinearAlTile(const Vector3 &position, float tileSize)
+MiVector3 FisicaSystem::alinearAlTile(const MiVector3 &position, float tileSize)
 {
-    return Vector3{
+    return MiVector3{
         static_cast<float>(round(position.x / tileSize) * tileSize),
         position.y,
         static_cast<float>(round(position.z / tileSize) * tileSize)};
@@ -79,7 +79,7 @@ bool FisicaSystem::checkBoxesCollision(BoundingBOX &box1, BoundingBOX &box2)
              box1.max.z < box2.min.z || box1.min.z > box2.max.z);
 }
 
-Vector3 FisicaSystem::checkCollisionDirection(BoundingBOX &box1, BoundingBOX &box2)
+MiVector3 FisicaSystem::checkCollisionDirection(BoundingBOX &box1, BoundingBOX &box2)
 {
     float distLeft = std::abs(box1.max.x - box2.min.x);
     float distRight = std::abs(box1.min.x - box2.max.x);
@@ -102,7 +102,7 @@ void FisicaSystem::irrompibleCollision(EntityManager &em, Entity &e)
 {
     auto &player = em.fisicas.get(e.fisica_key);
     BoundingBOX boundingBox = player.boundingBox;
-    std::vector<Vector3> posiciones = getPosicionesCubos();
+    std::vector<MiVector3> posiciones = getPosicionesCubos();
 
     for (const auto &pos : posiciones)
     {
@@ -111,7 +111,7 @@ void FisicaSystem::irrompibleCollision(EntityManager &em, Entity &e)
             {pos.x + 1.0f, pos.y + 1.0f, pos.z + 1.0f}};
         if (checkBoxesCollision(boundingBox, cubeBox))
         {
-            Vector3 dirColision = checkCollisionDirection(boundingBox, cubeBox);
+            MiVector3 dirColision = checkCollisionDirection(boundingBox, cubeBox);
             mapCollision(em, e, dirColision.x, dirColision.z);
             break;
         }
@@ -129,7 +129,7 @@ void FisicaSystem::destruibleCollision(EntityManager &em, Entity &e)
         physBloque.updateBoundingBox();
         if (checkBoxesCollision(player.boundingBox, physBloque.boundingBox))
         {
-            Vector3 dirColision = checkCollisionDirection(player.boundingBox, physBloque.boundingBox);
+            MiVector3 dirColision = checkCollisionDirection(player.boundingBox, physBloque.boundingBox);
             mapCollision(em, e, dirColision.x, dirColision.z);
             break;
         }
@@ -161,20 +161,20 @@ void FisicaSystem::bombaBloqueRompible(EntityManager &em)
     }
 }
 
-std::vector<Vector3> FisicaSystem::getPosicionesCubos()
+std::vector<MiVector3> FisicaSystem::getPosicionesCubos()
 {
-    std::vector<Vector3> posiciones;
+    std::vector<MiVector3> posiciones;
 
     // Parámetros de la cuadrícula
     float tileSize = 2.0f;
 
-    Vector3 aux{2.0f, 2.0f, 2.0f};
-    Vector3 pos_derecha{26.0f, 0.0f, -4.0f};
-    Vector3 pos_izquierda{-2.0f, 0.0f, -4.0f};
-    Vector3 pos_arriba{0.0f, 0.0f, -2.0f};
-    Vector3 pos_abajo{0.0f, 0.0f, 22.0f};
+    MiVector3 aux{2.0f, 2.0f, 2.0f};
+    MiVector3 pos_derecha{26.0f, 0.0f, -4.0f};
+    MiVector3 pos_izquierda{-2.0f, 0.0f, -4.0f};
+    MiVector3 pos_arriba{0.0f, 0.0f, -2.0f};
+    MiVector3 pos_abajo{0.0f, 0.0f, 22.0f};
 
-    std::vector<Vector3> position = {pos_derecha, pos_arriba, pos_izquierda, pos_abajo};
+    std::vector<MiVector3> position = {pos_derecha, pos_arriba, pos_izquierda, pos_abajo};
 
     int altura_size = 15;
     int anchura_size = 13;
@@ -199,7 +199,7 @@ std::vector<Vector3> FisicaSystem::getPosicionesCubos()
     // Bloques no destruibles dentro del mapa
     int ancho = 6;
     int alto = 5;
-    Vector3 InicioBloquesNo{2.0f, 0.0f, 2.0f};
+    MiVector3 InicioBloquesNo{2.0f, 0.0f, 2.0f};
 
     for (int i = 0; i < alto; i++)
     {
@@ -213,7 +213,7 @@ std::vector<Vector3> FisicaSystem::getPosicionesCubos()
     return posiciones;
 }
 
-std::vector<Vector3> FisicaSystem::getGridCoordinates()
+std::vector<MiVector3> FisicaSystem::getGridCoordinates()
 {
     float tileSize = 2.0f;
     int gridWidth = 13;
@@ -222,7 +222,7 @@ std::vector<Vector3> FisicaSystem::getGridCoordinates()
     float startX = -1.0f;
     float startZ = -1.0f;
 
-    std::vector<Vector3> gridCoordinates;
+    std::vector<MiVector3> gridCoordinates;
 
     for (int z = 0; z < gridHeight; z++)
     {
@@ -230,7 +230,7 @@ std::vector<Vector3> FisicaSystem::getGridCoordinates()
         {
             float coordX = startX + (x * tileSize) + (tileSize * 0.5f);
             float coordZ = startZ + (z * tileSize) + (tileSize * 0.5f);
-            gridCoordinates.push_back(Vector3{coordX, 0.0f, coordZ});
+            gridCoordinates.push_back(MiVector3{coordX, 0.0f, coordZ});
         }
     }
 
@@ -240,9 +240,9 @@ std::vector<Vector3> FisicaSystem::getGridCoordinates()
 void FisicaSystem::mapCollision(EntityManager &em, Entity &player, float dirColisionX, float dirColisionZ)
 {
     auto &fisicas = em.fisicas.get(player.fisica_key);
-    std::vector<Vector3> gridCoordinates = getGridCoordinates();
+    std::vector<MiVector3> gridCoordinates = getGridCoordinates();
 
-    Vector3 closestCell = gridCoordinates[0];
+    MiVector3 closestCell = gridCoordinates[0];
     float minDistance = std::numeric_limits<float>::max();
 
     for (const auto &cell : gridCoordinates)
@@ -270,7 +270,7 @@ std::vector<Entity> FisicaSystem::calcularExplosion(EntityManager &em, fisicaCom
 {
     std::vector<Entity> bloquesAEliminar;
     std::vector<Entity> bloquesDestruibles = em.getEntitiesByType(EntityType::DESTRUIBLE);
-    std::vector<Vector3> posicionesIrrompibles = getPosicionesCubos();
+    std::vector<MiVector3> posicionesIrrompibles = getPosicionesCubos();
     std::vector<Entity> bombas = em.getEntitiesByType(EntityType::BOMBA);
     std::vector<Entity> NPCs = em.getEntitiesByType(EntityType::NPC);
 
@@ -289,7 +289,7 @@ std::vector<Entity> FisicaSystem::calcularExplosion(EntityManager &em, fisicaCom
 
             bool bloqueEncontrado = false;
 
-            for (const Vector3 &pos : posicionesIrrompibles)
+            for (const MiVector3 &pos : posicionesIrrompibles)
             {
                 int irrompibleTileX = (int)(round(pos.x / tileSize));
                 int irrompibleTileZ = (int)(round(pos.z / tileSize));

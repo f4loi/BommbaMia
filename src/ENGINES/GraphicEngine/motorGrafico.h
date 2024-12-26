@@ -5,6 +5,7 @@
 #include <stdexcept>              // Manejo de excepciones
 #include <string>                 // Uso de cadenas de texto
 #include "../AlmondGE/EntityManager.h" // Gestión de entidades del juego
+#include "../../utils/miVector3.h"
 
 /*
     Clase: ElMotorRaylib
@@ -146,13 +147,13 @@ public:
         Métodos que encapsulan las funciones de Raylib para facilitar el renderizado de cubos, esferas,
         planos, triángulos, textos, lineas3D y rectangulos. Permiten modificar fácilmente la implementación sin afectar el resto del código.
     */
-    void DibujarCubo(Vector3 position, double width, double height, double length, MiColor color);
-    void DibujarAlambresCubo(Vector3 position, double width, double height, double length, MiColor color);
-    void DibujarEsfera(Vector3 position, double radius, MiColor color);
-    void DibujarPlanos(Vector3 center, MiVector2 size, MiColor color);
+    void DibujarCubo(MiVector3 position, double width, double height, double length, MiColor color);
+    void DibujarAlambresCubo(MiVector3 position, double width, double height, double length, MiColor color);
+    void DibujarEsfera(MiVector3 position, double radius, MiColor color);
+    void DibujarPlanos(MiVector3 center, MiVector2 size, MiColor color);
     void DibujarTriangulos(MiVector2 p1, MiVector2 p2, MiVector2 p3, MiColor color);
     void DibujarTextos(std::string texto, int x, int y, int tamanyoFuente, MiColor color);
-    void DibujarLinea3D(Vector3 startPos, Vector3 endPos, MiColor color);
+    void DibujarLinea3D(MiVector3 startPos, MiVector3 endPos, MiColor color);
     void DibujarRectangulo(int posX, int posY, int width, int height, MiColor color);
 
     /*

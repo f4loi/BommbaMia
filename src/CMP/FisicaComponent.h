@@ -1,7 +1,7 @@
 #pragma once
 
 #include <raylib.h>
-
+#include "../utils/miVector3.h"
 
 /*------------------ COMPONENTES DE FÍSICA ------------------
  * Este componente se utiliza para representar la posición, velocidad, aceleración,
@@ -11,8 +11,8 @@
 
 struct BoundingBOX
 {
-    Vector3 min; // Coordenadas mínimas del BoundingBox
-    Vector3 max; // Coordenadas máximas del BoundingBox
+    MiVector3 min; // Coordenadas mínimas del BoundingBox
+    MiVector3 max; // Coordenadas máximas del BoundingBox
 };
 
 struct fisicaComponent
@@ -24,7 +24,7 @@ struct fisicaComponent
     float maxSpeed{0.2f};                 // Velocidad máxima permitida
     float delay{0.5f};                    // Tiempo de retraso entre ciertas acciones, como colocar bombas
     float vida{200};                      // Vida de la entidad (puede decrecer con daño o tiempo)
-    Vector3 size{2.0f, 2.0f, 2.0f};       // Tamaño del objeto en el espacio tridimensional
+    MiVector3 size{2.0f, 2.0f, 2.0f};       // Tamaño del objeto en el espacio tridimensional
     BoundingBOX boundingBox;              // Caja delimitadora para detectar colisiones
 
     void updateBoundingBox()
