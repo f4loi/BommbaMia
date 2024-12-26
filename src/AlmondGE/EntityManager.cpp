@@ -215,9 +215,9 @@ Entity &EntityManager::getEntity(int entityId)
     }
 }
 
-Vector2 EntityManager::getTilePosition(Vector3 position)
+MiVector2 EntityManager::getTilePosition(Vector3 position)
 {
-    Vector2 tilePos;
+    MiVector2 tilePos;
     tilePos.x = std::round(position.x / TILE_SIZE);
     tilePos.y = std::round(position.z / TILE_SIZE);
     return tilePos;

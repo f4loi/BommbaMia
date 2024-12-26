@@ -4,6 +4,7 @@
 #include "../utils/slotmap.hpp"  // Incluye la estructura de Slotmap para gestionar componentes
 #include <vector>
 #include <functional>   // Permite usar std::function para aplicar funciones a entidades
+#include "../utils/miVector2.h"
 
 /*
  * Clase EntityManager
@@ -115,7 +116,7 @@ public:
      *   - Componentes de power-ups (`powerUps`): Representan ventajas recolectables.
      */
 
-    Vector2 getTilePosition(Vector3 position);
+    MiVector2 getTilePosition(Vector3 position);
 
     Slotmap<fisicaComponent, 100> fisicas;   // Gestor de componentes físicos
     Slotmap<renderComponent, 100> renders;   // Gestor de componentes de renderizado

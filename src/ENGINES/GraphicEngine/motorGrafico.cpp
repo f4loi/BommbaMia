@@ -5,6 +5,7 @@
 #include <string>
 #include <iostream>
 #include "../../utils/miColor.h"
+#include "../../utils/miVector2.h"
 
 // Colores predeterminados o mas usados
     #define MY_LIGHTGRAY  (MiColor){ 200, 200, 200, 255 }   // Light Gray
@@ -203,12 +204,13 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
         OUTPUTS -> TAMPOCO
     */
 
-constexpr Vector3 SUELO_CENTER{12.0f, -0.05f, 10.0f};
-constexpr Vector2 SUELO_SIZE{35.0f, 35.0f};
+
 
 void ElMotorRaylib::dibujaMapa()
 {
-    DibujarPlanos(SUELO_CENTER, SUELO_SIZE, MY_DARKGRAY); // Suelo
+    Vector3 SUELO_CENTER{12.0f, -0.05f, 10.0f};
+    MiVector2 SUELO_SIZE2{35.0f, 35.0f};
+    DibujarPlanos(SUELO_CENTER, SUELO_SIZE2, MY_DARKGRAY); // Suelo
 
     // Parámetros de la cuadrícula
     float tileSize = 2.0f; // Tamaño de cada tile
@@ -381,11 +383,10 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em)
 
 void ElMotorRaylib::dibujaHud(float r)
 {
-
-    Vector2 arriba_izquierda = {20, 320};
-    Vector2 arriba_derecha = {110, 320};
-    Vector2 abajo_izquierda = {70, 420};
-    Vector2 abajo_derecha = {160, 420};
+    MiVector2 arriba_izquierda = {20, 320};
+    MiVector2 arriba_derecha = {110, 320};
+    MiVector2 abajo_izquierda = {70, 420};
+    MiVector2 abajo_derecha = {160, 420};
 
     DibujarTriangulos(arriba_derecha, abajo_izquierda, abajo_derecha, MY_BLUE);
     DibujarTriangulos(arriba_derecha, arriba_izquierda, abajo_izquierda, MY_BLUE);
@@ -593,10 +594,11 @@ void ElMotorRaylib::DibujarEsfera(Vector3 position, double width, MiColor color)
     INPUTS  -> Vector3(posicion donde se pintara), vector2(tamaño), Color
     OUPUTS  -> NO
     */
-void ElMotorRaylib::DibujarPlanos(Vector3 SUELO_CENTRO, Vector2 SUELO_TAMANYO, MiColor color)
+void ElMotorRaylib::DibujarPlanos(Vector3 SUELO_CENTRO, MiVector2 SUELO_TAMANYO, MiColor color)
 {
+    Vector2 SUELO_SIZE{SUELO_TAMANYO.x,SUELO_TAMANYO.y};
     Color ColorRaylib = {color.r, color.g, color.b, color.a}; 
-    DrawPlane(SUELO_CENTRO, SUELO_TAMANYO, ColorRaylib);
+    DrawPlane(SUELO_CENTRO, SUELO_SIZE, ColorRaylib);
 }
 
 /*
@@ -604,10 +606,13 @@ void ElMotorRaylib::DibujarPlanos(Vector3 SUELO_CENTRO, Vector2 SUELO_TAMANYO, M
     INPUTS  -> Vector2, vector2, vector2, Color
     OUPUTS  -> NO
     */
-void ElMotorRaylib::DibujarTriangulos(Vector2 ard, Vector2 abi, Vector2 abd, MiColor color)
+void ElMotorRaylib::DibujarTriangulos(MiVector2 ard, MiVector2 abi, MiVector2 abd, MiColor color)
 {
+    Vector2 arribaDerecha{ard.x,ard.y};
+    Vector2 abajoIzquierda{abi.x,abi.y};
+    Vector2 abajoDerecha{abd.x,abd.y};
     Color ColorRaylib = {color.r, color.g, color.b, color.a}; 
-    DrawTriangle(ard, abi, abd, ColorRaylib);
+    DrawTriangle(arribaDerecha, abajoIzquierda, abajoDerecha, ColorRaylib);
 }
 
 /*

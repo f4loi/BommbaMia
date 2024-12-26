@@ -149,8 +149,8 @@ public:
     void DibujarCubo(Vector3 position, double width, double height, double length, MiColor color);
     void DibujarAlambresCubo(Vector3 position, double width, double height, double length, MiColor color);
     void DibujarEsfera(Vector3 position, double radius, MiColor color);
-    void DibujarPlanos(Vector3 center, Vector2 size, MiColor color);
-    void DibujarTriangulos(Vector2 p1, Vector2 p2, Vector2 p3, MiColor color);
+    void DibujarPlanos(Vector3 center, MiVector2 size, MiColor color);
+    void DibujarTriangulos(MiVector2 p1, MiVector2 p2, MiVector2 p3, MiColor color);
     void DibujarTextos(std::string texto, int x, int y, int tamanyoFuente, MiColor color);
     void DibujarLinea3D(Vector3 startPos, Vector3 endPos, MiColor color);
     void DibujarRectangulo(int posX, int posY, int width, int height, MiColor color);
