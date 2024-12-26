@@ -3,7 +3,7 @@
 #include <cmath>
 #include <iostream>
 
-void creaBomba(const Entity &jugador, EntityManager &em)
+void BombSystem::crearBomba(const Entity &jugador, EntityManager &em)
 {
     auto &fisica = em.fisicas.get(jugador.fisica_key);
     auto &bombComp = em.bombs.get(jugador.bomb_key);

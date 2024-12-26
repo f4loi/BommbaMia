@@ -11,7 +11,7 @@
 class FisicaSystem
 {
 public:
-    void update(EntityManager &em);
+    void update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap);
     void alinearMovimiento(fisicaComponent &fisicas);
     Vector3 alinearAlTile(const Vector3 &position, float tileSize);
     bool checkBoxesCollision(BoundingBOX &box1, BoundingBOX &box2);

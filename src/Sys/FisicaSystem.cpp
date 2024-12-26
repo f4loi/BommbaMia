@@ -1,15 +1,32 @@
 #include "FisicaSystem.h"
 
 // Actualiza las físicas de las entidades
-void FisicaSystem::update(EntityManager &em)
-{
+void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap) {
     // Actualizar físicas del jugador
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
-    moverEntidad(em, player, 0.0f, 0.0f); // Mantener la lógica independiente, movimiento externo
+    auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
+
+    // Aplicar aceleraciones según el mapa de entradas
+    if (inputMap.at("moveRight"))
+        fisicaPlayer.ax = 0.05f;
+    else if (inputMap.at("moveLeft"))
+        fisicaPlayer.ax = -0.05f;
+    else
+        fisicaPlayer.ax = 0.0f;
+
+    if (inputMap.at("moveUp"))
+        fisicaPlayer.az = -0.05f;
+    else if (inputMap.at("moveDown"))
+        fisicaPlayer.az = 0.05f;
+    else
+        fisicaPlayer.az = 0.0f;
+
+    // Mover al jugador
+    moverEntidad(em, player, fisicaPlayer.ax, fisicaPlayer.az);
 
     // Actualizar físicas del NPC
     Entity &npc = em.getEntityOfType(EntityType::NPC);
-    moverEntidad(em, npc, 0.0f, 0.0f); // Ajusta el movimiento del NPC según IA
+    moverEntidad(em, npc, 0.0f, 0.0f);
 
     // Resolver colisiones
     irrompibleCollision(em, player);
@@ -356,32 +373,26 @@ std::vector<Entity> FisicaSystem::calcularExplosion(EntityManager &em, fisicaCom
 }
 
 // Maneja el movimiento de una entidad específica
-void FisicaSystem::moverEntidad(EntityManager &em, Entity &e, float ax, float az)
-{
-    auto &fisicas = em.fisicas.get(e.fisica_key);
+void FisicaSystem::moverEntidad(EntityManager &em, Entity &e, float ax, float az) {
+    auto &fisica = em.fisicas.get(e.fisica_key);
 
-    // Actualizar velocidad según la aceleración
-    fisicas.vx += ax;
-    fisicas.vz += az;
+    // Actualizar velocidades con las aceleraciones
+    fisica.vx = std::clamp(fisica.vx + ax, -fisica.maxSpeed, fisica.maxSpeed);
+    fisica.vz = std::clamp(fisica.vz + az, -fisica.maxSpeed, fisica.maxSpeed);
 
-    // Limitar la velocidad máxima
-    const float maxSpeed = 0.1f; // Velocidad máxima configurada
-    if (fisicas.vx > maxSpeed)
-        fisicas.vx = maxSpeed;
-    if (fisicas.vx < -maxSpeed)
-        fisicas.vx = -maxSpeed;
-    if (fisicas.vz > maxSpeed)
-        fisicas.vz = maxSpeed;
-    if (fisicas.vz < -maxSpeed)
-        fisicas.vz = -maxSpeed;
+    // Aplicar desaceleración si no hay entrada en los ejes
+    if (ax == 0.0f)
+        fisica.vx = 0.0f;
+    if (az == 0.0f)
+        fisica.vz = 0.0f;
 
-    // Actualizar posición según la velocidad
-    fisicas.x += fisicas.vx;
-    fisicas.z += fisicas.vz;
+    // Actualizar posición según las velocidades
+    fisica.x += fisica.vx;
+    fisica.z += fisica.vz;
 
     // Alinear movimiento si es necesario
-    alinearMovimiento(fisicas);
+    alinearMovimiento(fisica);
 
     // Actualizar la caja de colisión
-    fisicas.updateBoundingBox();
+    fisica.updateBoundingBox();
 }

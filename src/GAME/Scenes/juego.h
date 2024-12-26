@@ -22,6 +22,7 @@ private:
     AudioSystem audioSystem;
     FisicaSystem physics;
     IASystem iaSystem;
+    InputSystem inputSystem;
 
     bool jugando;
     int seleccionActual;

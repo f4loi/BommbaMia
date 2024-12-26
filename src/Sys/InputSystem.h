@@ -2,10 +2,24 @@
 #define INPUTSYSTEM_H
 
 #include "../AlmondGE/EntityManager.h"
-#include "../CMP/FisicaComponent.h"
-#include <raylib.h>
+#include <unordered_map>
+#include <string>
 
-// Declaración de funciones relacionadas con inputs
-void manejarInputsJugador(EntityManager &em, Entity &player);
+class InputSystem {
+public:
+    // Constructor y destructor
+    InputSystem();
+    ~InputSystem();
+
+    // Actualiza el mapa de inputs
+    void actualizarInputMap();
+
+    // Obtiene una referencia constante al mapa de inputs
+    const std::unordered_map<std::string, bool>& getInputMap() const;
+
+private:
+    // Mapa de booleanos para las entradas
+    std::unordered_map<std::string, bool> inputMap;
+};
 
 #endif // INPUTSYSTEM_H

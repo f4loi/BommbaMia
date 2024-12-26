@@ -15,8 +15,6 @@ public:
     // Eliminación de bombas explotadas
     void removeBombs(EntityManager &em, const std::vector<int> &ids);
 
-    // (Si lo deseas) Función para propagar explosiones
-    // ...
 };
 
 #endif

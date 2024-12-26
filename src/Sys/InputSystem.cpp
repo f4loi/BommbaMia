@@ -1,24 +1,21 @@
 #include "InputSystem.h"
 
-// Manejar entradas del jugador y modificar las aceleraciones en el componente físico
-void manejarInputsJugador(EntityManager &em, Entity &player) {
-    auto &fisicas = em.fisicas.get(player.fisica_key);
+InputSystem::InputSystem() {
+    // Inicializa el mapa de inputs si es necesario
+}
 
-    // Resetear aceleraciones
-    fisicas.ax = 0.0f;
-    fisicas.az = 0.0f;
+InputSystem::~InputSystem() {
+    // Limpieza si fuera necesaria
+}
 
-    // Detectar entradas del teclado
-    if (IsKeyDown(KEY_RIGHT)) {
-        fisicas.ax = 0.05f;
-    }
-    if (IsKeyDown(KEY_LEFT)) {
-        fisicas.ax = -0.05f;
-    }
-    if (IsKeyDown(KEY_UP)) {
-        fisicas.az = -0.05f;
-    }
-    if (IsKeyDown(KEY_DOWN)) {
-        fisicas.az = 0.05f;
-    }
+void InputSystem::actualizarInputMap() {
+    inputMap["moveRight"] = IsKeyDown(KEY_D);
+    inputMap["moveLeft"] = IsKeyDown(KEY_A);
+    inputMap["moveUp"] = IsKeyDown(KEY_W);
+    inputMap["moveDown"] = IsKeyDown(KEY_S);
+    inputMap["placeBomb"] = IsKeyPressed(KEY_SPACE);
+}
+
+const std::unordered_map<std::string, bool>& InputSystem::getInputMap() const {
+    return inputMap;
 }
