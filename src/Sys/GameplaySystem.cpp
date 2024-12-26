@@ -36,19 +36,18 @@ void GameplaySystem::aplicarPowerUp(Entity &jugador, PowerUpType tipo)
 
 void GameplaySystem::moveOrDie()
 {
-    em.forEach(EntityType::PLAYER, [this](const Entity &entidad)
-    {
+    em.forEach(EntityType::PLAYER, [this](const Entity &entidad) {
         auto &fisica = em.fisicas.get(entidad.fisica_key);
 
         if (fisica.x == fisica.prev_x && fisica.z == fisica.prev_z) {
             if (fisica.vida > 0.0f) {
-                fisica.vida -= 1.0f; // Reducir vida si el jugador no se movió
+                fisica.vida -= 1.0f;
             }
         } else {
-            fisica.vida = std::min(fisica.vida + 1.0f, 200.0f); // Recuperar vida si se movió
+            fisica.vida = std::min(fisica.vida + 1.0f, 200.0f);
         }
 
         fisica.prev_x = fisica.x;
-        fisica.prev_z = fisica.z; // Actualizar posición previa
+        fisica.prev_z = fisica.z;
     });
 }

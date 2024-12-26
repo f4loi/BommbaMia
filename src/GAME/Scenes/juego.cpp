@@ -1,8 +1,8 @@
 #include "juego.h"
 #include "../../Sys/GameplaySystem.h" // Mecánicas de juego
-#include "../../Sys/RenderSystem.h"    // Motor gráfico
-#include "../../Sys/IAsystem.h"        // Sistema de IA
-#include "../../Sys/FisicaSystem.h"    // Sistema de físicas
+#include "../../Sys/RenderSystem.h"   // Motor gráfico
+#include "../../Sys/IAsystem.h"       // Sistema de IA
+#include "../../Sys/FisicaSystem.h"   // Sistema de físicas
 #include "escena.h"
 #include "sceneManager.h"
 
@@ -22,7 +22,7 @@ Juego::Juego(ElMotorRaylib &motorRaylib)
       // Aquí se inicializan los sistemas
       physics(),
       iaSystem(),
-      bombSystem(),       
+      bombSystem(),
       gameplay(em),
       seleccionActual(0),
       tiempoRestante(0.0f),
@@ -69,18 +69,19 @@ void Juego::reset()
     Inicializa las entidades principales del juego, como el jugador.
 */
 
- // Heurística simple
-    class SimpleHeuristic : public Heuristics {
-    public:
-        double estimate(Nodo *current, Nodo *goal) const override {
-            double dx = current->getPosX() - goal->getPosX();
-            double dy = current->getPosY() - goal->getPosY();
-            return sqrt(dx * dx + dy * dy); // Distancia euclidiana
-        }
-    };
+// Heurística simple
+class SimpleHeuristic : public Heuristics
+{
+public:
+    double estimate(Nodo *current, Nodo *goal) const override
+    {
+        double dx = current->getPosX() - goal->getPosX();
+        double dy = current->getPosY() - goal->getPosY();
+        return sqrt(dx * dx + dy * dy); // Distancia euclidiana
+    }
+};
 
-    SimpleHeuristic heuristic;
-
+SimpleHeuristic heuristic;
 
 void Juego::iniciarEntidades()
 {
@@ -107,32 +108,34 @@ void Juego::iniciarEntidades()
     -----------------
     Inicializa el grafo para la IA y ejecuta un ejemplo de búsqueda de caminos con A*.
 */
-void Juego::iniciarIA() {
+void Juego::iniciarIA()
+{
     // Inicializa el sistema de IA (esto configura el grafo y las conexiones)
     iaSystem.init();
 
     // Definición de nodos de inicio y objetivo
-    Nodo *start = iaSystem.obtenerNodoPorId(0);    // Nodo de inicio
-    Nodo *goal = iaSystem.obtenerNodoPorId(112);  // Nodo objetivo
-
-   
+    Nodo *start = iaSystem.obtenerNodoPorId(0);  // Nodo de inicio
+    Nodo *goal = iaSystem.obtenerNodoPorId(112); // Nodo objetivo
 
     // Encuentra el camino usando el sistema de IA
     auto path = iaSystem.encontrarCamino(0, 112, heuristic);
 
     // Mostrar el camino encontrado
-    if (path.empty()) {
+    if (path.empty())
+    {
         std::cout << "No se encontró un camino." << std::endl;
-    } else {
+    }
+    else
+    {
         std::cout << "Camino encontrado: " << std::endl;
-        for (auto connection : path) {
+        for (auto connection : path)
+        {
             std::cout << connection->getFrom()->getId() << " -> "
                       << connection->getTo()->getId()
                       << " (Cost: " << connection->getCoste() << ")" << std::endl;
         }
     }
 }
-
 
 /*
     Juego::iniciarTodo
@@ -183,7 +186,6 @@ void Juego::game()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia"); // coge la instancia unica del motor
     // Obtiene al jugador y gestiona las mecánicas
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
-    
 
     // Comienza una nueva escena para renderizar
     motorRaylib.empezarEscena();
@@ -199,15 +201,20 @@ void Juego::game()
     motorRaylib.acabarEscena();
 }
 
-void Juego::bucleJuegoUpdate() {
-    // Obtiene al jugador y gestiona las mecánicas
+void Juego::bucleJuegoUpdate()
+{
+    // Input
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
-    
+    manejarInputsJugador(em, player);
 
     // Actualiza las físicas
     physics.update(em);
 
-    // Ejemplo de uso del sistema de IA para mover un NPC hacia el jugador
+    // Actualizo bombas
+    float deltaTime = GetFrameTime();
+    bombSystem.updateBombs(em, audioSystem, deltaTime);
+
+    // ======================Actualiza IA======================
     Entity &npc = em.getEntityOfType(EntityType::NPC);
     auto &fisicaNPC = em.fisicas.get(npc.fisica_key);
     auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
@@ -216,11 +223,13 @@ void Juego::bucleJuegoUpdate() {
     Nodo *npcNodo = iaSystem.obtenerNodoPorId((int)round(fisicaNPC.x / 2.0) + (int)round(fisicaNPC.z / 2.0) * 13);
     Nodo *playerNodo = iaSystem.obtenerNodoPorId((int)round(fisicaPlayer.x / 2.0) + (int)round(fisicaPlayer.z / 2.0) * 13);
 
-    if (npcNodo && playerNodo) {
+    if (npcNodo && playerNodo)
+    {
         SimpleHeuristic heuristic;
         auto path = iaSystem.encontrarCamino(npcNodo->getId(), playerNodo->getId(), heuristic);
 
-        if (!path.empty()) {
+        if (!path.empty())
+        {
             // Mover el NPC al primer nodo del camino
             Conexion *primeraConexion = path.front();
             Nodo *siguienteNodo = primeraConexion->getTo();
@@ -228,6 +237,10 @@ void Juego::bucleJuegoUpdate() {
             fisicaNPC.z = siguienteNodo->getPosY() * 2.0f;
         }
     }
+    //=============================================================
+
+    // Actualiza las mecánicas de juego
+    gameplay.moveOrDie();
 
     // Actualiza el sistema de audio
     audioSystem.update();
@@ -308,9 +321,19 @@ void Juego::bucleJuegoRender()
     motorRaylib.acabarEscena();
 }
 
-
-
 // Implementación de init
-void Juego::init() {
+void Juego::init()
+{
     iniciarTodo(); // Inicializa todos los subsistemas
+}
+
+
+
+
+void Juego::update() {
+    bucleJuegoUpdate(); // Reutiliza tu método para actualizar el estado del juego
+}
+
+void Juego::render() {
+    bucleJuegoRender(); // Reutiliza tu método para renderizar el estado del juego
 }

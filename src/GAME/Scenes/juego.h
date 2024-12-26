@@ -2,13 +2,15 @@
 #define JUEGO_H
 
 #include "../../Sys/GameplaySystem.h" // Mecánicas de juego
-#include "../../Sys/RenderSystem.h"    // Motor gráfico
-#include "../../Sys/IAsystem.h"        // Sistema de IA
-#include "../../Sys/FisicaSystem.h"    // Sistema de físicas
+#include "../../Sys/RenderSystem.h"   // Motor gráfico
+#include "../../Sys/IAsystem.h"       // Sistema de IA
+#include "../../Sys/FisicaSystem.h"   // Sistema de físicas
 #include "../../Sys/BombSystem.h"
+#include "../../Sys/InputSystem.h"
 #include "../../ENGINES/musicEngine/audioManager.h"
 
-class Juego : public Escena {
+class Juego : public Escena
+{
 private:
     ElMotorRaylib &motorRaylib;
     BombSystem bombSystem;
@@ -18,6 +20,7 @@ private:
     AudioSystem audioSystem;
     FisicaSystem physics;
     IASystem iaSystem;
+
     bool jugando;
     int seleccionActual;
     float tiempoRestante;
@@ -42,6 +45,10 @@ public:
     void bucleJuegoRender();
     bool getTiempo();
     void comprobarEscena(EntityManager &em, Entity &p);
+
+    // Implementaciones de funciones virtuales de Escena
+    void update() override;
+    void render() override;
 };
 
 #endif

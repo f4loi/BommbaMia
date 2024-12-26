@@ -23,7 +23,6 @@ include_directories(
     "${SRC_DIR}/ENGINES/IAEngine"
     "${SRC_DIR}/ENGINES/triggerManager"
     "${SRC_DIR}/ENGINES/musicEngine"
-    "${SRC_DIR}/GAME/gameplay"
     "${SRC_DIR}/GAME/Scenes"
     "${SRC_DIR}/CMP"
     

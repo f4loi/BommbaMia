@@ -3,16 +3,7 @@
 
 #include "../AlmondGE/EntityManager.h"
 #include "../CMP/Entity.h"
-
-enum class PowerUpType {
-    BOMB_UP,
-    BOMB_DOWN,
-    EXP_RANGE_UP,
-    EXP_RANGE_DOWN,
-    EXP_RANGE_MAX,
-    SPEED_UP,
-    SPEED_DOWN
-};
+#include "../CMP/PowerupComponent.h" // Incluye el archivo donde está PowerUpType
 
 class GameplaySystem {
 public:
