@@ -146,14 +146,14 @@ public:
         Métodos que encapsulan las funciones de Raylib para facilitar el renderizado de cubos, esferas,
         planos, triángulos, textos, lineas3D y rectangulos. Permiten modificar fácilmente la implementación sin afectar el resto del código.
     */
-    void DibujarCubo(Vector3 position, double width, double height, double length, Color color);
-    void DibujarAlambresCubo(Vector3 position, double width, double height, double length, Color color);
-    void DibujarEsfera(Vector3 position, double radius, Color color);
-    void DibujarPlanos(Vector3 center, Vector2 size, Color color);
-    void DibujarTriangulos(Vector2 p1, Vector2 p2, Vector2 p3, Color color);
-    void DibujarTextos(std::string texto, int x, int y, int tamanyoFuente, Color color);
-    void DibujarLinea3D(Vector3 startPos, Vector3 endPos, Color color);
-    void DibujarRectangulo(int posX, int posY, int width, int height, Color color);
+    void DibujarCubo(Vector3 position, double width, double height, double length, MiColor color);
+    void DibujarAlambresCubo(Vector3 position, double width, double height, double length, MiColor color);
+    void DibujarEsfera(Vector3 position, double radius, MiColor color);
+    void DibujarPlanos(Vector3 center, Vector2 size, MiColor color);
+    void DibujarTriangulos(Vector2 p1, Vector2 p2, Vector2 p3, MiColor color);
+    void DibujarTextos(std::string texto, int x, int y, int tamanyoFuente, MiColor color);
+    void DibujarLinea3D(Vector3 startPos, Vector3 endPos, MiColor color);
+    void DibujarRectangulo(int posX, int posY, int width, int height, MiColor color);
 
     /*
         Método: dibujarCuadricula

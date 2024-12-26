@@ -1,6 +1,7 @@
 #pragma once 
 
 #include "raylib.h"
+#include "../utils/miColor.h"
 
 /*------------------ COMPONENTES DE RENDERIZADO ------------------
  * Este componente se utiliza para renderizar las entidades en pantalla.
@@ -10,5 +11,6 @@
 struct renderComponent
 {
     float size{2.0f};   // Tamaño del cubo o esfera que representa la entidad
-    Color color{WHITE}; // Color del cubo o esfera
+    //Color color{WHITE}; // Color del cubo o esfera
+    MiColor color{255, 255, 255, 255};
 };

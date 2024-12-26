@@ -2,6 +2,7 @@
 #include "raylib.h"
 #include <cmath>
 #include <iostream>
+#include "../utils/miColor.h"
 
 void BombSystem::crearBomba(const Entity &jugador, EntityManager &em)
 {
@@ -18,7 +19,8 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em)
         float bombaZ = round(fisica.z / tileSize) * tileSize;
 
         fisicaComponent fisicaBomba{bombaX, fisica.y, bombaZ};
-        renderComponent renderBomba{1.0f, RED};
+        MiColor colorPersonalizado(230, 41, 55, 255);
+        renderComponent renderBomba{1.0f, colorPersonalizado};
         powerUpComponent powerBloque{};
         soundComponent soundBomba{
             "event:/Gameplay/Explosion", // Ruta del evento

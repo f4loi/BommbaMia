@@ -1,4 +1,5 @@
 #include "juego.h"
+#include "../../utils/miColor.h"
 
 /*====================== HEURISTICS ====================================*/
 // Heurística simple
@@ -65,7 +66,8 @@ void Juego::iniciarEntidades()
 {
     Entity &player = em.createEntity(EntityType::PLAYER);
     fisicaComponent fisicaJugador{0.0f, 0.0f, 0.0f};
-    renderComponent renderJugador{2.0f, BLUE};
+    MiColor colorPersonalizado(0, 121, 241, 255);
+    renderComponent renderJugador{2.0f, colorPersonalizado};
     powerUpComponent powerBloque{};
     soundComponent soundJugador{};
 
@@ -73,7 +75,8 @@ void Juego::iniciarEntidades()
 
     Entity &npc = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaNpc{24.0f, 0.0f, 20.0f};
-    renderComponent renderNpc{2.0f, RED};
+    MiColor colorPersonalizado2(230, 41, 55, 255 );
+    renderComponent renderNpc{2.0f, colorPersonalizado2};
     soundComponent soundNpc{};
 
     em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloque, soundNpc);
