@@ -32,7 +32,8 @@ Juego::Juego(ElMotorRaylib &motorRaylib)
       tiempoRestante(0.0f),
       minutosDeJuego(3),
       contadorCuadrosJuego(0),
-      compruebaJuego(true)
+      compruebaJuego(true),
+      mapSystem(13, 11)
 {
 }
 
@@ -76,13 +77,46 @@ void Juego::iniciarEntidades()
 
     Entity &npc = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaNpc{24.0f, 0.0f, 20.0f};
-    MiColor colorPersonalizado2(230, 41, 55, 255 );
+    MiColor colorPersonalizado2(230, 41, 55, 255);
     renderComponent renderNpc{2.0f, colorPersonalizado2};
     soundComponent soundNpc{};
     powerUpComponent powerBloqueNpc{};
     bombaComponent bombaNpc{};
 
     em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc);
+}
+
+void Juego::iniciarMap()
+{
+    for (int i = 0; i < 11; i++) // Recorremos las filas del mapa (11 filas)
+    {
+        for (int j = 0; j < 13; j++) // Recorremos las columnas del mapa (13 columnas)
+        {
+            if (i % 2 == 0 && j % 2 == 0) // Bloques no destruibles (intersecciones de pares)
+            {
+                mapSystem.setTile(j, i, 1); // 1 indica bloque no destruible
+            }
+            else if (i == 0 || i == 10 || j == 0 || j == 12) // Bordes del mapa
+            {
+                mapSystem.setTile(j, i, 1); // Borde como bloque no destruible
+            }
+            else // Bloques destruibles o espacios vacíos
+            {
+                if (rand() % 4 == 0) // Aproximadamente el 25% de las celdas serán bloques destruibles
+                {
+                    mapSystem.setTile(j, i, 2); // 2 indica bloque destruible
+                }
+                else
+                {
+                    mapSystem.setTile(j, i, 0); // 0 indica espacio vacío
+                }
+            }
+        }
+    }
+
+    // Opcional: Limpiar las posiciones iniciales del jugador y NPC para garantizar espacios transitables
+    mapSystem.setTile(1, 1, 0);  // Espacio para el jugador
+    mapSystem.setTile(11, 9, 0); // Espacio para el NPC
 }
 
 void Juego::iniciarIA()
@@ -117,12 +151,15 @@ void Juego::iniciarTodo()
 
     iniciarEntidades();
     iniciarIA();
+    iniciarMap();
     motorRaylib.iniciarMotor();
 
     audioSystem.init();
     audioSystem.loadBank("../assets/music/prueba/Build/Desktop/Gameplay.strings.bank");
     audioSystem.loadBank("../assets/music/prueba/Build/Desktop/Gameplay.bank");
     motorRaylib.dibujaBloquesDestruibles(em);
+
+    mapSystem.printMap();
 }
 
 /* ===================== BUCLES DEL JUEGO ===================== */
@@ -130,15 +167,14 @@ void Juego::iniciarTodo()
 void Juego::bucleJuegoUpdate()
 {
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
-    const auto& inputMap = inputSystem.getInputMap();
+    const auto &inputMap = inputSystem.getInputMap();
     inputSystem.actualizarInputMap();
 
-    physics.update(em, inputMap);  // Física
+    physics.update(em, inputMap); // Física
 
-    
-
-     // Lógica para colocar una bomba
-    if (inputMap.at("placeBomb")) {
+    // Lógica para colocar una bomba
+    if (inputMap.at("placeBomb"))
+    {
         bombSystem.crearBomba(player, em);
     }
 

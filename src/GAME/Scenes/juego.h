@@ -10,6 +10,7 @@
 #include "../../ENGINES/musicEngine/audioManager.h"
 #include "../../GAME/Scenes/escena.h"
 #include "../../GAME/Scenes/sceneManager.h"
+#include "../../Sys/MapSystem.h"
 
 class Juego : public Escena
 {
@@ -23,6 +24,7 @@ private:
     FisicaSystem physics;
     IASystem iaSystem;
     InputSystem inputSystem;
+    MapSystem mapSystem;
 
     bool jugando;
     int seleccionActual;
@@ -48,6 +50,7 @@ public:
     void bucleJuegoRender();
     bool getTiempo();
     void comprobarEscena(EntityManager &em, Entity &p);
+    void iniciarMap();
 
     // Implementaciones de funciones virtuales de Escena
     void update() override

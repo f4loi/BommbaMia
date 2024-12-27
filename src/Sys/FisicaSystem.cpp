@@ -1,28 +1,25 @@
 #include "FisicaSystem.h"
 
 // Actualiza las físicas de las entidades
-void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap) {
+void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap)
+{
     // Actualizar físicas del jugador
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
     auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
 
     // Aplicar aceleraciones según el mapa de entradas
     if (inputMap.at("moveRight"))
-        fisicaPlayer.ax = 0.05f;
+        fisicaPlayer.x += fisicaPlayer.vx;
     else if (inputMap.at("moveLeft"))
-        fisicaPlayer.ax = -0.05f;
-    else
-        fisicaPlayer.ax = 0.0f;
-
+        fisicaPlayer.x -= fisicaPlayer.vx;
+    
     if (inputMap.at("moveUp"))
-        fisicaPlayer.az = -0.05f;
+        fisicaPlayer.z -= fisicaPlayer.vz;
     else if (inputMap.at("moveDown"))
-        fisicaPlayer.az = 0.05f;
-    else
-        fisicaPlayer.az = 0.0f;
+        fisicaPlayer.z += fisicaPlayer.vz;
 
     // Mover al jugador
-    moverEntidad(em, player, fisicaPlayer.ax, fisicaPlayer.az);
+    // moverEntidad(em, player, fisicaPlayer.ax, fisicaPlayer.az);
 
     // Actualizar físicas del NPC
     Entity &npc = em.getEntityOfType(EntityType::NPC);
@@ -36,6 +33,9 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
 
     // Manejar explosiones y colisiones de bombas
     bombaBloqueRompible(em);
+
+    // Actualizar la caja de colisión del jugador
+    fisicaPlayer.updateBoundingBox();
 }
 
 // Alinea el movimiento a una cuadrícula
@@ -373,7 +373,8 @@ std::vector<Entity> FisicaSystem::calcularExplosion(EntityManager &em, fisicaCom
 }
 
 // Maneja el movimiento de una entidad específica
-void FisicaSystem::moverEntidad(EntityManager &em, Entity &e, float ax, float az) {
+void FisicaSystem::moverEntidad(EntityManager &em, Entity &e, float ax, float az)
+{
     auto &fisica = em.fisicas.get(e.fisica_key);
 
     // Actualizar velocidades con las aceleraciones

@@ -19,7 +19,7 @@ struct fisicaComponent
 {
     float x{}, y{}, z{};                   // Posición actual en el espacio tridimensional
     float prev_x{}, prev_y{}, prev_z{};   // Posición anterior, útil para detectar cambios o aplicar lógica de movimiento
-    float vx{0.0f}, vy{}, vz{0.0f};       // Velocidad en los ejes X, Y y Z
+    float vx{0.15f}, vy{}, vz{0.15f};       // Velocidad en los ejes X, Y y Z
     float ax{0.0f}, az{0.0f};             // Aceleración en los ejes X y Z (Y suele ser constante o controlada por gravedad)
     float maxSpeed{0.2f};                 // Velocidad máxima permitida
     float delay{0.5f};                    // Tiempo de retraso entre ciertas acciones, como colocar bombas
