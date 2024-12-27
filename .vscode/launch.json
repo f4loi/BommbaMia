@@ -1,0 +1,27 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Debug BommbaMia", // Nombre de la configuración de depuración
+        "type": "cppdbg",
+        "request": "launch",
+        "program": "${workspaceFolder}/build/bommbaMia", // Ruta al ejecutable generado
+        "args": [], // Argumentos opcionales que quieras pasar a tu programa
+        "stopAtEntry": false, // Cambia a true si deseas detenerte en la primera instrucción
+        "cwd": "${workspaceFolder}", // Directorio de trabajo
+        "environment": [],
+        "externalConsole": false, // Usa la consola integrada
+        "MIMode": "gdb", // Usa GDB como depurador
+        "miDebuggerPath": "/usr/bin/gdb", // Ruta a GDB
+        "setupCommands": [
+          {
+            "description": "Habilitar impresión de formato para GDB",
+            "text": "-enable-pretty-printing",
+            "ignoreFailures": true
+          }
+        ],
+        "preLaunchTask": "build" // Ejecuta una tarea antes de iniciar la depuración
+      }
+    ]
+  }
+  

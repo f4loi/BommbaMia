@@ -70,6 +70,7 @@ void Juego::iniciarEntidades()
     renderComponent renderJugador{2.0f, colorPersonalizado};
     powerUpComponent powerBloque{};
     soundComponent soundJugador{};
+    bom
 
     em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador);
 

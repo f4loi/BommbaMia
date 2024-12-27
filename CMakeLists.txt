@@ -5,8 +5,13 @@ project(bommbaMia)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Configuración de compilación: incluir símbolos de depuración
-set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -g")
+# Define el tipo de compilación (Debug por defecto si no se especifica)
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Debug CACHE STRING "Tipo de compilación (Debug, Release)" FORCE)
+endif()
+
+# Configuración para Debug: añadir símbolos de depuración
+set(CMAKE_CXX_FLAGS_DEBUG "-g") # Forzar la inclusión de -g para depuración
 
 # Define los directorios fuente
 set(SRC_DIR "${CMAKE_SOURCE_DIR}/src")
