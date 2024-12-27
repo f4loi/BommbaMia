@@ -47,7 +47,7 @@ public:
      *   - powerUp: Componente de power-up (powerUpComponent).
      * OUTPUTS: Ninguno.
      */
-    void createEntityComponents(Entity &entity, const fisicaComponent &fisica, const renderComponent &render, const powerUpComponent &powerUp, const soundComponent &sound);
+    void createEntityComponents(Entity &entity, const fisicaComponent &fisica, const renderComponent &render, const powerUpComponent &powerUp, const soundComponent &sound, const bombaComponent &bomba);
     /*
      * Método: drawAll
      * ----------------

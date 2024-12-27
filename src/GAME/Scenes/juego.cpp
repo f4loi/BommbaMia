@@ -70,17 +70,19 @@ void Juego::iniciarEntidades()
     renderComponent renderJugador{2.0f, colorPersonalizado};
     powerUpComponent powerBloque{};
     soundComponent soundJugador{};
-    bom
+    bombaComponent bombaJugador{};
 
-    em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador);
+    em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador);
 
     Entity &npc = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaNpc{24.0f, 0.0f, 20.0f};
     MiColor colorPersonalizado2(230, 41, 55, 255 );
     renderComponent renderNpc{2.0f, colorPersonalizado2};
     soundComponent soundNpc{};
+    powerUpComponent powerBloqueNpc{};
+    bombaComponent bombaNpc{};
 
-    em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloque, soundNpc);
+    em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc);
 }
 
 void Juego::iniciarIA()
@@ -133,13 +135,15 @@ void Juego::bucleJuegoUpdate()
 
     physics.update(em, inputMap);  // Física
 
-    float deltaTime = GetFrameTime();
-    bombSystem.updateBombs(em, audioSystem, deltaTime);
+    
 
      // Lógica para colocar una bomba
     if (inputMap.at("placeBomb")) {
         bombSystem.crearBomba(player, em);
     }
+
+    float deltaTime = GetFrameTime();
+    bombSystem.updateBombs(em, audioSystem, deltaTime);
 
     Entity &npc = em.getEntityOfType(EntityType::NPC);
     auto &fisicaNPC = em.fisicas.get(npc.fisica_key);

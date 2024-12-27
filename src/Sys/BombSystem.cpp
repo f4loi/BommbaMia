@@ -29,12 +29,10 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em)
             false,                       // No está reproduciendo todavía
             1.0f                         // Volumen predeterminado
         };
+        bombaComponent bombaCMP{false, 1.0f, fisica.range, fisica.maxBombs, 0, jugador.id, 3.0f, false};
 
-        bombComp.expRange = bombComp.expRange; // Copia el rango del jugador
-        bombComp.ownerId = jugador.id;
-        bombComp.lifetime = 3.0f; // La bomba se auto-destruye en 3 segundos
 
-        em.createEntityComponents(bomba, fisicaBomba, renderBomba, powerBloque, soundBomba);
+        em.createEntityComponents(bomba, fisicaBomba, renderBomba, powerBloque, soundBomba, bombaCMP);
 
         bombComp.bombsPlaced++;
     }

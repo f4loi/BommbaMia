@@ -24,6 +24,8 @@ struct fisicaComponent
     float maxSpeed{0.2f};                 // Velocidad máxima permitida
     float delay{0.5f};                    // Tiempo de retraso entre ciertas acciones, como colocar bombas
     float vida{200};                      // Vida de la entidad (puede decrecer con daño o tiempo)
+    int range{3};                         // Rango de explosión de las bombas colocadas por la entidad  
+    int maxBombs{3};
     MiVector3 size{2.0f, 2.0f, 2.0f};       // Tamaño del objeto en el espacio tridimensional
     BoundingBOX boundingBox;              // Caja delimitadora para detectar colisiones
 

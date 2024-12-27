@@ -41,13 +41,15 @@ INPUTS:
   - powerUp: Componente de Power-Up (powerUpComponent).
 OUTPUTS: Ninguno.
 */
-void EntityManager::createEntityComponents(Entity &entity, const fisicaComponent &fisica, const renderComponent &render, const powerUpComponent &powerUp, const soundComponent &sound)
+void EntityManager::createEntityComponents(Entity &entity, const fisicaComponent &fisica, const renderComponent &render, const powerUpComponent &powerUp, const soundComponent &sound, const bombaComponent &bomba)
 {
     // Asocia los componentes con claves únicas generadas por el Slotmap
     entity.fisica_key = fisicas.push_back(fisica);
     entity.render_key = renders.push_back(render);
     entity.powerUp_key = powerUps.push_back(powerUp);
     entity.sound_key = sounds.push_back(sound);
+    entity.bomb_key = bombs.push_back(bomba);
+
 }
 
 
