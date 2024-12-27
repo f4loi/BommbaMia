@@ -8,7 +8,6 @@
 
 
 //MATRIZ DEL JUEGO
-MapSystem matriz;
 
 // Actualiza las físicas de las entidades
 void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap)
@@ -33,7 +32,7 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
 
     // Actualizar físicas del NPC
     Entity &npc = em.getEntityOfType(EntityType::NPC);
-    moverEntidad(em, npc, 0.0f, 0.0f);
+    //moverEntidad(em, npc, 0.0f, 0.0f);
 
     // Resolver colisiones
     irrompibleCollision(em, player);
