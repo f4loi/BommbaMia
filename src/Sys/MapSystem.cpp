@@ -34,3 +34,9 @@ void MapSystem::printMap() const {
         std::cout << "\n";
     }
 }
+
+
+// Obtener la matriz del mapa
+const std::vector<std::vector<int>>& MapSystem::getMap() const {
+    return mapMatrix;
+}

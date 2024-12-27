@@ -2,17 +2,27 @@
 #define MAPSYSTEM_H
 
 #include <vector>
+#include <iostream>
 
 class MapSystem {
 public:
+    // Constructor: inicializa el mapa con el ancho y alto dados
     MapSystem(int width, int height);
 
-    void setTile(int x, int y, int value); // Modificar una celda específica
-    int getTile(int x, int y) const;      // Obtener el valor de una celda
-    void printMap() const;                // Mostrar el mapa en consola (opcional)
+    // Modifica el valor de una celda específica
+    void setTile(int x, int y, int value);
+
+    // Obtiene el valor de una celda específica
+    int getTile(int x, int y) const;
+
+    // Devuelve una referencia constante a la matriz completa del mapa
+    const std::vector<std::vector<int>>& getMap() const;
+
+    // Imprime la matriz del mapa en consola (útil para depuración)
+    void printMap() const;
 
 private:
-    std::vector<std::vector<int>> mapMatrix; // La matriz del mapa
+    std::vector<std::vector<int>> mapMatrix; // La matriz bidimensional del mapa
     int width, height;                       // Dimensiones del mapa
 };
 
