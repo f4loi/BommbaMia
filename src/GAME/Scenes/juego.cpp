@@ -1,5 +1,6 @@
 #include "juego.h"
 #include "../../utils/miColor.h"
+#include <cmath>
 
 /*====================== HEURISTICS ====================================*/
 // Heurística simple
