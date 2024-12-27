@@ -27,7 +27,7 @@ Juego::Juego(ElMotorRaylib &motorRaylib)
       iaSystem(),
       bombSystem(),
       gameplay(em),
-      inputSystem(), // Instancia del sistema de entrada
+      inputSystem(),
       seleccionActual(0),
       tiempoRestante(0.0f),
       minutosDeJuego(3),
@@ -45,23 +45,6 @@ Juego::~Juego()
 }
 
 /* ===================== MÉTODOS DE INICIALIZACIÓN ===================== */
-
-void Juego::reset()
-{
-    auto entities = em.getEntities();
-
-    for (auto &e : entities)
-    {
-        em.eraseEntity(e.getId());
-    }
-
-    this->iniciarEntidades();
-    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-    motorRaylib.dibujaBloquesDestruibles(em);
-
-    minutosDeJuego = 3;
-    contadorCuadrosJuego = 0;
-}
 
 void Juego::iniciarEntidades()
 {
@@ -88,35 +71,34 @@ void Juego::iniciarEntidades()
 
 void Juego::iniciarMap()
 {
-    for (int i = 0; i < 11; i++) // Recorremos las filas del mapa (11 filas)
+    for (int i = 0; i < 11; i++)
     {
-        for (int j = 0; j < 13; j++) // Recorremos las columnas del mapa (13 columnas)
+        for (int j = 0; j < 13; j++)
         {
-            if (i % 2 == 0 && j % 2 == 0) // Bloques no destruibles (intersecciones de pares)
+            if (i % 2 == 0 && j % 2 == 0)
             {
-                mapSystem.setTile(j, i, 1); // 1 indica bloque no destruible
+                mapSystem.setTile(j, i, 1);
             }
-            else if (i == 0 || i == 10 || j == 0 || j == 12) // Bordes del mapa
+            else if (i == 0 || i == 10 || j == 0 || j == 12)
             {
-                mapSystem.setTile(j, i, 1); // Borde como bloque no destruible
+                mapSystem.setTile(j, i, 1);
             }
-            else // Bloques destruibles o espacios vacíos
+            else
             {
-                if (rand() % 4 == 0) // Aproximadamente el 25% de las celdas serán bloques destruibles
+                if (rand() % 4 == 0)
                 {
-                    mapSystem.setTile(j, i, 2); // 2 indica bloque destruible
+                    mapSystem.setTile(j, i, 2);
                 }
                 else
                 {
-                    mapSystem.setTile(j, i, 0); // 0 indica espacio vacío
+                    mapSystem.setTile(j, i, 0);
                 }
             }
         }
     }
 
-    // Opcional: Limpiar las posiciones iniciales del jugador y NPC para garantizar espacios transitables
-    mapSystem.setTile(1, 1, 0);  // Espacio para el jugador
-    mapSystem.setTile(11, 9, 0); // Espacio para el NPC
+    mapSystem.setTile(1, 1, 3);
+    mapSystem.setTile(11, 9, 4);
 }
 
 void Juego::iniciarIA()
@@ -162,6 +144,23 @@ void Juego::iniciarTodo()
     mapSystem.printMap();
 }
 
+void Juego::reset()
+{
+    auto entities = em.getEntities();
+
+    for (auto &e : entities)
+    {
+        em.eraseEntity(e.getId());
+    }
+
+    this->iniciarEntidades();
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
+    motorRaylib.dibujaBloquesDestruibles(em);
+
+    minutosDeJuego = 3;
+    contadorCuadrosJuego = 0;
+}
+
 /* ===================== BUCLES DEL JUEGO ===================== */
 
 void Juego::bucleJuegoUpdate()
@@ -170,9 +169,8 @@ void Juego::bucleJuegoUpdate()
     const auto &inputMap = inputSystem.getInputMap();
     inputSystem.actualizarInputMap();
 
-    physics.update(em, inputMap); // Física
+    physics.update(em, inputMap);
 
-    // Lógica para colocar una bomba
     if (inputMap.at("placeBomb"))
     {
         bombSystem.crearBomba(player, em);

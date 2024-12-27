@@ -1,4 +1,14 @@
 #include "FisicaSystem.h"
+#include <string>
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <cmath>
+#include "MapSystem.h"
+
+
+//MATRIZ DEL JUEGO
+MapSystem matriz;
 
 // Actualiza las físicas de las entidades
 void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap)
@@ -116,6 +126,7 @@ void FisicaSystem::irrompibleCollision(EntityManager &em, Entity &e)
             break;
         }
     }
+
 }
 
 void FisicaSystem::destruibleCollision(EntityManager &em, Entity &e)
@@ -372,28 +383,31 @@ std::vector<Entity> FisicaSystem::calcularExplosion(EntityManager &em, fisicaCom
     return bloquesAEliminar;
 }
 
-// Maneja el movimiento de una entidad específica
-void FisicaSystem::moverEntidad(EntityManager &em, Entity &e, float ax, float az)
-{
-    auto &fisica = em.fisicas.get(e.fisica_key);
 
-    // Actualizar velocidades con las aceleraciones
-    fisica.vx = std::clamp(fisica.vx + ax, -fisica.maxSpeed, fisica.maxSpeed);
-    fisica.vz = std::clamp(fisica.vz + az, -fisica.maxSpeed, fisica.maxSpeed);
+/*================================= EN CONSTRUCCION =============================================*/
 
-    // Aplicar desaceleración si no hay entrada en los ejes
-    if (ax == 0.0f)
-        fisica.vx = 0.0f;
-    if (az == 0.0f)
-        fisica.vz = 0.0f;
+// // Maneja el movimiento de una entidad específica
+// void FisicaSystem::moverEntidad(EntityManager &em, Entity &e, float ax, float az)
+// {
+//     auto &fisica = em.fisicas.get(e.fisica_key);
 
-    // Actualizar posición según las velocidades
-    fisica.x += fisica.vx;
-    fisica.z += fisica.vz;
+//     // Actualizar velocidades con las aceleraciones
+//     fisica.vx = std::clamp(fisica.vx + ax, -fisica.maxSpeed, fisica.maxSpeed);
+//     fisica.vz = std::clamp(fisica.vz + az, -fisica.maxSpeed, fisica.maxSpeed);
 
-    // Alinear movimiento si es necesario
-    alinearMovimiento(fisica);
+//     // Aplicar desaceleración si no hay entrada en los ejes
+//     if (ax == 0.0f)
+//         fisica.vx = 0.0f;
+//     if (az == 0.0f)
+//         fisica.vz = 0.0f;
 
-    // Actualizar la caja de colisión
-    fisica.updateBoundingBox();
-}
+//     // Actualizar posición según las velocidades
+//     fisica.x += fisica.vx;
+//     fisica.z += fisica.vz;
+
+//     // Alinear movimiento si es necesario
+//     alinearMovimiento(fisica);
+
+//     // Actualizar la caja de colisión
+//     fisica.updateBoundingBox();
+// }

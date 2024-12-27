@@ -2,16 +2,14 @@
 #define FISICASYSTEM_H
 
 #include "../AlmondGE/EntityManager.h"
-#include <string>
-#include <iostream>
-#include <vector>
-#include <algorithm>
-#include <cmath>
 #include "../utils/miVector3.h"
+
+
 
 class FisicaSystem
 {
 public:
+    
     void update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap);
     void alinearMovimiento(fisicaComponent &fisicas);
     MiVector3 alinearAlTile(const MiVector3 &position, float tileSize);
