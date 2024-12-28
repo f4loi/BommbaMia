@@ -12,12 +12,12 @@ void RenderSystem::renderizarEntidad(EntityManager &em, const Entity &e)
 
 void RenderSystem::renderizarIndestructibles()
 {
-    motor_.dibujaBloquesNoDestruibles();
+    //motor_.dibujaBloquesNoDestruibles();
 }
 
 void RenderSystem::renderizarDestructibles()
 {
-    motor_.dibujaBloquesDestruibles(em_);
+    //motor_.dibujaBloquesDestruibles(em_);
 }
 
 void RenderSystem::renderizarMapa()

@@ -88,12 +88,6 @@ public:
     */
     void dibujaMapa(const std::vector<std::vector<int>>& );
 
-    /*
-        Método: dibujaBloquesNoDestruibles
-        -----------------------------------
-        Renderiza los bloques que no se pueden destruir.
-    */
-    void dibujaBloquesNoDestruibles();
 
     /*
         Método: dibujaBloquesDestruibles
@@ -102,7 +96,7 @@ public:
         INPUTS:
             - em: EntityManager para gestionar las entidades de los bloques destruibles.
     */
-    void dibujaBloquesDestruibles(EntityManager &em);
+    void dibujaBloquesDestruibles(EntityManager &em, const std::vector<std::vector<int>>&);
 
     /*
         Método: dibujaHud

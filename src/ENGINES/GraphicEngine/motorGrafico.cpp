@@ -237,125 +237,38 @@ void ElMotorRaylib::dibujaMapa(const std::vector<std::vector<int>>& mapMatrix)
 }
 }
 
-/*
-    Dibuja LOS BLOQUES NO DESTRUIBLES DEL MAPA, los de los bordes no
-    INPUTS  -> NO
-    OUTPUTS -> NO
-    */
-void ElMotorRaylib::dibujaBloquesNoDestruibles()
-{
-    int ancho = 6;
-    int alto = 5;
-    MiVector3 InicioBloquesNo{2.0f, 0.0f, 2.0f};
-    for (int i = 0; i < alto; i++)
-    {
-        for (int j = 0; j < ancho; j++)
-        {
-            DibujarCubo({InicioBloquesNo.x + (4.0f * j), InicioBloquesNo.y, InicioBloquesNo.z}, 2.0f, 2.0f, 2.0f, MY_GRAY);
-            DibujarAlambresCubo({InicioBloquesNo.x + (4.0f * j), InicioBloquesNo.y, InicioBloquesNo.z}, 2.0f, 2.0f, 2.0f, MY_BLACK);
-        }
-        InicioBloquesNo.z = InicioBloquesNo.z + 4.0f;
-    }
-}
 
 /*
     Algoritmo que dibuja todos los bloques destruibles
     INPUTS  -> el EntityManager para poder crear las entidades
     OUTPUTS -> NO
     */
-void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em)
+void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em, const std::vector<std::vector<int>>& mapMatrix)
 {
-    MiVector3 InicioBloques{4.0f, 0.0f, 0.0f};
-    int alto = 11;
-    int ancho = 9;
-    for (int i = 0; i < alto; i++)
-    {
-        for (int j = 0; j < ancho; j++)
+
+        MiVector3 aux{2.0f, 2.0f, 2.0f};
+        MiVector3 aux2{-2.0f, 0.0f, -2.0f};
+
+    // Obtengo el mapa del sistema
+        for (int i = 0; i < mapMatrix.size(); i++) // Filas
         {
-            Entity &bloque = em.createEntity(EntityType::DESTRUIBLE);
-
-            // Dibuja de seguido o saltandose uno si el bloque es par
-            float bloqueX;
-            if (i % 2 == 0)
+        for (int j = 0; j < mapMatrix[i].size(); j++) // Columnas
+        {
+            if (mapMatrix[i][j] == 2)
             {
-                bloqueX = InicioBloques.x + (2.0f * j);
+                //crea la entidad de bloque nueva
+                Entity &bloque = em.createEntity(EntityType::DESTRUIBLE);
+
+                fisicaComponent fisicaBloque{aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}; 
+                renderComponent renderBloque{2.0f, MY_BROWN};
+                powerUpComponent powerBloque{};
+                soundComponent soundBloque{};
+                bombaComponent bombaBloque{};
+
+                em.createEntityComponents(bloque, fisicaBloque, renderBloque, powerBloque, soundBloque, bombaBloque);
             }
-            else
-            {
-                bloqueX = InicioBloques.x + (2.0f * j);
-                j++;
-            }
-            float bloqueY = InicioBloques.y;
-            float bloqueZ = InicioBloques.z;
-
-            fisicaComponent fisicaBloque{bloqueX, bloqueY, bloqueZ}; // Ajustar posición Y si necesario
-            renderComponent renderBloque{2.0f, MY_BROWN};
-            powerUpComponent powerBloque{};
-            soundComponent soundBloque{};
-            bombaComponent bombaBloque{};
-
-
-            em.createEntityComponents(bloque, fisicaBloque, renderBloque, powerBloque, soundBloque, bombaBloque);
         }
-        InicioBloques.z = InicioBloques.z + 2.0f;
     }
-
-    /*CODIGO PARA PINTAR LOS BLOQUES QUE FALTAN PERO FALTA AUMENTAR LAS ENTIDADES
-
-        //bloques faltantes lado izquierdo
-         MiVector3 InicioBloques2{-12.0f, 0.0f, -6.0f};
-         alto = 7;
-         ancho = 2;
-        for(int i = 0; i < alto; i ++){
-            for(int j = 0; j < ancho; j ++){
-            Entity &bloque = em.createEntity(EntityType::DESTRUIBLE);
-
-            // Dibuja de seguido o saltandose uno si el bloque es par
-            float bloqueX;
-            if(i % 2 == 0){
-            bloqueX = InicioBloques2.x + (2.0f * j);
-            }else{
-            bloqueX = InicioBloques2.x + (2.0f * j);
-            j++;
-            }
-            float bloqueY = InicioBloques2.y;
-            float bloqueZ = InicioBloques2.z;
-
-            fisicaComponent fisicaBloque{bloqueX, bloqueY, bloqueZ}; // Ajustar posición Y si necesario
-            renderComponent renderBloque{2.0f, BROWN};
-
-            em.createEntityComponents(bloque, fisicaBloque, renderBloque);
-        }
-        InicioBloques2.z = InicioBloques2.z + 2.0f;
-        }
-        //bloques faltantes lado derecho
-        MiVector3 InicioBloques3{12.0f, 0.0f, -6.0f};
-         alto = 7;
-         ancho = 2;
-        for(int i = 0; i < alto; i ++){
-            for(int j = 0; j < ancho; j ++){
-            Entity &bloque = em.createEntity(EntityType::DESTRUIBLE);
-
-            // Dibuja de seguido o saltandose uno si el bloque es par
-            float bloqueX;
-            if(i % 2 == 0){
-            bloqueX = InicioBloques3.x + (-2.0f * j);
-            }else{
-            bloqueX = InicioBloques3.x + (-2.0f * j);
-            j++;
-            }
-            float bloqueY = InicioBloques3.y;
-            float bloqueZ = InicioBloques3.z;
-
-            fisicaComponent fisicaBloque{bloqueX, bloqueY, bloqueZ}; // Ajustar posición Y si necesario
-            renderComponent renderBloque{2.0f, BROWN};
-
-            em.createEntityComponents(bloque, fisicaBloque, renderBloque);
-        }
-        InicioBloques3.z = InicioBloques3.z + 2.0f;
-        }
-
-        */
 }
 
 /*

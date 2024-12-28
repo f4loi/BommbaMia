@@ -140,7 +140,8 @@ void Juego::iniciarTodo()
     audioSystem.init();
     audioSystem.loadBank("../assets/music/prueba/Build/Desktop/Gameplay.strings.bank");
     audioSystem.loadBank("../assets/music/prueba/Build/Desktop/Gameplay.bank");
-    //motorRaylib.dibujaBloquesDestruibles(em);
+    const auto& mapMatrix = mapSystem.getMap(); // Obtiene el mapa
+    motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
 
     mapSystem.printMap();
 }
@@ -156,7 +157,8 @@ void Juego::reset()
 
     this->iniciarEntidades();
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-    motorRaylib.dibujaBloquesDestruibles(em);
+    const auto& mapMatrix = mapSystem.getMap(); // Obtiene el mapa
+    motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
 
     minutosDeJuego = 3;
     contadorCuadrosJuego = 0;
