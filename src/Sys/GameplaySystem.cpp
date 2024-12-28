@@ -58,9 +58,6 @@ void GameplaySystem::moveOrDie()
         fisica.prev_z = fisica.z; });
 }
 
-#include <vector>
-#include <algorithm> // Para std::shuffle
-#include <random>    // Para std::random_device y std::mt19937
 
 void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porcentaje)
 {
