@@ -208,7 +208,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
 
 void ElMotorRaylib::dibujaMapa(const std::vector<std::vector<int>>& mapMatrix)
 {
-    MiVector3 SUELO_CENTER{12.0f, -0.05f, 10.0f};
+    MiVector3 SUELO_CENTER{14.0f, -0.05f, 10.0f};
     MiVector2 SUELO_SIZE2{35.0f, 35.0f};
     DibujarPlanos(SUELO_CENTER, SUELO_SIZE2, MY_DARKGRAY); // Suelo
 
@@ -220,7 +220,7 @@ void ElMotorRaylib::dibujaMapa(const std::vector<std::vector<int>>& mapMatrix)
     dibujarCuadricula(tileSize, gridWidth, gridHeight);
 
     MiVector3 aux{2.0f, 2.0f, 2.0f};
-    MiVector3 aux2{-2.0f, 0.0f, -2.0f};
+    MiVector3 aux2{0.0f, 0.0f, 0.0f};
 
    // Obtengo el mapa del sistema
     for (int i = 0; i < mapMatrix.size(); i++) // Filas
@@ -247,7 +247,7 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em, const std::vecto
 {
 
         MiVector3 aux{2.0f, 2.0f, 2.0f};
-        MiVector3 aux2{-2.0f, 0.0f, -2.0f};
+        MiVector3 aux2{0.0f, 0.0f, 0.0f};
 
     // Obtengo el mapa del sistema
         for (int i = 0; i < mapMatrix.size(); i++) // Filas
