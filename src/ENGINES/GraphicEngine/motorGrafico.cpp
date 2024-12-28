@@ -336,8 +336,8 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,c
     */
 void ElMotorRaylib::configurarCamara()
 {
-    camera_.position = (Vector3){10.0f, 50.0f, 23.0f}; // Posición de la cámara
-    camera_.target = (Vector3){10.0f, 0.0f, 9.0f};     // El objetivo de la cámara
+    camera_.position = (Vector3){12.0f, 50.0f, 25.0f}; // Posición de la cámara
+    camera_.target = (Vector3){12.0f, 0.0f, 11.0f};     // El objetivo de la cámara
     camera_.up = (Vector3){0.0f, 1.0f, 0.0f};         // Dirección hacia arriba
     camera_.fovy = 45.0f;                             // Campo de visión
     camera_.projection = CAMERA_PERSPECTIVE;          // Proyección en perspectiva
