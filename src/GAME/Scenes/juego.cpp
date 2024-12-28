@@ -34,7 +34,7 @@ Juego::Juego(ElMotorRaylib &motorRaylib)
       minutosDeJuego(3),
       contadorCuadrosJuego(0),
       compruebaJuego(true),
-      mapSystem(13, 11)
+      mapSystem(15, 13)
 {
 }
 
@@ -72,15 +72,15 @@ void Juego::iniciarEntidades()
 
 void Juego::iniciarMap()
 {
-    for (int i = 0; i < 11; i++)
+    for (int i = 0; i < 13; i++)
     {
-        for (int j = 0; j < 13; j++)
+        for (int j = 0; j < 15; j++)
         {
             if (i % 2 == 0 && j % 2 == 0)
             {
                 mapSystem.setTile(j, i, 1);
             }
-            else if (i == 0 || i == 10 || j == 0 || j == 12)
+            else if (i == 0 || i == 12 || j == 0 || j == 14)
             {
                 mapSystem.setTile(j, i, 1);
             }
@@ -140,7 +140,7 @@ void Juego::iniciarTodo()
     audioSystem.init();
     audioSystem.loadBank("../assets/music/prueba/Build/Desktop/Gameplay.strings.bank");
     audioSystem.loadBank("../assets/music/prueba/Build/Desktop/Gameplay.bank");
-    motorRaylib.dibujaBloquesDestruibles(em);
+    //motorRaylib.dibujaBloquesDestruibles(em);
 
     mapSystem.printMap();
 }
@@ -210,9 +210,9 @@ void Juego::bucleJuegoUpdate()
 void Juego::bucleJuegoRender()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-
+    const auto& mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.empezarEscena();
-    motorRaylib.gameRender(em, seleccionActual, tiempoRestante);
+    motorRaylib.gameRender(em, seleccionActual, tiempoRestante, mapMatrix);
     motorRaylib.acabarEscena();
 }
 

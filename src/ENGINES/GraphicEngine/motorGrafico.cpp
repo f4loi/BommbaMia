@@ -206,7 +206,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
 
 
 
-void ElMotorRaylib::dibujaMapa()
+void ElMotorRaylib::dibujaMapa(const std::vector<std::vector<int>>& mapMatrix)
 {
     MiVector3 SUELO_CENTER{12.0f, -0.05f, 10.0f};
     MiVector2 SUELO_SIZE2{35.0f, 35.0f};
@@ -220,39 +220,21 @@ void ElMotorRaylib::dibujaMapa()
     dibujarCuadricula(tileSize, gridWidth, gridHeight);
 
     MiVector3 aux{2.0f, 2.0f, 2.0f};
+    MiVector3 aux2{-2.0f, 0.0f, -2.0f};
 
-    MiVector3 pos_derecha{26.0f, 0.0f, -4.0f};
-    MiVector3 pos_izquierda{-2.0f, 0.0f, -4.0f};
-    MiVector3 pos_arriba{0.0f, 0.0f, -2.0f};
-    MiVector3 pos_abajo{0.0f, 0.0f, 22.0f};
-
-    std::vector<MiVector3> position = {pos_derecha, pos_arriba, pos_izquierda, pos_abajo};
-
-    int TOTAL_SIZE = 7;
-    int queFila = 0;
-    int altura_size = 15;  // 18
-    int anchura_size = 13; // 16
-
-    for (int i = 0; queFila < 4; i++)
+   // Obtengo el mapa del sistema
+    for (int i = 0; i < mapMatrix.size(); i++) // Filas
     {
-        for (int j = 0; j < altura_size; j++)
+    for (int j = 0; j < mapMatrix[i].size(); j++) // Columnas
+    {
+        if (mapMatrix[i][j] == 1)
         {
-            DibujarCubo(position[queFila], 2.0f, 2.0f, 2.0f, MY_BLACK);
-            DibujarAlambresCubo(position[queFila], 2.0f, 2.0f, 2.0f, MY_YELLOW);
-
-            position[queFila].z += aux.z;
+            // Intercambiamos i y j en las coordenadas X y Z para que el dibujo respete el orden lógico
+            DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_BLACK);
+            DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
         }
-        queFila++;
-        for (int j = 0; j < anchura_size; j++)
-        {
-            DibujarCubo(position[queFila], 2.0f, 2.0f, 2.0f, MY_BLACK);
-            DibujarAlambresCubo(position[queFila], 2.0f, 2.0f, 2.0f, MY_YELLOW);
-
-            position[queFila].x += aux.x;
-        }
-        queFila++;
     }
-    dibujaBloquesNoDestruibles();
+}
 }
 
 /*
@@ -405,10 +387,10 @@ void ElMotorRaylib::dibujaHud(float r)
     INPUTS  -> Seguro que necesita alguno, por ahora no sabes
     OUPUTS  -> NO
     */
-void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r)
+void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,const std::vector<std::vector<int>>& mapMatrix)
 {
     EmpezarModo3D();
-    dibujaMapa();
+    dibujaMapa(mapMatrix);
     em.forEach(EntityType::PLAYER, [this, &em](const Entity &e)
                {
                    auto &fisica = em.fisicas.get(e.fisica_key);

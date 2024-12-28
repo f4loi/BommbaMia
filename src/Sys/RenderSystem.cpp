@@ -22,7 +22,7 @@ void RenderSystem::renderizarDestructibles()
 
 void RenderSystem::renderizarMapa()
 {
-    motor_.dibujaMapa();
+   // motor_.dibujaMapa();
 }
 
 void RenderSystem::renderizarHud(float r)

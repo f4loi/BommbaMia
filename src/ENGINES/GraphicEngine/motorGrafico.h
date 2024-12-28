@@ -6,6 +6,8 @@
 #include <string>                 // Uso de cadenas de texto
 #include "../AlmondGE/EntityManager.h" // Gestión de entidades del juego
 #include "../../utils/miVector3.h"
+#include "../../Sys/MapSystem.h"
+#include <vector>
 
 /*
     Clase: ElMotorRaylib
@@ -84,7 +86,7 @@ public:
         -------------------
         Renderiza el mapa, incluyendo el suelo, la cuadrícula, y los bloques.
     */
-    void dibujaMapa();
+    void dibujaMapa(const std::vector<std::vector<int>>& );
 
     /*
         Método: dibujaBloquesNoDestruibles
@@ -118,7 +120,7 @@ public:
             - em: EntityManager con las entidades del juego.
             - seleccionActual: Elemento seleccionado en el menú de power-ups.
     */
-    void gameRender(EntityManager &em, int seleccionActual, float);
+    void gameRender(EntityManager &em, int seleccionActual, float, const std::vector<std::vector<int>>& );
 
     /*
         Método: menuRender

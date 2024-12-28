@@ -11,6 +11,7 @@
 #include "../../GAME/Scenes/escena.h"
 #include "../../GAME/Scenes/sceneManager.h"
 #include "../../Sys/MapSystem.h"
+#include <vector>
 
 class Juego : public Escena
 {
