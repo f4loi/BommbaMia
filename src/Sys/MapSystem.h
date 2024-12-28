@@ -21,6 +21,10 @@ public:
     // Imprime la matriz del mapa en consola (útil para depuración)
     void printMap() const;
 
+    int getWidth() const;
+
+    int getHeight() const;
+
 private:
     std::vector<std::vector<int>> mapMatrix; // La matriz bidimensional del mapa
     int width, height;                       // Dimensiones del mapa

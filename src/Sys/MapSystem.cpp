@@ -40,3 +40,12 @@ void MapSystem::printMap() const {
 const std::vector<std::vector<int>>& MapSystem::getMap() const {
     return mapMatrix;
 }
+
+
+int MapSystem::getWidth() const {
+    return width;
+}
+
+int MapSystem::getHeight() const {
+    return height;
+}

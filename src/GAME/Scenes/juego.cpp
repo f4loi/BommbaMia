@@ -78,29 +78,40 @@ void Juego::iniciarMap()
         {
             if (i % 2 == 0 && j % 2 == 0)
             {
-                mapSystem.setTile(j, i, 1);
+                mapSystem.setTile(j, i, 1); // Bloques sólidos
             }
             else if (i == 0 || i == 12 || j == 0 || j == 14)
             {
-                mapSystem.setTile(j, i, 1);
+                mapSystem.setTile(j, i, 1); // Bordes del mapa
             }
             else
             {
-                if (rand() % 4 == 0)
-                {
-                    mapSystem.setTile(j, i, 2);
-                }
-                else
-                {
-                    mapSystem.setTile(j, i, 0);
-                }
+                mapSystem.setTile(j, i, 0); // Espacios vacíos
             }
         }
     }
 
-    mapSystem.setTile(1, 1, 3);
-    mapSystem.setTile(11, 9, 4);
+    // Marcar las esquinas y sus adyacentes inmediatos como protegidos (9)
+    mapSystem.setTile(1, 1, 9);   // Esquina superior izquierda
+    mapSystem.setTile(2, 1, 9);
+    mapSystem.setTile(1, 2, 9);
+
+    mapSystem.setTile(13, 1, 9);  // Esquina superior derecha
+    mapSystem.setTile(12, 1, 9);
+    mapSystem.setTile(13, 2, 9);
+
+    mapSystem.setTile(1, 11, 9);  // Esquina inferior izquierda
+    mapSystem.setTile(2, 11, 9);
+    mapSystem.setTile(1, 10, 9);
+
+    mapSystem.setTile(13, 11, 9); // Esquina inferior derecha
+    mapSystem.setTile(12, 11, 9);
+    mapSystem.setTile(13, 10, 9);
+
+    // Llama al método para rellenar bloques destruibles, dejando un 75% aproximadamente
+    gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
 }
+
 
 void Juego::iniciarIA()
 {

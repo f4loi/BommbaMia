@@ -3,6 +3,7 @@
 
 #include "../AlmondGE/EntityManager.h"
 #include "../CMP/PowerupComponent.h" // Incluye el archivo donde está PowerUpType
+#include "../Sys/MapSystem.h"
 
 class GameplaySystem {
 public:
@@ -10,6 +11,8 @@ public:
 
     void aplicarPowerUp(Entity &jugador, PowerUpType tipo);
     void moveOrDie();
+    void rellenarBloquesDestruibles(MapSystem &mapSystem, float porcentaje);
+
 
 private:
     EntityManager &em;
