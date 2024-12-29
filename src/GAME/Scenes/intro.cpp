@@ -7,7 +7,7 @@ Intro::~Intro() {
 }
 
 void Intro::iniciarIntro() {
-    logoTexture = LoadTexture("../assets/almondLogo.png"); // Logotipo del estilo Rockstar
+    logoTexture = LoadTexture("assets/almondLogo.png"); 
 } 
 
 void Intro::bucleIntroUpdate() {

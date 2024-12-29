@@ -771,9 +771,9 @@ void ElMotorRaylib::introRender(float alpha,const Texture2D& logo){
 
 void ElMotorRaylib::dibujaTiempoInicial(int tiempo){
     if(cargado == false){
-        tres = LoadTexture("../assets/tres.png");
-        dos = LoadTexture("../assets/dos.png"); 
-        uno = LoadTexture("../assets/uno.png"); 
+        tres = LoadTexture("assets/tres.png");
+        dos = LoadTexture("assets/dos.png"); 
+        uno = LoadTexture("assets/uno.png"); 
         cargado = true;
     }
     MiColor colorPersonalizado(217, 181, 137, 255);
