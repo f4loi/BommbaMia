@@ -76,6 +76,11 @@
         "variant": "cpp",
         "expected": "cpp",
         "print": "cpp",
-        "hash_map": "cpp"
+        "hash_map": "cpp",
+        "coroutine": "cpp",
+        "hash_set": "cpp",
+        "shared_mutex": "cpp",
+        "cfenv": "cpp",
+        "typeindex": "cpp"
     }
 }

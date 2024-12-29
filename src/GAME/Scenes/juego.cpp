@@ -184,9 +184,10 @@ void Juego::bucleJuegoUpdate()
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
     if(segundosIniciales == false){
     const auto &inputMap = inputSystem.getInputMap();
+    const auto& mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     inputSystem.actualizarInputMap();
 
-    physics.update(em, inputMap);
+    physics.update(em, inputMap, mapMatrix);
 
     if (inputMap.at("placeBomb"))
     {
