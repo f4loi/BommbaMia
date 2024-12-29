@@ -242,6 +242,13 @@ public:
     */
     void dibujaBarraMoveOrDie(EntityManager &em);
 
+    /*
+        Métodos controlador del debbuger
+        -------------------
+        Activa o desactiva el debbuger pulsando la q;
+    */
+    void ActivaPintadoDebbuger();
+
 private:
     /*
         Constructor: ElMotorRaylib
@@ -277,6 +284,8 @@ private:
     Texture2D dos;
     Texture2D uno;
     bool cargado = false;
+    //para pintar o no el debugger
+    bool pintaDebugger;
 };
 
 #endif // MOTORRAYLIB_H

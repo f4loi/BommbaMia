@@ -331,6 +331,7 @@ void ElMotorRaylib::dibujaHud(float r)
     */
 void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r, const std::vector<std::vector<int>> &mapMatrix, int contadorCuadrosSegundosIniciales)
 {
+    ActivaPintadoDebbuger();
     EmpezarModo3D();
     dibujaMapa(mapMatrix);
     em.forEach(EntityType::PLAYER, [this, &em](const Entity &e)
@@ -381,6 +382,8 @@ void ElMotorRaylib::iniciarMotor()
 {
     SetTargetFPS(60); // seria crear otra en nuestro motor
     configurarCamara();
+    //para pintar debugger
+    pintaDebugger = true;
 }
 
 /*
@@ -625,6 +628,7 @@ void ElMotorRaylib::dibujarCuadricula(float tileSize, int gridWidth, int gridHei
 
 void ElMotorRaylib::dibujaDebugInfo(EntityManager &em)
 {
+    if(pintaDebugger == true){
     int screenWidth = GetAnchuraPantalla(); // Obtener el ancho de la ventana
     int posX = screenWidth - 300;           // Posicionar el debug a la derecha
     int offsetY = 20;                       // Desplazamiento vertical inicial
@@ -694,10 +698,12 @@ void ElMotorRaylib::dibujaDebugInfo(EntityManager &em)
             offsetY += lineHeight;
         }
     }
+    }
 }
 
 void ElMotorRaylib::dibujaMenuPowerUps(int seleccionActual)
 {
+    if(pintaDebugger == true){
     int posX = 20;                        // Posición X del menú
     int posY = GetAlturaPantalla() - 400; // Posición Y del menú (parte inferior)
     int ancho = 200;                      // Ancho del menú
@@ -724,6 +730,7 @@ void ElMotorRaylib::dibujaMenuPowerUps(int seleccionActual)
         MiColor color = (i == seleccionActual) ? MY_YELLOW : MY_DARKGRAY; // Resaltar la opción seleccionada
         DibujarRectangulo(posX, posY + i * (altoElemento + espaciado), ancho, altoElemento, color);
         DibujarTextos(powerUps[i].c_str(), posX + 10, posY + i * (altoElemento + espaciado) + 10, fontSize, MY_BLACK);
+    }
     }
 }
 
@@ -815,4 +822,16 @@ void ElMotorRaylib::dibujaBarraMoveOrDie(EntityManager &em){
                    auto &fisica = em.fisicas.get(e.fisica_key); 
                    DibujarRectangulo(10, 40, 200, 22, MY_LIGHTGRAY);
                    DibujarRectangulo(10, 40, fisica.vida, 22, MY_MAROON);});
+}
+
+void ElMotorRaylib::ActivaPintadoDebbuger()
+{
+     if (IsKeyPressed(KEY_Q)) 
+    {
+        if(pintaDebugger == true){
+            pintaDebugger = false;
+        }else{
+            pintaDebugger = true;
+        }
+    }
 }
