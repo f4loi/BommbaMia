@@ -34,6 +34,9 @@ private:
     int contadorCuadrosJuego;
     const int cuadrosMaximosJuego = 10800;
     bool compruebaJuego;
+    bool segundosIniciales = true;
+    int contadorCuadrosSegundosIniciales = 0;
+    const int cuadrosSegundosIniciales = 180;
 
     void manejarInput(); // Manejar las entradas del jugador
 

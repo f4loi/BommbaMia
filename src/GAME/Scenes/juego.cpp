@@ -173,6 +173,8 @@ void Juego::reset()
 
     minutosDeJuego = 3;
     contadorCuadrosJuego = 0;
+    segundosIniciales = true;
+    contadorCuadrosSegundosIniciales = 0;
 }
 
 /* ===================== BUCLES DEL JUEGO ===================== */
@@ -180,6 +182,7 @@ void Juego::reset()
 void Juego::bucleJuegoUpdate()
 {
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
+    if(segundosIniciales == false){
     const auto &inputMap = inputSystem.getInputMap();
     inputSystem.actualizarInputMap();
 
@@ -215,6 +218,7 @@ void Juego::bucleJuegoUpdate()
     }
 
     gameplay.moveOrDie();
+    }
     audioSystem.update();
 
     comprobarEscena(em, player);
@@ -225,7 +229,7 @@ void Juego::bucleJuegoRender()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     const auto& mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.empezarEscena();
-    motorRaylib.gameRender(em, seleccionActual, tiempoRestante, mapMatrix);
+    motorRaylib.gameRender(em, seleccionActual, tiempoRestante, mapMatrix, contadorCuadrosSegundosIniciales);
     motorRaylib.acabarEscena();
 }
 
@@ -241,10 +245,12 @@ bool Juego::getTiempo()
 
     if (compruebaJuego)
     {
+        if(segundosIniciales == false){
         contadorCuadrosJuego++;
         if (contadorCuadrosJuego >= cuadrosMaximosJuego)
         {
             compruebaJuego = false;
+        }
         }
     }
 
@@ -285,6 +291,13 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
     {
         this->reset();
         this->getESM()->cambiarEstado("Menu");
+    }
+    if(segundosIniciales == true){
+            contadorCuadrosSegundosIniciales++;
+            if (contadorCuadrosSegundosIniciales >= cuadrosSegundosIniciales)
+        {
+            segundosIniciales = false;
+        }
     }
 }
 

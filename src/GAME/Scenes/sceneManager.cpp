@@ -9,8 +9,8 @@
 */
     SceneManager::SceneManager()
     {
-        est= "Menu";
-        estado = 0;
+        est= "Intro";
+        estado = 2;
     }
 
 
@@ -36,6 +36,11 @@
         // this->ActualmenteUsada = juego;
             est= "Juego";
             estado = 1;
+        }
+         if(estadoRecibido=="Intro"){
+        // this->ActualmenteUsada = juego;
+            est= "Intro";
+            estado = 2;
         }
     }
 

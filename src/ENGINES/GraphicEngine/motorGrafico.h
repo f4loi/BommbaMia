@@ -113,8 +113,11 @@ public:
         INPUTS:
             - em: EntityManager con las entidades del juego.
             - seleccionActual: Elemento seleccionado en el menú de power-ups.
+            - ¿tiempo de juego?
+            - matriz del mapa
+            - contador para los 3 segundos iniciales
     */
-    void gameRender(EntityManager &em, int seleccionActual, float, const std::vector<std::vector<int>>& );
+    void gameRender(EntityManager &em, int seleccionActual, float, const std::vector<std::vector<int>>&, int );
 
     /*
         Método: menuRender
@@ -211,6 +214,25 @@ public:
     int GetAlturaPantalla();
     int GetAnchuraPantalla();
 
+    /*
+        Método: introRender
+        ---------------------------
+        Renderiza la intro del juego
+        INPUTS:
+            - el canal alpha para la transparencia del color
+            - la textura del logo
+    */
+    void introRender(float ,const Texture2D& ); 
+
+     /*
+        Método: dibujaTiempoInicial
+        ---------------------------
+        Controla el tiempo inicial y el dibujado de los numeros de 3,2,1
+        INPUTS:
+            - el tiempo transcurrido para contabilizar los tres segundos
+    */
+    void dibujaTiempoInicial(int );
+
 private:
     /*
         Constructor: ElMotorRaylib
@@ -240,6 +262,12 @@ private:
 
     // Instancia única del motor (Singleton)
     static ElMotorRaylib *instancia_;
+
+    //para los tres segundos del inicio
+    Texture2D tres;
+    Texture2D dos;
+    Texture2D uno;
+    bool cargado = false;
 };
 
 #endif // MOTORRAYLIB_H

@@ -103,6 +103,9 @@ ElMotorRaylib::ElMotorRaylib(int const w, int const h, const std::string &n) : w
     */
 ElMotorRaylib::~ElMotorRaylib()
 {
+    UnloadTexture(tres);
+    UnloadTexture(dos);
+    UnloadTexture(uno);
     CloseWindow();
     instancia_ = nullptr;
 }
@@ -323,7 +326,7 @@ void ElMotorRaylib::dibujaHud(float r)
     INPUTS  -> Seguro que necesita alguno, por ahora no sabes
     OUPUTS  -> NO
     */
-void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r, const std::vector<std::vector<int>> &mapMatrix)
+void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r, const std::vector<std::vector<int>> &mapMatrix, int contadorCuadrosSegundosIniciales)
 {
     EmpezarModo3D();
     dibujaMapa(mapMatrix);
@@ -350,6 +353,7 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r, 
     dibujaHud(r);
     dibujaDebugInfo(em);
     dibujaMenuPowerUps(seleccionActual);
+    dibujaTiempoInicial(contadorCuadrosSegundosIniciales);
 
     DrawFPS(10, 10);
 }
@@ -384,7 +388,7 @@ void ElMotorRaylib::iniciarMotor()
 void ElMotorRaylib::menuRender(int OpcionSeleccionada)
 {
     // Fondo del menú
-    MiColor colorPersonalizado(MY_DARKBLUE);
+    MiColor colorPersonalizado(217, 181, 137, 255);
     Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
     ClearBackground(customColor);                                                                                 // Fondo azul oscuro
 
@@ -393,7 +397,8 @@ void ElMotorRaylib::menuRender(int OpcionSeleccionada)
     int tituloSize = 40;
     int tituloX = (width_ / 2) - (MeasureText(titulo, tituloSize) / 2);
     int tituloY = 100;
-    DibujarTextos(titulo, tituloX, tituloY, tituloSize, MY_WHITE);
+     MiColor colorPersonalizado2(44, 21, 22, 255);
+    DibujarTextos(titulo, tituloX, tituloY, tituloSize, colorPersonalizado2);
 
     // Opciones del menú
     const char *opcionJugar = "1. JUGAR";
@@ -409,22 +414,19 @@ void ElMotorRaylib::menuRender(int OpcionSeleccionada)
     int opcionSalirY = opcionJugarY + espacioOpciones;
 
     // Dibujar las opciones
-    if (OpcionSeleccionada == 0)
-    {
-        DibujarTextos("1. JUGAR", opcionJugarX, opcionJugarY, opcionSize + 10, MY_WHITE);
-    }
-    else
-    {
-        DibujarTextos("1. JUGAR", opcionJugarX, opcionJugarY, opcionSize, MY_LIGHTGRAY);
+    MiColor colorPersonalizado3(166, 121, 81, 255);
+
+    // Dibujar las opciones
+    if(OpcionSeleccionada == 0){
+        DibujarTextos("1. JUGAR", opcionJugarX, opcionJugarY, opcionSize + 10, colorPersonalizado2);
+    }else{
+        DibujarTextos("1. JUGAR", opcionJugarX, opcionJugarY, opcionSize, colorPersonalizado3);
     }
 
-    if (OpcionSeleccionada == 1)
-    {
-        DibujarTextos("2. SALIR", opcionSalirX, opcionSalirY, opcionSize + 10, MY_WHITE);
-    }
-    else
-    {
-        DibujarTextos("2. SALIR", opcionSalirX, opcionSalirY, opcionSize, MY_LIGHTGRAY);
+     if(OpcionSeleccionada == 1){
+        DibujarTextos("2. SALIR", opcionSalirX, opcionSalirY, opcionSize + 10, colorPersonalizado2);
+    }else{
+        DibujarTextos("2. SALIR", opcionSalirX, opcionSalirY, opcionSize, colorPersonalizado3);
     }
 }
 
@@ -738,4 +740,67 @@ int ElMotorRaylib::GetAlturaPantalla()
 int ElMotorRaylib::GetAnchuraPantalla()
 {
     return width_;
+}
+
+void ElMotorRaylib::introRender(float alpha,const Texture2D& logo){
+    MiColor colorPersonalizado(217, 181, 137, 255);
+    Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
+    ClearBackground(customColor); // Fondo blanco
+    float x = (float)(GetScreenWidth() - logo.width) / 2.0f;
+    float y = (float)(GetScreenHeight() - logo.height) / 2.0f;
+    DrawTexturePro(
+        logo,
+        {0, 0, (float)logo.width, (float)logo.height},
+        {x, y, (float)logo.width, (float)logo.height},
+        {0, 0},
+        0.0f,
+        Fade(customColor, alpha)
+    );
+}
+
+void ElMotorRaylib::dibujaTiempoInicial(int tiempo){
+    if(cargado == false){
+        tres = LoadTexture("../assets/tres.png");
+        dos = LoadTexture("../assets/dos.png"); 
+        uno = LoadTexture("../assets/uno.png"); 
+        cargado = true;
+    }
+    MiColor colorPersonalizado(217, 181, 137, 255);
+    Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
+    
+    if(tiempo <=60){
+        float x = (float)(GetScreenWidth() - tres.width) / 2.0f;
+        float y = (float)(GetScreenHeight() - tres.height) / 2.0f;
+        //DibujarTextos("3", GetAnchuraPantalla() / 2, GetAlturaPantalla() / 2, 50, RED);
+        DrawTexturePro(
+        tres,
+        {0, 0, (float)tres.width, (float)tres.height},
+        {x, y, (float)tres.width, (float)tres.height},
+        {0, 0},
+        0.0f,
+        customColor
+    );
+    }else if(tiempo <=120 && tiempo >=61){
+        float x = (float)(GetScreenWidth() - dos.width) / 2.0f;
+        float y = (float)(GetScreenHeight() - dos.height) / 2.0f;
+        DrawTexturePro(
+        dos,
+        {0, 0, (float)dos.width, (float)dos.height},
+        {x, y, (float)dos.width, (float)dos.height},
+        {0, 0},
+        0.0f,
+        customColor
+    );
+    }else if(tiempo <=179 && tiempo >=121){
+        float x = (float)(GetScreenWidth() - uno.width) / 2.0f;
+        float y = (float)(GetScreenHeight() - uno.height) / 2.0f;
+        DrawTexturePro(
+        uno,
+        {0, 0, (float)uno.width, (float)uno.height},
+        {x, y, (float)uno.width, (float)uno.height},
+        {0, 0},
+        0.0f,
+        customColor
+    );
+    }
 }

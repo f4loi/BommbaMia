@@ -1,6 +1,7 @@
 #include <iostream>
 #include "src/GAME/Scenes/juego.h"
 #include "src/GAME/Scenes/menu.h"
+#include "src/GAME/Scenes/intro.h"
 #include "src/GAME/Scenes/sceneManager.h"
 #include "src/GAME/Scenes/escena.h"
 #include "src/Sys/RenderSystem.h"
@@ -16,25 +17,21 @@ int main() {
     //creamos las escenas del juego
     Juego juego(motorRaylib);
     Menu menu;
+    Intro intro;
     //inicializa las escenas
     juego.init();
     menu.init();
+    intro.init();
     //les pasa el esm para despues poder usarlo y cambiar de escena
     juego.inicializarEscena(&ESM);
     menu.inicializarEscena(&ESM);
+    intro.inicializarEscena(&ESM);
 
     ESM.ActualmenteUsada = &menu; // Apuntamos a la escena "menu", la primera del juego
 
     
 
     while(motorRaylib.run()){
-        if(IsKeyPressed(KEY_G)){
-            ESM.ActualmenteUsada = &juego;
-        }
-        if(IsKeyPressed(KEY_H)){
-            ESM.ActualmenteUsada = &menu;
-            ESM.cambiarEstado("Menu");
-        }
         
         ESM.actualizar();   // Actualiza la escena actual
         ESM.renderizar();   // Renderiza la escena actual
@@ -46,6 +43,10 @@ int main() {
         else if(ESM.estado == 1){
             ESM.ActualmenteUsada = &juego;
         }
+        else if(ESM.estado == 2){
+            ESM.ActualmenteUsada = &intro;
+        }
+
 
     }
 
