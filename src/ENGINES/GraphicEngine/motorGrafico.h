@@ -224,7 +224,7 @@ public:
     */
     void introRender(float ,const Texture2D& ); 
 
-     /*
+    /*
         Método: dibujaTiempoInicial
         ---------------------------
         Controla el tiempo inicial y el dibujado de los numeros de 3,2,1
@@ -232,6 +232,15 @@ public:
             - el tiempo transcurrido para contabilizar los tres segundos
     */
     void dibujaTiempoInicial(int );
+
+    /*
+        Método: dibujaBarraMoveOrDie
+        ---------------------------
+        Dibuja la barra del move or die
+        INPUTS:
+            - el entitymanager, para obtener el jugador
+    */
+    void dibujaBarraMoveOrDie(EntityManager &em);
 
 private:
     /*

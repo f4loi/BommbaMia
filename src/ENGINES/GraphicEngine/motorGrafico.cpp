@@ -128,6 +128,9 @@ bool ElMotorRaylib::run()
     */
 void ElMotorRaylib::closeMotor()
 {
+    UnloadTexture(tres);
+    UnloadTexture(dos);
+    UnloadTexture(uno);
     CloseWindow(); // Liberar los recursos de Raylib
 }
 
@@ -351,6 +354,7 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r, 
     // manejarTiempoJuego();
 
     dibujaHud(r);
+    dibujaBarraMoveOrDie(em);
     dibujaDebugInfo(em);
     dibujaMenuPowerUps(seleccionActual);
     dibujaTiempoInicial(contadorCuadrosSegundosIniciales);
@@ -803,4 +807,12 @@ void ElMotorRaylib::dibujaTiempoInicial(int tiempo){
         customColor
     );
     }
+}
+
+void ElMotorRaylib::dibujaBarraMoveOrDie(EntityManager &em){
+     em.forEach(EntityType::PLAYER, [this, &em](const Entity &e)
+               {
+                   auto &fisica = em.fisicas.get(e.fisica_key); 
+                   DibujarRectangulo(10, 40, 200, 22, MY_LIGHTGRAY);
+                   DibujarRectangulo(10, 40, fisica.vida, 22, MY_MAROON);});
 }
