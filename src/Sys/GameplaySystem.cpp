@@ -59,19 +59,27 @@ void GameplaySystem::moveOrDie()
 }
 
 
-void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porcentaje)
-{
+void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porcentaje) {
     int filas = mapSystem.getHeight();    // Altura del mapa
     int columnas = mapSystem.getWidth(); // Ancho del mapa
 
+    // Lista predefinida de power-ups
+    std::vector<PowerUpType> listaPowerUps = {
+        PowerUpType::BOMB_UP, PowerUpType::BOMB_UP, PowerUpType::BOMB_UP,   // 3 "BOMB UP"
+        PowerUpType::SPEED_UP, PowerUpType::SPEED_UP,                      // 2 "SPEED UP"
+        PowerUpType::EXP_RANGE_MAX                                        // 1 "MAX RANGE"
+    };
+
+    // Mezclar la lista de power-ups para que se distribuyan aleatoriamente
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::shuffle(listaPowerUps.begin(), listaPowerUps.end(), gen);
+
     // Recopilar todas las celdas vacías (0) que no sean esquinas (9)
     std::vector<std::pair<int, int>> celdasVacias;
-    for (int y = 0; y < filas; y++)
-    {
-        for (int x = 0; x < columnas; x++)
-        {
-            if (mapSystem.getTile(x, y) == 0) // Si la celda está vacía y no es esquina
-            {
+    for (int y = 0; y < filas; y++) {
+        for (int x = 0; x < columnas; x++) {
+            if (mapSystem.getTile(x, y) == 0) { // Si la celda está vacía
                 celdasVacias.emplace_back(x, y);
             }
         }
@@ -81,17 +89,23 @@ void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porc
     int totalCeldas = celdasVacias.size();
     int bloquesDestruibles = static_cast<int>(totalCeldas * porcentaje);
 
-    // Mezclar las celdas vacías para obtener posiciones aleatorias
-    std::random_device rd;
-    std::mt19937 gen(rd());
+    // Mezclar las posiciones de las celdas vacías
     std::shuffle(celdasVacias.begin(), celdasVacias.end(), gen);
 
-    // Colocar los bloques destruibles
-    for (int i = 0; i < bloquesDestruibles && i < totalCeldas; i++)
-    {
+    // Colocar los bloques destruibles con power-ups
+    for (int i = 0; i < bloquesDestruibles && i < totalCeldas; i++) {
         int x = celdasVacias[i].first;
         int y = celdasVacias[i].second;
+
+        // Establecer bloque destruible
         mapSystem.setTile(x, y, 2); // 2 representa un bloque destruible
+
+        // Si quedan power-ups en la lista, asignarlos
+        if (!listaPowerUps.empty()) {
+            PowerUpType powerUp = listaPowerUps.back();
+            listaPowerUps.pop_back();
+            mapSystem.setPowerUp(x, y, static_cast<int>(powerUp));
+        }
     }
 }
 

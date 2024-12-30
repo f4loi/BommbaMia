@@ -18,6 +18,8 @@ public:
     // Devuelve una referencia constante a la matriz completa del mapa
     const std::vector<std::vector<int>>& getMap() const;
 
+    void setPowerUp(int x, int y, int powerUp);
+
     // Imprime la matriz del mapa en consola (útil para depuración)
     void printMap() const;
 

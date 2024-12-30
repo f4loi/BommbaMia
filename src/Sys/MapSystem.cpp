@@ -49,3 +49,11 @@ int MapSystem::getWidth() const {
 int MapSystem::getHeight() const {
     return height;
 }
+
+void MapSystem::setPowerUp(int x, int y, int powerUp) {
+    if (x >= 0 && x < width && y >= 0 && y < height) {
+        mapMatrix[y][x] = powerUp;
+    } else {
+        std::cerr << "Error: Coordenadas fuera del rango.\n";
+    }
+}

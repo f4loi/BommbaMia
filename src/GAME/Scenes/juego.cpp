@@ -221,7 +221,7 @@ void Juego::bucleJuegoUpdate()
     gameplay.moveOrDie();
     }
     audioSystem.update();
-
+    probarPowerUp();
     comprobarEscena(em, player);
 }
 
@@ -305,4 +305,13 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
 void Juego::init()
 {
     iniciarTodo();
+}
+
+
+void Juego::probarPowerUp()
+{
+    if(IsKeyPressed(KEY_P))
+    {
+        gameplay.aplicarPowerUp(em.getEntityOfType(EntityType::PLAYER), PowerUpType::BOMB_UP);
+    }
 }

@@ -8,7 +8,7 @@
 
 enum class PowerUpType
 {
-    BOMB_UP,        // Incrementa el número máximo de bombas que se pueden colocar
+    BOMB_UP=10,        // Incrementa el número máximo de bombas que se pueden colocar
     BOMB_DOWN,      // Reduce el número máximo de bombas
     EXP_RANGE_UP,   // Incrementa el rango de explosión
     EXP_RANGE_DOWN, // Reduce el rango de explosión

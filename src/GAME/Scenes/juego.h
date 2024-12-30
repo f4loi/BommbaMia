@@ -56,6 +56,8 @@ public:
     void comprobarEscena(EntityManager &em, Entity &p);
     void iniciarMap();
 
+    void probarPowerUp();
+
     // Implementaciones de funciones virtuales de Escena
     void update() override
     {
