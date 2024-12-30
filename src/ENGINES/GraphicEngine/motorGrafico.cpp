@@ -252,20 +252,29 @@ void ElMotorRaylib::dibujaMapa(const std::vector<std::vector<int>> &mapMatrix)
     MiVector3 aux{2.0f, 2.0f, 2.0f};
     MiVector3 aux2{0.0f, 0.0f, 0.0f};
 
-    // Obtengo el mapa del sistema
+    // Dibuja los bloques según el valor en la matriz
     for (int i = 0; i < mapMatrix.size(); i++) // Filas
     {
         for (int j = 0; j < mapMatrix[i].size(); j++) // Columnas
         {
             if (mapMatrix[i][j] == 1)
             {
-                // Intercambiamos i y j en las coordenadas X y Z para que el dibujo respete el orden lógico
+                // Bloques sólidos
                 DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_BLACK);
                 DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
+            }
+            else if (mapMatrix[i][j] == 2 || mapMatrix[i][j] >= 100)
+            {
+                // Bloques destruibles (pueden contener power-ups)
+                MiColor blockColor = (mapMatrix[i][j] >= 100) ? MY_GOLD : MY_BROWN;
+                DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, blockColor);
+                DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_BLACK);
             }
         }
     }
 }
+
+
 
 /*
     Algoritmo que dibuja todos los bloques destruibles
@@ -274,7 +283,6 @@ void ElMotorRaylib::dibujaMapa(const std::vector<std::vector<int>> &mapMatrix)
     */
 void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em, const std::vector<std::vector<int>> &mapMatrix)
 {
-
     MiVector3 aux{2.0f, 2.0f, 2.0f};
     MiVector3 aux2{0.0f, 0.0f, 0.0f};
 
@@ -283,13 +291,14 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em, const std::vecto
     {
         for (int j = 0; j < mapMatrix[i].size(); j++) // Columnas
         {
-            if (mapMatrix[i][j] == 2)
+            if (mapMatrix[i][j] == 2 || mapMatrix[i][j] >= 100)
             {
-                // crea la entidad de bloque nueva
+                // Crea la entidad de bloque destruible
                 Entity &bloque = em.createEntity(EntityType::DESTRUIBLE);
 
                 fisicaComponent fisicaBloque{aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)};
-                renderComponent renderBloque{2.0f, MY_BROWN};
+                MiColor blockColor = (mapMatrix[i][j] >= 100) ? MY_GOLD : MY_BROWN;
+                renderComponent renderBloque{2.0f, blockColor};
                 powerUpComponent powerBloque{};
                 soundComponent soundBloque{};
                 bombaComponent bombaBloque{};
@@ -299,6 +308,7 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em, const std::vecto
         }
     }
 }
+
 
 /*
     Dibuja el hud. Un trapezoide abajo a la izquierda y un contador de 10 a 0 en la parte superior

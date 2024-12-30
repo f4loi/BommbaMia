@@ -57,3 +57,12 @@ void MapSystem::setPowerUp(int x, int y, int powerUp) {
         std::cerr << "Error: Coordenadas fuera del rango.\n";
     }
 }
+
+int MapSystem::getPowerUp(int x, int y) const {
+    if (x >= 0 && x < width && y >= 0 && y < height) {
+        return mapMatrix[y][x];
+    } else {
+        std::cerr << "Error: Coordenadas fuera del rango.\n";
+        return -1; // Valor de error
+    }
+}   

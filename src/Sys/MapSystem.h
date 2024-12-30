@@ -20,6 +20,8 @@ public:
 
     void setPowerUp(int x, int y, int powerUp);
 
+    int getPowerUp(int x, int y) const;
+
     // Imprime la matriz del mapa en consola (útil para depuración)
     void printMap() const;
 

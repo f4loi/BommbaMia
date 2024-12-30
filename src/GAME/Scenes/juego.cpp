@@ -187,7 +187,7 @@ void Juego::bucleJuegoUpdate()
     const auto& mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     inputSystem.actualizarInputMap();
 
-    physics.update(em, inputMap, mapMatrix);
+    physics.update(em, inputMap, mapMatrix, mapSystem);
 
     if (inputMap.at("placeBomb"))
     {

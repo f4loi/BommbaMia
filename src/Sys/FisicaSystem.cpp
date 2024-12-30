@@ -10,7 +10,7 @@
 //MATRIZ DEL JUEGO
 
 // Actualiza las físicas de las entidades
-void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, const std::vector<std::vector<int>> &mapMatrix){
+void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem){
     // Actualizar físicas del jugador
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
     auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
@@ -30,7 +30,7 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
     entidadBloqueCollision(em, npc, mapMatrix);
 
     // Manejar explosiones y colisiones de bombas
-    bombaBloqueRompible(em, mapMatrix);
+    bombaBloqueRompible(em, mapMatrix, mapSystem);
 
     // Actualizar la caja de colisión del jugador
     fisicaPlayer.updateBoundingBox();
@@ -170,26 +170,58 @@ void FisicaSystem::destruibleCollision(EntityManager &em, Entity &e){
     }
 }
 
-void FisicaSystem::bombaBloqueRompible(EntityManager &em, const std::vector<std::vector<int>> &mapMatrix){
+void FisicaSystem::bombaBloqueRompible(EntityManager &em, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem) {
     std::vector<Entity> bombas = em.getEntitiesByType(EntityType::BOMBA);
     std::vector<Entity> bloquesAEliminar;
 
-    for (Entity &bomba : bombas){
+    for (Entity &bomba : bombas) {
         auto &fisicaBomba = em.fisicas.get(bomba.fisica_key);
         auto &bombBomba = em.bombs.get(bomba.bomb_key);
 
-        if (bombBomba.isExploding && !bombBomba.explosionPropagated){
+        if (bombBomba.isExploding && !bombBomba.explosionPropagated) {
             bombBomba.explosionPropagated = true;
 
+            // Obtener bloques afectados por la explosión
             std::vector<Entity> bloques = calcularExplosion(em, fisicaBomba, bombBomba, mapMatrix);
             bloquesAEliminar.insert(bloquesAEliminar.end(), bloques.begin(), bloques.end());
         }
     }
 
-    for (Entity &bloque : bloquesAEliminar){
+    // Procesar bloques eliminados
+    for (Entity &bloque : bloquesAEliminar) {
+        auto &fisicaBloque = em.fisicas.get(bloque.fisica_key);
+
+        // Convertir coordenadas del bloque en índices de la matriz
+        int tileX = static_cast<int>(fisicaBloque.x / 2.0f);
+        int tileZ = static_cast<int>(fisicaBloque.z / 2.0f);
+
+        // Verificar si hay un power-up asociado en la matriz
+        if (tileZ >= 0 && tileZ < mapMatrix.size() && 
+            tileX >= 0 && tileX < mapMatrix[0].size()) {
+            int tileValue = mapMatrix[tileZ][tileX];
+
+            if (tileValue >= 100) { // Si hay un power-up (asumiendo valores >= 100)
+                int powerUpType = tileValue - 100;
+
+                // Crear entidad POWERUP
+                Entity &powerUp = em.createEntity(EntityType::POWERUP);
+                fisicaComponent fisicaPowerUp{tileX * 2.0f, 0.0f, tileZ * 2.0f};
+                powerUpComponent powerUpComp{static_cast<PowerUpType>(powerUpType)};
+                renderComponent renderPowerUp{1.0f, MiColor{255, 255, 255, 255}};
+                soundComponent soundPowerUp{};
+                bombaComponent bombaPowerUp{};
+                em.createEntityComponents(powerUp, fisicaPowerUp, renderPowerUp, powerUpComp, soundPowerUp, bombaPowerUp);
+            }
+
+            // Actualizar la matriz para reflejar que el bloque fue eliminado
+            mapSystem.setTile(tileX, tileZ, 0);
+        }
+
+        // Eliminar el bloque de la entidad manager
         em.eraseEntity(bloque.id);
     }
 }
+
 
 
 std::vector<MiVector3> FisicaSystem::getGridCoordinates(){
