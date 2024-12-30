@@ -274,8 +274,6 @@ void ElMotorRaylib::dibujaMapa(const std::vector<std::vector<int>> &mapMatrix)
     }
 }
 
-
-
 /*
     Algoritmo que dibuja todos los bloques destruibles
     INPUTS  -> el EntityManager para poder crear las entidades
@@ -308,7 +306,6 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em, const std::vecto
         }
     }
 }
-
 
 /*
     Dibuja el hud. Un trapezoide abajo a la izquierda y un contador de 10 a 0 en la parte superior
@@ -366,8 +363,8 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r, 
 
     dibujaHud(r);
     dibujaBarraMoveOrDie(em);
-    dibujaDebugInfo(em);
-    dibujaMenuPowerUps(seleccionActual);
+    dibujaDebugInfo(em, mapMatrix);
+    //dibujaMenuPowerUps(seleccionActual);
     dibujaTiempoInicial(contadorCuadrosSegundosIniciales);
 
     DrawFPS(10, 10);
@@ -392,7 +389,7 @@ void ElMotorRaylib::iniciarMotor()
 {
     SetTargetFPS(60); // seria crear otra en nuestro motor
     configurarCamara();
-    //para pintar debugger
+    // para pintar debugger
     pintaDebugger = true;
 }
 
@@ -414,7 +411,7 @@ void ElMotorRaylib::menuRender(int OpcionSeleccionada)
     int tituloSize = 40;
     int tituloX = (width_ / 2) - (MeasureText(titulo, tituloSize) / 2);
     int tituloY = 100;
-     MiColor colorPersonalizado2(44, 21, 22, 255);
+    MiColor colorPersonalizado2(44, 21, 22, 255);
     DibujarTextos(titulo, tituloX, tituloY, tituloSize, colorPersonalizado2);
 
     // Opciones del menú
@@ -434,15 +431,21 @@ void ElMotorRaylib::menuRender(int OpcionSeleccionada)
     MiColor colorPersonalizado3(166, 121, 81, 255);
 
     // Dibujar las opciones
-    if(OpcionSeleccionada == 0){
+    if (OpcionSeleccionada == 0)
+    {
         DibujarTextos("1. JUGAR", opcionJugarX, opcionJugarY, opcionSize + 10, colorPersonalizado2);
-    }else{
+    }
+    else
+    {
         DibujarTextos("1. JUGAR", opcionJugarX, opcionJugarY, opcionSize, colorPersonalizado3);
     }
 
-     if(OpcionSeleccionada == 1){
+    if (OpcionSeleccionada == 1)
+    {
         DibujarTextos("2. SALIR", opcionSalirX, opcionSalirY, opcionSize + 10, colorPersonalizado2);
-    }else{
+    }
+    else
+    {
         DibujarTextos("2. SALIR", opcionSalirX, opcionSalirY, opcionSize, colorPersonalizado3);
     }
 }
@@ -636,111 +639,127 @@ void ElMotorRaylib::dibujarCuadricula(float tileSize, int gridWidth, int gridHei
     }
 }
 
-void ElMotorRaylib::dibujaDebugInfo(EntityManager &em)
+void ElMotorRaylib::dibujaDebugInfo(EntityManager &em, const std::vector<std::vector<int>> &mapMatrix)
 {
-    if(pintaDebugger == true){
-    int screenWidth = GetAnchuraPantalla(); // Obtener el ancho de la ventana
-    int posX = screenWidth - 300;           // Posicionar el debug a la derecha
-    int offsetY = 20;                       // Desplazamiento vertical inicial
-    int lineHeight = 25;                    // Altura entre líneas
-    int fontSize = 20;                      // Tamaño de la fuente
-
-    // Dibujar información general del juego
-    DibujarTextos("=== Debug Info ===", posX, offsetY, fontSize, MY_BLACK);
-    offsetY += lineHeight;
-
-    // Iterar sobre las entidades de tipo PLAYER y BOMBA
-    auto entities = em.getEntities();
-    for (const auto &entity : entities)
+    if (pintaDebugger == true)
     {
-        // Filtrar solo PLAYER y BOMBA
-        if (entity.type != EntityType::PLAYER && entity.type != EntityType::BOMBA)
-        {
-            continue;
-        }
+        int screenWidth = GetAnchuraPantalla(); // Obtener el ancho de la ventana
+        int posX = screenWidth - 300;           // Posicionar el debug general a la derecha
+        int offsetY = 20;                       // Desplazamiento vertical inicial
+        int lineHeight = 25;                    // Altura entre líneas
+        int fontSize = 20;                      // Tamaño de la fuente
 
-        auto &fisica = em.fisicas.get(entity.fisica_key);
-        auto &bomb = em.bombs.get(entity.bomb_key);
-
-        std::string entityType;
-        switch (entity.type)
-        {
-        case EntityType::PLAYER:
-            entityType = "Player";
-            break;
-        case EntityType::BOMBA:
-            entityType = "Bomba";
-            break;
-        default:
-            entityType = "Unknown";
-            break;
-        }
-
-        // Mostrar la información de la entidad
-        char info[256];
-        snprintf(info, sizeof(info), "ID: %d | Tipo: %s", entity.id, entityType.c_str());
-        DibujarTextos(info, posX, offsetY, fontSize, MY_DARKGRAY);
+        // Dibujar información general del juego
+        DibujarTextos("=== Debug Info ===", posX, offsetY, fontSize, MY_BLACK);
         offsetY += lineHeight;
 
-        snprintf(info, sizeof(info), "Pos: (%.2f, %.2f, %.2f)", fisica.x, fisica.y, fisica.z);
-        DibujarTextos(info, posX, offsetY, fontSize, MY_DARKGRAY);
-        offsetY += lineHeight;
-
-        snprintf(info, sizeof(info), "Vida: %.1f | Bombas: %d/%d", fisica.vida, bomb.bombsPlaced, bomb.maxBombs);
-        DibujarTextos(info, posX, offsetY, fontSize, MY_DARKGRAY);
-        offsetY += lineHeight;
-
-        // Mostrar el rango de explosión si es un PLAYER
-        if (entity.type == EntityType::PLAYER)
+        // Iterar sobre las entidades de tipo PLAYER y BOMBA
+        auto entities = em.getEntities();
+        for (const auto &entity : entities)
         {
-            snprintf(info, sizeof(info), "Rango de explosion: %d", bomb.expRange);
-            DibujarTextos(info, posX, offsetY, fontSize, MY_BLUE);
+            if (entity.type != EntityType::PLAYER && entity.type != EntityType::BOMBA)
+            {
+                continue;
+            }
+
+            auto &fisica = em.fisicas.get(entity.fisica_key);
+            auto &bomb = em.bombs.get(entity.bomb_key);
+
+            std::string entityType;
+            switch (entity.type)
+            {
+            case EntityType::PLAYER:
+                entityType = "Player";
+                break;
+            case EntityType::BOMBA:
+                entityType = "Bomba";
+                break;
+            default:
+                entityType = "Unknown";
+                break;
+            }
+
+            // Mostrar la información de la entidad
+            char info[256];
+            snprintf(info, sizeof(info), "ID: %d | Tipo: %s", entity.id, entityType.c_str());
+            DibujarTextos(info, posX, offsetY, fontSize, MY_DARKGRAY);
             offsetY += lineHeight;
+
+            snprintf(info, sizeof(info), "Pos: (%.2f, %.2f, %.2f)", fisica.x, fisica.y, fisica.z);
+            DibujarTextos(info, posX, offsetY, fontSize, MY_DARKGRAY);
+            offsetY += lineHeight;
+
+            snprintf(info, sizeof(info), "Vida: %.1f | Bombas: %d/%d", fisica.vida, bomb.bombsPlaced, bomb.maxBombs);
+            DibujarTextos(info, posX, offsetY, fontSize, MY_DARKGRAY);
+            offsetY += lineHeight;
+
+            if (entity.type == EntityType::PLAYER)
+            {
+                snprintf(info, sizeof(info), "Rango de explosion: %d", bomb.expRange);
+                DibujarTextos(info, posX, offsetY, fontSize, MY_BLUE);
+                offsetY += lineHeight;
+            }
+
+            if (entity.type == EntityType::BOMBA)
+            {
+                snprintf(info, sizeof(info), "Exploding: %s | Lifetime: %.2f",
+                         bomb.isExploding ? "Yes" : "No",
+                         bomb.lifetime);
+                DibujarTextos(info, posX, offsetY, fontSize, MY_GRAY);
+                offsetY += lineHeight;
+            }
         }
 
-        // Debug específico de bombas
-        if (entity.type == EntityType::BOMBA)
+        // Dibujar la matriz del mapa en una esquina
+        int matrixFontSize = 15;                                                                 // Tamaño más pequeño para la matriz
+        int matrixStartX = 10;                                                                   // Posición X de inicio
+        int matrixStartY = GetAlturaPantalla() - (mapMatrix.size() * (matrixFontSize + 2)) - 10; // Evita solaparse con HUD
+        DibujarTextos("=== Matriz del Mapa ===", matrixStartX, matrixStartY - 20, matrixFontSize, MY_BLACK);
+
+        // Dibujar cada fila de la matriz
+        for (int i = 0; i < mapMatrix.size(); ++i)
         {
-            snprintf(info, sizeof(info), "Exploding: %s | Lifetime: %.2f",
-                     bomb.isExploding ? "Yes" : "No",
-                     bomb.lifetime);
-            DibujarTextos(info, posX, offsetY, fontSize, MY_GRAY);
-            offsetY += lineHeight;
+            std::string row = "";
+            for (int j = 0; j < mapMatrix[i].size(); ++j)
+            {
+                row += std::to_string(mapMatrix[i][j]) + " ";
+            }
+            DibujarTextos(row.c_str(), matrixStartX, matrixStartY + i * (matrixFontSize + 2), matrixFontSize, MY_DARKGRAY);
         }
-    }
     }
 }
 
 void ElMotorRaylib::dibujaMenuPowerUps(int seleccionActual)
 {
-    if(pintaDebugger == true){
-    int posX = 20;                        // Posición X del menú
-    int posY = GetAlturaPantalla() - 400; // Posición Y del menú (parte inferior)
-    int ancho = 200;                      // Ancho del menú
-    int altoElemento = 40;                // Altura de cada elemento
-    int espaciado = 10;                   // Espaciado entre elementos
-    int fontSize = 20;                    // Tamaño de la fuente
-
-    // Lista de nombres de power-ups
-    std::vector<std::string> powerUps = {
-        "Bomb Up",
-        "Bomb Down",
-        "Exp Range Up",
-        "Exp Range Down",
-        "Exp Range Max",
-        "Speed Up",
-        "Speed Down"};
-
-    // Dibujar el fondo del menú
-    DibujarRectangulo(posX - 10, posY - 10, ancho + 20, (altoElemento + espaciado) * powerUps.size() + 20, MY_LIGHTGRAY);
-
-    // Dibujar cada opción del menú
-    for (int i = 0; i < powerUps.size(); i++)
+    if (pintaDebugger == true)
     {
-        MiColor color = (i == seleccionActual) ? MY_YELLOW : MY_DARKGRAY; // Resaltar la opción seleccionada
-        DibujarRectangulo(posX, posY + i * (altoElemento + espaciado), ancho, altoElemento, color);
-        DibujarTextos(powerUps[i].c_str(), posX + 10, posY + i * (altoElemento + espaciado) + 10, fontSize, MY_BLACK);
-    }
+        int posX = 20;                        // Posición X del menú
+        int posY = GetAlturaPantalla() - 400; // Posición Y del menú (parte inferior)
+        int ancho = 200;                      // Ancho del menú
+        int altoElemento = 40;                // Altura de cada elemento
+        int espaciado = 10;                   // Espaciado entre elementos
+        int fontSize = 20;                    // Tamaño de la fuente
+
+        // Lista de nombres de power-ups
+        std::vector<std::string> powerUps = {
+            "Bomb Up",
+            "Bomb Down",
+            "Exp Range Up",
+            "Exp Range Down",
+            "Exp Range Max",
+            "Speed Up",
+            "Speed Down"};
+
+        // Dibujar el fondo del menú
+        DibujarRectangulo(posX - 10, posY - 10, ancho + 20, (altoElemento + espaciado) * powerUps.size() + 20, MY_LIGHTGRAY);
+
+        // Dibujar cada opción del menú
+        for (int i = 0; i < powerUps.size(); i++)
+        {
+            MiColor color = (i == seleccionActual) ? MY_YELLOW : MY_DARKGRAY; // Resaltar la opción seleccionada
+            DibujarRectangulo(posX, posY + i * (altoElemento + espaciado), ancho, altoElemento, color);
+            DibujarTextos(powerUps[i].c_str(), posX + 10, posY + i * (altoElemento + espaciado) + 10, fontSize, MY_BLACK);
+        }
     }
 }
 
@@ -763,10 +782,11 @@ int ElMotorRaylib::GetAnchuraPantalla()
     return width_;
 }
 
-void ElMotorRaylib::introRender(float alpha,const Texture2D& logo){
+void ElMotorRaylib::introRender(float alpha, const Texture2D &logo)
+{
     MiColor colorPersonalizado(217, 181, 137, 255);
     Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
-    ClearBackground(customColor); // Fondo blanco
+    ClearBackground(customColor);                                                                                 // Fondo blanco
     float x = (float)(GetScreenWidth() - logo.width) / 2.0f;
     float y = (float)(GetScreenHeight() - logo.height) / 2.0f;
     DrawTexturePro(
@@ -775,72 +795,79 @@ void ElMotorRaylib::introRender(float alpha,const Texture2D& logo){
         {x, y, (float)logo.width, (float)logo.height},
         {0, 0},
         0.0f,
-        Fade(customColor, alpha)
-    );
+        Fade(customColor, alpha));
 }
 
-void ElMotorRaylib::dibujaTiempoInicial(int tiempo){
-    if(cargado == false){
+void ElMotorRaylib::dibujaTiempoInicial(int tiempo)
+{
+    if (cargado == false)
+    {
         tres = LoadTexture("assets/tres.png");
-        dos = LoadTexture("assets/dos.png"); 
-        uno = LoadTexture("assets/uno.png"); 
+        dos = LoadTexture("assets/dos.png");
+        uno = LoadTexture("assets/uno.png");
         cargado = true;
     }
     MiColor colorPersonalizado(217, 181, 137, 255);
     Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
-    
-    if(tiempo <=60){
+
+    if (tiempo <= 60)
+    {
         float x = (float)(GetScreenWidth() - tres.width) / 2.0f;
         float y = (float)(GetScreenHeight() - tres.height) / 2.0f;
-        //DibujarTextos("3", GetAnchuraPantalla() / 2, GetAlturaPantalla() / 2, 50, RED);
+        // DibujarTextos("3", GetAnchuraPantalla() / 2, GetAlturaPantalla() / 2, 50, RED);
         DrawTexturePro(
-        tres,
-        {0, 0, (float)tres.width, (float)tres.height},
-        {x, y, (float)tres.width, (float)tres.height},
-        {0, 0},
-        0.0f,
-        customColor
-    );
-    }else if(tiempo <=120 && tiempo >=61){
+            tres,
+            {0, 0, (float)tres.width, (float)tres.height},
+            {x, y, (float)tres.width, (float)tres.height},
+            {0, 0},
+            0.0f,
+            customColor);
+    }
+    else if (tiempo <= 120 && tiempo >= 61)
+    {
         float x = (float)(GetScreenWidth() - dos.width) / 2.0f;
         float y = (float)(GetScreenHeight() - dos.height) / 2.0f;
         DrawTexturePro(
-        dos,
-        {0, 0, (float)dos.width, (float)dos.height},
-        {x, y, (float)dos.width, (float)dos.height},
-        {0, 0},
-        0.0f,
-        customColor
-    );
-    }else if(tiempo <=179 && tiempo >=121){
+            dos,
+            {0, 0, (float)dos.width, (float)dos.height},
+            {x, y, (float)dos.width, (float)dos.height},
+            {0, 0},
+            0.0f,
+            customColor);
+    }
+    else if (tiempo <= 179 && tiempo >= 121)
+    {
         float x = (float)(GetScreenWidth() - uno.width) / 2.0f;
         float y = (float)(GetScreenHeight() - uno.height) / 2.0f;
         DrawTexturePro(
-        uno,
-        {0, 0, (float)uno.width, (float)uno.height},
-        {x, y, (float)uno.width, (float)uno.height},
-        {0, 0},
-        0.0f,
-        customColor
-    );
+            uno,
+            {0, 0, (float)uno.width, (float)uno.height},
+            {x, y, (float)uno.width, (float)uno.height},
+            {0, 0},
+            0.0f,
+            customColor);
     }
 }
 
-void ElMotorRaylib::dibujaBarraMoveOrDie(EntityManager &em){
-     em.forEach(EntityType::PLAYER, [this, &em](const Entity &e)
+void ElMotorRaylib::dibujaBarraMoveOrDie(EntityManager &em)
+{
+    em.forEach(EntityType::PLAYER, [this, &em](const Entity &e)
                {
                    auto &fisica = em.fisicas.get(e.fisica_key); 
                    DibujarRectangulo(10, 40, 200, 22, MY_LIGHTGRAY);
-                   DibujarRectangulo(10, 40, fisica.vida, 22, MY_MAROON);});
+                   DibujarRectangulo(10, 40, fisica.vida, 22, MY_MAROON); });
 }
 
 void ElMotorRaylib::ActivaPintadoDebbuger()
 {
-     if (IsKeyPressed(KEY_Q)) 
+    if (IsKeyPressed(KEY_Q))
     {
-        if(pintaDebugger == true){
+        if (pintaDebugger == true)
+        {
             pintaDebugger = false;
-        }else{
+        }
+        else
+        {
             pintaDebugger = true;
         }
     }

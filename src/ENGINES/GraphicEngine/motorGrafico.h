@@ -173,7 +173,7 @@ public:
         INPUTS:
             - em: EntityManager que gestiona las entidades del juego.
     */
-    void dibujaDebugInfo(EntityManager &em);
+    void dibujaDebugInfo(EntityManager &em, const std::vector<std::vector<int>> &mapMatrix);
 
     /*
         Método: dibujaMenuPowerUps

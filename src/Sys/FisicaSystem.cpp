@@ -211,10 +211,21 @@ void FisicaSystem::bombaBloqueRompible(EntityManager &em, const std::vector<std:
                 soundComponent soundPowerUp{};
                 bombaComponent bombaPowerUp{};
                 em.createEntityComponents(powerUp, fisicaPowerUp, renderPowerUp, powerUpComp, soundPowerUp, bombaPowerUp);
-            }
 
-            // Actualizar la matriz para reflejar que el bloque fue eliminado
-            mapSystem.setTile(tileX, tileZ, 0);
+                
+            }
+            if(tileValue>=100)
+            {
+                int powerUpType = tileValue - 100;
+                mapSystem.setTile(tileX, tileZ, powerUpType);
+            }
+            else
+            {
+                // Actualizar la matriz para reflejar que el bloque fue eliminado
+                mapSystem.setTile(tileX, tileZ, 0);
+            }
+           
+            
         }
 
         // Eliminar el bloque de la entidad manager

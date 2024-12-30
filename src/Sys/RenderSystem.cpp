@@ -37,7 +37,7 @@ void RenderSystem::renderizarMenuPowerUps(int seleccionActual)
 
 void RenderSystem::renderizarDebugInfo()
 {
-    motor_.dibujaDebugInfo(em_);
+    //motor_.dibujaDebugInfo(em_);
 }
 
 
