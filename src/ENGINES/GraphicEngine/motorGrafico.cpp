@@ -226,6 +226,11 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
             DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_RED);
         }
     }
+    else if (e.type == EntityType::POWERUP)
+    {
+        DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
+        DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_BLACK);
+    }
 }
 /*
         Pinta el mapa. Crea un vector de posiciones (position) y lo llena con la posicion del primera cubo de cada
@@ -355,6 +360,9 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r, 
                { this->dibujaEntidad(em, e); });
 
     em.forEach(EntityType::NPC, [this, &em](const Entity &e)
+               { this->dibujaEntidad(em, e); });
+
+    em.forEach(EntityType::POWERUP, [this, &em](const Entity &e)
                { this->dibujaEntidad(em, e); });
 
     AcabarModo3D();

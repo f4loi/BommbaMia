@@ -207,7 +207,7 @@ void FisicaSystem::bombaBloqueRompible(EntityManager &em, const std::vector<std:
                 Entity &powerUp = em.createEntity(EntityType::POWERUP);
                 fisicaComponent fisicaPowerUp{tileX * 2.0f, 0.0f, tileZ * 2.0f};
                 powerUpComponent powerUpComp{static_cast<PowerUpType>(powerUpType)};
-                renderComponent renderPowerUp{1.0f, MiColor{255, 255, 255, 255}};
+                renderComponent renderPowerUp{1.0f, MiColor{60, 30, 255, 255}};
                 soundComponent soundPowerUp{};
                 bombaComponent bombaPowerUp{};
                 em.createEntityComponents(powerUp, fisicaPowerUp, renderPowerUp, powerUpComp, soundPowerUp, bombaPowerUp);
@@ -221,7 +221,6 @@ void FisicaSystem::bombaBloqueRompible(EntityManager &em, const std::vector<std:
             }
             else
             {
-                // Actualizar la matriz para reflejar que el bloque fue eliminado
                 mapSystem.setTile(tileX, tileZ, 0);
             }
            
