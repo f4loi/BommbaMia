@@ -9,9 +9,7 @@ class SimpleHeuristic : public Heuristics
 public:
     double estimate(Nodo *current, Nodo *goal) const override
     {
-        double dx = current->getPosX() - goal->getPosX();
-        double dy = current->getPosY() - goal->getPosY();
-        return sqrt(dx * dx + dy * dy); // Distancia euclidiana
+       return 0;
     }
 };
 
@@ -27,6 +25,7 @@ Juego::Juego(ElMotorRaylib &motorRaylib)
       physics(),
       iaSystem(),
       bombSystem(),
+      enemy(),
       gameplay(em),
       inputSystem(),
       seleccionActual(0),
@@ -109,27 +108,27 @@ void Juego::iniciarMap()
     mapSystem.setTile(13, 10, 9);
 
     // Llama al método para rellenar bloques destruibles, dejando un 75% aproximadamente
-    gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
+    //gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
 }
 
 
 void Juego::iniciarIA()
 {
+    // Se encarga de crear automáticamente un mapa de nodos y conexiones
     iaSystem.init();
 
-    Nodo *start = iaSystem.obtenerNodoPorId(0);
-    Nodo *goal = iaSystem.obtenerNodoPorId(112);
+    // Ejemplo: Buscar un camino entre nodo con id=112 y nodo con id=0
+    //  -> Saldrá un vector de Conexiones (npcPath)
+    npcPath = iaSystem.encontrarCamino(112, 0, heuristic);
 
-    auto path = iaSystem.encontrarCamino(0, 112, heuristic);
-
-    if (path.empty())
+    if (npcPath.empty())
     {
-        std::cout << "No se encontró un camino." << std::endl;
+        std::cout << "No se encontró un camino (112 -> 0)." << std::endl;
     }
     else
     {
-        std::cout << "Camino encontrado: " << std::endl;
-        for (auto connection : path)
+        std::cout << "Camino encontrado (112 -> 0): " << std::endl;
+        for (auto connection : npcPath)
         {
             std::cout << connection->getFrom()->getId() << " -> "
                       << connection->getTo()->getId()
@@ -137,6 +136,8 @@ void Juego::iniciarIA()
         }
     }
 }
+
+
 
 void Juego::iniciarTodo()
 {
@@ -152,7 +153,7 @@ void Juego::iniciarTodo()
     audioSystem.loadBank("../assets/music/prueba/Build/Desktop/Gameplay.strings.bank");
     audioSystem.loadBank("../assets/music/prueba/Build/Desktop/Gameplay.bank");
     const auto& mapMatrix = mapSystem.getMap(); // Obtiene el mapa
-    motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
+    //motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
 
     mapSystem.printMap();
 }
@@ -169,7 +170,7 @@ void Juego::reset()
     this->iniciarEntidades();
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     const auto& mapMatrix = mapSystem.getMap(); // Obtiene el mapa
-    motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
+    //motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
 
     minutosDeJuego = 3;
     contadorCuadrosJuego = 0;
@@ -181,49 +182,59 @@ void Juego::reset()
 
 void Juego::bucleJuegoUpdate()
 {
+    // Obtenemos la entidad del jugador
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
-    if(segundosIniciales == false){
-    const auto &inputMap = inputSystem.getInputMap();
-    const auto& mapMatrix = mapSystem.getMap(); // Obtiene el mapa
-    inputSystem.actualizarInputMap();
 
-    physics.update(em, inputMap, mapMatrix, mapSystem);
-
-    if (inputMap.at("placeBomb"))
+    // Si ya pasaron los segundos iniciales, empezamos la lógica normal
+    if (!segundosIniciales)
     {
-        bombSystem.crearBomba(player, em);
-    }
+        // Actualizar el input del jugador
+        inputSystem.actualizarInputMap();
+        const auto &inputMap = inputSystem.getInputMap();
+        const auto &mapMatrix = mapSystem.getMap();
 
-    float deltaTime = GetFrameTime();
-    bombSystem.updateBombs(em, audioSystem, deltaTime);
+        // Mover al jugador
+        physics.update(em, inputMap, mapMatrix, mapSystem);
 
-    Entity &npc = em.getEntityOfType(EntityType::NPC);
-    auto &fisicaNPC = em.fisicas.get(npc.fisica_key);
-    auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
-
-    Nodo *npcNodo = iaSystem.obtenerNodoPorId((int)round(fisicaNPC.x / 2.0) + (int)round(fisicaNPC.z / 2.0) * 13);
-    Nodo *playerNodo = iaSystem.obtenerNodoPorId((int)round(fisicaPlayer.x / 2.0) + (int)round(fisicaPlayer.z / 2.0) * 13);
-
-    if (npcNodo && playerNodo)
-    {
-        SimpleHeuristic heuristic;
-        auto path = iaSystem.encontrarCamino(npcNodo->getId(), playerNodo->getId(), heuristic);
-
-        if (!path.empty())
+        // Posibilidad de colocar bomba
+        if (inputMap.at("placeBomb"))
         {
-            Conexion *primeraConexion = path.front();
-            Nodo *siguienteNodo = primeraConexion->getTo();
-            fisicaNPC.x = siguienteNodo->getPosX() * 2.0f;
-            fisicaNPC.z = siguienteNodo->getPosY() * 2.0f;
+            bombSystem.crearBomba(player, em);
         }
+
+        // Actualizar las bombas
+        float deltaTime = GetFrameTime();
+        bombSystem.updateBombs(em, audioSystem, deltaTime);
+
+        // ================================
+        // === AQUI LA LÓGICA DEL NPC  ===
+        // ================================
+
+        // 1) Actualizamos el camino -> Esto ajusta Enemy::velocidad según
+        //    la posición del NPC vs. la 'from' o 'to' de la conexión actual
+        enemy.actualizarCamino(npcPath, em);
+
+        // 2) Aplicamos esa velocidad como aceleración al NPC
+        Entity &npc = em.getEntityOfType(EntityType::NPC);
+        enemy.toMove(em, npc);
+
+        // 3) Actualizamos su posición física en X,Z
+        enemy.update(em);
+
+        // Actualizar cualquier lógica de colisiones/powerups
+        gameplay.moveOrDie();
     }
 
-    gameplay.moveOrDie();
-    }
+    // Actualizar el sistema de audio
     audioSystem.update();
+
+    // Probar powerUps presionando 'P'
     probarPowerUp();
+
+    // Validar si ha acabado el tiempo, o si el jugador muere, etc.
     comprobarEscena(em, player);
 }
+
 
 void Juego::bucleJuegoRender()
 {

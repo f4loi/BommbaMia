@@ -665,7 +665,7 @@ void ElMotorRaylib::dibujaDebugInfo(EntityManager &em, const std::vector<std::ve
         auto entities = em.getEntities();
         for (const auto &entity : entities)
         {
-            if (entity.type != EntityType::PLAYER && entity.type != EntityType::BOMBA)
+            if (entity.type != EntityType::PLAYER && entity.type != EntityType::BOMBA && entity.type != EntityType::NPC)
             {
                 continue;
             }
@@ -678,6 +678,9 @@ void ElMotorRaylib::dibujaDebugInfo(EntityManager &em, const std::vector<std::ve
             {
             case EntityType::PLAYER:
                 entityType = "Player";
+                break;
+            case EntityType::NPC:
+                entityType = "NPC";
                 break;
             case EntityType::BOMBA:
                 entityType = "Bomba";

@@ -122,61 +122,82 @@ Nodo* Grafo::getNodoByPos(int getX, int getY) const {
 }
 
 void Grafo::inicializar() {
-    std::vector<std::vector<int>> mapaMatriz = {
-        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
-        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
-        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
-        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
-        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
-        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
-    };
+    // Queremos 13 filas (i = 0..12) y 15 columnas (j = 0..14)
+    // con el patrón de Bomberman:
+    //  1) Bordes = 1 (bloque irrompible)
+    //  2) Interior: celdas pares (i%2==0 && j%2==0) => 1
+    //  3) Resto => 0
+    // Posteriormente, crearemos nodos sólo en las celdas == 0 (espacios).
 
-    int fil = mapaMatriz.size();
-    int col = mapaMatriz[0].size();
-    
-    std::vector<std::vector<Nodo*>> matrizNodos(fil, std::vector<Nodo*>(col, nullptr));
+    const int filas = 13;
+    const int cols  = 15;
+
+    std::vector<std::vector<int>> mapaMatriz(filas, std::vector<int>(cols, 0));
+
+    for (int i = 0; i < filas; i++) {
+        for (int j = 0; j < cols; j++) {
+            // Si es borde, lo ponemos a 1
+            if (i == 0 || i == filas - 1 || j == 0 || j == cols - 1) {
+                mapaMatriz[i][j] = 1;
+            }
+            // Si NO es borde y ambos i, j son pares => bloque
+            else if ((i % 2 == 0) && (j % 2 == 0)) {
+                mapaMatriz[i][j] = 1;
+            }
+            else {
+                // Espacio libre
+                mapaMatriz[i][j] = 0;
+            }
+        }
+    }
+
+    // A continuación, creamos los nodos SÓLO para las celdas == 0
+    // (ya que 1 será un bloque no pasable).
+    std::vector<std::vector<Nodo*>> matrizNodos(filas, std::vector<Nodo*>(cols, nullptr));
     int contadorNodo = 0;
-    
-    for (int i = 0; i < fil; ++i) {
-        for (int j = 0; j < col; ++j) {
-            if (mapaMatriz[i][j] == 1) {
+
+    for (int i = 0; i < filas; i++) {
+        for (int j = 0; j < cols; j++) {
+            if (mapaMatriz[i][j] == 0) {
+                // Creamos un nodo con ID = contadorNodo y posX=i, posY=j
                 matrizNodos[i][j] = crearNodo(contadorNodo, i, j);
                 contadorNodo++;
             }
         }
     }
 
-    std::cout<<"[Nodos creados] \n";
+    std::cout << "[Nodos creados]\n";
 
-    for (int i = 0; i < fil; ++i) {
-        for (int j = 0; j < col; ++j) {
+    // Creamos las conexiones (arriba, abajo, izquierda, derecha)
+    // sólo entre las celdas que sí tienen nodo (== 0)
+    for (int i = 0; i < filas; i++) {
+        for (int j = 0; j < cols; j++) {
             if (matrizNodos[i][j] != nullptr) {
+                // Arriba
                 if (i > 0 && matrizNodos[i-1][j] != nullptr) {
                     matrizNodos[i][j]->addConexion(matrizNodos[i-1][j], 1.0);
                 }
-                if (i < 10 && matrizNodos[i+1][j] != nullptr) {
+                // Abajo
+                if (i < filas - 1 && matrizNodos[i+1][j] != nullptr) {
                     matrizNodos[i][j]->addConexion(matrizNodos[i+1][j], 1.0);
                 }
+                // Izquierda
                 if (j > 0 && matrizNodos[i][j-1] != nullptr) {
                     matrizNodos[i][j]->addConexion(matrizNodos[i][j-1], 1.0);
                 }
-                if (j < 12 && matrizNodos[i][j+1] != nullptr) {
+                // Derecha
+                if (j < cols - 1 && matrizNodos[i][j+1] != nullptr) {
                     matrizNodos[i][j]->addConexion(matrizNodos[i][j+1], 1.0);
                 }
             }
         }
     }
-    std::cout<<"[Conexiones creadas]\n";
+    std::cout << "[Conexiones creadas]\n";
 
-    // (Opcional) Imprimir para verificar
-    std::cout << "Matriz de Nodos (ID):" << std::endl;
-    for (int i = 0; i < fil; ++i) {
-        for (int j = 0; j < col; ++j) {
+    // (Opcional) Imprimir la matriz de IDs para ver dónde hay -1 (bloque) y un ID (espacio)
+    std::cout << "Matriz de Nodos (ID):\n";
+    for (int i = 0; i < filas; i++) {
+        for (int j = 0; j < cols; j++) {
             if (matrizNodos[i][j] != nullptr) {
                 std::cout << std::setw(3) << matrizNodos[i][j]->getId() << " ";
             } else {
@@ -185,21 +206,5 @@ void Grafo::inicializar() {
         }
         std::cout << std::endl;
     }
-
-    // std::cout << "\nConexiones de cada nodo:" << std::endl;
-    // for (int i = 0; i < fil; ++i) {
-    //     for (int j = 0; j < col; ++j) {
-    //         Nodo* nodo = matrizNodos[i][j];
-    //         if (nodo != nullptr) {
-    //             std::cout << "Nodo " << nodo->getId() << " conectado con: ";
-    //             const auto& conexiones = nodo->getConexiones();
-    //             for (auto& conexion : conexiones) {
-    //                 std::cout << "(" << conexion->getTo()->getId() << ", peso=" << conexion->getCoste() << ") ";
-    //             }
-    //             std::cout << std::endl;
-    //         }
-    //     }
-    // }
 }
-
 

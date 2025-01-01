@@ -11,6 +11,7 @@
 #include "../../GAME/Scenes/escena.h"
 #include "../../GAME/Scenes/sceneManager.h"
 #include "../../Sys/MapSystem.h"
+#include "../../Sys/Enemy.h"
 #include <vector>
 
 class Juego : public Escena
@@ -26,7 +27,9 @@ private:
     IASystem iaSystem;
     InputSystem inputSystem;
     MapSystem mapSystem;
+    Enemy enemy;
 
+    std::vector<Conexion*> npcPath;
     bool jugando;
     int seleccionActual;
     float tiempoRestante;
