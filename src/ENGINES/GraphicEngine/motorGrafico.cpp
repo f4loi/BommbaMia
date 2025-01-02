@@ -222,8 +222,8 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
         auto &npc = em.fisicas.get(e.fisica_key);
         if (npc.vida != 0)
         {
-            DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
-            DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_RED);
+            DibujarCubo({fisica.tileX*2, 0, fisica.tileZ*2}, render.size, render.size, render.size, render.color);
+            DibujarAlambresCubo({fisica.tileX*2, fisica.y, fisica.tileZ*2}, render.size, render.size, render.size, MY_RED);
         }
     }
     else if (e.type == EntityType::POWERUP)

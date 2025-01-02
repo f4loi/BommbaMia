@@ -57,9 +57,15 @@ void Juego::iniciarEntidades()
     bombaComponent bombaJugador{};
 
     em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador);
+    Entity &playerCMP = em.getEntityOfType(EntityType::PLAYER);
+    auto &fisica = em.fisicas.get(playerCMP.fisica_key);
+
+    fisica.tileX = 1;
+    fisica.tileZ = 1;
+
 
     Entity &npc = em.createEntity(EntityType::NPC);
-    fisicaComponent fisicaNpc{26.0f, 0.0f, 22.0f};
+    fisicaComponent fisicaNpc{13 * 2.0f, 0.0f, 22.0f};
     MiColor colorPersonalizado2(230, 41, 55, 255);
     renderComponent renderNpc{2.0f, colorPersonalizado2};
     soundComponent soundNpc{};
@@ -67,6 +73,14 @@ void Juego::iniciarEntidades()
     bombaComponent bombaNpc{};
 
     em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc);
+
+    Entity &npcCMP = em.getEntityOfType(EntityType::NPC);
+    auto &fisica2 = em.fisicas.get(npcCMP.fisica_key);
+
+    fisica2.tileX = 13;
+    fisica2.tileZ = 11;
+
+
 }
 
 void Juego::iniciarMap()
@@ -114,27 +128,25 @@ void Juego::iniciarMap()
 
 void Juego::iniciarIA()
 {
-    // Se encarga de crear automáticamente un mapa de nodos y conexiones
+    // Inicializa IA (esto crea el grafo)
     iaSystem.init();
 
-    // Ejemplo: Buscar un camino entre nodo con id=112 y nodo con id=0
-    //  -> Saldrá un vector de Conexiones (npcPath)
+    // Calcula una sola vez la ruta A* (ejemplo: de nodo ID=112 a ID=0)
     npcPath = iaSystem.encontrarCamino(112, 0, heuristic);
 
-    if (npcPath.empty())
-    {
+    if (npcPath.empty()) {
         std::cout << "No se encontró un camino (112 -> 0)." << std::endl;
-    }
-    else
-    {
+    } else {
         std::cout << "Camino encontrado (112 -> 0): " << std::endl;
-        for (auto connection : npcPath)
-        {
+        for (auto connection : npcPath) {
             std::cout << connection->getFrom()->getId() << " -> "
                       << connection->getTo()->getId()
                       << " (Cost: " << connection->getCoste() << ")" << std::endl;
         }
     }
+
+    // Asignamos el camino a Enemy (sólo una vez)
+    enemy.actualizarCamino(npcPath, em);
 }
 
 
@@ -188,52 +200,53 @@ void Juego::bucleJuegoUpdate()
     // Si ya pasaron los segundos iniciales, empezamos la lógica normal
     if (!segundosIniciales)
     {
-        // Actualizar el input del jugador
+        // 1) Actualizar el input del jugador
         inputSystem.actualizarInputMap();
         const auto &inputMap = inputSystem.getInputMap();
         const auto &mapMatrix = mapSystem.getMap();
 
-        // Mover al jugador
+        // 2) Mover al jugador (física continua, si así lo deseas)
         physics.update(em, inputMap, mapMatrix, mapSystem);
 
-        // Posibilidad de colocar bomba
+        // 3) Posibilidad de colocar bomba
         if (inputMap.at("placeBomb"))
         {
             bombSystem.crearBomba(player, em);
         }
 
-        // Actualizar las bombas
+        // 4) Actualizar las bombas
         float deltaTime = GetFrameTime();
         bombSystem.updateBombs(em, audioSystem, deltaTime);
 
         // ================================
-        // === AQUI LA LÓGICA DEL NPC  ===
+        // ===     LÓGICA DEL NPC      ===
         // ================================
-
-        // 1) Actualizamos el camino -> Esto ajusta Enemy::velocidad según
-        //    la posición del NPC vs. la 'from' o 'to' de la conexión actual
-        enemy.actualizarCamino(npcPath, em);
-
-        // 2) Aplicamos esa velocidad como aceleración al NPC
+        // Enfoque de teletransporte tile a tile:
         Entity &npc = em.getEntityOfType(EntityType::NPC);
+        
+        // Llamamos sólo a "toMove", 
+        // donde internamente asignamos (x, z) directamente al tile siguiente 
+        // en lugar de usar aceleración/velocidad continua.
         enemy.toMove(em, npc);
 
-        // 3) Actualizamos su posición física en X,Z
-        enemy.update(em);
+        // IMPORTANTE:
+        // Eliminamos "enemy.update(em);" porque ya no queremos
+        // aplicar física continua; ahora es un salto discreto.
 
-        // Actualizar cualquier lógica de colisiones/powerups
+        // 5) Actualizar cualquier lógica de colisiones/powerups
         gameplay.moveOrDie();
     }
 
-    // Actualizar el sistema de audio
+    // 6) Actualizar el sistema de audio
     audioSystem.update();
 
-    // Probar powerUps presionando 'P'
+    // 7) Probar powerUps presionando 'P'
     probarPowerUp();
 
-    // Validar si ha acabado el tiempo, o si el jugador muere, etc.
+    // 8) Validar si ha acabado el tiempo, o si el jugador muere, etc.
     comprobarEscena(em, player);
 }
+
 
 
 void Juego::bucleJuegoRender()
