@@ -1,121 +1,105 @@
 #include "Enemy.h"
 #include <cmath>
 #include <iostream>
-
-// Tamaño del tile en el mundo
-static const float TILE_SIZE = 2.0f;
-
-void Enemy::actualizarCamino(const std::vector<Conexion*>& camino, EntityManager &em)
+MiVector3 Enemy::ControlDeAcceleraccion2(fisicaComponent &fisica)
 {
-    path = camino;
-    currentIndex = 0;
+    // Actualizar velocidades con las aceleraciones
+    fisica.vx = std::clamp(fisica.vx + fisica.ax, -fisica.maxSpeed, fisica.maxSpeed);
+    fisica.vz = std::clamp(fisica.vz + fisica.az, -fisica.maxSpeed, fisica.maxSpeed);
 
-    std::cout << "[Enemy::actualizarCamino] Path size = " << path.size() << "\n";
-    for (auto* c : path) {
-        std::cout 
-            << "  " << c->getFrom()->getId() << " (Fila: " << c->getFrom()->getPosX()
-            << ", Columna: " << c->getFrom()->getPosY() << ") -> "
-            << c->getTo()->getId()   << " (Fila: " << c->getTo()->getPosX()
-            << ", Columna: " << c->getTo()->getPosY() << ")"
-            << " | Coste: " << c->getCoste() << "\n";
-    }
+    // Aplicar desaceleración si no hay entrada en los ejes
+    if (fisica.ax == 0.0f)
+        fisica.vx = 0.0f;
+    if (fisica.az == 0.0f)
+        fisica.vz = 0.0f;
+
+    return {fisica.vx, 0.0f, fisica.vz};
+}
+
+
+MiVector2 Enemy::posNpcByID(EntityManager &em)
+{
+    std::vector<Vector2> npcPositions;
+
+    Entity &npc = em.getEntity(1);
+
+    const auto &fisica = em.fisicas.get(npc.fisica_key);
+
+    MiVector2 tilePos = em.getTilePosition({fisica.x, fisica.y, fisica.z});
+
+    // npcPositions.push_back(tilePos);
+
+    // return npcPositions;
+    return tilePos;
 }
 
 void Enemy::toMove(EntityManager &em, Entity &npc)
 {
-    // Si el camino está vacío o ya se completó, no hacemos nada
-    if (path.empty() || currentIndex >= static_cast<int>(path.size())) return;
+    auto &fisica = em.fisicas.get(npc.fisica_key);
 
-    // Número máximo de tiles que el NPC puede moverse por llamada
-    const int maxSteps = 1; // Mover un tile por llamada para evitar movimientos diagonales
+    fisica.ax = velocidad.x;
+    fisica.az = velocidad.y;
+}
 
-    for (int step = 0; step < maxSteps; ++step)
-    {
-        if (currentIndex >= static_cast<int>(path.size())) break;
+void Enemy::update(EntityManager &em)
+{
+    // Obtenemos la entidad NPC (ID = 1)
+    Entity &npc = em.getEntity(1);
 
-        // Conexión actual y nodo objetivo
-        Conexion* currentConn = path[currentIndex];
-        Nodo* objetivo = currentConn->getTo();
+    // Accedemos al componente de física de la entidad
+    auto &fisica = em.fisicas.get(npc.fisica_key);
 
-        // Posiciones objetivo en tiles
-        int targetFila = objetivo->getPosX(); // Filas
-        int targetColumna = objetivo->getPosY(); // Columnas
+    // Usamos ControlDeAcceleraccion para actualizar las velocidades y obtener el nuevo vector
+    MiVector3 velocity = ControlDeAcceleraccion2(fisica);
 
-        // Obtener la posición actual del NPC en tiles
-        auto &fisica = em.fisicas.get(npc.fisica_key);
-        int npcFila = fisica.tileX; // Filas
-        int npcColumna = fisica.tileZ; // Columnas
+    // Actualizamos la posición del NPC basándonos en las nuevas velocidades
+    fisica.x += velocity.x;
+    fisica.z += velocity.z;   
+}
 
-        std::cout << "[Enemy::toMove] i=" << currentIndex 
-                  << " | NPC=(" << npcFila << "," << npcColumna << ")"
-                  << " | Obj=(" << targetFila << "," << targetColumna << ")\n";
 
-        // Verificar si el NPC ya está en el tile objetivo
-        if (npcFila == targetFila && npcColumna == targetColumna)
-        {
-            std::cout << "   -> Tile alcanzado, avanzamos al siguiente nodo...\n";
-            currentIndex++;
-            continue;
-        }
 
-        // Calcular la diferencia en tiles
-        int dfila = targetFila - npcFila; // Diferencia en filas
-        int dcolumna = targetColumna - npcColumna; // Diferencia en columnas
+void Enemy::actualizarCamino(std::vector<Conexion*>& way, EntityManager &em){
+    MiVector2 posicionNpc = posNpcByID(em);
+    // Vector2 posicionTileNpc = {static_cast<float>(posicionNpc.x), static_cast<float>(posicionNpc.y)};
 
-        // Decidir en qué eje mover: Priorizar Filas primero, luego Columnas
-        if (dfila != 0)
-        {
-            // Normalizar la diferencia a -1 o 1 en Filas
-            if (dfila > 0) dfila = 1;
-            else if (dfila < 0) dfila = -1;
+    // posicionNpc.x = posicionNpc.x + 4;
+    // posicionNpc.y = posicionNpc.y + 7;
+    
+    MiVector2 nodoLast = {static_cast<float>(way.at(0)->getFrom()->getPosX()), static_cast<float>(way.at(0)->getFrom()->getPosY())};
+    MiVector2 nodoNext = {static_cast<float>(way.at(0)->getTo()->getPosX()), static_cast<float>(way.at(0)->getTo()->getPosY())};
+    MiVector2 speed = {0,0};
 
-            // Mover en Filas
-            fisica.tileX += dfila;
-            fisica.x = fisica.tileX * TILE_SIZE; // Sincronizar posición en el mundo
-
-            std::cout << "   -> Moviendo en Filas a tile: (" << fisica.tileX << ", " << fisica.tileZ << ")\n";
-
-            // Verificar si se alcanzó el objetivo actual en Filas
-            if (fisica.tileX == targetFila)
-            {
-                std::cout << "   -> Tile objetivo en Filas alcanzado.\n";
-                // Solo avanzar al siguiente nodo si también en Columnas se ha alcanzado
-                if (fisica.tileZ == targetColumna)
-                {
-                    currentIndex++;
-                }
-            }
-        }
-        else if (dcolumna != 0)
-        {
-            // Normalizar la diferencia a -1 o 1 en Columnas
-            if (dcolumna > 0) dcolumna = 1;
-            else if (dcolumna < 0) dcolumna = -1;
-
-            // Mover en Columnas
-            fisica.tileZ += dcolumna;
-            fisica.z = fisica.tileZ * TILE_SIZE; // Sincronizar posición en el mundo
-
-            std::cout << "   -> Moviendo en Columnas a tile: (" << fisica.tileX << ", " << fisica.tileZ << ")\n";
-
-            // Verificar si se alcanzó el objetivo actual en Columnas
-            if (fisica.tileZ == targetColumna)
-            {
-                std::cout << "   -> Tile objetivo en Columnas alcanzado.\n";
-                // Solo avanzar al siguiente nodo si también en Filas se ha alcanzado
-                if (fisica.tileX == targetFila)
-                {
-                    currentIndex++;
-                }
-            }
+    std::cout << " |[" << way.size() << "]| ";
+    if(nodoLast.x == posicionNpc.x && nodoLast.y == posicionNpc.y){
+        way.erase(way.begin());
+        speed = {nodoNext.x - posicionNpc.x, nodoNext.y - posicionNpc.y};
+        std::cout <<"BORRANDO NODO"<< std::endl;
+        
+        if(lastVelocidad.x != 0 && lastVelocidad.y != 0){
+            lastVelocidad = speed;
+        }else{
+            lastVelocidad = velocidad;
         }
     }
+    else{
+        speed = {nodoLast.x - posicionNpc.x, nodoLast.y - posicionNpc.y};
+        std::cout <<"MOVIENDO A NODO LAST"<< std::endl;
+    }
+
+    if(((speed.x + lastVelocidad.x) != 0) && ((speed.y + lastVelocidad.y) != 0)){
+        velocidad.x = speed.x + lastVelocidad.x;
+        velocidad.y = speed.y + lastVelocidad.y;
+    }
+    else {
+        velocidad = speed;
+    }
+
+
+    // std::cout << "Nodo Last: (" << nodoLast.x << ", " << nodoLast.y << ") ->";
+    // std::cout << " (" << nodoNext.x << ", " << nodoNext.y << ")";
+    // std::cout << " |[" << way.size() << "]|" << std::endl;
+    // std::cout << "Velocidad: " << velocidad.x << ", " << velocidad.y << std::endl;
+    // std::cout << "Posicion NPC: " << posicionNpc.x << ", " << posicionNpc.y << std::endl;
+    // std::cout << "=================================" << std::endl;
 }
-
-
-MiVector2 Enemy::getPosNpcTile(EntityManager &em, Entity &npc)
-{
-    auto &fisica = em.fisicas.get(npc.fisica_key);
-    return { static_cast<float>(fisica.tileX), static_cast<float>(fisica.tileZ) }; // fila, columna
-}
-
