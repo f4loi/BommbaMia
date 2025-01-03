@@ -20,67 +20,61 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
 
 
 
-void FisicaSystem::moverEntityContinuo(Entity &entity,EntityManager &em, MapSystem &mapSystem, float deltaTime) {
+void FisicaSystem::moverEntityContinuo(Entity &entity, EntityManager &em, MapSystem &mapSystem, float deltaTime) {
     auto &fisica = em.fisicas.get(entity.fisica_key);
 
-    // Verificar si está en movimiento
-    if (fisica.prev_tileX == fisica.tileX && fisica.prev_tileZ == fisica.tileZ) {
-        return;
-    }
-
-    // Calcular dirección
-    float targetX = fisica.tileX * 2.0f;
-    float targetZ = fisica.tileZ * 2.0f;
-
-    float dirX = targetX - fisica.prev_tileX * 2.0f;
-    float dirZ = targetZ - fisica.prev_tileZ * 2.0f;
-
-    // Normalizar dirección
-    float magnitude = std::sqrt(dirX * dirX + dirZ * dirZ);
-    if (magnitude > 0.0f) {
-        dirX /= magnitude;
-        dirZ /= magnitude;
-    }
-
-    // Actualizar posición
-    fisica.prev_tileX += dirX * fisica.vx * deltaTime;
-    fisica.prev_tileZ += dirZ * fisica.vz * deltaTime;
-
-    // Verificar si alcanzó el siguiente tile
-    if (std::abs(fisica.prev_tileX - fisica.tileX) < 0.01f &&
-        std::abs(fisica.prev_tileZ - fisica.tileZ) < 0.01f) {
-        fisica.prev_tileX = fisica.tileX;
-        fisica.prev_tileZ = fisica.tileZ;
-    }
-
-    // Actualizar bounding box
     fisica.updateBoundingBox();
 }
 
-void FisicaSystem::procesarInput(EntityManager &em,const std::unordered_map<std::string, bool> &inputMap, Entity &player, MapSystem &mapSystem) {
+void FisicaSystem::procesarInput(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, Entity &player, MapSystem &mapSystem) {
     auto &fisica = em.fisicas.get(player.fisica_key);
 
-    // Determinar el próximo tile objetivo
+    // Determinar los tiles actuales
     int nextTileX = fisica.tileX;
     int nextTileZ = fisica.tileZ;
 
+    // Ajustar porcentajes para movimiento continuo
     if (inputMap.at("moveRight")) {
-        nextTileX += 1;
+        fisica.porcentajex += 5;
+        if (fisica.porcentajex >= 100) { // Avanza al siguiente tile
+            fisica.porcentajex -= 100;
+            nextTileX += 1;
+        }
     } else if (inputMap.at("moveLeft")) {
-        nextTileX -= 1;
+        fisica.porcentajex -= 5;
+        if (fisica.porcentajex <= -100) { // Retrocede al tile anterior
+            fisica.porcentajex += 100;
+            nextTileX -= 1;
+        }
     }
 
     if (inputMap.at("moveDown")) {
-        nextTileZ += 1;
+        fisica.porcentajez += 5;
+        if (fisica.porcentajez >= 100) { // Avanza al siguiente tile
+            fisica.porcentajez -= 100;
+            nextTileZ += 1;
+        }
     } else if (inputMap.at("moveUp")) {
-        nextTileZ -= 1;
+        fisica.porcentajez -= 5;
+        if (fisica.porcentajez <= -100) { // Retrocede al tile anterior
+            fisica.porcentajez += 100;
+            nextTileZ -= 1;
+        }
     }
 
     // Verificar si el próximo tile es transitable
     if (mapSystem.getTile(nextTileX, nextTileZ) == 0 || mapSystem.getTile(nextTileX, nextTileZ) == 9) {
         fisica.tileX = nextTileX;
         fisica.tileZ = nextTileZ;
+    } else {
+        // Si no es transitable, revertir los porcentajes acumulados
+        if (fisica.porcentajex > 0) fisica.porcentajex -= 1;
+        else if (fisica.porcentajex < 0) fisica.porcentajex += 1;
+
+        if (fisica.porcentajez > 0) fisica.porcentajez -= 1;
+        else if (fisica.porcentajez < 0) fisica.porcentajez += 1;
     }
+
 }
 
 

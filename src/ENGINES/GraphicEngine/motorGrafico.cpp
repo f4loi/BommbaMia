@@ -175,8 +175,11 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
     if (e.type == EntityType::PLAYER)
     {
         MiColor colorPersonalizado(0, 82, 172, 255);
-        DibujarCubo({fisica.tileX, TileY, fisica.tileZ}, render.size, render.size, render.size, render.color);
-        DibujarAlambresCubo({fisica.tileX, TileY, fisica.tileZ}, render.size, render.size, render.size, colorPersonalizado);
+        // Actualizar la posición del personaje en el mundo (movimiento interpolado dentro del tile)
+        float auxx = fisica.tileX + static_cast<float>(fisica.porcentajex) / 100.0f;
+        float auxz = fisica.tileZ + static_cast<float>(fisica.porcentajez) / 100.0f;
+        DibujarCubo({auxx, TileY, auxz}, render.size, render.size, render.size, render.color);
+        DibujarAlambresCubo({auxx, TileY, auxz}, render.size, render.size, render.size, colorPersonalizado);
     }
     else if (e.type == EntityType::BOMBA)
     {

@@ -28,6 +28,8 @@ struct fisicaComponent
     float vida{200};                  // Vida de la entidad (puede decrecer con daño o tiempo)
     int range{3};                     // Rango de explosión de las bombas colocadas por la entidad
     int maxBombs{3};
+    int porcentajex{0};
+    int porcentajez{0};
 
     MiVector3 size{2.0f, 2.0f, 2.0f}; // Tamaño del objeto en el espacio tridimensional
     BoundingBOX boundingBox;          // Caja delimitadora para detectar colisiones

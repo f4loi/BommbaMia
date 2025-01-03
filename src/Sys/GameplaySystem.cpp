@@ -47,7 +47,7 @@ void GameplaySystem::moveOrDie()
                {
         auto &fisica = em.fisicas.get(entidad.fisica_key);
 
-        if (fisica.tileX == fisica.prev_tileX && fisica.tileZ == fisica.prev_tileZ) {
+        if ((fisica.tileX + static_cast<float>(fisica.porcentajex) / 100.0f) == fisica.prev_tileX && (fisica.tileZ + static_cast<float>(fisica.porcentajez) / 100.0f) == fisica.prev_tileZ) {
             if (fisica.vida > 0.0f) {
                 fisica.vida -= 1.0f;
             }
@@ -55,8 +55,8 @@ void GameplaySystem::moveOrDie()
             fisica.vida = std::min(fisica.vida + 1.0f, 200.0f);
         }
 
-        fisica.prev_tileX = fisica.tileX;
-        fisica.prev_tileZ = fisica.tileZ; });
+        fisica.prev_tileX = fisica.tileX + static_cast<float>(fisica.porcentajex) / 100.0f;
+        fisica.prev_tileZ = fisica.tileZ + static_cast<float>(fisica.porcentajez) / 100.0f; });
 }
 
 void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porcentaje)
