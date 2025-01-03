@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <iostream>
 #include <random> // Para std::random_device y std::mt19937
+#include "../utils/Const.h"
 
 void GameplaySystem::aplicarPowerUp(Entity &jugador, PowerUpType tipo)
 {
@@ -46,7 +47,7 @@ void GameplaySystem::moveOrDie()
                {
         auto &fisica = em.fisicas.get(entidad.fisica_key);
 
-        if (fisica.x == fisica.prev_x && fisica.z == fisica.prev_z) {
+        if (fisica.tileX == fisica.prev_tileX && fisica.tileZ == fisica.prev_tileZ) {
             if (fisica.vida > 0.0f) {
                 fisica.vida -= 1.0f;
             }
@@ -54,8 +55,8 @@ void GameplaySystem::moveOrDie()
             fisica.vida = std::min(fisica.vida + 1.0f, 200.0f);
         }
 
-        fisica.prev_x = fisica.x;
-        fisica.prev_z = fisica.z; });
+        fisica.prev_tileX = fisica.tileX;
+        fisica.prev_tileZ = fisica.tileZ; });
 }
 
 void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porcentaje)
@@ -103,11 +104,11 @@ void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porc
         {
             PowerUpType powerUp = listaPowerUps.back();
             listaPowerUps.pop_back();
-            mapSystem.setTile(x, y, 100 + static_cast<int>(powerUp)); // Representa bloque destruible con power-up
+            mapSystem.setTile(x, y, POWERUP + static_cast<int>(powerUp)); // Representa bloque destruible con power-up
         }
         else
         {
-            mapSystem.setTile(x, y, 2); // Solo bloque destruible
+            mapSystem.setTile(x, y, DESTRUIBLE); // Solo bloque destruible
         }
     }
 }

@@ -3,6 +3,7 @@
 #include <cmath>
 #include <iostream>
 #include "../utils/miColor.h"
+#include "../utils/Const.h"
 
 void BombSystem::crearBomba(const Entity &jugador, EntityManager &em)
 {
@@ -12,15 +13,12 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em)
     if (bombComp.bombsPlaced < bombComp.maxBombs)
     {
         Entity &bomba = em.createEntity(EntityType::BOMBA);
+        float bombaX = (fisica.tileX);
+        float bombaZ = (fisica.tileZ);
 
-        const float tileSize = 2.0f;
-
-        float bombaX = round(fisica.x / tileSize) * tileSize;
-        float bombaZ = round(fisica.z / tileSize) * tileSize;
-
-        fisicaComponent fisicaBomba{bombaX, fisica.y, bombaZ};
+        fisicaComponent fisicaBomba{bombaX, TileY, bombaZ};
         MiColor colorPersonalizado(230, 41, 55, 255);
-        renderComponent renderBomba{1.0f, colorPersonalizado};
+        renderComponent renderBomba{sizeBomba, colorPersonalizado};
         powerUpComponent powerBloque{};
         soundComponent soundBomba{
             "event:/Gameplay/Explosion", // Ruta del evento
@@ -29,8 +27,7 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em)
             false,                       // No está reproduciendo todavía
             1.0f                         // Volumen predeterminado
         };
-        bombaComponent bombaCMP{false, 1.0f, fisica.range, fisica.maxBombs, 0, jugador.id, 3.0f, false};
-
+        bombaComponent bombaCMP{false, explosionDuration, fisica.range, fisica.maxBombs, bombsPlaced, jugador.id, lifetime, false};
 
         em.createEntityComponents(bomba, fisicaBomba, renderBomba, powerBloque, soundBomba, bombaCMP);
 
@@ -38,29 +35,34 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em)
     }
 }
 
-
 void BombSystem::updateBombs(EntityManager &em, AudioSystem &audioSystem, float deltaTime)
 {
     std::vector<int> bombsToRemove;
     auto bombs = em.getEntitiesByType(EntityType::BOMBA);
 
-    for (auto &b : bombs) {
+    for (auto &b : bombs)
+    {
         auto &fisica = em.fisicas.get(b.fisica_key);
         auto &sound = em.sounds.get(b.sound_key);
         auto &bombComp = em.bombs.get(b.bomb_key);
 
         // Lógica de lifetime
-        if (!bombComp.isExploding) {
+        if (!bombComp.isExploding)
+        {
             bombComp.lifetime -= deltaTime;
-            if (bombComp.lifetime <= 0.0f) {
+            if (bombComp.lifetime <= 0.0f)
+            {
                 bombComp.isExploding = true;
                 audioSystem.playEvent(sound.eventPath);
                 bombComp.lifetime = bombComp.explosionDuration;
             }
-        } else {
+        }
+        else
+        {
             // Bomba ya explotando
             bombComp.lifetime -= deltaTime;
-            if (bombComp.lifetime <= 0.0f) {
+            if (bombComp.lifetime <= 0.0f)
+            {
                 bombsToRemove.push_back(b.id);
             }
         }
@@ -71,7 +73,8 @@ void BombSystem::updateBombs(EntityManager &em, AudioSystem &audioSystem, float 
 
 void BombSystem::removeBombs(EntityManager &em, const std::vector<int> &ids)
 {
-    for (int id : ids) {
+    for (int id : ids)
+    {
         em.eraseEntity(id);
     }
 }
