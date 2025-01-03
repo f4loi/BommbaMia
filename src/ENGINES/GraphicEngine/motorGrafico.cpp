@@ -196,21 +196,21 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
             // Dibujar cruz de explosión
             for (int i = 1; i <= bomb.expRange; ++i)
             {
-                MiVector3 posDerecha = {(fisica.tileX*2.0f) + i * 2.0f, TileY, fisica.tileZ};
+                MiVector3 posDerecha = {fisica.tileX+ i , TileY, fisica.tileZ};
                 DibujarCubo(posDerecha, size, size, size, MY_RED);
                 DibujarAlambresCubo(posDerecha, size, size, size, MY_YELLOW);
 
                 // Izquierda
-                MiVector3 posIzquierda = {(fisica.tileX*2.0f) - i * 2.0f, TileY, fisica.tileZ};
+                MiVector3 posIzquierda = {fisica.tileX - i , TileY, fisica.tileZ};
                 DibujarCubo(posIzquierda, size, size, size, MY_RED);
                 DibujarAlambresCubo(posIzquierda, size, size, size, MY_YELLOW);
                 // Arriba
-                MiVector3 posArriba = {fisica.tileX, TileY, (fisica.tileZ*2.0f) - i * 2.0f};
+                MiVector3 posArriba = {fisica.tileX, TileY, fisica.tileZ - i };
                 DibujarCubo(posArriba, size, size, size, MY_RED);
                 DibujarAlambresCubo(posArriba, size, size, size, MY_YELLOW);
 
                 // Abajo
-                MiVector3 posAbajo = {fisica.tileX, TileY, (fisica.tileZ*2.0f) + i * 2.0f};
+                MiVector3 posAbajo = {fisica.tileX, TileY, fisica.tileZ + i };
                 DibujarCubo(posAbajo, size, size, size, MY_RED);
                 DibujarAlambresCubo(posAbajo, size, size, size, MY_YELLOW);
             }
