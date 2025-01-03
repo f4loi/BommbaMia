@@ -6,6 +6,7 @@
 #include <iostream>
 #include "../../utils/miColor.h"
 #include "../../utils/miVector2.h"
+#include "../../utils/Const.h"
 
 // Colores predeterminados o mas usados
 #define MY_LIGHTGRAY \
@@ -174,62 +175,65 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
     if (e.type == EntityType::PLAYER)
     {
         MiColor colorPersonalizado(0, 82, 172, 255);
-        DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
-        DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, colorPersonalizado);
+        // Actualizar la posición del personaje en el mundo (movimiento interpolado dentro del tile)
+        float auxx = fisica.tileX + static_cast<float>(fisica.porcentajex) / 100.0f;
+        float auxz = fisica.tileZ + static_cast<float>(fisica.porcentajez) / 100.0f;
+        DibujarCubo({auxx, TileY, auxz}, render.size, render.size, render.size, render.color);
+        DibujarAlambresCubo({auxx, TileY, auxz}, render.size, render.size, render.size, colorPersonalizado);
     }
     else if (e.type == EntityType::BOMBA)
     {
         if (!bomb.isExploding)
         {
-            DibujarEsfera({fisica.x, fisica.y, fisica.z}, render.size, render.color);
+            DibujarEsfera({fisica.tileX, TileY, fisica.tileZ}, render.size, render.color);
         }
         else
         {
             MiColor colorPersonalizado(0, 82, 172, 255);
-            MiVector3 centro = {fisica.x, fisica.y, fisica.z};
-            DibujarCubo(centro, 2.0f, 2.0f, 2.0f, MY_RED);
-            DibujarAlambresCubo(centro, 2.0f, 2.0f, 2.0f, MY_YELLOW);
+            MiVector3 centro = {fisica.tileX, TileY, fisica.tileZ};
+            DibujarCubo(centro, size, size, size, MY_RED);
+            DibujarAlambresCubo(centro, size, size, size, MY_YELLOW);
             // Dibujar cruz de explosión
             for (int i = 1; i <= bomb.expRange; ++i)
             {
-                MiVector3 posDerecha = {fisica.x + i * 2.0f, fisica.y, fisica.z};
-                DibujarCubo(posDerecha, 2.0f, 2.0f, 2.0f, MY_RED);
-                DibujarAlambresCubo(posDerecha, 2.0f, 2.0f, 2.0f, MY_YELLOW);
+                MiVector3 posDerecha = {fisica.tileX+ i , TileY, fisica.tileZ};
+                DibujarCubo(posDerecha, size, size, size, MY_RED);
+                DibujarAlambresCubo(posDerecha, size, size, size, MY_YELLOW);
 
                 // Izquierda
-                MiVector3 posIzquierda = {fisica.x - i * 2.0f, fisica.y, fisica.z};
-                DibujarCubo(posIzquierda, 2.0f, 2.0f, 2.0f, MY_RED);
-                DibujarAlambresCubo(posIzquierda, 2.0f, 2.0f, 2.0f, MY_YELLOW);
+                MiVector3 posIzquierda = {fisica.tileX - i , TileY, fisica.tileZ};
+                DibujarCubo(posIzquierda, size, size, size, MY_RED);
+                DibujarAlambresCubo(posIzquierda, size, size, size, MY_YELLOW);
                 // Arriba
-                MiVector3 posArriba = {fisica.x, fisica.y, fisica.z - i * 2.0f};
-                DibujarCubo(posArriba, 2.0f, 2.0f, 2.0f, MY_RED);
-                DibujarAlambresCubo(posArriba, 2.0f, 2.0f, 2.0f, MY_YELLOW);
+                MiVector3 posArriba = {fisica.tileX, TileY, fisica.tileZ - i };
+                DibujarCubo(posArriba, size, size, size, MY_RED);
+                DibujarAlambresCubo(posArriba, size, size, size, MY_YELLOW);
 
                 // Abajo
-                MiVector3 posAbajo = {fisica.x, fisica.y, fisica.z + i * 2.0f};
-                DibujarCubo(posAbajo, 2.0f, 2.0f, 2.0f, MY_RED);
-                DibujarAlambresCubo(posAbajo, 2.0f, 2.0f, 2.0f, MY_YELLOW);
+                MiVector3 posAbajo = {fisica.tileX, TileY, fisica.tileZ + i };
+                DibujarCubo(posAbajo, size, size, size, MY_RED);
+                DibujarAlambresCubo(posAbajo, size, size, size, MY_YELLOW);
             }
         }
     }
     else if (e.type == EntityType::DESTRUIBLE)
     {
-        DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
-        DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_BLACK);
+        DibujarCubo({fisica.tileX, TileY, fisica.tileZ}, render.size, render.size, render.size, render.color);
+        DibujarAlambresCubo({fisica.tileX, TileY, fisica.tileZ}, render.size, render.size, render.size, MY_BLACK);
     }
     else if (e.type == EntityType::NPC)
     {
         auto &npc = em.fisicas.get(e.fisica_key);
         if (npc.vida != 0)
         {
-            DibujarCubo({fisica.tileX*2, 0, fisica.tileZ*2}, render.size, render.size, render.size, render.color);
-            DibujarAlambresCubo({fisica.tileX*2, fisica.y, fisica.tileZ*2}, render.size, render.size, render.size, MY_RED);
+            DibujarCubo({fisica.tileX, 0, fisica.tileZ}, render.size, render.size, render.size, render.color);
+            DibujarAlambresCubo({fisica.tileX, TileY, fisica.tileZ}, render.size, render.size, render.size, MY_RED);
         }
     }
     else if (e.type == EntityType::POWERUP)
     {
-        DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
-        DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_BLACK);
+        DibujarCubo({fisica.tileX, TileY, fisica.tileZ}, render.size, render.size, render.size, render.color);
+        DibujarAlambresCubo({fisica.tileX, TileY, fisica.tileZ}, render.size, render.size, render.size, MY_BLACK);
     }
 }
 /*
@@ -243,21 +247,20 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
 
 void ElMotorRaylib::dibujaMapa(const std::vector<std::vector<int>> &mapMatrix)
 {
-    MiVector3 SUELO_CENTER{14.0f, -0.05f, 10.0f};
-    MiVector2 SUELO_SIZE2{35.0f, 35.0f};
+    /*=============================================
+      =          Dibuja plano y cuadricula        =
+      =============================================
+    */
     DibujarPlanos(SUELO_CENTER, SUELO_SIZE2, MY_DARKGRAY); // Suelo
-
-    // Parámetros de la cuadrícula
-    float tileSize = 2.0f; // Tamaño de cada tile
-    int gridWidth = 13;    // Número de tiles en la anchura
-    int gridHeight = 11;   // Número de tiles en la altura
-    // Dibuja la cuadrícula sobre el mapa
     dibujarCuadricula(tileSize, gridWidth, gridHeight);
 
-    MiVector3 aux{2.0f, 2.0f, 2.0f};
+    MiVector3 aux{size, size, size};
     MiVector3 aux2{0.0f, 0.0f, 0.0f};
 
-    // Dibuja los bloques según el valor en la matriz
+    /*========================================================
+      =          Lee la matriz y dibuja segun el tipo        =
+      ========================================================
+    */
     for (int i = 0; i < mapMatrix.size(); i++) // Filas
     {
         for (int j = 0; j < mapMatrix[i].size(); j++) // Columnas
@@ -265,15 +268,15 @@ void ElMotorRaylib::dibujaMapa(const std::vector<std::vector<int>> &mapMatrix)
             if (mapMatrix[i][j] == 1)
             {
                 // Bloques sólidos
-                DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_BLACK);
-                DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
+                DibujarCubo({aux2.x + j, aux2.y, aux2.z + i}, aux.x, aux.y, aux.z, MY_BLACK);
+                DibujarAlambresCubo({aux2.x + j, aux2.y, aux2.z +i}, aux.x, aux.y, aux.z, MY_YELLOW);
             }
             else if (mapMatrix[i][j] == 2 || mapMatrix[i][j] >= 100)
             {
                 // Bloques destruibles (pueden contener power-ups)
                 MiColor blockColor = (mapMatrix[i][j] >= 100) ? MY_GOLD : MY_BROWN;
-                DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, blockColor);
-                DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_BLACK);
+                DibujarCubo({aux2.x + j, aux2.y, aux2.z + i}, aux.x, aux.y, aux.z, blockColor);
+                DibujarAlambresCubo({aux2.x + j, aux2.y, aux2.z + i}, aux.x, aux.y, aux.z, MY_BLACK);
             }
         }
     }
@@ -286,7 +289,7 @@ void ElMotorRaylib::dibujaMapa(const std::vector<std::vector<int>> &mapMatrix)
     */
 void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em, const std::vector<std::vector<int>> &mapMatrix)
 {
-    MiVector3 aux{2.0f, 2.0f, 2.0f};
+    MiVector3 aux{size, size, size};
     MiVector3 aux2{0.0f, 0.0f, 0.0f};
 
     // Obtengo el mapa del sistema
@@ -301,7 +304,7 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em, const std::vecto
 
                 fisicaComponent fisicaBloque{aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)};
                 MiColor blockColor = (mapMatrix[i][j] >= 100) ? MY_GOLD : MY_BROWN;
-                renderComponent renderBloque{2.0f, blockColor};
+                renderComponent renderBloque{size, blockColor};
                 powerUpComponent powerBloque{};
                 soundComponent soundBloque{};
                 bombaComponent bombaBloque{};
@@ -320,11 +323,6 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em, const std::vecto
 
 void ElMotorRaylib::dibujaHud(float r)
 {
-    MiVector2 arriba_izquierda = {20, 320};
-    MiVector2 arriba_derecha = {110, 320};
-    MiVector2 abajo_izquierda = {70, 420};
-    MiVector2 abajo_derecha = {160, 420};
-
     DibujarTriangulos(arriba_derecha, abajo_izquierda, abajo_derecha, MY_BLUE);
     DibujarTriangulos(arriba_derecha, arriba_izquierda, abajo_izquierda, MY_BLUE);
 
@@ -515,7 +513,7 @@ Color es una clase del motor raylib, habria que crearlo tambien
     */
 void ElMotorRaylib::DibujarCubo(MiVector3 position, double width, double height, double length, MiColor color)
 {
-    Vector3 vectorRaylib = {position.x, position.y, position.z};
+    Vector3 vectorRaylib = {position.x*tileSize, position.y, position.z*tileSize};
     Color ColorRaylib = {color.r, color.g, color.b, color.a};
     DrawCube({vectorRaylib.x, vectorRaylib.y, vectorRaylib.z}, width, height, length, ColorRaylib);
 }
@@ -527,7 +525,7 @@ void ElMotorRaylib::DibujarCubo(MiVector3 position, double width, double height,
     */
 void ElMotorRaylib::DibujarAlambresCubo(MiVector3 position, double width, double height, double length, MiColor color)
 {
-    Vector3 vectorRaylib = {position.x, position.y, position.z};
+    Vector3 vectorRaylib = {position.x*tileSize, position.y, position.z*tileSize};
     Color ColorRaylib = {color.r, color.g, color.b, color.a};
     DrawCubeWires({vectorRaylib.x, vectorRaylib.y, vectorRaylib.z}, width, height, length, ColorRaylib);
 }
@@ -539,7 +537,7 @@ void ElMotorRaylib::DibujarAlambresCubo(MiVector3 position, double width, double
     */
 void ElMotorRaylib::DibujarEsfera(MiVector3 position, double width, MiColor color)
 {
-    Vector3 vectorRaylib = {position.x, position.y, position.z};
+    Vector3 vectorRaylib = {position.x*tileSize, position.y, position.z*tileSize};
     Color ColorRaylib = {color.r, color.g, color.b, color.a};
     DrawSphere({vectorRaylib.x, vectorRaylib.y, vectorRaylib.z}, width, ColorRaylib);
 }
@@ -627,11 +625,7 @@ void ElMotorRaylib::AcabarModo3D()
 }
 
 void ElMotorRaylib::dibujarCuadricula(float tileSize, int gridWidth, int gridHeight)
-{
-    // Ajustar el origen de la cuadrícula al sistema donde (0,0) está en la esquina superior izquierda
-    float startX = -1.0f; // Origen en X (sin desplazamiento en este caso)
-    float startZ = -1.0f; // Origen en Z (sin desplazamiento en este caso)
-
+{   
     // Líneas verticales
     for (int i = 0; i <= gridWidth; i++)
     {
@@ -696,7 +690,7 @@ void ElMotorRaylib::dibujaDebugInfo(EntityManager &em, const std::vector<std::ve
             DibujarTextos(info, posX, offsetY, fontSize, MY_DARKGRAY);
             offsetY += lineHeight;
 
-            snprintf(info, sizeof(info), "Pos: (%.2f, %.2f, %.2f)", fisica.x, fisica.y, fisica.z);
+            snprintf(info, sizeof(info), "Fila * Col: (%d, %d)",  fisica.tileZ, fisica.tileX);
             DibujarTextos(info, posX, offsetY, fontSize, MY_DARKGRAY);
             offsetY += lineHeight;
 

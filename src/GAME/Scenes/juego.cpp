@@ -1,6 +1,7 @@
 #include "juego.h"
 #include "../../utils/miColor.h"
 #include <cmath>
+#include "../../utils/Const.h"
 
 /*====================== HEURISTICS ====================================*/
 // Heurística simple
@@ -9,7 +10,7 @@ class SimpleHeuristic : public Heuristics
 public:
     double estimate(Nodo *current, Nodo *goal) const override
     {
-       return 0;
+        return 0;
     }
 };
 
@@ -49,38 +50,24 @@ Juego::~Juego()
 void Juego::iniciarEntidades()
 {
     Entity &player = em.createEntity(EntityType::PLAYER);
-    fisicaComponent fisicaJugador{2.0f, 0.0f, 2.0f};
+    fisicaComponent fisicaJugador{1, 1};
     MiColor colorPersonalizado(0, 121, 241, 255);
-    renderComponent renderJugador{2.0f, colorPersonalizado};
+    renderComponent renderJugador{size, colorPersonalizado};
     powerUpComponent powerBloque{};
     soundComponent soundJugador{};
     bombaComponent bombaJugador{};
 
     em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador);
-    Entity &playerCMP = em.getEntityOfType(EntityType::PLAYER);
-    auto &fisica = em.fisicas.get(playerCMP.fisica_key);
-
-    fisica.tileX = 1;
-    fisica.tileZ = 1;
-
 
     Entity &npc = em.createEntity(EntityType::NPC);
-    fisicaComponent fisicaNpc{13 * 2.0f, 0.0f, 22.0f};
+    fisicaComponent fisicaNpc{13, 11};
     MiColor colorPersonalizado2(230, 41, 55, 255);
-    renderComponent renderNpc{2.0f, colorPersonalizado2};
+    renderComponent renderNpc{size, colorPersonalizado2};
     soundComponent soundNpc{};
     powerUpComponent powerBloqueNpc{};
     bombaComponent bombaNpc{};
 
     em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc);
-
-    Entity &npcCMP = em.getEntityOfType(EntityType::NPC);
-    auto &fisica2 = em.fisicas.get(npcCMP.fisica_key);
-
-    fisica2.tileX = 13;
-    fisica2.tileZ = 11;
-
-
 }
 
 void Juego::iniciarMap()
@@ -105,15 +92,15 @@ void Juego::iniciarMap()
     }
 
     // Marcar las esquinas y sus adyacentes inmediatos como protegidos (9)
-    mapSystem.setTile(1, 1, 9);   // Esquina superior izquierda
+    mapSystem.setTile(1, 1, 9); // Esquina superior izquierda
     mapSystem.setTile(2, 1, 9);
     mapSystem.setTile(1, 2, 9);
 
-    mapSystem.setTile(13, 1, 9);  // Esquina superior derecha
+    mapSystem.setTile(13, 1, 9); // Esquina superior derecha
     mapSystem.setTile(12, 1, 9);
     mapSystem.setTile(13, 2, 9);
 
-    mapSystem.setTile(1, 11, 9);  // Esquina inferior izquierda
+    mapSystem.setTile(1, 11, 9); // Esquina inferior izquierda
     mapSystem.setTile(2, 11, 9);
     mapSystem.setTile(1, 10, 9);
 
@@ -122,9 +109,8 @@ void Juego::iniciarMap()
     mapSystem.setTile(13, 10, 9);
 
     // Llama al método para rellenar bloques destruibles, dejando un 75% aproximadamente
-    //gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
+    // gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
 }
-
 
 void Juego::iniciarIA()
 {
@@ -134,11 +120,15 @@ void Juego::iniciarIA()
     // Calcula una sola vez la ruta A* (ejemplo: de nodo ID=112 a ID=0)
     npcPath = iaSystem.encontrarCamino(112, 0, heuristic);
 
-    if (npcPath.empty()) {
+    if (npcPath.empty())
+    {
         std::cout << "No se encontró un camino (112 -> 0)." << std::endl;
-    } else {
+    }
+    else
+    {
         std::cout << "Camino encontrado (112 -> 0): " << std::endl;
-        for (auto connection : npcPath) {
+        for (auto connection : npcPath)
+        {
             std::cout << connection->getFrom()->getId() << " -> "
                       << connection->getTo()->getId()
                       << " (Cost: " << connection->getCoste() << ")" << std::endl;
@@ -149,12 +139,10 @@ void Juego::iniciarIA()
     enemy.actualizarCamino(npcPath, em);
 }
 
-
-
 void Juego::iniciarTodo()
 {
     compruebaJuego = true;
-    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
 
     iniciarEntidades();
     iniciarIA();
@@ -164,8 +152,8 @@ void Juego::iniciarTodo()
     audioSystem.init();
     audioSystem.loadBank("../assets/music/prueba/Build/Desktop/Gameplay.strings.bank");
     audioSystem.loadBank("../assets/music/prueba/Build/Desktop/Gameplay.bank");
-    const auto& mapMatrix = mapSystem.getMap(); // Obtiene el mapa
-    //motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
+    const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
+    // motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
 
     mapSystem.printMap();
 }
@@ -180,9 +168,9 @@ void Juego::reset()
     }
 
     this->iniciarEntidades();
-    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-    const auto& mapMatrix = mapSystem.getMap(); // Obtiene el mapa
-    //motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
+    const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
+    motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
 
     minutosDeJuego = 3;
     contadorCuadrosJuego = 0;
@@ -192,67 +180,45 @@ void Juego::reset()
 
 /* ===================== BUCLES DEL JUEGO ===================== */
 
-void Juego::bucleJuegoUpdate()
-{
+void Juego::bucleJuegoUpdate() {
     // Obtenemos la entidad del jugador
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
 
-    // Si ya pasaron los segundos iniciales, empezamos la lógica normal
-    if (!segundosIniciales)
-    {
-        // 1) Actualizar el input del jugador
+    if (!segundosIniciales) {
+        // 1) Actualizar input del jugador
         inputSystem.actualizarInputMap();
         const auto &inputMap = inputSystem.getInputMap();
-        const auto &mapMatrix = mapSystem.getMap();
 
-        // 2) Mover al jugador (física continua, si así lo deseas)
-        physics.update(em, inputMap, mapMatrix, mapSystem);
+        // 2) Actualizar físicas
+        float deltaTime = GetFrameTime();
+        physics.update(em, inputMap, mapSystem, deltaTime);
 
-        // 3) Posibilidad de colocar bomba
-        if (inputMap.at("placeBomb"))
-        {
+        // 3) Manejar bombas
+        if (inputMap.at("placeBomb")) {
             bombSystem.crearBomba(player, em);
         }
-
-        // 4) Actualizar las bombas
-        float deltaTime = GetFrameTime();
         bombSystem.updateBombs(em, audioSystem, deltaTime);
 
-        // ================================
-        // ===     LÓGICA DEL NPC      ===
-        // ================================
-        // Enfoque de teletransporte tile a tile:
+        // 4) Lógica del NPC (puedes usar un sistema similar al movimiento continuo)
         Entity &npc = em.getEntityOfType(EntityType::NPC);
-        
-        // Llamamos sólo a "toMove", 
-        // donde internamente asignamos (x, z) directamente al tile siguiente 
-        // en lugar de usar aceleración/velocidad continua.
         enemy.toMove(em, npc);
 
-        // IMPORTANTE:
-        // Eliminamos "enemy.update(em);" porque ya no queremos
-        // aplicar física continua; ahora es un salto discreto.
-
-        // 5) Actualizar cualquier lógica de colisiones/powerups
+        // 5) Lógica específica del gameplay
         gameplay.moveOrDie();
     }
 
-    // 6) Actualizar el sistema de audio
+    // 6) Actualizar sistema de audio
     audioSystem.update();
 
-    // 7) Probar powerUps presionando 'P'
-    probarPowerUp();
-
-    // 8) Validar si ha acabado el tiempo, o si el jugador muere, etc.
+    // 7) Comprobar condiciones del juego
     comprobarEscena(em, player);
 }
 
 
-
 void Juego::bucleJuegoRender()
 {
-    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-    const auto& mapMatrix = mapSystem.getMap(); // Obtiene el mapa
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
+    const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.empezarEscena();
     motorRaylib.gameRender(em, seleccionActual, tiempoRestante, mapMatrix, contadorCuadrosSegundosIniciales);
     motorRaylib.acabarEscena();
@@ -270,12 +236,13 @@ bool Juego::getTiempo()
 
     if (compruebaJuego)
     {
-        if(segundosIniciales == false){
-        contadorCuadrosJuego++;
-        if (contadorCuadrosJuego >= cuadrosMaximosJuego)
+        if (segundosIniciales == false)
         {
-            compruebaJuego = false;
-        }
+            contadorCuadrosJuego++;
+            if (contadorCuadrosJuego >= cuadrosMaximosJuego)
+            {
+                compruebaJuego = false;
+            }
         }
     }
 
@@ -317,9 +284,10 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
         this->reset();
         this->getESM()->cambiarEstado("Menu");
     }
-    if(segundosIniciales == true){
-            contadorCuadrosSegundosIniciales++;
-            if (contadorCuadrosSegundosIniciales >= cuadrosSegundosIniciales)
+    if (segundosIniciales == true)
+    {
+        contadorCuadrosSegundosIniciales++;
+        if (contadorCuadrosSegundosIniciales >= cuadrosSegundosIniciales)
         {
             segundosIniciales = false;
         }
@@ -331,10 +299,9 @@ void Juego::init()
     iniciarTodo();
 }
 
-
 void Juego::probarPowerUp()
 {
-    if(IsKeyPressed(KEY_P))
+    if (IsKeyPressed(KEY_P))
     {
         gameplay.aplicarPowerUp(em.getEntityOfType(EntityType::PLAYER), PowerUpType::BOMB_UP);
     }

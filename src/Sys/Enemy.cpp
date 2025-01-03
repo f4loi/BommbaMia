@@ -19,18 +19,19 @@ MiVector3 Enemy::ControlDeAcceleraccion2(fisicaComponent &fisica)
 
 MiVector2 Enemy::posNpcByID(EntityManager &em)
 {
-    std::vector<Vector2> npcPositions;
+    // std::vector<Vector2> npcPositions;
 
-    Entity &npc = em.getEntity(1);
+    // Entity &npc = em.getEntity(1);
 
-    const auto &fisica = em.fisicas.get(npc.fisica_key);
+    // const auto &fisica = em.fisicas.get(npc.fisica_key);
 
-    MiVector2 tilePos = em.getTilePosition({fisica.x, fisica.y, fisica.z});
+    // MiVector2 tilePos = em.getTilePosition({fisica.x, fisica.y, fisica.z});
 
-    // npcPositions.push_back(tilePos);
+    // // npcPositions.push_back(tilePos);
 
-    // return npcPositions;
-    return tilePos;
+    // // return npcPositions;
+    // return tilePos;
+    return {0,0};
 }
 
 void Enemy::toMove(EntityManager &em, Entity &npc)
@@ -43,18 +44,18 @@ void Enemy::toMove(EntityManager &em, Entity &npc)
 
 void Enemy::update(EntityManager &em)
 {
-    // Obtenemos la entidad NPC (ID = 1)
-    Entity &npc = em.getEntity(1);
+    // // Obtenemos la entidad NPC (ID = 1)
+    // Entity &npc = em.getEntity(1);
 
-    // Accedemos al componente de física de la entidad
-    auto &fisica = em.fisicas.get(npc.fisica_key);
+    // // Accedemos al componente de física de la entidad
+    // auto &fisica = em.fisicas.get(npc.fisica_key);
 
-    // Usamos ControlDeAcceleraccion para actualizar las velocidades y obtener el nuevo vector
-    MiVector3 velocity = ControlDeAcceleraccion2(fisica);
+    // // Usamos ControlDeAcceleraccion para actualizar las velocidades y obtener el nuevo vector
+    // MiVector3 velocity = ControlDeAcceleraccion2(fisica);
 
-    // Actualizamos la posición del NPC basándonos en las nuevas velocidades
-    fisica.x += velocity.x;
-    fisica.z += velocity.z;   
+    // // Actualizamos la posición del NPC basándonos en las nuevas velocidades
+    // fisica.x += velocity.x;
+    // fisica.z += velocity.z;   
 }
 
 

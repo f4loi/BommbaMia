@@ -4,7 +4,8 @@
 #include <vector>
 #include <iostream>
 
-class MapSystem {
+class MapSystem
+{
 public:
     // Constructor: inicializa el mapa con el ancho y alto dados
     MapSystem(int width, int height);
@@ -16,7 +17,7 @@ public:
     int getTile(int x, int y) const;
 
     // Devuelve una referencia constante a la matriz completa del mapa
-    const std::vector<std::vector<int>>& getMap() const;
+    const std::vector<std::vector<int>> &getMap() const;
 
     void setPowerUp(int x, int y, int powerUp);
 
