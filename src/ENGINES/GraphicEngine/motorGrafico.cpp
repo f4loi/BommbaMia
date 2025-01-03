@@ -690,7 +690,7 @@ void ElMotorRaylib::dibujaDebugInfo(EntityManager &em, const std::vector<std::ve
             DibujarTextos(info, posX, offsetY, fontSize, MY_DARKGRAY);
             offsetY += lineHeight;
 
-            snprintf(info, sizeof(info), "Fila * Col: (%.2f, %.2f)",  fisica.tileZ, fisica.tileX);
+            snprintf(info, sizeof(info), "Fila * Col: (%d, %d)",  fisica.tileZ, fisica.tileX);
             DibujarTextos(info, posX, offsetY, fontSize, MY_DARKGRAY);
             offsetY += lineHeight;
 
