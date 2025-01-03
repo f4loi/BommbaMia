@@ -109,23 +109,22 @@ void Juego::iniciarMap()
     mapSystem.setTile(13, 10, 9);
 
     // Llama al método para rellenar bloques destruibles, dejando un 75% aproximadamente
-    // gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
+    gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
 }
 
 void Juego::iniciarIA()
 {
     // Inicializa IA (esto crea el grafo)
-    iaSystem.init();
+    
+    iaSystem.init(mapSystem.getMap());
 
     // Calcula una sola vez la ruta A* (ejemplo: de nodo ID=112 a ID=0)
-    npcPath = iaSystem.encontrarCamino(112, 0, heuristic);
+    npcPath = iaSystem.encontrarCamino(0, 1, heuristic);
 
-    if (npcPath.empty())
-    {
+    if (npcPath.empty()){
         std::cout << "No se encontró un camino (112 -> 0)." << std::endl;
     }
-    else
-    {
+    else{
         std::cout << "Camino encontrado (112 -> 0): " << std::endl;
         for (auto connection : npcPath)
         {
@@ -145,15 +144,16 @@ void Juego::iniciarTodo()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
 
     iniciarEntidades();
-    iniciarIA();
+    
     iniciarMap();
+    iniciarIA();
     motorRaylib.iniciarMotor();
 
     audioSystem.init();
     audioSystem.loadBank("../assets/music/prueba/Build/Desktop/Gameplay.strings.bank");
     audioSystem.loadBank("../assets/music/prueba/Build/Desktop/Gameplay.bank");
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
-    // motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
+    motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
 
     mapSystem.printMap();
 }

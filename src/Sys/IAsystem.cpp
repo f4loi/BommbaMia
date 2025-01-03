@@ -2,9 +2,9 @@
 #include <iostream>
 
 // Inicializa el grafo con nodos y conexiones
-void IASystem::init()
+void IASystem::init(const std::vector<std::vector<int>> mapSystem)
 {
-    grafo.inicializar(); // Llama al método `inicializar` del grafo para crear nodos y conexiones
+    grafo.inicializar(mapSystem); // Llama al método `inicializar` del grafo para crear nodos y conexiones
 }
 
 // Agrega un nodo al grafo

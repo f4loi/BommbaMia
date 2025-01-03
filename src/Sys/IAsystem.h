@@ -12,7 +12,7 @@ private:
 
 public:
     // Inicialización del sistema
-    void init();  // Configura los nodos y conexiones del grafo
+    void init(const std::vector<std::vector<int>> mapSystem);  // Configura los nodos y conexiones del grafo
 
     // Métodos para manejar el grafo
     Nodo* agregarNodo(int id, int x, int y);

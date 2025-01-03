@@ -181,7 +181,7 @@ class Grafo{
             * >INPUTS: Ninguno.
             * >OUTPUTS: Ninguno.
         */
-        void inicializar(); // Crea todos los nodos y conexiones
+        void inicializar(const std::vector<std::vector<int>> mapaMatriz); // Crea todos los nodos y conexiones
         /*
             * Método: getNodoById
             * --------------------

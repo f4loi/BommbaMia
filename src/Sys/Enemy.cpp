@@ -66,6 +66,9 @@ void Enemy::actualizarCamino(std::vector<Conexion*>& way, EntityManager &em){
 
     // posicionNpc.x = posicionNpc.x + 4;
     // posicionNpc.y = posicionNpc.y + 7;
+    if(way.size() == 0){
+        return;
+    }
     
     MiVector2 nodoLast = {static_cast<float>(way.at(0)->getFrom()->getPosX()), static_cast<float>(way.at(0)->getFrom()->getPosY())};
     MiVector2 nodoNext = {static_cast<float>(way.at(0)->getTo()->getPosX()), static_cast<float>(way.at(0)->getTo()->getPosY())};
