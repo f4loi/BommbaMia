@@ -178,62 +178,62 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
         // Actualizar la posición del personaje en el mundo (movimiento interpolado dentro del tile)
         // float auxx = fisica.tileX + static_cast<float>(fisica.porcentajex) / 100.0f;
         // float auxz = fisica.tileZ + static_cast<float>(fisica.porcentajez) / 100.0f;
-        DibujarCubo({fisica.x/2, fisica.y, fisica.z/2}, render.size, render.size, render.size, render.color);
-        DibujarAlambresCubo({fisica.x/2, fisica.y, fisica.z/2}, render.size, render.size, render.size, colorPersonalizado);
+        DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
+        DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, colorPersonalizado);
     } 
     else if (e.type == EntityType::BOMBA)
     {
         if (!bomb.isExploding)
         {
-            DibujarEsfera({static_cast<float>(fisica.tileX), static_cast<float>(TileY), static_cast<float>(fisica.tileZ)}, render.size, render.color);
+            DibujarEsfera({fisica.x, fisica.y, fisica.z}, render.size, render.color);
         }
         else
         {
             MiColor colorPersonalizado(0, 82, 172, 255);
-            MiVector3 centro = {static_cast<float>(fisica.tileX), static_cast<float>(TileY), static_cast<float>(fisica.tileZ)};
+            MiVector3 centro = {fisica.x, fisica.y, fisica.z};
             DibujarCubo(centro, size, size, size, MY_RED);
             DibujarAlambresCubo(centro, size, size, size, MY_YELLOW);
             // Dibujar cruz de explosión
             for (int i = 1; i <= bomb.expRange; ++i)
             {
-                MiVector3 posDerecha = {static_cast<float>(fisica.tileX + i), static_cast<float>(TileY), static_cast<float>(fisica.tileZ)};
-                DibujarCubo(posDerecha, size, size, size, MY_RED);
-                DibujarAlambresCubo(posDerecha, size, size, size, MY_YELLOW);
+                MiVector3 posDerecha = {fisica.x + i * 2.0f, fisica.y, fisica.z};
+                DibujarCubo(posDerecha, 2.0f, 2.0f, 2.0f, MY_RED);
+                DibujarAlambresCubo(posDerecha, 2.0f, 2.0f, 2.0f, MY_YELLOW);
 
                 // Izquierda
-                MiVector3 posIzquierda = {static_cast<float>(fisica.tileX - i), static_cast<float>(TileY), static_cast<float>(fisica.tileZ)};
-                DibujarCubo(posIzquierda, size, size, size, MY_RED);
-                DibujarAlambresCubo(posIzquierda, size, size, size, MY_YELLOW);
+                MiVector3 posIzquierda = {fisica.x - i * 2.0f, fisica.y, fisica.z};
+                DibujarCubo(posIzquierda, 2.0f, 2.0f, 2.0f, MY_RED);
+                DibujarAlambresCubo(posIzquierda, 2.0f, 2.0f, 2.0f, MY_YELLOW);
                 // Arriba
-                MiVector3 posArriba = {static_cast<float>(fisica.tileX), static_cast<float>(TileY), static_cast<float>(fisica.tileZ - i)};
-                DibujarCubo(posArriba, size, size, size, MY_RED);
-                DibujarAlambresCubo(posArriba, size, size, size, MY_YELLOW);
+                MiVector3 posArriba = {fisica.x, fisica.y, fisica.z - i * 2.0f};
+                DibujarCubo(posArriba, 2.0f, 2.0f, 2.0f, MY_RED);
+                DibujarAlambresCubo(posArriba, 2.0f, 2.0f, 2.0f, MY_YELLOW);
 
                 // Abajo
-                MiVector3 posAbajo = {static_cast<float>(fisica.tileX), static_cast<float>(TileY), static_cast<float>(fisica.tileZ + i)};
-                DibujarCubo(posAbajo, size, size, size, MY_RED);
-                DibujarAlambresCubo(posAbajo, size, size, size, MY_YELLOW);
+                MiVector3 posAbajo = {fisica.x, fisica.y, fisica.z + i * 2.0f};
+                DibujarCubo(posAbajo, 2.0f, 2.0f, 2.0f, MY_RED);
+                DibujarAlambresCubo(posAbajo, 2.0f, 2.0f, 2.0f, MY_YELLOW);
             }
         }
     }
     else if (e.type == EntityType::DESTRUIBLE)
     {
-        DibujarCubo({static_cast<float>(fisica.tileX), static_cast<float>(TileY), static_cast<float>(fisica.tileZ)}, render.size, render.size, render.size, render.color);
-        DibujarAlambresCubo({static_cast<float>(fisica.tileX), static_cast<float>(TileY), static_cast<float>(fisica.tileZ)}, render.size, render.size, render.size, MY_BLACK);
+        DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
+        DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_BLACK);
     }
     else if (e.type == EntityType::NPC)
     {
         auto &npc = em.fisicas.get(e.fisica_key);
         if (npc.vida != 0)
         {
-            DibujarCubo({static_cast<float>(fisica.tileX), static_cast<float>(TileY), static_cast<float>(fisica.tileZ)}, render.size, render.size, render.size, render.color);
-            DibujarAlambresCubo({static_cast<float>(fisica.tileX), static_cast<float>(TileY), static_cast<float>(fisica.tileZ)}, render.size, render.size, render.size, MY_RED);
+            DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
+            DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_RED);
         }
     }
     else if (e.type == EntityType::POWERUP)
     {
-        DibujarCubo({static_cast<float>(fisica.tileX), static_cast<float>(TileY), static_cast<float>(fisica.tileZ)}, render.size, render.size, render.size, render.color);
-        DibujarAlambresCubo({static_cast<float>(fisica.tileX), static_cast<float>(TileY), static_cast<float>(fisica.tileZ)}, render.size, render.size, render.size, MY_BLACK);
+        DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
+        DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_BLACK);
     }
 }
 /*
@@ -270,8 +270,8 @@ void ElMotorRaylib::dibujaMapa(const std::vector<std::vector<int>> &mapMatrix)
             if (mapMatrix[i][j] == 1)
             {
                 // Bloques sólidos
-                DibujarCubo({aux2.x + j, aux2.y, aux2.z + i}, aux.x, aux.y, aux.z, MY_BLACK);
-                DibujarAlambresCubo({aux2.x + j, aux2.y, aux2.z + i}, aux.x, aux.y, aux.z, MY_YELLOW);
+                DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_BLACK);
+                DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
             }
            
         }
@@ -509,7 +509,7 @@ Color es una clase del motor raylib, habria que crearlo tambien
     */
 void ElMotorRaylib::DibujarCubo(MiVector3 position, double width, double height, double length, MiColor color)
 {
-    Vector3 vectorRaylib = {position.x * tileSize, position.y, position.z * tileSize};
+    Vector3 vectorRaylib = {position.x, position.y, position.z};
     Color ColorRaylib = {color.r, color.g, color.b, color.a};
     DrawCube({vectorRaylib.x, vectorRaylib.y, vectorRaylib.z}, width, height, length, ColorRaylib);
 }
@@ -521,7 +521,7 @@ void ElMotorRaylib::DibujarCubo(MiVector3 position, double width, double height,
     */
 void ElMotorRaylib::DibujarAlambresCubo(MiVector3 position, double width, double height, double length, MiColor color)
 {
-    Vector3 vectorRaylib = {position.x * tileSize, position.y, position.z * tileSize};
+    Vector3 vectorRaylib = {position.x, position.y, position.z};
     Color ColorRaylib = {color.r, color.g, color.b, color.a};
     DrawCubeWires({vectorRaylib.x, vectorRaylib.y, vectorRaylib.z}, width, height, length, ColorRaylib);
 }
@@ -533,7 +533,7 @@ void ElMotorRaylib::DibujarAlambresCubo(MiVector3 position, double width, double
     */
 void ElMotorRaylib::DibujarEsfera(MiVector3 position, double width, MiColor color)
 {
-    Vector3 vectorRaylib = {position.x * tileSize, position.y, position.z * tileSize};
+    Vector3 vectorRaylib = {position.x, position.y, position.z};
     Color ColorRaylib = {color.r, color.g, color.b, color.a};
     DrawSphere({vectorRaylib.x, vectorRaylib.y, vectorRaylib.z}, width, ColorRaylib);
 }

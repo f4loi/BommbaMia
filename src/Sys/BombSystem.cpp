@@ -13,10 +13,10 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em)
     if (bombComp.bombsPlaced < bombComp.maxBombs)
     {
         Entity &bomba = em.createEntity(EntityType::BOMBA);
-        int bombaX = (std::round(fisica.tileX + static_cast<float>(fisica.porcentajex) / 100.0f));
-        int bombaZ = (std::round(fisica.tileZ + static_cast<float>(fisica.porcentajez) / 100.0f));
+        float bombaX = round(fisica.x / tileSize) * tileSize;
+        float bombaZ = round(fisica.z / tileSize) * tileSize;
 
-        fisicaComponent fisicaBomba{bombaX, bombaZ};
+        fisicaComponent fisicaBomba{bombaX,TileY, bombaZ};
         MiColor colorPersonalizado(230, 41, 55, 255);
         renderComponent renderBomba{sizeBomba, colorPersonalizado};
         powerUpComponent powerBloque{};

@@ -50,7 +50,7 @@ Juego::~Juego()
 void Juego::iniciarEntidades()
 {
     Entity &player = em.createEntity(EntityType::PLAYER);
-    fisicaComponent fisicaJugador{2.0f, 0, 2.0f};
+    fisicaComponent fisicaJugador{2.0f, 0, 2.0f, };
     MiColor colorPersonalizado(0, 121, 241, 255);
     renderComponent renderJugador{size, colorPersonalizado};
     powerUpComponent powerBloque{};
