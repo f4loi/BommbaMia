@@ -176,10 +176,10 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
     {
         MiColor colorPersonalizado(0, 82, 172, 255);
         // Actualizar la posición del personaje en el mundo (movimiento interpolado dentro del tile)
-        float auxx = fisica.tileX + static_cast<float>(fisica.porcentajex) / 100.0f;
-        float auxz = fisica.tileZ + static_cast<float>(fisica.porcentajez) / 100.0f;
-        DibujarCubo({auxx, TileY, auxz}, render.size, render.size, render.size, render.color);
-        DibujarAlambresCubo({auxx, TileY, auxz}, render.size, render.size, render.size, colorPersonalizado);
+        // float auxx = fisica.tileX + static_cast<float>(fisica.porcentajex) / 100.0f;
+        // float auxz = fisica.tileZ + static_cast<float>(fisica.porcentajez) / 100.0f;
+        DibujarCubo({fisica.x/2, fisica.y, fisica.z/2}, render.size, render.size, render.size, render.color);
+        DibujarAlambresCubo({fisica.x/2, fisica.y, fisica.z/2}, render.size, render.size, render.size, colorPersonalizado);
     } 
     else if (e.type == EntityType::BOMBA)
     {
@@ -298,7 +298,7 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em, const std::vecto
                 // Crea la entidad de bloque destruible
                 Entity &bloque = em.createEntity(EntityType::DESTRUIBLE);
 
-                fisicaComponent fisicaBloque{j,i};
+                fisicaComponent fisicaBloque{j*2,0,i*2};
                 MiColor blockColor = (mapMatrix[i][j] >= 100) ? MY_GOLD : MY_BROWN;
                 renderComponent renderBloque{size, blockColor};
                 powerUpComponent powerBloque{};

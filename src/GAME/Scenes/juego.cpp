@@ -50,7 +50,7 @@ Juego::~Juego()
 void Juego::iniciarEntidades()
 {
     Entity &player = em.createEntity(EntityType::PLAYER);
-    fisicaComponent fisicaJugador{1, 1};
+    fisicaComponent fisicaJugador{2.0f, 0, 2.0f};
     MiColor colorPersonalizado(0, 121, 241, 255);
     renderComponent renderJugador{size, colorPersonalizado};
     powerUpComponent powerBloque{};
@@ -60,7 +60,7 @@ void Juego::iniciarEntidades()
     em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador);
 
     Entity &npc = em.createEntity(EntityType::NPC);
-    fisicaComponent fisicaNpc{13, 11};
+    fisicaComponent fisicaNpc{26.0f, 0, 22.0f};
     MiColor colorPersonalizado2(230, 41, 55, 255);
     renderComponent renderNpc{size, colorPersonalizado2};
     soundComponent soundNpc{};
@@ -195,7 +195,7 @@ void Juego::bucleJuegoUpdate()
 
         // 2) Actualizar físicas
         float deltaTime = GetFrameTime();
-        physics.update(em, inputMap, mapSystem, deltaTime);
+        physics.update(em, inputMap, mapSystem);
 
         // 3) Manejar bombas
         if (inputMap.at("placeBomb"))
