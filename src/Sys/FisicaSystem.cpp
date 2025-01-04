@@ -37,43 +37,32 @@ void FisicaSystem::procesarInput(EntityManager &em, const std::unordered_map<std
     if (inputMap.at("moveRight")) {
         fisica.porcentajex += 5;
         if (fisica.porcentajex >= 100) { // Avanza al siguiente tile
-            fisica.porcentajex -= 100;
-            nextTileX += 1;
+            fisica.porcentajex = 0;
+            fisica.tileX += 1;
         }
     } else if (inputMap.at("moveLeft")) {
         fisica.porcentajex -= 5;
         if (fisica.porcentajex <= -100) { // Retrocede al tile anterior
-            fisica.porcentajex += 100;
-            nextTileX -= 1;
+            fisica.porcentajex = 0;
+            fisica.tileX -= 1;
         }
     }
 
     if (inputMap.at("moveDown")) {
         fisica.porcentajez += 5;
         if (fisica.porcentajez >= 100) { // Avanza al siguiente tile
-            fisica.porcentajez -= 100;
-            nextTileZ += 1;
+            fisica.porcentajez = 0;
+            fisica.tileZ += 1;
         }
     } else if (inputMap.at("moveUp")) {
         fisica.porcentajez -= 5;
         if (fisica.porcentajez <= -100) { // Retrocede al tile anterior
-            fisica.porcentajez += 100;
-            nextTileZ -= 1;
+            fisica.porcentajez = 0;
+            fisica.tileZ -= 1;
         }
     }
 
-    // Verificar si el próximo tile es transitable
-    if (mapSystem.getTile(nextTileX, nextTileZ) == 0 || mapSystem.getTile(nextTileX, nextTileZ) == 9) {
-        fisica.tileX = nextTileX;
-        fisica.tileZ = nextTileZ;
-    } else {
-        // Si no es transitable, revertir los porcentajes acumulados
-        if (fisica.porcentajex > 0) fisica.porcentajex -= 1;
-        else if (fisica.porcentajex < 0) fisica.porcentajex += 1;
-
-        if (fisica.porcentajez > 0) fisica.porcentajez -= 1;
-        else if (fisica.porcentajez < 0) fisica.porcentajez += 1;
-    }
+   
 
 }
 
