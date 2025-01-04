@@ -115,16 +115,18 @@ void Juego::iniciarMap()
 void Juego::iniciarIA()
 {
     // Inicializa IA (esto crea el grafo)
-    
+
     iaSystem.init(mapSystem.getMap());
 
     // Calcula una sola vez la ruta A* (ejemplo: de nodo ID=112 a ID=0)
     npcPath = iaSystem.encontrarCamino(0, 1, heuristic);
 
-    if (npcPath.empty()){
+    if (npcPath.empty())
+    {
         std::cout << "No se encontró un camino (112 -> 0)." << std::endl;
     }
-    else{
+    else
+    {
         std::cout << "Camino encontrado (112 -> 0): " << std::endl;
         for (auto connection : npcPath)
         {
@@ -144,7 +146,7 @@ void Juego::iniciarTodo()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
 
     iniciarEntidades();
-    
+
     iniciarMap();
     iniciarIA();
     motorRaylib.iniciarMotor();
@@ -180,11 +182,13 @@ void Juego::reset()
 
 /* ===================== BUCLES DEL JUEGO ===================== */
 
-void Juego::bucleJuegoUpdate() {
+void Juego::bucleJuegoUpdate()
+{
     // Obtenemos la entidad del jugador
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
 
-    if (!segundosIniciales) {
+    if (!segundosIniciales)
+    {
         // 1) Actualizar input del jugador
         inputSystem.actualizarInputMap();
         const auto &inputMap = inputSystem.getInputMap();
@@ -194,7 +198,8 @@ void Juego::bucleJuegoUpdate() {
         physics.update(em, inputMap, mapSystem, deltaTime);
 
         // 3) Manejar bombas
-        if (inputMap.at("placeBomb")) {
+        if (inputMap.at("placeBomb"))
+        {
             bombSystem.crearBomba(player, em);
         }
         bombSystem.updateBombs(em, audioSystem, deltaTime);
@@ -213,7 +218,6 @@ void Juego::bucleJuegoUpdate() {
     // 7) Comprobar condiciones del juego
     comprobarEscena(em, player);
 }
-
 
 void Juego::bucleJuegoRender()
 {
@@ -257,8 +261,13 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
 {
     int contadorEnemigosVivos = 0;
     auto &fisica = em.fisicas.get(p.fisica_key);
+    auto &pw = em.powerUps.get(p.powerUp_key);
     if (fisica.vida == 0.0f)
     {
+        if (pw.collectedPowerUps.size() > 0)
+        {
+            gameplay.recolocarPowerUps(mapSystem, pw.collectedPowerUps);
+        }
         this->reset();
         this->getESM()->cambiarEstado("Menu");
     }
@@ -273,9 +282,17 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
     for (auto &e : NPCs)
     {
         auto &fisica = em.fisicas.get(e.fisica_key);
+        auto &pw = em.powerUps.get(e.powerUp_key);
         if (fisica.vida != 0)
         {
             contadorEnemigosVivos++;
+        }
+        if (fisica.vida == 0.0f)
+        {
+            if (pw.collectedPowerUps.size() > 0)
+            {
+                gameplay.recolocarPowerUps(mapSystem, pw.collectedPowerUps);
+            }
         }
     }
 

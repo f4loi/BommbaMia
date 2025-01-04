@@ -31,6 +31,8 @@ struct fisicaComponent
     int porcentajex{0};
     int porcentajez{0};
 
+    bool canPushBombs{false}; // Indica si la entidad puede empujar bombas
+
     MiVector3 size{2.0f, 2.0f, 2.0f}; // Tamaño del objeto en el espacio tridimensional
     BoundingBOX boundingBox;          // Caja delimitadora para detectar colisiones
 

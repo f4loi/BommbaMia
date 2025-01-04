@@ -4,6 +4,20 @@
 #include <random> // Para std::random_device y std::mt19937
 #include "../utils/Const.h"
 
+
+/*
+    Lista de power-ups:
+    - BOMB_UP
+    - BOMB_DOWN
+    - EXP_RANGE_UP
+    - EXP_RANGE_DOWN
+    - EXP_RANGE_MAX
+    - SPEED_UP
+    - SPEED_DOWN
+    - PUSH_BOMB
+*/
+
+
 void GameplaySystem::aplicarPowerUp(Entity &jugador, PowerUpType tipo)
 {
     auto &fisica = em.fisicas.get(jugador.fisica_key);
@@ -30,12 +44,20 @@ void GameplaySystem::aplicarPowerUp(Entity &jugador, PowerUpType tipo)
         bombComp.expRange = 9;
         break;
     case PowerUpType::SPEED_UP:
-        fisica.maxSpeed += 0.1f;
+        fisica.vx += 0.1f;
+        fisica.vz += 0.1f;
         break;
     case PowerUpType::SPEED_DOWN:
-        if (fisica.maxSpeed > 1.0f)
-            fisica.maxSpeed -= 0.1f;
+        if (fisica.vx > 1.0f && fisica.vz > 1.0f)
+        {
+            fisica.vx -= 0.1f;
+            fisica.vz -= 0.1f;
+        }
         break;
+    case PowerUpType::PUSH_BOMB:
+        fisica.canPushBombs = true;
+        break;
+
     default:
         break;
     }
@@ -111,4 +133,41 @@ void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porc
             mapSystem.setTile(x, y, DESTRUIBLE); // Solo bloque destruible
         }
     }
+}
+
+
+void GameplaySystem::recolocarPowerUps(MapSystem &mapSystem, std::vector<PowerUpType> collectedPowerUps)
+{
+    
+    std::vector<std::pair<int, int>> celdasVacias;
+    for (int y = 0; y < mapSystem.getHeight(); y++)
+    {
+        for (int x = 0; x < mapSystem.getWidth(); x++)
+        {
+            if (mapSystem.getTile(x, y) == 0)
+            {
+                celdasVacias.emplace_back(x, y);
+            }
+        }
+    }
+
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::shuffle(celdasVacias.begin(), celdasVacias.end(), gen);
+
+    for (auto powerUp : collectedPowerUps)
+    {
+        if (celdasVacias.empty())
+        {
+            break;
+        }
+
+        int x = celdasVacias.back().first;
+        int y = celdasVacias.back().second;
+        celdasVacias.pop_back();
+
+        mapSystem.setTile(x, y, static_cast<int>(powerUp));
+    }
+
+
 }

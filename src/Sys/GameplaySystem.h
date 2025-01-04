@@ -12,6 +12,7 @@ public:
     void aplicarPowerUp(Entity &jugador, PowerUpType tipo);
     void moveOrDie();
     void rellenarBloquesDestruibles(MapSystem &mapSystem, float porcentaje);
+    void recolocarPowerUps(MapSystem &mapSystem, std::vector<PowerUpType> collectedPowerUps);
 
 
 private:
