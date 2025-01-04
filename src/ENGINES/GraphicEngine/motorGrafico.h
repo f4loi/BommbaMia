@@ -4,7 +4,7 @@
 #include "raylib.h"               // Biblioteca gráfica Raylib
 #include <stdexcept>              // Manejo de excepciones
 #include <string>                 // Uso de cadenas de texto
-#include "../AlmondGE/EntityManager.h" // Gestión de entidades del juego
+#include "../../AlmondGE/EntityManager.h" // Gestión de entidades del juego
 #include "../../utils/miVector3.h"
 #include "../../Sys/MapSystem.h"
 #include <vector>

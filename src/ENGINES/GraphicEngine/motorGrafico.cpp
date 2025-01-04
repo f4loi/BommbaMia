@@ -1,6 +1,6 @@
 #include "motorGrafico.h"
-#include "../CMP/Entity.h"
-#include "../AlmondGE/EntityManager.h"
+#include "../../CMP/Entity.h"
+#include "../../AlmondGE/EntityManager.h"
 #include <vector>
 #include <string>
 #include <iostream>
@@ -196,21 +196,21 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
             // Dibujar cruz de explosión
             for (int i = 1; i <= bomb.expRange; ++i)
             {
-                MiVector3 posDerecha = {fisica.tileX+ i , TileY, fisica.tileZ};
+                MiVector3 posDerecha = {fisica.tileX + i, TileY, fisica.tileZ};
                 DibujarCubo(posDerecha, size, size, size, MY_RED);
                 DibujarAlambresCubo(posDerecha, size, size, size, MY_YELLOW);
 
                 // Izquierda
-                MiVector3 posIzquierda = {fisica.tileX - i , TileY, fisica.tileZ};
+                MiVector3 posIzquierda = {fisica.tileX - i, TileY, fisica.tileZ};
                 DibujarCubo(posIzquierda, size, size, size, MY_RED);
                 DibujarAlambresCubo(posIzquierda, size, size, size, MY_YELLOW);
                 // Arriba
-                MiVector3 posArriba = {fisica.tileX, TileY, fisica.tileZ - i };
+                MiVector3 posArriba = {fisica.tileX, TileY, fisica.tileZ - i};
                 DibujarCubo(posArriba, size, size, size, MY_RED);
                 DibujarAlambresCubo(posArriba, size, size, size, MY_YELLOW);
 
                 // Abajo
-                MiVector3 posAbajo = {fisica.tileX, TileY, fisica.tileZ + i };
+                MiVector3 posAbajo = {fisica.tileX, TileY, fisica.tileZ + i};
                 DibujarCubo(posAbajo, size, size, size, MY_RED);
                 DibujarAlambresCubo(posAbajo, size, size, size, MY_YELLOW);
             }
@@ -261,6 +261,8 @@ void ElMotorRaylib::dibujaMapa(const std::vector<std::vector<int>> &mapMatrix)
       =          Lee la matriz y dibuja segun el tipo        =
       ========================================================
     */
+
+
     for (int i = 0; i < mapMatrix.size(); i++) // Filas
     {
         for (int j = 0; j < mapMatrix[i].size(); j++) // Columnas
@@ -269,7 +271,7 @@ void ElMotorRaylib::dibujaMapa(const std::vector<std::vector<int>> &mapMatrix)
             {
                 // Bloques sólidos
                 DibujarCubo({aux2.x + j, aux2.y, aux2.z + i}, aux.x, aux.y, aux.z, MY_BLACK);
-                DibujarAlambresCubo({aux2.x + j, aux2.y, aux2.z +i}, aux.x, aux.y, aux.z, MY_YELLOW);
+                DibujarAlambresCubo({aux2.x + j, aux2.y, aux2.z + i}, aux.x, aux.y, aux.z, MY_YELLOW);
             }
             else if (mapMatrix[i][j] == 2 || mapMatrix[i][j] >= 100)
             {
@@ -370,7 +372,7 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r, 
     dibujaHud(r);
     dibujaBarraMoveOrDie(em);
     dibujaDebugInfo(em, mapMatrix);
-    //dibujaMenuPowerUps(seleccionActual);
+    // dibujaMenuPowerUps(seleccionActual);
     dibujaTiempoInicial(contadorCuadrosSegundosIniciales);
 
     DrawFPS(10, 10);
@@ -513,7 +515,7 @@ Color es una clase del motor raylib, habria que crearlo tambien
     */
 void ElMotorRaylib::DibujarCubo(MiVector3 position, double width, double height, double length, MiColor color)
 {
-    Vector3 vectorRaylib = {position.x*tileSize, position.y, position.z*tileSize};
+    Vector3 vectorRaylib = {position.x * tileSize, position.y, position.z * tileSize};
     Color ColorRaylib = {color.r, color.g, color.b, color.a};
     DrawCube({vectorRaylib.x, vectorRaylib.y, vectorRaylib.z}, width, height, length, ColorRaylib);
 }
@@ -525,7 +527,7 @@ void ElMotorRaylib::DibujarCubo(MiVector3 position, double width, double height,
     */
 void ElMotorRaylib::DibujarAlambresCubo(MiVector3 position, double width, double height, double length, MiColor color)
 {
-    Vector3 vectorRaylib = {position.x*tileSize, position.y, position.z*tileSize};
+    Vector3 vectorRaylib = {position.x * tileSize, position.y, position.z * tileSize};
     Color ColorRaylib = {color.r, color.g, color.b, color.a};
     DrawCubeWires({vectorRaylib.x, vectorRaylib.y, vectorRaylib.z}, width, height, length, ColorRaylib);
 }
@@ -537,7 +539,7 @@ void ElMotorRaylib::DibujarAlambresCubo(MiVector3 position, double width, double
     */
 void ElMotorRaylib::DibujarEsfera(MiVector3 position, double width, MiColor color)
 {
-    Vector3 vectorRaylib = {position.x*tileSize, position.y, position.z*tileSize};
+    Vector3 vectorRaylib = {position.x * tileSize, position.y, position.z * tileSize};
     Color ColorRaylib = {color.r, color.g, color.b, color.a};
     DrawSphere({vectorRaylib.x, vectorRaylib.y, vectorRaylib.z}, width, ColorRaylib);
 }
@@ -625,7 +627,7 @@ void ElMotorRaylib::AcabarModo3D()
 }
 
 void ElMotorRaylib::dibujarCuadricula(float tileSize, int gridWidth, int gridHeight)
-{   
+{
     // Líneas verticales
     for (int i = 0; i <= gridWidth; i++)
     {
@@ -690,7 +692,7 @@ void ElMotorRaylib::dibujaDebugInfo(EntityManager &em, const std::vector<std::ve
             DibujarTextos(info, posX, offsetY, fontSize, MY_DARKGRAY);
             offsetY += lineHeight;
 
-            snprintf(info, sizeof(info), "Fila * Col: (%d, %d)",  fisica.tileZ, fisica.tileX);
+            snprintf(info, sizeof(info), "Fila * Col: (%d, %d)", fisica.tileZ, fisica.tileX);
             DibujarTextos(info, posX, offsetY, fontSize, MY_DARKGRAY);
             offsetY += lineHeight;
 
