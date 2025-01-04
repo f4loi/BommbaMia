@@ -273,13 +273,7 @@ void ElMotorRaylib::dibujaMapa(const std::vector<std::vector<int>> &mapMatrix)
                 DibujarCubo({aux2.x + j, aux2.y, aux2.z + i}, aux.x, aux.y, aux.z, MY_BLACK);
                 DibujarAlambresCubo({aux2.x + j, aux2.y, aux2.z + i}, aux.x, aux.y, aux.z, MY_YELLOW);
             }
-            else if (mapMatrix[i][j] == 2 || mapMatrix[i][j] >= 100)
-            {
-                // Bloques destruibles (pueden contener power-ups)
-                MiColor blockColor = (mapMatrix[i][j] >= 100) ? MY_GOLD : MY_BROWN;
-                DibujarCubo({aux2.x + j, aux2.y, aux2.z + i}, aux.x, aux.y, aux.z, blockColor);
-                DibujarAlambresCubo({aux2.x + j, aux2.y, aux2.z + i}, aux.x, aux.y, aux.z, MY_BLACK);
-            }
+           
         }
     }
 }
@@ -304,7 +298,7 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em, const std::vecto
                 // Crea la entidad de bloque destruible
                 Entity &bloque = em.createEntity(EntityType::DESTRUIBLE);
 
-                fisicaComponent fisicaBloque{aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)};
+                fisicaComponent fisicaBloque{j,i};
                 MiColor blockColor = (mapMatrix[i][j] >= 100) ? MY_GOLD : MY_BROWN;
                 renderComponent renderBloque{size, blockColor};
                 powerUpComponent powerBloque{};
