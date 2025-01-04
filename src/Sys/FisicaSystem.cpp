@@ -5,6 +5,8 @@
 #include <algorithm>
 #include <cmath>
 #include "MapSystem.h"
+#include "GameplaySystem.h"
+
 
 
 /*
@@ -68,12 +70,11 @@ void FisicaSystem::procesarInput(EntityManager &em, const std::unordered_map<std
 */
 
 
-
 //===================================================dani===================================================
 //MATRIZ DEL JUEGO
 
 // Actualiza las físicas de las entidades
-void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, MapSystem &mapSystem){
+void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, MapSystem &mapSystem, GameplaySystem &gameplaySystem){
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     // Actualizar físicas del jugador
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
@@ -81,13 +82,9 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
 
     //mover al player
     moverEntityPorTeclado(inputMap, player, em);
-    
-    // Mover al jugador
-    // moverEntidad(em, player, fisicaPlayer.ax, fisicaPlayer.az);
 
     // Actualizar físicas del NPC
     Entity &npc = em.getEntityOfType(EntityType::NPC);
-    //moverEntidad(em, npc, 0.0f, 0.0f);
 
     // Comprobar colisiones del player con los bloques
     entidadBloqueCollision(em, player, mapMatrix);
@@ -95,6 +92,10 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
 
     // Manejar explosiones y colisiones de bombas
     bombaBloqueRompible(em, mapMatrix, mapSystem);
+
+    CollisionPersonajePowerUp(em, player, gameplaySystem);
+    CollisionPersonajePowerUp(em, npc, gameplaySystem);
+
 
     // Actualizar la caja de colisión del jugador
     fisicaPlayer.updateBoundingBox();
@@ -270,7 +271,7 @@ void FisicaSystem::bombaBloqueRompible(EntityManager &em, const std::vector<std:
 
                 // Crear entidad POWERUP
                 Entity &powerUp = em.createEntity(EntityType::POWERUP);
-                fisicaComponent fisicaPowerUp{tileX * 2.0f, 0.0f, tileZ * 2.0f};
+                fisicaComponent fisicaPowerUp{fisicaBloque.x, fisicaBloque.y, fisicaBloque.z};
                 powerUpComponent powerUpComp{static_cast<PowerUpType>(powerUpType)};
                 renderComponent renderPowerUp{1.0f, MiColor{60, 30, 255, 255}};
                 soundComponent soundPowerUp{};
@@ -446,32 +447,23 @@ bool FisicaSystem::calcularExplosionConPersonajes(int checkX, int checkZ, Entity
 }
 /****************************************************************************************************/
 /****************************************************************************************************/
+void FisicaSystem::CollisionPersonajePowerUp(EntityManager &em, Entity &e, GameplaySystem &gameplay){
+    auto &jugador = em.fisicas.get(e.fisica_key);
+    auto &jugadorPW = em.powerUps.get(e.powerUp_key);
+    
+    for (Entity &entidad : em.getEntities()){
 
+        if(entidad.type == EntityType::POWERUP){
+            auto &powerupFisicas = em.fisicas.get(entidad.fisica_key);
+            auto &powerup = em.powerUps.get(entidad.powerUp_key);
+            powerupFisicas.updateBoundingBox();
 
+            if(checkBoxesCollision(jugador.boundingBox, powerupFisicas.boundingBox)){
+                jugadorPW.collectedPowerUps.push_back(powerup.type);
+                gameplay.aplicarPowerUp(e, powerup.type);
+                em.eraseEntity(entidad.id);
+            }
+        }
+    }
+}
 
-// /*================================= EN CONSTRUCCION =============================================*/
-
-// // Maneja el movimiento de una entidad específica
-// void FisicaSystem::moverEntidad(EntityManager &em, Entity &e, float ax, float az){
-//     auto &fisica = em.fisicas.get(e.fisica_key);
-
-//     // Actualizar velocidades con las aceleraciones
-//     fisica.vx = std::clamp(fisica.vx + ax, -fisica.maxSpeed, fisica.maxSpeed);
-//     fisica.vz = std::clamp(fisica.vz + az, -fisica.maxSpeed, fisica.maxSpeed);
-
-//     // Aplicar desaceleración si no hay entrada en los ejes
-//     if (ax == 0.0f)
-//         fisica.vx = 0.0f;
-//     if (az == 0.0f)
-//         fisica.vz = 0.0f;
-
-//     // Actualizar posición según las velocidades
-//     fisica.x += fisica.vx;
-//     fisica.z += fisica.vz;
-
-//     // Alinear movimiento si es necesario
-//     alinearMovimiento(fisica);
-
-//     // Actualizar la caja de colisión
-//     fisica.updateBoundingBox();
-// }

@@ -88,9 +88,9 @@ void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porc
 
     // Lista predefinida de power-ups
     std::vector<PowerUpType> listaPowerUps = {
-        PowerUpType::BOMB_UP, PowerUpType::BOMB_UP, PowerUpType::BOMB_UP, PowerUpType::BOMB_UP, PowerUpType::BOMB_UP, PowerUpType::BOMB_UP, PowerUpType::BOMB_UP, PowerUpType::BOMB_UP, PowerUpType::BOMB_UP,
-        PowerUpType::SPEED_UP, PowerUpType::SPEED_UP,
-        PowerUpType::EXP_RANGE_MAX};
+        PowerUpType::BOMB_UP, PowerUpType::BOMB_UP, PowerUpType::BOMB_UP, PowerUpType::BOMB_UP, PowerUpType::BOMB_UP,
+        PowerUpType::SPEED_UP, PowerUpType::SPEED_UP,PowerUpType::SPEED_UP,PowerUpType::SPEED_UP,PowerUpType::SPEED_UP,
+        PowerUpType::EXP_RANGE_MAX, PowerUpType::EXP_RANGE_MAX, PowerUpType::EXP_RANGE_MAX};
 
     // Mezclar la lista de power-ups
     std::random_device rd;

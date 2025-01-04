@@ -5,6 +5,7 @@
 #include "../utils/miVector3.h"
 
 class MapSystem;
+class GameplaySystem;
 
 class FisicaSystem
 {
@@ -15,7 +16,7 @@ public:
     // void update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, MapSystem &mapSystem, float deltaTime);
 
     //================================== dani ==================================
-    void update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, MapSystem &mapSystem);
+    void update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, MapSystem &mapSystem, GameplaySystem &gameplaySystem);
     void moverEntityPorTeclado(const std::unordered_map<std::string, bool> &inputMap, Entity &player, EntityManager &em);
     void alinearMovimiento(fisicaComponent &fisicas);
     MiVector3 alinearAlTile(const MiVector3 &position, float tileSize);
@@ -28,6 +29,8 @@ public:
     std::vector<MiVector3> getPosicionesCubos(const std::vector<std::vector<int>> &mapMatrix);
     std::vector<MiVector3> getGridCoordinates();
     void mapCollision(EntityManager &em, Entity &player, float dirColisionX, float dirColisionZ);
+
+    void CollisionPersonajePowerUp(EntityManager &em, Entity &e, GameplaySystem &gameplaySystem);
     
     /*********  Calcular colsiones de la explosión  **********/
     std::vector<Entity> calcularExplosion(EntityManager &em, fisicaComponent &bomba, bombaComponent &bombaPOS, const std::vector<std::vector<int>> &mapMatrix);
@@ -36,8 +39,6 @@ public:
     bool calcularExplosionConBomba(int checkX, int checkZ, std::vector<Entity> &bombas, EntityManager &em, float tileSize);
     bool calcularExplosionConPersonajes(int checkX, int checkZ, EntityManager &em, float tileSize);
     /*********************************************************/
-    
-    void moverEntidad(EntityManager &em, Entity &e, float ax, float az);
 };
 
 #endif // FISICASYSTEM_H

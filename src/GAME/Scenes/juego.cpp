@@ -195,7 +195,7 @@ void Juego::bucleJuegoUpdate()
 
         // 2) Actualizar físicas
         float deltaTime = GetFrameTime();
-        physics.update(em, inputMap, mapSystem);
+        physics.update(em, inputMap, mapSystem, gameplay);
 
         // 3) Manejar bombas
         if (inputMap.at("placeBomb"))
