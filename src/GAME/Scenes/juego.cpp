@@ -256,7 +256,7 @@ bool Juego::getTiempo()
     }
     return true;
 }
-
+//EN CONSTRUCCION
 void Juego::comprobarEscena(EntityManager &em, Entity &p)
 {
     int contadorEnemigosVivos = 0;
@@ -264,10 +264,10 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
     auto &pw = em.powerUps.get(p.powerUp_key);
     if (fisica.vida == 0.0f)
     {
-        if (pw.collectedPowerUps.size() > 0)
-        {
-            gameplay.recolocarPowerUps(mapSystem, pw.collectedPowerUps);
-        }
+        // if (pw.collectedPowerUps.size() > 0)
+        // {
+        //     gameplay.recolocarPowerUps(mapSystem, pw.collectedPowerUps);
+        // }
         this->reset();
         this->getESM()->cambiarEstado("Menu");
     }
@@ -287,13 +287,13 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
         {
             contadorEnemigosVivos++;
         }
-        if (fisica.vida == 0.0f)
-        {
-            if (pw.collectedPowerUps.size() > 0)
-            {
-                gameplay.recolocarPowerUps(mapSystem, pw.collectedPowerUps);
-            }
-        }
+        // if (fisica.vida == 0.0f)
+        // {
+        //     if (pw.collectedPowerUps.size() > 0)
+        //     {
+        //         gameplay.recolocarPowerUps(mapSystem, pw.collectedPowerUps);
+        //     }
+        // }
     }
 
     if (contadorEnemigosVivos == 0)

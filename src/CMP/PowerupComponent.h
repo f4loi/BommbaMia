@@ -23,5 +23,5 @@ struct powerUpComponent
 {
     PowerUpType type; // Tipo de power-up
 
-    std::vector<PowerUpType> collectedPowerUps;
+    //std::vector<PowerUpType> collectedPowerUps;
 };
