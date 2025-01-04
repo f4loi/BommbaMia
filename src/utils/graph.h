@@ -140,6 +140,7 @@ class Conexion {
 class Grafo{
     private:
         std::vector<Nodo*> nodos;   //Grafo es un conjunto de nodos conectados entre si
+        std::vector<std::vector<Nodo*>> matrizIdNodos; //Matriz de nodos
 
     public:
         /*
@@ -201,6 +202,19 @@ class Grafo{
             * >OUTPUTS: Puntero al nodo en la posicion especificada. (Nodo*)
         */
         Nodo* getNodoByPos(int getX, int getY) const; //Devuelve puntero a nodo por su posicion en la matriz.
+        /*
+            * Método: getLastNodoId
+            * --------------------
+            * Devuelve el identificador del último nodo creado.
+            * >INPUTS: Ninguno.
+            * >OUTPUTS: Identificador del último nodo creado. (int)
+        */
+        int getLastNodoId() const;
+
+        void instalarNodo(int x, int y);
+
+        void printMatrizNodos() const;
+        void printConexionesNodos() const;
 };
 
 #endif // GRAPH_H

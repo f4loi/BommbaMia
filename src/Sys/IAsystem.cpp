@@ -8,9 +8,11 @@ void IASystem::init(const std::vector<std::vector<int>> mapSystem)
 }
 
 // Agrega un nodo al grafo
-Nodo *IASystem::agregarNodo(int id, int x, int y)
+Nodo *IASystem::agregarNodo(int x, int y)
 {
-    return grafo.crearNodo(id, x, y);
+    auto nodo = grafo.crearNodo(grafo.getLastNodoId() + 1, x, y);
+    grafo.instalarNodo(x,y);
+    return nodo;
 }
 
 // Agrega una conexión entre dos nodos en el grafo

@@ -15,7 +15,7 @@ public:
     void init(const std::vector<std::vector<int>> mapSystem);  // Configura los nodos y conexiones del grafo
 
     // Métodos para manejar el grafo
-    Nodo* agregarNodo(int id, int x, int y);
+    Nodo* agregarNodo(int x, int y);
     void agregarConexion(int idDesde, int idHacia, double coste);
 
     // Métodos de búsqueda
@@ -23,6 +23,8 @@ public:
 
     // Métodos auxiliares
     Nodo* obtenerNodoPorId(int id) const;
+
+    Grafo& getGrafo() { return grafo; }
 };
 
 #endif // IASYSTEM_H

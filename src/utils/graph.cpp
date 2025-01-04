@@ -53,7 +53,7 @@ const std::vector<Conexion*>& Nodo::getConexiones() const {
     return conexiones;
 }
 
-void Nodo::addConexion(Nodo* toNodo, double coste) {
+void Nodo:: addConexion(Nodo* toNodo, double coste) {
 
     auto it = std::find_if(conexiones.begin(), conexiones.end(),
         [toNodo](Conexion* conn) {
@@ -195,26 +195,103 @@ void Grafo::inicializar(const std::vector<std::vector<int>> mapaMatriz) {
         }
     }
     std::cout << "[Conexiones creadas]\n";
+    matrizIdNodos = matrizNodos;
 
-    // (Opcional) Imprimir la matriz de IDs para ver dónde hay -1 (bloque) y un ID (espacio)
+    // // (Opcional) Imprimir la matriz de IDs para ver dónde hay -1 (bloque) y un ID (espacio)
+    printMatrizNodos();
+
+    printConexionesNodos();
+}
+
+int Grafo::getLastNodoId() const {
+    if (nodos.empty()) {
+        return -1;
+    }
+    return nodos.back()->getId();
+}
+
+void Grafo::instalarNodo(int x, int y) {
+    // Buscar el nodo en la posición especificada
+    Nodo* nodo = nullptr;
+    for (auto& n : nodos) {
+        if (n->getPosX() == x && n->getPosY() == y) {
+            nodo = n;
+            break;
+        }
+    }
+
+    // Si el nodo no existe, salir de la función
+    if (nodo == nullptr) {
+        std::cout << "No se encontró un nodo en la posición (" << x << ", " << y << ")." << std::endl;
+        return;
+    }
+
+    // Conectar el nodo con sus nodos adyacentes
+    std::vector<std::pair<int, int>> adyacentes = {
+        {x - 1, y}, // Izquierda
+        {x + 1, y}, // Derecha
+        {x, y - 1}, // Arriba
+        {x, y + 1}  // Abajo
+    };
+
+    for (const auto& pos : adyacentes) {
+        for (auto& n : nodos) {
+            if (n->getPosX() == pos.first && n->getPosY() == pos.second) {
+                nodo->addConexion(n, 1.0); // Conectar con el nodo adyacente
+                n->addConexion(nodo, 1.0); // Conectar el adyacente de vuelta al nodo
+                std::cout << "Conexión bidireccional establecida entre (" << x << ", " << y 
+                          << ") y (" << pos.first << ", " << pos.second << ")." << std::endl;
+            }
+        }
+    }
+
+    // Actualizar la referencia en la matriz (si aplica)
+    matrizIdNodos[x][y] = nodo;
+}
+
+
+void Grafo::printMatrizNodos() const {
     std::cout << "Matriz de Nodos (ID):\n";
+    int filas = matrizIdNodos.size();
+    int cols = matrizIdNodos[0].size();
     for (int i = 0; i < filas; i++) {
         for (int j = 0; j < cols; j++) {
-            if (matrizNodos[i][j] != nullptr) {
-                std::cout << std::setw(3) << matrizNodos[i][j]->getId() << " ";
+            if (matrizIdNodos[i][j] != nullptr) {
+                std::cout << std::setw(3) << matrizIdNodos[i][j]->getId() << " ";
             } else {
                 std::cout << std::setw(3) << -1 << " ";
             }
         }
         std::cout << std::endl;
     }
+}
 
+void Grafo::printConexionesNodos() const {
     std::cout << "Conexiones entre Nodos:\n";
+    int filas = matrizIdNodos.size();
+    int cols = matrizIdNodos[0].size();
+
+    std::cout << "Filas: " << filas << ", Columnas: " << cols << std::endl;
+    std::cout << "Grafo en la segunda impresión: nodos.size() = " << nodos.size() << std::endl;
+    for (size_t i = 0; i < nodos.size(); i++) {
+        std::cout << "nodo[" << i << "] = " << nodos[i] << std::endl;
+    }
+for (int i = 0; i < 13; i++) {
+    for (int j = 0; j < 15; j++) {
+        if (matrizIdNodos[i][j] == nullptr) std::cout << "(N) ";
+        else std::cout << matrizIdNodos[i][j]->getId() << " ";
+    }
+    std::cout << "\n";
+}
+
+
+
+
     for (int i = 0; i < filas; i++) {
         for (int j = 0; j < cols; j++) {
-            if (matrizNodos[i][j] != nullptr) {
-                std::cout << "Nodo " << matrizNodos[i][j]->getId() << " conexiones: ";
-                const auto& conexiones = matrizNodos[i][j]->getConexiones();
+            if (matrizIdNodos[i][j] != nullptr) {
+                std::cout << "Nodo " << matrizIdNodos[i][j]->getId() << " conexiones: ";
+                const auto& conexiones = matrizIdNodos[i][j]->getConexiones();
                 for (const auto& conexion : conexiones) {
                     std::cout << conexion->getTo()->getId() << " (costo: " << conexion->getCoste() << "), ";
                 }
@@ -223,4 +300,3 @@ void Grafo::inicializar(const std::vector<std::vector<int>> mapaMatriz) {
         }
     }
 }
-
