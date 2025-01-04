@@ -1,4 +1,5 @@
 #pragma once
+#include <vector>
 
 /* ------------------ COMPONENTES DE POWER-UPS ------------------
  * Este componente representa un power-up, que son objetos que el jugador
@@ -23,5 +24,5 @@ struct powerUpComponent
 {
     PowerUpType type; // Tipo de power-up
 
-    //std::vector<PowerUpType> collectedPowerUps;
+    std::vector<PowerUpType> collectedPowerUps;
 };
