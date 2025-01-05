@@ -5,6 +5,7 @@
 #include "src/GAME/Scenes/sceneManager.h"
 #include "src/GAME/Scenes/escena.h"
 #include "src/Sys/RenderSystem.h"
+#include "src/utils/Const.h"
 
 /*
     Desde el main unicamente se llamara al Manejador de Escenas para controlar el juego.
@@ -12,7 +13,7 @@
     OUTPUTS -> un int pero ns pa q
     */
 int main() {
-    ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
+    ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
     SceneManager ESM;  //creamos el manegador de escenas
     //creamos las escenas del juego
     Juego juego(motorRaylib);

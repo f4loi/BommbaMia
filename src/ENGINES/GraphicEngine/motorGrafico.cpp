@@ -1,9 +1,11 @@
-#include "motorGrafico.h"
-#include "../../CMP/Entity.h"
-#include "../../AlmondGE/EntityManager.h"
+#include <sstream> // Para std::ostringstream
 #include <vector>
 #include <string>
 #include <iostream>
+#include <iomanip> // Para std::setw
+#include "motorGrafico.h"
+#include "../../CMP/Entity.h"
+#include "../../AlmondGE/EntityManager.h"
 #include "../../utils/miColor.h"
 #include "../../utils/miVector2.h"
 #include "../../utils/Const.h"
@@ -180,7 +182,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
         // float auxz = fisica.tileZ + static_cast<float>(fisica.porcentajez) / 100.0f;
         DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
         DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, colorPersonalizado);
-    } 
+    }
     else if (e.type == EntityType::BOMBA)
     {
         if (!bomb.isExploding)
@@ -194,6 +196,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e)
             DibujarCubo(centro, size, size, size, MY_RED);
             DibujarAlambresCubo(centro, size, size, size, MY_YELLOW);
             // Dibujar cruz de explosión
+            std::cout << "range: " << bomb.expRange << std::endl;
             for (int i = 1; i <= bomb.expRange; ++i)
             {
                 MiVector3 posDerecha = {fisica.x + i * 2.0f, fisica.y, fisica.z};
@@ -262,7 +265,6 @@ void ElMotorRaylib::dibujaMapa(const std::vector<std::vector<int>> &mapMatrix)
       ========================================================
     */
 
-
     for (int i = 0; i < mapMatrix.size(); i++) // Filas
     {
         for (int j = 0; j < mapMatrix[i].size(); j++) // Columnas
@@ -273,7 +275,6 @@ void ElMotorRaylib::dibujaMapa(const std::vector<std::vector<int>> &mapMatrix)
                 DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_BLACK);
                 DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
             }
-           
         }
     }
 }
@@ -298,7 +299,7 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em, const std::vecto
                 // Crea la entidad de bloque destruible
                 Entity &bloque = em.createEntity(EntityType::DESTRUIBLE);
 
-                fisicaComponent fisicaBloque{j*2,0,i*2};
+                fisicaComponent fisicaBloque{j * 2, 0, i * 2};
                 MiColor blockColor = (mapMatrix[i][j] >= 100) ? MY_GOLD : MY_BROWN;
                 renderComponent renderBloque{size, blockColor};
                 powerUpComponent powerBloque{};
@@ -639,93 +640,210 @@ void ElMotorRaylib::dibujarCuadricula(float tileSize, int gridWidth, int gridHei
 
 void ElMotorRaylib::dibujaDebugInfo(EntityManager &em, const std::vector<std::vector<int>> &mapMatrix)
 {
-    if (pintaDebugger == true)
+    if (!pintaDebugger)
+        return;
+
+    // =============================
+    // Configuraciones de Diseño
+    // =============================
+    int screenWidth = GetAnchuraPantalla();
+    int screenHeight = GetAlturaPantalla();
+
+    // --------------------------------------------------------
+    // Panel principal (para la info general y entidades)
+    // --------------------------------------------------------
+    int debugPanelWidth = 450;                               // Aumentado para más espacio
+    int debugPanelPosX = screenWidth - debugPanelWidth - 20; // Dejar un margen a la derecha
+    int debugPanelPosY = 20;
+    int debugPanelPadding = 15; // Márgenes internos más grandes
+
+    // Colores semitransparentes para los paneles
+    Color panelColor = Fade(BLUE, 0.25f);
+    Color subPanelColor = Fade(LIGHTGRAY, 0.25f);
+
+    // Fuentes y espaciados
+    int titleFontSize = 26;     // Más grande
+    int infoFontSize = 22;      // Más grande
+    int lineSpacing = 30;       // Mayor separación vertical
+    int subPanelSpacing = 15;   // Separación vertical entre subpaneles
+    int entityExtraSpacing = 8; // Espacio entre entidades
+
+    // =============================
+    // Calcular altura dinámica
+    // =============================
+    auto entities = em.getEntities();
+
+    // Contar entidades relevantes
+    int entitiesCount = 0;
+    for (const auto &entity : entities)
     {
-        int screenWidth = GetAnchuraPantalla(); // Obtener el ancho de la ventana
-        int posX = screenWidth - 300;           // Posicionar el debug general a la derecha
-        int offsetY = 20;                       // Desplazamiento vertical inicial
-        int lineHeight = 25;                    // Altura entre líneas
-        int fontSize = 20;                      // Tamaño de la fuente
-
-        // Dibujar información general del juego
-        DibujarTextos("=== Debug Info ===", posX, offsetY, fontSize, MY_BLACK);
-        offsetY += lineHeight;
-
-        // Iterar sobre las entidades de tipo PLAYER y BOMBA
-        auto entities = em.getEntities();
-        for (const auto &entity : entities)
+        if (entity.type == EntityType::PLAYER ||
+            entity.type == EntityType::BOMBA ||
+            entity.type == EntityType::NPC)
         {
-            if (entity.type != EntityType::PLAYER && entity.type != EntityType::BOMBA && entity.type != EntityType::NPC)
-            {
-                continue;
-            }
+            entitiesCount++;
+        }
+    }
 
-            auto &fisica = em.fisicas.get(entity.fisica_key);
-            auto &bomb = em.bombs.get(entity.bomb_key);
+    // Estimar altura necesaria según el número de líneas que imprimimos por entidad
+    // Asumimos ~4 líneas por entidad y ~30 píxeles de espacio por línea, más extras.
+    int estimatedEntitiesHeight = entitiesCount * (4 * lineSpacing + entityExtraSpacing);
+    // Espacio mínimo para título, etc.
+    int basePanelHeight = 100;
+    // Suma total
+    int totalDebugPanelHeight = basePanelHeight + estimatedEntitiesHeight;
 
-            std::string entityType;
-            switch (entity.type)
-            {
-            case EntityType::PLAYER:
-                entityType = "Player";
-                break;
-            case EntityType::NPC:
-                entityType = "NPC";
-                break;
-            case EntityType::BOMBA:
-                entityType = "Bomba";
-                break;
-            default:
-                entityType = "Unknown";
-                break;
-            }
+    // Dibujar contenedor principal del Debug (panel ancho)
+    DrawRectangle(
+        debugPanelPosX,
+        debugPanelPosY,
+        debugPanelWidth,
+        totalDebugPanelHeight,
+        panelColor);
 
-            // Mostrar la información de la entidad
-            char info[256];
-            snprintf(info, sizeof(info), "ID: %d | Tipo: %s", entity.id, entityType.c_str());
-            DibujarTextos(info, posX, offsetY, fontSize, MY_DARKGRAY);
-            offsetY += lineHeight;
+    // =============================
+    // Título Principal
+    // =============================
+    int offsetY = debugPanelPosY + debugPanelPadding;
+    int offsetX = debugPanelPosX + debugPanelPadding;
 
-            snprintf(info, sizeof(info), "Fila * Col: (%d, %d)", fisica.tileZ, fisica.tileX);
-            DibujarTextos(info, posX, offsetY, fontSize, MY_DARKGRAY);
-            offsetY += lineHeight;
+    DibujarTextos("=== Debug Info ===", offsetX, offsetY, titleFontSize, MY_DARKBLUE);
+    offsetY += lineSpacing;
 
-            snprintf(info, sizeof(info), "Vida: %.1f | Bombas: %d/%d", fisica.vida, bomb.bombsPlaced, bomb.maxBombs);
-            DibujarTextos(info, posX, offsetY, fontSize, MY_DARKGRAY);
-            offsetY += lineHeight;
+    // =============================
+    // Sección: Información de Entidades
+    // =============================
+    // Subpanel para entidades
+    int subPanelStartY = offsetY;
+    int subPanelHeight = totalDebugPanelHeight - (offsetY - debugPanelPosY) - debugPanelPadding;
+    if (subPanelHeight < 50)
+        subPanelHeight = 50; // altura mínima
 
-            if (entity.type == EntityType::PLAYER)
-            {
-                snprintf(info, sizeof(info), "Rango de explosion: %d", bomb.expRange);
-                DibujarTextos(info, posX, offsetY, fontSize, MY_BLUE);
-                offsetY += lineHeight;
-            }
+    DrawRectangle(
+        offsetX,
+        subPanelStartY,
+        debugPanelWidth - debugPanelPadding * 2,
+        subPanelHeight,
+        subPanelColor);
 
-            if (entity.type == EntityType::BOMBA)
-            {
-                snprintf(info, sizeof(info), "Exploding: %s | Lifetime: %.2f",
-                         bomb.isExploding ? "Yes" : "No",
-                         bomb.lifetime);
-                DibujarTextos(info, posX, offsetY, fontSize, MY_GRAY);
-                offsetY += lineHeight;
-            }
+    // Título de la sección
+    DibujarTextos("=== Entidades ===", offsetX + 5, offsetY + 5, infoFontSize, MY_DARKBLUE);
+    offsetY += (lineSpacing + 5);
+
+    // Mostrar entidades
+    for (const auto &entity : entities)
+    {
+        if (entity.type != EntityType::PLAYER &&
+            entity.type != EntityType::BOMBA &&
+            entity.type != EntityType::NPC)
+        {
+            continue;
         }
 
-        // Dibujar la matriz del mapa en una esquina
-        int matrixFontSize = 15;                                                                 // Tamaño más pequeño para la matriz
-        int matrixStartX = 10;                                                                   // Posición X de inicio
-        int matrixStartY = GetAlturaPantalla() - (mapMatrix.size() * (matrixFontSize + 2)) - 10; // Evita solaparse con HUD
-        DibujarTextos("=== Matriz del Mapa ===", matrixStartX, matrixStartY - 20, matrixFontSize, MY_BLACK);
+        // Obtener componentes
+        auto &fisica = em.fisicas.get(entity.fisica_key);
+        auto &bomb = em.bombs.get(entity.bomb_key);
 
-        // Dibujar cada fila de la matriz
-        for (int i = 0; i < mapMatrix.size(); ++i)
+        // Determinar color y tipo
+        std::string entityType;
+        MiColor textColor = MY_GRAY;
+        switch (entity.type)
         {
-            std::string row = "";
-            for (int j = 0; j < mapMatrix[i].size(); ++j)
-            {
-                row += std::to_string(mapMatrix[i][j]) + " ";
-            }
-            DibujarTextos(row.c_str(), matrixStartX, matrixStartY + i * (matrixFontSize + 2), matrixFontSize, MY_DARKGRAY);
+        case EntityType::PLAYER:
+            entityType = "Player";
+            textColor = MY_BLACK;
+            break;
+        case EntityType::NPC:
+            entityType = "NPC";
+            textColor = MY_DARKBLUE;
+            break;
+        case EntityType::BOMBA:
+            entityType = "Bomba";
+            textColor = MY_RED;
+            break;
+        default:
+            entityType = "Unknown";
+            break;
+        }
+
+        // Info básica de la entidad
+        char info[256];
+        snprintf(info, sizeof(info), "ID: %d | Tipo: %s", entity.id, entityType.c_str());
+        DibujarTextos(info, offsetX + 10, offsetY, infoFontSize, textColor);
+        offsetY += lineSpacing;
+
+        // Posición en matriz
+        snprintf(info, sizeof(info), "Pos: (%d, %d)", fisica.tileZ, fisica.tileX);
+        DibujarTextos(info, offsetX + 35, offsetY, infoFontSize, textColor);
+        offsetY += lineSpacing;
+
+        // Vida y bombas
+        snprintf(info, sizeof(info), "Vida: %.1f | Bombas: %d/%d", fisica.vida, bomb.bombsPlaced, bomb.maxBombs);
+        DibujarTextos(info, offsetX + 35, offsetY, infoFontSize, textColor);
+        offsetY += lineSpacing;
+
+        // Info específica
+        if (entity.type == EntityType::PLAYER)
+        {
+            snprintf(info, sizeof(info), "Rango expl.: %d", bomb.expRange);
+            DibujarTextos(info, offsetX + 35, offsetY, infoFontSize, MY_DARKBROWN);
+            offsetY += lineSpacing;
+        }
+        else if (entity.type == EntityType::BOMBA)
+        {
+            snprintf(info, sizeof(info), "Exploding: %s | Lifetime: %.2f",
+                     bomb.isExploding ? "Yes" : "No",
+                     bomb.lifetime);
+            DibujarTextos(info, offsetX + 35, offsetY, infoFontSize, MY_YELLOW);
+            offsetY += lineSpacing;
+        }
+
+        offsetY += entityExtraSpacing; // Espacio adicional entre entidades
+    }
+
+    // =============================
+    // Configuraciones de Diseño
+    // =============================
+
+    // --------------------------------------------------------
+    // Panel para la Matriz del Mapa
+    // --------------------------------------------------------
+    int matrixPanelWidth = 600;                                  // Ancho del panel
+    int matrixPanelHeight = 500;                                 // Alto del panel
+    int matrixPanelPosX = 20;                                    // Margen izquierdo
+    int matrixPanelPosY = screenHeight - matrixPanelHeight - 20; // Margen inferior
+
+    // Dibujar fondo negro para el panel de la matriz
+    DrawRectangle(matrixPanelPosX, matrixPanelPosY, matrixPanelWidth, matrixPanelHeight, panelColor);
+
+    // Título de la Matriz
+    int matrixTitleFontSize = 24;
+    int matrixTitlePosX = matrixPanelPosX + 170;
+    int matrixTitlePosY = matrixPanelPosY + 10;
+    DibujarTextos("=== Matriz del Mapa ===", matrixTitlePosX, matrixTitlePosY, matrixTitleFontSize, MY_BLACK);
+
+    // Configuración del texto en la matriz
+    int cellFontSize = 20;                                          // Tamaño de letra de cada celda
+    int cellPadding = 10;                                           // Espacio entre las filas y columnas
+    int cellWidth = 30;                                             // Ancho fijo para cada celda (ajustado al formato "[###]")
+    int matrixOffsetX = matrixPanelPosX + 10;                       // Comienzo del contenido dentro del panel
+    int matrixOffsetY = matrixTitlePosY + matrixTitleFontSize + 20; // Debajo del título
+
+    // Comenzar a dibujar filas de la matriz
+    for (int i = 0; i < (int)mapMatrix.size(); ++i)
+    {
+        for (int j = 0; j < (int)mapMatrix[i].size(); ++j)
+        {
+            // Formatear el número en el estilo "[numero]"
+            char cellContent[10];
+            snprintf(cellContent, sizeof(cellContent), "[%d]", mapMatrix[i][j]);
+
+            // Calcular la posición X, Y para cada celda
+            int cellPosX = matrixOffsetX + j * (cellWidth + cellPadding);
+            int cellPosY = matrixOffsetY + i * (cellFontSize + cellPadding);
+
+            // Dibujar el texto de la celda
+            DibujarTextos(cellContent, cellPosX, cellPosY, cellFontSize, MY_BLACK);
         }
     }
 }
