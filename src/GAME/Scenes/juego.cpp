@@ -209,7 +209,7 @@ void Juego::bucleJuegoUpdate()
         enemy.toMove(em, npc);
 
         // 5) Lógica específica del gameplay
-        gameplay.moveOrDie();
+        //gameplay.moveOrDie();
     }
 
     // 6) Actualizar sistema de audio

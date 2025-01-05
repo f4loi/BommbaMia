@@ -9,70 +9,6 @@
 
 
 
-/*
-void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, MapSystem &mapSystem, float deltaTime) {
-    Entity &player = em.getEntityOfType(EntityType::PLAYER);
-
-    procesarInput(em, inputMap, player, mapSystem);
-    moverEntityContinuo(player,em, mapSystem, deltaTime);
-
-    // Actualiza otros movimientos o colisiones
-}
-
-
-
-
-void FisicaSystem::moverEntityContinuo(Entity &entity, EntityManager &em, MapSystem &mapSystem, float deltaTime) {
-    auto &fisica = em.fisicas.get(entity.fisica_key);
-
-    fisica.updateBoundingBox();
-}
-
-void FisicaSystem::procesarInput(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, Entity &player, MapSystem &mapSystem) {
-    auto &fisica = em.fisicas.get(player.fisica_key);
-
-    // Determinar los tiles actuales
-    int nextTileX = fisica.tileX;
-    int nextTileZ = fisica.tileZ;
-
-    // Ajustar porcentajes para movimiento continuo
-    if (inputMap.at("moveRight")) {
-        fisica.porcentajex += 5;
-        if (fisica.porcentajex >= 100) { // Avanza al siguiente tile
-            fisica.porcentajex = 0;
-            fisica.tileX += 1;
-        }
-    } else if (inputMap.at("moveLeft")) {
-        fisica.porcentajex -= 5;
-        if (fisica.porcentajex <= -100) { // Retrocede al tile anterior
-            fisica.porcentajex = 0;
-            fisica.tileX -= 1;
-        }
-    }
-
-    if (inputMap.at("moveDown")) {
-        fisica.porcentajez += 5;
-        if (fisica.porcentajez >= 100) { // Avanza al siguiente tile
-            fisica.porcentajez = 0;
-            fisica.tileZ += 1;
-        }
-    } else if (inputMap.at("moveUp")) {
-        fisica.porcentajez -= 5;
-        if (fisica.porcentajez <= -100) { // Retrocede al tile anterior
-            fisica.porcentajez = 0;
-            fisica.tileZ -= 1;
-        }
-    }
-
-   
-
-}
-*/
-
-
-//===================================================dani===================================================
-//MATRIZ DEL JUEGO
-
 // Actualiza las físicas de las entidades
 void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, MapSystem &mapSystem, GameplaySystem &gameplaySystem){
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
@@ -99,7 +35,7 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
 
     // Actualizar la caja de colisión del jugador
     fisicaPlayer.updateBoundingBox();
-    collisionPersonajeBomba(em, player);
+    collisionPersonajeBomba(em, player, mapSystem);
 }
 
 
@@ -470,33 +406,104 @@ void FisicaSystem::collisionPersonajePowerUp(EntityManager &em, Entity &e, Gamep
 }
 
 
-void FisicaSystem::collisionPersonajeBomba(EntityManager &em, Entity &e){
+void FisicaSystem::collisionPersonajeBomba(EntityManager &em, Entity &e, MapSystem &mapSystem) {
     auto &jugadorFisicas = em.fisicas.get(e.fisica_key);
 
-    for (Entity &entidad:em.getEntities()){
-
-        if(entidad.type == EntityType::BOMBA){
+    for (Entity &entidad : em.getEntities()) {
+        if (entidad.type == EntityType::BOMBA) {
             auto &bombaFisica = em.fisicas.get(entidad.fisica_key);
+
             bombaFisica.updateBoundingBox();
-            //si colisiona un jugador con la bomba
-            if(checkBoxesCollision(bombaFisica.boundingBox, jugadorFisicas.boundingBox)){
-                //y el jugador tiene el power-up de poder empujar bombas
-                if(jugadorFisicas.canPushBombs){
-                    //Compruebo de que lado colisiona
-                    MiVector3 direccionEnLaQueChoca = checkCollisionDirection(bombaFisica.boundingBox, jugadorFisicas.boundingBox);
-                    if(direccionEnLaQueChoca.x == 1.0f){
-                        std::cout << "Abajo" << std::endl;
-                    }else if(direccionEnLaQueChoca.x == -1.0f){
-                        std::cout << "Arriba" << std::endl;
-                    }else if(direccionEnLaQueChoca.z == 1.0f){
-                        std::cout << "Derecha" << std::endl;
-                    }else if(direccionEnLaQueChoca.z == -1.0f){
-                        std::cout << "Izquierda" << std::endl;
-                    }
+
+            // Comprobar si el jugador colisiona con la bomba
+            bool colisiona = checkBoxesCollision(bombaFisica.boundingBox, jugadorFisicas.boundingBox);
+
+            if (!bombaFisica.encimaBomba) {
+                // Activar la bomba solo si el jugador ya no está colisionando
+                if (!colisiona) {
+                    bombaFisica.encimaBomba = true;
                 }
+                continue; // Ignorar colisiones mientras no esté activa
+            }
+
+            // Si el personaje colisona con la boma y tiene el powerUp de empujar bombas
+            if (colisiona && jugadorFisicas.canPushBombs) {
+                // Detectar la dirección de la colisión
+                MiVector3 direccionEnLaQueChoca = checkCollisionDirection(bombaFisica.boundingBox, jugadorFisicas.boundingBox);
+                empujarBomba(em, entidad, direccionEnLaQueChoca, mapSystem);
+                
             }
         }
     }
-
 }
 
+/*
+
+    INPUT: EntityManager, la bomba que es empujada, la dirección en la que le chocan a la bomba
+*/
+void FisicaSystem::empujarBomba(EntityManager &em, Entity &bomba, MiVector3 &direccionEnLaQueChoca, MapSystem &mapSystem) {
+    auto &bombaFisica = em.fisicas.get(bomba.fisica_key);
+
+    // Obtener todos los elementos que podrían colisionar
+    std::vector<MiVector3> posicionesIrrompibles = getPosicionesCubos(mapSystem.getMap());
+    std::vector<Entity> bloquesDestruibles = em.getEntitiesByType(EntityType::DESTRUIBLE);
+    std::vector<Entity> otrasBombas = em.getEntitiesByType(EntityType::BOMBA);
+
+    float tileSize = 2.0f;
+    int maxSteps = 100; // Límite de pasos para evitar bucles infinitos
+    int stepCount = 0;
+
+    while (stepCount < maxSteps) {
+        stepCount++;
+
+        // Calcular la nueva posición tentativa de la bomba
+        int nuevoTileX = (int)(round(bombaFisica.x / tileSize)) + (int)direccionEnLaQueChoca.x;
+        int nuevoTileZ = (int)(round(bombaFisica.z / tileSize)) + (int)direccionEnLaQueChoca.z;
+
+        // Verificar colisión con bloques irrompibles
+        bool colisiona = false;
+        for (const auto &pos : posicionesIrrompibles) {
+            int irrompibleTileX = (int)(round(pos.x / tileSize));
+            int irrompibleTileZ = (int)(round(pos.z / tileSize));
+            if (nuevoTileX == irrompibleTileX && nuevoTileZ == irrompibleTileZ) {
+                colisiona = true;
+                break;
+            }
+        }
+
+        // Verificar colisión con bloques destruibles
+        for (const auto &bloque : bloquesDestruibles) {
+            auto &bloqueFisica = em.fisicas.get(bloque.fisica_key);
+            int bloqueTileX = (int)(round(bloqueFisica.x / tileSize));
+            int bloqueTileZ = (int)(round(bloqueFisica.z / tileSize));
+            if (nuevoTileX == bloqueTileX && nuevoTileZ == bloqueTileZ) {
+                colisiona = true;
+                break;
+            }
+        }
+
+        // Verificar colisión con otras bombas
+        for (const auto &otraBomba : otrasBombas) {
+            if (otraBomba.id == bomba.id) continue; // Ignorar la misma bomba
+            auto &otraBombaFisica = em.fisicas.get(otraBomba.fisica_key);
+            int otraBombaTileX = (int)(round(otraBombaFisica.x / tileSize));
+            int otraBombaTileZ = (int)(round(otraBombaFisica.z / tileSize));
+            if (nuevoTileX == otraBombaTileX && nuevoTileZ == otraBombaTileZ) {
+                colisiona = true;
+                break;
+            }
+        }
+
+        // Detener el movimiento si hay colisión
+        if (colisiona) {
+            break;
+        }
+
+        // Mover la bomba a la nueva posición
+        bombaFisica.x = nuevoTileX * tileSize;
+        bombaFisica.z = nuevoTileZ * tileSize;
+    }
+
+    // Alinear la bomba a la cuadrícula tras el último movimiento
+    alinearMovimiento(bombaFisica);
+}

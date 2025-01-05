@@ -29,6 +29,7 @@ struct fisicaComponent
     int maxBombs{3};
     int porcentajex{0};
     int porcentajez{0};
+    bool encimaBomba{false};
 
     
 

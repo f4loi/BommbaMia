@@ -10,12 +10,7 @@ class GameplaySystem;
 class FisicaSystem
 {
 public:
-    
-    // void moverEntityContinuo(Entity &entity,EntityManager &em, MapSystem &mapSystem, float deltaTime);
-    // void procesarInput(EntityManager &em,const std::unordered_map<std::string, bool> &inputMap, Entity &player, MapSystem &mapSystem);
-    // void update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, MapSystem &mapSystem, float deltaTime);
 
-    //================================== dani ==================================
     void update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, MapSystem &mapSystem, GameplaySystem &gameplaySystem);
     void moverEntityPorTeclado(const std::unordered_map<std::string, bool> &inputMap, Entity &player, EntityManager &em);
     void alinearMovimiento(fisicaComponent &fisicas);
@@ -31,9 +26,10 @@ public:
     void mapCollision(EntityManager &em, Entity &player, float dirColisionX, float dirColisionZ);
 
     void collisionPersonajePowerUp(EntityManager &em, Entity &e, GameplaySystem &gameplaySystem);
-    void collisionPersonajeBomba(EntityManager &em, Entity &e);
 
-    
+    void collisionPersonajeBomba(EntityManager &em, Entity &e, MapSystem &mapSystem);
+    void empujarBomba(EntityManager &em, Entity &bomba, MiVector3 &direccionEnLaQueChoca, MapSystem &mapSystem);
+    bool verificarColisionBomba(Entity &bomba, EntityManager &em, MapSystem &mapSystem);
     /*********  Calcular colsiones de la explosión  **********/
     std::vector<Entity> calcularExplosion(EntityManager &em, fisicaComponent &bomba, bombaComponent &bombaPOS, const std::vector<std::vector<int>> &mapMatrix);
     bool calcularExplosionConIrrompible(int checkX, int checkZ, const std::vector<MiVector3> &posicionesIrrompibles, float tileSize);
