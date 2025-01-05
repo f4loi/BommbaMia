@@ -30,8 +30,8 @@ constexpr float startZ = -1.0f; // Origen en Z (sin desplazamiento en este caso)
 
 
 //================================================================ JUEGO ================================================================
-constexpr int screenW = 1920; // Ancho de la pantalla
-constexpr int screenH = 1080;  // Alto de la pantalla
+constexpr int screenW = 1280; // Ancho de la pantalla
+constexpr int screenH = 720;  // Alto de la pantalla
 
 //================================================================ BombSys ================================================================
 constexpr float sizeBomba = 1.0f;

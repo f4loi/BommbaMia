@@ -30,7 +30,9 @@ public:
     std::vector<MiVector3> getGridCoordinates();
     void mapCollision(EntityManager &em, Entity &player, float dirColisionX, float dirColisionZ);
 
-    void CollisionPersonajePowerUp(EntityManager &em, Entity &e, GameplaySystem &gameplaySystem);
+    void collisionPersonajePowerUp(EntityManager &em, Entity &e, GameplaySystem &gameplaySystem);
+    void collisionPersonajeBomba(EntityManager &em, Entity &e);
+
     
     /*********  Calcular colsiones de la explosión  **********/
     std::vector<Entity> calcularExplosion(EntityManager &em, fisicaComponent &bomba, bombaComponent &bombaPOS, const std::vector<std::vector<int>> &mapMatrix);

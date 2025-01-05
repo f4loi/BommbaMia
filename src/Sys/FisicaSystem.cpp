@@ -93,12 +93,13 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
     // Manejar explosiones y colisiones de bombas
     bombaBloqueRompible(em, mapMatrix, mapSystem);
 
-    CollisionPersonajePowerUp(em, player, gameplaySystem);
-    CollisionPersonajePowerUp(em, npc, gameplaySystem);
+    collisionPersonajePowerUp(em, player, gameplaySystem);
+    collisionPersonajePowerUp(em, npc, gameplaySystem);
 
 
     // Actualizar la caja de colisión del jugador
     fisicaPlayer.updateBoundingBox();
+    collisionPersonajeBomba(em, player);
 }
 
 
@@ -154,10 +155,10 @@ bool FisicaSystem::checkBoxesCollision(BoundingBOX &box1, BoundingBOX &box2){
 }
 
 MiVector3 FisicaSystem::checkCollisionDirection(BoundingBOX &box1, BoundingBOX &box2){
-    float distLeft = std::abs(box1.max.x - box2.min.x);
+    float distLeft  = std::abs(box1.max.x - box2.min.x);
     float distRight = std::abs(box1.min.x - box2.max.x);
     float distFront = std::abs(box1.min.z - box2.max.z);
-    float distBack = std::abs(box1.max.z - box2.min.z);
+    float distBack  = std::abs(box1.max.z - box2.min.z);
 
     float minDist = std::min({distLeft, distRight, distFront, distBack});
     if (minDist == distLeft)
@@ -447,7 +448,7 @@ bool FisicaSystem::calcularExplosionConPersonajes(int checkX, int checkZ, Entity
 }
 /****************************************************************************************************/
 /****************************************************************************************************/
-void FisicaSystem::CollisionPersonajePowerUp(EntityManager &em, Entity &e, GameplaySystem &gameplay){
+void FisicaSystem::collisionPersonajePowerUp(EntityManager &em, Entity &e, GameplaySystem &gameplay){
     auto &jugador = em.fisicas.get(e.fisica_key);
     auto &jugadorPW = em.powerUps.get(e.powerUp_key);
     
@@ -459,11 +460,43 @@ void FisicaSystem::CollisionPersonajePowerUp(EntityManager &em, Entity &e, Gamep
             powerupFisicas.updateBoundingBox();
 
             if(checkBoxesCollision(jugador.boundingBox, powerupFisicas.boundingBox)){
+                //Se le añade el powerUp al jugador, se le aplica y se borra
                 jugadorPW.collectedPowerUps.push_back(powerup.type);
                 gameplay.aplicarPowerUp(e, powerup.type);
                 em.eraseEntity(entidad.id);
             }
         }
     }
+}
+
+
+void FisicaSystem::collisionPersonajeBomba(EntityManager &em, Entity &e){
+    auto &jugadorFisicas = em.fisicas.get(e.fisica_key);
+
+    for (Entity &entidad:em.getEntities()){
+
+        if(entidad.type == EntityType::BOMBA){
+            auto &bombaFisica = em.fisicas.get(entidad.fisica_key);
+            bombaFisica.updateBoundingBox();
+            //si colisiona un jugador con la bomba
+            if(checkBoxesCollision(bombaFisica.boundingBox, jugadorFisicas.boundingBox)){
+                //y el jugador tiene el power-up de poder empujar bombas
+                if(jugadorFisicas.canPushBombs){
+                    //Compruebo de que lado colisiona
+                    MiVector3 direccionEnLaQueChoca = checkCollisionDirection(bombaFisica.boundingBox, jugadorFisicas.boundingBox);
+                    if(direccionEnLaQueChoca.x == 1.0f){
+                        std::cout << "Abajo" << std::endl;
+                    }else if(direccionEnLaQueChoca.x == -1.0f){
+                        std::cout << "Arriba" << std::endl;
+                    }else if(direccionEnLaQueChoca.z == 1.0f){
+                        std::cout << "Derecha" << std::endl;
+                    }else if(direccionEnLaQueChoca.z == -1.0f){
+                        std::cout << "Izquierda" << std::endl;
+                    }
+                }
+            }
+        }
+    }
+
 }
 
