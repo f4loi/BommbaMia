@@ -1,5 +1,6 @@
 #include "IAsystem.h"
 #include <iostream>
+#include "../utils/bt.h"
 
 // Inicializa el grafo con nodos y conexiones
 void IASystem::init(const std::vector<std::vector<int>> mapSystem)
@@ -48,4 +49,32 @@ std::vector<Conexion *> IASystem::encontrarCamino(int idInicio, int idObjetivo, 
 Nodo *IASystem::obtenerNodoPorId(int id) const
 {
     return grafo.getNodoById(id);
+}
+
+void IASystem::crearBT(EntityManager& em, Entity& entidad) {
+
+    auto &iacomponent = em.ia.get(entidad.ia_key);
+
+    iacomponent.root = std::make_shared<Sequence>();
+    iacomponent.selector  = std::make_shared<Selector>();
+    iacomponent.sequence  = std::make_shared<Sequence>();
+    iacomponent.condition = std::make_shared<Condition>("¿Estás a salvo?");
+    iacomponent.act1      = std::make_shared<Act>(ActionType::PonerseACubierto);
+    iacomponent.act2      = std::make_shared<Act>(ActionType::IrAlDestino);
+    iacomponent.act3      = std::make_shared<Act>(ActionType::PonerBomba);
+
+    // Construir el árbol
+    iacomponent.root->children.push_back(iacomponent.selector);
+    iacomponent.root->children.push_back(iacomponent.sequence);
+
+    iacomponent.selector->children.push_back(iacomponent.condition);
+    iacomponent.selector->children.push_back(iacomponent.act1);
+
+    iacomponent.sequence->children.push_back(iacomponent.act2);
+    iacomponent.sequence->children.push_back(iacomponent.act3);
+}
+
+void IASystem::ejecutarBT(EntityManager& em, Entity& entidad) {
+    auto &iacomponent = em.ia.get(entidad.ia_key);
+    iacomponent.root->run();
 }

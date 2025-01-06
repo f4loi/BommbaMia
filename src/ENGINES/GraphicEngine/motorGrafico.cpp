@@ -304,8 +304,9 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em, const std::vecto
                 powerUpComponent powerBloque{};
                 soundComponent soundBloque{};
                 bombaComponent bombaBloque{};
+                iaComponent    bombatieneBT{false};
 
-                em.createEntityComponents(bloque, fisicaBloque, renderBloque, powerBloque, soundBloque, bombaBloque);
+                em.createEntityComponents(bloque, fisicaBloque, renderBloque, powerBloque, soundBloque, bombaBloque, bombatieneBT);
             }
         }
     }

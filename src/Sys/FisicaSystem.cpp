@@ -213,7 +213,8 @@ void FisicaSystem::bombaBloqueRompible(EntityManager &em, const std::vector<std:
                 renderComponent renderPowerUp{1.0f, MiColor{60, 30, 255, 255}};
                 soundComponent soundPowerUp{};
                 bombaComponent bombaPowerUp{};
-                em.createEntityComponents(powerUp, fisicaPowerUp, renderPowerUp, powerUpComp, soundPowerUp, bombaPowerUp);
+                iaComponent    pwuptieneBT{false};
+                em.createEntityComponents(powerUp, fisicaPowerUp, renderPowerUp, powerUpComp, soundPowerUp, bombaPowerUp, pwuptieneBT);
 
                 
             }

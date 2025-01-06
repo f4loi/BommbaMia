@@ -56,8 +56,9 @@ void Juego::iniciarEntidades()
     powerUpComponent powerBloque{};
     soundComponent soundJugador{};
     bombaComponent bombaJugador{};
+    iaComponent    playertieneBT{false};
 
-    em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador);
+    em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador, playertieneBT);
 
     Entity &npc = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaNpc{26.0f, 0, 22.0f};
@@ -66,8 +67,9 @@ void Juego::iniciarEntidades()
     soundComponent soundNpc{};
     powerUpComponent powerBloqueNpc{};
     bombaComponent bombaNpc{};
+    iaComponent    npctieneBT{true};
 
-    em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc);
+    em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT);
 }
 
 void Juego::iniciarMap()
@@ -138,7 +140,20 @@ void Juego::iniciarIA()
 
     // Asignamos el camino a Enemy (sólo una vez)
     enemy.actualizarCamino(npcPath, em);
+
+    for (Entity &entidad : em.getEntities()) {
+        
+        if(entidad.type == EntityType::NPC) {
+            auto &iacomponent = em.ia.get(entidad.ia_key);
+            if( iacomponent.tieneBT == true) {
+                iaSystem.crearBT(em, entidad);
+            }
+        }
+    }
 }
+
+
+
 
 void Juego::iniciarTodo()
 {
@@ -210,6 +225,7 @@ void Juego::bucleJuegoUpdate()
 
         // 5) Lógica específica del gameplay
         //gameplay.moveOrDie();
+        iaSystem.ejecutarBT(em, npc);
     }
 
     // 6) Actualizar sistema de audio

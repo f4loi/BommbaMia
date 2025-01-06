@@ -28,8 +28,9 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em)
             1.0f                         // Volumen predeterminado
         };
         bombaComponent bombaCMP{false, explosionDuration, fisica.range, fisica.maxBombs, bombsPlaced, jugador.id, lifetime, false};
+        iaComponent bombatieneBT{false};
 
-        em.createEntityComponents(bomba, fisicaBomba, renderBomba, powerBloque, soundBomba, bombaCMP);
+        em.createEntityComponents(bomba, fisicaBomba, renderBomba, powerBloque, soundBomba, bombaCMP, bombatieneBT);
 
         bombComp.bombsPlaced++;
     }

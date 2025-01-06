@@ -7,6 +7,7 @@
 #include "PowerupComponent.h"
 #include "SoundComponent.h"
 #include "RenderComponent.h"
+#include "IAcomponent.h"
 
 
 /* ------------------ ENUMERACIÓN: TIPOS DE ENTIDAD ------------------
@@ -53,6 +54,9 @@ struct Entity
     typename Slotmap<soundComponent, 100>::key_type sound_key; // Clave para el componente de power-up, que gestiona ventajas temporales.
 
     typename Slotmap<bombaComponent, 100>::key_type bomb_key; // Clave para el componente de power-up, que gestiona ventajas temporales.
+
+    typename Slotmap<iaComponent, 100>::key_type ia_key; // Clave para el componente de power-up, que gestiona ventajas temporales.
+
 };
 
 

@@ -47,7 +47,7 @@ public:
      *   - powerUp: Componente de power-up (powerUpComponent).
      * OUTPUTS: Ninguno.
      */
-    void createEntityComponents(Entity &entity, const fisicaComponent &fisica, const renderComponent &render, const powerUpComponent &powerUp, const soundComponent &sound, const bombaComponent &bomba);
+    void createEntityComponents(Entity &entity, const fisicaComponent &fisica, const renderComponent &render, const powerUpComponent &powerUp, const soundComponent &sound, const bombaComponent &bomba, const iaComponent&);
     /*
      * Método: drawAll
      * ----------------
@@ -124,6 +124,7 @@ public:
     Slotmap<powerUpComponent, 100> powerUps; // Gestor de componentes de power-ups
     Slotmap<soundComponent, 100> sounds;     // Gestor de componentes de power-ups
     Slotmap<bombaComponent, 100> bombs;     // Gestor de componentes de power-ups
+    Slotmap<iaComponent, 100> ia;          // Gestor de componenetes de IA
 
 private:
     /*

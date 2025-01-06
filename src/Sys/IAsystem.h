@@ -5,6 +5,8 @@
 #include "../utils/astar.h"
 #include <vector>
 #include <unordered_map>
+#include "../AlmondGE/EntityManager.h"
+#include "../CMP/Entity.h"
 
 class IASystem {
 private:
@@ -25,6 +27,10 @@ public:
     Nodo* obtenerNodoPorId(int id) const;
 
     Grafo& getGrafo() { return grafo; }
+
+    void crearBT(EntityManager&, Entity&);
+    void ejecutarBT(EntityManager&, Entity&);
+
 };
 
 #endif // IASYSTEM_H
