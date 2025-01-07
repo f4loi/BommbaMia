@@ -1,5 +1,11 @@
 #pragma once
 
+
+struct ExplosionTrail {
+    float remainingTime;  // Tiempo restante para que el rastro desaparezca
+    int tileX, tileZ;     // Coordenadas de la cuadrícula afectada
+};
+
 struct bombaComponent
 {
     // Propiedades relacionadas con bombas

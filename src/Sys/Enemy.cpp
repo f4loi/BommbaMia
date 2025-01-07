@@ -59,7 +59,6 @@ void Enemy::update(EntityManager &em)
 void Enemy::actualizarCamino(std::vector<Conexion *> &way, EntityManager &em)
 {
     MiVector2 posicionNpc = posNpcByID(em);
-    posicionNpc.y=posicionNpc.y+1;
 
     if (way.empty())
     {

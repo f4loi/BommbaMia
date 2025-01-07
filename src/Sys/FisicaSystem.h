@@ -36,7 +36,11 @@ public:
     bool calcularExplosionConDestruible(int checkX, int checkZ, std::vector<Entity> &bloquesDestruibles, std::vector<Entity> &bloquesAEliminar, EntityManager &em, float tileSize);
     bool calcularExplosionConBomba(int checkX, int checkZ, std::vector<Entity> &bombas, EntityManager &em, float tileSize);
     bool calcularExplosionConPersonajes(int checkX, int checkZ, EntityManager &em, float tileSize);
+    void updateExplosionTrails(float deltaTime);
     /*********************************************************/
+
+private:
+    std::vector<ExplosionTrail> explosionTrails;
 };
 
 #endif // FISICASYSTEM_H
