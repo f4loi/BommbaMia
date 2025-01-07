@@ -8,14 +8,6 @@
 class Enemy
 {
 public:
-    // // Calcula el movimiento hacia un objetivo
-    // static Vector3 calcularMovimientoNPC(const Entity &npc, const Entity &objetivo, EntityManager &em);
-
-    // // Mueve un NPC según una dirección
-    // static void moverNPC(Entity &npc, Vector3 direccion, EntityManager &em);
-
-    // Vector2 getPosTile(const Entity &target) const;
-
     void toMove(EntityManager &em, Entity &npc);
 
     void update(EntityManager &em);
@@ -27,8 +19,7 @@ public:
     void actualizarCamino(std::vector<Conexion*>& camino, EntityManager &em);
 
 
-    // PROVISIONAL
-    void actualizarVelocidadAleatoria();
+    
 
 private:
     EntityManager *em;

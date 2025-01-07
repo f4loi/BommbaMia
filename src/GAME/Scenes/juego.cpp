@@ -111,7 +111,7 @@ void Juego::iniciarMap()
     mapSystem.setTile(13, 10, 9);
 
     // Llama al método para rellenar bloques destruibles, dejando un 75% aproximadamente
-    gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
+    //gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
 }
 
 void Juego::iniciarIA()
@@ -121,7 +121,7 @@ void Juego::iniciarIA()
     iaSystem.init(mapSystem.getMap());
 
     // Calcula una sola vez la ruta A* (ejemplo: de nodo ID=112 a ID=0)
-    npcPath = iaSystem.encontrarCamino(0, 1, heuristic);
+    npcPath = iaSystem.encontrarCamino(37, 36, heuristic);
 
     if (npcPath.empty())
     {
@@ -170,7 +170,7 @@ void Juego::iniciarTodo()
     audioSystem.loadBank("../assets/music/prueba/Build/Desktop/Gameplay.strings.bank");
     audioSystem.loadBank("../assets/music/prueba/Build/Desktop/Gameplay.bank");
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
-    motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
+    //motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
 
     mapSystem.printMap();
 }
@@ -219,13 +219,17 @@ void Juego::bucleJuegoUpdate()
         }
         bombSystem.updateBombs(em, audioSystem, deltaTime);
 
-        // 4) Lógica del NPC (puedes usar un sistema similar al movimiento continuo)
+        // 4) Movimiento del NPC
         Entity &npc = em.getEntityOfType(EntityType::NPC);
+
+        // Actualiza el camino del NPC y ajusta su velocidad
+        enemy.actualizarCamino(npcPath, em);
+
+        // Mueve al NPC en la dirección calculada
         enemy.toMove(em, npc);
 
-        // 5) Lógica específica del gameplay
-        //gameplay.moveOrDie();
-        iaSystem.ejecutarBT(em, npc);
+        // 5) Ejecuta el árbol de comportamiento (si lo tienes configurado)
+        //iaSystem.ejecutarBT(em, npc);
     }
 
     // 6) Actualizar sistema de audio
@@ -234,6 +238,7 @@ void Juego::bucleJuegoUpdate()
     // 7) Comprobar condiciones del juego
     comprobarEscena(em, player);
 }
+
 
 void Juego::bucleJuegoRender()
 {
