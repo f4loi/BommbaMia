@@ -233,11 +233,11 @@ void Juego::bucleJuegoUpdate()
 
         // Mueve al NPC en la dirección calculada
         enemy.toMove(em, npc);
-
         // 5) Ejecuta el árbol de comportamiento (si lo tienes configurado)
         //iaSystem.ejecutarBT(em, npc);
+       // gameplay.moveOrDie();
     }
-
+    
     // 6) Actualizar sistema de audio
     audioSystem.update();
 

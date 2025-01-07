@@ -27,8 +27,6 @@ struct fisicaComponent
     float vida{200};                  // Vida de la entidad (puede decrecer con daño o tiempo)
     int range{3};                     // Rango de explosión de las bombas colocadas por la entidad
     int maxBombs{3};
-    int porcentajex{0};
-    int porcentajez{0};
     bool encimaBomba{false};
 
     
