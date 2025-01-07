@@ -1,5 +1,5 @@
 #include "FmodSoundEngine.h"
-#include <nlohmann/json.hpp>
+#include "../../utils/json.hpp"
 #include <fstream>
 
 FmodSoundEngine::FmodSoundEngine(EntityManager &entityManager)

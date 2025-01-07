@@ -32,14 +32,8 @@ include_directories(
     "${CMAKE_SOURCE_DIR}/fmod/api/studio/inc"  # Cabeceras de FMOD studio
 )
 
-# Añade el subdirectorio de la biblioteca nlohmann/json
-add_subdirectory(external/json)
-
-# Crea el ejecutable principal
+# Añade el archivo main.cpp explícitamente al ejecutable
 add_executable(${PROJECT_NAME} ${CMAKE_SOURCE_DIR}/main.cpp ${SOURCES})
-
-# Enlaza la biblioteca nlohmann/json al ejecutable
-target_link_libraries(${PROJECT_NAME} PRIVATE nlohmann_json::nlohmann_json)
 
 # Configuración de FMOD
 set(FMOD_CORE_LIB "${CMAKE_SOURCE_DIR}/fmod/api/core/lib/x86_64")    # Ruta a las bibliotecas core
@@ -47,11 +41,11 @@ set(FMOD_STUDIO_LIB "${CMAKE_SOURCE_DIR}/fmod/api/studio/lib/x86_64") # Ruta a l
 
 # Agregar bibliotecas de FMOD
 target_link_directories(${PROJECT_NAME} PRIVATE ${FMOD_CORE_LIB} ${FMOD_STUDIO_LIB})
-target_link_libraries(${PROJECT_NAME} PRIVATE fmod fmodstudio)
+target_link_libraries(${PROJECT_NAME} fmod fmodstudio)
 
 # Si usas Raylib, agrega el paquete y sus enlaces
 find_package(raylib REQUIRED)
-target_link_libraries(${PROJECT_NAME} PRIVATE raylib)
+target_link_libraries(${PROJECT_NAME} raylib)
 
 # Copiar bibliotecas compartidas (.so) a la carpeta de salida tras compilar
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
