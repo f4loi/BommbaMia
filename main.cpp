@@ -16,7 +16,12 @@ int main() {
     ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
     SceneManager ESM;  //creamos el manegador de escenas
     //creamos las escenas del juego
-    Juego juego(motorRaylib);
+     // Crear EntityManager
+    EntityManager entityManager;
+
+    // Crear un unique_ptr de FmodSoundEngine que implementa AlmondSE
+    std::unique_ptr<AlmondSE> fmodEngine = std::make_unique<FmodSoundEngine>(entityManager);
+    Juego juego(motorRaylib, std::move(fmodEngine));
     Menu menu;
     Intro intro;
     //inicializa las escenas

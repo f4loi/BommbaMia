@@ -36,7 +36,7 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em)
 }
 
 
-void BombSystem::updateBombs(EntityManager &em, FmodSoundEngine &soundEngine, float deltaTime)
+void BombSystem::updateBombs(EntityManager &em, AlmondSE *soundEngine, float deltaTime)
 {
     std::vector<int> bombsToRemove;
     auto bombs = em.getEntitiesByType(EntityType::BOMBA);
@@ -56,7 +56,7 @@ void BombSystem::updateBombs(EntityManager &em, FmodSoundEngine &soundEngine, fl
                 bombComp.isExploding = true;
 
                 // Reproducir sonido de explosión
-                soundEngine.playSound(em, b);
+                soundEngine->playSound(em, b);
 
                 bombComp.lifetime = bombComp.explosionDuration;
             }
@@ -74,7 +74,6 @@ void BombSystem::updateBombs(EntityManager &em, FmodSoundEngine &soundEngine, fl
 
     removeBombs(em, bombsToRemove);
 }
-
 
 void BombSystem::removeBombs(EntityManager &em, const std::vector<int> &ids)
 {

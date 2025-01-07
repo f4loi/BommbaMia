@@ -13,6 +13,7 @@
 #include "../../Sys/MapSystem.h"
 #include "../../Sys/Enemy.h"
 #include <vector>
+#include <memory> // Para std::unique_ptr
 
 class Juego : public Escena
 {
@@ -22,7 +23,7 @@ private:
     GameplaySystem gameplay;
     RenderSystem renderSys;
     EntityManager em;
-    FmodSoundEngine soundEngine; // Cambiado de AudioSystem a FmodSoundEngine
+    std::unique_ptr<AlmondSE> soundEngine; // Usar un puntero único para AlmondSE 
     FisicaSystem physics;
     IASystem iaSystem;
     InputSystem inputSystem;
@@ -44,7 +45,7 @@ private:
     void manejarInput();
 
 public:
-    Juego(ElMotorRaylib &motorRaylib);
+    Juego(ElMotorRaylib &motorRaylib, std::unique_ptr<AlmondSE> soundEngine);
     ~Juego();
 
     void init();

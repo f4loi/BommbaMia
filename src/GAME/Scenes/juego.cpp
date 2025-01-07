@@ -18,11 +18,11 @@ SimpleHeuristic heuristic;
 
 /* ===================== CONSTRUCTOR Y DESTRUCTOR ===================== */
 
-Juego::Juego(ElMotorRaylib &motorRaylib)
+Juego::Juego(ElMotorRaylib &motorRaylib, std::unique_ptr<AlmondSE> soundEngine)
     : motorRaylib(motorRaylib),
       renderSys(motorRaylib, em),
       jugando(true),
-      soundEngine(em), // Inicializar el sistema de sonido con EntityManager
+      soundEngine(std::move(soundEngine)), // Inicializar el sistema de sonido con EntityManager
       physics(),
       iaSystem(),
       bombSystem(),
@@ -42,7 +42,7 @@ Juego::~Juego()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     motorRaylib.closeMotor();
-    soundEngine.shutdown(); // Cambiado de audioSystem a soundEngine
+    soundEngine->shutdown(); // Cambiado de audioSystem a soundEngine
 }
 
 /* ===================== MÉTODOS DE INICIALIZACIÓN ===================== */
@@ -75,6 +75,7 @@ void Juego::iniciarEntidades()
 
     em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT);
     auto &fisica = em.fisicas.get(npc.fisica_key);
+
 }
 
 void Juego::iniciarMap()
@@ -174,7 +175,7 @@ void Juego::iniciarTodo()
     iniciarIA();
     motorRaylib.iniciarMotor();
 
-    soundEngine.init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
+    soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     // motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
@@ -226,7 +227,7 @@ void Juego::bucleJuegoUpdate()
         {
             bombSystem.crearBomba(player, em);
         }
-        bombSystem.updateBombs(em, soundEngine, deltaTime);
+        bombSystem.updateBombs(em, soundEngine.get(), deltaTime);
 
         // 4) Movimiento del NPC
         Entity &npc = em.getEntityOfType(EntityType::NPC);
@@ -242,7 +243,7 @@ void Juego::bucleJuegoUpdate()
     }
 
     // 6) Actualizar sistema de audio
-    soundEngine.update();
+    soundEngine->update();
 
     // 7) Comprobar condiciones del juego
     comprobarEscena(em, player);
