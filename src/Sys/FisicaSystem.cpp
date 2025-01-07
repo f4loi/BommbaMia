@@ -21,11 +21,11 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
 
     // Actualizar físicas del NPC
     Entity &npc = em.getEntityOfType(EntityType::NPC);
-
+    const auto &fisica = em.fisicas.get(npc.fisica_key);
     // Comprobar colisiones del player con los bloques
     entidadBloqueCollision(em, player, mapMatrix);
     entidadBloqueCollision(em, npc, mapMatrix);
-
+    auto &fisica2 = em.fisicas.get(npc.fisica_key);
     // Manejar explosiones y colisiones de bombas
     bombaBloqueRompible(em, mapMatrix, mapSystem);
 
@@ -133,6 +133,8 @@ std::vector<MiVector3> FisicaSystem::getPosicionesCubos(const std::vector<std::v
 
 
 void FisicaSystem::entidadBloqueCollision(EntityManager &em, Entity &e, const std::vector<std::vector<int>> &mapMatrix){
+    auto &npc = em.getEntityOfType(EntityType::NPC);
+    auto &fisica = em.fisicas.get(npc.fisica_key);
     irrompibleCollision(em, e, mapMatrix);
     destruibleCollision(em, e);
 }
@@ -243,8 +245,8 @@ std::vector<MiVector3> FisicaSystem::getGridCoordinates(){
     int gridWidth = 13;
     int gridHeight = 11;
 
-    float startX = -1.0f;
-    float startZ = -1.0f;
+    float startX = 1.0f;
+    float startZ = 1.0f;
 
     std::vector<MiVector3> gridCoordinates;
 
@@ -276,9 +278,9 @@ void FisicaSystem::mapCollision(EntityManager &em, Entity &player, float dirColi
         }
     }
 
-    if (dirColisionX != 0.0f){
-        fisicas.x = closestCell.x;
-    }
+    // if (dirColisionX != 0.0f){
+    //     fisicas.x = closestCell.x;
+    // }
     if (dirColisionZ != 0.0f){
         fisicas.z = closestCell.z;
     }

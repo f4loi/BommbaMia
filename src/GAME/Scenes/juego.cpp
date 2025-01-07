@@ -70,6 +70,7 @@ void Juego::iniciarEntidades()
     iaComponent    npctieneBT{true};
 
     em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT);
+    auto &fisica = em.fisicas.get(npc.fisica_key);
 }
 
 void Juego::iniciarMap()
@@ -137,6 +138,9 @@ void Juego::iniciarIA()
                       << " (Cost: " << connection->getCoste() << ")" << std::endl;
         }
     }
+
+    auto npc = em.getEntityOfType(EntityType::NPC);
+    auto &fisica = em.fisicas.get(npc.fisica_key);
 
     // Asignamos el camino a Enemy (sólo una vez)
     // enemy.actualizarCamino(npcPath, em);
@@ -221,7 +225,7 @@ void Juego::bucleJuegoUpdate()
 
         // 4) Movimiento del NPC
         Entity &npc = em.getEntityOfType(EntityType::NPC);
-
+        auto &fisica = em.fisicas.get(npc.fisica_key);
         // Actualiza el camino del NPC y ajusta su velocidad
         enemy.actualizarCamino(npcPath, em);
 

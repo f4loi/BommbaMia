@@ -14,7 +14,7 @@ public:
 
     MiVector2 posNpcByID(EntityManager &em);
 
-    MiVector3 ControlDeAcceleraccion2(fisicaComponent &fisica);
+    //MiVector3 ControlDeAcceleraccion2(fisicaComponent &fisica);
 
     void actualizarCamino(std::vector<Conexion*>& camino, EntityManager &em);
 
@@ -22,7 +22,6 @@ public:
     
 
 private:
-    EntityManager *em;
 
     MiVector2 velocidad = {0.0f, 0.0f};
     MiVector2 lastVelocidad = {0.0f, 0.0f};

@@ -3,20 +3,20 @@
 #include <iostream>
 
 // Controla las aceleraciones y velocidades
-MiVector3 Enemy::ControlDeAcceleraccion2(fisicaComponent &fisica)
-{
-    // Actualizar velocidades con las aceleraciones
-    fisica.vx = std::clamp(fisica.vx + fisica.ax, -fisica.maxSpeed, fisica.maxSpeed);
-    fisica.vz = std::clamp(fisica.vz + fisica.az, -fisica.maxSpeed, fisica.maxSpeed);
+// MiVector3 Enemy::ControlDeAcceleraccion2(fisicaComponent &fisica)
+// {
+//     // Actualizar velocidades con las aceleraciones
+//     fisica.vx = std::clamp(fisica.vx + fisica.ax, -fisica.maxSpeed, fisica.maxSpeed);
+//     fisica.vz = std::clamp(fisica.vz + fisica.az, -fisica.maxSpeed, fisica.maxSpeed);
 
-    // Aplicar desaceleración si no hay entrada en los ejes
-    if (fisica.ax == 0.0f)
-        fisica.vx = 0.0f;
-    if (fisica.az == 0.0f)
-        fisica.vz = 0.0f;
+//     // Aplicar desaceleración si no hay entrada en los ejes
+//     if (fisica.ax == 0.0f)
+//         fisica.vx = 0.0f;
+//     if (fisica.az == 0.0f)
+//         fisica.vz = 0.0f;
 
-    return {fisica.vx, 0.0f, fisica.vz};
-}
+//     return {fisica.vx, 0.0f, fisica.vz};
+// }
 
 // Obtiene la posición del NPC en coordenadas de tile
 MiVector2 Enemy::posNpcByID(EntityManager &em)
@@ -48,11 +48,11 @@ void Enemy::update(EntityManager &em)
     auto &fisica = em.fisicas.get(npc.fisica_key);
 
     // Usamos ControlDeAcceleraccion2 para actualizar velocidades
-    MiVector3 velocity = ControlDeAcceleraccion2(fisica);
+    //MiVector3 velocity = ControlDeAcceleraccion2(fisica);
 
     // Actualizamos la posición del NPC
-    fisica.x += velocity.x;
-    fisica.z += velocity.z;
+    fisica.x += velocidad.x;
+    fisica.z += velocidad.y;
 }
 
 // Actualiza el camino y calcula la velocidad hacia el próximo nodo
