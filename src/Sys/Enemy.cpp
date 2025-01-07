@@ -109,7 +109,7 @@ void Enemy::actualizarCamino(std::vector<Conexion *> &way, EntityManager &em)
     velocidad = direccion;
 
     // Depuración
-    std::cout << "Posición NPC: (" << posicionNpc.x << ", " << posicionNpc.y << ")\n";
-    std::cout << "Nodo Siguiente: (" << nodoSiguiente.x << ", " << nodoSiguiente.y << ")\n";
-    std::cout << "Velocidad: (" << velocidad.x << ", " << velocidad.y << ")\n";
+    // std::cout << "Posición NPC: (" << posicionNpc.x << ", " << posicionNpc.y << ")\n";
+    // std::cout << "Nodo Siguiente: (" << nodoSiguiente.x << ", " << nodoSiguiente.y << ")\n";
+    // std::cout << "Velocidad: (" << velocidad.x << ", " << velocidad.y << ")\n";
 }

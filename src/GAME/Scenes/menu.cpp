@@ -1,57 +1,98 @@
 #include "menu.h"
 #include <print>
+#include "../AlmondGE/EntityManager.h"
 
-Menu::Menu() {
+Menu::Menu(std::shared_ptr<AlmondSE> soundEngine)
+    : soundEngine(std::move(soundEngine)) {}
 
+Menu::~Menu()
+{
 }
 
-Menu::~Menu() {
-
-}
-
-void Menu::iniciarMenu() {
+void Menu::iniciarMenu()
+{
     OpcionSeleccionada = 0;
     UltimaOpcion = 1;
     OpcionEnter = 3;
-} 
 
-void Menu::bucleMenuUpdate() {
-    if (IsKeyPressed(KEY_DOWN)) {
-        if(OpcionSeleccionada == UltimaOpcion){
-            OpcionSeleccionada = 0;
-        }else{
-            OpcionSeleccionada = OpcionSeleccionada + 1;
-        }
-        
-    }
+    Entity &clickMenu = em.createEntity(EntityType::SOUND);
+    clickMenuEntity = &clickMenu; // Guarda la referencia a la entidad
 
-    if (IsKeyPressed(KEY_UP)) {
-          if(OpcionSeleccionada == 0){
-            OpcionSeleccionada = UltimaOpcion;
-        }else{
-            OpcionSeleccionada = OpcionSeleccionada - 1;
-        }
-    }
+    fisicaComponent fisicaClickMenu{};
+    MiColor colorPersonalizado2(0, 0, 0, 0);
+    renderComponent renderClickMenu{0, colorPersonalizado2};
+    soundComponent soundClickMenu{
+        "event:/Intro/menu1", // Ruta del evento
+        false,                // Reproducir inmediatamente
+        false,                // En bucle
+        false,                // Está reproduciendo
+        1.0f                  // Volumen predeterminado
+    };
+    powerUpComponent powerBloqueClickMenu{};
+    bombaComponent bombaClickMenu{};
+    iaComponent clickMenutieneBT{false};
 
-    if (IsKeyPressed(KEY_ENTER)) {
-          if(OpcionSeleccionada == 0){
-            //ParaReiniciarJuego->init();//hay que arreglarlo y hacerlo que limpie todo lo anterior y vuelva a crearlo desde el inicio-----------------------
-            OpcionEnter = 0;
-            this->getESM()->cambiarEstado("Juego");
-            
-        }else if(OpcionSeleccionada == 1){
-             ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");//coge la instancia unica del motor
-             motorRaylib.closeMotor();
-        }
-    }
+    em.createEntityComponents(clickMenu, fisicaClickMenu, renderClickMenu, powerBloqueClickMenu, soundClickMenu, bombaClickMenu, clickMenutieneBT);
 }
 
-void Menu::bucleMenuRender() {
-    ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");//coge la instancia unica del motor
-        // Comienza una nueva escena para renderizar
-        motorRaylib.empezarEscena();
+void Menu::bucleMenuUpdate()
+{
+    if (IsKeyPressed(KEY_DOWN))
+    {   
+        auto &soundComp = em.sounds.get(clickMenuEntity->sound_key); // Obtén el componente de sonido
+        soundComp.isPlaying = false; // Reinicia el estado de reproducción
+        soundEngine->playSound(em, *clickMenuEntity); // Usa la entidad guardada
+        if (OpcionSeleccionada == UltimaOpcion)
+        {
+            OpcionSeleccionada = 0;
+        }
+        else
+        {
+            OpcionSeleccionada++;
+        }
+    }
 
-        motorRaylib.menuRender(OpcionSeleccionada);
-        // Finaliza la escena
-        motorRaylib.acabarEscena();
+    if (IsKeyPressed(KEY_UP))
+    {   
+        auto &soundComp = em.sounds.get(clickMenuEntity->sound_key); // Obtén el componente de sonido
+        soundComp.isPlaying = false; // Reinicia el estado de reproducción
+        soundEngine->playSound(em, *clickMenuEntity); // Usa la entidad guardada
+        if (OpcionSeleccionada == 0)
+        {
+            OpcionSeleccionada = UltimaOpcion;
+        }
+        else
+        {
+            OpcionSeleccionada--;
+        }
+    }
+
+    if (IsKeyPressed(KEY_ENTER))
+    {
+        if (OpcionSeleccionada == 0)
+        {
+            OpcionEnter = 0;
+            em.eraseEntity(clickMenuEntity->getId()); // Borra la entidad al cambiar de escena
+            this->getESM()->cambiarEstado("Juego");
+        }
+        else if (OpcionSeleccionada == 1)
+        {
+            ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
+            motorRaylib.closeMotor();
+        }
+    }
+
+    soundEngine->update();
+}
+
+void Menu::bucleMenuRender()
+{
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia"); // coge la instancia unica del motor
+    // Comienza una nueva escena para renderizar
+    motorRaylib.empezarEscena();
+
+    motorRaylib.menuRender(OpcionSeleccionada);
+
+    // Finaliza la escena
+    motorRaylib.acabarEscena();
 }

@@ -17,12 +17,11 @@ public:
 SimpleHeuristic heuristic;
 
 /* ===================== CONSTRUCTOR Y DESTRUCTOR ===================== */
-
-Juego::Juego(ElMotorRaylib &motorRaylib, std::unique_ptr<AlmondSE> soundEngine)
+Juego::Juego(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine)
     : motorRaylib(motorRaylib),
+      soundEngine(std::move(soundEngine)), // Asignar el shared_ptr
       renderSys(motorRaylib, em),
       jugando(true),
-      soundEngine(std::move(soundEngine)), // Inicializar el sistema de sonido con EntityManager
       physics(),
       iaSystem(),
       bombSystem(),
@@ -38,13 +37,11 @@ Juego::Juego(ElMotorRaylib &motorRaylib, std::unique_ptr<AlmondSE> soundEngine)
 {
 }
 
-Juego::~Juego()
-{
+Juego::~Juego() {
+    soundEngine->shutdown();
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     motorRaylib.closeMotor();
-    soundEngine->shutdown(); // Cambiado de audioSystem a soundEngine
 }
-
 /* ===================== MÉTODOS DE INICIALIZACIÓN ===================== */
 
 void Juego::iniciarEntidades()
@@ -75,6 +72,23 @@ void Juego::iniciarEntidades()
 
     em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT);
     auto &fisica = em.fisicas.get(npc.fisica_key);
+
+    Entity &musicaPartida = em.createEntity(EntityType::SOUND);
+    fisicaComponent fisicaMusica{};
+    MiColor colorPersonalizado3(0, 0, 0, 0);
+    renderComponent renderMusica{0, colorPersonalizado3};
+    soundComponent soundMusica{
+        "event:/Gameplay/cancion", // Ruta del evento
+        false,                    // Reproducir inmediatamente
+        false,                    // En bucle
+        false,                    // Está reproduciendo
+        1.0f                     // Volumen predeterminado
+    };
+    powerUpComponent powerBloqueMusica{};
+    bombaComponent bombaMusica{};
+    iaComponent musicatieneBT{false};
+
+    em.createEntityComponents(musicaPartida, fisicaMusica, renderMusica, powerBloqueMusica, soundMusica, bombaMusica, musicatieneBT);
 
 }
 
@@ -214,6 +228,8 @@ void Juego::bucleJuegoUpdate()
 
     if (!segundosIniciales)
     {
+        Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
+        soundEngine->playSound(em, musicaPartida);
         // 1) Actualizar input del jugador
         inputSystem.actualizarInputMap();
         const auto &inputMap = inputSystem.getInputMap();

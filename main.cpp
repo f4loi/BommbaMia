@@ -20,9 +20,9 @@ int main() {
     EntityManager entityManager;
 
     // Crear un unique_ptr de FmodSoundEngine que implementa AlmondSE
-    std::unique_ptr<AlmondSE> fmodEngine = std::make_unique<FmodSoundEngine>(entityManager);
-    Juego juego(motorRaylib, std::move(fmodEngine));
-    Menu menu;
+    std::shared_ptr<AlmondSE> fmodEngine = std::make_shared<FmodSoundEngine>(entityManager);
+    Juego juego(motorRaylib, fmodEngine);
+    Menu menu(fmodEngine);
     Intro intro;
     //inicializa las escenas
     juego.init();

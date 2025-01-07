@@ -1,56 +1,42 @@
 #ifndef MENU_H
 #define MENU_H
-#include "escena.h"  
-#include "sceneManager.h" 
-#include <iostream>
+#include "escena.h"
+#include "sceneManager.h"
 #include "../../ENGINES/GraphicEngine/motorGrafico.h" // Motor gráfico
-
+#include "../../ENGINES/AlmondSE/AlmondSE.h"          // Interfaz AlmondSE
 
 class Menu : public Escena
 {
 public:
-    Menu();  // Constructor para inicializar el estado del juego
-    ~Menu(); // Destructor para limpiar los recursos
+    Menu(std::shared_ptr<AlmondSE> soundEngine);
+    ~Menu();
 
-/*
-        Método: iniciarMenu
-        -------------
-        INICIALIZA LAS VARIABLES DEL MENU
-    */
-    void iniciarMenu(); // Método para iniciar el juego
-    /*
-        Método: bucleMenuUpdate
-        -------------
-        COntiene todas las funciones que actualizan el menu
-    */
-    void bucleMenuUpdate(); // Método para actualizar la escena
-    /*
-        Método: bucleMenuRender
-        -------------
-        COntiene todas las funciones de render del menu
-    */
-    void bucleMenuRender(); // Método para renderizar la escena
-
+    void iniciarMenu();     // Inicializa las variables del menú
+    void bucleMenuUpdate(); // Actualiza el menú
+    void bucleMenuRender(); // Renderiza el menú
 
     int OpcionSeleccionada;
     int OpcionEnter;
     int UltimaOpcion;
 
-/*CLASES VIRTUALES DE LA CLASE ESCENA SOBREESCRITAS*/
-    void init() override {
+    // Métodos virtuales de Escena sobrescritos
+    void init() override
+    {
         iniciarMenu();
     };
-    void update() override {
+    void update() override
+    {
         bucleMenuUpdate();
     };
-    void render() override {
+    void render() override
+    {
         bucleMenuRender();
     };
-    
-
 
 private:
-                
+    std::shared_ptr<AlmondSE> soundEngine;
+    EntityManager em;
+    Entity *clickMenuEntity; // Puntero a la entidad de sonido del menú
 };
 
 #endif // MENU_H

@@ -69,7 +69,7 @@ void GameplaySystem::moveOrDie()
                {
         auto &fisica = em.fisicas.get(entidad.fisica_key);
 
-        if (fisica.x  == fisica.prev_tileX && fisica.z) {
+        if (fisica.x  == fisica.prev_tileX && fisica.z == fisica.prev_tileZ) {
             if (fisica.vida > 0.0f) {
                 fisica.vida -= 1.0f;
             }

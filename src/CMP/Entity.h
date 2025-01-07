@@ -22,7 +22,8 @@ enum class EntityType
     NPC,          // Entidad controlada por IA (enemigos o aliados)
     BOMBA,        // Bomba colocada por un jugador o NPC
     POWERUP,      // Objeto recolectable que otorga beneficios
-    DESTRUIBLE    // Objeto que puede ser destruido, como bloques o muros
+    DESTRUIBLE,    // Objeto que puede ser destruido, como bloques o muros
+    SOUND
 };
 
 /* ------------------ ESTRUCTURA: ENTITY ------------------
