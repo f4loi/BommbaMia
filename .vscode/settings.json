@@ -83,6 +83,8 @@
         "cfenv": "cpp",
         "typeindex": "cpp",
         "ranges": "cpp",
-        "valarray": "cpp"
+        "valarray": "cpp",
+        "csignal": "cpp",
+        "regex": "cpp"
     }
 }

@@ -45,19 +45,22 @@ Juego::~Juego()
     soundEngine.shutdown(); // Cambiado de audioSystem a soundEngine
 }
 
-
 /* ===================== MÉTODOS DE INICIALIZACIÓN ===================== */
 
 void Juego::iniciarEntidades()
 {
     Entity &player = em.createEntity(EntityType::PLAYER);
-    fisicaComponent fisicaJugador{2.0f, 0, 2.0f, };
+    fisicaComponent fisicaJugador{
+        2.0f,
+        0,
+        2.0f,
+    };
     MiColor colorPersonalizado(0, 121, 241, 255);
     renderComponent renderJugador{size, colorPersonalizado};
     powerUpComponent powerBloque{};
     soundComponent soundJugador{};
     bombaComponent bombaJugador{};
-    iaComponent    playertieneBT{false};
+    iaComponent playertieneBT{false};
 
     em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador, playertieneBT);
 
@@ -68,7 +71,7 @@ void Juego::iniciarEntidades()
     soundComponent soundNpc{};
     powerUpComponent powerBloqueNpc{};
     bombaComponent bombaNpc{};
-    iaComponent    npctieneBT{true};
+    iaComponent npctieneBT{true};
 
     em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT);
     auto &fisica = em.fisicas.get(npc.fisica_key);
@@ -113,7 +116,7 @@ void Juego::iniciarMap()
     mapSystem.setTile(13, 10, 9);
 
     // Llama al método para rellenar bloques destruibles, dejando un 75% aproximadamente
-    //gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
+    // gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
 }
 
 void Juego::iniciarIA()
@@ -146,19 +149,19 @@ void Juego::iniciarIA()
     // Asignamos el camino a Enemy (sólo una vez)
     // enemy.actualizarCamino(npcPath, em);
 
-    for (Entity &entidad : em.getEntities()) {
-        
-        if(entidad.type == EntityType::NPC) {
+    for (Entity &entidad : em.getEntities())
+    {
+
+        if (entidad.type == EntityType::NPC)
+        {
             auto &iacomponent = em.ia.get(entidad.ia_key);
-            if( iacomponent.tieneBT == true) {
+            if (iacomponent.tieneBT == true)
+            {
                 iaSystem.crearBT(em, entidad);
             }
         }
     }
 }
-
-
-
 
 void Juego::iniciarTodo()
 {
@@ -174,7 +177,7 @@ void Juego::iniciarTodo()
     soundEngine.init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
-    //motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
+    // motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
 
     mapSystem.printMap();
 }
@@ -223,7 +226,7 @@ void Juego::bucleJuegoUpdate()
         {
             bombSystem.crearBomba(player, em);
         }
-       bombSystem.updateBombs(em, soundEngine, deltaTime);
+        bombSystem.updateBombs(em, soundEngine, deltaTime);
 
         // 4) Movimiento del NPC
         Entity &npc = em.getEntityOfType(EntityType::NPC);
@@ -234,17 +237,16 @@ void Juego::bucleJuegoUpdate()
         // Mueve al NPC en la dirección calculada
         enemy.toMove(em, npc);
         // 5) Ejecuta el árbol de comportamiento (si lo tienes configurado)
-        //iaSystem.ejecutarBT(em, npc);
-       // gameplay.moveOrDie();
+        // iaSystem.ejecutarBT(em, npc);
+        gameplay.moveOrDie();
     }
-    
+
     // 6) Actualizar sistema de audio
     soundEngine.update();
 
     // 7) Comprobar condiciones del juego
     comprobarEscena(em, player);
 }
-
 
 void Juego::bucleJuegoRender()
 {
@@ -283,20 +285,38 @@ bool Juego::getTiempo()
     }
     return true;
 }
-//EN CONSTRUCCION
+// EN CONSTRUCCION
 void Juego::comprobarEscena(EntityManager &em, Entity &p)
 {
     int contadorEnemigosVivos = 0;
     auto &fisica = em.fisicas.get(p.fisica_key);
     auto &pw = em.powerUps.get(p.powerUp_key);
-    if (fisica.vida == 0.0f)
+    if (fisica.vida <= 0.0f) // Si el jugador está muerto
     {
-        if (pw.collectedPowerUps.size() > 0)
+        // Eliminar bombas asociadas al jugador
+        auto bombs = em.getEntitiesByType(EntityType::BOMBA);
+        std::vector<int> bombsToRemove;
+        for (auto &bomb : bombs)
         {
-            gameplay.recolocarPowerUps(mapSystem, pw.collectedPowerUps);
+            auto &bombData = em.bombs.get(bomb.bomb_key);
+            if (bombData.ownerId == p.id) // Bombas asociadas al jugador
+            {
+                bombsToRemove.push_back(bomb.id);
+            }
         }
-        this->reset();
-        this->getESM()->cambiarEstado("Menu");
+
+        // Remover las bombas antes de eliminar al jugador
+        for (int id : bombsToRemove)
+        {
+            em.eraseEntity(id);
+        }
+
+        // Eliminar al jugador
+        em.eraseEntity(p.id);
+
+        reset();
+        getESM()->cambiarEstado("Menu");
+        return;
     }
 
     if (getTiempo() == false)

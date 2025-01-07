@@ -106,6 +106,10 @@ void EntityManager::eraseEntity(int entityId)
         {
             bombs.erase(it->bomb_key);
         }
+        if(ia.is_valid(it->ia_key))
+        {
+            ia.erase(it->ia_key);
+        }
 
         // Borrar la entidad del vector
         entities_.erase(it);
