@@ -89,13 +89,21 @@ void Enemy::actualizarCamino(std::vector<Conexion *> &way, EntityManager &em)
     // Limitamos el movimiento a los ejes cardinales
     if (direccion.x != 0)
     {
-        direccion.x = (direccion.x > 0) ? 1 : -1; // Derecha o izquierda
-        direccion.y = 0;                          // Eliminar movimiento en Y si hay en X
+        if (direccion.x > 0)
+            direccion.x = 1;
+        else
+            direccion.x = -1;
+
+        direccion.y = 0; // Forzar movimiento solo en X
     }
     else if (direccion.y != 0)
     {
-        direccion.y = (direccion.y > 0) ? 1 : -1; // Arriba o abajo
-        direccion.x = 0;                          // Eliminar movimiento en X si hay en Y
+        if (direccion.y > 0)
+            direccion.y = 1;
+        else
+            direccion.y = -1;
+
+        direccion.x = 0; // Forzar movimiento solo en Y
     }
 
     velocidad = direccion;
