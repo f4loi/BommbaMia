@@ -1,0 +1,8 @@
+{
+    "banks": [
+        "assets/music/prueba/Build/Desktop/Gameplay.strings.bank",
+        "assets/music/prueba/Build/Desktop/Gameplay.bank"
+    ],
+    "logging": true,
+    "globalVolume": 1.0
+}

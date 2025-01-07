@@ -2,7 +2,7 @@
 #define BOMBSYSTEM_H
 
 #include "../AlmondGE/EntityManager.h"
-#include "../ENGINES/musicEngine/audioManager.h"
+#include "../ENGINES/AlmondSE/FmodSoundEngine.h"
 
 class BombSystem {
 public:
@@ -10,11 +10,10 @@ public:
     void crearBomba(const Entity &jugador, EntityManager &em);
 
     // Actualización general de bombas: reduce lifetime, explota, etc.
-    void updateBombs(EntityManager &em, AudioSystem &audioSystem, float deltaTime);
+    void updateBombs(EntityManager &em, FmodSoundEngine &soundEngine, float deltaTime);
 
     // Eliminación de bombas explotadas
     void removeBombs(EntityManager &em, const std::vector<int> &ids);
-
 };
 
 #endif

@@ -1,13 +1,13 @@
 #ifndef JUEGO_H
 #define JUEGO_H
 
-#include "../../Sys/GameplaySystem.h" // Mecánicas de juego
-#include "../../Sys/RenderSystem.h"   // Motor gráfico
-#include "../../Sys/IAsystem.h"       // Sistema de IA
-#include "../../Sys/FisicaSystem.h"   // Sistema de físicas
+#include "../../Sys/GameplaySystem.h"
+#include "../../Sys/RenderSystem.h"
+#include "../../Sys/IAsystem.h"
+#include "../../Sys/FisicaSystem.h"
 #include "../../Sys/BombSystem.h"
 #include "../../Sys/InputSystem.h"
-#include "../../ENGINES/musicEngine/audioManager.h"
+#include "../../ENGINES/AlmondSE/FmodSoundEngine.h"
 #include "../../GAME/Scenes/escena.h"
 #include "../../GAME/Scenes/sceneManager.h"
 #include "../../Sys/MapSystem.h"
@@ -22,7 +22,7 @@ private:
     GameplaySystem gameplay;
     RenderSystem renderSys;
     EntityManager em;
-    AudioSystem audioSystem;
+    FmodSoundEngine soundEngine; // Cambiado de AudioSystem a FmodSoundEngine
     FisicaSystem physics;
     IASystem iaSystem;
     InputSystem inputSystem;
@@ -41,7 +41,7 @@ private:
     int contadorCuadrosSegundosIniciales = 0;
     const int cuadrosSegundosIniciales = 180;
 
-    void manejarInput(); // Manejar las entradas del jugador
+    void manejarInput();
 
 public:
     Juego(ElMotorRaylib &motorRaylib);

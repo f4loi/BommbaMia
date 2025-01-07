@@ -1,5 +1,4 @@
 #include "BombSystem.h"
-#include "raylib.h"
 #include <cmath>
 #include <iostream>
 #include "../utils/miColor.h"
@@ -16,7 +15,7 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em)
         float bombaX = round(fisica.x / tileSize) * tileSize;
         float bombaZ = round(fisica.z / tileSize) * tileSize;
 
-        fisicaComponent fisicaBomba{bombaX,TileY, bombaZ};
+        fisicaComponent fisicaBomba{bombaX, TileY, bombaZ};
         MiColor colorPersonalizado(230, 41, 55, 255);
         renderComponent renderBomba{sizeBomba, colorPersonalizado};
         powerUpComponent powerBloque{};
@@ -27,7 +26,7 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em)
             false,                       // No está reproduciendo todavía
             1.0f                         // Volumen predeterminado
         };
-        bombaComponent bombaCMP{false, explosionDuration, bombComp.expRange, fisica.maxBombs, bombsPlaced, jugador.id, lifetime, false};
+        bombaComponent bombaCMP{false, explosionDuration, fisica.range, fisica.maxBombs, bombsPlaced, jugador.id, lifetime, false};
         iaComponent bombatieneBT{false};
 
         em.createEntityComponents(bomba, fisicaBomba, renderBomba, powerBloque, soundBomba, bombaCMP, bombatieneBT);
@@ -36,7 +35,8 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em)
     }
 }
 
-void BombSystem::updateBombs(EntityManager &em, AudioSystem &audioSystem, float deltaTime)
+
+void BombSystem::updateBombs(EntityManager &em, FmodSoundEngine &soundEngine, float deltaTime)
 {
     std::vector<int> bombsToRemove;
     auto bombs = em.getEntitiesByType(EntityType::BOMBA);
@@ -44,7 +44,7 @@ void BombSystem::updateBombs(EntityManager &em, AudioSystem &audioSystem, float 
     for (auto &b : bombs)
     {
         auto &fisica = em.fisicas.get(b.fisica_key);
-        auto &sound = em.sounds.get(b.sound_key);
+        auto &soundComp = em.sounds.get(b.sound_key);
         auto &bombComp = em.bombs.get(b.bomb_key);
 
         // Lógica de lifetime
@@ -54,7 +54,10 @@ void BombSystem::updateBombs(EntityManager &em, AudioSystem &audioSystem, float 
             if (bombComp.lifetime <= 0.0f)
             {
                 bombComp.isExploding = true;
-                audioSystem.playEvent(sound.eventPath);
+
+                // Reproducir sonido de explosión
+                soundEngine.playSound(em, b);
+
                 bombComp.lifetime = bombComp.explosionDuration;
             }
         }
@@ -71,6 +74,7 @@ void BombSystem::updateBombs(EntityManager &em, AudioSystem &audioSystem, float 
 
     removeBombs(em, bombsToRemove);
 }
+
 
 void BombSystem::removeBombs(EntityManager &em, const std::vector<int> &ids)
 {
