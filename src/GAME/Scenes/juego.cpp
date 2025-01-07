@@ -121,7 +121,7 @@ void Juego::iniciarIA()
     iaSystem.init(mapSystem.getMap());
 
     // Calcula una sola vez la ruta A* (ejemplo: de nodo ID=112 a ID=0)
-    npcPath = iaSystem.encontrarCamino(37, 36, heuristic);
+    npcPath = iaSystem.encontrarCamino(112, 0, heuristic);
 
     if (npcPath.empty())
     {
@@ -139,7 +139,7 @@ void Juego::iniciarIA()
     }
 
     // Asignamos el camino a Enemy (sólo una vez)
-    enemy.actualizarCamino(npcPath, em);
+    // enemy.actualizarCamino(npcPath, em);
 
     for (Entity &entidad : em.getEntities()) {
         

@@ -198,7 +198,7 @@ void Grafo::inicializar(const std::vector<std::vector<int>> mapaMatriz) {
     matrizIdNodos = matrizNodos;
 
     // // (Opcional) Imprimir la matriz de IDs para ver dónde hay -1 (bloque) y un ID (espacio)
-    // printMatrizNodos();
+    printMatrizNodos();
 
     // printConexionesNodos();
 }

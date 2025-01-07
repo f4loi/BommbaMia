@@ -25,7 +25,7 @@ MiVector2 Enemy::posNpcByID(EntityManager &em)
 
     const auto &fisica = em.fisicas.get(npc.fisica_key);
 
-    MiVector2 tilePos = em.getTilePosition({fisica.x, fisica.y, fisica.z});
+    MiVector2 tilePos = em.getTilePosition({fisica.z, fisica.y, fisica.x});
     return tilePos;
 }
 
@@ -34,8 +34,8 @@ void Enemy::toMove(EntityManager &em, Entity &npc)
 {
     auto &fisica = em.fisicas.get(npc.fisica_key);
 
-    fisica.ax = velocidad.x;
-    fisica.az = velocidad.y;
+    fisica.ax = velocidad.y;
+    fisica.az = velocidad.x;
 }
 
 // Actualiza la posición del NPC basándose en las velocidades
@@ -59,6 +59,7 @@ void Enemy::update(EntityManager &em)
 void Enemy::actualizarCamino(std::vector<Conexion *> &way, EntityManager &em)
 {
     MiVector2 posicionNpc = posNpcByID(em);
+    posicionNpc.y=posicionNpc.y+1;
 
     if (way.empty())
     {
@@ -78,13 +79,13 @@ void Enemy::actualizarCamino(std::vector<Conexion *> &way, EntityManager &em)
         way.erase(way.begin()); // Eliminamos el nodo visitado
         if (!way.empty())
         {
-            nodoSiguiente = {static_cast<float>(way.at(0)->getTo()->getPosX()),
-                             static_cast<float>(way.at(0)->getTo()->getPosY())};
+            nodoSiguiente = {static_cast<float>(way.at(0)->getFrom()->getPosX()),
+                             static_cast<float>(way.at(0)->getFrom()->getPosY())};
         }
     }
 
     // Calculamos la dirección del movimiento hacia el nodo siguiente
-    MiVector2 direccion = {nodoSiguiente.x - posicionNpc.x, nodoSiguiente.y - posicionNpc.y};
+    MiVector2 direccion = {nodoSiguiente.x - (posicionNpc.x), nodoSiguiente.y - (posicionNpc.y)};
 
     // Limitamos el movimiento a los ejes cardinales
     if (direccion.x != 0)
@@ -110,6 +111,6 @@ void Enemy::actualizarCamino(std::vector<Conexion *> &way, EntityManager &em)
 
     // Depuración
     std::cout << "Posición NPC: (" << posicionNpc.x << ", " << posicionNpc.y << ")\n";
-    std::cout << "Nodo Siguiente: (" << nodoSiguiente.y << ", " << nodoSiguiente.x << ")\n";
+    std::cout << "Nodo Siguiente: (" << nodoSiguiente.x << ", " << nodoSiguiente.y << ")\n";
     std::cout << "Velocidad: (" << velocidad.x << ", " << velocidad.y << ")\n";
 }
