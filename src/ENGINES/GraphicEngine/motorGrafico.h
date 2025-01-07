@@ -79,7 +79,7 @@ public:
             - em: EntityManager que gestiona las entidades.
             - e: Referencia constante a la entidad a renderizar.
     */
-    void dibujaEntidad(EntityManager &em, Entity const &e);
+    void dibujaEntidad(EntityManager &em, Entity const &e, const std::vector<std::vector<int>> &mapMatrix);
 
     /*
         Método: dibujaMapa
@@ -249,6 +249,13 @@ public:
     */
     void ActivaPintadoDebbuger();
 
+    /*
+        Métodos para reiniciar matriz de dibujado
+        -------------------
+        Reinicia la variable primeraVez a true para que se reinicie la matriz de dibujado
+    */
+    void ReiniciaMAtrizDibujado();
+
 private:
     /*
         Constructor: ElMotorRaylib
@@ -286,6 +293,8 @@ private:
     bool cargado = false;
     //para pintar o no el debugger
     bool pintaDebugger;
+    bool primeraVez = true;
+    std::vector<std::vector<int>> preExplosionMatrix;
 };
 
 #endif // MOTORRAYLIB_H

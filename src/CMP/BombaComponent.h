@@ -11,5 +11,6 @@ struct bombaComponent
     int ownerId{-1};                 // Identificador de la entidad que colocó la bomba
     float lifetime{3.0f};           // Tiempo de vida restante de la bomba
     bool explosionPropagated{false}; // Indica si la explosión ya se propagó
+    int ContadorSegundos{0};
 };
 

@@ -7,7 +7,7 @@ RenderSystem::RenderSystem(ElMotorRaylib &motor, EntityManager &em) : motor_(mot
 
 void RenderSystem::renderizarEntidad(EntityManager &em, const Entity &e)
 {
-    motor_.dibujaEntidad(em, e);
+   // motor_.dibujaEntidad(em, e);
 }
 
 void RenderSystem::renderizarIndestructibles()
