@@ -31,10 +31,10 @@ void IASystem::agregarConexion(int idDesde, int idHacia, double coste)
 }
 
 // Encuentra un camino utilizando el algoritmo A*
-std::vector<Conexion *> IASystem::encontrarCamino(int idInicio, int idObjetivo, const Heuristics &heuristica)
+std::vector<Conexion *> IASystem::encontrarCamino(int posX1, int posY1, int posX2, int posY2, const Heuristics &heuristica)
 {
-    Nodo *inicio = grafo.getNodoById(idInicio);
-    Nodo *objetivo = grafo.getNodoById(idObjetivo);
+    Nodo *inicio = grafo.getNodoByPos(posX1, posY1);
+    Nodo *objetivo = grafo.getNodoByPos(posX2, posY2);
 
     if (!inicio || !objetivo)
     {

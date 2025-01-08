@@ -21,7 +21,7 @@ public:
     void agregarConexion(int idDesde, int idHacia, double coste);
 
     // Métodos de búsqueda
-    std::vector<Conexion*> encontrarCamino(int idInicio, int idObjetivo, const Heuristics& heuristica);
+    std::vector<Conexion*> encontrarCamino(int posX1, int posY1, int posX2, int posY2, const Heuristics& heuristica);
 
     // Métodos auxiliares
     Nodo* obtenerNodoPorId(int id) const;

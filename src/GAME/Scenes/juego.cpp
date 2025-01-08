@@ -214,14 +214,11 @@ void Juego::bucleJuegoUpdate()
     // Obtenemos la entidad del jugador
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
 
-        if (npcPath.empty())
-    {
-        std::cout << "No se encontró un camino (112 -> 0)." << std::endl;
-        npcPath = iaSystem.encontrarCamino(37, 0, heuristic);
-    }
-    else
-    {
-        std::cout << "Camino encontrado (112 -> 0): " << std::endl;
+    if (npcPath.empty()){
+        std::cout << "No se encontró un camino." << std::endl;
+        npcPath = iaSystem.encontrarCamino(11,13, 1,1, heuristic);
+    }else{
+        std::cout << "Camino encontrado: " << std::endl;
         for (auto connection : npcPath)
         {
             std::cout << connection->getFrom()->getId() << " -> "
