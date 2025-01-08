@@ -392,7 +392,7 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em, const std::vecto
                 // Crea la entidad de bloque destruible
                 Entity &bloque = em.createEntity(EntityType::DESTRUIBLE);
 
-                fisicaComponent fisicaBloque{j * 2, 0, i * 2};
+                fisicaComponent fisicaBloque{static_cast<float>(j * 2), 0, static_cast<float>(i * 2)};
                 MiColor blockColor = (mapMatrix[i][j] >= 100) ? MY_GOLD : MY_BROWN;
                 renderComponent renderBloque{size, blockColor};
                 powerUpComponent powerBloque{};
