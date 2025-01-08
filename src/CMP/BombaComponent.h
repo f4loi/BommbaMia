@@ -1,7 +1,7 @@
 #pragma once
 
 
-struct ExplosionTrail {
+struct ExplosionRastro {
     float remainingTime;  // Tiempo restante para que el rastro desaparezca
     int tileX, tileZ;     // Coordenadas de la cuadrícula afectada
 };
