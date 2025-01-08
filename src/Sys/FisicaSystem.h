@@ -3,6 +3,7 @@
 
 #include "../AlmondGE/EntityManager.h"
 #include "../utils/miVector3.h"
+#include "IAsystem.h"
 
 class MapSystem;
 class GameplaySystem;
@@ -39,8 +40,12 @@ public:
     void updateExplosionTrails(float deltaTime);
     /*********************************************************/
 
+    void saveIaSystem(IASystem& iaSystem);
+
 private:
     std::vector<ExplosionTrail> explosionTrails;
+    IASystem iaSystem;
+
 };
 
 #endif // FISICASYSTEM_H

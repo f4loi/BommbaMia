@@ -251,6 +251,8 @@ void FisicaSystem::bombaBloqueRompible(EntityManager &em, const std::vector<std:
 
         // Eliminar el bloque de la entidad manager
         em.eraseEntity(bloque.id);
+        iaSystem.agregarNodo(tileZ, tileX);
+        
     }
 }
 
@@ -532,4 +534,9 @@ void FisicaSystem::empujarBomba(EntityManager &em, Entity &bomba, MiVector3 &dir
 
     // Alinear la bomba a la cuadrícula tras el último movimiento
     alinearMovimiento(bombaFisica);
+}
+
+
+void FisicaSystem::saveIaSystem(IASystem& iaSystem) {
+    this->iaSystem = iaSystem;
 }

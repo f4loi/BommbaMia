@@ -14,7 +14,7 @@ public:
 
     MiVector2 posNpcByID(EntityManager &em);
 
-    //MiVector3 ControlDeAcceleraccion2(fisicaComponent &fisica);
+    MiVector3 ControlDeAcceleraccion2(fisicaComponent &fisica);
 
     void actualizarCamino(std::vector<Conexion*>& camino, EntityManager &em);
 

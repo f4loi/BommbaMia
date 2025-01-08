@@ -247,6 +247,8 @@ void Grafo::instalarNodo(int x, int y) {
 
     // Actualizar la referencia en la matriz (si aplica)
     matrizIdNodos[x][y] = nodo;
+
+    printMatrizNodos();
 }
 
 

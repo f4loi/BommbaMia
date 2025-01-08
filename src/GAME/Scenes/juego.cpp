@@ -131,7 +131,7 @@ void Juego::iniciarMap()
     mapSystem.setTile(13, 10, 9);
 
     // Llama al método para rellenar bloques destruibles, dejando un 75% aproximadamente
-    // gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
+    gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
 }
 
 void Juego::iniciarIA()
@@ -139,24 +139,12 @@ void Juego::iniciarIA()
     // Inicializa IA (esto crea el grafo)
 
     iaSystem.init(mapSystem.getMap());
+    physics.saveIaSystem(iaSystem);
 
     // Calcula una sola vez la ruta A* (ejemplo: de nodo ID=112 a ID=0)
-    npcPath = iaSystem.encontrarCamino(112, 0, heuristic);
+    
 
-    if (npcPath.empty())
-    {
-        std::cout << "No se encontró un camino (112 -> 0)." << std::endl;
-    }
-    else
-    {
-        std::cout << "Camino encontrado (112 -> 0): " << std::endl;
-        for (auto connection : npcPath)
-        {
-            std::cout << connection->getFrom()->getId() << " -> "
-                      << connection->getTo()->getId()
-                      << " (Cost: " << connection->getCoste() << ")" << std::endl;
-        }
-    }
+
 
     auto npc = em.getEntityOfType(EntityType::NPC);
     auto &fisica = em.fisicas.get(npc.fisica_key);
@@ -192,7 +180,7 @@ void Juego::iniciarTodo()
     soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
-    // motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
+    motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
 
     mapSystem.printMap();
 }
@@ -226,6 +214,22 @@ void Juego::bucleJuegoUpdate()
     // Obtenemos la entidad del jugador
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
 
+        if (npcPath.empty())
+    {
+        std::cout << "No se encontró un camino (112 -> 0)." << std::endl;
+        npcPath = iaSystem.encontrarCamino(37, 0, heuristic);
+    }
+    else
+    {
+        std::cout << "Camino encontrado (112 -> 0): " << std::endl;
+        for (auto connection : npcPath)
+        {
+            std::cout << connection->getFrom()->getId() << " -> "
+                      << connection->getTo()->getId()
+                      << " (Cost: " << connection->getCoste() << ")" << std::endl;
+        }
+    }
+
     if (!segundosIniciales)
     {
         Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
@@ -253,6 +257,7 @@ void Juego::bucleJuegoUpdate()
 
         // Mueve al NPC en la dirección calculada
         enemy.toMove(em, npc);
+        enemy.update(em);
         // 5) Ejecuta el árbol de comportamiento (si lo tienes configurado)
         // iaSystem.ejecutarBT(em, npc);
         gameplay.moveOrDie();
