@@ -131,7 +131,7 @@ void Juego::iniciarMap()
     mapSystem.setTile(13, 10, 9);
 
     // Llama al método para rellenar bloques destruibles, dejando un 75% aproximadamente
-    gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
+    //gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
 }
 
 void Juego::iniciarIA()
@@ -177,10 +177,10 @@ void Juego::iniciarTodo()
     iniciarIA();
     motorRaylib.iniciarMotor();
 
-    soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
+    soundEngine->init("utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
-    motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
+    //motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
 
     mapSystem.printMap();
 }
@@ -256,7 +256,7 @@ void Juego::bucleJuegoUpdate()
         enemy.toMove(em, npc);
         enemy.update(em);
         // 5) Ejecuta el árbol de comportamiento (si lo tienes configurado)
-        // iaSystem.ejecutarBT(em, npc);
+        iaSystem.ejecutarBT(em, npc, mapSystem.getMap());
         gameplay.moveOrDie();
     }
 

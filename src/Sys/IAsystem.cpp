@@ -58,7 +58,7 @@ void IASystem::crearBT(EntityManager& em, Entity& entidad) {
     iacomponent.root = std::make_shared<Sequence>();
     iacomponent.selector  = std::make_shared<Selector>();
     iacomponent.sequence  = std::make_shared<Sequence>();
-    iacomponent.condition = std::make_shared<Condition>("¿Estás a salvo?");
+    iacomponent.condition = std::make_shared<Condition>(ConditionType::EstoyASalvo);
     iacomponent.act1      = std::make_shared<Act>(ActionType::PonerseACubierto);
     iacomponent.act2      = std::make_shared<Act>(ActionType::IrAlDestino);
     iacomponent.act3      = std::make_shared<Act>(ActionType::PonerBomba);
@@ -74,7 +74,7 @@ void IASystem::crearBT(EntityManager& em, Entity& entidad) {
     iacomponent.sequence->children.push_back(iacomponent.act3);
 }
 
-void IASystem::ejecutarBT(EntityManager& em, Entity& entidad) {
+void IASystem::ejecutarBT(EntityManager& em, Entity& entidad, std::vector<std::vector<int>> mapa) {
     auto &iacomponent = em.ia.get(entidad.ia_key);
-    iacomponent.root->run();
+    iacomponent.root->run(mapa, em, entidad);
 }

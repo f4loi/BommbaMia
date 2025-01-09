@@ -1,10 +1,13 @@
 #include "bt.h"
+#include "../Sys/MapSystem.h"
+#include "../AlmondGE/EntityManager.h"
+#include "../CMP/Entity.h"
 
 // Implementación de Sequence
-bool Sequence::run() {
+bool Sequence::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e) {
     std::cout << "EJECUTO NODO SECUENCIA\n";
     for (const auto& child : children) {
-        if (!child->run()) {
+        if (!child->run(mapa, em, e)) {
             return false; // Fracaso si uno de los hijos falla
         }
     }
@@ -12,10 +15,10 @@ bool Sequence::run() {
 }
 
 // Implementación de Selector
-bool Selector::run() {
+bool Selector::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e) {
     std::cout << "EJECUTO NODO SELECTOR\n";
     for (const auto& child : children) {
-        if (child->run()) {
+        if (child->run(mapa, em, e)) {
             return true; // Éxito si uno de los hijos tiene éxito
         }
     }
@@ -23,19 +26,39 @@ bool Selector::run() {
 }
 
 // Implementación de Condition
-Condition::Condition(const std::string& desc) : description(desc) {}
+Condition::Condition(ConditionType ctype) : conditionType(ctype) {}
 
-bool Condition::run() {
-    std::cout << "CONDICION: " << description << "\n";
-    bool result = false; // Resultado ficticio
-    std::cout << "Resultado de la condición: " << (result ? "Sí" : "No") << "\n";
-    return result;
+bool Condition::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e) {
+    bool r = true;
+    std::cout<<"Ejecuto condicion\n";
+    auto &fisicamia = em.fisicas.get(e.fisica_key);
+    int miposx = fisicamia.tileX;
+    int miposz = fisicamia.tileZ;
+
+    for(Entity e : em.getEntities()) {
+        if(e.type == EntityType::BOMBA) {
+            auto &bombapos = em.fisicas.get(e.fisica_key);
+
+            //SI LA BOMBA ESTA EN LA MISMA FILA QUE EL NPC
+            if(bombapos.tileX == miposx) {
+                std::cout<<"TENGO UNA BOMBA O ARRIBA O ABAJO\n";
+                r = false;
+            }
+            if(bombapos.tileZ == miposz){
+                std::cout<<"TENGO UNA BOMBA O A LA IZQUIERDA O A LA DCHA\n";
+                r = false;
+            }
+        }
+    }
+    std::cout<<"El estado de la condicion es: "<<r<<"\n";
+
+    return r;
 }
 
 // Implementación de Act
 Act::Act(ActionType type) : actionType(type) {}
 
-bool Act::run() {
+bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e) {
     // Manejo de acciones con un switch
     switch (actionType) {
         case ActionType::PonerseACubierto:
