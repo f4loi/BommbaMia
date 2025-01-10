@@ -3,11 +3,11 @@
 Intro::Intro() : alpha(0.0f), fadingIn(true) {}
 
 Intro::~Intro() {
-    UnloadTexture(logoTexture);
+
 }
 
 void Intro::iniciarIntro() {
-    logoTexture = LoadTexture("assets/almondLogo.png"); 
+
 } 
 
 void Intro::bucleIntroUpdate() {
@@ -33,7 +33,7 @@ void Intro::bucleIntroRender() {
         // Comienza una nueva escena para renderizar
         motorRaylib.empezarEscena();
 
-        motorRaylib.introRender(alpha,logoTexture); 
+        motorRaylib.introRender(alpha); 
         // Finaliza la escena
         motorRaylib.acabarEscena();
 }

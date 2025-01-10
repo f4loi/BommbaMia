@@ -50,7 +50,6 @@ public:
 private:
  float alpha = 0.0f; // Para controlar la opacidad de las transiciones
     bool fadingIn = true;
-    Texture2D logoTexture;
                 
 };
 

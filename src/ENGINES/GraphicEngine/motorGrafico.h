@@ -220,9 +220,8 @@ public:
         Renderiza la intro del juego
         INPUTS:
             - el canal alpha para la transparencia del color
-            - la textura del logo
     */
-    void introRender(float ,const Texture2D& ); 
+    void introRender(float); 
 
     /*
         Método: dibujaTiempoInicial
@@ -290,6 +289,7 @@ private:
     Texture2D tres;
     Texture2D dos;
     Texture2D uno;
+    Texture2D logoTexture;
     bool cargado = false;
     //para pintar o no el debugger
     bool pintaDebugger;

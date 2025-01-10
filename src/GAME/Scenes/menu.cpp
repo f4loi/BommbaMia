@@ -100,6 +100,7 @@ void Menu::bucleMenuUpdate()
         }
         else if (OpcionSeleccionada == 1)
         {
+            soundEngine->shutdown();
             ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
             motorRaylib.closeMotor();
         }

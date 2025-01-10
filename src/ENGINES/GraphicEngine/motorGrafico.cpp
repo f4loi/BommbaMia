@@ -78,7 +78,7 @@ ElMotorRaylib &ElMotorRaylib::CrearMotor(int const w, int const h, const std::st
 {
     if (!instancia_)
     { // Si no existe una instancia, creamos una
-        instancia_ = new ElMotorRaylib(w, h, n);
+        instancia_ = new ElMotorRaylib(w, h, n); 
     }
     return *instancia_;
 }
@@ -109,6 +109,7 @@ ElMotorRaylib::~ElMotorRaylib()
     UnloadTexture(tres);
     UnloadTexture(dos);
     UnloadTexture(uno);
+    UnloadTexture(logoTexture);
     CloseWindow();
     instancia_ = nullptr;
 }
@@ -134,6 +135,7 @@ void ElMotorRaylib::closeMotor()
     UnloadTexture(tres);
     UnloadTexture(dos);
     UnloadTexture(uno);
+    UnloadTexture(logoTexture);
     CloseWindow(); // Liberar los recursos de Raylib
 }
 
@@ -484,6 +486,7 @@ void ElMotorRaylib::configurarCamara()
     */
 void ElMotorRaylib::iniciarMotor()
 {
+    logoTexture = LoadTexture("assets/almondLogo.png");
     SetTargetFPS(60); // seria crear otra en nuestro motor
     configurarCamara();
     // para pintar debugger
@@ -995,17 +998,17 @@ int ElMotorRaylib::GetAnchuraPantalla()
     return width_;
 }
 
-void ElMotorRaylib::introRender(float alpha, const Texture2D &logo)
+void ElMotorRaylib::introRender(float alpha)
 {
     MiColor colorPersonalizado(217, 181, 137, 255);
     Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
     ClearBackground(customColor);                                                                                 // Fondo blanco
-    float x = (float)(GetScreenWidth() - logo.width) / 2.0f;
-    float y = (float)(GetScreenHeight() - logo.height) / 2.0f;
+    float x = (float)(GetScreenWidth() - logoTexture.width) / 2.0f;
+    float y = (float)(GetScreenHeight() - logoTexture.height) / 2.0f;
     DrawTexturePro(
-        logo,
-        {0, 0, (float)logo.width, (float)logo.height},
-        {x, y, (float)logo.width, (float)logo.height},
+        logoTexture,
+        {0, 0, (float)logoTexture.width, (float)logoTexture.height},
+        {x, y, (float)logoTexture.width, (float)logoTexture.height},
         {0, 0},
         0.0f,
         Fade(customColor, alpha));
