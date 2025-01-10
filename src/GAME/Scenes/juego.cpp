@@ -177,7 +177,7 @@ void Juego::iniciarTodo()
     iniciarIA();
     motorRaylib.iniciarMotor();
 
-    soundEngine->init("utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
+    soundEngine->init("../src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     //motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
@@ -198,7 +198,7 @@ void Juego::reset()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     iniciarMap();
-    motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
+    //motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
     motorRaylib.ReiniciaMAtrizDibujado();
 
     minutosDeJuego = 3;

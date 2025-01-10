@@ -53,6 +53,10 @@ void Enemy::update(EntityManager &em)
     // Actualizamos la posición del NPC
     fisica.x += velocidad.y;
     fisica.z += velocidad.x;
+    fisica.tileX = static_cast<int>(fisica.x / 2);
+    fisica.tileZ = static_cast<int>(fisica.z / 2);
+
+    std::cout<<"Estoy en la pos "<<fisica.tileX<<", "<<fisica.tileZ<<"\n";
 }
 
 // Actualiza el camino y calcula la velocidad hacia el próximo nodo
