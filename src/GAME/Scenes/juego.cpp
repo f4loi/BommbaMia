@@ -187,6 +187,9 @@ void Juego::iniciarTodo()
 
 void Juego::reset()
 {
+    Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
+    soundEngine->stopSound(em, musicaPartida);
+    
     auto entities = em.getEntities();
 
     for (auto &e : entities)
