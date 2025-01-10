@@ -37,6 +37,28 @@ void Menu::iniciarMenu()
 
 void Menu::bucleMenuUpdate()
 {
+    //vuelvo a crear el entity si estamos en esta pestaña y ya lo habiamos eliminado
+    if(clickMenuEntity == nullptr){
+    Entity &clickMenu = em.createEntity(EntityType::SOUND);
+    clickMenuEntity = &clickMenu; // Guarda la referencia a la entidad
+
+    fisicaComponent fisicaClickMenu{};
+    MiColor colorPersonalizado2(0, 0, 0, 0);
+    renderComponent renderClickMenu{0, colorPersonalizado2};
+    soundComponent soundClickMenu{
+        "event:/Intro/menu1", // Ruta del evento
+        false,                // Reproducir inmediatamente
+        false,                // En bucle
+        false,                // Está reproduciendo
+        1.0f                  // Volumen predeterminado
+    };
+    powerUpComponent powerBloqueClickMenu{};
+    bombaComponent bombaClickMenu{};
+    iaComponent clickMenutieneBT{false};
+
+    em.createEntityComponents(clickMenu, fisicaClickMenu, renderClickMenu, powerBloqueClickMenu, soundClickMenu, bombaClickMenu, clickMenutieneBT);
+    }
+
     if (IsKeyPressed(KEY_DOWN))
     {   
         auto &soundComp = em.sounds.get(clickMenuEntity->sound_key); // Obtén el componente de sonido
@@ -73,6 +95,7 @@ void Menu::bucleMenuUpdate()
         {
             OpcionEnter = 0;
             em.eraseEntity(clickMenuEntity->getId()); // Borra la entidad al cambiar de escena
+            clickMenuEntity = nullptr;
             this->getESM()->cambiarEstado("Juego");
         }
         else if (OpcionSeleccionada == 1)
