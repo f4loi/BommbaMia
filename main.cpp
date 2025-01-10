@@ -40,7 +40,10 @@ int main() {
     while(motorRaylib.run()){
         
         ESM.actualizar();   // Actualiza la escena actual
-        ESM.renderizar();   // Renderiza la escena actual
+        if(motorRaylib.run()){
+            ESM.renderizar();   // Renderiza la escena actual
+        }
+        
 
         //parte que recibe si hay que cambiar de escena
         if(ESM.estado == 0){
