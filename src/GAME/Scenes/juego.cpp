@@ -201,6 +201,7 @@ void Juego::reset()
     //limpiamos los nodos antes de iniciar la ia
 
     iniciarIA();
+    npcPath.clear();  // Limpia el vector
     //motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
     motorRaylib.ReiniciaMAtrizDibujado();
 
