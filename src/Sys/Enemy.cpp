@@ -21,7 +21,7 @@ MiVector3 Enemy::ControlDeAcceleraccion2(fisicaComponent &fisica)
 // Obtiene la posición del NPC en coordenadas de tile
 MiVector2 Enemy::posNpcByID(EntityManager &em)
 {
-    Entity &npc = em.getEntity(1);
+    Entity &npc = em.getEntityOfType(EntityType::NPC);
 
     const auto &fisica = em.fisicas.get(npc.fisica_key);
 
@@ -42,7 +42,7 @@ void Enemy::toMove(EntityManager &em, Entity &npc)
 void Enemy::update(EntityManager &em)
 {
     // Obtenemos la entidad NPC (ID = 1)
-    Entity &npc = em.getEntity(1);
+    Entity &npc = em.getEntityOfType(EntityType::NPC);
 
     // Accedemos al componente de física de la entidad
     auto &fisica = em.fisicas.get(npc.fisica_key);

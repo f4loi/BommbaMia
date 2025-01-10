@@ -198,6 +198,9 @@ void Juego::reset()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     iniciarMap();
+    //limpiamos los nodos antes de iniciar la ia
+
+    iniciarIA();
     //motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
     motorRaylib.ReiniciaMAtrizDibujado();
 

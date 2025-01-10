@@ -5,7 +5,10 @@
 // Inicializa el grafo con nodos y conexiones
 void IASystem::init(const std::vector<std::vector<int>> mapSystem)
 {
+    //limpio los nodos siempre antes de inicializar, para que no haya nada en el reser etc...
+    grafo.limpiarNodos(); // Limpia el grafo, incluso si ya está vacío
     grafo.inicializar(mapSystem); // Llama al método `inicializar` del grafo para crear nodos y conexiones
+    
 }
 
 // Agrega un nodo al grafo

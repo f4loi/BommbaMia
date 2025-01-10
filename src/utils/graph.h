@@ -215,6 +215,13 @@ class Grafo{
 
         void printMatrizNodos() const;
         void printConexionesNodos() const;
+
+         /*
+            * Método: limpiarNodos
+            * --------------------
+            Se usa en el reset porque sino al volver a iniciar la ia, se mantienen los nodos de la partida anterior y salta exception
+        */
+        void limpiarNodos();
 };
 
 #endif // GRAPH_H

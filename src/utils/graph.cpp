@@ -31,6 +31,7 @@ Nodo::~Nodo() {
     for (auto conn : conexiones) {
         delete conn;
     }
+    conexiones.clear(); // Limpia el vector después de liberar su memoria
 }
 
 int Nodo::getId() const {
@@ -122,6 +123,7 @@ Nodo* Grafo::getNodoByPos(int getX, int getY) const {
 }
 
 void Grafo::inicializar(const std::vector<std::vector<int>> mapaMatriz) {
+     std::cout << "Grafo sin inicializar con " << nodos.size() << " nodos.\n";
     // Queremos 13 filas (i = 0..12) y 15 columnas (j = 0..14)
     // con el patrón de Bomberman:
     //  1) Bordes = 1 (bloque irrompible)
@@ -201,6 +203,8 @@ void Grafo::inicializar(const std::vector<std::vector<int>> mapaMatriz) {
     printMatrizNodos();
 
     // printConexionesNodos();
+
+     std::cout << "Grafo inicializado con " << nodos.size() << " nodos.\n";
 }
 
 int Grafo::getLastNodoId() const {
@@ -301,4 +305,26 @@ for (int i = 0; i < 13; i++) {
             }
         }
     }
+}
+
+
+void Grafo::limpiarNodos() {
+    std::cout << "Limpiando nodos...\n";
+
+    // Liberar los nodos una vez, utilizando nodos como referencia principal
+    for (Nodo* nodo : nodos) {
+        delete nodo; // Libera cada nodo
+    }
+    nodos.clear(); // Limpia el vector de nodos
+
+    // Limpiar la matriz, pero sin liberar los nodos de nuevo
+    for (auto& fila : matrizIdNodos) {
+        fila.clear(); // Limpia cada fila
+    }
+    matrizIdNodos.clear(); // Limpia el vector principal
+
+    std::cout << "Tamaño de nodos: " << nodos.size() << std::endl;
+    std::cout << "Tamaño de matrizIdNodos: " << matrizIdNodos.size() << std::endl;
+
+    std::cout << "Todos los nodos y conexiones han sido limpiados." << std::endl;
 }
