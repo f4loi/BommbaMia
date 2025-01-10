@@ -50,7 +50,7 @@ void FisicaSystem::handleExplosionRastroCollisions(EntityManager &em) {
                 int entidadTileZ = static_cast<int>(round(physEntidad.z / 2.0f));
                 
                 if (rastro.tileX == entidadTileX && rastro.tileZ == entidadTileZ) {
-                    physEntidad.vida = 0.0f;  // Mata al personaje
+                   // physEntidad.vida = 0.0f;  // Mata al personaje
                 }
             }
         }
@@ -480,7 +480,7 @@ bool FisicaSystem::calcularExplosionConPersonajes(int checkX, int checkZ, Entity
             int entidadTileZ = (int)(round(physEntidad.z / tileSize));
 
             if (checkX == entidadTileX && checkZ == entidadTileZ) {
-                physEntidad.vida = 0.0f;  // Mata al personaje
+                //physEntidad.vida = 0.0f;  // Mata al personaje
                 return true;
             }
         }
