@@ -37,11 +37,18 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
     fisicaPlayer.updateBoundingBox();
     collisionPersonajeBomba(em, player, mapSystem);
 
-    //updateExplosionRastros(0.016f);
     handleExplosionRastroCollisions(em);
 
 }
+
+
+/*
+    Maneja las colisiones entre entidades y los rastros de explosión, eliminando las entidades afectadas
+    INPUT: EntityManager
+    OUTPUT: Nada
+*/
 void FisicaSystem::handleExplosionRastroCollisions(EntityManager &em) {
+    updateExplosionRastros(0.016f);
     for (const auto &rastro : explosionRastros) {
         for (Entity &entidad : em.getEntities()) {
             if (entidad.type == EntityType::PLAYER || entidad.type == EntityType::NPC) {
@@ -50,7 +57,8 @@ void FisicaSystem::handleExplosionRastroCollisions(EntityManager &em) {
                 int entidadTileZ = static_cast<int>(round(physEntidad.z / 2.0f));
                 
                 if (rastro.tileX == entidadTileX && rastro.tileZ == entidadTileZ) {
-                   // physEntidad.vida = 0.0f;  // Mata al personaje
+                   explosionRastros.clear();    //Borro todos los rastros de bombas que haya
+                   physEntidad.vida = -2.0f;    //Mata al personaje
                 }
             }
         }
@@ -480,7 +488,8 @@ bool FisicaSystem::calcularExplosionConPersonajes(int checkX, int checkZ, Entity
             int entidadTileZ = (int)(round(physEntidad.z / tileSize));
 
             if (checkX == entidadTileX && checkZ == entidadTileZ) {
-                //physEntidad.vida = 0.0f;  // Mata al personaje
+                explosionRastros.clear();   //Borro todos los rastros de bombas que haya
+                physEntidad.vida = -2.0f;   //Mata al personaje
                 return true;
             }
         }
@@ -498,6 +507,10 @@ bool FisicaSystem::calcularExplosionConPersonajes(int checkX, int checkZ, Entity
 
 
 /*
+    Actualiza la duración de los rastros de explosión, eliminando aquellos cuya duración ha acabado.
+    INPUT: float deltaTime
+    OUTPUT: Nada
+*/
 void FisicaSystem::updateExplosionRastros(float deltaTime) {
     explosionRastros.erase(
         std::remove_if(explosionRastros.begin(), explosionRastros.end(), [deltaTime](ExplosionRastro &rastro) {
@@ -506,7 +519,6 @@ void FisicaSystem::updateExplosionRastros(float deltaTime) {
         }),
         explosionRastros.end());
 }
-*/
 
 /****************************************************************************************************/
 /****************************************************************************************************/

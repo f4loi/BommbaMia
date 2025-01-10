@@ -39,7 +39,7 @@ public:
     bool calcularExplosionConDestruible(int checkX, int checkZ, std::vector<Entity> &bloquesDestruibles, std::vector<Entity> &bloquesAEliminar, EntityManager &em, float tileSize);
     bool calcularExplosionConBomba(int checkX, int checkZ, std::vector<Entity> &bombas, EntityManager &em, float tileSize);
     bool calcularExplosionConPersonajes(int checkX, int checkZ, EntityManager &em, float tileSize);
-    //void updateExplosionRastros(float deltaTime);
+    void updateExplosionRastros(float deltaTime);
     /*********************************************************/
 
     void saveIaSystem(IASystem& iaSystem);
