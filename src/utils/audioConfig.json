@@ -1,8 +1,10 @@
 {
     "banks": [
-        "assets/music/prueba/Build/Desktop/Gameplay.strings.bank",
-        "assets/music/prueba/Build/Desktop/Gameplay.bank",
-        "assets/music/prueba/Build/Desktop/Intro.bank"
+        "assets/sonidos/Master.strings.bank",
+        "assets/sonidos/Master.bank",
+        "assets/sonidos/Escena Game Over.bank",
+        "assets/sonidos/Escena Menu.bank",
+        "assets/sonidos/Escena Win.bank"
     ],
     "logging": true,
     "globalVolume": 1.0
