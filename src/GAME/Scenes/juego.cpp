@@ -78,7 +78,7 @@ void Juego::iniciarEntidades()
     MiColor colorPersonalizado3(0, 0, 0, 0);
     renderComponent renderMusica{0, colorPersonalizado3};
     soundComponent soundMusica{
-        "event:/Gameplay/cancion", // Ruta del evento
+        "event:/Musica/TemaPropio", // Ruta del evento
         false,                    // Reproducir inmediatamente
         false,                    // En bucle
         false,                    // Está reproduciendo

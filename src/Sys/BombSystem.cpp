@@ -20,7 +20,7 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em)
         renderComponent renderBomba{sizeBomba, colorPersonalizado};
         powerUpComponent powerBloque{};
         soundComponent soundBomba{
-            "event:/Gameplay/Explosion", // Ruta del evento
+            "event:/Efectos/Explosion", // Ruta del evento
             false,                       // No reproducir inmediatamente
             false,                       // No en bucle
             false,                       // No está reproduciendo todavía

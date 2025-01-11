@@ -22,7 +22,7 @@ void Menu::iniciarMenu()
     MiColor colorPersonalizado2(0, 0, 0, 0);
     renderComponent renderClickMenu{0, colorPersonalizado2};
     soundComponent soundClickMenu{
-        "event:/Intro/menu1", // Ruta del evento
+        "event:/PowerUps/RecogerItem", // Ruta del evento
         false,                // Reproducir inmediatamente
         false,                // En bucle
         false,                // Está reproduciendo
@@ -46,7 +46,7 @@ void Menu::bucleMenuUpdate()
     MiColor colorPersonalizado2(0, 0, 0, 0);
     renderComponent renderClickMenu{0, colorPersonalizado2};
     soundComponent soundClickMenu{
-        "event:/Intro/menu1", // Ruta del evento
+        "event:/PowerUps/RecogerItem", // Ruta del evento
         false,                // Reproducir inmediatamente
         false,                // En bucle
         false,                // Está reproduciendo
