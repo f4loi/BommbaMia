@@ -516,16 +516,20 @@ void ElMotorRaylib::menuRender(int OpcionSeleccionada)
 
     // Opciones del menú
     const char *opcionJugar = "1. JUGAR";
-    const char *opcionSalir = "2. SALIR";
+    const char *opcionAjustes = "2. AJUSTES";
+    const char *opcionSalir = "3. SALIR";
+    
     int opcionSize = 30;
     int espacioOpciones = 50;
 
     // Coordenadas para las opciones
     int opcionJugarX = (width_ / 2) - (MeasureText(opcionJugar, opcionSize) / 2);
+    int opcionAjustesX = (width_ / 2) - (MeasureText(opcionAjustes, opcionSize) / 2);
     int opcionSalirX = (width_ / 2) - (MeasureText(opcionSalir, opcionSize) / 2);
 
     int opcionJugarY = tituloY + 100;
-    int opcionSalirY = opcionJugarY + espacioOpciones;
+     int opcionAjustesY = opcionJugarY + espacioOpciones;
+    int opcionSalirY = opcionAjustesY + espacioOpciones;
 
     // Dibujar las opciones
     MiColor colorPersonalizado3(166, 121, 81, 255);
@@ -542,11 +546,20 @@ void ElMotorRaylib::menuRender(int OpcionSeleccionada)
 
     if (OpcionSeleccionada == 1)
     {
-        DibujarTextos("2. SALIR", opcionSalirX, opcionSalirY, opcionSize + 10, colorPersonalizado2);
+        DibujarTextos("3. SALIR", opcionSalirX, opcionSalirY, opcionSize + 10, colorPersonalizado2);
     }
     else
     {
-        DibujarTextos("2. SALIR", opcionSalirX, opcionSalirY, opcionSize, colorPersonalizado3);
+        DibujarTextos("3. SALIR", opcionSalirX, opcionSalirY, opcionSize, colorPersonalizado3);
+    }
+
+    if (OpcionSeleccionada == 2)
+    {
+        DibujarTextos("2. AJUSTES", opcionAjustesX, opcionAjustesY, opcionSize + 10, colorPersonalizado2);
+    }
+    else
+    {
+        DibujarTextos("2. AJUSTES", opcionAjustesX, opcionAjustesY, opcionSize, colorPersonalizado3);
     }
 }
 
@@ -696,6 +709,12 @@ void ElMotorRaylib::DibujarRectangulo(int posX, int posY, int width, int height,
 {
     Color ColorRaylib = {color.r, color.g, color.b, color.a};
     DrawRectangle(posX, posY, width, height, ColorRaylib);
+}
+
+void ElMotorRaylib::DibujarCirculo(int posX, int posY, int radio, MiColor color)
+{
+    Color ColorRaylib = {color.r, color.g, color.b, color.a};
+    DrawCircle(posX, posY, radio, ColorRaylib);
 }
 
 /*
@@ -1091,4 +1110,62 @@ void ElMotorRaylib::ActivaPintadoDebbuger()
 
 void ElMotorRaylib::ReiniciaMAtrizDibujado(){
     primeraVez = true;
+}
+
+float ElMotorRaylib::ajustesRender(float value)
+{
+    MiColor colorPersonalizado(217, 181, 137, 255);
+    Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
+    ClearBackground(customColor);                                                                               
+
+    // Título del menú
+    const char *titulo = "Ajustes";
+    int tituloSize = 50;
+    int tituloX = (width_ / 2) - (MeasureText(titulo, tituloSize) / 2);
+    int tituloY = 50;
+    MiColor colorPersonalizado2(44, 21, 22, 255);
+    DibujarTextos(titulo, tituloX, tituloY, tituloSize, colorPersonalizado2);
+
+    // Variables del slider
+    int sliderWidth = 400;         // Ancho del slider
+    int sliderHeight = 40;        // Altura del slider
+    int sliderX = tituloX - 100;            // Posición X del slider
+    int sliderY = tituloY + 100;            // Posición Y del slider
+    int handleRadius = 20;        // Radio del círculo (control deslizante)
+   // float value = 0.5f;           // Valor del slider (0.0 a 1.0)-----------------------valor a pasar
+
+
+    Vector2 mousePos = GetMousePosition();  //tiene que ser este tipo por que es lo que devuelve esta funcion
+     if (IsMouseButtonDown(MOUSE_LEFT_BUTTON)) {
+            if (mousePos.x >= sliderX && mousePos.x <= sliderX + sliderWidth &&
+                mousePos.y >= sliderY && mousePos.y <= sliderY + sliderHeight) {
+                // Calcular el valor basado en la posición del mouse
+                value = (mousePos.x - sliderX) / (float)sliderWidth;
+                value = std::clamp(value, 0.0f, 1.0f); // Asegurar que esté entre 0.0 y 1.0
+            }
+    }
+
+    // Dibujar slider
+        DibujarRectangulo(sliderX, sliderY, sliderWidth, sliderHeight, MY_GOLD); // Línea del slider
+
+         int fillWidth = value * sliderWidth; // Ancho del rectángulo de relleno
+        DibujarRectangulo(sliderX, sliderY, fillWidth, sliderHeight, MY_BROWN); // Línea del slider
+
+        // Dibujar círculo (handle)
+        int handleX = sliderX + value * sliderWidth;
+        int handleY = sliderY + sliderHeight / 2;
+        DibujarCirculo(handleX, handleY, handleRadius, MY_BLACK);
+
+        // Mostrar el porcentaje seleccionado al lado del slider
+        DibujarTextos(TextFormat(" %.0f%%", value * 100), sliderX + sliderWidth + 20, sliderY, 50, MY_BLACK);
+        DibujarTextos("Sonido", sliderX - 200, sliderY, 50, MY_BLACK);
+
+          const char *salir = "Presiona enter para salir";
+            int screenWidth = (width_ / 2) - (MeasureText(salir, 50) / 2);
+            int screenHeight = GetAlturaPantalla();
+            
+        DibujarTextos(salir, screenWidth, screenHeight - 100, 50, MY_BLACK);
+
+
+    return value;
 }

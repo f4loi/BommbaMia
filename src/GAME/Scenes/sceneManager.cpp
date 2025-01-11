@@ -42,6 +42,11 @@
             est= "Intro";
             estado = 2;
         }
+        if(estadoRecibido=="Ajustes"){
+        // this->ActualmenteUsada = juego;
+            est= "Ajustes";
+            estado = 3;
+        }
     }
 
     void SceneManager::actualizar() {

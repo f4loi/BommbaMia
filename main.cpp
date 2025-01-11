@@ -2,6 +2,7 @@
 #include "src/GAME/Scenes/juego.h"
 #include "src/GAME/Scenes/menu.h"
 #include "src/GAME/Scenes/intro.h"
+#include "src/GAME/Scenes/ajustes.h"
 #include "src/GAME/Scenes/sceneManager.h"
 #include "src/GAME/Scenes/escena.h"
 #include "src/Sys/RenderSystem.h"
@@ -24,16 +25,17 @@ int main() {
     Juego juego(motorRaylib, fmodEngine);
     Menu menu(fmodEngine);
     Intro intro;
+    Ajustes ajustes;
     //inicializa las escenas
     juego.init();
     menu.init();
     intro.init();
+    ajustes.init();
     //les pasa el esm para despues poder usarlo y cambiar de escena
     juego.inicializarEscena(&ESM);
     menu.inicializarEscena(&ESM);
     intro.inicializarEscena(&ESM);
-
-    ESM.ActualmenteUsada = &menu; // Apuntamos a la escena "menu", la primera del juego
+    ajustes.inicializarEscena(&ESM);
 
     
 
@@ -54,6 +56,9 @@ int main() {
         }
         else if(ESM.estado == 2){
             ESM.ActualmenteUsada = &intro;
+        }
+        else if(ESM.estado == 3){
+            ESM.ActualmenteUsada = &ajustes;
         }
 
 

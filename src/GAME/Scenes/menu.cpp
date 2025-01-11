@@ -12,7 +12,7 @@ Menu::~Menu()
 void Menu::iniciarMenu()
 {
     OpcionSeleccionada = 0;
-    UltimaOpcion = 1;
+    UltimaOpcion = 2;
     OpcionEnter = 3;
 
     Entity &clickMenu = em.createEntity(EntityType::SOUND);
@@ -59,7 +59,7 @@ void Menu::bucleMenuUpdate()
     em.createEntityComponents(clickMenu, fisicaClickMenu, renderClickMenu, powerBloqueClickMenu, soundClickMenu, bombaClickMenu, clickMenutieneBT);
     }
 
-    if (IsKeyPressed(KEY_DOWN))
+    if (IsKeyPressed(KEY_UP))
     {   
         auto &soundComp = em.sounds.get(clickMenuEntity->sound_key); // Obtén el componente de sonido
         soundComp.isPlaying = false; // Reinicia el estado de reproducción
@@ -74,7 +74,7 @@ void Menu::bucleMenuUpdate()
         }
     }
 
-    if (IsKeyPressed(KEY_UP))
+    if (IsKeyPressed(KEY_DOWN))
     {   
         auto &soundComp = em.sounds.get(clickMenuEntity->sound_key); // Obtén el componente de sonido
         soundComp.isPlaying = false; // Reinicia el estado de reproducción
@@ -87,6 +87,7 @@ void Menu::bucleMenuUpdate()
         {
             OpcionSeleccionada--;
         }
+        
     }
 
     if (IsKeyPressed(KEY_ENTER))
@@ -102,6 +103,11 @@ void Menu::bucleMenuUpdate()
         {
             ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
             motorRaylib.closeMotor();
+        }
+         else if (OpcionSeleccionada == 2)
+        {
+            OpcionEnter = 2;
+            this->getESM()->cambiarEstado("Ajustes");
         }
     }
 

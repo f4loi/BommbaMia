@@ -144,7 +144,7 @@ public:
         Métodos de renderizado básicos (Fachada)
         ----------------------------------------
         Métodos que encapsulan las funciones de Raylib para facilitar el renderizado de cubos, esferas,
-        planos, triángulos, textos, lineas3D y rectangulos. Permiten modificar fácilmente la implementación sin afectar el resto del código.
+        planos, triángulos, textos, lineas3D, rectangulos y circulos. Permiten modificar fácilmente la implementación sin afectar el resto del código.
     */
     void DibujarCubo(MiVector3 position, double width, double height, double length, MiColor color);
     void DibujarAlambresCubo(MiVector3 position, double width, double height, double length, MiColor color);
@@ -154,6 +154,7 @@ public:
     void DibujarTextos(std::string texto, int x, int y, int tamanyoFuente, MiColor color);
     void DibujarLinea3D(MiVector3 startPos, MiVector3 endPos, MiColor color);
     void DibujarRectangulo(int posX, int posY, int width, int height, MiColor color);
+    void DibujarCirculo(int posX, int posY, int radio, MiColor color);
 
     /*
         Método: dibujarCuadricula
@@ -254,6 +255,15 @@ public:
         Reinicia la variable primeraVez a true para que se reinicie la matriz de dibujado
     */
     void ReiniciaMAtrizDibujado();
+
+    /*
+        Método: ajustesRender
+        ---------------------------
+        Renderiza los ajustes del juego
+        INPUTS: 
+        - valor de la gridslide
+    */
+    float ajustesRender(float value);
 
 private:
     /*
