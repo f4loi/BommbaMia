@@ -23,6 +23,7 @@ void Intro::bucleIntroUpdate() {
     if (isFinished()) {
             // Cambiar a la siguiente escena, como el menú principal
             //cambia de escena 
+            this->getESM()->SetAnterior(2);
             this->getESM()->cambiarEstado("Menu");
         }
     

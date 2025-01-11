@@ -34,10 +34,25 @@ public:
         LLama al render de la escena actual
     */
     void renderizar();
+    /*
+        metodo: GetAnterior
+        -------------------
+        Devuelve que estado habia antes del actual
+    */
+    int GetAnterior();
+
+    /*
+        metodo: GetAnterior
+        -------------------
+        POne el estado anterior al que le pasemos
+    */
+    void SetAnterior(int estadoAR);
 
     void cambiarEstado(std::string);
     Escena* ActualmenteUsada;
     int estado;
+    int estadoAnterior;
+    
 private:
     std::string est;
 

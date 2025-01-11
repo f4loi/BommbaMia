@@ -218,6 +218,13 @@ void Juego::reset()
 
 void Juego::bucleJuegoUpdate()
 {
+
+    if (IsKeyPressed(KEY_O))
+    {
+        this->getESM()->SetAnterior(1);
+        this->getESM()->cambiarEstado("Ajustes");
+    }
+
     // Obtenemos la entidad del jugador
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
 
@@ -341,6 +348,7 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
         em.eraseEntity(p.id);
 
         reset();
+        this->getESM()->SetAnterior(1);
         getESM()->cambiarEstado("Menu");
         return;
     }
@@ -348,6 +356,7 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
     if (getTiempo() == false)
     {
         this->reset();
+        this->getESM()->SetAnterior(1);
         this->getESM()->cambiarEstado("Menu");
     }
 
@@ -372,6 +381,7 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
     if (contadorEnemigosVivos == 0)
     {
         this->reset();
+        this->getESM()->SetAnterior(1);
         this->getESM()->cambiarEstado("Menu");
     }
     if (segundosIniciales == true)

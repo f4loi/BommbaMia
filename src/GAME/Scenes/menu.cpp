@@ -97,6 +97,7 @@ void Menu::bucleMenuUpdate()
             OpcionEnter = 0;
             em.eraseEntity(clickMenuEntity->getId()); // Borra la entidad al cambiar de escena
             clickMenuEntity = nullptr;
+            this->getESM()->SetAnterior(0);
             this->getESM()->cambiarEstado("Juego");
         }
         else if (OpcionSeleccionada == 1)
@@ -107,6 +108,7 @@ void Menu::bucleMenuUpdate()
          else if (OpcionSeleccionada == 2)
         {
             OpcionEnter = 2;
+            this->getESM()->SetAnterior(0);
             this->getESM()->cambiarEstado("Ajustes");
         }
     }

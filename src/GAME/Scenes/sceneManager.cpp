@@ -11,6 +11,7 @@
     {
         est= "Intro";
         estado = 2;
+        estadoAnterior = 2;
     }
 
 
@@ -59,4 +60,12 @@
         if (ActualmenteUsada) {
             ActualmenteUsada->render(); // Renderiza la escena actual
         }
+    }
+
+    int SceneManager::GetAnterior(){
+        return estadoAnterior;
+    }
+
+    void SceneManager::SetAnterior(int estadoAR){
+        estadoAnterior = estadoAR;
     }
