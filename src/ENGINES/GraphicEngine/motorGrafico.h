@@ -263,7 +263,8 @@ public:
         INPUTS: 
         - valor de la gridslide
     */
-    float ajustesRender(float value);
+    float ajustesRenderMusica(float value);
+    float ajustesRenderSFX(float value);
 
 private:
     /*

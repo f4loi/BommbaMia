@@ -197,3 +197,18 @@ void FmodSoundEngine::loadBank(const std::string &bankPath)
     banks[bankPath] = bank;
     std::cout << "Bank loaded: " << bankPath << std::endl;
 }
+
+
+void FmodSoundEngine::setBusVolume(const std::string &busPath, float volume)
+{
+    FMOD::Studio::Bus *bus = nullptr;
+    FMOD_RESULT result = system->getBus(busPath.c_str(), &bus);
+
+    if (result != FMOD_OK || !bus)
+    {
+        std::cerr << "Failed to find bus: " << busPath << " (FMOD error: " << FMOD_ErrorString(result) << ")\n";
+        return;
+    }
+
+    bus->setVolume(volume);
+}

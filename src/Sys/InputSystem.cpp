@@ -14,6 +14,7 @@ void InputSystem::actualizarInputMap() {
     inputMap["moveUp"] = IsKeyDown(KEY_W);
     inputMap["moveDown"] = IsKeyDown(KEY_S);
     inputMap["placeBomb"] = IsKeyPressed(KEY_SPACE);
+    inputMap["pause"] = IsKeyPressed(KEY_P);
 }
 
 const std::unordered_map<std::string, bool>& InputSystem::getInputMap() const {

@@ -78,7 +78,7 @@ ElMotorRaylib &ElMotorRaylib::CrearMotor(int const w, int const h, const std::st
 {
     if (!instancia_)
     { // Si no existe una instancia, creamos una
-        instancia_ = new ElMotorRaylib(w, h, n); 
+        instancia_ = new ElMotorRaylib(w, h, n);
     }
     return *instancia_;
 }
@@ -172,7 +172,8 @@ void ElMotorRaylib::acabarEscena()
     */
 void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const std::vector<std::vector<int>> &mapMatrix)
 {
-    if(primeraVez == true){
+    if (primeraVez == true)
+    {
         preExplosionMatrix = mapMatrix;
         primeraVez = false;
     }
@@ -203,115 +204,144 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const std:
             DibujarCubo(centro, size, size, size, MY_RED);
             DibujarAlambresCubo(centro, size, size, size, MY_YELLOW);
             // Dibujar cruz de explosión
-            for (int i = 1; i <= bomb.expRange; ++i) {
-    // Explosión hacia la derecha
-    if (fisica.tileX + i < preExplosionMatrix[0].size()) { // Asegurarse de que no se sale fuera del mapa
-        if (preExplosionMatrix[fisica.tileZ][fisica.tileX + i] == 1 || 
-            preExplosionMatrix[fisica.tileZ][fisica.tileX + i] == 2 || 
-            preExplosionMatrix[fisica.tileZ][fisica.tileX + i] >= 100) {
-            // Obstáculo encontrado
-            if (preExplosionMatrix[fisica.tileZ][fisica.tileX + i] != 1) {
-                posiciones.push_back(fisica.tileZ); 
-                posiciones.push_back(fisica.tileX + i);
-                MiVector3 posDerecha = {fisica.x + i * 2.0f, fisica.y, fisica.z};
-                DibujarCubo(posDerecha, 2.0f, 2.0f, 2.0f, MY_GREEN);
-                DibujarAlambresCubo(posDerecha, 2.0f, 2.0f, 2.0f, MY_YELLOW);
+            for (int i = 1; i <= bomb.expRange; ++i)
+            {
+                // Explosión hacia la derecha
+                if (fisica.tileX + i < preExplosionMatrix[0].size())
+                { // Asegurarse de que no se sale fuera del mapa
+                    if (preExplosionMatrix[fisica.tileZ][fisica.tileX + i] == 1 ||
+                        preExplosionMatrix[fisica.tileZ][fisica.tileX + i] == 2 ||
+                        preExplosionMatrix[fisica.tileZ][fisica.tileX + i] >= 100)
+                    {
+                        // Obstáculo encontrado
+                        if (preExplosionMatrix[fisica.tileZ][fisica.tileX + i] != 1)
+                        {
+                            posiciones.push_back(fisica.tileZ);
+                            posiciones.push_back(fisica.tileX + i);
+                            MiVector3 posDerecha = {fisica.x + i * 2.0f, fisica.y, fisica.z};
+                            DibujarCubo(posDerecha, 2.0f, 2.0f, 2.0f, MY_GREEN);
+                            DibujarAlambresCubo(posDerecha, 2.0f, 2.0f, 2.0f, MY_YELLOW);
+                        }
+                        break; // Salir del bucle si no se puede continuar
+                    }
+                    else
+                    {
+                        // Dibuja la explosión
+                        MiVector3 posDerecha = {fisica.x + i * 2.0f, fisica.y, fisica.z};
+                        DibujarCubo(posDerecha, 2.0f, 2.0f, 2.0f, MY_RED);
+                        DibujarAlambresCubo(posDerecha, 2.0f, 2.0f, 2.0f, MY_YELLOW);
+                    }
+                }
             }
-            break;  // Salir del bucle si no se puede continuar
-        } else {
-            // Dibuja la explosión
-            MiVector3 posDerecha = {fisica.x + i * 2.0f, fisica.y, fisica.z};
-            DibujarCubo(posDerecha, 2.0f, 2.0f, 2.0f, MY_RED);
-            DibujarAlambresCubo(posDerecha, 2.0f, 2.0f, 2.0f, MY_YELLOW);
-        }
-    }
-}
 
-for (int i = 1; i <= bomb.expRange; ++i) {
-    // Explosión hacia la izquierda
-    if (fisica.tileX - i >= 0) { // Asegurarse de que no se sale fuera del mapa
-        if (preExplosionMatrix[fisica.tileZ][fisica.tileX - i] == 1 || 
-            preExplosionMatrix[fisica.tileZ][fisica.tileX - i] == 2 || 
-            preExplosionMatrix[fisica.tileZ][fisica.tileX - i] >= 100) {
-            // Obstáculo encontrado
-            if (preExplosionMatrix[fisica.tileZ][fisica.tileX - i] != 1) {
-                posiciones.push_back(fisica.tileZ); 
-                posiciones.push_back(fisica.tileX - i);
-                 MiVector3 posIzquierda = {fisica.x - i * 2.0f, fisica.y, fisica.z};
-                DibujarCubo(posIzquierda, 2.0f, 2.0f, 2.0f, MY_GREEN);
-                DibujarAlambresCubo(posIzquierda, 2.0f, 2.0f, 2.0f, MY_YELLOW);
+            for (int i = 1; i <= bomb.expRange; ++i)
+            {
+                // Explosión hacia la izquierda
+                if (fisica.tileX - i >= 0)
+                { // Asegurarse de que no se sale fuera del mapa
+                    if (preExplosionMatrix[fisica.tileZ][fisica.tileX - i] == 1 ||
+                        preExplosionMatrix[fisica.tileZ][fisica.tileX - i] == 2 ||
+                        preExplosionMatrix[fisica.tileZ][fisica.tileX - i] >= 100)
+                    {
+                        // Obstáculo encontrado
+                        if (preExplosionMatrix[fisica.tileZ][fisica.tileX - i] != 1)
+                        {
+                            posiciones.push_back(fisica.tileZ);
+                            posiciones.push_back(fisica.tileX - i);
+                            MiVector3 posIzquierda = {fisica.x - i * 2.0f, fisica.y, fisica.z};
+                            DibujarCubo(posIzquierda, 2.0f, 2.0f, 2.0f, MY_GREEN);
+                            DibujarAlambresCubo(posIzquierda, 2.0f, 2.0f, 2.0f, MY_YELLOW);
+                        }
+                        break; // Salir del bucle si no se puede continuar
+                    }
+                    else
+                    {
+                        // Dibuja la explosión
+                        MiVector3 posIzquierda = {fisica.x - i * 2.0f, fisica.y, fisica.z};
+                        DibujarCubo(posIzquierda, 2.0f, 2.0f, 2.0f, MY_RED);
+                        DibujarAlambresCubo(posIzquierda, 2.0f, 2.0f, 2.0f, MY_YELLOW);
+                    }
+                }
             }
-            break;  // Salir del bucle si no se puede continuar
-        } else {
-            // Dibuja la explosión
-            MiVector3 posIzquierda = {fisica.x - i * 2.0f, fisica.y, fisica.z};
-            DibujarCubo(posIzquierda, 2.0f, 2.0f, 2.0f, MY_RED);
-            DibujarAlambresCubo(posIzquierda, 2.0f, 2.0f, 2.0f, MY_YELLOW);
-        }
-    }
-}
 
-for (int i = 1; i <= bomb.expRange; ++i) {
-    // Explosión hacia arriba
-    if (fisica.tileZ - i >= 0) { // Asegurarse de que no se sale fuera del mapa
-        if (preExplosionMatrix[fisica.tileZ - i][fisica.tileX] == 1 || 
-            preExplosionMatrix[fisica.tileZ - i][fisica.tileX] == 2 || 
-            preExplosionMatrix[fisica.tileZ - i][fisica.tileX] >= 100) {
-            // Obstáculo encontrado
-            if (preExplosionMatrix[fisica.tileZ - i][fisica.tileX] != 1) {
-                posiciones.push_back(fisica.tileZ - i); 
-                posiciones.push_back(fisica.tileX);
-                MiVector3 posArriba = {fisica.x, fisica.y, fisica.z - i * 2.0f};
-                DibujarCubo(posArriba, 2.0f, 2.0f, 2.0f, MY_GREEN);
-                DibujarAlambresCubo(posArriba, 2.0f, 2.0f, 2.0f, MY_YELLOW);
+            for (int i = 1; i <= bomb.expRange; ++i)
+            {
+                // Explosión hacia arriba
+                if (fisica.tileZ - i >= 0)
+                { // Asegurarse de que no se sale fuera del mapa
+                    if (preExplosionMatrix[fisica.tileZ - i][fisica.tileX] == 1 ||
+                        preExplosionMatrix[fisica.tileZ - i][fisica.tileX] == 2 ||
+                        preExplosionMatrix[fisica.tileZ - i][fisica.tileX] >= 100)
+                    {
+                        // Obstáculo encontrado
+                        if (preExplosionMatrix[fisica.tileZ - i][fisica.tileX] != 1)
+                        {
+                            posiciones.push_back(fisica.tileZ - i);
+                            posiciones.push_back(fisica.tileX);
+                            MiVector3 posArriba = {fisica.x, fisica.y, fisica.z - i * 2.0f};
+                            DibujarCubo(posArriba, 2.0f, 2.0f, 2.0f, MY_GREEN);
+                            DibujarAlambresCubo(posArriba, 2.0f, 2.0f, 2.0f, MY_YELLOW);
+                        }
+                        break; // Salir del bucle si no se puede continuar
+                    }
+                    else
+                    {
+                        // Dibuja la explosión
+                        MiVector3 posArriba = {fisica.x, fisica.y, fisica.z - i * 2.0f};
+                        DibujarCubo(posArriba, 2.0f, 2.0f, 2.0f, MY_RED);
+                        DibujarAlambresCubo(posArriba, 2.0f, 2.0f, 2.0f, MY_YELLOW);
+                    }
+                }
             }
-            break;  // Salir del bucle si no se puede continuar
-        } else {
-            // Dibuja la explosión
-            MiVector3 posArriba = {fisica.x, fisica.y, fisica.z - i * 2.0f};
-            DibujarCubo(posArriba, 2.0f, 2.0f, 2.0f, MY_RED);
-            DibujarAlambresCubo(posArriba, 2.0f, 2.0f, 2.0f, MY_YELLOW);
-        }
-    }
-}
 
-for (int i = 1; i <= bomb.expRange; ++i) {
-    // Explosión hacia abajo
-    if (fisica.tileZ + i < mapMatrix.size()) { // Asegurarse de que no se sale fuera del mapa
-        if (preExplosionMatrix[fisica.tileZ + i][fisica.tileX] == 1 || 
-            preExplosionMatrix[fisica.tileZ + i][fisica.tileX] == 2 || 
-            preExplosionMatrix[fisica.tileZ + i][fisica.tileX] >= 100) {
-            // Obstáculo encontrado
-            if (preExplosionMatrix[fisica.tileZ + i][fisica.tileX] != 1) {
-                posiciones.push_back(fisica.tileZ + i); 
-                posiciones.push_back(fisica.tileX);
-                MiVector3 posAbajo = {fisica.x, fisica.y, fisica.z + i * 2.0f};
-                DibujarCubo(posAbajo, 2.0f, 2.0f, 2.0f, MY_GREEN);
-                DibujarAlambresCubo(posAbajo, 2.0f, 2.0f, 2.0f, MY_YELLOW);
+            for (int i = 1; i <= bomb.expRange; ++i)
+            {
+                // Explosión hacia abajo
+                if (fisica.tileZ + i < mapMatrix.size())
+                { // Asegurarse de que no se sale fuera del mapa
+                    if (preExplosionMatrix[fisica.tileZ + i][fisica.tileX] == 1 ||
+                        preExplosionMatrix[fisica.tileZ + i][fisica.tileX] == 2 ||
+                        preExplosionMatrix[fisica.tileZ + i][fisica.tileX] >= 100)
+                    {
+                        // Obstáculo encontrado
+                        if (preExplosionMatrix[fisica.tileZ + i][fisica.tileX] != 1)
+                        {
+                            posiciones.push_back(fisica.tileZ + i);
+                            posiciones.push_back(fisica.tileX);
+                            MiVector3 posAbajo = {fisica.x, fisica.y, fisica.z + i * 2.0f};
+                            DibujarCubo(posAbajo, 2.0f, 2.0f, 2.0f, MY_GREEN);
+                            DibujarAlambresCubo(posAbajo, 2.0f, 2.0f, 2.0f, MY_YELLOW);
+                        }
+                        break; // Salir del bucle si no se puede continuar
+                    }
+                    else
+                    {
+                        // Dibuja la explosión
+                        MiVector3 posAbajo = {fisica.x, fisica.y, fisica.z + i * 2.0f};
+                        DibujarCubo(posAbajo, 2.0f, 2.0f, 2.0f, MY_RED);
+                        DibujarAlambresCubo(posAbajo, 2.0f, 2.0f, 2.0f, MY_YELLOW);
+                    }
+                }
             }
-            break;  // Salir del bucle si no se puede continuar
-        } else {
-            // Dibuja la explosión
-            MiVector3 posAbajo = {fisica.x, fisica.y, fisica.z + i * 2.0f};
-            DibujarCubo(posAbajo, 2.0f, 2.0f, 2.0f, MY_RED);
-            DibujarAlambresCubo(posAbajo, 2.0f, 2.0f, 2.0f, MY_YELLOW);
-        }
-    }
-}
 
-if(bomb.ContadorSegundos == (static_cast<int>(bomb.explosionDuration)*60) - 1){
-    for (size_t i = 0; i < posiciones.size(); i += 2) {
-        int x = posiciones[i];     // Coordenada x
-        int y = posiciones[i + 1]; // Coordenada y
+            if (bomb.ContadorSegundos == (static_cast<int>(bomb.explosionDuration) * 60) - 1)
+            {
+                for (size_t i = 0; i < posiciones.size(); i += 2)
+                {
+                    int x = posiciones[i];     // Coordenada x
+                    int y = posiciones[i + 1]; // Coordenada y
 
-        // Verificar que las coordenadas estén dentro de los límites de la matriz
-        if (x >= 0 && x <= preExplosionMatrix[0].size() && y >= 0 && y <= preExplosionMatrix.size()) {
-            preExplosionMatrix[x][y] = 0;  // Asignar el valor 0 en la posición indicada
-        }
-    }
-}else{
-    bomb.ContadorSegundos += 1;
-}
+                    // Verificar que las coordenadas estén dentro de los límites de la matriz
+                    if (x >= 0 && x <= preExplosionMatrix[0].size() && y >= 0 && y <= preExplosionMatrix.size())
+                    {
+                        preExplosionMatrix[x][y] = 0; // Asignar el valor 0 en la posición indicada
+                    }
+                }
+            }
+            else
+            {
+                bomb.ContadorSegundos += 1;
+            }
         }
     }
     else if (e.type == EntityType::DESTRUIBLE)
@@ -400,7 +430,7 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em, const std::vecto
                 powerUpComponent powerBloque{};
                 soundComponent soundBloque{};
                 bombaComponent bombaBloque{};
-                iaComponent    bombatieneBT{false};
+                iaComponent bombatieneBT{false};
 
                 em.createEntityComponents(bloque, fisicaBloque, renderBloque, powerBloque, soundBloque, bombaBloque, bombatieneBT);
             }
@@ -518,7 +548,7 @@ void ElMotorRaylib::menuRender(int OpcionSeleccionada)
     const char *opcionJugar = "1. JUGAR";
     const char *opcionAjustes = "2. AJUSTES";
     const char *opcionSalir = "3. SALIR";
-    
+
     int opcionSize = 30;
     int espacioOpciones = 50;
 
@@ -528,7 +558,7 @@ void ElMotorRaylib::menuRender(int OpcionSeleccionada)
     int opcionSalirX = (width_ / 2) - (MeasureText(opcionSalir, opcionSize) / 2);
 
     int opcionJugarY = tituloY + 100;
-     int opcionAjustesY = opcionJugarY + espacioOpciones;
+    int opcionAjustesY = opcionJugarY + espacioOpciones;
     int opcionSalirY = opcionAjustesY + espacioOpciones;
 
     // Dibujar las opciones
@@ -1108,15 +1138,16 @@ void ElMotorRaylib::ActivaPintadoDebbuger()
     }
 }
 
-void ElMotorRaylib::ReiniciaMAtrizDibujado(){
+void ElMotorRaylib::ReiniciaMAtrizDibujado()
+{
     primeraVez = true;
 }
 
-float ElMotorRaylib::ajustesRender(float value)
+float ElMotorRaylib::ajustesRenderMusica(float value)
 {
     MiColor colorPersonalizado(217, 181, 137, 255);
     Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
-    ClearBackground(customColor);                                                                               
+    ClearBackground(customColor);
 
     // Título del menú
     const char *titulo = "Ajustes";
@@ -1127,45 +1158,92 @@ float ElMotorRaylib::ajustesRender(float value)
     DibujarTextos(titulo, tituloX, tituloY, tituloSize, colorPersonalizado2);
 
     // Variables del slider
-    int sliderWidth = 400;         // Ancho del slider
-    int sliderHeight = 40;        // Altura del slider
-    int sliderX = tituloX - 100;            // Posición X del slider
-    int sliderY = tituloY + 100;            // Posición Y del slider
-    int handleRadius = 20;        // Radio del círculo (control deslizante)
-   // float value = 0.5f;           // Valor del slider (0.0 a 1.0)-----------------------valor a pasar
+    int sliderWidth = 400;       // Ancho del slider
+    int sliderHeight = 40;       // Altura del slider
+    int sliderX = tituloX - 100; // Posición X del slider
+    int sliderY = tituloY + 100; // Posición Y del slider
+    int handleRadius = 20;       // Radio del círculo (control deslizante)
+                                 // float value = 0.5f;           // Valor del slider (0.0 a 1.0)-----------------------valor a pasar
 
-
-    Vector2 mousePos = GetMousePosition();  //tiene que ser este tipo por que es lo que devuelve esta funcion
-     if (IsMouseButtonDown(MOUSE_LEFT_BUTTON)) {
-            if (mousePos.x >= sliderX && mousePos.x <= sliderX + sliderWidth &&
-                mousePos.y >= sliderY && mousePos.y <= sliderY + sliderHeight) {
-                // Calcular el valor basado en la posición del mouse
-                value = (mousePos.x - sliderX) / (float)sliderWidth;
-                value = std::clamp(value, 0.0f, 1.0f); // Asegurar que esté entre 0.0 y 1.0
-            }
+    Vector2 mousePos = GetMousePosition(); // tiene que ser este tipo por que es lo que devuelve esta funcion
+    if (IsMouseButtonDown(MOUSE_LEFT_BUTTON))
+    {
+        if (mousePos.x >= sliderX && mousePos.x <= sliderX + sliderWidth &&
+            mousePos.y >= sliderY && mousePos.y <= sliderY + sliderHeight)
+        {
+            // Calcular el valor basado en la posición del mouse
+            value = (mousePos.x - sliderX) / (float)sliderWidth;
+            value = std::clamp(value, 0.0f, 1.0f); // Asegurar que esté entre 0.0 y 1.0
+        }
     }
 
     // Dibujar slider
-        DibujarRectangulo(sliderX, sliderY, sliderWidth, sliderHeight, MY_GOLD); // Línea del slider
+    DibujarRectangulo(sliderX, sliderY, sliderWidth, sliderHeight, MY_GOLD); // Línea del slider
 
-         int fillWidth = value * sliderWidth; // Ancho del rectángulo de relleno
-        DibujarRectangulo(sliderX, sliderY, fillWidth, sliderHeight, MY_BROWN); // Línea del slider
+    int fillWidth = value * sliderWidth;                                    // Ancho del rectángulo de relleno
+    DibujarRectangulo(sliderX, sliderY, fillWidth, sliderHeight, MY_BROWN); // Línea del slider
 
-        // Dibujar círculo (handle)
-        int handleX = sliderX + value * sliderWidth;
-        int handleY = sliderY + sliderHeight / 2;
-        DibujarCirculo(handleX, handleY, handleRadius, MY_BLACK);
+    // Dibujar círculo (handle)
+    int handleX = sliderX + value * sliderWidth;
+    int handleY = sliderY + sliderHeight / 2;
+    DibujarCirculo(handleX, handleY, handleRadius, MY_BLACK);
 
-        // Mostrar el porcentaje seleccionado al lado del slider
-        DibujarTextos(TextFormat(" %.0f%%", value * 100), sliderX + sliderWidth + 20, sliderY, 50, MY_BLACK);
-        DibujarTextos("Sonido", sliderX - 200, sliderY, 50, MY_BLACK);
+    // Mostrar el porcentaje seleccionado al lado del slider
+    DibujarTextos(TextFormat(" %.0f%%", value * 100), sliderX + sliderWidth + 20, sliderY, 50, MY_BLACK);
+    DibujarTextos("Sonido", sliderX - 200, sliderY, 50, MY_BLACK);
 
-          const char *salir = "Presiona enter para salir";
-            int screenWidth = (width_ / 2) - (MeasureText(salir, 50) / 2);
-            int screenHeight = GetAlturaPantalla();
-            
-        DibujarTextos(salir, screenWidth, screenHeight - 100, 50, MY_BLACK);
+    const char *salir = "Presiona enter para salir";
+    int screenWidth = (width_ / 2) - (MeasureText(salir, 50) / 2);
+    int screenHeight = GetAlturaPantalla();
 
+    DibujarTextos(salir, screenWidth, screenHeight - 100, 50, MY_BLACK);
+
+    return value;
+}
+
+float ElMotorRaylib::ajustesRenderSFX(float value)
+{
+    MiColor colorPersonalizado(217, 181, 137, 255);
+    Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
+    ClearBackground(customColor);
+
+    // variables del slider
+    const char *titulo = "Ajustes";
+    int tituloSize = 50;
+    int tituloX = (width_ / 2) - (MeasureText(titulo, tituloSize) / 2);
+    int tituloY = 50;
+    int sliderWidth = 400; // Ancho del slider
+    int sliderHeight = 40; // Altura del slider
+    int sliderX = tituloX - 100; // Posición X del slider
+    int sliderY = tituloY + 300; // Posición Y del slider
+    int handleRadius = 20; // Radio del círculo (control deslizante)
+
+    Vector2 mousePos = GetMousePosition(); // tiene que ser este tipo por que es lo que devuelve esta funcion
+    if (IsMouseButtonDown(MOUSE_LEFT_BUTTON))
+    {
+        if (mousePos.x >= sliderX && mousePos.x <= sliderX + sliderWidth &&
+            mousePos.y >= sliderY && mousePos.y <= sliderY + sliderHeight)
+        {
+            // Calcular el valor basado en la posición del mouse
+            value = (mousePos.x - sliderX) / (float)sliderWidth;
+            value = std::clamp(value, 0.0f, 1.0f); // Asegurar que esté entre 0.0 y 1.0
+        }
+    }
+
+    // Dibujar slider
+    DibujarRectangulo(sliderX, sliderY, sliderWidth, sliderHeight, MY_GOLD); // Línea del slider
+
+    int fillWidth = value * sliderWidth;                                    // Ancho del rectángulo de relleno
+    DibujarRectangulo(sliderX, sliderY, fillWidth, sliderHeight, MY_BROWN); // Línea del slider
+
+    // Dibujar círculo (handle)
+    int handleX = sliderX + value * sliderWidth;
+    int handleY = sliderY + sliderHeight / 2;
+    DibujarCirculo(handleX, handleY, handleRadius, MY_BLACK);
+
+    // Mostrar el porcentaje seleccionado al lado del slider
+    DibujarTextos(TextFormat(" %.0f%%", value * 100), sliderX + sliderWidth + 20, sliderY, 50, MY_BLACK);
+    DibujarTextos("SFX", sliderX - 200, sliderY, 50, MY_BLACK);
 
     return value;
 }

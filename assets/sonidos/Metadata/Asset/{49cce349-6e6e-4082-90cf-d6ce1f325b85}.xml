@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="EncodableAsset" id="{49cce349-6e6e-4082-90cf-d6ce1f325b85}">
+		<property name="assetPath">
+			<value>Grabados/</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{0081cce3-c8a1-473e-9ce8-0499efe8869e}</destination>
+		</relationship>
+	</object>
+</objects>

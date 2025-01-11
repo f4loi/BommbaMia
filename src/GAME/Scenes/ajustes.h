@@ -8,7 +8,7 @@
 class Ajustes : public Escena
 {
 public:
-    Ajustes();
+    Ajustes(std::shared_ptr<AlmondSE> soundEngine);
     ~Ajustes();
 
     void iniciarAjustes();     // Inicializa las variables del menú
@@ -29,11 +29,15 @@ public:
         bucleAjustesRender();
     };
 
+    void volumenMusica(); // Ajusta el volumen de la música
+    void volumenSFX();    // Ajusta el volumen de los efectos de sonido
+
     //variables
     float valor_musica = 0.78;
+    float valor_sfx = 0.78; 
 
 private:
-    
+    std::shared_ptr<AlmondSE> soundEngine;
     
 };
 

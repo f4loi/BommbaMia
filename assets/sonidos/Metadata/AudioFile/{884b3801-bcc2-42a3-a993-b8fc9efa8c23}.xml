@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{884b3801-bcc2-42a3-a993-b8fc9efa8c23}">
+		<property name="note">
+			<value>Obtencion: Grabado en el estudio, rasgando un papel
+
+Resolucion:
+
+APico: -5.5 dBFS</value>
+		</property>
+		<property name="assetPath">
+			<value>Grabados/folio2.ogg</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>2.3328571428571427</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{0081cce3-c8a1-473e-9ce8-0499efe8869e}</destination>
+		</relationship>
+	</object>
+</objects>

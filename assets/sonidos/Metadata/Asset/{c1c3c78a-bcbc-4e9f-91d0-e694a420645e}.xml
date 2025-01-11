@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="EncodableAsset" id="{c1c3c78a-bcbc-4e9f-91d0-e694a420645e}">
+		<property name="note">
+			<value>Obtencion: Grabado por nuestros propios medios
+
+Resolucion:
+
+APico: -12 dBFS</value>
+		</property>
+		<property name="assetPath">
+			<value>Musica/</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{0081cce3-c8a1-473e-9ce8-0499efe8869e}</destination>
+		</relationship>
+	</object>
+</objects>

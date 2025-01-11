@@ -25,7 +25,7 @@ int main() {
     Juego juego(motorRaylib, fmodEngine);
     Menu menu(fmodEngine);
     Intro intro;
-    Ajustes ajustes;
+    Ajustes ajustes(fmodEngine);
     //inicializa las escenas
     juego.init();
     menu.init();

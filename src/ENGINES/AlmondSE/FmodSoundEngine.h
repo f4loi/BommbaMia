@@ -7,7 +7,8 @@
 #include <unordered_map>
 #include <string>
 
-class FmodSoundEngine : public AlmondSE {
+class FmodSoundEngine : public AlmondSE
+{
 public:
     explicit FmodSoundEngine(EntityManager &entityManager);
     ~FmodSoundEngine() override;
@@ -24,6 +25,8 @@ public:
     void update() override;
 
     void loadBank(const std::string &bankPath); // Cargar un banco de sonido
+
+    void setBusVolume(const std::string &busPath, float volume);
 
 private:
     EntityManager &entityManager;

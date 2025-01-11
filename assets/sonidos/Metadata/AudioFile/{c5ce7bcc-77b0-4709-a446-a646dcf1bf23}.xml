@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{c5ce7bcc-77b0-4709-a446-a646dcf1bf23}">
+		<property name="note">
+			<value>Obtencion: Grabado en el estudio, crujiendonos los dedos
+
+Resolucion:
+
+APico: -11 dBFS</value>
+		</property>
+		<property name="assetPath">
+			<value>Grabados/crujidos.ogg</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>11.0249996</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>1.9882086167800455</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{0081cce3-c8a1-473e-9ce8-0499efe8869e}</destination>
+		</relationship>
+	</object>
+</objects>

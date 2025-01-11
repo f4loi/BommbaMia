@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{e9d4d5bd-5d43-41ec-a406-b56ad6cd933a}">
+		<property name="note">
+			<value>Obtencion: Sintetizado desde CSound
+
+Resolucion:
+
+APico: -6 dBFS</value>
+		</property>
+		<property name="assetPath">
+			<value>Sintetizados/menu1.ogg</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>8</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>0.20025000000000001</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{0081cce3-c8a1-473e-9ce8-0499efe8869e}</destination>
+		</relationship>
+	</object>
+</objects>
