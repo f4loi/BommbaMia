@@ -266,6 +266,7 @@ void Juego::bucleJuegoUpdate()
         {
             bombSystem.crearBomba(player, em);
         }
+
         bombSystem.updateBombs(em, soundEngine.get(), deltaTime);
 
         // 4) Movimiento del NPC
@@ -280,6 +281,10 @@ void Juego::bucleJuegoUpdate()
         // 5) Ejecuta el árbol de comportamiento (si lo tienes configurado)
         iaSystem.ejecutarBT(em, npc, mapSystem.getMap());
         gameplay.moveOrDie();
+        if(inputMap.at("prueba"))
+        {
+            gameplay.recolocarPowerUps(mapSystem, em.powerUps.get(player.powerUp_key).collectedPowerUps);
+        }
     }
 
     // 6) Actualizar sistema de audio
