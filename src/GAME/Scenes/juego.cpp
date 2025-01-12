@@ -37,7 +37,8 @@ Juego::Juego(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine)
 {
 }
 
-Juego::~Juego() {
+Juego::~Juego()
+{
     soundEngine->shutdown();
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     motorRaylib.closeMotor();
@@ -79,17 +80,16 @@ void Juego::iniciarEntidades()
     renderComponent renderMusica{0, colorPersonalizado3};
     soundComponent soundMusica{
         "event:/Musica/TemaPropio", // Ruta del evento
-        false,                    // Reproducir inmediatamente
-        false,                    // En bucle
-        false,                    // Está reproduciendo
-        1.0f                     // Volumen predeterminado
+        false,                      // Reproducir inmediatamente
+        false,                      // En bucle
+        false,                      // Está reproduciendo
+        1.0f                        // Volumen predeterminado
     };
     powerUpComponent powerBloqueMusica{};
     bombaComponent bombaMusica{};
     iaComponent musicatieneBT{false};
 
     em.createEntityComponents(musicaPartida, fisicaMusica, renderMusica, powerBloqueMusica, soundMusica, bombaMusica, musicatieneBT);
-
 }
 
 void Juego::iniciarMap()
@@ -142,9 +142,6 @@ void Juego::iniciarIA()
     physics.saveIaSystem(iaSystem);
 
     // Calcula una sola vez la ruta A* (ejemplo: de nodo ID=112 a ID=0)
-    
-
-
 
     auto npc = em.getEntityOfType(EntityType::NPC);
     auto &fisica = em.fisicas.get(npc.fisica_key);
@@ -189,7 +186,7 @@ void Juego::reset()
 {
     Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
     soundEngine->stopSound(em, musicaPartida);
-    
+
     auto entities = em.getEntities();
 
     for (auto &e : entities)
@@ -201,10 +198,10 @@ void Juego::reset()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     iniciarMap();
-    //limpiamos los nodos antes de iniciar la ia
+    // limpiamos los nodos antes de iniciar la ia
 
     iniciarIA();
-    npcPath.clear();  // Limpia el vector
+    npcPath.clear(); // Limpia el vector
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
     motorRaylib.ReiniciaMAtrizDibujado();
 
@@ -228,10 +225,13 @@ void Juego::bucleJuegoUpdate()
     // Obtenemos la entidad del jugador
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
 
-    if (npcPath.empty()){
+    if (npcPath.empty())
+    {
         std::cout << "No se encontró un camino." << std::endl;
-        npcPath = iaSystem.encontrarCamino(11,13, 1,1, heuristic);
-    }else{
+        npcPath = iaSystem.encontrarCamino(11, 13, 1, 1, heuristic);
+    }
+    else
+    {
         std::cout << "Camino encontrado: " << std::endl;
         for (auto connection : npcPath)
         {
@@ -245,6 +245,14 @@ void Juego::bucleJuegoUpdate()
     {
         Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
         soundEngine->playSound(em, musicaPartida);
+        if (this->getESM()->estado == 3)
+        {
+            soundEngine->pauseSound(em, musicaPartida, true);
+        }
+        else
+        {
+            soundEngine->pauseSound(em, musicaPartida, false);
+        }
         // 1) Actualizar input del jugador
         inputSystem.actualizarInputMap();
         const auto &inputMap = inputSystem.getInputMap();
