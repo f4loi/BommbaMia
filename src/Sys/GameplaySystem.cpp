@@ -4,7 +4,6 @@
 #include <random> // Para std::random_device y std::mt19937
 #include "../utils/Const.h"
 
-
 /*
     Lista de power-ups:
     - BOMB_UP
@@ -16,7 +15,6 @@
     - SPEED_DOWN
     - PUSH_BOMB
 */
-
 
 void GameplaySystem::aplicarPowerUp(Entity &jugador, PowerUpType tipo)
 {
@@ -88,9 +86,35 @@ void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porc
 
     // Lista predefinida de power-ups
     std::vector<PowerUpType> listaPowerUps = {
-        PowerUpType::PUSH_BOMB, PowerUpType::PUSH_BOMB, PowerUpType::PUSH_BOMB, PowerUpType::PUSH_BOMB, PowerUpType::PUSH_BOMB,
-        PowerUpType::PUSH_BOMB, PowerUpType::PUSH_BOMB,PowerUpType::PUSH_BOMB,PowerUpType::PUSH_BOMB,PowerUpType::PUSH_BOMB,
-        PowerUpType::PUSH_BOMB, PowerUpType::PUSH_BOMB, PowerUpType::PUSH_BOMB};
+        // 9 BOMB_UP
+        PowerUpType::BOMB_UP, PowerUpType::BOMB_UP, PowerUpType::BOMB_UP,
+        PowerUpType::BOMB_UP, PowerUpType::BOMB_UP, PowerUpType::BOMB_UP,
+        PowerUpType::BOMB_UP, PowerUpType::BOMB_UP, PowerUpType::BOMB_UP,
+
+        // 9 BOMB_DOWN
+        PowerUpType::BOMB_DOWN, PowerUpType::BOMB_DOWN, PowerUpType::BOMB_DOWN,
+        PowerUpType::BOMB_DOWN, PowerUpType::BOMB_DOWN, PowerUpType::BOMB_DOWN,
+        PowerUpType::BOMB_DOWN, PowerUpType::BOMB_DOWN, PowerUpType::BOMB_DOWN,
+
+        // 6 EXP_RANGE_UP
+        PowerUpType::EXP_RANGE_UP, PowerUpType::EXP_RANGE_UP, PowerUpType::EXP_RANGE_UP,
+        PowerUpType::EXP_RANGE_UP, PowerUpType::EXP_RANGE_UP, PowerUpType::EXP_RANGE_UP,
+
+        // 6 EXP_RANGE_DOWN
+        PowerUpType::EXP_RANGE_DOWN, PowerUpType::EXP_RANGE_DOWN, PowerUpType::EXP_RANGE_DOWN,
+        PowerUpType::EXP_RANGE_DOWN, PowerUpType::EXP_RANGE_DOWN, PowerUpType::EXP_RANGE_DOWN,
+
+        // 4 SPEED_UP
+        PowerUpType::SPEED_UP, PowerUpType::SPEED_UP, PowerUpType::SPEED_UP, PowerUpType::SPEED_UP,
+
+        // 4 SPEED_DOWN
+        PowerUpType::SPEED_DOWN, PowerUpType::SPEED_DOWN, PowerUpType::SPEED_DOWN, PowerUpType::SPEED_DOWN,
+
+        // 2 PUSH_BOMB
+        PowerUpType::PUSH_BOMB, PowerUpType::PUSH_BOMB,
+
+        // 1 EXP_RANGE_MAX
+        PowerUpType::EXP_RANGE_MAX};
 
     // Mezclar la lista de power-ups
     std::random_device rd;
@@ -135,10 +159,9 @@ void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porc
     }
 }
 
-
 void GameplaySystem::recolocarPowerUps(MapSystem &mapSystem, std::vector<PowerUpType> collectedPowerUps)
 {
-    
+
     std::vector<std::pair<int, int>> celdasVacias;
     for (int y = 0; y < mapSystem.getHeight(); y++)
     {
@@ -168,6 +191,4 @@ void GameplaySystem::recolocarPowerUps(MapSystem &mapSystem, std::vector<PowerUp
 
         mapSystem.setTile(x, y, static_cast<int>(powerUp));
     }
-
-
 }
