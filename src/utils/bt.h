@@ -5,10 +5,13 @@
 #include <vector>
 #include <memory>
 #include <string>
+#include "graph.h"
 
 class EntityManager;  
 class Entity;         
 class IASystem;  
+class Enemy;
+
 
 
 // Clase base Node

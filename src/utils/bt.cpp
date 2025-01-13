@@ -1,22 +1,25 @@
 #include "bt.h"
 #include "../Sys/IAsystem.h"            // ahora sí puedes incluir IASystem
+#include "../Sys/Enemy.h"
 #include "../AlmondGE/EntityManager.h"   // y EntityManager
 #include "../CMP/Entity.h"
 #include "../Sys/MapSystem.h"
+#include <cmath>
+
 
 
 /*====================== HEURISTICS ====================================*/
-//---------------// Heurística simple
-//---------------class SimpleHeuristic : public Heuristics
-//---------------{
-//---------------public:
-//---------------    double estimate(Nodo *current, Nodo *goal) const override
-//---------------    {
-//---------------        return 0;
-//---------------    }
-//---------------};
-//---------------
-//---------------SimpleHeuristic heuristic;
+// Heurística simple
+class SimpleHeuristic : public Heuristics
+{
+public:
+    double estimate(Nodo *current, Nodo *goal) const override
+    {
+        return 0;
+    }
+};
+
+SimpleHeuristic heuristic;
 
 
 
@@ -96,16 +99,43 @@ bool Condition::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entit
 
     return r;
 }
-
+std::vector<Conexion*> npcPath;
 // Implementación de Act
 Act::Act(ActionType type) : actionType(type) {}
 
 bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, IASystem& iaSystem) {
     // Manejo de acciones con un switch
+    Enemy enemy;
     switch (actionType) {
         case ActionType::PonerseACubierto:
             std::cout << "ACCIÓN: Ponerse a cubierto\n";
-            
+
+
+
+
+            if (npcPath.empty()){
+                std::cout << "No se encontró un camino." << std::endl;
+                npcPath = iaSystem.encontrarCamino(11,13, 1,1, heuristic);
+            }
+            else{
+                std::cout << "Camino encontrado: " << std::endl;
+                for (auto connection : npcPath)
+                {
+                    std::cout << connection->getFrom()->getId() << " -> "
+                              << connection->getTo()->getId()
+                              << " (Cost: " << connection->getCoste() << ")" << std::endl;
+                }
+            }
+
+            enemy.actualizarCamino(npcPath, em, e);
+
+            enemy.toMove(em, e);
+            enemy.update(em);
+
+
+
+
+
             return true;
         case ActionType::IrAlDestino:
             std::cout << "ACCIÓN: Ir al destino\n";
@@ -118,3 +148,34 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
             return false;
     }
 }
+/*
+double euclideanDistance(int x1, int y1, int x2, int y2) {
+    return sqrt(pow(x2 - x1, 2) + pow(y2 - y1, 2));
+}
+
+void encontrarDestino(EntityManager& em, Entity& e, std::vector<std::vector<int>> mapa){
+    auto &fisica = em.fisicas.get(e.fisica_key);
+    double r = 100.0f;
+    int rX = fisica.tileX;
+    int rZ = fisica.tileZ;
+    for(int i=0; i<mapa.size(); i++){
+        for(int j=0; j<mapa[0].size(); j++){
+            if(i == fisica.tileX && j == fisica.tileZ){
+                //Este nodo no cuenta pq es donde estoy yo
+            }
+            else {
+                //Miro la distancia con este nodo
+                //r = euclideanDistance(fisica.tileX, fisica.tileZ, i, j);
+                if(r > euclideanDistance(fisica.tileX, fisica.tileZ, i, j)){
+                    if(mapa[i][j] == 0 || mapa[i][j] == 9){
+                        r = euclideanDistance(fisica.tileX, fisica.tileZ, i, j);
+                        rX = i;
+                        rZ = j;
+                    }
+                }
+            }
+        }
+    }
+
+    std::cout<<"La distancia mas cercana es\n";
+}*/
