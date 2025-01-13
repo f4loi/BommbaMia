@@ -30,7 +30,6 @@ private:
     MapSystem mapSystem;
     Enemy enemy;
 
-    std::vector<Conexion*> npcPath;
     bool jugando;
     int seleccionActual;
     float tiempoRestante;
