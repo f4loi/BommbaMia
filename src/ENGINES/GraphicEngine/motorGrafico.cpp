@@ -110,6 +110,7 @@ ElMotorRaylib::~ElMotorRaylib()
     UnloadTexture(dos);
     UnloadTexture(uno);
     UnloadTexture(logoTexture);
+    UnloadTexture(logoJuegoTexture);
     CloseWindow();
     instancia_ = nullptr;
 }
@@ -136,6 +137,7 @@ void ElMotorRaylib::closeMotor()
     UnloadTexture(dos);
     UnloadTexture(uno);
     UnloadTexture(logoTexture);
+    UnloadTexture(logoJuegoTexture);
     CloseWindow(); // Liberar los recursos de Raylib
 }
 
@@ -520,6 +522,7 @@ void ElMotorRaylib::configurarCamara()
 void ElMotorRaylib::iniciarMotor()
 {
     logoTexture = LoadTexture("assets/almondLogo.png");
+    logoJuegoTexture = LoadTexture("assets/logoJuego.png");
     SetTargetFPS(55); // seria crear otra en nuestro motor
     configurarCamara();
     // para pintar debugger
@@ -534,6 +537,19 @@ void ElMotorRaylib::iniciarMotor()
     */
 void ElMotorRaylib::menuRender(int OpcionSeleccionada)
 {
+    MiColor miColorLogo(217, 181, 137, 255);
+    Color colorLogo = {miColorLogo.r, miColorLogo.g, miColorLogo.b, miColorLogo.a}; // Color personalizado con opacidad completa
+    float logoX = (float)(GetScreenWidth() - logoJuegoTexture.width) / 2.0f;
+    float logoY = (float)(GetScreenHeight() / 4) - (logoJuegoTexture.height / 2.0f) + 40; // Posicionar en el primer cuarto de la pantalla
+        // DibujarTextos("3", GetAnchuraPantalla() / 2, GetAlturaPantalla() / 2, 50, RED);
+        DrawTexturePro(
+            logoJuegoTexture,
+            {0, 0, (float)logoJuegoTexture.width, (float)logoJuegoTexture.height},
+            {logoX, logoY, (float)logoJuegoTexture.width, (float)logoJuegoTexture.height},
+            {0, 0},
+            0.0f,
+            colorLogo);
+
     // Fondo del menú
     MiColor colorPersonalizado(217, 181, 137, 255);
     Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
@@ -543,7 +559,7 @@ void ElMotorRaylib::menuRender(int OpcionSeleccionada)
     const char *titulo = "BOMMBAMIA!";
     int tituloSize = 40;
     int tituloX = (width_ / 2) - (MeasureText(titulo, tituloSize) / 2);
-    int tituloY = 100;
+    int tituloY = logoY + logoJuegoTexture.height - 80;
     MiColor colorPersonalizado2(44, 21, 22, 255);
     DibujarTextos(titulo, tituloX, tituloY, tituloSize, colorPersonalizado2);
 
@@ -552,15 +568,15 @@ void ElMotorRaylib::menuRender(int OpcionSeleccionada)
     const char *opcionAjustes = "2. AJUSTES";
     const char *opcionSalir = "3. SALIR";
 
-    int opcionSize = 30;
-    int espacioOpciones = 50;
+    int opcionSize = 50;
+    int espacioOpciones = 70;
 
     // Coordenadas para las opciones
     int opcionJugarX = (width_ / 2) - (MeasureText(opcionJugar, opcionSize) / 2);
-    int opcionAjustesX = (width_ / 2) - (MeasureText(opcionAjustes, opcionSize) / 2);
-    int opcionSalirX = (width_ / 2) - (MeasureText(opcionSalir, opcionSize) / 2);
+    int opcionAjustesX = opcionJugarX;
+    int opcionSalirX = opcionJugarX;
 
-    int opcionJugarY = tituloY + 100;
+    int opcionJugarY = tituloY + 60;
     int opcionAjustesY = opcionJugarY + espacioOpciones;
     int opcionSalirY = opcionAjustesY + espacioOpciones;
 
