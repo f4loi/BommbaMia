@@ -77,7 +77,7 @@ void IASystem::crearBT(EntityManager& em, Entity& entidad) {
     iacomponent.sequence->children.push_back(iacomponent.act3);
 }
 
-void IASystem::ejecutarBT(EntityManager& em, Entity& entidad, std::vector<std::vector<int>> mapa) {
+void IASystem::ejecutarBT(EntityManager& em, Entity& entidad, std::vector<std::vector<int>> mapa, MapSystem& mapsys, BombSystem& bombsys) {
     auto &iacomponent = em.ia.get(entidad.ia_key);
-    iacomponent.root->run(mapa, em, entidad, *this);
+    iacomponent.root->run(mapa, em, entidad, *this, mapsys, bombsys);
 }

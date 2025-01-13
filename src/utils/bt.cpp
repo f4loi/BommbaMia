@@ -4,6 +4,7 @@
 #include "../AlmondGE/EntityManager.h"   // y EntityManager
 #include "../CMP/Entity.h"
 #include "../Sys/MapSystem.h"
+#include "../Sys/BombSystem.h"
 #include <cmath>
 
 
@@ -24,10 +25,10 @@ SimpleHeuristic heuristic;
 
 
 // Implementación de Sequence
-bool Sequence::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, IASystem& iaSystem) {
+bool Sequence::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, IASystem& iaSystem, MapSystem& mapsystem, BombSystem& bombsystem) {
     std::cout << "EJECUTO NODO SECUENCIA\n";
     for (const auto& child : children) {
-        if (!child->run(mapa, em, e, iaSystem)) {
+        if (!child->run(mapa, em, e, iaSystem, mapsystem, bombsystem)) {
             return false; // Fracaso si uno de los hijos falla
         }
     }
@@ -35,10 +36,10 @@ bool Sequence::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity
 }
 
 // Implementación de Selector
-bool Selector::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, IASystem& iaSystem) {
+bool Selector::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, IASystem& iaSystem, MapSystem& mapsystem, BombSystem& bombsystem) {
     std::cout << "EJECUTO NODO SELECTOR\n";
     for (const auto& child : children) {
-        if (child->run(mapa, em, e, iaSystem)) {
+        if (child->run(mapa, em, e, iaSystem, mapsystem, bombsystem)) {
             return true; // Éxito si uno de los hijos tiene éxito
         }
     }
@@ -48,7 +49,7 @@ bool Selector::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity
 // Implementación de Condition
 Condition::Condition(ConditionType ctype) : conditionType(ctype) {}
 
-bool Condition::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, IASystem& iaSystem) {
+bool Condition::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, IASystem& iaSystem, MapSystem& mapsystem, BombSystem& bombsystem) {
     bool r = true;
     std::cout<<"Ejecuto condicion\n";
     auto &fisicamia = em.fisicas.get(e.fisica_key);
@@ -100,10 +101,14 @@ bool Condition::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entit
     return r;
 }
 std::vector<Conexion*> npcPath;
+
+void bt::limpiarNpcPath(){
+    npcPath.clear();
+}
 // Implementación de Act
 Act::Act(ActionType type) : actionType(type) {}
 
-bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, IASystem& iaSystem) {
+bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, IASystem& iaSystem, MapSystem& mapsystem, BombSystem& bombsystem) {
     // Manejo de acciones con un switch
     Enemy enemy;
     switch (actionType) {
@@ -142,6 +147,18 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
             return true;
         case ActionType::PonerBomba:
             std::cout << "ACCIÓN: Poner bomba\n";
+            if(bombaplaced == false){
+                bombsystem.crearBomba(e, em, mapsystem);
+                bombaplaced = true;
+            }
+            else {
+                espera--;
+                if(espera == 0){
+                    bombaplaced = false;
+                    espera = 1000;
+
+                }
+            }
             return true;
         default:
             std::cout << "ACCIÓN: Desconocida\n";

@@ -29,7 +29,7 @@ public:
     Grafo& getGrafo() { return grafo; }
 
     void crearBT(EntityManager&, Entity&);
-    void ejecutarBT(EntityManager&, Entity&, std::vector<std::vector<int>>);
+    void ejecutarBT(EntityManager& em, Entity& entidad, std::vector<std::vector<int>> mapa, MapSystem& mapsys, BombSystem& bombsys);
 
 };
 

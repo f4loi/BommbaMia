@@ -163,7 +163,7 @@ void Juego::iniciarTodo()
     iniciarIA();
     motorRaylib.iniciarMotor();
 
-    soundEngine->init("../src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
+    soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
@@ -173,6 +173,7 @@ void Juego::iniciarTodo()
 
 void Juego::reset()
 {
+    bt b;
     Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
     soundEngine->stopSound(em, musicaPartida);
 
@@ -190,7 +191,7 @@ void Juego::reset()
     // limpiamos los nodos antes de iniciar la ia
 
     iniciarIA();
-    //npcPath.clear(); // Limpia el vector
+    b.limpiarNpcPath(); // Limpia el vector
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
     motorRaylib.ReiniciaMAtrizDibujado();
 
@@ -262,7 +263,7 @@ void Juego::bucleJuegoUpdate()
 
 
         // 5) Ejecuta el árbol de comportamiento (si lo tienes configurado)
-        iaSystem.ejecutarBT(em, npc, mapSystem.getMap());
+        iaSystem.ejecutarBT(em, npc, mapSystem.getMap(), mapSystem, bombSystem);
         gameplay.moveOrDie();
     }
 
