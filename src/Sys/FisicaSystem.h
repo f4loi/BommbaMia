@@ -12,7 +12,7 @@ class FisicaSystem
 {
 public:
 
-    void handleExplosionRastroCollisions(EntityManager &em);
+    void handleExplosionRastroCollisions(EntityManager &em, MapSystem &mapSystem);
 
     void update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, MapSystem &mapSystem, GameplaySystem &gameplaySystem);
     void moverEntityPorTeclado(const std::unordered_map<std::string, bool> &inputMap, Entity &player, EntityManager &em);
@@ -39,7 +39,7 @@ public:
     bool calcularExplosionConDestruible(int checkX, int checkZ, std::vector<Entity> &bloquesDestruibles, std::vector<Entity> &bloquesAEliminar, EntityManager &em, float tileSize);
     bool calcularExplosionConBomba(int checkX, int checkZ, std::vector<Entity> &bombas, EntityManager &em, float tileSize);
     bool calcularExplosionConPersonajes(int checkX, int checkZ, EntityManager &em, float tileSize);
-    void updateExplosionRastros(float deltaTime);
+    void updateExplosionRastros(float deltaTime, MapSystem &mapSystem);
     /*********************************************************/
 
     void saveIaSystem(IASystem& iaSystem);
