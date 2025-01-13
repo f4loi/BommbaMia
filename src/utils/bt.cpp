@@ -44,12 +44,12 @@ bool Condition::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entit
                 std::cout<<"TENGO UNA BOMBA ARRIBA O ABAJO\n";
                 r = false;
                 for(int i=1; i<3; i++) {
-                    if(bombapos.tileZ > miposz && mapa[miposz+i][miposz] == 1) {
+                    if(bombapos.tileZ > miposz && mapa[miposz+i][miposx] == 1) {
                         std::cout<<"TENGO UN MURO ABAJO\n";
                         r = true;
                         break;
                     }
-                    if(bombapos.tileZ < miposz && mapa[miposz-i][miposz] == 1) {
+                    if(bombapos.tileZ < miposz && mapa[miposz-i][miposx] == 1) {
                         std::cout<<"TENGO UN MURO ARRIBA\n";
                         r = true;
                         break;
@@ -57,7 +57,7 @@ bool Condition::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entit
                 // r = false;
                 }
             }
-            if(bombapos.tileZ == miposz && abs(bombapos.tileX - miposx) <= 3) {
+                if(bombapos.tileZ == miposz && abs(bombapos.tileX - miposx) <= 3) {
                 std::cout<<"TENGO UNA BOMBA IZQUIERDA O DERECHA\n";
                 r = false;
                 for(int i=1; i<3; i++) {
