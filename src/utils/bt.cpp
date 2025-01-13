@@ -46,16 +46,8 @@ bool Selector::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity
     return false; // Fracaso si ninguno tiene éxito
 }
 
-// Implementación de Condition
-Condition::Condition(ConditionType ctype) : conditionType(ctype) {}
-
-bool Condition::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, IASystem& iaSystem, MapSystem& mapsystem, BombSystem& bombsystem) {
+bool casillaEsSalva(std::vector<std::vector<int>> mapa, EntityManager& em, int miposx, int miposz){
     bool r = true;
-    std::cout<<"Ejecuto condicion\n";
-    auto &fisicamia = em.fisicas.get(e.fisica_key);
-    int miposx = fisicamia.tileX;
-    int miposz = fisicamia.tileZ;
-
     for(Entity e : em.getEntities()) {
         if(e.type == EntityType::BOMBA) {
             auto &bombapos = em.fisicas.get(e.fisica_key);
@@ -109,6 +101,18 @@ bool Condition::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entit
 
     return r;
 }
+
+// Implementación de Condition
+Condition::Condition(ConditionType ctype) : conditionType(ctype) {}
+
+bool Condition::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, IASystem& iaSystem, MapSystem& mapsystem, BombSystem& bombsystem) {
+    std::cout<<"Ejecuto condicion\n";
+    auto &fisicamia = em.fisicas.get(e.fisica_key);
+    int miposx = fisicamia.tileX;
+    int miposz = fisicamia.tileZ;
+
+    return casillaEsSalva(mapa, em, miposx, miposz);
+}
 std::vector<Conexion*> npcPath;
 
 void bt::limpiarNpcPath(){
@@ -116,6 +120,24 @@ void bt::limpiarNpcPath(){
 }
 // Implementación de Act
 Act::Act(ActionType type) : actionType(type) {}
+
+MiVector2 aDondeVoy(std::vector<std::vector<int>> mapa, int estoyx, int estoyz, EntityManager& em){
+    int rondo = 5;
+    
+    for(int i=0;i<rondo;i++){
+        for(int j=0;j<rondo;j++){
+            if(estoyz+i < mapa.size() && estoyz-i >= 0 && estoyx < mapa[0].size() && estoyx >= 0){
+                if(i==0 || i==rondo){
+                    casillaEsSalva(mapa, em, i,j);
+                }else if(j==0 || j==rondo){
+                    casillaEsSalva(mapa, em, i,j);
+                }
+            }
+        }
+    }
+
+    return {1, 12};
+}
 
 bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, IASystem& iaSystem, MapSystem& mapsystem, BombSystem& bombsystem) {
     // Manejo de acciones con un switch
@@ -129,9 +151,12 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
             int miposx = fisicamia.tileX;
             int miposz = fisicamia.tileZ;
 
+            //DECIDO DONDE ME PONGO A CUBIERTO
+            MiVector2 destino = aDondeVoy(mapa, miposx, miposz, em);
+
             if (npcPath.empty()){
                 std::cout << "No se encontró un camino." << std::endl;
-                npcPath = iaSystem.encontrarCamino(miposz,miposx, 1,1, heuristic);
+                npcPath = iaSystem.encontrarCamino(miposz,miposx, destino.x,destino.y, heuristic);
             }
             else{
                 std::cout << "Camino encontrado: " << std::endl;
@@ -156,6 +181,8 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
         }
         case ActionType::IrAlDestino: {
             std::cout << "ACCIÓN: Ir al destino\n";
+            //DECIDO A DONDE VOY MiVector2 destino = aDondeVoy(mapa, miposx, miposz, em);
+            
             return true;
         }
         case ActionType::PonerBomba: {
@@ -180,6 +207,9 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
         }
     }
 }
+
+
+
 /*
 double euclideanDistance(int x1, int y1, int x2, int y2) {
     return sqrt(pow(x2 - x1, 2) + pow(y2 - y1, 2));
