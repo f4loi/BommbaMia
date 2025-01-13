@@ -65,17 +65,26 @@ bool Condition::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entit
                 std::cout<<"TENGO UNA BOMBA ARRIBA O ABAJO\n";
                 r = false;
                 for(int i=1; i<3; i++) {
-                    if(bombapos.tileZ > miposz && mapa[miposz+i][miposx] == 1) {
-                        std::cout<<"TENGO UN MURO ABAJO\n";
-                        r = true;
-                        break;
+                    if(miposz+i < mapa.size() && miposz-i >= 0 && miposx < mapa[0].size() && miposx >= 0) {
+                        if(mapa[miposz+i][miposx] == 7) {
+                            std::cout<<"TENGO UNA BOMBA ABAJO\n";
+                            break;
+                        }
+                        if(mapa[miposz-i][miposx] == 7) {
+                            std::cout<<"TENGO UNA BOMBA ARRIBA\n";
+                            break;
+                        }
+                        if(bombapos.tileZ > miposz && mapa[miposz+i][miposx] == 1) {
+                            std::cout<<"TENGO UN MURO ABAJO\n";
+                            r = true;
+                            break;
+                        }
+                        if(bombapos.tileZ < miposz && mapa[miposz-i][miposx] == 1) {
+                            std::cout<<"TENGO UN MURO ARRIBA\n";
+                            r = true;
+                            break;
+                        }
                     }
-                    if(bombapos.tileZ < miposz && mapa[miposz-i][miposx] == 1) {
-                        std::cout<<"TENGO UN MURO ARRIBA\n";
-                        r = true;
-                        break;
-                    }
-                // r = false;
                 }
             }
                 if(bombapos.tileZ == miposz && abs(bombapos.tileX - miposx) <= 3) {
@@ -112,15 +121,17 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
     // Manejo de acciones con un switch
     Enemy enemy;
     switch (actionType) {
-        case ActionType::PonerseACubierto:
+        case ActionType::PonerseACubierto:{
             std::cout << "ACCIÓN: Ponerse a cubierto\n";
 
 
-
+            auto &fisicamia = em.fisicas.get(e.fisica_key);
+            int miposx = fisicamia.tileX;
+            int miposz = fisicamia.tileZ;
 
             if (npcPath.empty()){
                 std::cout << "No se encontró un camino." << std::endl;
-                npcPath = iaSystem.encontrarCamino(11,13, 1,1, heuristic);
+                npcPath = iaSystem.encontrarCamino(miposz,miposx, 1,1, heuristic);
             }
             else{
                 std::cout << "Camino encontrado: " << std::endl;
@@ -142,10 +153,12 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
 
 
             return true;
-        case ActionType::IrAlDestino:
+        }
+        case ActionType::IrAlDestino: {
             std::cout << "ACCIÓN: Ir al destino\n";
             return true;
-        case ActionType::PonerBomba:
+        }
+        case ActionType::PonerBomba: {
             std::cout << "ACCIÓN: Poner bomba\n";
             if(bombaplaced == false){
                 bombsystem.crearBomba(e, em, mapsystem);
@@ -160,9 +173,11 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
                 }
             }
             return true;
-        default:
+        }
+        default: {
             std::cout << "ACCIÓN: Desconocida\n";
             return false;
+        }
     }
 }
 /*
