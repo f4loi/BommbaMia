@@ -167,15 +167,6 @@ void FmodSoundEngine::updateSoundParameters(EntityManager &em, Entity &entity)
 }
 
 
-void FmodSoundEngine::updateListenerAttributes(const float position[3], const float forward[3], const float up[3])
-{
-    FMOD_3D_ATTRIBUTES listenerAttributes = {};
-    listenerAttributes.position = {position[0], position[1], position[2]};
-    listenerAttributes.forward = {forward[0], forward[1], forward[2]};
-    listenerAttributes.up = {up[0], up[1], up[2]};
-
-    system->setListenerAttributes(0, &listenerAttributes);
-}
 
 void FmodSoundEngine::loadBank(const std::string &bankPath)
 {

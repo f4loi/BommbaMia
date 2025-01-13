@@ -21,7 +21,6 @@ public:
     void pauseSound(EntityManager &em, Entity &entity, bool pause) override;
 
     void updateSoundParameters(EntityManager &em, Entity &entity) override;
-    void updateListenerAttributes(const float position[3], const float forward[3], const float up[3]) override;
     void update() override;
 
     void loadBank(const std::string &bankPath); // Cargar un banco de sonido
