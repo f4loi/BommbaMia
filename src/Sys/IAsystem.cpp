@@ -79,5 +79,5 @@ void IASystem::crearBT(EntityManager& em, Entity& entidad) {
 
 void IASystem::ejecutarBT(EntityManager& em, Entity& entidad, std::vector<std::vector<int>> mapa) {
     auto &iacomponent = em.ia.get(entidad.ia_key);
-    iacomponent.root->run(mapa, em, entidad);
+    iacomponent.root->run(mapa, em, entidad, *this);
 }

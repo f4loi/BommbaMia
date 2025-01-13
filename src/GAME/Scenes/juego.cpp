@@ -3,18 +3,7 @@
 #include <cmath>
 #include "../../utils/Const.h"
 
-/*====================== HEURISTICS ====================================*/
-//---------------// Heurística simple
-//---------------class SimpleHeuristic : public Heuristics
-//---------------{
-//---------------public:
-//---------------    double estimate(Nodo *current, Nodo *goal) const override
-//---------------    {
-//---------------        return 0;
-//---------------    }
-//---------------};
-//---------------
-//---------------SimpleHeuristic heuristic;
+
 
 /* ===================== CONSTRUCTOR Y DESTRUCTOR ===================== */
 Juego::Juego(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine)

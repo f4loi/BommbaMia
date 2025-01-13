@@ -1,13 +1,30 @@
 #include "bt.h"
-#include "../Sys/MapSystem.h"
-#include "../AlmondGE/EntityManager.h"
+#include "../Sys/IAsystem.h"            // ahora sí puedes incluir IASystem
+#include "../AlmondGE/EntityManager.h"   // y EntityManager
 #include "../CMP/Entity.h"
+#include "../Sys/MapSystem.h"
+
+
+/*====================== HEURISTICS ====================================*/
+//---------------// Heurística simple
+//---------------class SimpleHeuristic : public Heuristics
+//---------------{
+//---------------public:
+//---------------    double estimate(Nodo *current, Nodo *goal) const override
+//---------------    {
+//---------------        return 0;
+//---------------    }
+//---------------};
+//---------------
+//---------------SimpleHeuristic heuristic;
+
+
 
 // Implementación de Sequence
-bool Sequence::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e) {
+bool Sequence::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, IASystem& iaSystem) {
     std::cout << "EJECUTO NODO SECUENCIA\n";
     for (const auto& child : children) {
-        if (!child->run(mapa, em, e)) {
+        if (!child->run(mapa, em, e, iaSystem)) {
             return false; // Fracaso si uno de los hijos falla
         }
     }
@@ -15,10 +32,10 @@ bool Sequence::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity
 }
 
 // Implementación de Selector
-bool Selector::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e) {
+bool Selector::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, IASystem& iaSystem) {
     std::cout << "EJECUTO NODO SELECTOR\n";
     for (const auto& child : children) {
-        if (child->run(mapa, em, e)) {
+        if (child->run(mapa, em, e, iaSystem)) {
             return true; // Éxito si uno de los hijos tiene éxito
         }
     }
@@ -28,7 +45,7 @@ bool Selector::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity
 // Implementación de Condition
 Condition::Condition(ConditionType ctype) : conditionType(ctype) {}
 
-bool Condition::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e) {
+bool Condition::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, IASystem& iaSystem) {
     bool r = true;
     std::cout<<"Ejecuto condicion\n";
     auto &fisicamia = em.fisicas.get(e.fisica_key);
@@ -83,7 +100,7 @@ bool Condition::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entit
 // Implementación de Act
 Act::Act(ActionType type) : actionType(type) {}
 
-bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e) {
+bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, IASystem& iaSystem) {
     // Manejo de acciones con un switch
     switch (actionType) {
         case ActionType::PonerseACubierto:
