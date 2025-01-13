@@ -707,6 +707,9 @@ void FisicaSystem::empujarBomba(EntityManager &em, Entity &bomba, MiVector3 &dir
         // Mover la bomba a la nueva posición
         bombaFisica.x = nuevoTileX * tileSize;
         bombaFisica.z = nuevoTileZ * tileSize;
+
+        bombaFisica.tileX = (int)(round(bombaFisica.x / 2));
+        bombaFisica.tileZ = (int)(round(bombaFisica.z / 2));
     }
 
     // Alinear la bomba a la cuadrícula tras el último movimiento

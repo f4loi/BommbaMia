@@ -11,6 +11,14 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em, MapSystem 
 
     if (bombComp.bombsPlaced < bombComp.maxBombs)
     {
+
+         // Verificar si la posición está disponible en el mapa
+        if (mapSystem.getTile(fisica.x / tileSize, fisica.z / tileSize) == 1)
+        {
+            // La posición está ocupada, no se crea la bomba
+            return;
+        }
+
         Entity &bomba = em.createEntity(EntityType::BOMBA);
         float bombaX = round(fisica.x / tileSize) * tileSize;
         float bombaZ = round(fisica.z / tileSize) * tileSize;
