@@ -262,9 +262,9 @@ void Juego::bucleJuegoUpdate()
         // 3) Manejar bombas
         if (inputMap.at("placeBomb"))
         {
-            bombSystem.crearBomba(player, em);
+            bombSystem.crearBomba(player, em, mapSystem);
         }
-        bombSystem.updateBombs(em, soundEngine.get(), deltaTime);
+        bombSystem.updateBombs(em, soundEngine.get(), deltaTime, mapSystem);
 
         // 4) Movimiento del NPC
 
