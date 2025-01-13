@@ -4,17 +4,17 @@
 #include "../../utils/Const.h"
 
 /*====================== HEURISTICS ====================================*/
-// Heurística simple
-class SimpleHeuristic : public Heuristics
-{
-public:
-    double estimate(Nodo *current, Nodo *goal) const override
-    {
-        return 0;
-    }
-};
-
-SimpleHeuristic heuristic;
+//---------------// Heurística simple
+//---------------class SimpleHeuristic : public Heuristics
+//---------------{
+//---------------public:
+//---------------    double estimate(Nodo *current, Nodo *goal) const override
+//---------------    {
+//---------------        return 0;
+//---------------    }
+//---------------};
+//---------------
+//---------------SimpleHeuristic heuristic;
 
 /* ===================== CONSTRUCTOR Y DESTRUCTOR ===================== */
 Juego::Juego(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine)
@@ -225,18 +225,18 @@ void Juego::bucleJuegoUpdate()
     // Obtenemos la entidad del jugador
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
 
-    if (npcPath.empty()){
-        std::cout << "No se encontró un camino." << std::endl;
-        npcPath = iaSystem.encontrarCamino(11,13, 1,1, heuristic);
-    }else{
-        std::cout << "Camino encontrado: " << std::endl;
-        for (auto connection : npcPath)
-        {
-            std::cout << connection->getFrom()->getId() << " -> "
-                      << connection->getTo()->getId()
-                      << " (Cost: " << connection->getCoste() << ")" << std::endl;
-        }
-    }
+    //------------if (npcPath.empty()){
+    //------------    std::cout << "No se encontró un camino." << std::endl;
+    //------------    npcPath = iaSystem.encontrarCamino(11,13, 1,1, heuristic);
+    //------------}else{
+    //------------    std::cout << "Camino encontrado: " << std::endl;
+    //------------    for (auto connection : npcPath)
+    //------------    {
+    //------------        std::cout << connection->getFrom()->getId() << " -> "
+    //------------                  << connection->getTo()->getId()
+    //------------                  << " (Cost: " << connection->getCoste() << ")" << std::endl;
+    //------------    }
+    //------------}
             Entity &npc = em.getEntityOfType(EntityType::NPC);
         auto &fisica = em.fisicas.get(npc.fisica_key);
     if (!segundosIniciales)
@@ -269,11 +269,21 @@ void Juego::bucleJuegoUpdate()
         // 4) Movimiento del NPC
 
         // Actualiza el camino del NPC y ajusta su velocidad
-        enemy.actualizarCamino(npcPath, em, npc);
+
+
+
+        //---------------enemy.actualizarCamino(npcPath, em, npc);
 
         // Mueve al NPC en la dirección calculada
-        //enemy.toMove(em, npc);
-        //enemy.update(em);
+
+
+
+
+        //---------------enemy.toMove(em, npc);
+        //---------------enemy.update(em);
+
+
+
         // 5) Ejecuta el árbol de comportamiento (si lo tienes configurado)
         iaSystem.ejecutarBT(em, npc, mapSystem.getMap());
         gameplay.moveOrDie();

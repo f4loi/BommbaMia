@@ -88,6 +88,7 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e) {
     switch (actionType) {
         case ActionType::PonerseACubierto:
             std::cout << "ACCIÓN: Ponerse a cubierto\n";
+            
             return true;
         case ActionType::IrAlDestino:
             std::cout << "ACCIÓN: Ir al destino\n";
