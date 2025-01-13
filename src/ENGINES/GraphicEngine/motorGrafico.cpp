@@ -517,7 +517,7 @@ void ElMotorRaylib::configurarCamara()
 void ElMotorRaylib::iniciarMotor()
 {
     logoTexture = LoadTexture("assets/almondLogo.png");
-    SetTargetFPS(60); // seria crear otra en nuestro motor
+    SetTargetFPS(55); // seria crear otra en nuestro motor
     configurarCamara();
     // para pintar debugger
     pintaDebugger = true;

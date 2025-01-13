@@ -174,7 +174,7 @@ void Juego::iniciarTodo()
     iniciarIA();
     motorRaylib.iniciarMotor();
 
-    soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
+    soundEngine->init("../src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
@@ -225,21 +225,21 @@ void Juego::bucleJuegoUpdate()
     // Obtenemos la entidad del jugador
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
 
-    if (npcPath.empty())
-    {
-        std::cout << "No se encontró un camino." << std::endl;
-        npcPath = iaSystem.encontrarCamino(11, 13, 1, 1, heuristic);
-    }
-    else
-    {
-        std::cout << "Camino encontrado: " << std::endl;
-        for (auto connection : npcPath)
-        {
-            std::cout << connection->getFrom()->getId() << " -> "
-                      << connection->getTo()->getId()
-                      << " (Cost: " << connection->getCoste() << ")" << std::endl;
-        }
-    }
+    // if (npcPath.empty())
+    // {
+    //     std::cout << "No se encontró un camino." << std::endl;
+    //     npcPath = iaSystem.encontrarCamino(11, 13, 1, 1, heuristic);
+    // }
+    // else
+    // {
+    //     std::cout << "Camino encontrado: " << std::endl;
+    //     for (auto connection : npcPath)
+    //     {
+    //         std::cout << connection->getFrom()->getId() << " -> "
+    //                   << connection->getTo()->getId()
+    //                   << " (Cost: " << connection->getCoste() << ")" << std::endl;
+    //     }
+    // }
 
     if (!segundosIniciales)
     {
@@ -272,11 +272,11 @@ void Juego::bucleJuegoUpdate()
         Entity &npc = em.getEntityOfType(EntityType::NPC);
         auto &fisica = em.fisicas.get(npc.fisica_key);
         // Actualiza el camino del NPC y ajusta su velocidad
-        enemy.actualizarCamino(npcPath, em);
+        // /enemy.actualizarCamino(npcPath, em);
 
         // Mueve al NPC en la dirección calculada
-        enemy.toMove(em, npc);
-        enemy.update(em);
+        //enemy.toMove(em, npc);
+        //enemy.update(em);
         // 5) Ejecuta el árbol de comportamiento (si lo tienes configurado)
         iaSystem.ejecutarBT(em, npc, mapSystem.getMap());
         gameplay.moveOrDie();
