@@ -18,5 +18,6 @@ struct bombaComponent
     float lifetime{3.0f};           // Tiempo de vida restante de la bomba
     bool explosionPropagated{false}; // Indica si la explosión ya se propagó
     int ContadorSegundos{0};
+    float elapsedTime{0.0f};
 };
 

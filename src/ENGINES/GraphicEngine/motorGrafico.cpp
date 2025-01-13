@@ -324,8 +324,11 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const std:
                 }
             }
 
-            if (bomb.ContadorSegundos == (static_cast<int>(bomb.explosionDuration) * 60) - 1)
-            {
+            // Incrementar el tiempo transcurrido de la bomba
+            bomb.elapsedTime += GetFrameTime(); // GetFrameTime() retorna el tiempo entre frames en segundos
+
+            // Verificar si ha pasado el tiempo de explosión
+            if (bomb.elapsedTime >= bomb.explosionDuration){
                 for (size_t i = 0; i < posiciones.size(); i += 2)
                 {
                     int x = posiciones[i];     // Coordenada x
