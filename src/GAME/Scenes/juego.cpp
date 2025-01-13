@@ -131,7 +131,7 @@ void Juego::iniciarMap()
     mapSystem.setTile(13, 10, 9);
 
     // Llama al método para rellenar bloques destruibles, dejando un 75% aproximadamente
-    gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
+    // gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
 }
 
 void Juego::iniciarIA()
@@ -240,7 +240,8 @@ void Juego::bucleJuegoUpdate()
                       << " (Cost: " << connection->getCoste() << ")" << std::endl;
         }
     }
-
+            Entity &npc = em.getEntityOfType(EntityType::NPC);
+        auto &fisica = em.fisicas.get(npc.fisica_key);
     if (!segundosIniciales)
     {
         Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
@@ -261,10 +262,9 @@ void Juego::bucleJuegoUpdate()
         bombSystem.updateBombs(em, soundEngine.get(), deltaTime);
 
         // 4) Movimiento del NPC
-        Entity &npc = em.getEntityOfType(EntityType::NPC);
-        auto &fisica = em.fisicas.get(npc.fisica_key);
+
         // Actualiza el camino del NPC y ajusta su velocidad
-        enemy.actualizarCamino(npcPath, em);
+        enemy.actualizarCamino(npcPath, em, npc);
 
         // Mueve al NPC en la dirección calculada
         enemy.toMove(em, npc);

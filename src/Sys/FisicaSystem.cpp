@@ -24,7 +24,7 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
     const auto &fisica = em.fisicas.get(npc.fisica_key);
     // Comprobar colisiones del player con los bloques
     entidadBloqueCollision(em, player, mapMatrix);
-    entidadBloqueCollision(em, npc, mapMatrix);
+    // entidadBloqueCollision(em, npc, mapMatrix);
     auto &fisica2 = em.fisicas.get(npc.fisica_key);
     // Manejar explosiones y colisiones de bombas
     bombaBloqueRompible(em, mapMatrix, mapSystem);

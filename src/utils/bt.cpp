@@ -40,13 +40,38 @@ bool Condition::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entit
             auto &bombapos = em.fisicas.get(e.fisica_key);
 
             //SI LA BOMBA ESTA EN LA MISMA FILA QUE EL NPC
-            if(bombapos.tileX == miposx) {
-                std::cout<<"TENGO UNA BOMBA O ARRIBA O ABAJO\n";
+            if(bombapos.tileX == miposx && abs(bombapos.tileZ - miposz) <= 3) {
+                std::cout<<"TENGO UNA BOMBA ARRIBA O ABAJO\n";
                 r = false;
+                for(int i=1; i<3; i++) {
+                    if(bombapos.tileZ > miposz && mapa[miposz+i][miposz] == 1) {
+                        std::cout<<"TENGO UN MURO ABAJO\n";
+                        r = true;
+                        break;
+                    }
+                    if(bombapos.tileZ < miposz && mapa[miposz-i][miposz] == 1) {
+                        std::cout<<"TENGO UN MURO ARRIBA\n";
+                        r = true;
+                        break;
+                    }
+                // r = false;
+                }
             }
-            if(bombapos.tileZ == miposz){
-                std::cout<<"TENGO UNA BOMBA O A LA IZQUIERDA O A LA DCHA\n";
+            if(bombapos.tileZ == miposz && abs(bombapos.tileX - miposx) <= 3) {
+                std::cout<<"TENGO UNA BOMBA IZQUIERDA O DERECHA\n";
                 r = false;
+                for(int i=1; i<3; i++) {
+                    if(bombapos.tileX > miposx && mapa[miposz][miposx+i] == 1) {
+                        std::cout<<"TENGO UN MURO DERECHA\n";
+                        r = true;
+                        break;
+                    }
+                    if(bombapos.tileX < miposx && mapa[miposz][miposx-i] == 1) {
+                        std::cout<<"TENGO UN MURO IZQUIERDA\n";
+                        r = true;
+                        break;
+                    }
+                }
             }
         }
     }
