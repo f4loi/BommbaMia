@@ -120,7 +120,7 @@ void Juego::iniciarMap()
     mapSystem.setTile(13, 10, 9);
 
     // Llama al método para rellenar bloques destruibles, dejando un 75% aproximadamente
-    // gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
+    gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
 }
 
 void Juego::iniciarIA()
