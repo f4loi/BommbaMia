@@ -121,22 +121,67 @@ void bt::limpiarNpcPath(){
 // Implementación de Act
 Act::Act(ActionType type) : actionType(type) {}
 
-MiVector2 aDondeVoy(std::vector<std::vector<int>> mapa, int estoyx, int estoyz, EntityManager& em){
-    int rondo = 5;
-    
-    for(int i=0;i<rondo;i++){
-        for(int j=0;j<rondo;j++){
-            if(estoyz+i < mapa.size() && estoyz-i >= 0 && estoyx < mapa[0].size() && estoyx >= 0){
-                if(i==0 || i==rondo){
-                    casillaEsSalva(mapa, em, i,j);
-                }else if(j==0 || j==rondo){
-                    casillaEsSalva(mapa, em, i,j);
-                }
-            }
-        }
-    }
 
-    return {1, 12};
+double euclideanDistance(int x1, int y1, int x2, int y2) {
+    return sqrt(pow(x2 - x1, 2) + pow(y2 - y1, 2));
+}
+
+MiVector2 aDondeVoy(std::vector<std::vector<int>> mapa, int estoyx, int estoyz, EntityManager& em){
+    double distance = 100;
+    double distanceNueva = 100;
+    float rx = 0;
+    float rz = 0;
+    bool r = false;
+
+    //for(Entity e : em.getEntities()) {
+    //   if(e.type == EntityType::BOMBA) {
+    //        auto &bombapos = em.fisicas.get(e.fisica_key);
+                for(int i=0; i<mapa.size(); i++){
+                    for(int j=0; j<mapa[0].size(); j++){
+                        if(i != estoyz){
+                            if(j != estoyx){
+                                if(i != estoyz && j != estoyx){
+                                    if(mapa[i][j] == 0 || mapa[i][j] == 9){
+                                        //calcular distancia
+                                        distanceNueva = euclideanDistance(estoyz, estoyx, i, j);
+                                        if(distanceNueva < distance){
+                                            rx = j;
+                                            rz = i;
+                                            distance = distanceNueva;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+    //    }
+    //}
+    
+    //for(int i=0;i<rondo;i++){
+    //    for(int j=0;j<rondo;j++){
+    //        if(estoyz+i < mapa.size() && estoyz-i >= 0 && estoyx < mapa[0].size() && estoyx >= 0){
+    //            if(i==0 || i==rondo){
+    //                r = casillaEsSalva(mapa, em, i,j);
+    //                if(r == true){
+    //                    rx = i;
+    //                    rz = j;
+    //                }
+    //                r = false;
+    //            }else if(j==0 || j==rondo){
+    //                r = casillaEsSalva(mapa, em, i,j);
+    //                if(r == true){
+    //                    rx = i;
+    //                    rz = j;
+    //                }
+    //            }
+    //        }
+    //    }
+    //}
+
+    std::cout<<"VOY A LA CASILLA "<<rx<<", "<<rz<<"\n";
+
+    return {rx, rz};
 }
 
 bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, IASystem& iaSystem, MapSystem& mapsystem, BombSystem& bombsystem) {
@@ -152,11 +197,12 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
             int miposz = fisicamia.tileZ;
 
             //DECIDO DONDE ME PONGO A CUBIERTO
-            MiVector2 destino = aDondeVoy(mapa, miposx, miposz, em);
+            
 
             if (npcPath.empty()){
+                MiVector2 destino = aDondeVoy(mapa, miposx, miposz, em);
                 std::cout << "No se encontró un camino." << std::endl;
-                npcPath = iaSystem.encontrarCamino(miposz,miposx, destino.x,destino.y, heuristic);
+                npcPath = iaSystem.encontrarCamino(miposz,miposx, destino.y,destino.x, heuristic);
             }
             else{
                 std::cout << "Camino encontrado: " << std::endl;
@@ -186,19 +232,19 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
             return true;
         }
         case ActionType::PonerBomba: {
-            std::cout << "ACCIÓN: Poner bomba\n";
-            if(bombaplaced == false){
-                bombsystem.crearBomba(e, em, mapsystem);
-                bombaplaced = true;
-            }
-            else {
-                espera--;
-                if(espera == 0){
-                    bombaplaced = false;
-                    espera = 1000;
-
-                }
-            }
+            //std::cout << "ACCIÓN: Poner bomba\n";
+            //if(bombaplaced == false){
+            //    bombsystem.crearBomba(e, em, mapsystem);
+            //    bombaplaced = true;
+            //}
+            //else {
+            //    espera--;
+            //    if(espera == 0){
+            //        bombaplaced = false;
+            //        espera = 1000;
+            //
+            //    }
+            //}
             return true;
         }
         default: {
@@ -211,9 +257,6 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
 
 
 /*
-double euclideanDistance(int x1, int y1, int x2, int y2) {
-    return sqrt(pow(x2 - x1, 2) + pow(y2 - y1, 2));
-}
 
 void encontrarDestino(EntityManager& em, Entity& e, std::vector<std::vector<int>> mapa){
     auto &fisica = em.fisicas.get(e.fisica_key);
