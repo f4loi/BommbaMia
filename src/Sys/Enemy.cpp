@@ -62,7 +62,7 @@ void Enemy::update(EntityManager &em)
         fisica.tileZ = static_cast<int>(fisica.z / 2);
     }
 
-    std::cout<<"Estoy en la pos "<<fisica.tileX<<", "<<fisica.tileZ<<"\n";
+    // std::cout<<"Estoy en la pos "<<fisica.tileX<<", "<<fisica.tileZ<<"\n";
 }
 
 // Actualiza el camino y calcula la velocidad hacia el próximo nodo
@@ -96,6 +96,7 @@ void Enemy::actualizarCamino(std::vector<Conexion *> &way, EntityManager &em, En
             std::cout << "(" << nodo->getFrom()->getPosX() << ", " << nodo->getFrom()->getPosY() << ") -> "
                     << "(" << nodo->getTo()->getPosX() << ", " << nodo->getTo()->getPosY() << ")\n";
         }
+        std::cout << "----------------------------\n";
 
         way.erase(way.begin()); // Eliminamos el nodo visitado
         // if (!way.empty())

@@ -526,7 +526,7 @@ void ElMotorRaylib::iniciarMotor()
     logoTexture = LoadTexture("assets/almondLogo.png");
     logoJuegoTexture = LoadTexture("assets/logoJuego.png");
     fondoJuegoTexture = LoadTexture("assets/fondomenu.png");
-    SetTargetFPS(55); // seria crear otra en nuestro motor
+    SetTargetFPS(60); // seria crear otra en nuestro motor
     configurarCamara();
     // para pintar debugger
     pintaDebugger = true;
@@ -838,7 +838,7 @@ void ElMotorRaylib::dibujaDebugInfo(EntityManager &em, const std::vector<std::ve
     int debugPanelPadding = 15; // Márgenes internos más grandes
 
     // Colores semitransparentes para los paneles
-    Color panelColor = Fade(BLUE, 0.25f);
+    Color panelColor = Fade(WHITE, 0.25f);
     Color subPanelColor = Fade(LIGHTGRAY, 0.25f);
 
     // Fuentes y espaciados
@@ -1023,7 +1023,7 @@ void ElMotorRaylib::dibujaDebugInfo(EntityManager &em, const std::vector<std::ve
             int cellPosY = matrixOffsetY + i * (cellFontSize + cellPadding);
 
             // Dibujar el texto de la celda
-            DibujarTextos(cellContent, cellPosX, cellPosY, cellFontSize, MY_BLACK);
+            DibujarTextos(cellContent, cellPosX, cellPosY, cellFontSize, MY_GREEN);
         }
     }
 }

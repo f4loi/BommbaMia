@@ -47,7 +47,7 @@ bool Selector::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity
 }
 
 bool casillaEsSalva(std::vector<std::vector<int>> mapa, EntityManager& em, int miposx, int miposz){
-    if(mapa[miposz][miposx] == 1){
+    if(mapa[miposz][miposx] != 0 && mapa[miposz][miposx] != 9){
         return false;
     }
     bool r = true;
@@ -126,6 +126,7 @@ bool Condition::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entit
     return casillaEsSalva(mapa, em, miposx, miposz);
 }
 std::vector<Conexion*> npcPath;
+std::vector<std::vector<int>> casillaVisitada;
 
 void bt::limpiarNpcPath(){
     npcPath.clear();
@@ -139,14 +140,57 @@ double euclideanDistance(int x1, int y1, int x2, int y2) {
 }
 
 MiVector2 aDondeVoy(std::vector<std::vector<int>> mapa, int estoyx, int estoyz, EntityManager& em){
-    double distance = 100;
-    double distanceNueva = 100;
+    // double distance = 100;
+    // double distanceNueva = 100;
     float rx = 0;
     float rz = 0;
     bool r = false;
     int rondo = 5;
+    bool casillaNoAccesible = true;
 
-    //for(Entity e : em.getEntities()) {
+    for(int w=0;w<rondo;w++){
+        for(int i=estoyz-w;i<=estoyz+w;i++){
+            for(int j=estoyx-w;j<=estoyx+w;j++){
+
+                for(int h=0;h<casillaVisitada.size();h++){
+                    if(casillaVisitada[h] == std::vector<int>{i,j}){
+                        casillaNoAccesible = false;
+                    }else{
+                        casillaNoAccesible = true;
+                    }
+                }
+                if(casillaNoAccesible) {
+                    if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0 ){
+                        if(i==estoyz-w || i==estoyz+w){
+                            r = casillaEsSalva(mapa, em, j,i);
+                            if(r == true){
+                                rx = i;
+                                rz = j;
+                                break;
+                            }
+                        }else if(j==estoyx-w || j==estoyx+w){
+                            r = casillaEsSalva(mapa, em, j,i);
+                            if(r == true){
+                                rx = i;
+                                rz = j;
+                                break;
+                            }
+                        }
+                    }
+                }   
+
+                    
+                
+            }
+            if(r == true){
+                break;
+            }
+        }
+        if(r == true){
+            break;
+        }
+    }
+        //for(Entity e : em.getEntities()) {
     //   if(e.type == EntityType::BOMBA) {
     //        auto &bombapos = em.fisicas.get(e.fisica_key);
                 // for(int i=0; i<mapa.size(); i++){
@@ -170,36 +214,6 @@ MiVector2 aDondeVoy(std::vector<std::vector<int>> mapa, int estoyx, int estoyz, 
                 // }
     //    }
     //}
-    for(int w=0;w<rondo;w++){
-        for(int i=estoyz-w;i<=estoyz+w;i++){
-            for(int j=estoyx-w;j<=estoyx+w;j++){
-                if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0){
-                    if(i==estoyz-w || i==estoyz+w){
-                        r = casillaEsSalva(mapa, em, j,i);
-                        if(r == true){
-                            rx = i;
-                            rz = j;
-                            break;
-                        }
-                    }else if(j==estoyx-w || j==estoyx+w){
-                        r = casillaEsSalva(mapa, em, j,i);
-                        if(r == true){
-                            rx = i;
-                            rz = j;
-                            break;
-                        }
-                    }
-                }
-            }
-            if(r == true){
-                break;
-            }
-        }
-        if(r == true){
-            break;
-        }
-    }
-    
 
     // std::cout<<"VOY A LA CASILLA "<<rx<<", "<<rz<<"\n";
 
@@ -225,9 +239,14 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
                 MiVector2 destino = aDondeVoy(mapa, miposx, miposz, em);
                 // std::cout << "Buscando Camino" << std::endl;
                 npcPath = iaSystem.encontrarCamino(miposz,miposx, destino.x,destino.y, heuristic);
+                if(npcPath.empty()){
+                    casillaVisitada.push_back({static_cast<int>(destino.x), static_cast<int>(destino.y)});
+                }else{
+                    casillaVisitada.clear();
+                }
             }
             else{
-                std::cout << "Camino encontrado: " << std::endl;
+                // std::cout << "Camino encontrado: " << std::endl;
                 // for (auto connection : npcPath)
                 // {
                 //     std::cout << connection->getFrom()->getId() << " -> "
@@ -254,19 +273,19 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
             return true;
         }
         case ActionType::PonerBomba: {
-            //std::cout << "ACCIÓN: Poner bomba\n";
-            //if(bombaplaced == false){
-            //    bombsystem.crearBomba(e, em, mapsystem);
-            //    bombaplaced = true;
-            //}
-            //else {
-            //    espera--;
-            //    if(espera == 0){
-            //        bombaplaced = false;
-            //        espera = 1000;
-            //
-            //    }
-            //}
+            // std::cout << "ACCIÓN: Poner bomba\n";
+            if(bombaplaced == false){
+               bombsystem.crearBomba(e, em, mapsystem);
+               bombaplaced = true;
+            }
+            else {
+               espera--;
+               if(espera == 0){
+                   bombaplaced = false;
+                   espera = 500;
+            
+               }
+            }
             return true;
         }
         default: {

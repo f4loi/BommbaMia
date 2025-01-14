@@ -119,8 +119,11 @@ void Juego::iniciarMap()
     mapSystem.setTile(12, 11, 9);
     mapSystem.setTile(13, 10, 9);
 
+    
+    mapSystem.setTile(11,10, 9);
+
     // Llama al método para rellenar bloques destruibles, dejando un 75% aproximadamente
-    // gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
+    gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
 }
 
 void Juego::iniciarIA()
@@ -234,7 +237,8 @@ void Juego::bucleJuegoUpdate()
         const auto &inputMap = inputSystem.getInputMap();
 
         // 2) Actualizar físicas
-        float deltaTime = GetFrameTime();
+        // float deltaTime = GetFrameTime();
+        float deltaTime = 0.016f;
         physics.update(em, inputMap, mapSystem, gameplay);
 
         // 3) Manejar bombas
