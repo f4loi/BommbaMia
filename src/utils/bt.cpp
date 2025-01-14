@@ -371,7 +371,7 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
             int miposx = fisicamia.tileX;
             int miposz = fisicamia.tileZ;
             //DECIDO A DONDE VOY 
-            npcPath = aDondeVoy(mapa, miposx, miposz, em, iaSystem);
+            //npcPath = aDondeVoy(mapa, miposx, miposz, em, iaSystem);
             //std::cout<<"LA CASILLA DISPONIBLE MAS ALEJADA ES: "<<destino.x<<", "<<destino.y<<"\n";
             
             
