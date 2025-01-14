@@ -47,7 +47,7 @@ bool Selector::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity
 }
 
 bool casillaEsSalva(std::vector<std::vector<int>> mapa, EntityManager& em, int miposx, int miposz){
-    if(mapa[miposz][miposx] != 0 && mapa[miposz][miposx] != 9){
+    if(mapa[miposz][miposx] != 0 && mapa[miposz][miposx] != 9 && !(mapa[miposz][miposx] > 9 && mapa[miposz][miposx] < 18)){
         return false;
     }
     bool r = true;
