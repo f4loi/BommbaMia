@@ -26,7 +26,7 @@ SimpleHeuristic heuristic;
 
 // Implementación de Sequence
 bool Sequence::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, IASystem& iaSystem, MapSystem& mapsystem, BombSystem& bombsystem) {
-    std::cout << "EJECUTO NODO SECUENCIA\n";
+    // std::cout << "EJECUTO NODO SECUENCIA\n";
     for (const auto& child : children) {
         if (!child->run(mapa, em, e, iaSystem, mapsystem, bombsystem)) {
             return false; // Fracaso si uno de los hijos falla
@@ -37,7 +37,7 @@ bool Sequence::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity
 
 // Implementación de Selector
 bool Selector::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, IASystem& iaSystem, MapSystem& mapsystem, BombSystem& bombsystem) {
-    std::cout << "EJECUTO NODO SELECTOR\n";
+    // std::cout << "EJECUTO NODO SELECTOR\n";
     for (const auto& child : children) {
         if (child->run(mapa, em, e, iaSystem, mapsystem, bombsystem)) {
             return true; // Éxito si uno de los hijos tiene éxito
@@ -47,49 +47,61 @@ bool Selector::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity
 }
 
 bool casillaEsSalva(std::vector<std::vector<int>> mapa, EntityManager& em, int miposx, int miposz){
+    if(mapa[miposz][miposx] == 1){
+        return false;
+    }
     bool r = true;
+    int nComprobaciones = 3;
     for(Entity e : em.getEntities()) {
         if(e.type == EntityType::BOMBA) {
             auto &bombapos = em.fisicas.get(e.fisica_key);
 
             //SI LA BOMBA ESTA EN LA MISMA FILA QUE EL NPC
-            if(bombapos.tileX == miposx && abs(bombapos.tileZ - miposz) <= 3) {
-                std::cout<<"TENGO UNA BOMBA ARRIBA O ABAJO\n";
+            if(bombapos.tileX == miposx && abs(bombapos.tileZ - miposz) <= nComprobaciones) {
+                // std::cout<<"TENGO UNA BOMBA ARRIBA O ABAJO\n";
                 r = false;
-                for(int i=1; i<3; i++) {
+                for(int i=1; i<nComprobaciones; i++) {
                     if(miposz+i < mapa.size() && miposz-i >= 0 && miposx < mapa[0].size() && miposx >= 0) {
                         if(mapa[miposz+i][miposx] == 7) {
-                            std::cout<<"TENGO UNA BOMBA ABAJO\n";
+                            // std::cout<<"TENGO UNA BOMBA ABAJO\n";
                             break;
                         }
                         if(mapa[miposz-i][miposx] == 7) {
-                            std::cout<<"TENGO UNA BOMBA ARRIBA\n";
+                            // std::cout<<"TENGO UNA BOMBA ARRIBA\n";
                             break;
                         }
                         if(bombapos.tileZ > miposz && mapa[miposz+i][miposx] == 1) {
-                            std::cout<<"TENGO UN MURO ABAJO\n";
+                            // std::cout<<"TENGO UN MURO ABAJO\n";
                             r = true;
                             break;
                         }
                         if(bombapos.tileZ < miposz && mapa[miposz-i][miposx] == 1) {
-                            std::cout<<"TENGO UN MURO ARRIBA\n";
+                            // std::cout<<"TENGO UN MURO ARRIBA\n";
                             r = true;
                             break;
                         }
                     }
                 }
             }
-                if(bombapos.tileZ == miposz && abs(bombapos.tileX - miposx) <= 3) {
-                std::cout<<"TENGO UNA BOMBA IZQUIERDA O DERECHA\n";
+            if(bombapos.tileZ == miposz && abs(bombapos.tileX - miposx) <= nComprobaciones) {
+                // std::cout<<"TENGO UNA BOMBA IZQUIERDA O DERECHA\n";
                 r = false;
-                for(int i=1; i<3; i++) {
+                for(int i=1; i<nComprobaciones; i++) {
+                    if(mapa[miposz][miposx+i] == 7) {
+                        // std::cout<<"TENGO UNA BOMBA DERECHA\n";
+                        break;
+                    }
+                    if(mapa[miposz][miposx-i] == 7) {
+                        // std::cout<<"TENGO UNA BOMBA IZQUIERDA\n";
+                        break;
+                    }
                     if(bombapos.tileX > miposx && mapa[miposz][miposx+i] == 1) {
-                        std::cout<<"TENGO UN MURO DERECHA\n";
+                        // std::cout<<"TENGO UN MURO DERECHA\n";
                         r = true;
                         break;
                     }
                     if(bombapos.tileX < miposx && mapa[miposz][miposx-i] == 1) {
-                        std::cout<<"TENGO UN MURO IZQUIERDA\n";
+                        // std::cout<<"TENGO UN MURO IZQUIERDA\n";
                         r = true;
                         break;
                     }
@@ -97,7 +109,7 @@ bool casillaEsSalva(std::vector<std::vector<int>> mapa, EntityManager& em, int m
             }
         }
     }
-    std::cout<<"El estado de la condicion es: "<<r<<"\n";
+    // std::cout<<"El estado de la condicion es: "<<r<<"\n";
 
     return r;
 }
@@ -106,7 +118,7 @@ bool casillaEsSalva(std::vector<std::vector<int>> mapa, EntityManager& em, int m
 Condition::Condition(ConditionType ctype) : conditionType(ctype) {}
 
 bool Condition::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, IASystem& iaSystem, MapSystem& mapsystem, BombSystem& bombsystem) {
-    std::cout<<"Ejecuto condicion\n";
+    // std::cout<<"Ejecuto condicion\n";
     auto &fisicamia = em.fisicas.get(e.fisica_key);
     int miposx = fisicamia.tileX;
     int miposz = fisicamia.tileZ;
@@ -132,54 +144,64 @@ MiVector2 aDondeVoy(std::vector<std::vector<int>> mapa, int estoyx, int estoyz, 
     float rx = 0;
     float rz = 0;
     bool r = false;
+    int rondo = 5;
 
     //for(Entity e : em.getEntities()) {
     //   if(e.type == EntityType::BOMBA) {
     //        auto &bombapos = em.fisicas.get(e.fisica_key);
-                for(int i=0; i<mapa.size(); i++){
-                    for(int j=0; j<mapa[0].size(); j++){
-                        if(i != estoyz){
-                            if(j != estoyx){
-                                if(i != estoyz && j != estoyx){
-                                    if(mapa[i][j] == 0 || mapa[i][j] == 9){
-                                        //calcular distancia
-                                        distanceNueva = euclideanDistance(estoyz, estoyx, i, j);
-                                        if(distanceNueva < distance){
-                                            rx = j;
-                                            rz = i;
-                                            distance = distanceNueva;
-                                        }
-                                    }
-                                }
-                            }
+                // for(int i=0; i<mapa.size(); i++){
+                //     for(int j=0; j<mapa[0].size(); j++){
+                //         if(i != estoyz){
+                //             if(j != estoyx){
+                //                 if(i != estoyz && j != estoyx){
+                //                     if(mapa[i][j] == 0 || mapa[i][j] == 9){
+                //                         //calcular distancia
+                //                         distanceNueva = euclideanDistance(estoyz, estoyx, i, j);
+                //                         if(distanceNueva < distance){
+                //                             rx = j;
+                //                             rz = i;
+                //                             distance = distanceNueva;
+                //                         }
+                //                     }
+                //                 }
+                //             }
+                //         }
+                //     }
+                // }
+    //    }
+    //}
+    for(int w=0;w<rondo;w++){
+        for(int i=estoyz-w;i<=estoyz+w;i++){
+            for(int j=estoyx-w;j<=estoyx+w;j++){
+                if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0){
+                    if(i==estoyz-w || i==estoyz+w){
+                        r = casillaEsSalva(mapa, em, j,i);
+                        if(r == true){
+                            rx = i;
+                            rz = j;
+                            break;
+                        }
+                    }else if(j==estoyx-w || j==estoyx+w){
+                        r = casillaEsSalva(mapa, em, j,i);
+                        if(r == true){
+                            rx = i;
+                            rz = j;
+                            break;
                         }
                     }
                 }
-    //    }
-    //}
+            }
+            if(r == true){
+                break;
+            }
+        }
+        if(r == true){
+            break;
+        }
+    }
     
-    //for(int i=0;i<rondo;i++){
-    //    for(int j=0;j<rondo;j++){
-    //        if(estoyz+i < mapa.size() && estoyz-i >= 0 && estoyx < mapa[0].size() && estoyx >= 0){
-    //            if(i==0 || i==rondo){
-    //                r = casillaEsSalva(mapa, em, i,j);
-    //                if(r == true){
-    //                    rx = i;
-    //                    rz = j;
-    //                }
-    //                r = false;
-    //            }else if(j==0 || j==rondo){
-    //                r = casillaEsSalva(mapa, em, i,j);
-    //                if(r == true){
-    //                    rx = i;
-    //                    rz = j;
-    //                }
-    //            }
-    //        }
-    //    }
-    //}
 
-    std::cout<<"VOY A LA CASILLA "<<rx<<", "<<rz<<"\n";
+    // std::cout<<"VOY A LA CASILLA "<<rx<<", "<<rz<<"\n";
 
     return {rx, rz};
 }
@@ -189,7 +211,7 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
     Enemy enemy;
     switch (actionType) {
         case ActionType::PonerseACubierto:{
-            std::cout << "ACCIÓN: Ponerse a cubierto\n";
+            // std::cout << "ACCIÓN: Ponerse a cubierto\n";
 
 
             auto &fisicamia = em.fisicas.get(e.fisica_key);
@@ -201,17 +223,17 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
 
             if (npcPath.empty()){
                 MiVector2 destino = aDondeVoy(mapa, miposx, miposz, em);
-                std::cout << "No se encontró un camino." << std::endl;
-                npcPath = iaSystem.encontrarCamino(miposz,miposx, destino.y,destino.x, heuristic);
+                // std::cout << "Buscando Camino" << std::endl;
+                npcPath = iaSystem.encontrarCamino(miposz,miposx, destino.x,destino.y, heuristic);
             }
             else{
                 std::cout << "Camino encontrado: " << std::endl;
-                for (auto connection : npcPath)
-                {
-                    std::cout << connection->getFrom()->getId() << " -> "
-                              << connection->getTo()->getId()
-                              << " (Cost: " << connection->getCoste() << ")" << std::endl;
-                }
+                // for (auto connection : npcPath)
+                // {
+                //     std::cout << connection->getFrom()->getId() << " -> "
+                //               << connection->getTo()->getId()
+                //               << " (Cost: " << connection->getCoste() << ")" << std::endl;
+                // }
             }
 
             enemy.actualizarCamino(npcPath, em, e);
@@ -226,7 +248,7 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
             return true;
         }
         case ActionType::IrAlDestino: {
-            std::cout << "ACCIÓN: Ir al destino\n";
+            // std::cout << "ACCIÓN: Ir al destino\n";
             //DECIDO A DONDE VOY MiVector2 destino = aDondeVoy(mapa, miposx, miposz, em);
             
             return true;
@@ -248,7 +270,7 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
             return true;
         }
         default: {
-            std::cout << "ACCIÓN: Desconocida\n";
+            // std::cout << "ACCIÓN: Desconocida\n";
             return false;
         }
     }

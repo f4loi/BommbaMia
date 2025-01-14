@@ -88,18 +88,25 @@ void Enemy::actualizarCamino(std::vector<Conexion *> &way, EntityManager &em, En
                                static_cast<float>(way.at(0)->getTo()->getPosY())};
 
     // Si estamos en el nodo actual, avanzamos al siguiente
-    if (posNPCTileX == nodoActual.x && posNPCTileY == nodoActual.y)
+    if (posNPCTileX == nodoSiguiente.x && posNPCTileY == nodoSiguiente.y)
     {
-        way.erase(way.begin()); // Eliminamos el nodo visitado
-        if (!way.empty())
+        std::cout << "Nodos restantes en el camino:\n";
+        for (const auto& nodo : way)
         {
-            nodoSiguiente = {static_cast<float>(way.at(0)->getFrom()->getPosX()),
-                             static_cast<float>(way.at(0)->getFrom()->getPosY())};
+            std::cout << "(" << nodo->getFrom()->getPosX() << ", " << nodo->getFrom()->getPosY() << ") -> "
+                    << "(" << nodo->getTo()->getPosX() << ", " << nodo->getTo()->getPosY() << ")\n";
         }
+
+        way.erase(way.begin()); // Eliminamos el nodo visitado
+        // if (!way.empty())
+        // {
+        //     nodoSiguiente = {static_cast<float>(way.at(0)->getFrom()->getPosX()),
+        //                      static_cast<float>(way.at(0)->getFrom()->getPosY())};
+        // }
     }
 
     // Calculamos la dirección del movimiento hacia el nodo siguiente
-    MiVector2 direccion = {nodoActual.x - (posNPCTileX), nodoSiguiente.y - (posNPCTileY)};
+    MiVector2 direccion = {nodoSiguiente.x - posNPCTileX, nodoSiguiente.y - posNPCTileY};
 
     // Limitamos el movimiento a los ejes cardinales
     if (direccion.x != 0)
@@ -124,11 +131,11 @@ void Enemy::actualizarCamino(std::vector<Conexion *> &way, EntityManager &em, En
     velocidad = direccion;
 
     // Depuración
-    std::cout << "Posición NPC: (" << fisica.tileZ << ", " << fisica.tileX << ")\n";
-    std::cout << "Nodo Actual: (" << nodoActual.x << ", " << nodoActual.y << ") ->";
-    std::cout << " (" << nodoSiguiente.x << ", " << nodoSiguiente.y << ")\n";
-    std::cout << "Velocidad: (" << velocidad.x << ", " << velocidad.y << ")\n";
-    std::cout << "----------------------------\n";
+    // std::cout << "Posición NPC: (" << fisica.tileZ << ", " << fisica.tileX << ")\n";
+    // std::cout << "Nodo Actual: (" << nodoActual.x << ", " << nodoActual.y << ") ->";
+    // std::cout << " (" << nodoSiguiente.x << ", " << nodoSiguiente.y << ")\n";
+    // std::cout << "Velocidad: (" << velocidad.x << ", " << velocidad.y << ")\n";
+    // std::cout << "----------------------------\n";
 }
 
 bool Enemy::isOnTileEnemy(float position, float tileSize, float velocity) {

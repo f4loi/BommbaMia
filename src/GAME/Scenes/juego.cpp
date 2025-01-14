@@ -120,7 +120,7 @@ void Juego::iniciarMap()
     mapSystem.setTile(13, 10, 9);
 
     // Llama al método para rellenar bloques destruibles, dejando un 75% aproximadamente
-    gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
+    // gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
 }
 
 void Juego::iniciarIA()
@@ -264,7 +264,7 @@ void Juego::bucleJuegoUpdate()
 
         // 5) Ejecuta el árbol de comportamiento (si lo tienes configurado)
         iaSystem.ejecutarBT(em, npc, mapSystem.getMap(), mapSystem, bombSystem);
-        gameplay.moveOrDie();
+        // gameplay.moveOrDie();
     }
 
     // 6) Actualizar sistema de audio
