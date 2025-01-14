@@ -65,6 +65,7 @@ void IASystem::crearBT(EntityManager& em, Entity& entidad) {
     iacomponent.act1      = std::make_shared<Act>(ActionType::PonerseACubierto);
     iacomponent.act2      = std::make_shared<Act>(ActionType::IrAlDestino);
     iacomponent.act3      = std::make_shared<Act>(ActionType::PonerBomba);
+    iacomponent.act4      = std::make_shared<Act>(ActionType::CrearCamino);
 
     // Construir el árbol
     iacomponent.root->children.push_back(iacomponent.selector);
@@ -73,6 +74,7 @@ void IASystem::crearBT(EntityManager& em, Entity& entidad) {
     iacomponent.selector->children.push_back(iacomponent.condition);
     iacomponent.selector->children.push_back(iacomponent.act1);
 
+    iacomponent.sequence->children.push_back(iacomponent.act4);
     iacomponent.sequence->children.push_back(iacomponent.act2);
     iacomponent.sequence->children.push_back(iacomponent.act3);
 }

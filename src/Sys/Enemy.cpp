@@ -144,3 +144,7 @@ bool Enemy::isOnTileEnemy(float position, float tileSize, float velocity) {
     float exactTilePosition = tileIndex * tileSize;
     return std::abs(position - exactTilePosition) <= velocity; // Permitir un margen pequeño
 }
+
+void Enemy::setSpeed(MiVector2 speed){
+    velocidad = speed;
+}

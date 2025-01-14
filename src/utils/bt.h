@@ -52,7 +52,8 @@ struct Condition : Node {
 enum class ActionType {
     PonerseACubierto,
     IrAlDestino,
-    PonerBomba
+    PonerBomba,
+    CrearCamino
 };
 
 // Nodo específico: Act

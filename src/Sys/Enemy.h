@@ -20,6 +20,8 @@ public:
 
     bool isOnTileEnemy(float position, float tileSize, float velocity);
 
+    void setSpeed(MiVector2 speed);
+
 
     
 

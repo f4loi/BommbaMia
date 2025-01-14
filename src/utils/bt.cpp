@@ -295,12 +295,9 @@ std::vector<Conexion*> aDondeVoy(std::vector<std::vector<int>> mapa, int estoyx,
                         }
                     }
                 }
-                
             }
         }
-        if(r == true){
-            break;
-        }
+        if(r == true){ break; }
     }
     std::vector<int> puntuacionesDeCasillas;
     //SIGUIENTE PASO
@@ -343,8 +340,10 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
                 }else{
                     casillaVisitada.clear();
                 }
-            }
-            else{
+            } else {
+                enemy.actualizarCamino(npcPath, em, e);
+                enemy.toMove(em, e);
+                enemy.update(em);
                 // std::cout << "Camino encontrado: " << std::endl;
                 // for (auto connection : npcPath)
                 // {
@@ -353,43 +352,54 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
                 //               << " (Cost: " << connection->getCoste() << ")" << std::endl;
                 // }
             }
-
-            enemy.actualizarCamino(npcPath, em, e);
-
-            enemy.toMove(em, e);
-            enemy.update(em);
-
-
-
-
-
             return true;
         }
-        case ActionType::IrAlDestino: {
+        case ActionType::CrearCamino: {
             // std::cout << "ACCIÓN: Ir al destino\n";
             auto &fisicamia = em.fisicas.get(e.fisica_key);
             int miposx = fisicamia.tileX;
             int miposz = fisicamia.tileZ;
             //DECIDO A DONDE VOY 
-            //npcPath = aDondeVoy(mapa, miposx, miposz, em, iaSystem);
-            //std::cout<<"LA CASILLA DISPONIBLE MAS ALEJADA ES: "<<destino.x<<", "<<destino.y<<"\n";
-            
-            
+            if(npcPath.empty()){
+                std::cout << "Buscando Camino" << std::endl;
+                npcPath = aDondeVoy(mapa, miposx, miposz, em, iaSystem);
+
+                auto &iaCmp = em.ia.get(e.ia_key);
+                iaCmp.waitedTime += GetFrameTime(); // GetFrameTime() retorna el tiempo entre frames en segundos
+                // Verificar si ha pasado el tiempo de explosión
+                if (iaCmp.waitedTime >= iaCmp.tiempoEsperando){
+                    enemy.setSpeed({0.0f, 0.0f});
+                    iaCmp.waitedTime = 0;
+                }
+                while(iaCmp.waitedTime >= iaCmp.tiempoEsperando)
+            }
             return true;
+        }
+        case ActionType::IrAlDestino: {
+            //DECIDO A DONDE VOY 
+            //npcPath = aDondeVoy(mapa, miposx, miposz, em, iaSystem);
+            if(!npcPath.empty()){
+                // std::cout << "Actualizando Camino " << std::endl;
+                enemy.actualizarCamino(npcPath, em, e);
+                enemy.toMove(em, e);
+                enemy.update(em);
+                if(!npcPath.empty()){
+                    return false;
+                }else{
+                    return true;
+                }
+            }
+            return false;
         }
         case ActionType::PonerBomba: {
             // std::cout << "ACCIÓN: Poner bomba\n";
-            if(bombaplaced == false){
-               bombsystem.crearBomba(e, em, mapsystem);
-               bombaplaced = true;
-            }
-            else {
-               espera--;
-               if(espera == 0){
-                   bombaplaced = false;
-                   espera = 500;
-            
-               }
+            auto &iaCmp = em.ia.get(e.ia_key);
+            iaCmp.elapsedTime += GetFrameTime(); // GetFrameTime() retorna el tiempo entre frames en segundos
+
+            // Verificar si ha pasado el tiempo de explosión
+            if (iaCmp.elapsedTime >= iaCmp.tiempoEntreBombas){
+                bombsystem.crearBomba(e, em, mapsystem);
+                iaCmp.elapsedTime = 0;
             }
             return true;
         }
