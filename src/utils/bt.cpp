@@ -21,6 +21,7 @@ public:
 };
 
 SimpleHeuristic heuristic;
+std::vector<std::vector<int>> casillasDisponibles;
 
 
 
@@ -139,7 +140,7 @@ double euclideanDistance(int x1, int y1, int x2, int y2) {
     return sqrt(pow(x2 - x1, 2) + pow(y2 - y1, 2));
 }
 
-MiVector2 aDondeVoy(std::vector<std::vector<int>> mapa, int estoyx, int estoyz, EntityManager& em){
+MiVector2 aDondeHuyo(std::vector<std::vector<int>> mapa, int estoyx, int estoyz, EntityManager& em){
     // double distance = 100;
     // double distanceNueva = 100;
     float rx = 0;
@@ -190,34 +191,133 @@ MiVector2 aDondeVoy(std::vector<std::vector<int>> mapa, int estoyx, int estoyz, 
             break;
         }
     }
-        //for(Entity e : em.getEntities()) {
-    //   if(e.type == EntityType::BOMBA) {
-    //        auto &bombapos = em.fisicas.get(e.fisica_key);
-                // for(int i=0; i<mapa.size(); i++){
-                //     for(int j=0; j<mapa[0].size(); j++){
-                //         if(i != estoyz){
-                //             if(j != estoyx){
-                //                 if(i != estoyz && j != estoyx){
-                //                     if(mapa[i][j] == 0 || mapa[i][j] == 9){
-                //                         //calcular distancia
-                //                         distanceNueva = euclideanDistance(estoyz, estoyx, i, j);
-                //                         if(distanceNueva < distance){
-                //                             rx = j;
-                //                             rz = i;
-                //                             distance = distanceNueva;
-                //                         }
-                //                     }
-                //                 }
-                //             }
-                //         }
-                //     }
-                // }
-    //    }
-    //}
-
-    // std::cout<<"VOY A LA CASILLA "<<rx<<", "<<rz<<"\n";
-
     return {rx, rz};
+}
+
+std::vector<std::vector<Conexion*>> caminosPosibles;
+
+int mirarCasillaRodeada(int estoyx, int estoyz, std::vector<std::vector<int>> mapa){
+    int cantidadDeBloques = 0;
+    for(int i=1; i<=3; i++){
+        if(estoyx+i < mapa.size() && estoyx-i >= 0){
+            if(mapa[estoyx+i][estoyz] == 2 || (mapa[estoyx+i][estoyz] > 109 && mapa[estoyx+i][estoyz] <118)){
+                if(i == 1){
+                    cantidadDeBloques += 3;
+                }
+                if(i == 2){
+                    cantidadDeBloques += 2;
+                }
+                if(i == 3){
+                    cantidadDeBloques +=1;
+                }
+            } 
+            if(mapa[estoyx-i][estoyz] == 2 || (mapa[estoyx-i][estoyz] > 109 && mapa[estoyx-i][estoyz] <118)){
+                if(i == 1){
+                    cantidadDeBloques += 3;
+                }
+                if(i == 2){
+                    cantidadDeBloques += 2;
+                }
+                if(i == 3){
+                    cantidadDeBloques +=1;
+                }
+            }
+        }
+        if(estoyz+i < mapa[0].size() && estoyz-i >= 0){
+            
+            if(mapa[estoyx][estoyz+i] == 2 || (mapa[estoyx][estoyz+i] > 109 && mapa[estoyx][estoyz+i] <118)){
+                if(i == 1){
+                    cantidadDeBloques += 3;
+                }
+                if(i == 2){
+                    cantidadDeBloques += 2;
+                }
+                if(i == 3){
+                    cantidadDeBloques +=1;
+                }
+            }
+            if(mapa[estoyx][estoyz-i] == 2 || (mapa[estoyx][estoyz-i] > 109 && mapa[estoyx][estoyz-i] <118)){
+                if(i == 1){
+                    cantidadDeBloques += 3;
+                }
+                if(i == 2){
+                    cantidadDeBloques += 2;
+                }
+                if(i == 3){
+                    cantidadDeBloques +=1;
+                }
+            } 
+        }
+    }
+    return cantidadDeBloques;
+}
+
+std::vector<Conexion*> aDondeVoy(std::vector<std::vector<int>> mapa, int estoyx, int estoyz, EntityManager& em, IASystem& iasystem){
+    std::vector<Conexion*> camino;
+    float rx = 0;
+    float rz = 0;
+    bool r = false;
+    int rondo = 5;
+
+    for(int w=rondo;w>0;w--){
+        for(int i=estoyz-w;i<=estoyz+w;i++){
+            for(int j=estoyx-w;j<=estoyx+w;j++){
+                if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0 ){
+                    if(i==estoyz-w || i==estoyz+w){
+                        if(casillaEsSalva(mapa, em, j,i)){
+                            rx = i;
+                            rz = j;
+
+                            camino = iasystem.encontrarCamino(estoyz, estoyx, rx, rz, heuristic);
+                            //SI ASTAR FUNCIONA
+                            if(!camino.empty()){
+                                r = true;
+                                casillasDisponibles.push_back({static_cast<int>(rx), static_cast<int>(rz)});
+                                caminosPosibles.push_back(camino);
+                            }
+                                
+                            //break;
+                        }
+                    }else if(j==estoyx-w || j==estoyx+w){
+                        if(casillaEsSalva(mapa, em, j,i)){
+                            rx = i;
+                            rz = j;
+
+                            camino = iasystem.encontrarCamino(estoyz, estoyx, rx, rz, heuristic);
+                            //SI ASTAR FUNCIONA
+                            if(!camino.empty()){
+                                r = true;
+                                casillasDisponibles.push_back({static_cast<int>(rx), static_cast<int>(rz)});
+                                caminosPosibles.push_back(camino);
+                            }
+
+                            //break;
+                        }
+                    }
+                }
+                
+            }
+        }
+        if(r == true){
+            break;
+        }
+    }
+    std::vector<int> puntuacionesDeCasillas;
+    //SIGUIENTE PASO
+    for(int i=0; i<casillasDisponibles.size(); i++){
+        puntuacionesDeCasillas.push_back(mirarCasillaRodeada(casillasDisponibles[i][0], casillasDisponibles[i][1], mapa));        
+    }
+    int cualAux = 0;
+    int masPuntuacion = 0;
+    //HACER -> SI ES UNA SOLA CASILLA HACER UN BRAKE PAHORRAR
+    for(int i=0; i<puntuacionesDeCasillas.size(); i++){
+        if(puntuacionesDeCasillas[i] > masPuntuacion){
+            cualAux = i;
+            masPuntuacion = puntuacionesDeCasillas[i];
+        }
+    }
+
+    return caminosPosibles[cualAux];
 }
 
 bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, IASystem& iaSystem, MapSystem& mapsystem, BombSystem& bombsystem) {
@@ -227,7 +327,6 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
         case ActionType::PonerseACubierto:{
             // std::cout << "ACCIÓN: Ponerse a cubierto\n";
 
-
             auto &fisicamia = em.fisicas.get(e.fisica_key);
             int miposx = fisicamia.tileX;
             int miposz = fisicamia.tileZ;
@@ -236,7 +335,7 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
             
 
             if (npcPath.empty()){
-                MiVector2 destino = aDondeVoy(mapa, miposx, miposz, em);
+                MiVector2 destino = aDondeHuyo(mapa, miposx, miposz, em);
                 // std::cout << "Buscando Camino" << std::endl;
                 npcPath = iaSystem.encontrarCamino(miposz,miposx, destino.x,destino.y, heuristic);
                 if(npcPath.empty()){
@@ -268,7 +367,13 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
         }
         case ActionType::IrAlDestino: {
             // std::cout << "ACCIÓN: Ir al destino\n";
-            //DECIDO A DONDE VOY MiVector2 destino = aDondeVoy(mapa, miposx, miposz, em);
+            auto &fisicamia = em.fisicas.get(e.fisica_key);
+            int miposx = fisicamia.tileX;
+            int miposz = fisicamia.tileZ;
+            //DECIDO A DONDE VOY 
+            npcPath = aDondeVoy(mapa, miposx, miposz, em, iaSystem);
+            //std::cout<<"LA CASILLA DISPONIBLE MAS ALEJADA ES: "<<destino.x<<", "<<destino.y<<"\n";
+            
             
             return true;
         }
