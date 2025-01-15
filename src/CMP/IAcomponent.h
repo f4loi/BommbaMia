@@ -15,7 +15,7 @@ struct iaComponent {
     std::shared_ptr<Act> act4;
 
     float elapsedTime{0.0f};
-    float tiempoEntreBombas{5.0f};   // Duración en segundos de la explosión
+    float tiempoEntreBombas{0.3f};   // Duración en segundos de la explosión
 
     float waitedTime{0.0f};
     float tiempoEsperando{5.0f};   // Duración en segundos de la explosión

@@ -254,10 +254,14 @@ int mirarCasillaRodeada(int estoyx, int estoyz, std::vector<std::vector<int>> ma
 
 std::vector<Conexion*> aDondeVoy(std::vector<std::vector<int>> mapa, int estoyx, int estoyz, EntityManager& em, IASystem& iasystem){
     std::vector<Conexion*> camino;
+    casillasDisponibles.clear();
+    caminosPosibles.clear();
     float rx = 0;
     float rz = 0;
     bool r = false;
-    int rondo = 5;
+    int rondo = 7;
+
+    
 
     for(int w=rondo;w>0;w--){
         for(int i=estoyz-w;i<=estoyz+w;i++){
@@ -313,7 +317,10 @@ std::vector<Conexion*> aDondeVoy(std::vector<std::vector<int>> mapa, int estoyx,
             masPuntuacion = puntuacionesDeCasillas[i];
         }
     }
-
+    // if(casillasDisponibles[cualAux][0] == estoyz && casillasDisponibles[cualAux][1] == estoyx){
+    //     camino.clear();
+    //     return camino;
+    // }
     return caminosPosibles[cualAux];
 }
 
@@ -351,6 +358,7 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
                 //               << connection->getTo()->getId()
                 //               << " (Cost: " << connection->getCoste() << ")" << std::endl;
                 // }
+                return false;
             }
             return true;
         }
@@ -364,14 +372,13 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
                 std::cout << "Buscando Camino" << std::endl;
                 npcPath = aDondeVoy(mapa, miposx, miposz, em, iaSystem);
 
-                auto &iaCmp = em.ia.get(e.ia_key);
-                iaCmp.waitedTime += GetFrameTime(); // GetFrameTime() retorna el tiempo entre frames en segundos
-                // Verificar si ha pasado el tiempo de explosión
-                if (iaCmp.waitedTime >= iaCmp.tiempoEsperando){
-                    enemy.setSpeed({0.0f, 0.0f});
-                    iaCmp.waitedTime = 0;
-                }
-                while(iaCmp.waitedTime >= iaCmp.tiempoEsperando)
+                // auto &iaCmp = em.ia.get(e.ia_key);
+                // iaCmp.waitedTime += GetFrameTime(); // GetFrameTime() retorna el tiempo entre frames en segundos
+                // // Verificar si ha pasado el tiempo de explosión
+                // if (iaCmp.waitedTime >= iaCmp.tiempoEsperando){
+                //     enemy.setSpeed({0.0f, 0.0f});
+                //     iaCmp.waitedTime = 0;
+                // }
             }
             return true;
         }
@@ -394,6 +401,7 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
         case ActionType::PonerBomba: {
             // std::cout << "ACCIÓN: Poner bomba\n";
             auto &iaCmp = em.ia.get(e.ia_key);
+            // iaCmp.elapsedTime += GetTime();
             iaCmp.elapsedTime += GetFrameTime(); // GetFrameTime() retorna el tiempo entre frames en segundos
 
             // Verificar si ha pasado el tiempo de explosión
@@ -401,6 +409,7 @@ bool Act::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity e, I
                 bombsystem.crearBomba(e, em, mapsystem);
                 iaCmp.elapsedTime = 0;
             }
+            
             return true;
         }
         default: {
