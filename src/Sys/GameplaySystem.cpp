@@ -84,25 +84,23 @@ void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porc
     int filas = mapSystem.getHeight();
     int columnas = mapSystem.getWidth();
 
-    // Lista predefinida de power-ups
+     // Lista predefinida de power-ups
     std::vector<PowerUpType> listaPowerUps = {
         // 9 BOMB_UP
-        PowerUpType::BOMB_UP, PowerUpType::BOMB_UP, PowerUpType::BOMB_UP,
         PowerUpType::BOMB_UP, PowerUpType::BOMB_UP, PowerUpType::BOMB_UP,
         PowerUpType::BOMB_UP, PowerUpType::BOMB_UP, PowerUpType::BOMB_UP,
 
         // 9 BOMB_DOWN
         PowerUpType::BOMB_DOWN, PowerUpType::BOMB_DOWN, PowerUpType::BOMB_DOWN,
         PowerUpType::BOMB_DOWN, PowerUpType::BOMB_DOWN, PowerUpType::BOMB_DOWN,
-        PowerUpType::BOMB_DOWN, PowerUpType::BOMB_DOWN, PowerUpType::BOMB_DOWN,
 
         // 6 EXP_RANGE_UP
         PowerUpType::EXP_RANGE_UP, PowerUpType::EXP_RANGE_UP, PowerUpType::EXP_RANGE_UP,
-        PowerUpType::EXP_RANGE_UP, PowerUpType::EXP_RANGE_UP, PowerUpType::EXP_RANGE_UP,
+        PowerUpType::EXP_RANGE_UP,
 
         // 6 EXP_RANGE_DOWN
         PowerUpType::EXP_RANGE_DOWN, PowerUpType::EXP_RANGE_DOWN, PowerUpType::EXP_RANGE_DOWN,
-        PowerUpType::EXP_RANGE_DOWN, PowerUpType::EXP_RANGE_DOWN, PowerUpType::EXP_RANGE_DOWN,
+        PowerUpType::EXP_RANGE_DOWN,
 
         // 4 SPEED_UP
         PowerUpType::SPEED_UP, PowerUpType::SPEED_UP, PowerUpType::SPEED_UP, PowerUpType::SPEED_UP,

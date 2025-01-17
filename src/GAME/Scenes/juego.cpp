@@ -3,18 +3,7 @@
 #include <cmath>
 #include "../../utils/Const.h"
 
-/*====================== HEURISTICS ====================================*/
-// Heurística simple
-class SimpleHeuristic : public Heuristics
-{
-public:
-    double estimate(Nodo *current, Nodo *goal) const override
-    {
-        return 0;
-    }
-};
 
-SimpleHeuristic heuristic;
 
 /* ===================== CONSTRUCTOR Y DESTRUCTOR ===================== */
 Juego::Juego(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine)
@@ -130,6 +119,9 @@ void Juego::iniciarMap()
     mapSystem.setTile(12, 11, 9);
     mapSystem.setTile(13, 10, 9);
 
+
+    mapSystem.setTile(11, 11, 9);
+    mapSystem.setTile(13, 9, 9);
     // Llama al método para rellenar bloques destruibles, dejando un 75% aproximadamente
     gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
 }
@@ -184,6 +176,7 @@ void Juego::iniciarTodo()
 
 void Juego::reset()
 {
+    bt b;
     Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
     soundEngine->stopSound(em, musicaPartida);
 
@@ -201,7 +194,7 @@ void Juego::reset()
     // limpiamos los nodos antes de iniciar la ia
 
     iniciarIA();
-    npcPath.clear(); // Limpia el vector
+    b.limpiarNpcPath(); // Limpia el vector
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
     motorRaylib.ReiniciaMAtrizDibujado();
 
@@ -224,23 +217,9 @@ void Juego::bucleJuegoUpdate()
 
     // Obtenemos la entidad del jugador
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
-
-    if (npcPath.empty())
-    {
-        std::cout << "No se encontró un camino." << std::endl;
-        npcPath = iaSystem.encontrarCamino(11, 13, 1, 1, heuristic);
-    }
-    else
-    {
-        std::cout << "Camino encontrado: " << std::endl;
-        for (auto connection : npcPath)
-        {
-            std::cout << connection->getFrom()->getId() << " -> "
-                      << connection->getTo()->getId()
-                      << " (Cost: " << connection->getCoste() << ")" << std::endl;
-        }
-    }
-
+    
+    Entity &npc = em.getEntityOfType(EntityType::NPC);
+    auto &fisica = em.fisicas.get(npc.fisica_key);
     if (!segundosIniciales)
     {
         Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
@@ -258,33 +237,38 @@ void Juego::bucleJuegoUpdate()
         const auto &inputMap = inputSystem.getInputMap();
 
         // 2) Actualizar físicas
-        float deltaTime = GetFrameTime();
+        // float deltaTime = GetFrameTime();
+        float deltaTime = 0.016f;
         physics.update(em, inputMap, mapSystem, gameplay);
 
         // 3) Manejar bombas
         if (inputMap.at("placeBomb"))
         {
-            bombSystem.crearBomba(player, em);
+            bombSystem.crearBomba(player, em, mapSystem);
         }
-
-        bombSystem.updateBombs(em, soundEngine.get(), deltaTime);
+        bombSystem.updateBombs(em, soundEngine.get(), deltaTime, mapSystem);
 
         // 4) Movimiento del NPC
-        Entity &npc = em.getEntityOfType(EntityType::NPC);
-        auto &fisica = em.fisicas.get(npc.fisica_key);
+
         // Actualiza el camino del NPC y ajusta su velocidad
-        enemy.actualizarCamino(npcPath, em);
+
+
+
+        //---------------enemy.actualizarCamino(npcPath, em, npc);
 
         // Mueve al NPC en la dirección calculada
-        enemy.toMove(em, npc);
-        enemy.update(em);
+
+
+
+
+        //---------------enemy.toMove(em, npc);
+        //---------------enemy.update(em);
+
+
+
         // 5) Ejecuta el árbol de comportamiento (si lo tienes configurado)
-        iaSystem.ejecutarBT(em, npc, mapSystem.getMap());
-        gameplay.moveOrDie();
-        if(inputMap.at("prueba"))
-        {
-            gameplay.recolocarPowerUps(mapSystem, em.powerUps.get(player.powerUp_key).collectedPowerUps);
-        }
+        iaSystem.ejecutarBT(em, npc, mapSystem.getMap(), mapSystem, bombSystem);
+        // gameplay.moveOrDie();
     }
 
     // 6) Actualizar sistema de audio

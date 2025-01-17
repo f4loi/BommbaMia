@@ -301,6 +301,8 @@ private:
     Texture2D dos;
     Texture2D uno;
     Texture2D logoTexture;
+    Texture2D logoJuegoTexture;
+    Texture2D fondoJuegoTexture;
     bool cargado = false;
     //para pintar o no el debugger
     bool pintaDebugger;

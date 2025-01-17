@@ -133,25 +133,6 @@ void Grafo::inicializar(const std::vector<std::vector<int>> mapaMatriz) {
 
     int cols  = 15;
     int filas = 13;
-
-    // std::vector<std::vector<int>> mapaMatriz(filas, std::vector<int>(cols, 0));
-
-    // for (int i = 0; i < filas; i++) {
-    //     for (int j = 0; j < cols; j++) {
-    //         // Si es borde, lo ponemos a 1
-    //         if (i == 0 || i == filas - 1 || j == 0 || j == cols - 1) {
-    //             mapaMatriz[i][j] = 1;
-    //         }
-    //         // Si NO es borde y ambos i, j son pares => bloque
-    //         else if ((i % 2 == 0) && (j % 2 == 0)) {
-    //             mapaMatriz[i][j] = 1;
-    //         }
-    //         else {
-    //             // Espacio libre
-    //             mapaMatriz[i][j] = 0;
-    //         }
-    //     }
-    // }
     
     // A continuación, creamos los nodos SÓLO para las celdas == 0
     // (ya que 1 será un bloque no pasable).

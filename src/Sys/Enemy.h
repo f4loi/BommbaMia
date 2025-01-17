@@ -16,7 +16,11 @@ public:
 
     MiVector3 ControlDeAcceleraccion2(fisicaComponent &fisica);
 
-    void actualizarCamino(std::vector<Conexion*>& camino, EntityManager &em);
+    void actualizarCamino(std::vector<Conexion*>& camino, EntityManager &em, Entity &npc);
+
+    bool isOnTileEnemy(float position, float tileSize, float velocity);
+
+    void setSpeed(MiVector2 speed);
 
 
     

@@ -4,13 +4,21 @@
 #include "../utils/miColor.h"
 #include "../utils/Const.h"
 
-void BombSystem::crearBomba(const Entity &jugador, EntityManager &em)
+void BombSystem::crearBomba(const Entity &jugador, EntityManager &em, MapSystem &mapSystem)
 {
     auto &fisica = em.fisicas.get(jugador.fisica_key);
     auto &bombComp = em.bombs.get(jugador.bomb_key);
 
     if (bombComp.bombsPlaced < bombComp.maxBombs)
     {
+
+         // Verificar si la posición está disponible en el mapa
+        if (mapSystem.getTile(fisica.x / tileSize, fisica.z / tileSize) == 1)
+        {
+            // La posición está ocupada, no se crea la bomba
+            return;
+        }
+
         Entity &bomba = em.createEntity(EntityType::BOMBA);
         float bombaX = round(fisica.x / tileSize) * tileSize;
         float bombaZ = round(fisica.z / tileSize) * tileSize;
@@ -26,17 +34,18 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em)
             false,                       // No está reproduciendo todavía
             1.0f                         // Volumen predeterminado
         };
-        bombaComponent bombaCMP{false, explosionDuration, fisica.range, fisica.maxBombs, bombsPlaced, jugador.id, lifetime, false};
+        bombaComponent bombaCMP{false, explosionDuration, bombComp.expRange, fisica.maxBombs, bombsPlaced, jugador.id, lifetime, false};
         iaComponent bombatieneBT{false};
 
         em.createEntityComponents(bomba, fisicaBomba, renderBomba, powerBloque, soundBomba, bombaCMP, bombatieneBT);
 
         bombComp.bombsPlaced++;
+        mapSystem.setTile(fisica.x/2, fisica.z/2, BOMBA); // Bloque con bomba
     }
 }
 
 
-void BombSystem::updateBombs(EntityManager &em, AlmondSE *soundEngine, float deltaTime)
+void BombSystem::updateBombs(EntityManager &em, AlmondSE *soundEngine, float deltaTime, MapSystem &mapSystem)
 {
     std::vector<int> bombsToRemove;
     auto bombs = em.getEntitiesByType(EntityType::BOMBA);
@@ -68,10 +77,11 @@ void BombSystem::updateBombs(EntityManager &em, AlmondSE *soundEngine, float del
             if (bombComp.lifetime <= 0.0f)
             {
                 bombsToRemove.push_back(b.id);
+                mapSystem.setTile(fisica.x/2, fisica.z/2, 0); // Bloque vacío
             }
         }
     }
-
+    
     removeBombs(em, bombsToRemove);
 }
 
