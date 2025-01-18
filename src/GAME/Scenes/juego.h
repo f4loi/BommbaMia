@@ -40,6 +40,8 @@ private:
     bool segundosIniciales = true;
     int contadorCuadrosSegundosIniciales = 0;
     const int cuadrosSegundosIniciales = 180;
+    bool perdido;
+    bool animacion;
 
     void manejarInput();
 

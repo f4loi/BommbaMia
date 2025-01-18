@@ -112,6 +112,7 @@ ElMotorRaylib::~ElMotorRaylib()
     UnloadTexture(logoTexture);
     UnloadTexture(logoJuegoTexture);
     UnloadTexture(fondoJuegoTexture);
+    UnloadTexture(GameOver);
     CloseWindow();
     instancia_ = nullptr;
 }
@@ -140,6 +141,7 @@ void ElMotorRaylib::closeMotor()
     UnloadTexture(logoTexture);
     UnloadTexture(logoJuegoTexture);
     UnloadTexture(fondoJuegoTexture);
+    UnloadTexture(GameOver);
     CloseWindow(); // Liberar los recursos de Raylib
 }
 
@@ -174,14 +176,8 @@ void ElMotorRaylib::acabarEscena()
                    la propia entidad
     OUTPUTS -> No devueve nada. Solo dibuja
     */
-void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const std::vector<std::vector<int>> &mapMatrix)
+void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const FisicaSystem& physics)
 {
-    if (primeraVez == true)
-    {
-        preExplosionMatrix = mapMatrix;
-        primeraVez = false;
-    }
-    std::vector<int> posiciones;
     auto &fisica = em.fisicas.get(e.fisica_key);
     auto &bomb = em.bombs.get(e.bomb_key);
     auto &render = em.renders.get(e.render_key);
@@ -203,153 +199,18 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const std:
         }
         else
         {
-            MiColor colorPersonalizado(0, 82, 172, 255);
+            // Dibujar centro de explosión
             MiVector3 centro = {fisica.x, fisica.y, fisica.z};
             DibujarCubo(centro, size, size, size, MY_RED);
             DibujarAlambresCubo(centro, size, size, size, MY_YELLOW);
             // Dibujar cruz de explosión
-            for (int i = 1; i <= bomb.expRange; ++i)
-            {
-                // Explosión hacia la derecha
-                if (fisica.tileX + i < preExplosionMatrix[0].size())
-                { // Asegurarse de que no se sale fuera del mapa
-                    if (preExplosionMatrix[fisica.tileZ][fisica.tileX + i] == 1 ||
-                        preExplosionMatrix[fisica.tileZ][fisica.tileX + i] == 2 ||
-                        preExplosionMatrix[fisica.tileZ][fisica.tileX + i] >= 100)
-                    {
-                        // Obstáculo encontrado
-                        if (preExplosionMatrix[fisica.tileZ][fisica.tileX + i] != 1)
-                        {
-                            posiciones.push_back(fisica.tileZ);
-                            posiciones.push_back(fisica.tileX + i);
-                            MiVector3 posDerecha = {fisica.x + i * 2.0f, fisica.y, fisica.z};
-                            DibujarCubo(posDerecha, 2.0f, 2.0f, 2.0f, MY_GREEN);
-                            DibujarAlambresCubo(posDerecha, 2.0f, 2.0f, 2.0f, MY_YELLOW);
-                        }
-                        break; // Salir del bucle si no se puede continuar
-                    }
-                    else
-                    {
-                        // Dibuja la explosión
-                        MiVector3 posDerecha = {fisica.x + i * 2.0f, fisica.y, fisica.z};
-                        DibujarCubo(posDerecha, 2.0f, 2.0f, 2.0f, MY_RED);
-                        DibujarAlambresCubo(posDerecha, 2.0f, 2.0f, 2.0f, MY_YELLOW);
-                    }
-                }
+            const auto& explosionRastros = physics.getExplosionRastros();
+            for (const auto& rastro : explosionRastros) {
+                MiVector3 cruz = {static_cast<float>(rastro.tileX)*2, TileY, static_cast<float>(rastro.tileZ)*2};
+                DibujarCubo(cruz, size, size, size, MY_RED);
+                DibujarAlambresCubo(cruz, size, size, size, MY_YELLOW);
             }
-
-            for (int i = 1; i <= bomb.expRange; ++i)
-            {
-                // Explosión hacia la izquierda
-                if (fisica.tileX - i >= 0)
-                { // Asegurarse de que no se sale fuera del mapa
-                    if (preExplosionMatrix[fisica.tileZ][fisica.tileX - i] == 1 ||
-                        preExplosionMatrix[fisica.tileZ][fisica.tileX - i] == 2 ||
-                        preExplosionMatrix[fisica.tileZ][fisica.tileX - i] >= 100)
-                    {
-                        // Obstáculo encontrado
-                        if (preExplosionMatrix[fisica.tileZ][fisica.tileX - i] != 1)
-                        {
-                            posiciones.push_back(fisica.tileZ);
-                            posiciones.push_back(fisica.tileX - i);
-                            MiVector3 posIzquierda = {fisica.x - i * 2.0f, fisica.y, fisica.z};
-                            DibujarCubo(posIzquierda, 2.0f, 2.0f, 2.0f, MY_GREEN);
-                            DibujarAlambresCubo(posIzquierda, 2.0f, 2.0f, 2.0f, MY_YELLOW);
-                        }
-                        break; // Salir del bucle si no se puede continuar
-                    }
-                    else
-                    {
-                        // Dibuja la explosión
-                        MiVector3 posIzquierda = {fisica.x - i * 2.0f, fisica.y, fisica.z};
-                        DibujarCubo(posIzquierda, 2.0f, 2.0f, 2.0f, MY_RED);
-                        DibujarAlambresCubo(posIzquierda, 2.0f, 2.0f, 2.0f, MY_YELLOW);
-                    }
-                }
             }
-
-            for (int i = 1; i <= bomb.expRange; ++i)
-            {
-                // Explosión hacia arriba
-                if (fisica.tileZ - i >= 0)
-                { // Asegurarse de que no se sale fuera del mapa
-                    if (preExplosionMatrix[fisica.tileZ - i][fisica.tileX] == 1 ||
-                        preExplosionMatrix[fisica.tileZ - i][fisica.tileX] == 2 ||
-                        preExplosionMatrix[fisica.tileZ - i][fisica.tileX] >= 100)
-                    {
-                        // Obstáculo encontrado
-                        if (preExplosionMatrix[fisica.tileZ - i][fisica.tileX] != 1)
-                        {
-                            posiciones.push_back(fisica.tileZ - i);
-                            posiciones.push_back(fisica.tileX);
-                            MiVector3 posArriba = {fisica.x, fisica.y, fisica.z - i * 2.0f};
-                            DibujarCubo(posArriba, 2.0f, 2.0f, 2.0f, MY_GREEN);
-                            DibujarAlambresCubo(posArriba, 2.0f, 2.0f, 2.0f, MY_YELLOW);
-                        }
-                        break; // Salir del bucle si no se puede continuar
-                    }
-                    else
-                    {
-                        // Dibuja la explosión
-                        MiVector3 posArriba = {fisica.x, fisica.y, fisica.z - i * 2.0f};
-                        DibujarCubo(posArriba, 2.0f, 2.0f, 2.0f, MY_RED);
-                        DibujarAlambresCubo(posArriba, 2.0f, 2.0f, 2.0f, MY_YELLOW);
-                    }
-                }
-            }
-
-            for (int i = 1; i <= bomb.expRange; ++i)
-            {
-                // Explosión hacia abajo
-                if (fisica.tileZ + i < mapMatrix.size())
-                { // Asegurarse de que no se sale fuera del mapa
-                    if (preExplosionMatrix[fisica.tileZ + i][fisica.tileX] == 1 ||
-                        preExplosionMatrix[fisica.tileZ + i][fisica.tileX] == 2 ||
-                        preExplosionMatrix[fisica.tileZ + i][fisica.tileX] >= 100)
-                    {
-                        // Obstáculo encontrado
-                        if (preExplosionMatrix[fisica.tileZ + i][fisica.tileX] != 1)
-                        {
-                            posiciones.push_back(fisica.tileZ + i);
-                            posiciones.push_back(fisica.tileX);
-                            MiVector3 posAbajo = {fisica.x, fisica.y, fisica.z + i * 2.0f};
-                            DibujarCubo(posAbajo, 2.0f, 2.0f, 2.0f, MY_GREEN);
-                            DibujarAlambresCubo(posAbajo, 2.0f, 2.0f, 2.0f, MY_YELLOW);
-                        }
-                        break; // Salir del bucle si no se puede continuar
-                    }
-                    else
-                    {
-                        // Dibuja la explosión
-                        MiVector3 posAbajo = {fisica.x, fisica.y, fisica.z + i * 2.0f};
-                        DibujarCubo(posAbajo, 2.0f, 2.0f, 2.0f, MY_RED);
-                        DibujarAlambresCubo(posAbajo, 2.0f, 2.0f, 2.0f, MY_YELLOW);
-                    }
-                }
-            }
-
-            // Incrementar el tiempo transcurrido de la bomba
-            bomb.elapsedTime += GetFrameTime(); // GetFrameTime() retorna el tiempo entre frames en segundos
-
-            // Verificar si ha pasado el tiempo de explosión
-            if (bomb.elapsedTime >= bomb.explosionDuration){
-                for (size_t i = 0; i < posiciones.size(); i += 2)
-                {
-                    int x = posiciones[i];     // Coordenada x
-                    int y = posiciones[i + 1]; // Coordenada y
-
-                    // Verificar que las coordenadas estén dentro de los límites de la matriz
-                    if (x >= 0 && x <= preExplosionMatrix[0].size() && y >= 0 && y <= preExplosionMatrix.size())
-                    {
-                        preExplosionMatrix[x][y] = 0; // Asignar el valor 0 en la posición indicada
-                    }
-                }
-            }
-            else
-            {
-                bomb.ContadorSegundos += 1;
-            }
-        }
     }
     else if (e.type == EntityType::DESTRUIBLE)
     {
@@ -469,29 +330,29 @@ void ElMotorRaylib::dibujaHud(float r)
     INPUTS  -> Seguro que necesita alguno, por ahora no sabes
     OUPUTS  -> NO
     */
-void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r, const std::vector<std::vector<int>> &mapMatrix, int contadorCuadrosSegundosIniciales)
+void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,const std::vector<std::vector<int>> &mapMatrix, int contadorCuadrosSegundosIniciales,const FisicaSystem& physics, bool perdido, bool &animacion)
 {
     ActivaPintadoDebbuger();
     EmpezarModo3D();
     dibujaMapa(mapMatrix);
-    em.forEach(EntityType::PLAYER, [this, &em, &mapMatrix](const Entity &e)
+    em.forEach(EntityType::PLAYER, [this, &em, &physics](const Entity &e)
                {
                    auto &fisica = em.fisicas.get(e.fisica_key);
-                   this->dibujaEntidad(em, e, mapMatrix); });
+                   this->dibujaEntidad(em, e, physics); });
 
     // Renderizar bombas
-    em.forEach(EntityType::BOMBA, [this, &em, &mapMatrix](const Entity &e)
-               { this->dibujaEntidad(em, e, mapMatrix); });
+    em.forEach(EntityType::BOMBA, [this, &em, &physics](const Entity &e)
+               { this->dibujaEntidad(em, e, physics); });
 
     // Renderizar bloques destruibles
-    em.forEach(EntityType::DESTRUIBLE, [this, &em, &mapMatrix](const Entity &e)
-               { this->dibujaEntidad(em, e, mapMatrix); });
+    em.forEach(EntityType::DESTRUIBLE, [this, &em, &physics](const Entity &e)
+               { this->dibujaEntidad(em, e, physics); });
 
-    em.forEach(EntityType::NPC, [this, &em, &mapMatrix](const Entity &e)
-               { this->dibujaEntidad(em, e, mapMatrix); });
+    em.forEach(EntityType::NPC, [this, &em, &physics](const Entity &e)
+               { this->dibujaEntidad(em, e, physics); });
 
-    em.forEach(EntityType::POWERUP, [this, &em, &mapMatrix](const Entity &e)
-               { this->dibujaEntidad(em, e, mapMatrix); });
+    em.forEach(EntityType::POWERUP, [this, &em, &physics](const Entity &e)
+               { this->dibujaEntidad(em, e, physics); });
 
     AcabarModo3D();
 
@@ -501,7 +362,9 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r, 
     dibujaBarraMoveOrDie(em);
     dibujaDebugInfo(em, mapMatrix);
     // dibujaMenuPowerUps(seleccionActual);
-    dibujaTiempoInicial(contadorCuadrosSegundosIniciales);
+    dibujaTiempoInicial(contadorCuadrosSegundosIniciales, animacion);
+    dibujaGameover(perdido);
+    animacionInicio(animacion);
 
     DrawFPS(10, 10);
 }
@@ -511,8 +374,8 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r, 
     */
 void ElMotorRaylib::configurarCamara()
 {
-    camera_.position = (Vector3){12.0f, 50.0f, 25.0f}; // Posición de la cámara
-    camera_.target = (Vector3){12.0f, 0.0f, 11.0f};    // El objetivo de la cámara
+    camera_.position = (Vector3){2.0f, 20.0f, 16.0f}; // Posición de la cámara
+    camera_.target = (Vector3){2.0f, 0.0f, 2.0f};    // El objetivo de la cámara
     camera_.up = (Vector3){0.0f, 1.0f, 0.0f};          // Dirección hacia arriba
     camera_.fovy = 45.0f;                              // Campo de visión
     camera_.projection = CAMERA_PERSPECTIVE;           // Proyección en perspectiva
@@ -526,6 +389,7 @@ void ElMotorRaylib::iniciarMotor()
     logoTexture = LoadTexture("assets/almondLogo.png");
     logoJuegoTexture = LoadTexture("assets/logoJuego.png");
     fondoJuegoTexture = LoadTexture("assets/fondomenu.png");
+    GameOver = LoadTexture("assets/gameOver.png");
     SetTargetFPS(60); // seria crear otra en nuestro motor
     configurarCamara();
     // para pintar debugger
@@ -1097,7 +961,7 @@ void ElMotorRaylib::introRender(float alpha)
         Fade(customColor, alpha));
 }
 
-void ElMotorRaylib::dibujaTiempoInicial(int tiempo)
+void ElMotorRaylib::dibujaTiempoInicial(int tiempo, bool animacion)
 {
     if (cargado == false)
     {
@@ -1108,7 +972,7 @@ void ElMotorRaylib::dibujaTiempoInicial(int tiempo)
     }
     MiColor colorPersonalizado(217, 181, 137, 255);
     Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
-
+    if(animacion == false){
     if (tiempo <= 60)
     {
         float x = (float)(GetScreenWidth() - tres.width) / 2.0f;
@@ -1146,6 +1010,7 @@ void ElMotorRaylib::dibujaTiempoInicial(int tiempo)
             0.0f,
             customColor);
     }
+     }
 }
 
 void ElMotorRaylib::dibujaBarraMoveOrDie(EntityManager &em)
@@ -1170,11 +1035,6 @@ void ElMotorRaylib::ActivaPintadoDebbuger()
             pintaDebugger = true;
         }
     }
-}
-
-void ElMotorRaylib::ReiniciaMAtrizDibujado()
-{
-    primeraVez = true;
 }
 
 float ElMotorRaylib::ajustesRenderMusica(float value)
@@ -1280,4 +1140,67 @@ float ElMotorRaylib::ajustesRenderSFX(float value)
     DibujarTextos("SFX", sliderX - 200, sliderY, 50, MY_BLACK);
 
     return value;
+}
+
+void ElMotorRaylib::dibujaGameover(bool perdido){
+    if(perdido == true){
+        MiColor colorPersonalizado(217, 181, 137, 255);
+       Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
+        float x = (float)(GetScreenWidth() - GameOver.width) / 2.0f;
+        float y = (float)(GetScreenHeight() - GameOver.height) / 2.0f;
+        // DibujarTextos("3", GetAnchuraPantalla() / 2, GetAlturaPantalla() / 2, 50, RED);
+        DrawTexturePro(
+            GameOver,
+            {0, 0, (float)GameOver.width, (float)GameOver.height},
+            {x, y, (float)GameOver.width, (float)GameOver.height},
+            {0, 0},
+            0.0f,
+            customColor);
+
+    const char *salir = "Presiona enter para volver al menu";
+    int screenWidth = (width_ / 2) - (MeasureText(salir, 50) / 2);
+    int screenHeight = GetAlturaPantalla();
+
+    DibujarTextos(salir, screenWidth, screenHeight - 100, 50, MY_BLACK);
+    }
+ }
+
+ void ElMotorRaylib::animacionInicio(bool &animacion){
+    static float tiempoTranscurrido = 0.0f;      // Tiempo acumulado para la animación
+    static const float duracionAnimacion = 2.0f; // Duración total de la animación en segundos
+
+    if (animacion) {
+        // Posiciones iniciales y finales de la cámara
+        Vector3 posicionInicial = {2.0f, 20.0f, 16.0f};
+        Vector3 posicionFinal = {12.0f, 50.0f, 25.0f};
+        Vector3 objetivoInicial = {2.0f, 0.0f, 2.0f};
+        Vector3 objetivoFinal = {12.0f, 0.0f, 11.0f};
+
+        // Incrementar el tiempo transcurrido
+        tiempoTranscurrido += GetFrameTime();
+        if (tiempoTranscurrido > duracionAnimacion) {
+            tiempoTranscurrido = duracionAnimacion;
+        }
+
+        // Calcular el progreso de la animación (de 0.0 a 1.0)
+        float progreso = tiempoTranscurrido / duracionAnimacion;
+
+        // Interpolación lineal para la posición de la cámara
+        camera_.position.x = posicionInicial.x + progreso * (posicionFinal.x - posicionInicial.x);
+        camera_.position.y = posicionInicial.y + progreso * (posicionFinal.y - posicionInicial.y);
+        camera_.position.z = posicionInicial.z + progreso * (posicionFinal.z - posicionInicial.z);
+
+        // Interpolación lineal para el objetivo de la cámara
+        camera_.target.x = objetivoInicial.x + progreso * (objetivoFinal.x - objetivoInicial.x);
+        camera_.target.y = objetivoInicial.y + progreso * (objetivoFinal.y - objetivoInicial.y);
+        camera_.target.z = objetivoInicial.z + progreso * (objetivoFinal.z - objetivoInicial.z);
+
+        // Si la animación ha terminado
+        if (tiempoTranscurrido >= duracionAnimacion) {
+            animacion = false;         // Detener la animación
+            tiempoTranscurrido = 0.0f; // Reiniciar el tiempo para futuras animaciones
+            camera_.position = (Vector3){12.0f, 50.0f, 25.0f}; // Posición de la cámara
+            camera_.target = (Vector3){12.0f, 0.0f, 11.0f};  
+        }
+    }
 }

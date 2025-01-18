@@ -22,7 +22,9 @@ Juego::Juego(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine)
       minutosDeJuego(3),
       contadorCuadrosJuego(0),
       compruebaJuego(true),
-      mapSystem(15, 13)
+      mapSystem(15, 13),
+      perdido(false),
+      animacion(true)
 {
 }
 
@@ -157,6 +159,8 @@ void Juego::iniciarIA()
 
 void Juego::iniciarTodo()
 {
+    animacion = true;
+    perdido = false;
     compruebaJuego = true;
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
 
@@ -196,12 +200,13 @@ void Juego::reset()
     iniciarIA();
     b.limpiarNpcPath(); // Limpia el vector
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
-    motorRaylib.ReiniciaMAtrizDibujado();
 
     minutosDeJuego = 3;
     contadorCuadrosJuego = 0;
     segundosIniciales = true;
     contadorCuadrosSegundosIniciales = 0;
+    perdido = false;
+    animacion = true;
 }
 
 /* ===================== BUCLES DEL JUEGO ===================== */
@@ -220,7 +225,7 @@ void Juego::bucleJuegoUpdate()
     
     Entity &npc = em.getEntityOfType(EntityType::NPC);
     auto &fisica = em.fisicas.get(npc.fisica_key);
-    if (!segundosIniciales)
+    if (!segundosIniciales && !perdido && !animacion)
     {
         Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
         soundEngine->playSound(em, musicaPartida);
@@ -283,7 +288,7 @@ void Juego::bucleJuegoRender()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.empezarEscena();
-    motorRaylib.gameRender(em, seleccionActual, tiempoRestante, mapMatrix, contadorCuadrosSegundosIniciales);
+    motorRaylib.gameRender(em, seleccionActual, tiempoRestante, mapMatrix, contadorCuadrosSegundosIniciales, physics, perdido, animacion);
     motorRaylib.acabarEscena();
 }
 
@@ -299,7 +304,7 @@ bool Juego::getTiempo()
 
     if (compruebaJuego)
     {
-        if (segundosIniciales == false)
+        if (segundosIniciales == false && perdido == false && animacion == false)
         {
             contadorCuadrosJuego++;
             if (contadorCuadrosJuego >= cuadrosMaximosJuego)
@@ -323,38 +328,25 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
     auto &pw = em.powerUps.get(p.powerUp_key);
     if (fisica.vida <= 0.0f) // Si el jugador está muerto
     {
-        // Eliminar bombas asociadas al jugador
-        auto bombs = em.getEntitiesByType(EntityType::BOMBA);
-        std::vector<int> bombsToRemove;
-        for (auto &bomb : bombs)
-        {
-            auto &bombData = em.bombs.get(bomb.bomb_key);
-            if (bombData.ownerId == p.id) // Bombas asociadas al jugador
-            {
-                bombsToRemove.push_back(bomb.id);
-            }
-        }
-
-        // Remover las bombas antes de eliminar al jugador
-        for (int id : bombsToRemove)
-        {
-            em.eraseEntity(id);
-        }
-
-        // Eliminar al jugador
-        em.eraseEntity(p.id);
-
+        perdido = true;
+        //compruebo que tecle enter para volver al menu
+        if(IsKeyPressed(KEY_ENTER)){
         reset();
         this->getESM()->SetAnterior(1);
         getESM()->cambiarEstado("Menu");
         return;
+        }
     }
 
     if (getTiempo() == false)
     {
-        this->reset();
+        perdido = true;
+        //compruebo que tecle enter para volver al menu
+        if(IsKeyPressed(KEY_ENTER)){
+        reset();
         this->getESM()->SetAnterior(1);
         this->getESM()->cambiarEstado("Menu");
+        }
     }
 
     std::vector<Entity> NPCs = em.getEntitiesByType(EntityType::NPC);
@@ -381,7 +373,7 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
         this->getESM()->SetAnterior(1);
         this->getESM()->cambiarEstado("Menu");
     }
-    if (segundosIniciales == true)
+    if (segundosIniciales == true && animacion == false)
     {
         contadorCuadrosSegundosIniciales++;
         if (contadorCuadrosSegundosIniciales >= cuadrosSegundosIniciales)

@@ -425,7 +425,7 @@ std::vector<Entity> FisicaSystem::calcularExplosion(EntityManager &em, fisicaCom
             // si la explosión encuentra un bloque (rompible o irrompible), sale del for interno y calcula en la siguiente dirección (el for externo)
             if (calcularExplosionConIrrompible(checkX, checkZ, posicionesIrrompibles, tileSize))
                 break;
-            if (calcularExplosionConDestruible(checkX, checkZ, bloquesDestruibles, bloquesAEliminar, em, tileSize))
+            if (calcularExplosionConDestruible(checkX, checkZ, bloquesDestruibles, bloquesAEliminar, em, tileSize, bombaPOS))
                 break;
 
             // si la explosión no encuentra ningún bloque, ese tile se añade a mi explosionRastros
@@ -459,7 +459,7 @@ bool FisicaSystem::calcularExplosionConIrrompible(int checkX, int checkZ, const 
     INPUT: int checkX, int checkZ, std::vector<Entity> &bloquesDestruibles, std::vector<Entity> &bloquesAEliminar, EntityManager, float tileSize
     OUTPUT: bool (true si hay colisión con un bloque destruible, false en caso contrario)
 */
-bool FisicaSystem::calcularExplosionConDestruible(int checkX, int checkZ, std::vector<Entity> &bloquesDestruibles, std::vector<Entity> &bloquesAEliminar, EntityManager &em, float tileSize)
+bool FisicaSystem::calcularExplosionConDestruible(int checkX, int checkZ, std::vector<Entity> &bloquesDestruibles, std::vector<Entity> &bloquesAEliminar, EntityManager &em, float tileSize, bombaComponent &bombaPOS)
 {
     for (Entity &destruible : bloquesDestruibles)
     {
@@ -468,6 +468,7 @@ bool FisicaSystem::calcularExplosionConDestruible(int checkX, int checkZ, std::v
         int destruibleTileZ = (int)(round(physBloque.z / tileSize));
         if (checkX == destruibleTileX && checkZ == destruibleTileZ)
         {
+            explosionRastros.push_back({bombaPOS.explosionDuration, checkX, checkZ});
             bloquesAEliminar.push_back(destruible);
             return true;
         }
@@ -720,3 +721,12 @@ void FisicaSystem::saveIaSystem(IASystem &iaSystem)
 {
     this->iaSystem = iaSystem;
 }
+
+/*
+    Devuelve el vector de rastro de las bombas.
+    INPUT: Nada
+    OUTPUT: el vector de explosionrastro
+*/
+const std::vector<ExplosionRastro>& FisicaSystem::getExplosionRastros() const {
+        return explosionRastros;
+    }

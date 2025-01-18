@@ -7,6 +7,7 @@
 #include "../../AlmondGE/EntityManager.h" // Gestión de entidades del juego
 #include "../../utils/miVector3.h"
 #include "../../Sys/MapSystem.h"
+#include "../../Sys/FisicaSystem.h"
 #include <vector>
 
 /*
@@ -78,8 +79,9 @@ public:
         INPUTS:
             - em: EntityManager que gestiona las entidades.
             - e: Referencia constante a la entidad a renderizar.
+            - physics: el sistema de fisicas
     */
-    void dibujaEntidad(EntityManager &em, Entity const &e, const std::vector<std::vector<int>> &mapMatrix);
+     void dibujaEntidad(EntityManager &em, Entity const &e, const FisicaSystem& physics);
 
     /*
         Método: dibujaMapa
@@ -116,8 +118,10 @@ public:
             - ¿tiempo de juego?
             - matriz del mapa
             - contador para los 3 segundos iniciales
+            - sistema de fisicas
+            -bool de si la animacion esta en marcha
     */
-    void gameRender(EntityManager &em, int seleccionActual, float, const std::vector<std::vector<int>>&, int );
+    void gameRender(EntityManager &em, int seleccionActual, float,const std::vector<std::vector<int>>&, int,const FisicaSystem& physics, bool perdido, bool &animacion);
 
     /*
         Método: menuRender
@@ -230,8 +234,9 @@ public:
         Controla el tiempo inicial y el dibujado de los numeros de 3,2,1
         INPUTS:
             - el tiempo transcurrido para contabilizar los tres segundos
+            - bool de si la animacion a acabado
     */
-    void dibujaTiempoInicial(int );
+     void dibujaTiempoInicial(int, bool );
 
     /*
         Método: dibujaBarraMoveOrDie
@@ -250,13 +255,6 @@ public:
     void ActivaPintadoDebbuger();
 
     /*
-        Métodos para reiniciar matriz de dibujado
-        -------------------
-        Reinicia la variable primeraVez a true para que se reinicie la matriz de dibujado
-    */
-    void ReiniciaMAtrizDibujado();
-
-    /*
         Método: ajustesRender
         ---------------------------
         Renderiza los ajustes del juego
@@ -265,6 +263,25 @@ public:
     */
     float ajustesRenderMusica(float value);
     float ajustesRenderSFX(float value);
+
+    /*
+        Método: dibujaGameover
+        ---------------------------
+        Renderiza la partida cuando has perdido
+        INPUTS: 
+        - valor del bool de si ha perdido
+    */
+    void dibujaGameover(bool perdido);
+
+     /*
+        Método: animacionInicio
+        ---------------------------
+        Hace la animacion del inicio de la partida
+        INPUTS: 
+        - valor del bool de si la animacion esta haciendose
+    */
+    void animacionInicio(bool &animacion);
+
 
 private:
     /*
@@ -303,11 +320,10 @@ private:
     Texture2D logoTexture;
     Texture2D logoJuegoTexture;
     Texture2D fondoJuegoTexture;
+    Texture2D GameOver;
     bool cargado = false;
     //para pintar o no el debugger
     bool pintaDebugger;
-    bool primeraVez = true;
-    std::vector<std::vector<int>> preExplosionMatrix;
 };
 
 #endif // MOTORRAYLIB_H
