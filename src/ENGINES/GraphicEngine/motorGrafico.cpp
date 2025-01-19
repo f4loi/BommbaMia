@@ -387,8 +387,8 @@ void ElMotorRaylib::configurarCamara()
 void ElMotorRaylib::iniciarMotor()
 {
     logoTexture = LoadTexture("assets/almondLogo.png");
-    logoJuegoTexture = LoadTexture("assets/logoJuego.png");
-    fondoJuegoTexture = LoadTexture("assets/fondomenu.png");
+    CargarTextura("logoJuego", "assets/logoJuego.png");
+    CargarTextura("fondoMenu", "assets/fondomenu.png");
     GameOver = LoadTexture("assets/gameOver.png");
     SetTargetFPS(60); // seria crear otra en nuestro motor
     configurarCamara();
@@ -1228,4 +1228,57 @@ bool ElMotorRaylib::BotonMouseSoltado(int boton)
 int ElMotorRaylib::CalcularAnchoTexto(const std::string &texto, int tamanyoFuente)
 {
     return MeasureText(texto.c_str(), tamanyoFuente); // Usa la función de Raylib
+}
+
+
+
+void ElMotorRaylib::DibujarRombo(int posX, int posY, int width, int height, MiColor color) {
+    // Calcular el centro del rombo
+    int centroX = posX + width / 2;
+    int centroY = posY + height / 2;
+
+    // Calcular los vértices del rombo
+    MiVector2 verticeSuperior = {static_cast<float>(centroX), static_cast<float>(posY)};
+    MiVector2 verticeInferior = {static_cast<float>(centroX), static_cast<float>(posY + height)};
+    MiVector2 verticeIzquierdo = {static_cast<float>(posX), static_cast<float>(centroY)};
+    MiVector2 verticeDerecho = {static_cast<float>(posX + width), static_cast<float>(centroY)};
+
+    // Dibujar el rombo como dos triángulos
+    DibujarTriangulos(verticeSuperior, verticeIzquierdo, verticeDerecho, color);
+    DibujarTriangulos(verticeInferior, verticeIzquierdo, verticeDerecho, color);
+}
+
+void ElMotorRaylib::CargarTextura(const std::string &nombre, const std::string &ruta) {
+    if (texturasCargadas.find(nombre) == texturasCargadas.end()) {
+        Texture2D textura = LoadTexture(ruta.c_str());
+        texturasCargadas[nombre] = textura;
+    } else {
+        std::cerr << "La textura con el nombre '" << nombre << "' ya está cargada.\n";
+    }
+}
+
+
+void ElMotorRaylib::DibujarTextura(const std::string &nombre, float x, float y, float escala, float rotacion, MiColor color) {
+    if (texturasCargadas.find(nombre) != texturasCargadas.end()) {
+        Texture2D &textura = texturasCargadas[nombre];
+        Color colorRaylib = {color.r, color.g, color.b, color.a};
+
+        DrawTexturePro(
+            textura,
+            {0, 0, (float)textura.width, (float)textura.height}, // Región de la textura
+            {x, y, (float)textura.width * escala, (float)textura.height * escala}, // Tamaño y posición
+            {0, 0}, // Centro de rotación
+            rotacion, // Rotación
+            colorRaylib
+        );
+    } else {
+        std::cerr << "La textura con el nombre '" << nombre << "' no está cargada.\n";
+    }
+}
+
+void ElMotorRaylib::LiberarTexturas() {
+    for (auto &par : texturasCargadas) {
+        UnloadTexture(par.second);
+    }
+    texturasCargadas.clear();
 }

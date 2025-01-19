@@ -1,9 +1,9 @@
 #ifndef MOTORRAYLIB_H
 #define MOTORRAYLIB_H
 
-#include "raylib.h"               // Biblioteca gráfica Raylib
-#include <stdexcept>              // Manejo de excepciones
-#include <string>                 // Uso de cadenas de texto
+#include "raylib.h"                       // Biblioteca gráfica Raylib
+#include <stdexcept>                      // Manejo de excepciones
+#include <string>                         // Uso de cadenas de texto
 #include "../../AlmondGE/EntityManager.h" // Gestión de entidades del juego
 #include "../../utils/miVector3.h"
 #include "../../Sys/MapSystem.h"
@@ -81,15 +81,14 @@ public:
             - e: Referencia constante a la entidad a renderizar.
             - physics: el sistema de fisicas
     */
-     void dibujaEntidad(EntityManager &em, Entity const &e, const FisicaSystem& physics);
+    void dibujaEntidad(EntityManager &em, Entity const &e, const FisicaSystem &physics);
 
     /*
         Método: dibujaMapa
         -------------------
         Renderiza el mapa, incluyendo el suelo, la cuadrícula, y los bloques.
     */
-    void dibujaMapa(const std::vector<std::vector<int>>& );
-
+    void dibujaMapa(const std::vector<std::vector<int>> &);
 
     /*
         Método: dibujaBloquesDestruibles
@@ -98,7 +97,7 @@ public:
         INPUTS:
             - em: EntityManager para gestionar las entidades de los bloques destruibles.
     */
-    void dibujaBloquesDestruibles(EntityManager &em, const std::vector<std::vector<int>>&);
+    void dibujaBloquesDestruibles(EntityManager &em, const std::vector<std::vector<int>> &);
 
     /*
         Método: dibujaHud
@@ -121,14 +120,14 @@ public:
             - sistema de fisicas
             -bool de si la animacion esta en marcha
     */
-    void gameRender(EntityManager &em, int seleccionActual, float,const std::vector<std::vector<int>>&, int,const FisicaSystem& physics, bool perdido, bool &animacion);
+    void gameRender(EntityManager &em, int seleccionActual, float, const std::vector<std::vector<int>> &, int, const FisicaSystem &physics, bool perdido, bool &animacion);
 
     /*
         Método: menuRender
         -------------------
         Renderiza el menú del juego.
     */
-    void menuRender(int );
+    void menuRender(int);
 
     /*
         Método: iniciarMotor
@@ -211,11 +210,11 @@ public:
     void EmpezarModo3D();
     void AcabarModo3D();
 
-     /*
-        Métodos gettters
-        -------------------
-        DevuelvenVariables del juego;
-    */
+    /*
+       Métodos gettters
+       -------------------
+       DevuelvenVariables del juego;
+   */
     int GetAlturaPantalla();
     int GetAnchuraPantalla();
 
@@ -226,7 +225,7 @@ public:
         INPUTS:
             - el canal alpha para la transparencia del color
     */
-    void introRender(float); 
+    void introRender(float);
 
     /*
         Método: dibujaTiempoInicial
@@ -236,7 +235,7 @@ public:
             - el tiempo transcurrido para contabilizar los tres segundos
             - bool de si la animacion a acabado
     */
-     void dibujaTiempoInicial(int, bool );
+    void dibujaTiempoInicial(int, bool);
 
     /*
         Método: dibujaBarraMoveOrDie
@@ -258,7 +257,7 @@ public:
         Método: ajustesRender
         ---------------------------
         Renderiza los ajustes del juego
-        INPUTS: 
+        INPUTS:
         - valor de la gridslide
     */
     float ajustesRenderMusica(float value);
@@ -268,18 +267,18 @@ public:
         Método: dibujaGameover
         ---------------------------
         Renderiza la partida cuando has perdido
-        INPUTS: 
+        INPUTS:
         - valor del bool de si ha perdido
     */
     void dibujaGameover(bool perdido);
 
-     /*
-        Método: animacionInicio
-        ---------------------------
-        Hace la animacion del inicio de la partida
-        INPUTS: 
-        - valor del bool de si la animacion esta haciendose
-    */
+    /*
+       Método: animacionInicio
+       ---------------------------
+       Hace la animacion del inicio de la partida
+       INPUTS:
+       - valor del bool de si la animacion esta haciendose
+   */
     void animacionInicio(bool &animacion);
 
     MiVector2 ObtenerPosicionMouse();
@@ -291,6 +290,12 @@ public:
     bool BotonMouseSoltado(int boton);
 
     int CalcularAnchoTexto(const std::string &texto, int tamanyoFuente);
+
+    void DibujarRombo(int posX, int posY, int width, int height, MiColor color);
+
+    void CargarTextura(const std::string &nombre, const std::string &ruta);
+    void DibujarTextura(const std::string &nombre, float x, float y, float escala = 1.0f, float rotacion = 0.0f, MiColor color = {255, 255, 255, 255});
+    void LiberarTexturas();
 
 private:
     /*
@@ -322,7 +327,7 @@ private:
     // Instancia única del motor (Singleton)
     static ElMotorRaylib *instancia_;
 
-    //para los tres segundos del inicio
+    // para los tres segundos del inicio
     Texture2D tres;
     Texture2D dos;
     Texture2D uno;
@@ -330,8 +335,11 @@ private:
     Texture2D logoJuegoTexture;
     Texture2D fondoJuegoTexture;
     Texture2D GameOver;
+
+    std::unordered_map<std::string, Texture2D> texturasCargadas; // Almacena las texturas cargadas por nombre
+
     bool cargado = false;
-    //para pintar o no el debugger
+    // para pintar o no el debugger
     bool pintaDebugger;
 };
 
