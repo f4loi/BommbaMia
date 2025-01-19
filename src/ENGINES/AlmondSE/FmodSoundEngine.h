@@ -26,6 +26,7 @@ public:
     void loadBank(const std::string &bankPath); // Cargar un banco de sonido
 
     void setBusVolume(const std::string &busPath, float volume);
+    void playUnaVez(const std::string &eventPath);
 
 private:
     EntityManager &entityManager;

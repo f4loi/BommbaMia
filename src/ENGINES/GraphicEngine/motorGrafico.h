@@ -282,6 +282,15 @@ public:
     */
     void animacionInicio(bool &animacion);
 
+    MiVector2 ObtenerPosicionMouse();
+
+    // Verifica si un botón del mouse está siendo presionado
+    bool BotonMousePresionado(int boton);
+
+    // Verifica si un botón del mouse está siendo soltado
+    bool BotonMouseSoltado(int boton);
+
+    int CalcularAnchoTexto(const std::string &texto, int tamanyoFuente);
 
 private:
     /*

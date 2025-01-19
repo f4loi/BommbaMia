@@ -54,6 +54,8 @@ public:
     */
     virtual void setBusVolume(const std::string &busPath, float volume) = 0;
 
+    virtual void playUnaVez(const std::string &eventPath) = 0;
+
     /*
         * Actualiza el motor de sonido
     */

@@ -203,3 +203,45 @@ void FmodSoundEngine::setBusVolume(const std::string &busPath, float volume)
 
     bus->setVolume(volume);
 }
+
+
+void FmodSoundEngine::playUnaVez(const std::string &eventPath) {
+    if (!system) {
+        std::cerr << "FMOD System is not initialized." << std::endl;
+        return;
+    }
+
+    // Obtener la descripción del evento
+    FMOD::Studio::EventDescription *eventDescription = nullptr;
+    FMOD_RESULT result = system->getEvent(eventPath.c_str(), &eventDescription);
+    if (result != FMOD_OK || !eventDescription) {
+        std::cerr << "Failed to find event description for: " << eventPath
+                  << " (FMOD error: " << FMOD_ErrorString(result) << ")\n";
+        return;
+    }
+
+    // Crear una instancia del evento
+    FMOD::Studio::EventInstance *eventInstance = nullptr;
+    result = eventDescription->createInstance(&eventInstance);
+    if (result != FMOD_OK || !eventInstance) {
+        std::cerr << "Failed to create event instance for: " << eventPath
+                  << " (FMOD error: " << FMOD_ErrorString(result) << ")\n";
+        return;
+    }
+
+    // Reproducir el evento
+    result = eventInstance->start();
+    if (result != FMOD_OK) {
+        std::cerr << "Failed to start event instance for: " << eventPath
+                  << " (FMOD error: " << FMOD_ErrorString(result) << ")\n";
+        eventInstance->release(); // Liberar la instancia en caso de error
+        return;
+    }
+
+    // Liberar la instancia automáticamente después de reproducirla
+    result = eventInstance->release();
+    if (result != FMOD_OK) {
+        std::cerr << "Failed to release event instance for: " << eventPath
+                  << " (FMOD error: " << FMOD_ErrorString(result) << ")\n";
+    }
+}

@@ -1204,3 +1204,28 @@ void ElMotorRaylib::dibujaGameover(bool perdido){
         }
     }
 }
+
+
+// Devuelve la posición del mouse
+MiVector2 ElMotorRaylib::ObtenerPosicionMouse()
+{
+    Vector2 posicion = GetMousePosition();
+    return {posicion.x, posicion.y}; // Convierte a MiVector2
+}
+
+// Verifica si un botón del mouse está siendo presionado
+bool ElMotorRaylib::BotonMousePresionado(int boton)
+{
+    return IsMouseButtonPressed(boton);
+}
+
+// Verifica si un botón del mouse está siendo soltado
+bool ElMotorRaylib::BotonMouseSoltado(int boton)
+{
+    return IsMouseButtonReleased(boton);
+}
+
+int ElMotorRaylib::CalcularAnchoTexto(const std::string &texto, int tamanyoFuente)
+{
+    return MeasureText(texto.c_str(), tamanyoFuente); // Usa la función de Raylib
+}

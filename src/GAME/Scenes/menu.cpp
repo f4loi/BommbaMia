@@ -1,129 +1,93 @@
 #include "menu.h"
-#include <print>
+#include <iostream> // Para depuración
 #include "../AlmondGE/EntityManager.h"
 
 Menu::Menu(std::shared_ptr<AlmondSE> soundEngine)
-    : soundEngine(std::move(soundEngine)) {}
+    : soundEngine(std::move(soundEngine)), clickMenuEntity(nullptr) {}
 
-Menu::~Menu()
-{
-}
+Menu::~Menu() {}
 
 void Menu::iniciarMenu()
 {
-    OpcionSeleccionada = 0;
-    UltimaOpcion = 2;
-    OpcionEnter = 3;
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
 
-    Entity &clickMenu = em.createEntity(EntityType::SOUND);
-    clickMenuEntity = &clickMenu; // Guarda la referencia a la entidad
+    MiColor colorNormal(100, 100, 200, 255);
+    MiColor colorHover(150, 150, 250, 255);
+    MiColor colorTexto(255, 255, 255, 255);
 
-    fisicaComponent fisicaClickMenu{};
-    MiColor colorPersonalizado2(0, 0, 0, 0);
-    renderComponent renderClickMenu{0, colorPersonalizado2};
-    soundComponent soundClickMenu{
-        "event:/PowerUps/RecogerItem", // Ruta del evento
-        false,                // Reproducir inmediatamente
-        false,                // En bucle
-        false,                // Está reproduciendo
-        1.0f                  // Volumen predeterminado
-    };
-    powerUpComponent powerBloqueClickMenu{};
-    bombaComponent bombaClickMenu{};
-    iaComponent clickMenutieneBT{false};
+    int anchoBoton = 300;
+    int altoBoton = 60;
+    int espaciado = 20;
 
-    em.createEntityComponents(clickMenu, fisicaClickMenu, renderClickMenu, powerBloqueClickMenu, soundClickMenu, bombaClickMenu, clickMenutieneBT);
+    int centroX = (motorRaylib.GetAnchuraPantalla() - anchoBoton) / 2;
+    int inicioY = 200;
+
+    // Crear botones y asignar sonidos para clic y hover
+    guiManager.agregarBoton("jugar", centroX, inicioY, anchoBoton, altoBoton, "JUGAR", colorNormal, colorHover, colorTexto, motorRaylib, *soundEngine, "event:/PowerUps/RecogerItem", "event:/PowerUps/RecogerItem");
+    guiManager.agregarBoton("ajustes", centroX, inicioY + altoBoton + espaciado, anchoBoton, altoBoton, "AJUSTES", colorNormal, colorHover, colorTexto, motorRaylib, *soundEngine, "event:/PowerUps/RecogerItem", "event:/PowerUps/RecogerItem");
+    guiManager.agregarBoton("salir", centroX, inicioY + 2 * (altoBoton + espaciado), anchoBoton, altoBoton, "SALIR", colorNormal, colorHover, colorTexto, motorRaylib, *soundEngine, "event:/PowerUps/RecogerItem", "event:/PowerUps/RecogerItem");
 }
 
 void Menu::bucleMenuUpdate()
 {
-    //vuelvo a crear el entity si estamos en esta pestaña y ya lo habiamos eliminado
-    if(clickMenuEntity == nullptr){
-    Entity &clickMenu = em.createEntity(EntityType::SOUND);
-    clickMenuEntity = &clickMenu; // Guarda la referencia a la entidad
-
-    fisicaComponent fisicaClickMenu{};
-    MiColor colorPersonalizado2(0, 0, 0, 0);
-    renderComponent renderClickMenu{0, colorPersonalizado2};
-    soundComponent soundClickMenu{
-        "event:/PowerUps/RecogerItem", // Ruta del evento
-        false,                // Reproducir inmediatamente
-        false,                // En bucle
-        false,                // Está reproduciendo
-        1.0f                  // Volumen predeterminado
-    };
-    powerUpComponent powerBloqueClickMenu{};
-    bombaComponent bombaClickMenu{};
-    iaComponent clickMenutieneBT{false};
-
-    em.createEntityComponents(clickMenu, fisicaClickMenu, renderClickMenu, powerBloqueClickMenu, soundClickMenu, bombaClickMenu, clickMenutieneBT);
-    }
-
-    if (IsKeyPressed(KEY_UP))
-    {   
-        auto &soundComp = em.sounds.get(clickMenuEntity->sound_key); // Obtén el componente de sonido
-        soundComp.isPlaying = false; // Reinicia el estado de reproducción
-        soundEngine->playSound(em, *clickMenuEntity); // Usa la entidad guardada
-        if (OpcionSeleccionada == UltimaOpcion)
-        {
-            OpcionSeleccionada = 0;
-        }
-        else
-        {
-            OpcionSeleccionada++;
-        }
-    }
-
-    if (IsKeyPressed(KEY_DOWN))
-    {   
-        auto &soundComp = em.sounds.get(clickMenuEntity->sound_key); // Obtén el componente de sonido
-        soundComp.isPlaying = false; // Reinicia el estado de reproducción
-        soundEngine->playSound(em, *clickMenuEntity); // Usa la entidad guardada
-        if (OpcionSeleccionada == 0)
-        {
-            OpcionSeleccionada = UltimaOpcion;
-        }
-        else
-        {
-            OpcionSeleccionada--;
-        }
-        
-    }
-
-    if (IsKeyPressed(KEY_ENTER))
+    // Verificar si los botones están inicializados
+    if (guiManager.estaVacio())
     {
-        if (OpcionSeleccionada == 0)
-        {
-            OpcionEnter = 0;
-            em.eraseEntity(clickMenuEntity->getId()); // Borra la entidad al cambiar de escena
-            clickMenuEntity = nullptr;
-            this->getESM()->SetAnterior(0);
-            this->getESM()->cambiarEstado("Juego");
-        }
-        else if (OpcionSeleccionada == 1)
-        {
-            ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-            motorRaylib.closeMotor();
-        }
-         else if (OpcionSeleccionada == 2)
-        {
-            OpcionEnter = 2;
-            this->getESM()->SetAnterior(0);
-            this->getESM()->cambiarEstado("Ajustes");
-        }
+        iniciarMenu(); // Inicializar el menú si los botones no están configurados
     }
 
+    // Actualizar estado de la GUI
+    guiManager.Update();
+
+    // Manejar clics en los botones
+    manejarClicBoton();
+
+    // Actualizar sonido
     soundEngine->update();
 }
 
 void Menu::bucleMenuRender()
 {
-    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia"); // coge la instancia unica del motor
-    // Comienza una nueva escena para renderizar
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
+
+    // Verificar si los botones están inicializados
+    if (guiManager.estaVacio())
+    {
+        iniciarMenu(); // Inicializar el menú si los botones no están configurados
+    }
+
+    // Comenzar renderizado
     motorRaylib.empezarEscena();
 
-    motorRaylib.menuRender(OpcionSeleccionada);
+    // Dibujar la GUI
+    guiManager.Draw();
 
-    // Finaliza la escena
+    // Finalizar renderizado
     motorRaylib.acabarEscena();
+}
+
+void Menu::manejarClicBoton()
+{
+    for (const auto &id : guiManager.obtenerBotonesPresionados())
+    {
+        // Acciones según el botón presionado
+        if (id == "jugar")
+        {
+            guiManager.limpiarComponentes();
+            this->getESM()->SetAnterior(0);
+            this->getESM()->cambiarEstado("Juego");
+        }
+        else if (id == "ajustes")
+        {
+            guiManager.limpiarComponentes();
+            this->getESM()->SetAnterior(0);
+            this->getESM()->cambiarEstado("Ajustes");
+        }
+        else if (id == "salir")
+        {
+            guiManager.limpiarComponentes();
+            ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
+            motorRaylib.closeMotor();
+        }
+    }
 }
