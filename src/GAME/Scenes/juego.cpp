@@ -268,7 +268,7 @@ void Juego::bucleJuegoUpdate()
 
         // 5) Ejecuta el árbol de comportamiento (si lo tienes configurado)
         iaSystem.ejecutarBT(em, npc, mapSystem.getMap(), mapSystem, bombSystem);
-        // gameplay.moveOrDie();
+        //gameplay.moveOrDie();
     }
 
     // 6) Actualizar sistema de audio

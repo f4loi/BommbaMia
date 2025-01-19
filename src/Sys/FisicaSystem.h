@@ -15,24 +15,22 @@ public:
     void handleExplosionRastroCollisions(EntityManager &em, MapSystem &mapSystem);
 
     void update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, MapSystem &mapSystem, GameplaySystem &gameplaySystem);
-    void moverEntityPorTeclado(const std::unordered_map<std::string, bool> &inputMap, Entity &player, EntityManager &em);
+    void moverEntityPorTeclado(const std::unordered_map<std::string, bool> &inputMap, Entity &player, EntityManager &em, const std::vector<std::vector<int>> &mapMatrix);
     void alinearMovimiento(fisicaComponent &fisicas);
     MiVector3 alinearAlTile(const MiVector3 &position, float tileSize);
     bool checkBoxesCollision(BoundingBOX &box1, BoundingBOX &box2);
     MiVector3 checkCollisionDirection(BoundingBOX &box1, BoundingBOX &box2);
-    void entidadBloqueCollision(EntityManager &em, Entity &e, const std::vector<std::vector<int>> &mapMatrix);
-    void irrompibleCollision(EntityManager &em, Entity &e, const std::vector<std::vector<int>> &mapMatrix);
-    void destruibleCollision(EntityManager &em, Entity &e);
+    bool irrompibleCollision(BoundingBOX &playerBB, const std::vector<std::vector<int>> &mapMatrix);
+    bool destruibleCollision(BoundingBOX &playerBB, EntityManager &em);
+    bool collisionConBloques(BoundingBOX &futureBB, EntityManager &em, const std::vector<std::vector<int>> &mapMatrix);
     void bombaBloqueRompible(EntityManager &em, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem);
     std::vector<MiVector3> getPosicionesCubos(const std::vector<std::vector<int>> &mapMatrix);
     std::vector<MiVector3> getGridCoordinates();
-    void mapCollision(EntityManager &em, Entity &player, float dirColisionX, float dirColisionZ);
 
     void collisionPersonajePowerUp(EntityManager &em, Entity &e, GameplaySystem &gameplaySystem);
 
     void collisionPersonajeBomba(EntityManager &em, Entity &e, MapSystem &mapSystem);
     void empujarBomba(EntityManager &em, Entity &bomba, MiVector3 &direccionEnLaQueChoca, MapSystem &mapSystem);
-    bool verificarColisionBomba(Entity &bomba, EntityManager &em, MapSystem &mapSystem);
     /*********  Calcular colsiones de la explosión  **********/
     std::vector<Entity> calcularExplosion(EntityManager &em, fisicaComponent &bomba, bombaComponent &bombaPOS, const std::vector<std::vector<int>> &mapMatrix);
     bool calcularExplosionConIrrompible(int checkX, int checkZ, const std::vector<MiVector3> &posicionesIrrompibles, float tileSize);

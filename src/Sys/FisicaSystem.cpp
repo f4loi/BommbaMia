@@ -17,15 +17,12 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
     auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
 
     // mover al player
-    moverEntityPorTeclado(inputMap, player, em);
+    moverEntityPorTeclado(inputMap, player, em, mapMatrix);
 
     // Actualizar físicas del NPC
     Entity &npc = em.getEntityOfType(EntityType::NPC);
     const auto &fisica = em.fisicas.get(npc.fisica_key);
-    // Comprobar colisiones del player con los bloques
-    entidadBloqueCollision(em, player, mapMatrix);
-    // entidadBloqueCollision(em, npc, mapMatrix);
-    auto &fisica2 = em.fisicas.get(npc.fisica_key);
+    
     // Manejar explosiones y colisiones de bombas
     bombaBloqueRompible(em, mapMatrix, mapSystem);
 
@@ -70,26 +67,71 @@ void FisicaSystem::handleExplosionRastroCollisions(EntityManager &em, MapSystem 
 
 /*
     Mueve al Player por teclado (Arriba, abajo, izquierda, derecha)
-    INPUT: &InputMap, Entity (el que se quiera manejar por teclado), EntityManager
+    INPUT: &InputMap, Entity (el que se quiera manejar por teclado), EntityManager, mapMaptrix
     OUTPUT: nada
 */
-void FisicaSystem::moverEntityPorTeclado(const std::unordered_map<std::string, bool> &inputMap, Entity &player, EntityManager &em)
+void FisicaSystem::moverEntityPorTeclado(const std::unordered_map<std::string, bool> &inputMap, Entity &player, EntityManager &em, const std::vector<std::vector<int>> &mapMatrix)
 {
-
     auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
 
-    if (inputMap.at("moveRight"))
-    {
-        fisicaPlayer.x += fisicaPlayer.vx;
-    }
-    else if (inputMap.at("moveLeft"))
-        fisicaPlayer.x -= fisicaPlayer.vx;
+    //posicion actual
+    fisicaPlayer.nextX = fisicaPlayer.x;
+    fisicaPlayer.nextZ = fisicaPlayer.z;
 
-    if (inputMap.at("moveUp"))
-        fisicaPlayer.z -= fisicaPlayer.vz;
-    else if (inputMap.at("moveDown"))
-        fisicaPlayer.z += fisicaPlayer.vz;
+    //EJE X
+    float oldNextX = fisicaPlayer.nextX;
+
+    // Si pulsan moveRight/moveLeft, ajustamos nextX
+    if (inputMap.at("moveRight")) {
+        fisicaPlayer.nextX += fisicaPlayer.vx;
+    } 
+    else if (inputMap.at("moveLeft")) {
+        fisicaPlayer.nextX -= fisicaPlayer.vx;
+    }
+    fisicaPlayer.updateSiguienteBB();
+
+    // Comprobamos antes de mover que si el PLAYER chocaría contra algo al moverse
+    bool colisionX = collisionConBloques(fisicaPlayer.siguienteBB, em, mapMatrix);
+    if (colisionX) {
+        fisicaPlayer.nextX = oldNextX;  //si colisiona, no se mueve
+    }
+
+    //EJJE Z
+    float oldNextZ = fisicaPlayer.nextZ; // Guardamos Z antes de movernos
+
+    if (inputMap.at("moveUp")) {
+        fisicaPlayer.nextZ -= fisicaPlayer.vz;
+    }
+    else if (inputMap.at("moveDown")) {
+        fisicaPlayer.nextZ += fisicaPlayer.vz;
+    }
+    fisicaPlayer.updateSiguienteBB();
+
+    // Comprobamos antes de mover que si el PLAYER chocaría contra algo al moverse
+    bool colisionZ = collisionConBloques(fisicaPlayer.siguienteBB, em, mapMatrix);
+    if (colisionZ) {
+        fisicaPlayer.nextZ = oldNextZ;  //Si choca, no se mueve
+    }
+
+    //Si no va a chocar, nextX/nextZ será la posición futura a la que se va a mover, si han chocado, la posición es la misma en la que están
+    fisicaPlayer.x = fisicaPlayer.nextX;
+    fisicaPlayer.z = fisicaPlayer.nextZ;
+
+    fisicaPlayer.updateBoundingBox();
 }
+
+
+bool FisicaSystem::collisionConBloques(BoundingBOX &futureBB, EntityManager &em, const std::vector<std::vector<int>> &mapMatrix)
+{
+    if (irrompibleCollision(futureBB, mapMatrix))
+        return true;
+
+    if (destruibleCollision(futureBB, em))
+        return true;
+
+    return false; // Si pasa todos los chequeos, no colisiona
+}
+
 
 /*
     Alinea la posición de una entidad en la cuadrícula
@@ -197,68 +239,60 @@ std::vector<MiVector3> FisicaSystem::getPosicionesCubos(const std::vector<std::v
     return posiciones;
 }
 
-/*
-    Llama a los metodo que manejan las colisiones entre entidades y bloques en un mapa de juego.
-    INPUT: EntityManage, Entity, std::vector<std::vector<int>> &mapMatrix (matriz del mapa)
-    OUTPUT: nada
-*/
-void FisicaSystem::entidadBloqueCollision(EntityManager &em, Entity &e, const std::vector<std::vector<int>> &mapMatrix)
-{
-    auto &npc = em.getEntityOfType(EntityType::NPC);
-    auto &fisica = em.fisicas.get(npc.fisica_key);
-    irrompibleCollision(em, e, mapMatrix);
-    destruibleCollision(em, e);
-}
 
 /*
     Maneja las colisiones entre el jugador y los bloques irrompibles.
     INPUT: EntityManager, Entity, std::vector<std::vector<int>> &mapMatrix (matriz del mapa)
     OUTPUT: nada
 */
-void FisicaSystem::irrompibleCollision(EntityManager &em, Entity &e, const std::vector<std::vector<int>> &mapMatrix)
+bool FisicaSystem::irrompibleCollision(BoundingBOX &playerBB, const std::vector<std::vector<int>> &mapMatrix)
 {
-    auto &player = em.fisicas.get(e.fisica_key);
-    BoundingBOX boundingBox = player.boundingBox;
+    // 1. Obtenemos las posiciones de cubos irrompibles (mapMatrix[i][j] == 1).
+    //    Reutilizas tu función getPosicionesCubos() o algo similar.
     std::vector<MiVector3> posiciones = getPosicionesCubos(mapMatrix);
 
+    // 2. Para cada posición, creamos el bounding box del cubo (2x2).
     for (const auto &pos : posiciones)
     {
-        BoundingBOX cubeBox = {
+        BoundingBOX cubeBox {
             {pos.x - 1.0f, pos.y - 1.0f, pos.z - 1.0f},
-            {pos.x + 1.0f, pos.y + 1.0f, pos.z + 1.0f}};
+            {pos.x + 1.0f, pos.y + 1.0f, pos.z + 1.0f}
+        };
 
-        if (checkBoxesCollision(boundingBox, cubeBox))
-        {
-            MiVector3 dirColision = checkCollisionDirection(boundingBox, cubeBox);
-            mapCollision(em, e, dirColision.x, dirColision.z);
-            break;
+        // 3. Comprobamos si colisiona con el bounding box del player
+        if (checkBoxesCollision(playerBB, cubeBox)) {
+            // Retornamos true en cuanto encontremos la primera colisión
+            return true;
         }
     }
+    // Si no se colisiona con ninguno, devolvemos false
+    return false;
 }
+
 
 /*
     Maneja las colisiones entre el jugador y bloques destruibles.
     INPUT: EntityManage, Entity
     OUTPUT: nada
 */
-void FisicaSystem::destruibleCollision(EntityManager &em, Entity &e)
+bool FisicaSystem::destruibleCollision(BoundingBOX &playerBB, EntityManager &em)
 {
-    auto &player = em.fisicas.get(e.fisica_key);
+    // 1. Obtenemos todas las entidades de tipo DESTRUIBLE
     std::vector<Entity> bloquesDestruibles = em.getEntitiesByType(EntityType::DESTRUIBLE);
 
-    for (const auto &bloque : bloquesDestruibles)
+    // 2. Para cada bloque, tomamos su boundingBox
+    for (auto &bloque : bloquesDestruibles)
     {
         auto &physBloque = em.fisicas.get(bloque.fisica_key);
-        physBloque.updateBoundingBox();
+        physBloque.updateBoundingBox();  // Aseguramos que su BB está actualizado
 
-        if (checkBoxesCollision(player.boundingBox, physBloque.boundingBox))
-        {
-            MiVector3 dirColision = checkCollisionDirection(player.boundingBox, physBloque.boundingBox);
-            mapCollision(em, e, dirColision.x, dirColision.z);
-            break;
+        if (checkBoxesCollision(playerBB, physBloque.boundingBox)) {
+            return true; // colisión => true
         }
     }
+    return false; // sin colisión => false
 }
+
 
 /*
     -----ESTE TENGO QUE APAÑARLO MEJOR------
@@ -362,39 +396,6 @@ std::vector<MiVector3> FisicaSystem::getGridCoordinates()
     return gridCoordinates;
 }
 
-/*
-    Resuelve la colisión del PLAYER con el mapa, alineando su posición a la celda más cercana en la cuadrícula.
-    INPUT: EntityManager, Entity, float dirColisionX, float dirColisionZ
-    OUTPUT: nada
-*/
-void FisicaSystem::mapCollision(EntityManager &em, Entity &player, float dirColisionX, float dirColisionZ)
-{
-    auto &fisicas = em.fisicas.get(player.fisica_key);
-    std::vector<MiVector3> gridCoordinates = getGridCoordinates();
-
-    MiVector3 closestCell = gridCoordinates[0];
-    float minDistance = std::numeric_limits<float>::max();
-
-    for (const auto &cell : gridCoordinates)
-    {
-        float distance = std::pow(fisicas.x - cell.x, 2) + std::pow(fisicas.z - cell.z, 2);
-
-        if (distance < minDistance)
-        {
-            minDistance = distance;
-            closestCell = cell;
-        }
-    }
-
-    if (dirColisionX != 0.0f)
-    {
-        fisicas.x = closestCell.x;
-    }
-    if (dirColisionZ != 0.0f)
-    {
-        fisicas.z = closestCell.z;
-    }
-}
 
 /*****************************************************************************************/
 /*                            Colisiones con la explosión                                */
