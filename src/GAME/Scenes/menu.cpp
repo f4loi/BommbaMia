@@ -19,7 +19,7 @@ void Menu::iniciarMenu()
     int altoBoton = 60;
     int espaciado = 20;
 
-    int centroX = (motorRaylib.GetAnchuraPantalla() - anchoBoton) / 2;
+    int centroX = 0;
     int inicioY = 200;
 
     // Crear botones y asignar sonidos para clic y hover
