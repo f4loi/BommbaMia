@@ -165,6 +165,7 @@ void Juego::iniciarTodo()
     iniciarMap();
     iniciarIA();
     motorRaylib.iniciarMotor();
+    
 
     soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
 

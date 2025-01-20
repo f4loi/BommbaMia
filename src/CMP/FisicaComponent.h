@@ -38,7 +38,7 @@ struct fisicaComponent
     BoundingBOX siguienteBB;
 
     void updateBoundingBox(){
-        float reduccion = 0.90f; // Escala para reducir el tamaño de la caja respecto a la entidad
+        float reduccion = 0.9f; // Escala para reducir el tamaño de la caja respecto a la entidad
         boundingBox.min = {x - (size.x * reduccion) / 2.0f,
                            y - (size.y * reduccion) / 2.0f,
                            z - (size.z * reduccion) / 2.0f};
@@ -48,7 +48,7 @@ struct fisicaComponent
     }
 
     void updateSiguienteBB(){
-        float reduccion = 0.90f; // Escala para reducir el tamaño de la caja respecto a la entidad
+        float reduccion = 0.9f; // Escala para reducir el tamaño de la caja respecto a la entidad
         siguienteBB.min = {nextX - (size.x * reduccion) / 2.0f,
                            nextY - (size.y * reduccion) / 2.0f,
                            nextZ - (size.z * reduccion) / 2.0f};
