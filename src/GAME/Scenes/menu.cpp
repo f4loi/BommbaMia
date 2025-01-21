@@ -36,7 +36,7 @@ void Menu::iniciarMenu()
     int espaciado = 20;
 
     // Posición X a la izquierda (p.e. 50 píxeles de margen)
-    int posXBotones = 50;
+    int posXBotones = 500;
     // Posición Y inicial para el primer botón (puedes ajustar si lo deseas)
     int posYInicial = 220;
 
@@ -134,7 +134,7 @@ void Menu::manejarClicBoton()
             guiManager.limpiarComponentes();
             motorRaylib.LiberarTexturas();
             this->getESM()->SetAnterior(0);
-            this->getESM()->cambiarEstado("Juego");
+            this->getESM()->cambiarEstado("Seleccion");
         }
         else if (id == "ajustes")
         {

@@ -5,6 +5,7 @@
 #include "src/GAME/Scenes/ajustes.h"
 #include "src/GAME/Scenes/sceneManager.h"
 #include "src/GAME/Scenes/escena.h"
+#include "src/GAME/Scenes/seleccionJuego.h"
 #include "src/Sys/RenderSystem.h"
 #include "src/utils/Const.h"
 
@@ -26,16 +27,19 @@ int main() {
     Menu menu(fmodEngine);
     Intro intro;
     Ajustes ajustes(fmodEngine);
+    Seleccion seleccion(fmodEngine);
     //inicializa las escenas
     juego.init();
     menu.init();
     intro.init();
     ajustes.init();
+    seleccion.init();
     //les pasa el esm para despues poder usarlo y cambiar de escena
     juego.inicializarEscena(&ESM);
     menu.inicializarEscena(&ESM);
     intro.inicializarEscena(&ESM);
     ajustes.inicializarEscena(&ESM);
+    seleccion.inicializarEscena(&ESM);
 
     
 
@@ -59,6 +63,9 @@ int main() {
         }
         else if(ESM.estado == 3){
             ESM.ActualmenteUsada = &ajustes;
+        }
+        else if(ESM.estado == 4){
+            ESM.ActualmenteUsada = &seleccion;
         }
 
 
