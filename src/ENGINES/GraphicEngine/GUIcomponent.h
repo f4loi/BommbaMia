@@ -12,6 +12,7 @@ protected:
     int width, height;       // Dimensiones del componente
     std::string id;          // Identificador único del componente
     ElMotorRaylib &motor;    // Referencia al motor gráfico
+    
 
 public:
     GUIComponent(const std::string &id, int x, int y, int width, int height, ElMotorRaylib &motor)
@@ -34,6 +35,8 @@ public:
     // Setters y Getters adicionales si se necesitan
     void SetPosition(int newX, int newY) { x = newX; y = newY; }
     void SetSize(int newWidth, int newHeight) { width = newWidth; height = newHeight; }
+
+    
 };
 
 #endif // GUICOMPONENT_H

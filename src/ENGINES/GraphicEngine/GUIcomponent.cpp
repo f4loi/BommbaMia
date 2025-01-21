@@ -5,3 +5,4 @@ bool GUIComponent::IsMouseOver() const {
     return mousePos.x >= x && mousePos.x <= x + width &&
            mousePos.y >= y && mousePos.y <= y + height;
 }
+

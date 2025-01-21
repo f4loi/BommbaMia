@@ -48,6 +48,11 @@
             est= "Ajustes";
             estado = 3;
         }
+        if(estadoRecibido=="Seleccion")
+        {
+            est="Seleccion";
+            estado=4;
+        }
     }
 
     void SceneManager::actualizar() {

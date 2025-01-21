@@ -1,5 +1,6 @@
 #include "GUIManager.h"
 #include "GUIButton.h"
+#include "GUISprite.h"
 
 GUIManager::~GUIManager() {
     limpiarComponentes();
@@ -67,4 +68,10 @@ std::vector<std::string> GUIManager::obtenerBotonesPresionados() const {
 
 bool GUIManager::estaVacio() const {
     return components.empty();
+}
+
+
+void GUIManager::AgregarSprite(const std::string &id, const std::string &spriteName, int x, int y, int width, int height,ElMotorRaylib& motorRaylib, float scale, float rotation, MiColor tint) {
+    auto *sprite = new GUISprite(id, spriteName, x, y, width, height, motorRaylib, scale, rotation, tint);
+    AddComponent(sprite);
 }

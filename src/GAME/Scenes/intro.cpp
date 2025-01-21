@@ -1,44 +1,103 @@
 #include "intro.h"
 
+#include "../../ENGINES/GraphicEngine/GUISprite.h"
+
 Intro::Intro() : alpha(0.0f), fadingIn(true) {}
 
-Intro::~Intro() {
-
+Intro::~Intro()
+{
 }
 
-void Intro::iniciarIntro() {
+void Intro::iniciarIntro()
+{
+}
 
-} 
+void Intro::bucleIntroUpdate()
+{
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
 
-void Intro::bucleIntroUpdate() {
-    if (fadingIn) {
-        alpha += 0.01f; // Incrementar opacidad
-        if (alpha >= 1.0f) {
-            fadingIn = false;
+    if (logoVisible)
+    {
+        if (fadingIn)
+        {
+            alpha += 0.01f; // Incrementar opacidad
+            if (alpha >= 1.0f)
+            {
+                fadingIn = false;
+            }
         }
-    } else {
-        alpha -= 0.01f; // Decrementar opacidad
-    }
+        else
+        {
+            alpha -= 0.01f; // Decrementar opacidad
+            if (alpha <= 0.0f)
+            {
+                // Cuando la animación del logo termina, cambiamos a la siguiente etapa
+                logoVisible = false;
 
-    if (isFinished()) {
-            // Cambiar a la siguiente escena, como el menú principal
-            //cambia de escena 
+                // Agregar el sprite del juego al GUIManager
+                int logoX = 1280 / 2 - 270;             // Centrado horizontalmente
+                int logoY = 720/2 -200;                       // Posición vertical
+                int logoWidth = 400;                   // Ancho del sprite
+                int logoHeight = 200;                  // Alto del sprite
+                float logoScale = 1.0f;                // Escala predeterminada
+                float logoRotation = 0.0f;             // Sin rotación
+                MiColor logoTint(255, 255, 255, 255);  // Blanco (sin cambios de color)
+
+                guiManager.AgregarSprite(
+                    "logoMenu",   // ID único
+                    "logoMenu",   // Nombre de la textura cargada
+                    logoX,        // Posición X
+                    logoY,        // Posición Y
+                    logoWidth,    // Ancho
+                    logoHeight,   // Alto
+                    motorRaylib,  // Motor gráfico
+                    logoScale,    // Escala
+                    logoRotation, // Rotación
+                    logoTint      // Color
+                );
+            }
+        }
+    }
+    else
+    {
+        // Esperar a que el usuario presione Enter para continuar
+        if (IsKeyPressed(KEY_ENTER))
+        {
+            motorRaylib.LiberarTexturas();
             this->getESM()->SetAnterior(2);
             this->getESM()->cambiarEstado("Menu");
         }
-    
+    }
 }
 
-void Intro::bucleIntroRender() {
-    ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");//coge la instancia unica del motor
-        // Comienza una nueva escena para renderizar
-        motorRaylib.empezarEscena();
 
-        motorRaylib.introRender(alpha); 
-        // Finaliza la escena
-        motorRaylib.acabarEscena();
+void Intro::bucleIntroRender()
+{
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
+    motorRaylib.empezarEscena();
+
+    if (logoVisible)
+    {
+        // Renderizar el logo inicial con la opacidad ajustada por alpha
+        motorRaylib.introRender(alpha);
+    }
+    else
+    {   
+        MiColor colorFondo(217, 181, 137, 255);
+        ClearBackground({colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a}); // Fondo personalizado
+        // Dibujar el sprite del juego a través del GUIManager
+        guiManager.Draw();
+
+        // Mostrar un mensaje para continuar
+        MiColor mensajeColor(0, 0, 0, 255); // Blanco
+        motorRaylib.DibujarTextos("Presiona Enter para continuar", 1280 / 2 - 100, 530, 20, mensajeColor);
+    }
+
+    motorRaylib.acabarEscena();
 }
 
-bool Intro::isFinished() {
+
+bool Intro::isFinished()
+{
     return alpha <= 0.0f && !fadingIn;
 }
