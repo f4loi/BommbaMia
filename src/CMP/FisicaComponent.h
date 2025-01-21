@@ -17,7 +17,8 @@ struct BoundingBOX
 
 struct fisicaComponent
 {
-    float x{}, y{}, z{}; // Posición actual en el espacio tridimensional
+    float x{}, y{}, z{};                            // Posición actual en el espacio tridimensional
+    float nextX{x}, nextY{y}, nextZ{z};
     int tileX{static_cast<int>(x / 2)};
     int tileZ{static_cast<int>(z / 2)};
     float prev_tileX{}, prev_tileY{}, prev_tileZ{}; // Posición anterior, útil para detectar cambios o aplicar lógica de movimiento
@@ -34,15 +35,25 @@ struct fisicaComponent
 
     MiVector3 size{2.0f, 2.0f, 2.0f}; // Tamaño del objeto en el espacio tridimensional
     BoundingBOX boundingBox;          // Caja delimitadora para detectar colisiones
+    BoundingBOX siguienteBB;
 
-    void updateBoundingBox()
-    {
-        float reduccion = 0.90f; // Escala para reducir el tamaño de la caja respecto a la entidad
+    void updateBoundingBox(){
+        float reduccion = 0.9f; // Escala para reducir el tamaño de la caja respecto a la entidad
         boundingBox.min = {x - (size.x * reduccion) / 2.0f,
                            y - (size.y * reduccion) / 2.0f,
                            z - (size.z * reduccion) / 2.0f};
         boundingBox.max = {x + (size.x * reduccion) / 2.0f,
                            y + (size.y * reduccion) / 2.0f,
                            z + (size.z * reduccion) / 2.0f};
+    }
+
+    void updateSiguienteBB(){
+        float reduccion = 0.9f; // Escala para reducir el tamaño de la caja respecto a la entidad
+        siguienteBB.min = {nextX - (size.x * reduccion) / 2.0f,
+                           nextY - (size.y * reduccion) / 2.0f,
+                           nextZ - (size.z * reduccion) / 2.0f};
+        siguienteBB.max = {nextX + (size.x * reduccion) / 2.0f,
+                           nextY + (size.y * reduccion) / 2.0f,
+                           nextZ + (size.z * reduccion) / 2.0f};
     }
 };

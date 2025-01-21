@@ -169,6 +169,7 @@ void Juego::iniciarTodo()
     iniciarMap();
     iniciarIA();
     motorRaylib.iniciarMotor();
+    
 
     soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
 
@@ -273,7 +274,7 @@ void Juego::bucleJuegoUpdate()
 
         // 5) Ejecuta el árbol de comportamiento (si lo tienes configurado)
         iaSystem.ejecutarBT(em, npc, mapSystem.getMap(), mapSystem, bombSystem);
-        // gameplay.moveOrDie();
+        //gameplay.moveOrDie();
     }
 
     // 6) Actualizar sistema de audio
