@@ -110,8 +110,7 @@ ElMotorRaylib::~ElMotorRaylib()
     UnloadTexture(dos);
     UnloadTexture(uno);
     UnloadTexture(logoTexture);
-    UnloadTexture(logoJuegoTexture);
-    UnloadTexture(fondoJuegoTexture);
+    
     UnloadTexture(GameOver);
     CloseWindow();
     instancia_ = nullptr;
@@ -139,8 +138,6 @@ void ElMotorRaylib::closeMotor()
     UnloadTexture(dos);
     UnloadTexture(uno);
     UnloadTexture(logoTexture);
-    UnloadTexture(logoJuegoTexture);
-    UnloadTexture(fondoJuegoTexture);
     UnloadTexture(GameOver);
     CloseWindow(); // Liberar los recursos de Raylib
 }
@@ -386,8 +383,9 @@ void ElMotorRaylib::configurarCamara()
     */
 void ElMotorRaylib::iniciarMotor()
 {
-    logoTexture = LoadTexture("assets/almondLogo.png");
+    CargarTextura("logoAlmond","assets/almondLogo.png");
     CargarTextura("logoJuego", "assets/logoJuego.png");
+    CargarTextura("logoMenu", "assets/logoMenu.png");
     CargarTextura("fondoMenu", "assets/fondomenu.png");
     GameOver = LoadTexture("assets/gameOver.png");
     SetTargetFPS(60); // seria crear otra en nuestro motor
@@ -404,91 +402,91 @@ void ElMotorRaylib::iniciarMotor()
     */
 void ElMotorRaylib::menuRender(int OpcionSeleccionada)
 {
-    MiColor miColorLogo(217, 181, 137, 255);
-    Color colorLogo = {miColorLogo.r, miColorLogo.g, miColorLogo.b, miColorLogo.a}; // Color personalizado con opacidad completa
+    // MiColor miColorLogo(217, 181, 137, 255);
+    // Color colorLogo = {miColorLogo.r, miColorLogo.g, miColorLogo.b, miColorLogo.a}; // Color personalizado con opacidad completa
 
-    float fondoX = 0;
-    float fondoY = 0; // Posicionar en el primer cuarto de la pantalla
-        // DibujarTextos("3", GetAnchuraPantalla() / 2, GetAlturaPantalla() / 2, 50, RED);
-        DrawTexturePro(
-            fondoJuegoTexture,
-            {0, 0, (float)fondoJuegoTexture.width, (float)fondoJuegoTexture.height},
-            {fondoX, fondoY, (float)fondoJuegoTexture.width, (float)fondoJuegoTexture.height},
-            {0, 0},
-            0.0f,
-            colorLogo);
+    // float fondoX = 0;
+    // float fondoY = 0; // Posicionar en el primer cuarto de la pantalla
+    //     // DibujarTextos("3", GetAnchuraPantalla() / 2, GetAlturaPantalla() / 2, 50, RED);
+    //     DrawTexturePro(
+    //         fondoJuegoTexture,
+    //         {0, 0, (float)fondoJuegoTexture.width, (float)fondoJuegoTexture.height},
+    //         {fondoX, fondoY, (float)fondoJuegoTexture.width, (float)fondoJuegoTexture.height},
+    //         {0, 0},
+    //         0.0f,
+    //         colorLogo);
 
-    float logoX = (float)(GetScreenWidth() - logoJuegoTexture.width) / 2.0f + 20;
-    float logoY = (float)(GetScreenHeight() / 4) - (logoJuegoTexture.height / 2.0f) + 30; // Posicionar en el primer cuarto de la pantalla
-        // DibujarTextos("3", GetAnchuraPantalla() / 2, GetAlturaPantalla() / 2, 50, RED);
-        DrawTexturePro(
-            logoJuegoTexture,
-            {0, 0, (float)logoJuegoTexture.width, (float)logoJuegoTexture.height},
-            {logoX, logoY, (float)logoJuegoTexture.width, (float)logoJuegoTexture.height},
-            {0, 0},
-            0.0f,
-            colorLogo);
+    // float logoX = (float)(GetScreenWidth() - logoJuegoTexture.width) / 2.0f + 20;
+    // float logoY = (float)(GetScreenHeight() / 4) - (logoJuegoTexture.height / 2.0f) + 30; // Posicionar en el primer cuarto de la pantalla
+    //     // DibujarTextos("3", GetAnchuraPantalla() / 2, GetAlturaPantalla() / 2, 50, RED);
+    //     DrawTexturePro(
+    //         logoJuegoTexture,
+    //         {0, 0, (float)logoJuegoTexture.width, (float)logoJuegoTexture.height},
+    //         {logoX, logoY, (float)logoJuegoTexture.width, (float)logoJuegoTexture.height},
+    //         {0, 0},
+    //         0.0f,
+    //         colorLogo);
 
-    // Fondo del menú
-    MiColor colorPersonalizado(217, 181, 137, 255);
-    Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
-    ClearBackground(customColor);                                                                                 // Fondo azul oscuro
+    // // Fondo del menú
+    // MiColor colorPersonalizado(217, 181, 137, 255);
+    // Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
+    // ClearBackground(customColor);                                                                                 // Fondo azul oscuro
 
-    // Título del menú
-    const char *titulo = "BOMMBAMIA!";
-    int tituloSize = 40;
-    int tituloX = (width_ / 2) - (MeasureText(titulo, tituloSize) / 2) + 20;
-    int tituloY = logoY + logoJuegoTexture.height - 60;
-    MiColor colorPersonalizado2(44, 21, 22, 255);
-    DibujarTextos(titulo, tituloX, tituloY, tituloSize, colorPersonalizado2);
+    // // Título del menú
+    // const char *titulo = "BOMMBAMIA!";
+    // int tituloSize = 40;
+    // int tituloX = (width_ / 2) - (MeasureText(titulo, tituloSize) / 2) + 20;
+    // int tituloY = logoY + logoJuegoTexture.height - 60;
+    // MiColor colorPersonalizado2(44, 21, 22, 255);
+    // DibujarTextos(titulo, tituloX, tituloY, tituloSize, colorPersonalizado2);
 
-    // Opciones del menú
-    const char *opcionJugar = "1. JUGAR";
-    const char *opcionAjustes = "2. AJUSTES";
-    const char *opcionSalir = "3. SALIR";
+    // // Opciones del menú
+    // const char *opcionJugar = "1. JUGAR";
+    // const char *opcionAjustes = "2. AJUSTES";
+    // const char *opcionSalir = "3. SALIR";
 
-    int opcionSize = 50;
-    int espacioOpciones = 70;
+    // int opcionSize = 50;
+    // int espacioOpciones = 70;
 
-    // Coordenadas para las opciones
-    int opcionJugarX = (width_ / 2) - (MeasureText(opcionJugar, opcionSize) / 2) - 35;
-    int opcionAjustesX = opcionJugarX;
-    int opcionSalirX = opcionJugarX;
+    // // Coordenadas para las opciones
+    // int opcionJugarX = (width_ / 2) - (MeasureText(opcionJugar, opcionSize) / 2) - 35;
+    // int opcionAjustesX = opcionJugarX;
+    // int opcionSalirX = opcionJugarX;
 
-    int opcionJugarY = tituloY + 60;
-    int opcionAjustesY = opcionJugarY + espacioOpciones;
-    int opcionSalirY = opcionAjustesY + espacioOpciones;
+    // int opcionJugarY = tituloY + 60;
+    // int opcionAjustesY = opcionJugarY + espacioOpciones;
+    // int opcionSalirY = opcionAjustesY + espacioOpciones;
 
-    // Dibujar las opciones
-    MiColor colorPersonalizado3(166, 121, 81, 255);
+    // // Dibujar las opciones
+    // MiColor colorPersonalizado3(166, 121, 81, 255);
 
-    // Dibujar las opciones
-    if (OpcionSeleccionada == 0)
-    {
-        DibujarTextos("1. JUGAR", opcionJugarX, opcionJugarY, opcionSize + 10, colorPersonalizado2);
-    }
-    else
-    {
-        DibujarTextos("1. JUGAR", opcionJugarX, opcionJugarY, opcionSize, colorPersonalizado3);
-    }
+    // // Dibujar las opciones
+    // if (OpcionSeleccionada == 0)
+    // {
+    //     DibujarTextos("1. JUGAR", opcionJugarX, opcionJugarY, opcionSize + 10, colorPersonalizado2);
+    // }
+    // else
+    // {
+    //     DibujarTextos("1. JUGAR", opcionJugarX, opcionJugarY, opcionSize, colorPersonalizado3);
+    // }
 
-    if (OpcionSeleccionada == 1)
-    {
-        DibujarTextos("3. SALIR", opcionSalirX, opcionSalirY, opcionSize + 10, colorPersonalizado2);
-    }
-    else
-    {
-        DibujarTextos("3. SALIR", opcionSalirX, opcionSalirY, opcionSize, colorPersonalizado3);
-    }
+    // if (OpcionSeleccionada == 1)
+    // {
+    //     DibujarTextos("3. SALIR", opcionSalirX, opcionSalirY, opcionSize + 10, colorPersonalizado2);
+    // }
+    // else
+    // {
+    //     DibujarTextos("3. SALIR", opcionSalirX, opcionSalirY, opcionSize, colorPersonalizado3);
+    // }
 
-    if (OpcionSeleccionada == 2)
-    {
-        DibujarTextos("2. AJUSTES", opcionAjustesX, opcionAjustesY, opcionSize + 10, colorPersonalizado2);
-    }
-    else
-    {
-        DibujarTextos("2. AJUSTES", opcionAjustesX, opcionAjustesY, opcionSize, colorPersonalizado3);
-    }
+    // if (OpcionSeleccionada == 2)
+    // {
+    //     DibujarTextos("2. AJUSTES", opcionAjustesX, opcionAjustesY, opcionSize + 10, colorPersonalizado2);
+    // }
+    // else
+    // {
+    //     DibujarTextos("2. AJUSTES", opcionAjustesX, opcionAjustesY, opcionSize, colorPersonalizado3);
+    // }
 }
 
 /*
@@ -947,19 +945,21 @@ int ElMotorRaylib::GetAnchuraPantalla()
 
 void ElMotorRaylib::introRender(float alpha)
 {
-    MiColor colorPersonalizado(217, 181, 137, 255);
-    Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
-    ClearBackground(customColor);                                                                                 // Fondo blanco
-    float x = (float)(GetScreenWidth() - logoTexture.width) / 2.0f;
-    float y = (float)(GetScreenHeight() - logoTexture.height) / 2.0f;
-    DrawTexturePro(
-        logoTexture,
-        {0, 0, (float)logoTexture.width, (float)logoTexture.height},
-        {x, y, (float)logoTexture.width, (float)logoTexture.height},
-        {0, 0},
-        0.0f,
-        Fade(customColor, alpha));
+    MiColor colorFondo(217, 181, 137, 255);
+    ClearBackground({colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a}); // Fondo personalizado
+
+    // Cargar la textura si no está cargada
+    CargarTextura("logoAlmond", "assets/almondLogo.png");
+
+    // Calcular posición centrada
+    float x = (float)(GetScreenWidth() - texturasCargadas["logoAlmond"].width) / 2.0f;
+    float y = (float)(GetScreenHeight() - texturasCargadas["logoAlmond"].height) / 2.0f;
+
+    // Dibujar la textura con transparencia controlada por alpha
+    MiColor colorLogo(255, 255, 255, static_cast<int>(alpha * 255)); // Transparencia basada en alpha
+    DibujarTextura("logoAlmond", x, y, 1.0f, 0.0f, colorLogo);
 }
+
 
 void ElMotorRaylib::dibujaTiempoInicial(int tiempo, bool animacion)
 {

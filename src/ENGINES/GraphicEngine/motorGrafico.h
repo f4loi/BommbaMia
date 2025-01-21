@@ -332,8 +332,6 @@ private:
     Texture2D dos;
     Texture2D uno;
     Texture2D logoTexture;
-    Texture2D logoJuegoTexture;
-    Texture2D fondoJuegoTexture;
     Texture2D GameOver;
 
     std::unordered_map<std::string, Texture2D> texturasCargadas; // Almacena las texturas cargadas por nombre

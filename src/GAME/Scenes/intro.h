@@ -4,7 +4,7 @@
 #include "sceneManager.h" 
 #include <iostream>
 #include "../../ENGINES/GraphicEngine/motorGrafico.h" // Motor gráfico
-
+#include "../../ENGINES/GraphicEngine/GUIManager.h"
 
 class Intro : public Escena
 {
@@ -48,9 +48,10 @@ public:
    
 
 private:
- float alpha = 0.0f; // Para controlar la opacidad de las transiciones
-    bool fadingIn = true;
-                
+    float alpha = 0.0f; // Controla la opacidad de las transiciones
+    bool fadingIn = true; // Indica si la intro está en transición de entrada
+    bool logoVisible = true; // Indica si el logo inicial todavía está visible
+    GUIManager guiManager; // Administrador de la interfaz gráfica
 };
 
 #endif 

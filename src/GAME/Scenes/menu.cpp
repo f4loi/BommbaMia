@@ -72,30 +72,6 @@ void Menu::iniciarMenu()
         "event:/PowerUps/RecogerItem",
         "event:/PowerUps/RecogerItem");
 
-    motorRaylib.CargarTextura("logoJuego", "assets/logoJuego.png");
-
-    // Dimensiones y posición del logo
-    int logoX = (1280 - 400) / 2;         // Centrado horizontalmente
-    int logoY = 50;                       // A 50 píxeles desde la parte superior
-    int logoWidth = 400;                  // Ancho del logo
-    int logoHeight = 200;                 // Altura del logo
-    float logoScale = 1.0f;               // Escala predeterminada
-    float logoRotation = 0.0f;            // Sin rotación
-    MiColor logoTint(255, 255, 255, 255); // Blanco (sin cambios de color)
-
-    // Agregar el logo como un sprite al GUIManager
-    guiManager.AgregarSprite(
-        "logoJuego",  // ID único
-        "logoJuego",  // Nombre de la textura cargada
-        logoX,        // Posición X
-        logoY,        // Posición Y
-        logoWidth,    // Ancho
-        logoHeight,   // Altura
-        motorRaylib,  // Motor gráfico
-        logoScale,    // Escala
-        logoRotation, // Rotación
-        logoTint      // Tinte
-    );
 }
 // -----------------------------------------------------------------------------
 //                               bucleMenuUpdate()
@@ -149,23 +125,27 @@ void Menu::bucleMenuRender()
 // Aquí defines la acción que ocurre cuando se hace clic en cada botón.
 void Menu::manejarClicBoton()
 {
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     for (const auto &id : guiManager.obtenerBotonesPresionados())
     {
         // Acciones según el botón presionado
         if (id == "jugar")
         {
             guiManager.limpiarComponentes();
+            motorRaylib.LiberarTexturas();
             this->getESM()->SetAnterior(0);
             this->getESM()->cambiarEstado("Juego");
         }
         else if (id == "ajustes")
         {
+            motorRaylib.LiberarTexturas();
             guiManager.limpiarComponentes();
             this->getESM()->SetAnterior(0);
             this->getESM()->cambiarEstado("Ajustes");
         }
         else if (id == "salir")
         {
+            motorRaylib.LiberarTexturas();
             guiManager.limpiarComponentes();
             ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
             motorRaylib.closeMotor();
