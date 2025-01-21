@@ -27,7 +27,7 @@ public:
     bool collisionConBloques(BoundingBOX &futureBB, EntityManager &em, const std::vector<std::vector<int>> &mapMatrix);
     bool irrompibleCollision(BoundingBOX &playerBB, const std::vector<std::vector<int>> &mapMatrix);
     bool destruibleCollision(BoundingBOX &playerBB, EntityManager &em);
-    void collisionEntidadRastroExplosion(EntityManager &em, MapSystem &mapSystem);
+    void collisionPersonajeRastroExplosion(EntityManager &em, MapSystem &mapSystem);
     void bombaBloqueRompible(EntityManager &em, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem);
     void collisionPersonajePowerUp(EntityManager &em, Entity &e, GameplaySystem &gameplaySystem);
     void collisionPersonajeBomba(EntityManager &em, Entity &e, MapSystem &mapSystem);

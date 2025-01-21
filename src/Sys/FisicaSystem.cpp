@@ -35,7 +35,7 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
 
     collisionPersonajeBomba(em, player, mapSystem);
 
-    collisionEntidadRastroExplosion(em, mapSystem);
+    collisionPersonajeRastroExplosion(em, mapSystem);
 }
 
 
@@ -610,11 +610,11 @@ void FisicaSystem::empujarBomba(EntityManager &em, Entity &bomba, MiVector3 &dir
 
 
 /*
-    Maneja las colisiones entre entidades y los rastros de explosión, eliminando las entidades afectadas
+    Maneja las colisiones entre los personajes y los rastros de explosión, eliminando las entidades afectadas
     INPUT: EntityManager
     OUTPUT: Nada
 */
-void FisicaSystem::collisionEntidadRastroExplosion(EntityManager &em, MapSystem &mapSystem)
+void FisicaSystem::collisionPersonajeRastroExplosion(EntityManager &em, MapSystem &mapSystem)
 {
     actualizarExplosionRastro(0.016f, mapSystem);
     for (const auto &rastro : explosionRastros)
