@@ -2,6 +2,7 @@
 #include "../../utils/miColor.h"
 #include <cmath>
 #include "../../utils/Const.h"
+#include "../../utils/levelLoader.h"
 
 /* ===================== CONSTRUCTOR Y DESTRUCTOR ===================== */
 Juego::Juego(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine)
@@ -83,48 +84,11 @@ void Juego::iniciarEntidades()
 
 void Juego::iniciarMap()
 {
-    for (int i = 0; i < 13; i++)
-    {
-        for (int j = 0; j < 15; j++)
-        {
-            if (i % 2 == 0 && j % 2 == 0)
-            {
-                mapSystem.setTile(j, i, 1); // Bloques sólidos
-            }
-            else if (i == 0 || i == 12 || j == 0 || j == 14)
-            {
-                mapSystem.setTile(j, i, 1); // Bordes del mapa
-            }
-            else
-            {
-                mapSystem.setTile(j, i, 0); // Espacios vacíos
-            }
-        }
-    }
-
-    // Marcar las esquinas y sus adyacentes inmediatos como protegidos (9)
-    mapSystem.setTile(1, 1, 9); // Esquina superior izquierda
-    mapSystem.setTile(2, 1, 9);
-    mapSystem.setTile(1, 2, 9);
-
-    mapSystem.setTile(13, 1, 9); // Esquina superior derecha
-    mapSystem.setTile(12, 1, 9);
-    mapSystem.setTile(13, 2, 9);
-
-    mapSystem.setTile(1, 11, 9); // Esquina inferior izquierda
-    mapSystem.setTile(2, 11, 9);
-    mapSystem.setTile(1, 10, 9);
-
-    mapSystem.setTile(13, 11, 9); // Esquina inferior derecha
-    mapSystem.setTile(12, 11, 9);
-    mapSystem.setTile(13, 10, 9);
-
-    mapSystem.setTile(11, 11, 9);
-    mapSystem.setTile(13, 9, 9);
+    // Cargar el mapa desde un archivo JSON
+    LevelLoader::cargarNivel("src/utils/niveles/nivel1.json", mapSystem);
     // Llama al método para rellenar bloques destruibles, dejando un 75% aproximadamente
     gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
 }
-
 void Juego::iniciarIA()
 {
     // Inicializa IA (esto crea el grafo)
