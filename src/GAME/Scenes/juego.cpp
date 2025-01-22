@@ -3,8 +3,6 @@
 #include <cmath>
 #include "../../utils/Const.h"
 
-
-
 /* ===================== CONSTRUCTOR Y DESTRUCTOR ===================== */
 Juego::Juego(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine)
     : motorRaylib(motorRaylib),
@@ -121,7 +119,6 @@ void Juego::iniciarMap()
     mapSystem.setTile(12, 11, 9);
     mapSystem.setTile(13, 10, 9);
 
-
     mapSystem.setTile(11, 11, 9);
     mapSystem.setTile(13, 9, 9);
     // Llama al método para rellenar bloques destruibles, dejando un 75% aproximadamente
@@ -169,7 +166,6 @@ void Juego::iniciarTodo()
     iniciarMap();
     iniciarIA();
     motorRaylib.iniciarMotor();
-    
 
     soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
 
@@ -222,7 +218,7 @@ void Juego::bucleJuegoUpdate()
 
     // Obtenemos la entidad del jugador
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
-    
+
     Entity &npc = em.getEntityOfType(EntityType::NPC);
     auto &fisica = em.fisicas.get(npc.fisica_key);
     if (!segundosIniciales && !perdido && !animacion)
@@ -257,23 +253,20 @@ void Juego::bucleJuegoUpdate()
 
         // Actualiza el camino del NPC y ajusta su velocidad
 
-
-
         //---------------enemy.actualizarCamino(npcPath, em, npc);
 
         // Mueve al NPC en la dirección calculada
 
-
-
-
         //---------------enemy.toMove(em, npc);
         //---------------enemy.update(em);
 
-
-
         // 5) Ejecuta el árbol de comportamiento (si lo tienes configurado)
         iaSystem.ejecutarBT(em, npc, mapSystem.getMap(), mapSystem, bombSystem);
-        gameplay.moveOrDie();
+
+        if (enableMoveOrDie)
+        {
+            gameplay.moveOrDie();
+        }
     }
 
     // 6) Actualizar sistema de audio
@@ -329,23 +322,25 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
     if (fisica.vida <= 0.0f) // Si el jugador está muerto
     {
         perdido = true;
-        //compruebo que tecle enter para volver al menu
-        if(IsKeyPressed(KEY_ENTER)){
-        reset();
-        this->getESM()->SetAnterior(1);
-        getESM()->cambiarEstado("Menu");
-        return;
+        // compruebo que tecle enter para volver al menu
+        if (IsKeyPressed(KEY_ENTER))
+        {
+            reset();
+            this->getESM()->SetAnterior(1);
+            getESM()->cambiarEstado("Menu");
+            return;
         }
     }
 
     if (getTiempo() == false)
     {
         perdido = true;
-        //compruebo que tecle enter para volver al menu
-        if(IsKeyPressed(KEY_ENTER)){
-        reset();
-        this->getESM()->SetAnterior(1);
-        this->getESM()->cambiarEstado("Menu");
+        // compruebo que tecle enter para volver al menu
+        if (IsKeyPressed(KEY_ENTER))
+        {
+            reset();
+            this->getESM()->SetAnterior(1);
+            this->getESM()->cambiarEstado("Menu");
         }
     }
 

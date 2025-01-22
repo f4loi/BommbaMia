@@ -16,6 +16,7 @@
 #include "../../../imgui/src/imgui_demo.cpp"
 #include "../../../imgui/src/rlImGui.h"
 
+bool enableMoveOrDie = true;
 // Colores predeterminados o mas usados
 #define MY_LIGHTGRAY \
     (MiColor) { 200, 200, 200, 255 } // Light Gray
@@ -1067,6 +1068,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
     static bool show_fps_window = false;
     static bool show_entities_window = false;
     static bool show_map_window = false;
+    
     const std::vector<std::vector<int>> &mapMatrix = map.getMap();
     rlImGuiBegin();
 
@@ -1083,6 +1085,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
             ImGui::Checkbox("Mostrar FPS", &show_fps_window);
             ImGui::Checkbox("Mostrar Entidades", &show_entities_window);
             ImGui::Checkbox("Mostrar Mapa", &show_map_window);
+            ImGui::Checkbox("Activar MoveOrDie", &enableMoveOrDie);
         }
         ImGui::End();
 
