@@ -288,7 +288,7 @@ void Juego::bucleJuegoRender()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.empezarEscena();
-    motorRaylib.gameRender(em, seleccionActual, tiempoRestante, mapMatrix, contadorCuadrosSegundosIniciales, physics, perdido, animacion);
+    motorRaylib.gameRender(em, seleccionActual, tiempoRestante, mapSystem, contadorCuadrosSegundosIniciales, physics, perdido, animacion);
     motorRaylib.acabarEscena();
 }
 

@@ -122,7 +122,7 @@ public:
             - sistema de fisicas
             -bool de si la animacion esta en marcha
     */
-    void gameRender(EntityManager &em, int seleccionActual, float,const std::vector<std::vector<int>>&, int,const FisicaSystem& physics, bool perdido, bool &animacion);
+    void gameRender(EntityManager &em, int seleccionActual, float,MapSystem &mapMatrix, int,const FisicaSystem& physics, bool perdido, bool &animacion);
 
     /*
         Método: menuRender
@@ -333,7 +333,7 @@ private:
             - entitymanager
             - matriz del juego
     */
-    void ImGuiRendeUI(EntityManager &em, const std::vector<std::vector<int>> &mapMatrix);
+    void ImGuiRendeUI(EntityManager &em, MapSystem &mapMatrix);
 };
 
 #endif // MOTORRAYLIB_H
