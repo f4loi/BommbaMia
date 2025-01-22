@@ -75,7 +75,7 @@ void Seleccion::manejarClicBoton()
         // Acciones según el botón presionado
         if (id == "clasico")
         {
-            guiManager.limpiarComponentes();
+            //guiManager.limpiarComponentes();
             motorRaylib.LiberarTexturas();
             this->getESM()->SetAnterior(0);
             this->getESM()->cambiarEstado("Juego");
@@ -83,7 +83,7 @@ void Seleccion::manejarClicBoton()
         else if (id == "pintura")
         {
             motorRaylib.LiberarTexturas();
-            guiManager.limpiarComponentes();
+            //guiManager.limpiarComponentes();
             this->getESM()->SetAnterior(0);
             this->getESM()->cambiarEstado("Juego");
         }

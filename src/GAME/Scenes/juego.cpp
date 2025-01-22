@@ -186,10 +186,9 @@ void Juego::reset()
     soundEngine->stopSound(em, musicaPartida);
 
     auto entities = em.getEntities();
-
-    for (auto &e : entities)
+    for (int i = entities.size() - 1; i >= 0; --i)
     {
-        em.eraseEntity(e.getId());
+        em.eraseEntity(entities[i].getId());
     }
 
     this->iniciarEntidades();
@@ -274,7 +273,7 @@ void Juego::bucleJuegoUpdate()
 
         // 5) Ejecuta el árbol de comportamiento (si lo tienes configurado)
         iaSystem.ejecutarBT(em, npc, mapSystem.getMap(), mapSystem, bombSystem);
-        //gameplay.moveOrDie();
+        gameplay.moveOrDie();
     }
 
     // 6) Actualizar sistema de audio
