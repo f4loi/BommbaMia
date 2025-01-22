@@ -10,6 +10,13 @@
 #include "../../utils/miVector2.h"
 #include "../../utils/Const.h"
 
+#include "../../../imgui/src/imgui.h"
+#include "../../../imgui/src/imgui_impl_glfw.h"
+#include "../../../imgui/src/imgui_impl_opengl3.h"
+#include "../../../imgui/src/imgui_demo.cpp"
+#include "../../../imgui/src/rlImGui.h"
+
+
 // Colores predeterminados o mas usados
 #define MY_LIGHTGRAY \
     (MiColor) { 200, 200, 200, 255 } // Light Gray
@@ -92,11 +99,14 @@ ElMotorRaylib &ElMotorRaylib::CrearMotor(int const w, int const h, const std::st
     */
 ElMotorRaylib::ElMotorRaylib(int const w, int const h, const std::string &n) : width_(w), height_(h), nombre_(n)
 {
+    // Inicializa la ventana con Raylib
     InitWindow(width_, height_, nombre_.c_str());
-    if (!IsWindowReady())
-    {
+    if (!IsWindowReady()) {
         throw std::runtime_error("No se pudo iniciar el motor Raylib");
     }
+
+    rlImGuiSetup(true);
+
 }
 
 /*
@@ -106,6 +116,7 @@ ElMotorRaylib::ElMotorRaylib(int const w, int const h, const std::string &n) : w
     */
 ElMotorRaylib::~ElMotorRaylib()
 {
+    rlImGuiShutdown();
     UnloadTexture(tres);
     UnloadTexture(dos);
     UnloadTexture(uno);
@@ -134,6 +145,7 @@ bool ElMotorRaylib::run()
     */
 void ElMotorRaylib::closeMotor()
 {
+    rlImGuiShutdown();
     UnloadTexture(tres);
     UnloadTexture(dos);
     UnloadTexture(uno);
@@ -321,49 +333,51 @@ void ElMotorRaylib::dibujaHud(float r)
     PintaTiempoJuego(r);
 }
 
-/*
-    Render del juego [GAME]. Los apartados de arriba solo sirven para dibujar cosas concretas. Una vez actualizados los parametros se pinta
-    todo a la vez. Los render son las unicas llamadas al motorGrafico que pueden hacer el resto de archivos. Actualiza el dibujado de TODO.
-    INPUTS  -> Seguro que necesita alguno, por ahora no sabes
-    OUPUTS  -> NO
-    */
-void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,const std::vector<std::vector<int>> &mapMatrix, int contadorCuadrosSegundosIniciales,const FisicaSystem& physics, bool perdido, bool &animacion)
+
+void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
+                               const std::vector<std::vector<int>> &mapMatrix,
+                               int contadorCuadrosSegundosIniciales,
+                               const FisicaSystem& physics, bool perdido, bool &animacion)
 {
+
+    // Renderizar el contenido del juego con Raylib
     ActivaPintadoDebbuger();
     EmpezarModo3D();
     dibujaMapa(mapMatrix);
-    em.forEach(EntityType::PLAYER, [this, &em, &physics](const Entity &e)
-               {
-                   auto &fisica = em.fisicas.get(e.fisica_key);
-                   this->dibujaEntidad(em, e, physics); });
 
-    // Renderizar bombas
-    em.forEach(EntityType::BOMBA, [this, &em, &physics](const Entity &e)
-               { this->dibujaEntidad(em, e, physics); });
+    em.forEach(EntityType::PLAYER, [this, &em, &physics](const Entity &e) {
+        auto &fisica = em.fisicas.get(e.fisica_key);
+        this->dibujaEntidad(em, e, physics);
+    });
 
-    // Renderizar bloques destruibles
-    em.forEach(EntityType::DESTRUIBLE, [this, &em, &physics](const Entity &e)
-               { this->dibujaEntidad(em, e, physics); });
+    em.forEach(EntityType::BOMBA, [this, &em, &physics](const Entity &e) {
+        this->dibujaEntidad(em, e, physics);
+    });
 
-    em.forEach(EntityType::NPC, [this, &em, &physics](const Entity &e)
-               { this->dibujaEntidad(em, e, physics); });
+    em.forEach(EntityType::DESTRUIBLE, [this, &em, &physics](const Entity &e) {
+        this->dibujaEntidad(em, e, physics);
+    });
 
-    em.forEach(EntityType::POWERUP, [this, &em, &physics](const Entity &e)
-               { this->dibujaEntidad(em, e, physics); });
+    em.forEach(EntityType::NPC, [this, &em, &physics](const Entity &e) {
+        this->dibujaEntidad(em, e, physics);
+    });
+
+    em.forEach(EntityType::POWERUP, [this, &em, &physics](const Entity &e) {
+        this->dibujaEntidad(em, e, physics);
+    });
 
     AcabarModo3D();
 
-    // manejarTiempoJuego();
-
     dibujaHud(r);
     dibujaBarraMoveOrDie(em);
-    dibujaDebugInfo(em, mapMatrix);
-    // dibujaMenuPowerUps(seleccionActual);
     dibujaTiempoInicial(contadorCuadrosSegundosIniciales, animacion);
     dibujaGameover(perdido);
     animacionInicio(animacion);
 
     DrawFPS(10, 10);
+
+    ImGuiRendeUI(em ,mapMatrix);
+    
 }
 
 /*
@@ -680,249 +694,6 @@ void ElMotorRaylib::dibujarCuadricula(float tileSize, int gridWidth, int gridHei
     }
 }
 
-void ElMotorRaylib::dibujaDebugInfo(EntityManager &em, const std::vector<std::vector<int>> &mapMatrix)
-{
-    if (!pintaDebugger)
-        return;
-
-    // =============================
-    // Configuraciones de Diseño
-    // =============================
-    int screenWidth = GetAnchuraPantalla();
-    int screenHeight = GetAlturaPantalla();
-
-    // --------------------------------------------------------
-    // Panel principal (para la info general y entidades)
-    // --------------------------------------------------------
-    int debugPanelWidth = 450;                               // Aumentado para más espacio
-    int debugPanelPosX = screenWidth - debugPanelWidth - 20; // Dejar un margen a la derecha
-    int debugPanelPosY = 20;
-    int debugPanelPadding = 15; // Márgenes internos más grandes
-
-    // Colores semitransparentes para los paneles
-    Color panelColor = Fade(WHITE, 0.25f);
-    Color subPanelColor = Fade(LIGHTGRAY, 0.25f);
-
-    // Fuentes y espaciados
-    int titleFontSize = 26;     // Más grande
-    int infoFontSize = 22;      // Más grande
-    int lineSpacing = 30;       // Mayor separación vertical
-    int subPanelSpacing = 15;   // Separación vertical entre subpaneles
-    int entityExtraSpacing = 8; // Espacio entre entidades
-
-    // =============================
-    // Calcular altura dinámica
-    // =============================
-    auto entities = em.getEntities();
-
-    // Contar entidades relevantes
-    int entitiesCount = 0;
-    for (const auto &entity : entities)
-    {
-        if (entity.type == EntityType::PLAYER ||
-            entity.type == EntityType::BOMBA ||
-            entity.type == EntityType::NPC)
-        {
-            entitiesCount++;
-        }
-    }
-
-    // Estimar altura necesaria según el número de líneas que imprimimos por entidad
-    // Asumimos ~4 líneas por entidad y ~30 píxeles de espacio por línea, más extras.
-    int estimatedEntitiesHeight = entitiesCount * (4 * lineSpacing + entityExtraSpacing);
-    // Espacio mínimo para título, etc.
-    int basePanelHeight = 100;
-    // Suma total
-    int totalDebugPanelHeight = basePanelHeight + estimatedEntitiesHeight;
-
-    // Dibujar contenedor principal del Debug (panel ancho)
-    DrawRectangle(
-        debugPanelPosX,
-        debugPanelPosY,
-        debugPanelWidth,
-        totalDebugPanelHeight,
-        panelColor);
-
-    // =============================
-    // Título Principal
-    // =============================
-    int offsetY = debugPanelPosY + debugPanelPadding;
-    int offsetX = debugPanelPosX + debugPanelPadding;
-
-    DibujarTextos("=== Debug Info ===", offsetX, offsetY, titleFontSize, MY_DARKBLUE);
-    offsetY += lineSpacing;
-
-    // =============================
-    // Sección: Información de Entidades
-    // =============================
-    // Subpanel para entidades
-    int subPanelStartY = offsetY;
-    int subPanelHeight = totalDebugPanelHeight - (offsetY - debugPanelPosY) - debugPanelPadding;
-    if (subPanelHeight < 50)
-        subPanelHeight = 50; // altura mínima
-
-    DrawRectangle(
-        offsetX,
-        subPanelStartY,
-        debugPanelWidth - debugPanelPadding * 2,
-        subPanelHeight,
-        subPanelColor);
-
-    // Título de la sección
-    DibujarTextos("=== Entidades ===", offsetX + 5, offsetY + 5, infoFontSize, MY_DARKBLUE);
-    offsetY += (lineSpacing + 5);
-
-    // Mostrar entidades
-    for (const auto &entity : entities)
-    {
-        if (entity.type != EntityType::PLAYER &&
-            entity.type != EntityType::BOMBA &&
-            entity.type != EntityType::NPC)
-        {
-            continue;
-        }
-
-        // Obtener componentes
-        auto &fisica = em.fisicas.get(entity.fisica_key);
-        auto &bomb = em.bombs.get(entity.bomb_key);
-
-        // Determinar color y tipo
-        std::string entityType;
-        MiColor textColor = MY_GRAY;
-        switch (entity.type)
-        {
-        case EntityType::PLAYER:
-            entityType = "Player";
-            textColor = MY_BLACK;
-            break;
-        case EntityType::NPC:
-            entityType = "NPC";
-            textColor = MY_DARKBLUE;
-            break;
-        case EntityType::BOMBA:
-            entityType = "Bomba";
-            textColor = MY_RED;
-            break;
-        default:
-            entityType = "Unknown";
-            break;
-        }
-
-        // Info básica de la entidad
-        char info[256];
-        snprintf(info, sizeof(info), "ID: %d | Tipo: %s", entity.id, entityType.c_str());
-        DibujarTextos(info, offsetX + 10, offsetY, infoFontSize, textColor);
-        offsetY += lineSpacing;
-
-        // Posición en matriz
-        snprintf(info, sizeof(info), "Pos: (%d, %d)", fisica.tileZ, fisica.tileX);
-        DibujarTextos(info, offsetX + 35, offsetY, infoFontSize, textColor);
-        offsetY += lineSpacing;
-
-        // Vida y bombas
-        snprintf(info, sizeof(info), "Vida: %.1f | Bombas: %d/%d", fisica.vida, bomb.bombsPlaced, bomb.maxBombs);
-        DibujarTextos(info, offsetX + 35, offsetY, infoFontSize, textColor);
-        offsetY += lineSpacing;
-
-        // Info específica
-        if (entity.type == EntityType::PLAYER)
-        {
-            snprintf(info, sizeof(info), "Rango expl.: %d", bomb.expRange);
-            DibujarTextos(info, offsetX + 35, offsetY, infoFontSize, MY_DARKBROWN);
-            offsetY += lineSpacing;
-        }
-        else if (entity.type == EntityType::BOMBA)
-        {
-            snprintf(info, sizeof(info), "Exploding: %s | Lifetime: %.2f",
-                     bomb.isExploding ? "Yes" : "No",
-                     bomb.lifetime);
-            DibujarTextos(info, offsetX + 35, offsetY, infoFontSize, MY_YELLOW);
-            offsetY += lineSpacing;
-        }
-
-        offsetY += entityExtraSpacing; // Espacio adicional entre entidades
-    }
-
-    // =============================
-    // Configuraciones de Diseño
-    // =============================
-
-    // --------------------------------------------------------
-    // Panel para la Matriz del Mapa
-    // --------------------------------------------------------
-    int matrixPanelWidth = 600;                                  // Ancho del panel
-    int matrixPanelHeight = 500;                                 // Alto del panel
-    int matrixPanelPosX = 20;                                    // Margen izquierdo
-    int matrixPanelPosY = screenHeight - matrixPanelHeight - 20; // Margen inferior
-
-    // Dibujar fondo negro para el panel de la matriz
-    DrawRectangle(matrixPanelPosX, matrixPanelPosY, matrixPanelWidth, matrixPanelHeight, panelColor);
-
-    // Título de la Matriz
-    int matrixTitleFontSize = 24;
-    int matrixTitlePosX = matrixPanelPosX + 170;
-    int matrixTitlePosY = matrixPanelPosY + 10;
-    DibujarTextos("=== Matriz del Mapa ===", matrixTitlePosX, matrixTitlePosY, matrixTitleFontSize, MY_BLACK);
-
-    // Configuración del texto en la matriz
-    int cellFontSize = 20;                                          // Tamaño de letra de cada celda
-    int cellPadding = 10;                                           // Espacio entre las filas y columnas
-    int cellWidth = 30;                                             // Ancho fijo para cada celda (ajustado al formato "[###]")
-    int matrixOffsetX = matrixPanelPosX + 10;                       // Comienzo del contenido dentro del panel
-    int matrixOffsetY = matrixTitlePosY + matrixTitleFontSize + 20; // Debajo del título
-
-    // Comenzar a dibujar filas de la matriz
-    for (int i = 0; i < (int)mapMatrix.size(); ++i)
-    {
-        for (int j = 0; j < (int)mapMatrix[i].size(); ++j)
-        {
-            // Formatear el número en el estilo "[numero]"
-            char cellContent[10];
-            snprintf(cellContent, sizeof(cellContent), "[%d]", mapMatrix[i][j]);
-
-            // Calcular la posición X, Y para cada celda
-            int cellPosX = matrixOffsetX + j * (cellWidth + cellPadding);
-            int cellPosY = matrixOffsetY + i * (cellFontSize + cellPadding);
-
-            // Dibujar el texto de la celda
-            DibujarTextos(cellContent, cellPosX, cellPosY, cellFontSize, MY_GREEN);
-        }
-    }
-}
-
-void ElMotorRaylib::dibujaMenuPowerUps(int seleccionActual)
-{
-    if (pintaDebugger == true)
-    {
-        int posX = 20;                        // Posición X del menú
-        int posY = GetAlturaPantalla() - 400; // Posición Y del menú (parte inferior)
-        int ancho = 200;                      // Ancho del menú
-        int altoElemento = 40;                // Altura de cada elemento
-        int espaciado = 10;                   // Espaciado entre elementos
-        int fontSize = 20;                    // Tamaño de la fuente
-
-        // Lista de nombres de power-ups
-        std::vector<std::string> powerUps = {
-            "Bomb Up",
-            "Bomb Down",
-            "Exp Range Up",
-            "Exp Range Down",
-            "Exp Range Max",
-            "Speed Up",
-            "Speed Down"};
-
-        // Dibujar el fondo del menú
-        DibujarRectangulo(posX - 10, posY - 10, ancho + 20, (altoElemento + espaciado) * powerUps.size() + 20, MY_LIGHTGRAY);
-
-        // Dibujar cada opción del menú
-        for (int i = 0; i < powerUps.size(); i++)
-        {
-            MiColor color = (i == seleccionActual) ? MY_YELLOW : MY_DARKGRAY; // Resaltar la opción seleccionada
-            DibujarRectangulo(posX, posY + i * (altoElemento + espaciado), ancho, altoElemento, color);
-            DibujarTextos(powerUps[i].c_str(), posX + 10, posY + i * (altoElemento + espaciado) + 10, fontSize, MY_BLACK);
-        }
-    }
-}
 
 /*
     Devuelve la altura de la pantalla
@@ -1029,10 +800,12 @@ void ElMotorRaylib::ActivaPintadoDebbuger()
         if (pintaDebugger == true)
         {
             pintaDebugger = false;
+            show_debugger_window = false;
         }
         else
         {
             pintaDebugger = true;
+            show_debugger_window = true;
         }
     }
 }
@@ -1281,4 +1054,269 @@ void ElMotorRaylib::LiberarTexturas() {
         UnloadTexture(par.second);
     }
     texturasCargadas.clear();
+}
+
+
+void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, const std::vector<std::vector<int>> &mapMatrix) {
+    static int fps_i{60};
+    static bool show_fps_window = false;
+    static bool show_entities_window = false;
+    static bool show_map_window = false;
+    rlImGuiBegin();
+
+   
+
+    if (show_debugger_window) {
+        // Ventana principal
+        ImGui::SetNextWindowPos(ImVec2(GetScreenWidth() - 350, 10), ImGuiCond_Once); // Esquina superior derecha
+        ImGui::SetNextWindowSize(ImVec2(340, 200), ImGuiCond_Once); // Tamaño inicial de la ventana
+
+        // Pasamos el puntero a `show_debugger_window` para habilitar el botón de cerrar
+        if (ImGui::Begin("Debugger", &show_debugger_window)) {
+            // Mostrar opciones para activar/desactivar ventanas adicionales
+            ImGui::Checkbox("Mostrar FPS", &show_fps_window);
+            ImGui::Checkbox("Mostrar Entidades", &show_entities_window);
+            ImGui::Checkbox("Mostrar Mapa", &show_map_window);
+        }
+        ImGui::End();
+    
+     // Si la ventana del mapa está activada, dibujar la matriz
+    if (show_map_window) {
+        // Crear una ventana para mostrar el mapa
+        ImGui::SetNextWindowPos(ImVec2(10, GetScreenHeight() - 310), ImGuiCond_Once); // Posición: lado izquierdo abajo
+        ImGui::SetNextWindowSize(ImVec2(340, 300), ImGuiCond_Once); // Mantener tamaño original
+
+        ImGui::Begin("Mapa");
+
+        // Dibujar la matriz como una tabla
+        ImGui::Text("Mapa del juego:");
+
+        // Dibujar la matriz usando una tabla
+        if (ImGui::BeginTable("MapTable", mapMatrix[0].size())) {
+            for (size_t i = 0; i < mapMatrix.size(); ++i) {
+                ImGui::TableNextRow(); // Mover al siguiente renglón
+                for (size_t j = 0; j < mapMatrix[i].size(); ++j) {
+                    ImGui::TableSetColumnIndex(j); // Colocar el índice de la columna
+                    ImGui::Text("%d", mapMatrix[i][j]);
+                }
+            }
+            ImGui::EndTable(); // Finalizar la tabla
+        }
+
+        ImGui::End();  // Finalizar la ventana del mapa
+    }
+
+    if (show_fps_window) {
+        ImGui::SetNextWindowPos(ImVec2(GetScreenWidth() - 350, 220), ImGuiCond_Once); // Debajo de la ventana principal
+        ImGui::SetNextWindowSize(ImVec2(340, 100), ImGuiCond_Once);
+        ImGui::Begin("Ventana de FPS", &show_fps_window); // Pasamos el puntero para que cierre la ventana con el botón de cerrar
+        ImGui::Text("FPS Actual: %d", GetFPS());
+        ImGui::Text("Objetivo FPS: %d", fps_i);
+        // Control del target FPS
+        ImGui::SliderInt("FPS", &fps_i, 1, 100);
+        SetTargetFPS(fps_i);
+        ImGui::End();
+    }
+
+    // Ventana de Entidades
+    if (show_entities_window) {
+    static int current_entity_index = 0;
+    auto entities = em.getEntities(); // Obtener las entidades desde el EntityManager.
+
+    // Validar que el índice actual esté dentro del rango de las entidades disponibles.
+    if (current_entity_index >= static_cast<int>(entities.size())) {
+        current_entity_index = static_cast<int>(entities.size()) - 1;
+    }
+
+    if (!entities.empty() && current_entity_index >= 0) {
+        ImGui::SetNextWindowPos(ImVec2(GetScreenWidth() - 350, 330), ImGuiCond_Once); // Posición de la ventana.
+        ImGui::SetNextWindowSize(ImVec2(340, 350), ImGuiCond_Once); // Tamaño de la ventana.
+
+        if (ImGui::Begin("Ventana de Entidades", &show_entities_window)) {
+             // Navegación entre entidades
+            if (ImGui::Button("Anterior")) {
+                if (current_entity_index > 0) {
+                    current_entity_index--; // Ir a la entidad anterior.
+                } else {
+                    current_entity_index = static_cast<int>(entities.size()) - 1; // Ir al último.
+                }
+            }
+
+            ImGui::SameLine();
+
+            if (ImGui::Button("Siguiente")) {
+                if (current_entity_index < static_cast<int>(entities.size()) - 1) {
+                    current_entity_index++; // Ir a la siguiente entidad.
+                } else {
+                    current_entity_index = 0; // Ir al primero.
+                }
+            }
+
+            ImGui::Separator();
+            // Obtener la entidad actual
+            const auto& entity = entities[current_entity_index];
+            ImGui::Text("Mostrando entidad %d de %d", current_entity_index + 1, static_cast<int>(entities.size()));
+            ImGui::Separator();
+
+            // Mostrar detalles basados en el tipo
+            ImGui::BulletText("ID: %d", entity.id);
+            if (entity.type == EntityType::PLAYER) {
+                ImGui::BulletText("Tipo: Jugador");
+                auto &fisica = em.fisicas.get(entity.fisica_key);
+                ImGui::BulletText("Vida: %.2f", fisica.vida);
+                auto &bomb = em.bombs.get(entity.bomb_key);
+                ImGui::BulletText("Rango: %d", bomb.expRange);
+                ImGui::BulletText("Bombas: %d", bomb.maxBombs);
+                // Mostrar las posiciones X y Z
+                ImGui::Separator();
+                ImGui::BulletText("PosX: %.2f, PosZ: %.2f", fisica.x, fisica.z);
+            } else if (entity.type == EntityType::NPC) {
+                ImGui::BulletText("Tipo: NPC");
+                auto &fisica = em.fisicas.get(entity.fisica_key);
+                ImGui::BulletText("Vida: %.2f", fisica.vida);
+                auto &bomb = em.bombs.get(entity.bomb_key);
+                ImGui::BulletText("Rango: %d", bomb.expRange);
+                ImGui::BulletText("Bombas: %d", bomb.maxBombs);
+                // Mostrar las posiciones X y Z
+                ImGui::Separator();
+                ImGui::BulletText("PosX: %.2f, PosZ: %.2f", fisica.x, fisica.z);
+            } else if (entity.type == EntityType::DESTRUIBLE) {
+                ImGui::BulletText("Tipo: Destruible");
+            } else if (entity.type == EntityType::BOMBA) {
+                ImGui::BulletText("Tipo: Bomba");
+                auto &fisica = em.fisicas.get(entity.fisica_key);
+                auto &bomb = em.bombs.get(entity.bomb_key);
+                ImGui::BulletText("Rango: %d", bomb.expRange);
+                ImGui::BulletText("Propietario: %d", bomb.ownerId);
+                ImGui::Separator();
+                float deltaTime = GetFrameTime();
+                float aux = bomb.lifetime - deltaTime;
+                ImGui::BulletText("Tiempo para que explote: %.2f", aux);
+                // Mostrar las posiciones X y Z
+                ImGui::BulletText("PosX: %.2f, PosZ: %.2f", fisica.x, fisica.z);
+            } else if (entity.type == EntityType::POWERUP) {
+                ImGui::BulletText("Tipo: PowerUp");
+            } else if (entity.type == EntityType::SOUND) {
+                ImGui::BulletText("Tipo: Sonido");
+            } else {
+                ImGui::BulletText("Tipo: Desconocido");
+            }
+
+            static float new_positionx = 0.0f;  // Variable para almacenar la nueva posición
+            static float new_positionz = 0.0f;  // Variable para almacenar la nueva posición
+            ImGui::InputFloat("PosX", &new_positionx, 0.1f, 1000.0f, "%.2f"); // Campo de entrada para la posición
+            ImGui::InputFloat("PosZ", &new_positionz, 0.1f, 1000.0f, "%.2f"); // Campo de entrada para la posición
+            if (ImGui::Button("Actualizar posición")) {
+                auto &fisica = em.fisicas.get(entities[current_entity_index].fisica_key);
+                fisica.x = new_positionx;
+                fisica.z = new_positionz;
+                fisica.tileX = static_cast<int>(fisica.x / 2);
+                fisica.tileZ = static_cast<int>(fisica.z / 2);
+            }
+
+            ImGui::Separator(); // Línea divisoria para mayor claridad
+
+        // Desplegable BombComponent
+        if (ImGui::CollapsingHeader("BombComponent")) {
+            // Aquí puedes agregar cualquier funcionalidad que desees para este componente.
+            ImGui::Text("Opciones de BombComponent:");
+            auto &bomb = em.bombs.get(entities[current_entity_index].bomb_key);
+            static int cantidad = 0; 
+            ImGui::InputInt("Bombas", &cantidad, 1, 10); // Campo de entrada para la posición X
+            if (ImGui::Button("Actualizar Bomba")) {
+                // Limitamos el rango entre 1 y 9
+            if (cantidad < 1) cantidad = 1;
+            if (cantidad > 9) cantidad = 9;
+                bomb.maxBombs = cantidad;
+            }
+            static int Rango = 1; 
+            ImGui::InputInt("Rango", &Rango, 1, 10); // Campo de entrada para la posición X
+            if (ImGui::Button("Actualizar Rango")) {
+                if (Rango < 1) Rango = 1;
+                if (Rango > 9) Rango = 9;
+                bomb.expRange = Rango;
+            }
+        }
+         // Desplegable IAComponent
+        if (ImGui::CollapsingHeader("IAComponent")) {
+            // Aquí puedes agregar cualquier funcionalidad que desees para este componente.
+            ImGui::Text("Opciones de IAComponent:");
+            
+        }
+            // Desplegable Añadir PowerUps
+        if (ImGui::CollapsingHeader("Añadir PowerUps")) {
+        ImGui::Text("Opciones de Añadir PowerUps:");
+        auto &bomb = em.bombs.get(entities[current_entity_index].bomb_key);
+        auto &fisica = em.fisicas.get(entities[current_entity_index].fisica_key);
+        if (ImGui::Button("BOMB_UP")) {
+            // Lógica para BOMB_UP
+            bomb.maxBombs += 1;
+        }
+        ImGui::SameLine(); // Coloca el siguiente botón en la misma línea
+
+        if (ImGui::Button("BOMB_DOWN")) {
+            // Lógica para BOMB_DOWN
+            if (bomb.maxBombs > 0)
+                bomb.maxBombs -= 1;
+        }
+
+        if (ImGui::Button("EXP_RANGE_UP")) {
+            // Lógica para EXP_RANGE_UP
+            if (bomb.expRange < 9)
+                bomb.expRange += 1;
+        }
+        ImGui::SameLine();
+
+        if (ImGui::Button("EXP_RANGE_DOWN")) {
+            // Lógica para EXP_RANGE_DOWN
+            if (bomb.expRange > 0)
+                bomb.expRange -= 1;
+        }
+
+        if (ImGui::Button("EXP_RANGE_MAX")) {
+            // Lógica para EXP_RANGE_MAX
+            bomb.expRange = 9;
+        }
+
+        if (ImGui::Button("SPEED_UP")) {
+            // Lógica para SPEED_UP
+            fisica.vx += 0.1f;
+            fisica.vz += 0.1f;
+        }
+        ImGui::SameLine();
+
+        if (ImGui::Button("SPEED_DOWN")) {
+            // Lógica para SPEED_DOWN
+             if (fisica.vx > 0.15f && fisica.vz > 0.15f)
+                {
+                    fisica.vx -= 0.1f;
+                    fisica.vz -= 0.1f;
+                }
+        }
+
+        if (ImGui::Button("PUSH_BOMB")) {
+            // Lógica para PUSH_BOMB
+            fisica.canPushBombs = true;
+        }
+}
+
+
+        }
+        ImGui::End();
+    } else {
+        // Si no hay entidades o el índice es inválido, mostrar un mensaje.
+        ImGui::SetNextWindowPos(ImVec2(GetScreenWidth() - 350, 330), ImGuiCond_Once); // Posición de la ventana.
+        ImGui::SetNextWindowSize(ImVec2(340, 100), ImGuiCond_Once); // Tamaño de la ventana.
+
+        if (ImGui::Begin("Ventana de Entidades", &show_entities_window)) {
+            ImGui::Text("No hay entidades disponibles.");
+        }
+        ImGui::End();
+    }
+}
+
+
+    }
+
+    rlImGuiEnd();
 }

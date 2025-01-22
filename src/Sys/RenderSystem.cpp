@@ -32,7 +32,7 @@ void RenderSystem::renderizarHud(float r)
 
 void RenderSystem::renderizarMenuPowerUps(int seleccionActual)
 {
-    motor_.dibujaMenuPowerUps(seleccionActual);
+   // motor_.dibujaMenuPowerUps(seleccionActual);
 }
 
 void RenderSystem::renderizarDebugInfo()

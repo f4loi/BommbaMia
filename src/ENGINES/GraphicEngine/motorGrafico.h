@@ -10,6 +10,8 @@
 #include "../../Sys/FisicaSystem.h"
 #include <vector>
 
+#include <GLFW/glfw3.h> // Will drag system OpenGL headers
+
 /*
     Clase: ElMotorRaylib
     ---------------------
@@ -120,7 +122,7 @@ public:
             - sistema de fisicas
             -bool de si la animacion esta en marcha
     */
-    void gameRender(EntityManager &em, int seleccionActual, float, const std::vector<std::vector<int>> &, int, const FisicaSystem &physics, bool perdido, bool &animacion);
+    void gameRender(EntityManager &em, int seleccionActual, float,const std::vector<std::vector<int>>&, int,const FisicaSystem& physics, bool perdido, bool &animacion);
 
     /*
         Método: menuRender
@@ -169,24 +171,6 @@ public:
             - gridHeight: Número de celdas en el alto.
     */
     void dibujarCuadricula(float tileSize, int gridWidth, int gridHeight);
-
-    /*
-        Método: dibujaDebugInfo
-        ------------------------
-        Renderiza información de depuración sobre las entidades.
-        INPUTS:
-            - em: EntityManager que gestiona las entidades del juego.
-    */
-    void dibujaDebugInfo(EntityManager &em, const std::vector<std::vector<int>> &mapMatrix);
-
-    /*
-        Método: dibujaMenuPowerUps
-        ---------------------------
-        Renderiza el menú de selección de power-ups.
-        INPUTS:
-            - seleccionActual: Índice del elemento actualmente seleccionado.
-    */
-    void dibujaMenuPowerUps(int seleccionActual);
 
     /*
         Método: manejarTiempoJuego
@@ -339,6 +323,17 @@ private:
     bool cargado = false;
     // para pintar o no el debugger
     bool pintaDebugger;
+    bool show_debugger_window = true;
+
+    /*
+        Método: ImGuiRendeUI
+        ---------------------------
+        Pinta el debugger
+        INPUTS:
+            - entitymanager
+            - matriz del juego
+    */
+    void ImGuiRendeUI(EntityManager &em, const std::vector<std::vector<int>> &mapMatrix);
 };
 
 #endif // MOTORRAYLIB_H
