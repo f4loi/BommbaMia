@@ -1,5 +1,6 @@
 #pragma once
 
+#include <vector>
 
 struct ExplosionRastro {
     float remainingTime;  // Tiempo restante para que el rastro desaparezca
@@ -19,5 +20,6 @@ struct bombaComponent
     bool explosionPropagated{false}; // Indica si la explosión ya se propagó
     int ContadorSegundos{0};
     float elapsedTime{0.0f};
+    std::vector<ExplosionRastro> explosionRastros;
 };
 

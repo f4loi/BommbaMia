@@ -36,6 +36,7 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
     collisionPersonajeBomba(em, player, mapSystem);
 
     collisionPersonajeRastroExplosion(em, mapSystem);
+    actualizarExplosionRastro(GetFrameTime(), em, mapSystem);
 }
 
 
@@ -122,11 +123,8 @@ bool FisicaSystem::collisionConBloques(BoundingBOX &futureBB, EntityManager &em,
 */
 bool FisicaSystem::irrompibleCollision(BoundingBOX &playerBB, const std::vector<std::vector<int>> &mapMatrix)
 {
-    // 1. Obtenemos las posiciones de cubos irrompibles (mapMatrix[i][j] == 1).
-    //    Reutilizas tu función getPosicionesCubos() o algo similar.
     std::vector<MiVector3> posiciones = getPosicionesCubos(mapMatrix);
 
-    // 2. Para cada posición, creamos el bounding box del cubo (2x2).
     for (const auto &pos : posiciones)
     {
         BoundingBOX cubeBox {
@@ -134,9 +132,7 @@ bool FisicaSystem::irrompibleCollision(BoundingBOX &playerBB, const std::vector<
             {pos.x + 1.0f, pos.y + 1.0f, pos.z + 1.0f}
         };
 
-        // 3. Comprobamos si colisiona con el bounding box del player
         if (checkBoxesCollision(playerBB, cubeBox)) {
-            // Retornamos true en cuanto encontremos la primera colisión
             return true;
         }
     }
@@ -152,10 +148,8 @@ bool FisicaSystem::irrompibleCollision(BoundingBOX &playerBB, const std::vector<
 */
 bool FisicaSystem::destruibleCollision(BoundingBOX &playerBB, EntityManager &em)
 {
-    // 1. Obtenemos todas las entidades de tipo DESTRUIBLE
     std::vector<Entity> bloquesDestruibles = em.getEntitiesByType(EntityType::DESTRUIBLE);
 
-    // 2. Para cada bloque, tomamos su boundingBox
     for (auto &bloque : bloquesDestruibles)
     {
         auto &physBloque = em.fisicas.get(bloque.fisica_key);
@@ -225,7 +219,7 @@ void FisicaSystem::bombaBloqueRompible(EntityManager &em, const std::vector<std:
             bombBomba.explosionPropagated = true;
 
             // Obtener bloques afectados por la explosión
-            std::vector<Entity> bloques = calcularExplosion(em, fisicaBomba, bombBomba, mapMatrix);
+            std::vector<Entity> bloques = calcularExplosion(em, fisicaBomba, bombBomba, mapMatrix, mapSystem);
             bloquesAEliminar.insert(bloquesAEliminar.end(), bloques.begin(), bloques.end());
         }
     }
@@ -292,41 +286,35 @@ void FisicaSystem::procesarPowerUp(int tileValue, int tileX, int tileZ, const fi
     INPUT: EntityManager, fisicaComponent &bomba, bombaComponent &bombaPOS, const std::vector<std::vector<int>> &mapMatrix
     OUTPUT: std::vector<Entity> (bloques afectados por la explosión)
 */
-std::vector<Entity> FisicaSystem::calcularExplosion(EntityManager &em, fisicaComponent &bomba, bombaComponent &bombaPOS, const std::vector<std::vector<int>> &mapMatrix)
-{
+std::vector<Entity> FisicaSystem::calcularExplosion(EntityManager &em, fisicaComponent &bomba, bombaComponent &bombaComp, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem) {
+    
     std::vector<Entity> bloquesAEliminar;
     std::vector<MiVector3> posicionesIrrompibles = getPosicionesCubos(mapMatrix);
     std::vector<Entity> bloquesDestruibles = em.getEntitiesByType(EntityType::DESTRUIBLE);
-    std::vector<Entity> otrasBombas = em.getEntitiesByType(EntityType::BOMBA);
 
     float tileSize = 2.0f;
-    int range = bombaPOS.expRange;
+    int range = bombaComp.expRange;
 
     std::vector<std::pair<int, int>> direcciones = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
-    for (auto [dx, dz] : direcciones)
-    {
-        for (int step = 1; step <= range; step++)
-        {
+    for (auto [dx, dz] : direcciones) {
+        for (int step = 1; step <= range; step++) {
             int checkX = (int)round(bomba.x / tileSize) + dx * step;
             int checkZ = (int)round(bomba.z / tileSize) + dz * step;
 
-            // si la explosión encuentra un bloque (rompible o irrompible), una bomba o un personaje sale del for interno y calcula en la siguiente dirección (el for externo)
-            if (calcularExplosionConIrrompible(checkX, checkZ, posicionesIrrompibles, tileSize))
-                break;
-            if (calcularExplosionConDestruible(checkX, checkZ, bloquesDestruibles, bloquesAEliminar, em, tileSize, bombaPOS))
-                break;
-            if (calcularExplosionConBomba(checkX, checkZ, otrasBombas, em, tileSize))
-                break;
-            if (calcularExplosionConPersonajes(checkX, checkZ, em, tileSize))
-                break;
+            // Verificar colisiones
+            if (calcularExplosionConIrrompible(checkX, checkZ, posicionesIrrompibles, tileSize)) break;
+            if (calcularExplosionConDestruible(checkX, checkZ, bloquesDestruibles, bloquesAEliminar, em, tileSize, bombaComp)) break;
 
-            // si la explosión no encuentra ningún bloque, ese tile se añade a mi explosionRastros
-            explosionRastros.push_back({bombaPOS.explosionDuration, checkX, checkZ});
+            // Si no hay colisión, añadir rastro a la bomba actual
+            bombaComp.explosionRastros.push_back({bombaComp.explosionDuration, checkX, checkZ});
+            mapSystem.setTile(checkX, checkZ, BOMBA);
         }
     }
+
     return bloquesAEliminar;
 }
+
 
 /*
     Verifica si la explosión de la bomba choca con un bloque irrompible.
@@ -348,7 +336,7 @@ bool FisicaSystem::calcularExplosionConIrrompible(int checkX, int checkZ, const 
 }
 
 /*
-     Verifica si la explosión de la bomba choca con un bloque destuible.
+    Verifica si la explosión de la bomba choca con un bloque destuible.
     INPUT: int checkX, int checkZ, std::vector<Entity> &bloquesDestruibles, std::vector<Entity> &bloquesAEliminar, EntityManager, float tileSize
     OUTPUT: bool (true si hay colisión con un bloque destruible, false en caso contrario)
 */
@@ -359,15 +347,21 @@ bool FisicaSystem::calcularExplosionConDestruible(int checkX, int checkZ, std::v
         auto &physBloque = em.fisicas.get(destruible.fisica_key);
         int destruibleTileX = (int)(round(physBloque.x / tileSize));
         int destruibleTileZ = (int)(round(physBloque.z / tileSize));
+        
         if (checkX == destruibleTileX && checkZ == destruibleTileZ)
         {
-            explosionRastros.push_back({bombaPOS.explosionDuration, checkX, checkZ});
+            // Añadir el rastro de explosión a la bomba correspondiente
+            bombaPOS.explosionRastros.push_back({bombaPOS.explosionDuration, checkX, checkZ});
+            
+            // Agregar el bloque destruible a la lista de eliminación
             bloquesAEliminar.push_back(destruible);
-            return true;
+            
+            return true; // Bloque destruible encontrado, detener propagación
         }
     }
     return false;
 }
+
 
 /*
     Calcula si la explosión de una bomba choca con otra bomba
@@ -400,56 +394,46 @@ bool FisicaSystem::calcularExplosionConBomba(int checkX, int checkZ, std::vector
     INPUT: int checkX, int checkZ, EntityManager, float tileSize
     OUTPUT: bool (true si hay un personaje o rastro de explosión en esa posición, false en caso contrario)
 */
-bool FisicaSystem::calcularExplosionConPersonajes(int checkX, int checkZ, EntityManager &em, float tileSize)
-{
-    for (Entity &entidad : em.getEntities())
-    {
-        if (entidad.type == EntityType::PLAYER || entidad.type == EntityType::NPC)
-        {
-            auto &physEntidad = em.fisicas.get(entidad.fisica_key);
-            int entidadTileX = (int)(round(physEntidad.x / tileSize));
-            int entidadTileZ = (int)(round(physEntidad.z / tileSize));
+bool FisicaSystem::calcularExplosionConPersonajes(int checkX, int checkZ, EntityManager &em, float tileSize) {
+    for (Entity &bomba : em.getEntitiesByType(EntityType::BOMBA)) {
+        auto &bombaComp = em.bombs.get(bomba.bomb_key);
 
-            if (checkX == entidadTileX && checkZ == entidadTileZ)
-            {
-                explosionRastros.clear(); // Borro todos los rastros de bombas que haya
-                physEntidad.vida = -2.0f; // Mata al personaje
-                return true;
+        for (const auto &rastro : bombaComp.explosionRastros) {
+            if (rastro.tileX == checkX && rastro.tileZ == checkZ) {
+                return true; // Colisión con rastro de explosión
             }
         }
     }
-
-    // Comprobar si la posición está dentro de un rastro de explosión
-    for (const auto &rastro : explosionRastros)
-    {
-        if (rastro.tileX == checkX && rastro.tileZ == checkZ)
-        {
-            return true; // Devuelve true para detener la propagación si es necesario
-        }
-    }
-
-    return false;
+    return false; // No colisión
 }
+
 
 /*
     Actualiza la duración de los rastros de explosión, eliminando aquellos cuya duración ha acabado.
     INPUT: float deltaTime
     OUTPUT: Nada
 */
-void FisicaSystem::actualizarExplosionRastro(float deltaTime, MapSystem &mapSystem)
-{
-    for (const auto &rastro : explosionRastros)
-    {
-        mapSystem.setTile(rastro.tileX, rastro.tileZ, 0);
-    }
-    explosionRastros.erase(
+void FisicaSystem::actualizarExplosionRastro(float deltaTime, EntityManager &em, MapSystem &mapSystem) {
+    for (Entity &bomba : em.getEntitiesByType(EntityType::BOMBA)) {
+        auto &bombaComp = em.bombs.get(bomba.bomb_key);
 
-        std::remove_if(explosionRastros.begin(), explosionRastros.end(), [deltaTime](ExplosionRastro &rastro)
-                       {
-                           rastro.remainingTime -= deltaTime;
-                           return rastro.remainingTime <= 0; }),
-        explosionRastros.end());
+        bombaComp.explosionRastros.erase(
+            std::remove_if(
+                bombaComp.explosionRastros.begin(),
+                bombaComp.explosionRastros.end(),
+                [&mapSystem, deltaTime](ExplosionRastro &rastro) {
+                    rastro.remainingTime -= deltaTime;
+                    if (rastro.remainingTime <= 0) {
+                        mapSystem.setTile(rastro.tileX, rastro.tileZ, 0); // Restaurar casilla a 0
+                        return true;
+                    }
+                    return false;
+                }),
+            bombaComp.explosionRastros.end());
+    }
 }
+
+
 
 /****************************************************************************************************/
 /****************************************************************************************************/
@@ -615,29 +599,33 @@ void FisicaSystem::empujarBomba(EntityManager &em, Entity &bomba, MiVector3 &dir
     INPUT: EntityManager
     OUTPUT: Nada
 */
-void FisicaSystem::collisionPersonajeRastroExplosion(EntityManager &em, MapSystem &mapSystem)
-{
-    actualizarExplosionRastro(0.016f, mapSystem);
-    for (const auto &rastro : explosionRastros)
-    {
-        mapSystem.setTile(rastro.tileX, rastro.tileZ, BOMBA);
-        for (Entity &entidad : em.getEntities())
-        {
-            if (entidad.type == EntityType::PLAYER || entidad.type == EntityType::NPC)
-            {
-                auto &physEntidad = em.fisicas.get(entidad.fisica_key);
-                int entidadTileX = static_cast<int>(round(physEntidad.x / 2.0f));
-                int entidadTileZ = static_cast<int>(round(physEntidad.z / 2.0f));
+void FisicaSystem::collisionPersonajeRastroExplosion(EntityManager &em, MapSystem &mapSystem) {
+    for (Entity &bomba : em.getEntitiesByType(EntityType::BOMBA)) {
+        auto &bombaComp = em.bombs.get(bomba.bomb_key);
 
-                if (rastro.tileX == entidadTileX && rastro.tileZ == entidadTileZ)
-                {
-                    explosionRastros.clear(); // Borro todos los rastros de bombas que haya
-                    physEntidad.vida = -2.0f; // Mata al personaje
+        for (const auto &rastro : bombaComp.explosionRastros) {
+            for (Entity &entidad : em.getEntities()) {
+                if (entidad.type == EntityType::PLAYER || entidad.type == EntityType::NPC) {
+                    auto &physEntidad = em.fisicas.get(entidad.fisica_key);
+                    int entidadTileX = static_cast<int>(round(physEntidad.x / 2.0f));
+                    int entidadTileZ = static_cast<int>(round(physEntidad.z / 2.0f));
+
+                    if (rastro.tileX == entidadTileX && rastro.tileZ == entidadTileZ) {
+                        for (const auto &r : bombaComp.explosionRastros) {
+                            mapSystem.setTile(r.tileX, r.tileZ, 0); // Limpia cada casilla afectada
+                        }
+
+                        bombaComp.explosionRastros.clear();
+                        physEntidad.vida = -2.0f; // Mata al personaje
+                        return;
+                    }
                 }
             }
         }
     }
 }
+
+
 
 
 
@@ -701,17 +689,21 @@ std::vector<MiVector3> FisicaSystem::getGridCoordinates()
 }
 
 
+std::vector<ExplosionRastro> FisicaSystem::getExplosionRastros(EntityManager &em){
+    std::vector<ExplosionRastro> todosLosRastros;
+
+    for (const auto &bomba : em.getEntitiesByType(EntityType::BOMBA))
+    {
+        const auto &bombaComp = em.bombs.get(bomba.bomb_key);
+        todosLosRastros.insert(todosLosRastros.end(), bombaComp.explosionRastros.begin(), bombaComp.explosionRastros.end());
+    }
+
+    return todosLosRastros;
+}
+
+
 
 void FisicaSystem::saveIaSystem(IASystem &iaSystem)
 {
     this->iaSystem = iaSystem;
 }
-
-/*
-    Devuelve el vector de rastro de las bombas.
-    INPUT: Nada
-    OUTPUT: el vector de explosionrastro
-*/
-const std::vector<ExplosionRastro>& FisicaSystem::getExplosionRastros() const {
-        return explosionRastros;
-    }

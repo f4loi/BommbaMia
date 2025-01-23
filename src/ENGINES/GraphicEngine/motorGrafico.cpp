@@ -213,7 +213,9 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
             DibujarCubo(centro, size, size, size, MY_RED);
             DibujarAlambresCubo(centro, size, size, size, MY_YELLOW);
             // Dibujar cruz de explosión
-            const auto &explosionRastros = physics.getExplosionRastros();
+            auto &nonConstPhysics = const_cast<FisicaSystem &>(physics);
+            const auto &explosionRastros = nonConstPhysics.getExplosionRastros(em);
+
             for (const auto &rastro : explosionRastros)
             {
                 MiVector3 cruz = {static_cast<float>(rastro.tileX) * 2, TileY, static_cast<float>(rastro.tileZ) * 2};

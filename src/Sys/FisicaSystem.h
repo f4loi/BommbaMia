@@ -14,7 +14,7 @@ public:
 
     /**************** UPDATE **************/
     void update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, MapSystem &mapSystem, GameplaySystem &gameplaySystem);
-    void actualizarExplosionRastro(float deltaTime, MapSystem &mapSystem);
+    void actualizarExplosionRastro(float deltaTime, EntityManager &em, MapSystem &mapSystem);
 
 
     /**************** Movimiento **************/
@@ -33,7 +33,7 @@ public:
     void collisionPersonajeBomba(EntityManager &em, Entity &e, MapSystem &mapSystem);
 
     /**************** Calcular ****************/
-    std::vector<Entity> calcularExplosion(EntityManager &em, fisicaComponent &bomba, bombaComponent &bombaPOS, const std::vector<std::vector<int>> &mapMatrix);
+    std::vector<Entity> calcularExplosion(EntityManager &em, fisicaComponent &bomba, bombaComponent &bombaPOS, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem);
     bool calcularExplosionConIrrompible(int checkX, int checkZ, const std::vector<MiVector3> &posicionesIrrompibles, float tileSize);
     bool calcularExplosionConDestruible(int checkX, int checkZ, std::vector<Entity> &bloquesDestruibles, std::vector<Entity> &bloquesAEliminar, EntityManager &em, float tileSize, bombaComponent &bombaPOS);
     bool calcularExplosionConBomba(int checkX, int checkZ, std::vector<Entity> &bombas, EntityManager &em, float tileSize);
@@ -48,6 +48,8 @@ public:
     /**************** GETs ****************/
     std::vector<MiVector3> getPosicionesCubos(const std::vector<std::vector<int>> &mapMatrix);
     std::vector<MiVector3> getGridCoordinates();
+    std::vector<ExplosionRastro> getExplosionRastros(EntityManager &em);
+
     
 
 
@@ -57,7 +59,6 @@ public:
     const std::vector<ExplosionRastro>& getExplosionRastros() const;
 
 private:
-    std::vector<ExplosionRastro> explosionRastros;
     IASystem iaSystem;
 
 };

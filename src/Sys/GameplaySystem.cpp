@@ -103,7 +103,7 @@ void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porc
         PowerUpType::EXP_RANGE_DOWN,
 
         // 4 SPEED_UP
-        PowerUpType::SPEED_UP, PowerUpType::SPEED_UP, PowerUpType::SPEED_UP, PowerUpType::SPEED_UP,
+        //PowerUpType::SPEED_UP, PowerUpType::SPEED_UP, PowerUpType::SPEED_UP, PowerUpType::SPEED_UP,
 
         // 4 SPEED_DOWN
         PowerUpType::SPEED_DOWN, PowerUpType::SPEED_DOWN, PowerUpType::SPEED_DOWN, PowerUpType::SPEED_DOWN,
