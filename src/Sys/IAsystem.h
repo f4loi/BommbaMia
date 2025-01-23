@@ -1,16 +1,27 @@
 #ifndef IASYSTEM_H
 #define IASYSTEM_H
 
-#include "../utils/graph.h"
+#include <random> // Para std::random_device, std::mt19937, std::uniform_int_distribution
+//#include "../utils/graph.h"
 #include "../utils/astar.h"
 #include <vector>
 #include <unordered_map>
 #include "../AlmondGE/EntityManager.h"
 #include "../CMP/Entity.h"
 
+// Heurística simple
+//class SimpleHeuristic : public Heuristics {
+//public:
+//    double estimate(Nodo *current, Nodo *goal) const override
+//    {
+//        return 0;
+//    }
+//};
+
 class IASystem {
 private:
     Grafo grafo;  // Instancia del grafo usado por el sistema de IA
+    //SimpleHeuristic heuristic;
 
 public:
     // Inicialización del sistema
@@ -28,9 +39,45 @@ public:
 
     Grafo& getGrafo() { return grafo; }
 
-    void crearBT(EntityManager&, Entity&);
-    void ejecutarBT(EntityManager& em, Entity& entidad, std::vector<std::vector<int>> mapa, MapSystem& mapsys, BombSystem& bombsys);
+    // void crearBT(EntityManager&, Entity&);
+    // void ejecutarBT(EntityManager& em, Entity& entidad, std::vector<std::vector<int>> mapa, MapSystem& mapsys, BombSystem& bombsys);
+
+    void ejecutarUtility(EntityManager&, Entity&, std::vector<std::vector<int>>, BombSystem&, MapSystem&);
+    void crearUtility(EntityManager&, Entity&);
+
+
+    // Funciones Utility    
+    bool casillaEsSalva(std::vector<std::vector<int>> mapa, EntityManager& em, int miposx, int miposz) const;
+
+    bool calcularDanger(EntityManager&, Entity&, std::vector<std::vector<int>>) const;
+    float calcularBombaCercana(EntityManager& em, Entity& entidad) const;
+    float calcularDistanciaToTarget(EntityManager& em, Entity& entidad) const;
+    bool calcularPosToTarget(EntityManager& em, Entity& entidad) const;
+    bool calcularCanEscapeAfterBomb(EntityManager& em, Entity& entidad, std::vector<std::vector<int>> mapa);
+    float calcularDistanceTraveled(EntityManager& em, Entity& entidad);
+
+    int generarNumeroAleatorio(int min, int max) {
+        // Crear un generador de números aleatorios
+        static std::random_device rd; // Fuente de entropía
+        static std::mt19937 gen(rd()); // Generador Mersenne Twister con semilla aleatoria
+        std::uniform_int_distribution<> distrib(min, max); // Distribución uniforme
+
+        return distrib(gen); // Devuelve un número aleatorio en el rango [min, max]
+    }
+
+    void actualizarCamino(EntityManager &em, Entity &entidad);
+    void update(EntityManager &em);
+
+    bool isOnTileEnemy(float position, float tileSize, float velocity);
+
 
 };
+
+
+
+
+
+
+// VARIABLES
 
 #endif // IASYSTEM_H

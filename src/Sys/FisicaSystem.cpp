@@ -20,6 +20,8 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
     // mover al player
     moverEntityPorTeclado(inputMap, player, em, mapMatrix);
 
+    moverNPC(em);
+
     // Actualizar físicas del NPC
     //Entity &npc = em.getEntityOfType(EntityType::NPC);
     //const auto &fisica = em.fisicas.get(npc.fisica_key);
@@ -707,3 +709,41 @@ void FisicaSystem::saveIaSystem(IASystem &iaSystem)
 {
     this->iaSystem = iaSystem;
 }
+
+bool FisicaSystem::isOnTileEnemy(float position, float tileSize, float velocity) {
+    int tileIndex = static_cast<int>(position / tileSize);
+    float exactTilePosition = tileIndex * tileSize;
+    return std::abs(position - exactTilePosition) <= velocity; // Permitir un margen pequeño
+}
+
+// Actualiza la posición del NPC basándose en las velocidades
+void FisicaSystem::moverNPC(EntityManager &em)
+{
+    // Obtenemos la entidad NPC (ID = 1)
+    Entity &npc = em.getEntityOfType(EntityType::NPC);
+
+    // Accedemos al componente de física de la entidad
+    auto &fisica = em.fisicas.get(npc.fisica_key);
+
+    // Usamos ControlDeAcceleraccion2 para actualizar velocidades
+    // MiVector3 velocity = ControlDeAcceleraccion2(fisica);
+
+    // Actualizamos la posición del NPC
+    fisica.x += fisica.vz;
+    fisica.z += fisica.vx;
+    if(isOnTileEnemy(fisica.x, 2.0f, 0.15f)){
+        fisica.tileX = static_cast<int>(fisica.x / 2);
+    }
+    if(isOnTileEnemy(fisica.z, 2.0f, 0.15f)){
+        fisica.tileZ = static_cast<int>(fisica.z / 2);
+    }
+
+    // std::cout<<"Estoy en la pos "<<fisica.tileX<<", "<<fisica.tileZ<<"\n";
+}
+
+
+
+
+
+
+

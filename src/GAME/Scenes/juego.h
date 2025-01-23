@@ -11,7 +11,7 @@
 #include "../../GAME/Scenes/escena.h"
 #include "../../GAME/Scenes/sceneManager.h"
 #include "../../Sys/MapSystem.h"
-#include "../../Sys/Enemy.h"
+// #include "../../Sys/Enemy.h"
 #include <vector>
 #include <memory> // Para std::unique_ptr
 
@@ -28,7 +28,7 @@ private:
     IASystem iaSystem;
     InputSystem inputSystem;
     MapSystem mapSystem;
-    Enemy enemy;
+    //Enemy enemy;
 
     bool jugando;
     int seleccionActual;

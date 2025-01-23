@@ -13,7 +13,6 @@ Juego::Juego(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine)
       physics(),
       iaSystem(),
       bombSystem(),
-      enemy(),
       gameplay(em),
       inputSystem(),
       seleccionActual(0),
@@ -100,6 +99,8 @@ void Juego::iniciarIA()
 
     auto npc = em.getEntityOfType(EntityType::NPC);
     auto &fisica = em.fisicas.get(npc.fisica_key);
+    fisica.vx = 0.0f;
+    fisica.vz = 0.0f;
 
     // Asignamos el camino a Enemy (sólo una vez)
     // enemy.actualizarCamino(npcPath, em);
@@ -112,7 +113,7 @@ void Juego::iniciarIA()
             auto &iacomponent = em.ia.get(entidad.ia_key);
             if (iacomponent.tieneBT == true)
             {
-                iaSystem.crearBT(em, entidad);
+                iaSystem.crearUtility(em, entidad);
             }
         }
     }
@@ -141,7 +142,7 @@ void Juego::iniciarTodo()
 
 void Juego::reset()
 {
-    bt b;
+    //bt b;
     Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
     soundEngine->stopSound(em, musicaPartida);
 
@@ -158,7 +159,7 @@ void Juego::reset()
     // limpiamos los nodos antes de iniciar la ia
 
     iniciarIA();
-    b.limpiarNpcPath(); // Limpia el vector
+    //b.limpiarNpcPath(); // Limpia el vector
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
 
     minutosDeJuego = 3;
@@ -225,7 +226,7 @@ void Juego::bucleJuegoUpdate()
         //---------------enemy.update(em);
 
         // 5) Ejecuta el árbol de comportamiento (si lo tienes configurado)
-        iaSystem.ejecutarBT(em, npc, mapSystem.getMap(), mapSystem, bombSystem);
+        iaSystem.ejecutarUtility(em, npc, mapSystem.getMap(), bombSystem, mapSystem);
 
         if (enableMoveOrDie)
         {

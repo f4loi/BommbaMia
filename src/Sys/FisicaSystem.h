@@ -56,6 +56,10 @@ public:
 
     void saveIaSystem(IASystem& iaSystem);
 
+    bool isOnTileEnemy(float position, float tileSize, float velocity);
+    void moverNPC(EntityManager& em);
+
+
     const std::vector<ExplosionRastro>& getExplosionRastros() const;
 
 private:
