@@ -181,8 +181,12 @@ void Wait::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e,
     
     if(mode==LEFT){
         std::cout<<"Espero IZQUIERDA\n";
+        auto &iaComponent = em.ia.get(e.ia_key);
+        iaComponent.estadoDebugger = 5;
     } else{
         std::cout<<"Espero DERECHA\n";
+        auto &iaComponent = em.ia.get(e.ia_key);
+        iaComponent.estadoDebugger = 6;
     }
 }
 
@@ -198,6 +202,25 @@ void CrearCaminoHuida::run(std::vector<std::vector<int>> mapa, EntityManager& em
     iaComponent.camino = iaComponent.caminoHuida;
     iaComponent.hasHuidaPath = true;
     iaComponent.totalPathDistance       = iaComponent.camino.size();
+
+
+//DEBUGGER IA
+    iaComponent.estadoDebugger = 1;
+
+    Conexion* lastConnection = iaComponent.caminoHuida.back();
+
+                if (lastConnection) {
+                    // Obtener el nodo "to" de la última conexión
+                    Nodo* toNode = lastConnection->getTo();
+
+                    if (toNode) {
+                        // Obtener las posiciones X e Y del nodo "to"
+                        iaComponent.dondeVoyX = toNode->getPosX(); 
+                        iaComponent.dondeVoyZ = toNode->getPosY(); 
+                    } 
+                }
+                //DEBUGGER IA
+
 }
 
 /*
@@ -213,6 +236,23 @@ void CrearCaminoIda::run(std::vector<std::vector<int>> mapa, EntityManager& em, 
     iaComponent.hasHuidaPath = false;
     iaComponent.totalPathDistance       = iaComponent.camino.size();
     
+
+    //DEBUGGER IA
+    iaComponent.estadoDebugger = 2;
+
+    Conexion* lastConnection = iaComponent.camino.back();
+
+                if (lastConnection) {
+                    // Obtener el nodo "to" de la última conexión
+                    Nodo* toNode = lastConnection->getTo();
+
+                    if (toNode) {
+                        // Obtener las posiciones X e Y del nodo "to"
+                        iaComponent.buscoCaminoX = toNode->getPosX(); 
+                        iaComponent.buscoCaminoZ = toNode->getPosY(); 
+                    } 
+                }
+                //DEBUGGER IA
 }
 
 /*
@@ -223,6 +263,9 @@ void CrearCaminoIda::run(std::vector<std::vector<int>> mapa, EntityManager& em, 
 void MoverNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
     std::cout<<"MOVIENDOME\n";
     iaSystem.actualizarCamino(em, e);
+
+    auto &iaComponent = em.ia.get(e.ia_key);
+    iaComponent.estadoDebugger = 3;
 }
 
 /*
@@ -237,6 +280,7 @@ void ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& em, En
     bombsystem.crearBomba(e, em, mapsystem);
     iaComponent.inPositionToPlaceBomb = false;
 
+    iaComponent.estadoDebugger = 4;
 }
 
 /*

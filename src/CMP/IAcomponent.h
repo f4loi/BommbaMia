@@ -63,7 +63,12 @@ struct iaComponent {
     std::vector<Conexion*>  caminoHuida;
     std::vector<std::vector<int>> casillaVisitada;
 
-
+    //debuggerIA
+    int estadoDebugger{0};
+    float dondeVoyX{0};
+    float dondeVoyZ{0};
+    float buscoCaminoX{0};
+    float buscoCaminoZ{0};
 };
 
 

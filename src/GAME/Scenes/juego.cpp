@@ -186,6 +186,7 @@ void Juego::bucleJuegoUpdate()
 
     Entity &npc = em.getEntityOfType(EntityType::NPC);
     auto &fisica = em.fisicas.get(npc.fisica_key);
+    if (!PausarJuego){
     if (!segundosIniciales && !perdido && !animacion)
     {
         Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
@@ -232,6 +233,7 @@ void Juego::bucleJuegoUpdate()
         {
             gameplay.moveOrDie();
         }
+         }
     }
 
     // 6) Actualizar sistema de audio
@@ -262,7 +264,7 @@ bool Juego::getTiempo()
 
     if (compruebaJuego)
     {
-        if (segundosIniciales == false && perdido == false && animacion == false)
+        if (segundosIniciales == false && perdido == false && animacion == false && PausarJuego == false)
         {
             contadorCuadrosJuego++;
             if (contadorCuadrosJuego >= cuadrosMaximosJuego)
@@ -333,7 +335,7 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
         this->getESM()->SetAnterior(1);
         this->getESM()->cambiarEstado("Menu");
     }
-    if (segundosIniciales == true && animacion == false)
+    if (segundosIniciales == true && animacion == false && PausarJuego == false)
     {
         contadorCuadrosSegundosIniciales++;
         if (contadorCuadrosSegundosIniciales >= cuadrosSegundosIniciales)

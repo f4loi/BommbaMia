@@ -17,6 +17,7 @@
 #include "../../../imgui/src/rlImGui.h"
 
 bool enableMoveOrDie = true;
+bool PausarJuego = false;
 // Colores predeterminados o mas usados
 #define MY_LIGHTGRAY \
     (MiColor) { 200, 200, 200, 255 } // Light Gray
@@ -1088,6 +1089,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
             ImGui::Checkbox("Mostrar Entidades", &show_entities_window);
             ImGui::Checkbox("Mostrar Mapa", &show_map_window);
             ImGui::Checkbox("Activar MoveOrDie", &enableMoveOrDie);
+            ImGui::Checkbox("Pausar juego", &PausarJuego);
         }
         ImGui::End();
 
@@ -1332,10 +1334,109 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
                         }
                     }
                     // Desplegable IAComponent
-                    if (ImGui::CollapsingHeader("IAComponent"))
+                     // Desplegable IAComponent
+                   if (ImGui::CollapsingHeader("IAComponent"))
                     {
-                        // Aquí puedes agregar cualquier funcionalidad que desees para este componente.
-                        ImGui::Text("Opciones de IAComponent:");
+                        auto &iacomponent = em.ia.get(entities[current_entity_index].ia_key);
+                        // Mostrar si tiene BT usando ImGui
+                        ImGui::Text("Tiene BT: %s", iacomponent.tieneBT ? "true" : "false");
+                        if (iacomponent.tieneBT == true)
+                        {
+                            ImGui::Text("Árbol de Decisión:");
+
+                            // Obtener lista de dibujo para la ventana actual
+                            ImDrawList *drawList = ImGui::GetWindowDrawList();
+                            ImVec2 windowPos = ImGui::GetWindowPos();
+                            ImVec2 cursorPos = ImGui::GetCursorScreenPos();
+
+                            // Coordenadas base (ajusta según el espacio que desees)
+                            ImVec2 root = ImVec2(cursorPos.x + 170, cursorPos.y + 50); // Nodo raíz
+                            ImVec2 leftChild = ImVec2(root.x - 100, root.y + 100);     // Hijo izquierdo
+                            ImVec2 rightChild = ImVec2(root.x + 50, root.y + 100);    // Hijo derecho
+
+                            // Subnodos del hijo izquierdo
+                            ImVec2 leftSub1 = ImVec2(leftChild.x - 50, leftChild.y + 100);
+                            ImVec2 leftSub2 = ImVec2(leftChild.x, leftChild.y + 100);
+                            ImVec2 leftSub3 = ImVec2(leftChild.x + 50, leftChild.y + 100);
+
+                            // Subnodos del hijo derecho
+                            ImVec2 rightSub1 = ImVec2(rightChild.x - 50, rightChild.y + 100);
+                            ImVec2 rightSub2 = ImVec2(rightChild.x, rightChild.y + 100);
+                            ImVec2 rightSub3 = ImVec2(rightChild.x + 50, rightChild.y + 100);
+
+                            // Función para dibujar nodos
+                            auto DrawNode = [&](ImVec2 position, const char *label, const char *tooltipText, bool isActive) {
+                                float radius = 20.0f;
+
+                                // Cambiar el color del nodo según si está activo
+                                ImU32 color = isActive ? IM_COL32(0, 255, 0, 255) : IM_COL32(255, 200, 0, 255); // Verde si activo, amarillo si no
+                                drawList->AddCircleFilled(position, radius, color);
+                                drawList->AddText(ImVec2(position.x - 10, position.y - 10), IM_COL32(0, 0, 0, 255), label);
+
+                                // Detectar si el ratón está encima
+                                ImVec2 mousePos = ImGui::GetMousePos();
+                                float dist = sqrtf((mousePos.x - position.x) * (mousePos.x - position.x) +
+                                                (mousePos.y - position.y) * (mousePos.y - position.y));
+
+                                if (dist <= radius)
+                                {
+                                    ImGui::BeginTooltip();
+                                    ImGui::TextColored(ImVec4(1.0f, 1.0f, 0.0f, 1.0f), "%s", tooltipText); // Texto en amarillo
+                                    ImGui::EndTooltip();
+                                }
+                            };
+
+                            // Función para dibujar líneas entre nodos
+                            auto DrawConnection = [&](ImVec2 from, ImVec2 to) {
+                                drawList->AddLine(from, to, IM_COL32(255, 255, 0, 255), 2.0f); // Línea amarilla
+                            };
+
+                            // Dibujar conexiones principales
+                            DrawConnection(root, leftChild);  // Conexión al hijo izquierdo
+                            DrawConnection(root, rightChild); // Conexión al hijo derecho
+
+                            // Dibujar conexiones de subnodos (hijo izquierdo)
+                            DrawConnection(leftChild, leftSub1);
+                            DrawConnection(leftChild, leftSub2);
+                            DrawConnection(leftChild, leftSub3);
+
+                            // Dibujar conexiones de subnodos (hijo derecho)
+                            DrawConnection(rightChild, rightSub1);
+                            DrawConnection(rightChild, rightSub2);
+                            DrawConnection(rightChild, rightSub3);
+
+                            // Dibujar nodos principales
+                            DrawNode(root, "->", "Estoy a salvo", iacomponent.estadoDebugger == 0);
+                            DrawNode(leftChild, "SI", "Respuesta: Sí", false);
+                            DrawNode(rightChild, "NO", "Respuesta: No", false);
+
+                            // Dibujar subnodos (hijo izquierdo)
+                            DrawNode(leftSub1, "H", "Generar un camino de huida", iacomponent.estadoDebugger == 1);
+                            DrawNode(leftSub2, "I", "Generar un camino de ida", iacomponent.estadoDebugger == 2);
+                            DrawNode(leftSub3, "W", "Esperar para decidir", iacomponent.estadoDebugger == 5);
+
+                            // Dibujar subnodos (hijo derecho)
+                            DrawNode(rightSub1, "NPC", "Mover al NPC a una nueva posición", iacomponent.estadoDebugger == 3);
+                            DrawNode(rightSub2, "B", "Poner una bomba en la posición actual", iacomponent.estadoDebugger == 4);
+                            DrawNode(rightSub3, "W", "Esperar y no realizar ninguna acción", iacomponent.estadoDebugger == 6);
+
+                            // Espaciado para evitar superposición con otros elementos
+                            ImGui::Dummy(ImVec2(0, 300)); // Ajusta este valor según el tamaño del árbol
+
+                            ImGui::Separator(); // Línea divisoria para mayor claridad
+                            ImGui::Text("Donde me pongo a cubierto");
+                            ImGui::BulletText("PosX: %.2f, PosZ: %.2f", iacomponent.dondeVoyX, iacomponent.dondeVoyZ);
+                            ImGui::Text("Busco camino hasta");
+                            ImGui::BulletText("PosX: %.2f, PosZ: %.2f", iacomponent.buscoCaminoX, iacomponent.buscoCaminoZ);
+
+                            EmpezarModo3D();
+                            DibujarCubo({iacomponent.dondeVoyZ *2, 0.0f, iacomponent.dondeVoyX *2}, size, size/2, size, MY_VIOLET);
+                            DibujarAlambresCubo({iacomponent.dondeVoyZ *2, 0.0f, iacomponent.dondeVoyX *2}, size, size/2, size, MY_BLACK);
+
+                            DibujarCubo({iacomponent.buscoCaminoZ *2, 0.0f, iacomponent.buscoCaminoX *2}, size, size*2, size, MY_LIME);
+                            DibujarAlambresCubo({iacomponent.buscoCaminoZ *2, 0.0f, iacomponent.buscoCaminoX *2}, size, size*2, size, MY_BLACK);
+                            AcabarModo3D();
+                        }
                     }
                     // Desplegable Añadir PowerUps
                     if (ImGui::CollapsingHeader("Añadir PowerUps"))

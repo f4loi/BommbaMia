@@ -13,6 +13,7 @@
 #include <GLFW/glfw3.h> // Will drag system OpenGL headers
 
 extern bool enableMoveOrDie;
+extern bool PausarJuego;
 
 /*
     Clase: ElMotorRaylib
