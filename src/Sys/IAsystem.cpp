@@ -6,8 +6,7 @@
 constexpr int K_rondas = 5;
 
 // Inicializa el grafo con nodos y conexiones
-void IASystem::init(const std::vector<std::vector<int>> mapSystem)
-{
+void IASystem::init(const std::vector<std::vector<int>> mapSystem) {
     //limpio los nodos siempre antes de inicializar, para que no haya nada en el reser etc...
     grafo.limpiarNodos(); // Limpia el grafo, incluso si ya está vacío
     grafo.inicializar(mapSystem); // Llama al método `inicializar` del grafo para crear nodos y conexiones
@@ -15,16 +14,14 @@ void IASystem::init(const std::vector<std::vector<int>> mapSystem)
 }
 
 // Agrega un nodo al grafo
-Nodo *IASystem::agregarNodo(int x, int y)
-{
+Nodo *IASystem::agregarNodo(int x, int y) {
     auto nodo = grafo.crearNodo(grafo.getLastNodoId() + 1, x, y);
     grafo.instalarNodo(x,y);
     return nodo;
 }
 
 // Agrega una conexión entre dos nodos en el grafo
-void IASystem::agregarConexion(int idDesde, int idHacia, double coste)
-{
+void IASystem::agregarConexion(int idDesde, int idHacia, double coste) {
     Nodo *nodoDesde = grafo.getNodoById(idDesde);
     Nodo *nodoHacia = grafo.getNodoById(idHacia);
 
@@ -37,8 +34,7 @@ void IASystem::agregarConexion(int idDesde, int idHacia, double coste)
 }
 
 // Encuentra un camino utilizando el algoritmo A*
-std::vector<Conexion *> IASystem::encontrarCamino(int posX1, int posY1, int posX2, int posY2, const Heuristics &heuristica)
-{
+std::vector<Conexion *> IASystem::encontrarCamino(int posX1, int posY1, int posX2, int posY2, const Heuristics &heuristica) {
     Nodo *inicio = grafo.getNodoByPos(posX1, posY1);
     Nodo *objetivo = grafo.getNodoByPos(posX2, posY2);
 
@@ -52,41 +48,9 @@ std::vector<Conexion *> IASystem::encontrarCamino(int posX1, int posY1, int posX
 }
 
 // Obtiene un nodo por su ID
-Nodo *IASystem::obtenerNodoPorId(int id) const
-{
+Nodo *IASystem::obtenerNodoPorId(int id) const {
     return grafo.getNodoById(id);
 }
-
-// void IASystem::crearBT(EntityManager& em, Entity& entidad) {
-// 
-//     auto &iaComponent = em.ia.get(entidad.ia_key);
-// 
-//     iaComponent.root        = std::make_shared<Sequence>();
-//     iaComponent.selector    = std::make_shared<Selector>();
-//     iaComponent.sequence    = std::make_shared<Sequence>();
-//     iaComponent.condition   = std::make_shared<Condition>(ConditionType::EstoyASalvo);
-//     iaComponent.act1        = std::make_shared<Act>(ActionType::PonerseACubierto);
-//     iaComponent.act2        = std::make_shared<Act>(ActionType::IrAlDestino);
-//     iaComponent.act3        = std::make_shared<Act>(ActionType::PonerBomba);
-//     iaComponent.act4        = std::make_shared<Act>(ActionType::CrearCamino);
-// 
-//     // Construir el árbol
-//     iaComponent.root->children.push_back(iaComponent.selector);
-//     iaComponent.root->children.push_back(iaComponent.sequence);
-// 
-//     iaComponent.selector->children.push_back(iaComponent.condition);
-//     iaComponent.selector->children.push_back(iaComponent.act1);
-// 
-//     iaComponent.sequence->children.push_back(iaComponent.act4);
-//     iaComponent.sequence->children.push_back(iaComponent.act2);
-//     iaComponent.sequence->children.push_back(iaComponent.act3);
-// }
-// 
-// void IASystem::ejecutarBT(EntityManager& em, Entity& entidad, std::vector<std::vector<int>> mapa, MapSystem& mapsys, BombSystem& bombsys) {
-//     auto &iaComponent = em.ia.get(entidad.ia_key);
-//     iaComponent.root->run(mapa, em, entidad, *this, mapsys, bombsys);
-// }
-
 /*
     Inicializa los componenetes de la IA respectivos a los nodos del Utility Behavior
     INPUTS -> EntityManager y la entidad
@@ -127,11 +91,8 @@ void IASystem::ejecutarUtility(EntityManager& em, Entity& entidad, std::vector<s
     iaComponent.dangerLevel             = calcularDanger(em, entidad, mapa);  // Nivel de peligro actual (0.0 a 1.0)
     iaComponent.distanceToBomb          = calcularBombaCercana(em, entidad);  // Distancia a la bomba más cercana
     iaComponent.distanceToTarget        = calcularDistanciaToTarget(em, entidad);  // Distancia al objetivo
-    //iaComponent.distanceToNextNode      = 15.0f;  // Distancia al siguiente nodo del camino
     iaComponent.distanceTraveled        = calcularDistanceTraveled(em, entidad);
-    // iaComponent.totalPathDistance       = iaComponent.camino.size();
     iaComponent.hasPath                 = !iaComponent.camino.empty();                      // Indica si ya hay un camino calculado                 (TRUE = 1 | FALSE = 0)
-    //iaComponent.inPositionToPlaceBomb   = calcularPosToTarget(em, entidad);                 // Si el NPC está en posición para poner bomba      (TRUE = 1 | FALSE = 0)
     iaComponent.canEscapeAfterBomb      = calcularCanEscapeAfterBomb(em, entidad, mapa);    // Si puede escapar después de poner una bomba                                (TRUE = 1 | FALSE = 0)
 
     // Ejecutar el UB
@@ -148,93 +109,10 @@ void IASystem::ejecutarUtility(EntityManager& em, Entity& entidad, std::vector<s
     OUTPUT -> True si esta a salvo false si esta en peligro
 */
 bool IASystem::calcularDanger(EntityManager& em, Entity& entidad, std::vector<std::vector<int>> mapa) const{
-
     auto &fisicaComponent = em.fisicas.get(entidad.fisica_key);
     int miposx = fisicaComponent.tileX;
     int miposz = fisicaComponent.tileZ;
     bool esSalva = casillaEsSalva(mapa, em, miposx, miposz);
-    // Si la casilla no es ni 0, ni 9 (vacias) ni tampoco esta entre 10 y 17 (powerup) no es una casilla valida a la que ir
-    // MENCIONAR MANUEL LOGICA DE MATRIZ
-    // if((mapa[miposz][miposx] != 0 && mapa[miposz][miposx] != 9) && !(mapa[miposz][miposx] > 9 && mapa[miposz][miposx] < 18)){
-    //     return true;
-    // }
-
-    // bool esSalva = false;
-    // int nComprobaciones = 3;
-
-    // // Por cada entidad
-    // for(Entity entidad : em.getEntities()) {
-    //     // De tipo bomba
-    //     if(entidad.type == EntityType::BOMBA) {
-    //         auto &bombapos = em.fisicas.get(entidad.fisica_key);
-
-            // // Si esta en la misma file y en el otro eje esta a menos de 3
-            // if((bombapos.tileX == miposx) && (abs(bombapos.tileZ - miposz) <= nComprobaciones)) {
-            //     // En principio no esta a salvo pero
-            //     esSalva = true;
-
-            //     // Revisa que la casilla tenga bloques adyacentes nComprobaciones rango
-            //     for(int i=1; i<nComprobaciones; i++) {
-
-            //         // Comprueba que no se salga del mapa si se intenta comprobar una esquina
-            //         if(miposz+i < mapa.size() && miposz-i >= 0 && miposx < mapa[0].size() && miposx >= 0) {
-
-            //             // Si es bomba arriba o abajo
-            //             if(mapa[miposz+i][miposx] == 7) {
-            //                 break;
-            //             }
-            //             if(mapa[miposz-i][miposx] == 7) {
-            //                 break;
-            //             }
-
-            //             // Si es bloque arriba o abajo (hace falta meter los bloques no destruibles tambien, no?)
-            //             if(bombapos.tileZ > miposz && mapa[miposz+i][miposx] == 1) {
-            //                 esSalva= false;
-            //                 break;
-            //             }
-            //             if(bombapos.tileZ < miposz && mapa[miposz-i][miposx] == 1) {
-            //                 esSalva= false;
-            //                 break;
-            //             }
-            //         }
-            //     }
-            // }
-            // // Si esta en la misma columna repite el proceso de arriba
-            // if(bombapos.tileZ == miposz && abs(bombapos.tileX - miposx) <= nComprobaciones) {
-            //     esSalva = true;
-            //     for(int i=1; i<nComprobaciones; i++) {
-            //         if(mapa[miposz][miposx+i] == 7) {
-            //             break;
-            //         }
-            //         if(mapa[miposz][miposx-i] == 7) {
-            //             break;
-            //         }
-            //         if(bombapos.tileX > miposx && mapa[miposz][miposx+i] == 1) {
-            //             esSalva = false;
-            //             break;
-            //         }
-            //         if(bombapos.tileX < miposx && mapa[miposz][miposx-i] == 1) {
-            //             esSalva = false;
-            //             break;
-            //         }
-            //     }
-            // }
-
-    
-
-
-
-
-    //     }
-    // }
-    // if(!esSalva){
-    //     std::cout<<"Estoy en peligro\n";
-    // }else{
-    //     std::cout<<"Estoy a salvo\n";
-    // }
-    
-
-//     // True si esta a salvo, false si esta en peligro
     return !esSalva;
 }
 
@@ -285,10 +163,7 @@ float IASystem::calcularDistanciaToTarget(EntityManager& em, Entity& entidad) co
 */
 bool IASystem::calcularPosToTarget(EntityManager& em, Entity& entidad) const{
     auto &iaComponent = em.ia.get(entidad.ia_key);
-    // if(iaComponent.camino.empty()) return false;
-    // auto &fisicaComponent = em.fisicas.get(entidad.fisica_key);
     bool ret = false;
-    // if(iaComponent.camino.back()->getTo()->getPosX() == fisicaComponent.tileX && iaComponent.camino.back()->getTo()->getPosY() == fisicaComponent.tileZ) {
     if(iaComponent.distanceToTarget <= 0) {
         ret = true;
     }
@@ -368,7 +243,6 @@ bool IASystem::casillaEsSalva(std::vector<std::vector<int>> mapa, EntityManager&
             }
         }
     }
-
     // True si esta a salvo, false si esta en peligro
     return esSalva;
 }
@@ -398,15 +272,11 @@ bool IASystem::calcularCanEscapeAfterBomb(EntityManager& em, Entity& entidad, st
                                 if(caminoAux.size() > 0){
                                     caminosPosibles.push_back(caminoAux);
                                 }
-                                // caminosPosibles.push_back(encontrarCamino(miposz,miposx, i,j, heuristic));
-
                             } else if ( j!= miposx && casillaEsSalva(mapa, em, j,i)) {
                                 caminoAux = encontrarCamino(miposz,miposx, i,j, heuristic);
                                 if(caminoAux.size() > 0){
                                     caminosPosibles.push_back(caminoAux);
                                 }
-                                // caminosPosibles.push_back(encontrarCamino(miposz,miposx, i,j, heuristic));
-
                             }
                         }else if(j==miposx-w || j==miposx+w){           //Si estoy en la columna de izq o dcha compruebo
                             if(w > 3 && casillaEsSalva(mapa, em, j,i)) {
@@ -414,15 +284,11 @@ bool IASystem::calcularCanEscapeAfterBomb(EntityManager& em, Entity& entidad, st
                                 if(caminoAux.size() > 0){
                                     caminosPosibles.push_back(caminoAux);
                                 }
-                                // caminosPosibles.push_back(encontrarCamino(miposz,miposx, i,j, heuristic));   
-
                             } else if ( i!=miposz && casillaEsSalva(mapa, em, j,i)) {
                                 caminoAux = encontrarCamino(miposz,miposx, i,j, heuristic);
                                 if(caminoAux.size() > 0){
                                     caminosPosibles.push_back(caminoAux);
                                 }
-                                // caminosPosibles.push_back(encontrarCamino(miposz,miposx, i,j, heuristic));   
-    
                             }
                         }
                     }                    

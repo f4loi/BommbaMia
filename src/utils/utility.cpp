@@ -29,11 +29,12 @@
     ==============================================================
 */
 
-int mirarCasillaRodeada(int estoyx, int estoyz, std::vector<std::vector<int>> mapa){
+int mirarCasillaRodeada(int estoyx, int estoyz, std::vector<std::vector<int>> mapa, int ronda){
     int cantidadDeBloques = 0;
     for(int i=1; i<=3; i++){
         if(estoyx+i < mapa.size() && estoyx-i >= 0){
-            if(mapa[estoyx+i][estoyz] == 2 || (mapa[estoyx+i][estoyz] > 109 && mapa[estoyx+i][estoyz] <118)){
+            if(mapa[estoyx+i][estoyz] == 2 || (mapa[estoyx+i][estoyz] > 109 && mapa[estoyx+i][estoyz] <118) ||
+               mapa[estoyx-i][estoyz] == 2 || (mapa[estoyx-i][estoyz] > 109 && mapa[estoyx-i][estoyz] <118)){
                 if(i == 1){
                     cantidadDeBloques += 3;
                 }
@@ -44,21 +45,14 @@ int mirarCasillaRodeada(int estoyx, int estoyz, std::vector<std::vector<int>> ma
                     cantidadDeBloques +=1;
                 }
             } 
-            if(mapa[estoyx-i][estoyz] == 2 || (mapa[estoyx-i][estoyz] > 109 && mapa[estoyx-i][estoyz] <118)){
-                if(i == 1){
-                    cantidadDeBloques += 3;
-                }
-                if(i == 2){
-                    cantidadDeBloques += 2;
-                }
-                if(i == 3){
-                    cantidadDeBloques +=1;
-                }
+            if(mapa[estoyx+i][estoyz] == 1 || mapa[estoyx-i][estoyz] == 1){
+                cantidadDeBloques--;
             }
         }
         if(estoyz+i < mapa[0].size() && estoyz-i >= 0){
             
-            if(mapa[estoyx][estoyz+i] == 2 || (mapa[estoyx][estoyz+i] > 109 && mapa[estoyx][estoyz+i] <118)){
+            if(mapa[estoyx][estoyz+i] == 2 || (mapa[estoyx][estoyz+i] > 109 && mapa[estoyx][estoyz+i] <118) ||
+               mapa[estoyx][estoyz-i] == 2 || (mapa[estoyx][estoyz-i] > 109 && mapa[estoyx][estoyz-i] <118)){
                 if(i == 1){
                     cantidadDeBloques += 3;
                 }
@@ -69,20 +63,12 @@ int mirarCasillaRodeada(int estoyx, int estoyz, std::vector<std::vector<int>> ma
                     cantidadDeBloques +=1;
                 }
             }
-            if(mapa[estoyx][estoyz-i] == 2 || (mapa[estoyx][estoyz-i] > 109 && mapa[estoyx][estoyz-i] <118)){
-                if(i == 1){
-                    cantidadDeBloques += 3;
-                }
-                if(i == 2){
-                    cantidadDeBloques += 2;
-                }
-                if(i == 3){
-                    cantidadDeBloques +=1;
-                }
+            if(mapa[estoyx][estoyz+i] == 1 || mapa[estoyx][estoyz-i] == 1){
+                cantidadDeBloques--;
             } 
         }
     }
-    return cantidadDeBloques;
+    return cantidadDeBloques + ronda;
 }
 
 
@@ -98,10 +84,14 @@ std::vector<Conexion*> buscarCaminoObjetivo(std::vector<std::vector<int>> mapa, 
     std::vector<std::vector<Conexion*>> caminosPosibles;
     std::vector<Conexion*> camino;
 
+
+    std::vector<std::vector<int>> posicionesPosibles;
+    std::vector<int> puntosRonda;
+
     float rx = 0;
     float rz = 0;
     bool r = false;
-    int rondo = 7;
+    int rondo = mapa.size();
 
     for(int w=rondo;w>0;w--){
         for(int i=estoyz-w;i<=estoyz+w;i++){
@@ -109,59 +99,52 @@ std::vector<Conexion*> buscarCaminoObjetivo(std::vector<std::vector<int>> mapa, 
                 if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0 ){
                     if(i==estoyz-w || i==estoyz+w){
                         if(iasystem.casillaEsSalva(mapa, em, j,i)){
-                           rx = i;
-                           rz = j;
+                            posicionesPosibles.push_back({i,j});
+                            puntosRonda.push_back(w);
+                        }
+                    }else if(j==estoyx-w || j==estoyx+w){
+                        if(iasystem.casillaEsSalva(mapa, em, j,i)){
+                            posicionesPosibles.push_back({i,j});
+                            puntosRonda.push_back(w);
+                        }
+                    }
+                }
+            }
+        }
+        // if(r == true){ break; }
+    }
+    std::vector<int> puntuacionesDeCasillas;
+    //SIGUIENTE PASO
+    for(int i=0; i<posicionesPosibles.size(); i++){
+        puntuacionesDeCasillas.push_back(mirarCasillaRodeada(posicionesPosibles[i][0], posicionesPosibles[i][1], mapa, puntosRonda[i]));        
+    }
+    
+    int n = puntuacionesDeCasillas.size();
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (puntuacionesDeCasillas[j] > puntuacionesDeCasillas[j + 1]) {
+                // Intercambia puntuacionesDeCasillas[j] y puntuacionesDeCasillas[j+1]
+                int temp = puntuacionesDeCasillas[j];
+                puntuacionesDeCasillas[j] = puntuacionesDeCasillas[j + 1];
+                puntuacionesDeCasillas[j + 1] = temp;
 
-                           camino = iasystem.encontrarCamino(estoyz, estoyx, rx, rz, heuristic);
-                           //SI ASTAR FUNCIONA
-                           if(!camino.empty()){
-                               r = true;
-                               casillasDisponibles.push_back({static_cast<int>(rx), static_cast<int>(rz)});
-                               caminosPosibles.push_back(camino);
-                           }
-                                
-                           //break;
-                       }
-                   }else if(j==estoyx-w || j==estoyx+w){
-                       if(iasystem.casillaEsSalva(mapa, em, j,i)){
-                           rx = i;
-                           rz = j;
+                std::vector<int> temp2 = posicionesPosibles[j];
+                posicionesPosibles[j] = posicionesPosibles[j + 1];
+                posicionesPosibles[j + 1] = temp2;
+            }
+        }
+    }
+    std::vector<Conexion*> elVeldaeroCamino;
+    std::vector<Conexion*> elFarzoCamino;
 
-                           camino = iasystem.encontrarCamino(estoyz, estoyx, rx, rz, heuristic);
-                           //SI ASTAR FUNCIONA
-                           if(!camino.empty()){
-                               r = true;
-                               casillasDisponibles.push_back({static_cast<int>(rx), static_cast<int>(rz)});
-                               caminosPosibles.push_back(camino);
-                           }
-
-                           //break;
-                       }
-                   }
-               }
-           }
-       }
-       if(r == true){ break; }
-   }
-   std::vector<int> puntuacionesDeCasillas;
-   //SIGUIENTE PASO
-   for(int i=0; i<casillasDisponibles.size(); i++){
-       puntuacionesDeCasillas.push_back(mirarCasillaRodeada(casillasDisponibles[i][0], casillasDisponibles[i][1], mapa));        
-   }
-   int cualAux = 0;
-   int masPuntuacion = 0;
-   //HACER -> SI ES UNA SOLA CASILLA HACER UN BRAKE PAHORRAR
-   for(int i=0; i<puntuacionesDeCasillas.size(); i++){
-       if(puntuacionesDeCasillas[i] > masPuntuacion){
-           cualAux = i;
-           masPuntuacion = puntuacionesDeCasillas[i];
-       }
-   }
-   // if(casillasDisponibles[cualAux][0] == estoyz && casillasDisponibles[cualAux][1] == estoyx){
-   //     camino.clear();
-   //     return camino;
-   // }
-   return caminosPosibles[cualAux];
+    for(int i=puntuacionesDeCasillas.size()-1; i>=0; i--){
+        elFarzoCamino = iasystem.encontrarCamino(estoyz, estoyx, posicionesPosibles[i][0], posicionesPosibles[i][1], heuristic);
+        if(!elFarzoCamino.empty()){
+            elVeldaeroCamino = elFarzoCamino;
+            break;
+        }
+    }
+    return elVeldaeroCamino;
 }
 
 
@@ -231,7 +214,6 @@ void CrearCaminoHuida::run(std::vector<std::vector<int>> mapa, EntityManager& em
 void CrearCaminoIda::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
     std::cout<<"Creo camino IDA\n";
     auto &iaComponent = em.ia.get(e.ia_key);
-    // iaComponent.totalPathDistance = iaComponent.camino.size();
     iaComponent.camino = buscarCaminoObjetivo(mapa, em, e, iaSystem);
     iaComponent.hasHuidaPath = false;
     iaComponent.totalPathDistance       = iaComponent.camino.size();
@@ -242,17 +224,17 @@ void CrearCaminoIda::run(std::vector<std::vector<int>> mapa, EntityManager& em, 
 
     Conexion* lastConnection = iaComponent.camino.back();
 
-                if (lastConnection) {
-                    // Obtener el nodo "to" de la última conexión
-                    Nodo* toNode = lastConnection->getTo();
+    if (lastConnection) {
+        // Obtener el nodo "to" de la última conexión
+        Nodo* toNode = lastConnection->getTo();
 
-                    if (toNode) {
-                        // Obtener las posiciones X e Y del nodo "to"
-                        iaComponent.buscoCaminoX = toNode->getPosX(); 
-                        iaComponent.buscoCaminoZ = toNode->getPosY(); 
-                    } 
-                }
-                //DEBUGGER IA
+        if (toNode) {
+            // Obtener las posiciones X e Y del nodo "to"
+            iaComponent.buscoCaminoX = toNode->getPosX(); 
+            iaComponent.buscoCaminoZ = toNode->getPosY(); 
+        } 
+    }
+    //DEBUGGER IA
 }
 
 /*
@@ -318,17 +300,10 @@ float Wait::calculateUtility() const{
 }
 
 float MoverNPC::calculateUtility() const{
-    // return hasPath*(1/distanceToNextNode); // 0.06
-        // if(totalPathDistance == 0){
-        //     return 0;
-        // }
     return hasPath*(1-inPositionToPlaceBomb);
 }
 
 float ColocarBomba::calculateUtility() const{
-    if(inPositionToPlaceBomb && canEscapeAfterBomb){
-        std::cout<<"Puedo ";
-    }
    return inPositionToPlaceBomb*canEscapeAfterBomb; 
 }
 
