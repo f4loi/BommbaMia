@@ -53,7 +53,7 @@ private:
     const float& distanceToBomb;
     const bool& hasPath;
     const bool& hasHuidaPath;
-
+   
 public:
     // Constructor por defecto
     CrearCaminoHuida(const float& dangerLevel, const float& distanceToBomb, const bool& hasPath, const bool& hasHuidaPath)

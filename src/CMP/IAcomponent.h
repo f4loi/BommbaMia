@@ -69,6 +69,8 @@ struct iaComponent {
     float dondeVoyZ{0};
     float buscoCaminoX{0};
     float buscoCaminoZ{0};
+   
+    float waitsUsados{0}; 
 };
 
 

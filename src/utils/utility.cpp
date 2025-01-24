@@ -190,6 +190,7 @@ void CrearCaminoHuida::run(std::vector<std::vector<int>> mapa, EntityManager& em
 //DEBUGGER IA
     iaComponent.estadoDebugger = 1;
 
+if (!iaComponent.caminoHuida.empty()) {
     Conexion* lastConnection = iaComponent.caminoHuida.back();
 
                 if (lastConnection) {
@@ -203,6 +204,7 @@ void CrearCaminoHuida::run(std::vector<std::vector<int>> mapa, EntityManager& em
                     } 
                 }
                 //DEBUGGER IA
+}
 
 }
 
@@ -222,7 +224,8 @@ void CrearCaminoIda::run(std::vector<std::vector<int>> mapa, EntityManager& em, 
     //DEBUGGER IA
     iaComponent.estadoDebugger = 2;
 
-    Conexion* lastConnection = iaComponent.camino.back();
+if (!iaComponent.camino.empty()) {
+    Conexion* lastConnection = iaComponent.camino.back(); // arreglar---------------------------------
 
     if (lastConnection) {
         // Obtener el nodo "to" de la última conexión
@@ -234,6 +237,7 @@ void CrearCaminoIda::run(std::vector<std::vector<int>> mapa, EntityManager& em, 
             iaComponent.buscoCaminoZ = toNode->getPosY(); 
         } 
     }
+}
     //DEBUGGER IA
 }
 
@@ -303,7 +307,7 @@ float MoverNPC::calculateUtility() const{
     return hasPath*(1-inPositionToPlaceBomb);
 }
 
-float ColocarBomba::calculateUtility() const{
+float ColocarBomba::calculateUtility() const{ 
    return inPositionToPlaceBomb*canEscapeAfterBomb; 
 }
 

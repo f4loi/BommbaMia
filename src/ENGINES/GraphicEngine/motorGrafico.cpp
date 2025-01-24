@@ -1365,7 +1365,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
                             ImVec2 rightSub3 = ImVec2(rightChild.x + 50, rightChild.y + 100);
 
                             // Función para dibujar nodos
-                            auto DrawNode = [&](ImVec2 position, const char *label, const char *tooltipText, bool isActive) {
+                            auto DrawNode = [&](ImVec2 position, const char *label, const char *tooltipText, bool isActive, float additionalInfo) {
                                 float radius = 20.0f;
 
                                 // Cambiar el color del nodo según si está activo
@@ -1382,6 +1382,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
                                 {
                                     ImGui::BeginTooltip();
                                     ImGui::TextColored(ImVec4(1.0f, 1.0f, 0.0f, 1.0f), "%s", tooltipText); // Texto en amarillo
+                                    ImGui::Text("Calculo: %.2f", additionalInfo);
                                     ImGui::EndTooltip();
                                 }
                             };
@@ -1406,19 +1407,19 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
                             DrawConnection(rightChild, rightSub3);
 
                             // Dibujar nodos principales
-                            DrawNode(root, "->", "Estoy a salvo", iacomponent.estadoDebugger == 0);
-                            DrawNode(leftChild, "SI", "Respuesta: Sí", false);
-                            DrawNode(rightChild, "NO", "Respuesta: No", false);
+                            DrawNode(root, "->", "Estoy a salvo", iacomponent.estadoDebugger == 0,iacomponent.waitsUsados);
+                            DrawNode(leftChild, "SI", "Respuesta: Sí", false,iacomponent.waitsUsados);
+                            DrawNode(rightChild, "NO", "Respuesta: No", false,iacomponent.waitsUsados);
 
                             // Dibujar subnodos (hijo izquierdo)
-                            DrawNode(leftSub1, "H", "Generar un camino de huida", iacomponent.estadoDebugger == 1);
-                            DrawNode(leftSub2, "I", "Generar un camino de ida", iacomponent.estadoDebugger == 2);
-                            DrawNode(leftSub3, "W", "Esperar para decidir", iacomponent.estadoDebugger == 5);
+                            DrawNode(leftSub1, "H", "Generar un camino de huida", iacomponent.estadoDebugger == 1,iacomponent.dangerLevel*(1-iacomponent.hasHuidaPath));
+                            DrawNode(leftSub2, "I", "Generar un camino de ida", iacomponent.estadoDebugger == 2,(1-iacomponent.dangerLevel)*(1-iacomponent.hasPath));
+                            DrawNode(leftSub3, "W", "Esperar para decidir", iacomponent.estadoDebugger == 5,iacomponent.waitsUsados);
 
                             // Dibujar subnodos (hijo derecho)
-                            DrawNode(rightSub1, "NPC", "Mover al NPC a una nueva posición", iacomponent.estadoDebugger == 3);
-                            DrawNode(rightSub2, "B", "Poner una bomba en la posición actual", iacomponent.estadoDebugger == 4);
-                            DrawNode(rightSub3, "W", "Esperar y no realizar ninguna acción", iacomponent.estadoDebugger == 6);
+                            DrawNode(rightSub1, "NPC", "Mover al NPC a una nueva posición", iacomponent.estadoDebugger == 3, iacomponent.hasPath*(1-iacomponent.inPositionToPlaceBomb));
+                            DrawNode(rightSub2, "B", "Poner una bomba en la posición actual", iacomponent.estadoDebugger == 4, iacomponent.inPositionToPlaceBomb*iacomponent.canEscapeAfterBomb);
+                            DrawNode(rightSub3, "W", "Esperar y no realizar ninguna acción", iacomponent.estadoDebugger == 6, iacomponent.waitsUsados);
 
                             // Espaciado para evitar superposición con otros elementos
                             ImGui::Dummy(ImVec2(0, 300)); // Ajusta este valor según el tamaño del árbol
@@ -1428,6 +1429,14 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
                             ImGui::BulletText("PosX: %.2f, PosZ: %.2f", iacomponent.dondeVoyX, iacomponent.dondeVoyZ);
                             ImGui::Text("Busco camino hasta");
                             ImGui::BulletText("PosX: %.2f, PosZ: %.2f", iacomponent.buscoCaminoX, iacomponent.buscoCaminoZ);
+                            ImGui::Text("Nivel de peligro actual");
+                            ImGui::BulletText("Peligro: %.2f", iacomponent.dangerLevel);
+                            ImGui::Text("Distancia hasta la bomba");
+                            ImGui::BulletText("Distancia: %.2f", iacomponent.distanceToBomb);
+                            ImGui::Text("Distancia al objetivo");
+                            ImGui::BulletText("Distancia: %.2f", iacomponent.distanceToTarget);
+                            ImGui::Text("Distancia caminada");
+                            ImGui::BulletText("Distancia: %.2f", iacomponent.distanceTraveled);
 
                             EmpezarModo3D();
                             DibujarCubo({iacomponent.dondeVoyZ *2, 0.0f, iacomponent.dondeVoyX *2}, size, size/2, size, MY_VIOLET);
