@@ -36,7 +36,7 @@ Juego::~Juego()
 
 void Juego::iniciarEntidades()
 {
-     Entity &player = em.createEntity(EntityType::PLAYER);
+    Entity &player = em.createEntity(EntityType::PLAYER);
     fisicaComponent fisicaJugador{
         2.0f,
         0,
@@ -161,7 +161,7 @@ void Juego::iniciarTodo()
 
 void Juego::reset()
 {
-    //bt b;
+    // bt b;
     Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
     soundEngine->stopSound(em, musicaPartida);
 
@@ -178,7 +178,7 @@ void Juego::reset()
     // limpiamos los nodos antes de iniciar la ia
 
     iniciarIA();
-    //b.limpiarNpcPath(); // Limpia el vector
+    // b.limpiarNpcPath(); // Limpia el vector
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
 
     minutosDeJuego = 3;
@@ -205,54 +205,61 @@ void Juego::bucleJuegoUpdate()
 
     Entity &npc = em.getEntityOfType(EntityType::NPC);
     auto &fisica = em.fisicas.get(npc.fisica_key);
-    if (!PausarJuego){
-    if (!segundosIniciales && !perdido && !animacion)
+    if (!PausarJuego)
     {
-        Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
-        soundEngine->playSound(em, musicaPartida);
-        if (this->getESM()->estado == 3)
+        if (!segundosIniciales && !perdido && !animacion)
         {
-            soundEngine->pauseSound(em, musicaPartida, true);
+            Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
+            soundEngine->playSound(em, musicaPartida);
+            if (this->getESM()->estado == 3)
+            {
+                soundEngine->pauseSound(em, musicaPartida, true);
+            }
+            else
+            {
+                soundEngine->pauseSound(em, musicaPartida, false);
+            }
+            // 1) Actualizar input del jugador
+            inputSystem.actualizarInputMap();
+            const auto &inputMap = inputSystem.getInputMap();
+
+            // 2) Actualizar físicas
+            // float deltaTime = GetFrameTime();
+            float deltaTime = 0.016f;
+            physics.update(em, inputMap, mapSystem, gameplay);
+
+            // 3) Manejar bombas
+            if (inputMap.at("placeBomb"))
+            {
+                bombSystem.crearBomba(player, em, mapSystem);
+            }
+            bombSystem.updateBombs(em, soundEngine.get(), deltaTime, mapSystem);
+
+            // 4) Movimiento del NPC
+
+            // Actualiza el camino del NPC y ajusta su velocidad
+
+            //---------------enemy.actualizarCamino(npcPath, em, npc);
+
+            // Mueve al NPC en la dirección calculada
+
+            //---------------enemy.toMove(em, npc);
+            //---------------enemy.update(em);
+
+            // 5) Ejecuta el árbol de comportamiento (si lo tienes configurado)
+            for (auto &npc : em.getEntities())
+            {
+                if (npc.type == EntityType::NPC)
+                {
+                    iaSystem.ejecutarUtility(em, npc, mapSystem.getMap(), bombSystem, mapSystem);
+                }
+            }
+
+            if (enableMoveOrDie)
+            {
+                gameplay.moveOrDie();
+            }
         }
-        else
-        {
-            soundEngine->pauseSound(em, musicaPartida, false);
-        }
-        // 1) Actualizar input del jugador
-        inputSystem.actualizarInputMap();
-        const auto &inputMap = inputSystem.getInputMap();
-
-        // 2) Actualizar físicas
-        // float deltaTime = GetFrameTime();
-        float deltaTime = 0.016f;
-        physics.update(em, inputMap, mapSystem, gameplay);
-
-        // 3) Manejar bombas
-        if (inputMap.at("placeBomb"))
-        {
-            bombSystem.crearBomba(player, em, mapSystem);
-        }
-        bombSystem.updateBombs(em, soundEngine.get(), deltaTime, mapSystem);
-
-        // 4) Movimiento del NPC
-
-        // Actualiza el camino del NPC y ajusta su velocidad
-
-        //---------------enemy.actualizarCamino(npcPath, em, npc);
-
-        // Mueve al NPC en la dirección calculada
-
-        //---------------enemy.toMove(em, npc);
-        //---------------enemy.update(em);
-
-        // 5) Ejecuta el árbol de comportamiento (si lo tienes configurado)
-        iaSystem.ejecutarUtility(em, npc, mapSystem.getMap(), bombSystem, mapSystem);
-
-        if (enableMoveOrDie)
-        {
-            gameplay.moveOrDie();
-        }
-         }
     }
 
     // 6) Actualizar sistema de audio
