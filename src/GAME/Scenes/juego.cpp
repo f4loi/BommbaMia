@@ -36,7 +36,7 @@ Juego::~Juego()
 
 void Juego::iniciarEntidades()
 {
-    Entity &player = em.createEntity(EntityType::PLAYER);
+     Entity &player = em.createEntity(EntityType::PLAYER);
     fisicaComponent fisicaJugador{
         2.0f,
         0,
@@ -61,7 +61,26 @@ void Juego::iniciarEntidades()
     iaComponent npctieneBT{true};
 
     em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT);
-    auto &fisica = em.fisicas.get(npc.fisica_key);
+
+    Entity &npc2 = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaNpc2{2.0f, 0, 22.0f};
+    MiColor colorPersonalizadoNPC(230, 41, 55, 255);
+    renderComponent renderNpc2{size, colorPersonalizado2};
+    soundComponent soundNpc2{};
+    powerUpComponent powerBloqueNpc2{};
+    bombaComponent bombaNpc2{};
+    iaComponent npctieneBT2{true};
+
+    em.createEntityComponents(npc2, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2);
+
+    Entity &npc3 = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
+    MiColor colorPersonalizadoNPC2(230, 41, 55, 255);
+    renderComponent renderNpc3{size, colorPersonalizado2};
+    soundComponent soundNpc3{};
+    powerUpComponent powerBloqueNpc3{};
+    bombaComponent bombaNpc3{};
+    iaComponent npctieneBT3{true};
 
     Entity &musicaPartida = em.createEntity(EntityType::SOUND);
     fisicaComponent fisicaMusica{};
