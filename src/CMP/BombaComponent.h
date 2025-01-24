@@ -20,6 +20,7 @@ struct bombaComponent
     bool explosionPropagated{false}; // Indica si la explosión ya se propagó
     int ContadorSegundos{0};
     float elapsedTime{0.0f};
+    float tiempoTotalBomba{3.0f};
     std::vector<ExplosionRastro> explosionRastros;
 };
 

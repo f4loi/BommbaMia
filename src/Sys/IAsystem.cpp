@@ -260,44 +260,73 @@ bool IASystem::calcularCanEscapeAfterBomb(EntityManager& em, Entity& entidad, st
     std::vector<std::vector<Conexion*>> caminosPosibles;
     std::vector<Conexion*> caminoAux;  
     SimpleHeuristic heuristic; 
+    std::vector<std::vector<int>> posicionesPosibles;
+
     if(!iaComponent.hasHuidaPath){              //Si no estas huyendo busca mas caminos
-        for(int w=1;w<K_rondas;w++){            //Desde cerca a lejos, sin contar tu porpio tile
+        for(int w=1;w<3;w++){            //Desde cerca a lejos, sin contar tu porpio tile
             for(int i=miposz-w;i<=miposz+w;i++){
                 for(int j=miposx-w;j<=miposx+w;j++){
-                    
                     if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0 ){// Compruebo que estoy en el mapa
                         if(i==miposz-w || i==miposz+w){                 //Si estoy en la fila arriba o abajo compruebo
-                            if(w > 3 && casillaEsSalva(mapa, em, j,i)) {
-                                caminoAux = encontrarCamino(miposz,miposx, i,j, heuristic);
-                                if(caminoAux.size() > 0){
-                                    caminosPosibles.push_back(caminoAux);
-                                }
-                            } else if ( j!= miposx && casillaEsSalva(mapa, em, j,i)) {
-                                caminoAux = encontrarCamino(miposz,miposx, i,j, heuristic);
-                                if(caminoAux.size() > 0){
-                                    caminosPosibles.push_back(caminoAux);
-                                }
+                            if((w > 3 && casillaEsSalva(mapa, em, j,i)) || ( j!= miposx && casillaEsSalva(mapa, em, j,i))) {
+                                posicionesPosibles.push_back({i,j});
                             }
                         }else if(j==miposx-w || j==miposx+w){           //Si estoy en la columna de izq o dcha compruebo
-                            if(w > 3 && casillaEsSalva(mapa, em, j,i)) {
-                                caminoAux = encontrarCamino(miposz,miposx, i,j, heuristic);
-                                if(caminoAux.size() > 0){
-                                    caminosPosibles.push_back(caminoAux);
-                                }
-                            } else if ( i!=miposz && casillaEsSalva(mapa, em, j,i)) {
-                                caminoAux = encontrarCamino(miposz,miposx, i,j, heuristic);
-                                if(caminoAux.size() > 0){
-                                    caminosPosibles.push_back(caminoAux);
-                                }
+                            if((w > 3 && casillaEsSalva(mapa, em, j,i)) || ( i!=miposz && casillaEsSalva(mapa, em, j,i))) {
+                                posicionesPosibles.push_back({i,j});
                             }
                         }
                     }                    
                 }
             }
-            if(!caminosPosibles.empty()){
-                iaComponent.caminoHuida = caminosPosibles[generarNumeroAleatorio(0, caminosPosibles.size()-1)];
+        }
+        float bombaDistance = 100000;
+        float peligroBomba = 0.0f;
+        float pointsHuida = 0.0f;
+        float pointsObjetivo = 0.0f;
+        std::vector<float> vectorPuntuaciones;
+    
+        //Busca la bomba mas cercana
+        for(auto bomba : em.getEntitiesByType(EntityType::BOMBA)) {
+            auto fisicaBomba = em.fisicas.get(bomba.fisica_key);
+
+            float auxBomba = ((fisicaBomba.tileX-miposx)*(fisicaBomba.tileX-miposx))+((fisicaBomba.tileZ-miposz)*(fisicaBomba.tileZ-miposz));
+            if(auxBomba<bombaDistance){
+                bombaDistance = auxBomba;
+                peligroBomba = em.bombs.get(bomba.bomb_key).lifetime / em.bombs.get(bomba.bomb_key).tiempoTotalBomba;
+            }
+        }
+        //Calcula la formula del diablo em funcion de el peligro y la distancia entre la huida y el objetivo
+        for(int i=0;i<posicionesPosibles.size();i++){
+            pointsHuida = ((posicionesPosibles[i][0]-miposx)*(posicionesPosibles[i][0]-miposx))+((posicionesPosibles[i][1]-miposz)*(posicionesPosibles[i][1]-miposz));
+            if(!iaComponent.camino.empty()) {
+                pointsObjetivo = ((posicionesPosibles[i][0]-iaComponent.camino.back()->getTo()->getPosX())*(posicionesPosibles[i][0]-iaComponent.camino.back()->getTo()->getPosX()))+((posicionesPosibles[i][1]-iaComponent.camino.back()->getTo()->getPosY())*(posicionesPosibles[i][1]-iaComponent.camino.back()->getTo()->getPosY()));
+            }
+            vectorPuntuaciones.push_back((1-peligroBomba)*pointsHuida + (peligroBomba * pointsObjetivo));
+        }
+        //ordena el vector de puntuaciones y el de caminos
+        int n = vectorPuntuaciones.size();
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - i - 1; j++) {
+                // // Obtén el último nodo del camino j y j + 1
+                if (vectorPuntuaciones[j] > vectorPuntuaciones[j + 1]) {
+                    float temp = vectorPuntuaciones[j];
+                    vectorPuntuaciones[j] = vectorPuntuaciones[j + 1];
+                    vectorPuntuaciones[j + 1] = temp;
+
+                    std::vector<int> temp2 = posicionesPosibles[j];
+                    posicionesPosibles[j] = posicionesPosibles[j + 1];
+                    posicionesPosibles[j + 1] = temp2;
+                }
+            }
+        }
+        //prueba astar, el primero que haya es el valido
+        for(int i = 0; i<posicionesPosibles.size();i++) {
+            caminoAux = encontrarCamino(miposz,miposx, posicionesPosibles[i][0],posicionesPosibles[i][1], heuristic);
+            if(caminoAux.size() > 0){
+                iaComponent.caminoHuida = caminoAux;
                 break;
-            }   
+            }
         }
     }    
     return !iaComponent.caminoHuida.empty();

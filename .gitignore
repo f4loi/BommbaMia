@@ -3,3 +3,4 @@
 
 # Ignorar el directorio build
 build/
+imgui.ini
