@@ -746,3 +746,4 @@ void FisicaSystem::moverNPC(EntityManager &em)
 
 
 
+
