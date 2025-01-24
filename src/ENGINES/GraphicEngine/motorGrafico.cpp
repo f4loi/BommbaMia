@@ -1429,6 +1429,8 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
                             ImGui::BulletText("PosX: %.2f, PosZ: %.2f", iacomponent.dondeVoyX, iacomponent.dondeVoyZ);
                             ImGui::Text("Busco camino hasta");
                             ImGui::BulletText("PosX: %.2f, PosZ: %.2f", iacomponent.buscoCaminoX, iacomponent.buscoCaminoZ);
+                            ImGui::Text("Siguiente nodo");
+                            ImGui::BulletText("PosX: %.2f, PosZ: %.2f", iacomponent.siguienteCaminoX, iacomponent.siguienteCaminoZ);
                             ImGui::Text("Nivel de peligro actual");
                             ImGui::BulletText("Peligro: %.2f", iacomponent.dangerLevel);
                             ImGui::Text("Distancia hasta la bomba");
@@ -1444,6 +1446,9 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
 
                             DibujarCubo({iacomponent.buscoCaminoZ *2, 0.0f, iacomponent.buscoCaminoX *2}, size, size*2, size, MY_LIME);
                             DibujarAlambresCubo({iacomponent.buscoCaminoZ *2, 0.0f, iacomponent.buscoCaminoX *2}, size, size*2, size, MY_BLACK);
+
+                            DibujarCubo({iacomponent.siguienteCaminoZ *2, 0.0f, iacomponent.siguienteCaminoX *2}, size, size*2, size, MY_SKYBLUE);
+                            DibujarAlambresCubo({iacomponent.siguienteCaminoZ *2, 0.0f, iacomponent.siguienteCaminoX *2}, size, size*2, size, MY_BLACK);
                             AcabarModo3D();
                         }
                     }

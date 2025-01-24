@@ -336,6 +336,9 @@ void IASystem::actualizarCamino(EntityManager &em, Entity &entidad)
     MiVector2 nodoSiguiente = {static_cast<float>(iaComponent.camino.at(0)->getTo()->getPosX()),
                                static_cast<float>(iaComponent.camino.at(0)->getTo()->getPosY())};
 
+    iaComponent.siguienteCaminoX = nodoSiguiente.x;
+    iaComponent.siguienteCaminoZ = nodoSiguiente.y;
+
     // Si estamos en el nodo actual, avanzamos al siguiente
     if (posNPCTileX == nodoSiguiente.x && posNPCTileY == nodoSiguiente.y)
     {
