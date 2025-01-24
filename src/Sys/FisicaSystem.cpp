@@ -616,8 +616,6 @@ void FisicaSystem::collisionPersonajeRastroExplosion(EntityManager &em, MapSyste
                         for (const auto &r : bombaComp.explosionRastros) {
                             mapSystem.setTile(r.tileX, r.tileZ, 0); // Limpia cada casilla afectada
                         }
-
-                        bombaComp.explosionRastros.clear();
                         physEntidad.vida = -2.0f; // Mata al personaje
                         return;
                     }

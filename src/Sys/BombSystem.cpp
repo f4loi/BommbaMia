@@ -73,8 +73,8 @@ void BombSystem::updateBombs(EntityManager &em, AlmondSE *soundEngine, float del
         else
         {
             // Bomba ya explotando
-            bombComp.lifetime -= deltaTime;
-            if (bombComp.lifetime <= 0.0f)
+            bombComp.explosionDuration -= deltaTime;
+            if (bombComp.explosionDuration <= 0.0f)
             {
                 bombsToRemove.push_back(b.id);
                 mapSystem.setTile(fisica.x/2, fisica.z/2, 0); // Bloque vacío
