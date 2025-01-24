@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{77ebdaaa-8aba-495a-b565-6d85a361f5f0}">
+		<property name="assetPath">
+			<value>Sintetizados/zumbido_agudo.ogg</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>11.0249996</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>2.9997278911564624</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{0081cce3-c8a1-473e-9ce8-0499efe8869e}</destination>
+		</relationship>
+	</object>
+</objects>

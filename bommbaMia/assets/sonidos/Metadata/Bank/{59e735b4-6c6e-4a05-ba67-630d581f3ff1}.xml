@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="Bank" id="{59e735b4-6c6e-4a05-ba67-630d581f3ff1}">
+		<property name="name">
+			<value>Escena Win</value>
+		</property>
+		<relationship name="folder">
+			<destination>{04a44975-c17e-4f67-b899-129c0c4553f2}</destination>
+		</relationship>
+	</object>
+</objects>

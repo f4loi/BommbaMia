@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{5bca3585-a035-4804-b89f-02f45b012f90}">
+		<property name="note">
+			<value>Resolucion:
+
+APico: -6.5 dBFS</value>
+		</property>
+		<property name="assetPath">
+			<value>Externos/acordeon nota.ogg</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>11.0249996</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>0.54340136054421773</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{0081cce3-c8a1-473e-9ce8-0499efe8869e}</destination>
+		</relationship>
+	</object>
+</objects>

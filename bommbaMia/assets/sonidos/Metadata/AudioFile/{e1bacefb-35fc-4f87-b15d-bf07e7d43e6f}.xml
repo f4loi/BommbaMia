@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{e1bacefb-35fc-4f87-b15d-bf07e7d43e6f}">
+		<property name="assetPath">
+			<value>Externos/level-up italiano.ogg</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>11.0249996</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>2.4116099773242632</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{0081cce3-c8a1-473e-9ce8-0499efe8869e}</destination>
+		</relationship>
+	</object>
+</objects>

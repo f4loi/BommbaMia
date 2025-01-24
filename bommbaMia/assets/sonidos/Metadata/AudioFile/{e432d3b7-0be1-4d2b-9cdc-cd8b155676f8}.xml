@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{e432d3b7-0be1-4d2b-9cdc-cd8b155676f8}">
+		<property name="note">
+			<value>Obtencion: Sintetizado desde CSound
+
+Resolucion:
+
+APico: -6 dBFS</value>
+		</property>
+		<property name="assetPath">
+			<value>Sintetizados/muerte.ogg</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>16</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.40056249999999999</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{0081cce3-c8a1-473e-9ce8-0499efe8869e}</destination>
+		</relationship>
+	</object>
+</objects>

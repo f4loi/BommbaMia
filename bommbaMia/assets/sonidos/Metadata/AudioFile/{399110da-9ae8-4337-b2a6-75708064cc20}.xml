@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{399110da-9ae8-4337-b2a6-75708064cc20}">
+		<property name="note">
+			<value>Obtencion: Grabado en el estudio, encendiendo un mechero
+
+Resolucion:
+
+APico: -8 dBFS</value>
+		</property>
+		<property name="assetPath">
+			<value>Grabados/mechero2.ogg</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>32</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>0.22278124999999999</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{0081cce3-c8a1-473e-9ce8-0499efe8869e}</destination>
+		</relationship>
+	</object>
+</objects>

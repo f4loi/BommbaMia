@@ -105,7 +105,7 @@ void Juego::iniciarEntidades()
 void Juego::iniciarMap()
 {
     // Cargar el mapa desde un archivo JSON
-    LevelLoader::cargarNivel("src/utils/niveles/nivel1.json", mapSystem);
+    LevelLoader::cargarNivel("assets/niveles/nivel1.json", mapSystem);
     // Llama al método para rellenar bloques destruibles, dejando un 75% aproximadamente
     gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
 }
@@ -153,7 +153,7 @@ void Juego::iniciarTodo()
     iniciarIA();
     motorRaylib.iniciarMotor();
 
-    soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
+    soundEngine->init("assets/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);

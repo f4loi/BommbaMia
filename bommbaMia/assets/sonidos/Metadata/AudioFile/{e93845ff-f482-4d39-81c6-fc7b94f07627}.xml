@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{e93845ff-f482-4d39-81c6-fc7b94f07627}">
+		<property name="note">
+			<value>Obtencion: Grabado en el estudio, ruido del desodorante
+
+Resolucion:
+
+APico: -9 dBFS</value>
+		</property>
+		<property name="assetPath">
+			<value>Grabados/desodorante.ogg</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>32</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>1.1953750000000001</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{0081cce3-c8a1-473e-9ce8-0499efe8869e}</destination>
+		</relationship>
+	</object>
+</objects>

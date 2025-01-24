@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="Bank" id="{4d6f58cd-b42f-4981-8e7f-23cc13301665}">
+		<property name="name">
+			<value>Escena Gameplay</value>
+		</property>
+		<relationship name="folder">
+			<destination>{04a44975-c17e-4f67-b899-129c0c4553f2}</destination>
+		</relationship>
+	</object>
+</objects>

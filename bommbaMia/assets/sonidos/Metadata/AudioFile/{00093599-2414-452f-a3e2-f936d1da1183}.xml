@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{00093599-2414-452f-a3e2-f936d1da1183}">
+		<property name="note">
+			<value>Obtencion: Grabado en el estudio, con una bolsa con liquido congelante dentro
+
+Resolucion:
+
+APico: -6 dBFS</value>
+		</property>
+		<property name="assetPath">
+			<value>Grabados/pintura3.ogg</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>16</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>1.42075</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{0081cce3-c8a1-473e-9ce8-0499efe8869e}</destination>
+		</relationship>
+	</object>
+</objects>

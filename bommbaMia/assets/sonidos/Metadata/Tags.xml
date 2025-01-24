@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="MasterTagFolder" id="{f8be2803-0ef9-42f6-a7dd-6e6fa7bf1dbb}">
+		<property name="name">
+			<value>Master</value>
+		</property>
+		<relationship name="items">
+			<destination>{c1a23823-13bc-46b1-9972-23c2ffdc1092}</destination>
+			<destination>{1b900bf7-3b93-4852-b13d-ac6a96946ac5}</destination>
+			<destination>{e5529b4c-014e-4424-ab6b-ebf6a56cebd7}</destination>
+			<destination>{f00764a2-d3f4-463d-a1e7-dadfe0bad6a5}</destination>
+			<destination>{6acb6d70-29ba-4024-a2cb-cd06edc5d1f1}</destination>
+			<destination>{8058f27a-7272-48c1-8d8a-f7546d66c993}</destination>
+		</relationship>
+	</object>
+	<object class="Tag" id="{c1a23823-13bc-46b1-9972-23c2ffdc1092}">
+		<property name="name">
+			<value>Ambiente</value>
+		</property>
+	</object>
+	<object class="Tag" id="{1b900bf7-3b93-4852-b13d-ac6a96946ac5}">
+		<property name="name">
+			<value>Diseño</value>
+		</property>
+	</object>
+	<object class="Tag" id="{e5529b4c-014e-4424-ab6b-ebf6a56cebd7}">
+		<property name="name">
+			<value>Musica</value>
+		</property>
+	</object>
+	<object class="Tag" id="{f00764a2-d3f4-463d-a1e7-dadfe0bad6a5}">
+		<property name="name">
+			<value>Hard</value>
+		</property>
+	</object>
+	<object class="Tag" id="{6acb6d70-29ba-4024-a2cb-cd06edc5d1f1}">
+		<property name="name">
+			<value>Foley</value>
+		</property>
+	</object>
+	<object class="Tag" id="{8058f27a-7272-48c1-8d8a-f7546d66c993}">
+		<property name="name">
+			<value>Voces</value>
+		</property>
+	</object>
+</objects>
