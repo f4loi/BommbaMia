@@ -44,7 +44,7 @@ bool PausarJuego = false;
 #define MY_DARKGREEN \
     (MiColor) { 0, 117, 44, 255 } // Dark Green
 #define MY_SKYBLUE \
-    (MiColor) { 102, 191, 255, 255 } // Sky Blue
+    (MiColor) { 102, 191, 255, 50 } // Sky Blue
 #define MY_BLUE \
     (MiColor) { 0, 121, 241, 255 } // Blue
 #define MY_DARKBLUE \

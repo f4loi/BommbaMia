@@ -4,6 +4,7 @@
 #include "../utils/utility.h"
 
 constexpr int K_rondas = 5;
+constexpr float K_speed = 0.10f;
 
 // Inicializa el grafo con nodos y conexiones
 void IASystem::init(const std::vector<std::vector<int>> mapSystem) {
@@ -268,11 +269,13 @@ bool IASystem::calcularCanEscapeAfterBomb(EntityManager& em, Entity& entidad, st
                 for(int j=miposx-w;j<=miposx+w;j++){
                     if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0 ){// Compruebo que estoy en el mapa
                         if(i==miposz-w || i==miposz+w){                 //Si estoy en la fila arriba o abajo compruebo
-                            if((w > 3 && casillaEsSalva(mapa, em, j,i)) || ( j!= miposx && casillaEsSalva(mapa, em, j,i))) {
+                            if((w > 3 && casillaEsSalva(mapa, em, j,i)) || 
+                               ( j!= miposx && casillaEsSalva(mapa, em, j,i))) {
                                 posicionesPosibles.push_back({i,j});
                             }
                         }else if(j==miposx-w || j==miposx+w){           //Si estoy en la columna de izq o dcha compruebo
-                            if((w > 3 && casillaEsSalva(mapa, em, j,i)) || ( i!=miposz && casillaEsSalva(mapa, em, j,i))) {
+                            if((w > 3 && casillaEsSalva(mapa, em, j,i)) || 
+                               ( i!=miposz && casillaEsSalva(mapa, em, j,i))) {
                                 posicionesPosibles.push_back({i,j});
                             }
                         }
@@ -341,21 +344,15 @@ float IASystem::calcularDistanceTraveled(EntityManager& em, Entity& entidad){
 }
 
 // Actualiza el camino y calcula la velocidad hacia el próximo nodo
-void IASystem::actualizarCamino(EntityManager &em, Entity &entidad)
-{
+void IASystem::actualizarCamino(EntityManager &em, Entity &entidad) {
     auto &iaComponent = em.ia.get(entidad.ia_key);
-
-    // MiVector2 posicionNpc = posNpcByID(em);
-    // int posNPCTileX = posicionNpc.x;
-    // int posNPCTileY = posicionNpc.y;
     auto &fisica = em.fisicas.get(entidad.fisica_key);
     int posNPCTileX = fisica.tileZ;
     int posNPCTileY = fisica.tileX;
 
-    if (iaComponent.camino.empty())
-    {
+    if (iaComponent.camino.empty()){
         fisica.vx = 0;
-        fisica.vz = 0; //velocidad = {0, 0}; // Sin camino, no se mueve
+        fisica.vz = 0;
         return;
     }
 
@@ -364,13 +361,11 @@ void IASystem::actualizarCamino(EntityManager &em, Entity &entidad)
                             static_cast<float>(iaComponent.camino.at(0)->getFrom()->getPosY())};
     MiVector2 nodoSiguiente = {static_cast<float>(iaComponent.camino.at(0)->getTo()->getPosX()),
                                static_cast<float>(iaComponent.camino.at(0)->getTo()->getPosY())};
-
     iaComponent.siguienteCaminoX = nodoSiguiente.x;
     iaComponent.siguienteCaminoZ = nodoSiguiente.y;
 
     // Si estamos en el nodo actual, avanzamos al siguiente
-    if (posNPCTileX == nodoSiguiente.x && posNPCTileY == nodoSiguiente.y)
-    {
+    if (posNPCTileX == nodoSiguiente.x && posNPCTileY == nodoSiguiente.y) {
         std::cout << "Nodos restantes en el camino:\n";
         iaComponent.camx.clear();
         iaComponent.camz.clear();
@@ -384,37 +379,30 @@ void IASystem::actualizarCamino(EntityManager &em, Entity &entidad)
         std::cout << "----------------------------\n";
 
         iaComponent.camino.erase(iaComponent.camino.begin()); // Eliminamos el nodo visitado
+        if(iaComponent.hasHuidaPath) {
+            iaComponent.caminoHuida.erase(iaComponent.caminoHuida.begin());
+        }
 
-        if (iaComponent.camino.empty())
-        {
-            if(!iaComponent.hasHuidaPath){
+        if (iaComponent.camino.empty()) {
+            if(!iaComponent.hasHuidaPath && !iaComponent.caminoHuida.empty()) {
+                // casillaEsSalva(mapsystem.getMap(), em, posNPCTileX, posNPCTileY);
                 iaComponent.inPositionToPlaceBomb = true;
             }
-            
             iaComponent.hasHuidaPath = false;
         }
     }
 
     // Calculamos la dirección del movimiento hacia el nodo siguiente
     MiVector2 direccion = {nodoSiguiente.x - posNPCTileX, nodoSiguiente.y - posNPCTileY};
-
     // Limitamos el movimiento a los ejes cardinales
-    if (direccion.x != 0)
-    {
-        if (direccion.x > 0)
-            direccion.x = 0.15;
-        else
-            direccion.x = -0.15;
-
+    if (direccion.x != 0) {
+        if (direccion.x > 0) {direccion.x = K_speed;}
+        else {direccion.x = -K_speed;}
         direccion.y = 0; // Forzar movimiento solo en X
     }
-    else if (direccion.y != 0)
-    {
-        if (direccion.y > 0)
-            direccion.y = 0.15;
-        else
-            direccion.y = -0.15;
-
+    else if (direccion.y != 0) {
+        if (direccion.y > 0) { direccion.y = K_speed; }
+        else{ direccion.y = -K_speed; }
         direccion.x = 0; // Forzar movimiento solo en Y
     }
 

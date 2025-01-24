@@ -29,7 +29,7 @@
     ==============================================================
 */
 
-int mirarCasillaRodeada(int estoyx, int estoyz, std::vector<std::vector<int>> mapa, int ronda){
+int puntuarCasillaRodeada(int estoyx, int estoyz, std::vector<std::vector<int>> mapa, int ronda){
     int cantidadDeBloques = 0;
     for(int i=1; i<=3; i++){
         if(estoyx+i < mapa.size() && estoyx-i >= 0){
@@ -64,11 +64,13 @@ int mirarCasillaRodeada(int estoyx, int estoyz, std::vector<std::vector<int>> ma
                 }
             }
             if(mapa[estoyx][estoyz+i] == 1 || mapa[estoyx][estoyz-i] == 1){
-                cantidadDeBloques--;
+                cantidadDeBloques-2;
             } 
         }
     }
-    return cantidadDeBloques + ronda;
+    int aux = cantidadDeBloques + ronda;
+    if(aux<0) aux = 0;
+    return aux;
 }
 
 
@@ -116,7 +118,7 @@ std::vector<Conexion*> buscarCaminoObjetivo(std::vector<std::vector<int>> mapa, 
     std::vector<int> puntuacionesDeCasillas;
     //SIGUIENTE PASO
     for(int i=0; i<posicionesPosibles.size(); i++){
-        puntuacionesDeCasillas.push_back(mirarCasillaRodeada(posicionesPosibles[i][0], posicionesPosibles[i][1], mapa, puntosRonda[i]));        
+        puntuacionesDeCasillas.push_back(puntuarCasillaRodeada(posicionesPosibles[i][0], posicionesPosibles[i][1], mapa, puntosRonda[i]));        
     }
     
     int n = puntuacionesDeCasillas.size();
@@ -184,27 +186,24 @@ void CrearCaminoHuida::run(std::vector<std::vector<int>> mapa, EntityManager& em
     auto &iaComponent = em.ia.get(e.ia_key);
     iaComponent.camino = iaComponent.caminoHuida;
     iaComponent.hasHuidaPath = true;
-    iaComponent.totalPathDistance       = iaComponent.camino.size();
+    iaComponent.totalPathDistance = iaComponent.camino.size();
 
 
-//DEBUGGER IA
+    //DEBUGGER IA
     iaComponent.estadoDebugger = 1;
-
-if (!iaComponent.caminoHuida.empty()) {
-    Conexion* lastConnection = iaComponent.caminoHuida.back();
-
-                if (lastConnection) {
-                    // Obtener el nodo "to" de la última conexión
-                    Nodo* toNode = lastConnection->getTo();
-
-                    if (toNode) {
-                        // Obtener las posiciones X e Y del nodo "to"
-                        iaComponent.dondeVoyX = toNode->getPosX(); 
-                        iaComponent.dondeVoyZ = toNode->getPosY(); 
-                    } 
-                }
-                //DEBUGGER IA
-}
+    if (!iaComponent.caminoHuida.empty()) {
+        Conexion* lastConnection = iaComponent.caminoHuida.back();
+        if (lastConnection) {
+            // Obtener el nodo "to" de la última conexión
+            Nodo* toNode = lastConnection->getTo();
+            if (toNode) {
+                // Obtener las posiciones X e Y del nodo "to"
+                iaComponent.dondeVoyX = toNode->getPosX(); 
+                iaComponent.dondeVoyZ = toNode->getPosY(); 
+            } 
+        }
+    }
+    //DEBUGGER IA
 
 }
 
@@ -224,20 +223,18 @@ void CrearCaminoIda::run(std::vector<std::vector<int>> mapa, EntityManager& em, 
     //DEBUGGER IA
     iaComponent.estadoDebugger = 2;
 
-if (!iaComponent.camino.empty()) {
-    Conexion* lastConnection = iaComponent.camino.back(); // arreglar---------------------------------
-
-    if (lastConnection) {
-        // Obtener el nodo "to" de la última conexión
-        Nodo* toNode = lastConnection->getTo();
-
-        if (toNode) {
-            // Obtener las posiciones X e Y del nodo "to"
-            iaComponent.buscoCaminoX = toNode->getPosX(); 
-            iaComponent.buscoCaminoZ = toNode->getPosY(); 
-        } 
+    if (!iaComponent.camino.empty()) {
+        Conexion* lastConnection = iaComponent.camino.back(); // arreglar---------------------------------
+        if (lastConnection) {
+            // Obtener el nodo "to" de la última conexión
+            Nodo* toNode = lastConnection->getTo();
+            if (toNode) {
+                // Obtener las posiciones X e Y del nodo "to"
+                iaComponent.buscoCaminoX = toNode->getPosX(); 
+                iaComponent.buscoCaminoZ = toNode->getPosY(); 
+            } 
+        }
     }
-}
     //DEBUGGER IA
 }
 
