@@ -1447,8 +1447,21 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
                             DibujarCubo({iacomponent.buscoCaminoZ *2, 0.0f, iacomponent.buscoCaminoX *2}, size, size*2, size, MY_LIME);
                             DibujarAlambresCubo({iacomponent.buscoCaminoZ *2, 0.0f, iacomponent.buscoCaminoX *2}, size, size*2, size, MY_BLACK);
 
-                            DibujarCubo({iacomponent.siguienteCaminoZ *2, 0.0f, iacomponent.siguienteCaminoX *2}, size, size*2, size, MY_SKYBLUE);
-                            DibujarAlambresCubo({iacomponent.siguienteCaminoZ *2, 0.0f, iacomponent.siguienteCaminoX *2}, size, size*2, size, MY_BLACK);
+                            // DibujarCubo({iacomponent.siguienteCaminoZ *2, 0.0f, iacomponent.siguienteCaminoX *2}, size, size*2, size, MY_SKYBLUE);
+                            // DibujarAlambresCubo({iacomponent.siguienteCaminoZ *2, 0.0f, iacomponent.siguienteCaminoX *2}, size, size*2, size, MY_BLACK);
+
+
+                            // Recorrer los vectores camx y camz
+                            for (size_t i = 1; i < iacomponent.camx.size(); ++i) {
+                                float posX = iacomponent.camx[i] * 2.0f;
+                                float posZ = iacomponent.camz[i] * 2.0f;
+
+                                // Dibujar cubo sólido en la posición calculada
+                                DibujarCubo({posZ, 0.0f, posX}, size, size * 2, size, MY_SKYBLUE);
+
+                                // Dibujar contorno del cubo en la misma posición
+                                DibujarAlambresCubo({posZ, 0.0f, posX}, size, size * 2, size, MY_BLACK);
+                            }
                             AcabarModo3D();
                         }
                     }

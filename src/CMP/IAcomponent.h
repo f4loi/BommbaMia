@@ -71,6 +71,9 @@ struct iaComponent {
     float buscoCaminoZ{0};
     float siguienteCaminoX{0};
     float siguienteCaminoZ{0};
+
+    std::vector<float> camx;
+    std::vector<float> camz;
    
     float waitsUsados{0}; 
 };

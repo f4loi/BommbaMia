@@ -372,8 +372,12 @@ void IASystem::actualizarCamino(EntityManager &em, Entity &entidad)
     if (posNPCTileX == nodoSiguiente.x && posNPCTileY == nodoSiguiente.y)
     {
         std::cout << "Nodos restantes en el camino:\n";
+        iaComponent.camx.clear();
+        iaComponent.camz.clear();
         for (const auto& nodo : iaComponent.camino)
         {
+            iaComponent.camx.push_back(nodo->getFrom()->getPosX());
+            iaComponent.camz.push_back(nodo->getFrom()->getPosY());
             std::cout << "(" << nodo->getFrom()->getPosX() << ", " << nodo->getFrom()->getPosY() << ") -> "
                     << "(" << nodo->getTo()->getPosX() << ", " << nodo->getTo()->getPosY() << ")\n";
         }
