@@ -16,6 +16,7 @@
 #include "../../../imgui/src/imgui_demo.cpp"
 #include "../../../imgui/src/rlImGui.h"
 
+
 bool enableMoveOrDie = true;
 bool PausarJuego = false;
 // Colores predeterminados o mas usados
@@ -1071,6 +1072,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
     static bool show_fps_window = false;
     static bool show_entities_window = false;
     static bool show_map_window = false;
+    static bool show_fisicas = false;
     
     const std::vector<std::vector<int>> &mapMatrix = map.getMap();
     rlImGuiBegin();
@@ -1088,6 +1090,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
             ImGui::Checkbox("Mostrar FPS", &show_fps_window);
             ImGui::Checkbox("Mostrar Entidades", &show_entities_window);
             ImGui::Checkbox("Mostrar Mapa", &show_map_window);
+            ImGui::Checkbox("Mostrar Fisicas", &show_fisicas);
             ImGui::Checkbox("Activar MoveOrDie", &enableMoveOrDie);
             ImGui::Checkbox("Pausar juego", &PausarJuego);
         }
@@ -1545,6 +1548,18 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
                 }
                 ImGui::End();
             }
+        }
+
+        if(show_fisicas){
+            ImGui::SetNextWindowPos(ImVec2(10, GetScreenHeight() - 510), ImGuiCond_Once); // Posición: lado izquierdo abajo
+            ImGui::SetNextWindowSize(ImVec2(600, 500), ImGuiCond_Once);                   // Tamaño más grande de la ventana
+
+            ImGui::Begin("Mapa");
+
+            // Dibujar la matriz como una tabla editable
+            ImGui::Text("Mapa del juego:");
+
+            ImGui::End();
         }
     }
 
