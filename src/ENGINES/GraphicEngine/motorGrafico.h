@@ -337,7 +337,7 @@ private:
             - entitymanager
             - matriz del juego
     */
-    void ImGuiRendeUI(EntityManager &em, MapSystem &mapMatrix);
+    void ImGuiRendeUI(EntityManager &em, MapSystem &mapMatrix,  FisicaSystem  const &fisicasys);
 };
 
 #endif // MOTORRAYLIB_H

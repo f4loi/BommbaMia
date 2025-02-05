@@ -72,6 +72,8 @@ bool PausarJuego = false;
     (MiColor) { 255, 0, 255, 255 } // Magenta
 #define MY_RAYWHITE \
     (MiColor) { 245, 245, 245, 255 } // My own White (raylib logo)
+#define MY_TRANSPARENTE \
+    (MiColor) { 0, 121, 241, 130 } // My own White (raylib logo)
 
 // Inicialización de miembros estáticos
 ElMotorRaylib *ElMotorRaylib::instancia_ = nullptr;
@@ -376,7 +378,7 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
 
     DrawFPS(10, 10);
 
-    ImGuiRendeUI(em, mapMatrix);
+    ImGuiRendeUI(em, mapMatrix, physics);
 }
 
 /*
@@ -1066,7 +1068,7 @@ void ElMotorRaylib::LiberarTexturas()
     texturasCargadas.clear();
 }
 
-void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
+void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem  const &fisicasys)
 {
     static int fps_i{60};
     static bool show_fps_window = false;
@@ -1551,15 +1553,75 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
         }
 
         if(show_fisicas){
-            ImGui::SetNextWindowPos(ImVec2(10, GetScreenHeight() - 510), ImGuiCond_Once); // Posición: lado izquierdo abajo
-            ImGui::SetNextWindowSize(ImVec2(600, 500), ImGuiCond_Once);                   // Tamaño más grande de la ventana
+            for(auto e : em.getEntities()){
+                if(e.type == EntityType::PLAYER || e.type == EntityType::NPC){
+                    auto &fisica = em.fisicas.get(e.fisica_key); 
+                    auto &render = em.renders.get(e.render_key);
+                    //ImGui::SetNextWindowPos(ImVec2(10, GetScreenHeight() - 510), ImGuiCond_Once); // Posición: lado izquierdo abajo
+                    //ImGui::SetNextWindowSize(ImVec2(600, 500), ImGuiCond_Once);                   // Tamaño más grande de la ventana
+                    //ImGui::Begin("Mapa");
+                    //// Dibujar la matriz como una tabla editable
+                    //ImGui::Text("Mapa del juego:");
+                    //ImGui::End();
 
-            ImGui::Begin("Mapa");
 
-            // Dibujar la matriz como una tabla editable
-            ImGui::Text("Mapa del juego:");
+                    EmpezarModo3D();
+                    DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, size, size/2, size, MY_VIOLET);
+                    //render.size = 1.5f;
+                    render.color = MY_TRANSPARENTE;
 
-            ImGui::End();
+                    if(fisica.vx > 0){
+                        DibujarCubo({fisica.x, fisica.y+1.5f, fisica.z+1.0f}, 0.5f, 0.0f, 2.0f, MY_WHITE);
+                    }
+                    if(fisica.vx < 0){
+                        DibujarCubo({fisica.x, fisica.y+1.5f, fisica.z-1.0f}, 0.5f, 0.0f, 2.0f, MY_WHITE);
+                    }
+                    if(fisica.vz > 0){
+                        DibujarCubo({fisica.x+1.0f, fisica.y+1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_WHITE);
+                    }
+                    if(fisica.vz < 0){
+                        DibujarCubo({fisica.x-1.0f, fisica.y+1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_WHITE);
+                    }
+
+                    // DibujarCubo({iacomponent.dondeVoyZ *2, 0.0f, iacomponent.dondeVoyX *2}, size, size/2, size, MY_VIOLET);
+                    // DibujarAlambresCubo({iacomponent.dondeVoyZ *2, 0.0f, iacomponent.dondeVoyX *2}, size, size/2, size, MY_BLACK);
+                    // DibujarCubo({iacomponent.buscoCaminoZ *2, 0.0f, iacomponent.buscoCaminoX *2}, size, size*2, size, MY_LIME);
+                    // DibujarAlambresCubo({iacomponent.buscoCaminoZ *2, 0.0f, iacomponent.buscoCaminoX *2}, size, size*2, size, MY_BLACK);
+                    // // DibujarCubo({iacomponent.siguienteCaminoZ *2, 0.0f, iacomponent.siguienteCaminoX *2}, size, size*2, size, MY_SKYBLUE);
+                    // // DibujarAlambresCubo({iacomponent.siguienteCaminoZ *2, 0.0f, iacomponent.siguienteCaminoX *2}, size, size*2, size, MY_BLACK);
+                    // // Recorrer los vectores camx y camz
+                    // for (size_t i = 1; i < iacomponent.camx.size(); ++i) {
+                    //     float posX = iacomponent.camx[i] * 2.0f;
+                    //     float posZ = iacomponent.camz[i] * 2.0f;
+                    //     // Dibujar cubo sólido en la posición calculada
+                    //     DibujarCubo({posZ, 0.0f, posX}, size, size * 2, size, MY_SKYBLUE);
+                    //     // Dibujar contorno del cubo en la misma posición
+                    //     DibujarAlambresCubo({posZ, 0.0f, posX}, size, size * 2, size, MY_BLACK);
+                    // }
+                    AcabarModo3D();
+                }
+            }
+        } else {
+            for(auto e : em.getEntities()){
+                if(e.type == EntityType::PLAYER){
+                    auto &fisica = em.fisicas.get(e.fisica_key); 
+                    auto &render = em.renders.get(e.render_key);
+                    EmpezarModo3D();
+                    //DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, size, size/2, size, MY_VIOLET);
+                    render.size = 2.0f;
+                    render.color = MY_BLUE;
+                    AcabarModo3D();
+                }
+                if(e.type == EntityType::NPC){
+                    auto &fisica = em.fisicas.get(e.fisica_key); 
+                    auto &render = em.renders.get(e.render_key);
+                    EmpezarModo3D();
+                    //DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, size, size/2, size, MY_VIOLET);
+                    render.size = 2.0f;
+                    render.color = MY_RED;
+                    AcabarModo3D();
+                }
+            }
         }
     }
 
