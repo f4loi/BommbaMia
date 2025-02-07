@@ -7,6 +7,7 @@
 #include "../../Sys/FisicaSystem.h"
 #include "../../Sys/BombSystem.h"
 #include "../../Sys/InputSystem.h"
+#include "../../Sys/EventSystem.h"
 #include "../../ENGINES/AlmondSE/FmodSoundEngine.h"
 #include "../../GAME/Scenes/escena.h"
 #include "../../GAME/Scenes/sceneManager.h"
@@ -28,6 +29,7 @@ private:
     IASystem iaSystem;
     InputSystem inputSystem;
     MapSystem mapSystem;
+    EventSystem eventSystem;
     //Enemy enemy;
 
     bool jugando;
@@ -60,6 +62,7 @@ public:
     bool getTiempo();
     void comprobarEscena(EntityManager &em, Entity &p);
     void iniciarMap();
+    void configurarEventos();
 
     void probarPowerUp();
 

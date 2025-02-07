@@ -1,21 +1,31 @@
 #include "InputSystem.h"
+#include "raylib.h"
 
-InputSystem::InputSystem() {
-    // Inicializa el mapa de inputs si es necesario
+InputSystem::InputSystem(EventSystem* eventSystem)
+    : eventSystem(eventSystem)
+{
 }
 
 InputSystem::~InputSystem() {
-    // Limpieza si fuera necesaria
 }
 
-void InputSystem::actualizarInputMap() {
+void InputSystem::actualizarInputMap(Entity& player) {
     inputMap["moveRight"] = IsKeyDown(KEY_D);
     inputMap["moveLeft"] = IsKeyDown(KEY_A);
     inputMap["moveUp"] = IsKeyDown(KEY_W);
     inputMap["moveDown"] = IsKeyDown(KEY_S);
     inputMap["placeBomb"] = IsKeyPressed(KEY_SPACE);
     inputMap["pause"] = IsKeyPressed(KEY_P);
-    inputMap["prueba"] = IsKeyPressed(KEY_T);
+
+    // Si el EventSystem está disponible, disparamos los eventos de forma instantánea
+    if (eventSystem) {
+        if (inputMap["moveRight"]) eventSystem->triggerEvent(EventType::MOVE_RIGHT, player);
+        if (inputMap["moveLeft"]) eventSystem->triggerEvent(EventType::MOVE_LEFT, player);
+        if (inputMap["moveUp"]) eventSystem->triggerEvent(EventType::MOVE_UP, player);
+        if (inputMap["moveDown"]) eventSystem->triggerEvent(EventType::MOVE_DOWN, player);
+        if (inputMap["placeBomb"]) eventSystem->triggerEvent(EventType::PLACE_BOMB, player);
+        if (inputMap["pause"]) eventSystem->triggerEvent(EventType::PAUSE, player);
+    }
 }
 
 const std::unordered_map<std::string, bool>& InputSystem::getInputMap() const {

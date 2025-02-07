@@ -1,10 +1,15 @@
+// ================================================================
+//                           INCLUDES
+// ================================================================
 #include "juego.h"
 #include "../../utils/miColor.h"
 #include <cmath>
 #include "../../utils/Const.h"
 #include "../../utils/levelLoader.h"
 
-/* ===================== CONSTRUCTOR Y DESTRUCTOR ===================== */
+// ================================================================
+//                CONSTRUCTOR Y DESTRUCTOR
+// ================================================================
 Juego::Juego(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine)
     : motorRaylib(motorRaylib),
       soundEngine(std::move(soundEngine)), // Asignar el shared_ptr
@@ -14,7 +19,7 @@ Juego::Juego(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine)
       iaSystem(),
       bombSystem(),
       gameplay(em),
-      inputSystem(),
+      inputSystem(&eventSystem),
       seleccionActual(0),
       tiempoRestante(0.0f),
       minutosDeJuego(3),
@@ -24,6 +29,7 @@ Juego::Juego(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine)
       perdido(false),
       animacion(true)
 {
+    configurarEventos();
 }
 
 Juego::~Juego()
@@ -32,7 +38,35 @@ Juego::~Juego()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     motorRaylib.closeMotor();
 }
-/* ===================== MÉTODOS DE INICIALIZACIÓN ===================== */
+
+// ================================================================
+//                     CONFIGURAR EVENTOS
+// ================================================================
+void Juego::configurarEventos()
+{
+    // Suscribirse a los eventos de movimiento.
+    eventSystem.subscribe(EventType::MOVE_RIGHT, [this](Entity &entity) {});
+
+    eventSystem.subscribe(EventType::MOVE_LEFT, [this](Entity &entity) {});
+
+    eventSystem.subscribe(EventType::MOVE_UP, [this](Entity &entity) {});
+
+    eventSystem.subscribe(EventType::MOVE_DOWN, [this](Entity &entity) {});
+
+    // Suscribirse al evento de colocar bomba.
+    eventSystem.subscribe(EventType::PLACE_BOMB, [this](Entity &entity)
+                          { bombSystem.crearBomba(entity, em, mapSystem); });
+
+    // Suscribirse al evento de pausa.
+    eventSystem.subscribe(EventType::PAUSE, [this](Entity &entity)
+                          { jugando = !jugando; });
+
+    
+}
+
+// ================================================================
+//                 MÉTODOS DE INICIALIZACIÓN
+// ================================================================
 
 void Juego::iniciarEntidades()
 {
@@ -109,15 +143,14 @@ void Juego::iniciarMap()
     // Llama al método para rellenar bloques destruibles, dejando un 75% aproximadamente
     gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
 }
+
 void Juego::iniciarIA()
 {
     // Inicializa IA (esto crea el grafo)
-
     iaSystem.init(mapSystem.getMap());
     physics.saveIaSystem(iaSystem);
 
     // Calcula una sola vez la ruta A* (ejemplo: de nodo ID=112 a ID=0)
-
     auto npc = em.getEntityOfType(EntityType::NPC);
     auto &fisica = em.fisicas.get(npc.fisica_key);
     fisica.vx = 0.0f;
@@ -128,7 +161,6 @@ void Juego::iniciarIA()
 
     for (Entity &entidad : em.getEntities())
     {
-
         if (entidad.type == EntityType::NPC)
         {
             auto &iacomponent = em.ia.get(entidad.ia_key);
@@ -148,7 +180,6 @@ void Juego::iniciarTodo()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
 
     iniciarEntidades();
-
     iniciarMap();
     iniciarIA();
     motorRaylib.iniciarMotor();
@@ -157,7 +188,6 @@ void Juego::iniciarTodo()
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
-
     mapSystem.printMap();
 }
 
@@ -178,7 +208,6 @@ void Juego::reset()
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     iniciarMap();
     // limpiamos los nodos antes de iniciar la ia
-
     iniciarIA();
     // b.limpiarNpcPath(); // Limpia el vector
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
@@ -191,11 +220,12 @@ void Juego::reset()
     animacion = true;
 }
 
-/* ===================== BUCLES DEL JUEGO ===================== */
+// ================================================================
+//                      BUCLES DEL JUEGO
+// ================================================================
 
 void Juego::bucleJuegoUpdate()
 {
-
     if (IsKeyPressed(KEY_O))
     {
         this->getESM()->SetAnterior(1);
@@ -222,7 +252,7 @@ void Juego::bucleJuegoUpdate()
                 soundEngine->pauseSound(em, musicaPartida, false);
             }
             // 1) Actualizar input del jugador
-            inputSystem.actualizarInputMap();
+            inputSystem.actualizarInputMap(player);
             const auto &inputMap = inputSystem.getInputMap();
 
             // 2) Actualizar físicas
@@ -230,26 +260,11 @@ void Juego::bucleJuegoUpdate()
             float deltaTime = 0.016f;
             physics.update(em, inputMap, mapSystem, gameplay);
 
-            // 3) Manejar bombas
-            if (inputMap.at("placeBomb"))
-            {
-                bombSystem.crearBomba(player, em, mapSystem);
-            }
+            // 3 Actualizar bombas
             bombSystem.updateBombs(em, soundEngine.get(), deltaTime, mapSystem);
 
-            // 4) Movimiento del NPC
-
-            // Actualiza el camino del NPC y ajusta su velocidad
-
-            //---------------enemy.actualizarCamino(npcPath, em, npc);
-
-            // Mueve al NPC en la dirección calculada
-
-            //---------------enemy.toMove(em, npc);
-            //---------------enemy.update(em);
-
-            // 5) Ejecuta el árbol de comportamiento (si lo tienes configurado)
-            for (auto &npc : em.getEntities())
+            // 4) Actualizar IA:
+            for (Entity &npc : em.getEntities())
             {
                 if (npc.type == EntityType::NPC)
                 {
@@ -264,10 +279,10 @@ void Juego::bucleJuegoUpdate()
         }
     }
 
-    // 6) Actualizar sistema de audio
+    // 5) Actualizar sistema de audio
     soundEngine->update();
 
-    // 7) Comprobar condiciones del juego
+    // 6) Comprobar condiciones del juego
     comprobarEscena(em, player);
 }
 
@@ -280,7 +295,9 @@ void Juego::bucleJuegoRender()
     motorRaylib.acabarEscena();
 }
 
-/* ===================== MÉTODOS AUXILIARES ===================== */
+// ================================================================
+//                    MÉTODOS AUXILIARES
+// ================================================================
 
 bool Juego::getTiempo()
 {
@@ -308,7 +325,7 @@ bool Juego::getTiempo()
     }
     return true;
 }
-// EN CONSTRUCCION
+
 void Juego::comprobarEscena(EntityManager &em, Entity &p)
 {
     int contadorEnemigosVivos = 0;
