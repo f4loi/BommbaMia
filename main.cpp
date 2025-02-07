@@ -1,5 +1,6 @@
 #include <iostream>
 #include "src/GAME/Scenes/juego.h"
+#include "src/GAME/Scenes/pintura.h"
 #include "src/GAME/Scenes/menu.h"
 #include "src/GAME/Scenes/intro.h"
 #include "src/GAME/Scenes/ajustes.h"
@@ -24,6 +25,7 @@ int main() {
     // Crear un unique_ptr de FmodSoundEngine que implementa AlmondSE
     std::shared_ptr<AlmondSE> fmodEngine = std::make_shared<FmodSoundEngine>(entityManager);
     Juego juego(motorRaylib, fmodEngine);
+    Pintura pintura(motorRaylib, fmodEngine);
     Menu menu(fmodEngine);
     Intro intro;
     Ajustes ajustes(fmodEngine);
@@ -31,6 +33,7 @@ int main() {
     //inicializa las escenas
     juego.init();
     menu.init();
+    pintura.init();
     intro.init();
     ajustes.init();
     seleccion.init();
@@ -40,6 +43,7 @@ int main() {
     intro.inicializarEscena(&ESM);
     ajustes.inicializarEscena(&ESM);
     seleccion.inicializarEscena(&ESM);
+    pintura.inicializarEscena(&ESM);
 
     
 
@@ -66,6 +70,9 @@ int main() {
         }
         else if(ESM.estado == 4){
             ESM.ActualmenteUsada = &seleccion;
+        }
+        else if(ESM.estado == 5){
+            ESM.ActualmenteUsada = &pintura;
         }
 
 
