@@ -9,7 +9,9 @@
 #include "../utils/Const.h"
 
 
-// Actualiza las físicas de las entidades
+FisicaSystem::FisicaSystem() : collisionController(), movementController(), explosionController() {}
+
+
 void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, MapSystem &mapSystem, GameplaySystem &gameplaySystem)
 {
     // Obtiene el mapa
@@ -18,29 +20,18 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
 
     // mover al player
-    moverEntityPorTeclado(inputMap, player, em, mapMatrix);
+    movementController.moverEntityPorTeclado(inputMap, em, collisionController, mapMatrix);
+    movementController.moverNPC(em);
+   
+    //Maneja las colisiones del personaje
+    collisionController.collisionPersonajePowerUp(em, player, gameplaySystem);
+    collisionController.collisionPersonajeBomba(em, player, mapSystem);
 
-    moverNPC(em);
-
-    // Actualizar físicas del NPC
-    //Entity &npc = em.getEntityOfType(EntityType::NPC);
-    //const auto &fisica = em.fisicas.get(npc.fisica_key);
-    
-    // Manejar explosiones y colisiones de bombas
-    bombaBloqueRompible(em, mapMatrix, mapSystem);
-
-    collisionPersonajePowerUp(em, player, gameplaySystem);
-    //collisionPersonajePowerUp(em, npc, gameplaySystem);
-
-    // Actualizar la caja de colisión del jugador
-    auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
-
-    collisionPersonajeBomba(em, player, mapSystem);
-
-    collisionPersonajeRastroExplosion(em, mapSystem);
-    actualizarExplosionRastro(GetFrameTime(), em, mapSystem);
+    //Maneja las explosiones de la bomba
+    explosionController.bombaBloqueRompible(em, mapMatrix, mapSystem);
+    explosionController.collisionPersonajeRastroExplosion(em, mapSystem);
+    explosionController.actualizarExplosionRastro(GetFrameTime(), em, mapSystem);
 }
-
 
 
 /*
@@ -48,6 +39,7 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
     INPUT: &InputMap, Entity (el que se quiera manejar por teclado), EntityManager, mapMaptrix
     OUTPUT: nada
 */
+/*
 void FisicaSystem::moverEntityPorTeclado(const std::unordered_map<std::string, bool> &inputMap, Entity &player, EntityManager &em, const std::vector<std::vector<int>> &mapMatrix)
 {
     auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
@@ -97,7 +89,7 @@ void FisicaSystem::moverEntityPorTeclado(const std::unordered_map<std::string, b
 
     fisicaPlayer.updateBoundingBox();
 }
-
+*/
 
 /*
     Este metodo llama a las funciones que comprueban si hay colisión con los bloques irrompibles y destruibles.
@@ -105,6 +97,7 @@ void FisicaSystem::moverEntityPorTeclado(const std::unordered_map<std::string, b
     OUTPUT: true -> si colisiona
             false -> si no colisiona
 */
+/*
 bool FisicaSystem::collisionConBloques(BoundingBOX &futureBB, EntityManager &em, const std::vector<std::vector<int>> &mapMatrix)
 {
     if (irrompibleCollision(futureBB, mapMatrix))
@@ -115,7 +108,7 @@ bool FisicaSystem::collisionConBloques(BoundingBOX &futureBB, EntityManager &em,
 
     return false; // Si pasa todos los chequeos, no colisiona
 }
-
+*/
 
 /*
     Maneja las colisiones entre una boundingBOX y los bloques irrompibles.
@@ -123,6 +116,7 @@ bool FisicaSystem::collisionConBloques(BoundingBOX &futureBB, EntityManager &em,
     OUTPUT: true -> si colisiona
             false -> si no colisiona
 */
+/*
 bool FisicaSystem::irrompibleCollision(BoundingBOX &playerBB, const std::vector<std::vector<int>> &mapMatrix)
 {
     std::vector<MiVector3> posiciones = getPosicionesCubos(mapMatrix);
@@ -141,13 +135,14 @@ bool FisicaSystem::irrompibleCollision(BoundingBOX &playerBB, const std::vector<
     // Si no se colisiona con ninguno, devolvemos false
     return false;
 }
-
+*/
 
 /*
     Maneja las colisiones entre una boundingBox y bloques destruibles.
     INPUT: BoudingBOX, EntityManage
     OUTPUT: nada
 */
+/*
 bool FisicaSystem::destruibleCollision(BoundingBOX &playerBB, EntityManager &em)
 {
     std::vector<Entity> bloquesDestruibles = em.getEntitiesByType(EntityType::DESTRUIBLE);
@@ -163,6 +158,7 @@ bool FisicaSystem::destruibleCollision(BoundingBOX &playerBB, EntityManager &em)
     }
     return false; // sin colisión => false
 }
+*/
 
 
 /*
@@ -170,18 +166,21 @@ bool FisicaSystem::destruibleCollision(BoundingBOX &playerBB, EntityManager &em)
     INPUT: BoundingBOX, BoundingBOX
     OUTPUT: bool (true si colisionan, false si no)
 */
+/*
 bool FisicaSystem::checkBoxesCollision(BoundingBOX &box1, BoundingBOX &box2)
 {
     return !(box1.max.x < box2.min.x || box1.min.x > box2.max.x ||
              box1.max.y < box2.min.y || box1.min.y > box2.max.y ||
              box1.max.z < box2.min.z || box1.min.z > box2.max.z);
 }
+*/
 
 /*
     Verifica la dirección de colisión entre dos BoundingBOX
     INPUT: BoundingBOX, BoundingBOX
     OUTPUT: MiVector3 (dirección de la colisión)
 */
+/*
 MiVector3 FisicaSystem::checkCollisionDirection(BoundingBOX &box1, BoundingBOX &box2)
 {
     float distLeft = std::abs(box1.max.x - box2.min.x);
@@ -200,7 +199,7 @@ MiVector3 FisicaSystem::checkCollisionDirection(BoundingBOX &box1, BoundingBOX &
         return {0.0f, 0.0f, -1.0f};
     return {0.0f, 0.0f, 0.0f};
 }
-
+*/
 
 
 /*
@@ -208,6 +207,7 @@ MiVector3 FisicaSystem::checkCollisionDirection(BoundingBOX &box1, BoundingBOX &
     INPUT: EntityManager, const std::vector<std::vector<int>> &mapMatrix (matriz del mapa), MapSystem (sistema para manejar el mapa)
     OUTPUT: nada
 */
+/*
 void FisicaSystem::bombaBloqueRompible(EntityManager &em, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem)
 {
     std::vector<Entity> bombas = em.getEntitiesByType(EntityType::BOMBA);
@@ -246,13 +246,14 @@ void FisicaSystem::bombaBloqueRompible(EntityManager &em, const std::vector<std:
         iaSystem.agregarNodo(tileZ, tileX);
     }
 }
-
+*/
 
 /*
     Crea el power-up en la posicion correspondiente.
     INPUT: EntityManager, const std::vector<std::vector<int>> &mapMatrix (matriz del mapa), MapSystem (sistema para manejar el mapa)
     OUTPUT: nada
 */
+/*
 void FisicaSystem::procesarPowerUp(int tileValue, int tileX, int tileZ, const fisicaComponent &fisicaBloque, EntityManager &em, MapSystem &mapSystem)
 {
     if (tileValue >= 100)
@@ -278,6 +279,7 @@ void FisicaSystem::procesarPowerUp(int tileValue, int tileX, int tileZ, const fi
         mapSystem.setTile(tileX, tileZ, 0);
     }
 }
+*/
 
 /*****************************************************************************************/
 /*                            Colisiones con la explosión                                */
@@ -288,6 +290,7 @@ void FisicaSystem::procesarPowerUp(int tileValue, int tileX, int tileZ, const fi
     INPUT: EntityManager, fisicaComponent &bomba, bombaComponent &bombaPOS, const std::vector<std::vector<int>> &mapMatrix
     OUTPUT: std::vector<Entity> (bloques afectados por la explosión)
 */
+/*
 std::vector<Entity> FisicaSystem::calcularExplosion(EntityManager &em, fisicaComponent &bomba, bombaComponent &bombaComp, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem) {
     
     std::vector<Entity> bloquesAEliminar;
@@ -316,6 +319,7 @@ std::vector<Entity> FisicaSystem::calcularExplosion(EntityManager &em, fisicaCom
 
     return bloquesAEliminar;
 }
+*/
 
 
 /*
@@ -323,6 +327,7 @@ std::vector<Entity> FisicaSystem::calcularExplosion(EntityManager &em, fisicaCom
     INPUT: int checkX, int checkZ, const std::vector<MiVector3> &posicionesIrrompibles, float tileSize
     OUTPUT: bool (true si hay colisión con un bloque irrompible, false en caso contrario)
 */
+/*
 bool FisicaSystem::calcularExplosionConIrrompible(int checkX, int checkZ, const std::vector<MiVector3> &posicionesIrrompibles, float tileSize)
 {
     for (const MiVector3 &pos : posicionesIrrompibles)
@@ -336,12 +341,14 @@ bool FisicaSystem::calcularExplosionConIrrompible(int checkX, int checkZ, const 
     }
     return false;
 }
+*/
 
 /*
     Verifica si la explosión de la bomba choca con un bloque destuible.
     INPUT: int checkX, int checkZ, std::vector<Entity> &bloquesDestruibles, std::vector<Entity> &bloquesAEliminar, EntityManager, float tileSize
     OUTPUT: bool (true si hay colisión con un bloque destruible, false en caso contrario)
 */
+/*
 bool FisicaSystem::calcularExplosionConDestruible(int checkX, int checkZ, std::vector<Entity> &bloquesDestruibles, std::vector<Entity> &bloquesAEliminar, EntityManager &em, float tileSize, bombaComponent &bombaPOS)
 {
     for (Entity &destruible : bloquesDestruibles)
@@ -363,6 +370,8 @@ bool FisicaSystem::calcularExplosionConDestruible(int checkX, int checkZ, std::v
     }
     return false;
 }
+*/
+
 
 
 /*
@@ -370,6 +379,7 @@ bool FisicaSystem::calcularExplosionConDestruible(int checkX, int checkZ, std::v
     INPUT: int checkX, int checkZ, std::vector<Entity> &bombas, EntityManager &em, float tileSize
     OUTPUT: bool (true si hay una bomba en explosión en esa posición, false en caso contrario)
 */
+/*
 bool FisicaSystem::calcularExplosionConBomba(int checkX, int checkZ, std::vector<Entity> &bombas, EntityManager &em, float tileSize)
 {
     for (Entity &bombaEntidad : bombas)
@@ -390,12 +400,14 @@ bool FisicaSystem::calcularExplosionConBomba(int checkX, int checkZ, std::vector
     }
     return false;
 }
+*/
 
 /*
     Verifica si la explosin de la bomba choca con el PLAYER o con el NPC o está dentro de un rastro de explosión.
     INPUT: int checkX, int checkZ, EntityManager, float tileSize
     OUTPUT: bool (true si hay un personaje o rastro de explosión en esa posición, false en caso contrario)
 */
+/*
 bool FisicaSystem::calcularExplosionConPersonajes(int checkX, int checkZ, EntityManager &em, float tileSize) {
     for (Entity &bomba : em.getEntitiesByType(EntityType::BOMBA)) {
         auto &bombaComp = em.bombs.get(bomba.bomb_key);
@@ -408,6 +420,7 @@ bool FisicaSystem::calcularExplosionConPersonajes(int checkX, int checkZ, Entity
     }
     return false; // No colisión
 }
+*/
 
 
 /*
@@ -415,6 +428,7 @@ bool FisicaSystem::calcularExplosionConPersonajes(int checkX, int checkZ, Entity
     INPUT: float deltaTime
     OUTPUT: Nada
 */
+/*
 void FisicaSystem::actualizarExplosionRastro(float deltaTime, EntityManager &em, MapSystem &mapSystem) {
     for (Entity &bomba : em.getEntitiesByType(EntityType::BOMBA)) {
         auto &bombaComp = em.bombs.get(bomba.bomb_key);
@@ -434,6 +448,7 @@ void FisicaSystem::actualizarExplosionRastro(float deltaTime, EntityManager &em,
             bombaComp.explosionRastros.end());
     }
 }
+*/
 
 
 
@@ -445,6 +460,7 @@ void FisicaSystem::actualizarExplosionRastro(float deltaTime, EntityManager &em,
     INPUT: EntityManager, Entity, GameplaySystem
     OUTPUT: Nada
 */
+/*
 void FisicaSystem::collisionPersonajePowerUp(EntityManager &em, Entity &e, GameplaySystem &gameplay)
 {
     auto &jugador = em.fisicas.get(e.fisica_key);
@@ -469,29 +485,26 @@ void FisicaSystem::collisionPersonajePowerUp(EntityManager &em, Entity &e, Gamep
         }
     }
 }
+*/
 
 /*
     Maneja la colisión del personaje con bombas, si tiene el power-up de PushBombs, llamará al metodo empujarBomba
     INPUT: EntityManager, Entity, MapSystem
     OUTPUT: Nada
 */
-void FisicaSystem::collisionPersonajeBomba(EntityManager &em, Entity &e, MapSystem &mapSystem)
-{
+/*
+void FisicaSystem::collisionPersonajeBomba(EntityManager &em, Entity &e, MapSystem &mapSystem){
     auto &jugadorFisicas = em.fisicas.get(e.fisica_key);
 
-    for (Entity &entidad : em.getEntities())
-    {
-        if (entidad.type == EntityType::BOMBA)
-        {
+    for (Entity &entidad : em.getEntities()){
+        if (entidad.type == EntityType::BOMBA){
             auto &bombaFisica = em.fisicas.get(entidad.fisica_key);
-
             bombaFisica.updateBoundingBox();
 
             // Comprobar si el jugador colisiona con la bomba
             bool colisiona = checkBoxesCollision(bombaFisica.boundingBox, jugadorFisicas.boundingBox);
 
-            if (!bombaFisica.encimaBomba)
-            {
+            if (!bombaFisica.encimaBomba){
                 // Activar la bomba solo si el jugador ya no está colisionando
                 if (!colisiona)
                 {
@@ -501,8 +514,7 @@ void FisicaSystem::collisionPersonajeBomba(EntityManager &em, Entity &e, MapSyst
             }
 
             // Si el personaje colisona con la boma y tiene el powerUp de empujar bombas
-            if (colisiona && jugadorFisicas.canPushBombs)
-            {
+            if (colisiona && jugadorFisicas.canPushBombs){
                 // Detectar la dirección de la colisión
                 MiVector3 direccionEnLaQueChoca = checkCollisionDirection(bombaFisica.boundingBox, jugadorFisicas.boundingBox);
                 empujarBomba(em, entidad, direccionEnLaQueChoca, mapSystem);
@@ -510,12 +522,15 @@ void FisicaSystem::collisionPersonajeBomba(EntityManager &em, Entity &e, MapSyst
         }
     }
 }
+*/
+
 
 /*
     Empuja una bomba en una dirección hasta que se detecta una colisión o se alcanza un límite de pasos.
     INPUT: EntityManager, la bomba que es empujada, la dirección en la que le chocan a la bomba
     OUTPUT: Nada
 */
+/*
 void FisicaSystem::empujarBomba(EntityManager &em, Entity &bomba, MiVector3 &direccionEnLaQueChoca, MapSystem &mapSystem)
 {
     auto &bombaFisica = em.fisicas.get(bomba.fisica_key);
@@ -592,7 +607,7 @@ void FisicaSystem::empujarBomba(EntityManager &em, Entity &bomba, MiVector3 &dir
         bombaFisica.tileZ = (int)(round(bombaFisica.z / 2));
     }
 }
-
+*/
 
 
 
@@ -601,6 +616,7 @@ void FisicaSystem::empujarBomba(EntityManager &em, Entity &bomba, MiVector3 &dir
     INPUT: EntityManager
     OUTPUT: Nada
 */
+/*
 void FisicaSystem::collisionPersonajeRastroExplosion(EntityManager &em, MapSystem &mapSystem) {
     for (Entity &bomba : em.getEntitiesByType(EntityType::BOMBA)) {
         auto &bombaComp = em.bombs.get(bomba.bomb_key);
@@ -624,7 +640,7 @@ void FisicaSystem::collisionPersonajeRastroExplosion(EntityManager &em, MapSyste
         }
     }
 }
-
+*/
 
 
 
@@ -705,9 +721,10 @@ std::vector<ExplosionRastro> FisicaSystem::getExplosionRastros(EntityManager &em
 
 void FisicaSystem::saveIaSystem(IASystem &iaSystem)
 {
-    this->iaSystem = iaSystem;
+    explosionController.saveIaSystem(iaSystem);
 }
 
+/*
 bool FisicaSystem::isOnTileEnemy(float position, float tileSize, float velocity) {
     int tileIndex = static_cast<int>(position / tileSize);
     float exactTilePosition = tileIndex * tileSize;
@@ -739,11 +756,4 @@ void FisicaSystem::moverNPC(EntityManager &em)
         }        
     }
 }
-
-
-
-
-
-
-
-
+*/

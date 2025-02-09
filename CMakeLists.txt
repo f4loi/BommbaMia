@@ -22,6 +22,7 @@ file(GLOB_RECURSE SOURCES "${SRC_DIR}/*.cpp")
 # Incluye los directorios para cabeceras
 include_directories(
     "${SRC_DIR}/Sys"
+    "${SRC_DIR}/Sys/FisicaControllers"
     "${SRC_DIR}/AlmondGE"
     "${SRC_DIR}/ENGINES/GraphicEngine"
     "${SRC_DIR}/ENGINES/musicEngine"
