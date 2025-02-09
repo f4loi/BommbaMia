@@ -85,7 +85,7 @@ void Seleccion::manejarClicBoton()
             motorRaylib.LiberarTexturas();
             //guiManager.limpiarComponentes();
             this->getESM()->SetAnterior(0);
-            this->getESM()->cambiarEstado("Juego");
+            this->getESM()->cambiarEstado("Pintura");
         }
     }
     if (IsKeyPressed(KEY_ENTER))
