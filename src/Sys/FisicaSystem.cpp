@@ -311,6 +311,7 @@ std::vector<Entity> FisicaSystem::calcularExplosion(EntityManager &em, fisicaCom
             // Si no hay colisión, añadir rastro a la bomba actual
             bombaComp.explosionRastros.push_back({bombaComp.explosionDuration, checkX, checkZ});
             mapSystem.setTile(checkX, checkZ, BOMBA);
+            mapSystem.setTileColor(checkX, checkZ, bombaComp.ownerId+1);
         }
     }
 
@@ -735,7 +736,7 @@ void FisicaSystem::moverNPC(EntityManager &em)
             if(isOnTileEnemy(fisica.z, 2.0f, 0.15f)){
                 fisica.tileZ = static_cast<int>(fisica.z / 2);
             }
-    // std::cout<<"Estoy en la pos "<<fisica.tileX<<", "<<fisica.tileZ<<"\n";
+    // //std::cout<<"Estoy en la pos "<<fisica.tileX<<", "<<fisica.tileZ<<"\n";
         }        
     }
 }

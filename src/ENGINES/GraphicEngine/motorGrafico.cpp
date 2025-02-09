@@ -16,64 +16,63 @@
 #include "../../../imgui/src/imgui_demo.cpp"
 #include "../../../imgui/src/rlImGui.h"
 
-
 bool enableMoveOrDie = true;
 bool PausarJuego = false;
 // Colores predeterminados o mas usados
 #define MY_LIGHTGRAY \
-    (MiColor) { 200, 200, 200, 255 } // Light Gray
+    (MiColor){200, 200, 200, 255} // Light Gray
 #define MY_GRAY \
-    (MiColor) { 130, 130, 130, 255 } // Gray
+    (MiColor){130, 130, 130, 255} // Gray
 #define MY_DARKGRAY \
-    (MiColor) { 80, 80, 80, 255 } // Dark Gray
+    (MiColor){80, 80, 80, 255} // Dark Gray
 #define MY_YELLOW \
-    (MiColor) { 253, 249, 0, 255 } // Yellow
+    (MiColor){253, 249, 0, 255} // Yellow
 #define MY_GOLD \
-    (MiColor) { 255, 203, 0, 255 } // Gold
+    (MiColor){255, 203, 0, 255} // Gold
 #define MY_ORANGE \
-    (MiColor) { 255, 161, 0, 255 } // Orange
+    (MiColor){255, 161, 0, 255} // Orange
 #define MY_PINK \
-    (MiColor) { 255, 109, 194, 255 } // Pink
+    (MiColor){255, 109, 194, 255} // Pink
 #define MY_RED \
-    (MiColor) { 220, 20, 60, 255 } // Red
+    (MiColor){220, 20, 60, 255} // Red
 #define MY_MAROON \
-    (MiColor) { 190, 33, 55, 255 } // Maroon
+    (MiColor){190, 33, 55, 255} // Maroon
 #define MY_GREEN \
-    (MiColor) { 0, 228, 48, 255 } // Green
+    (MiColor){0, 228, 48, 255} // Green
 #define MY_LIME \
-    (MiColor) { 0, 158, 47, 255 } // Lime
+    (MiColor){0, 158, 47, 255} // Lime
 #define MY_DARKGREEN \
-    (MiColor) { 0, 117, 44, 255 } // Dark Green
+    (MiColor){0, 117, 44, 255} // Dark Green
 #define MY_SKYBLUE \
-    (MiColor) { 102, 191, 255, 50 } // Sky Blue
+    (MiColor){102, 191, 255, 50} // Sky Blue
 #define MY_BLUE \
-    (MiColor) { 0, 121, 241, 255 } // Blue
+    (MiColor){0, 121, 241, 255} // Blue
 #define MY_DARKBLUE \
-    (MiColor) { 0, 82, 172, 255 } // Dark Blue
+    (MiColor){0, 82, 172, 255} // Dark Blue
 #define MY_PURPLE \
-    (MiColor) { 200, 122, 255, 255 } // Purple
+    (MiColor){200, 122, 255, 255} // Purple
 #define MY_VIOLET \
-    (MiColor) { 135, 60, 190, 255 } // Violet
+    (MiColor){135, 60, 190, 255} // Violet
 #define MY_DARKPURPLE \
-    (MiColor) { 112, 31, 126, 255 } // Dark Purple
+    (MiColor){112, 31, 126, 255} // Dark Purple
 #define MY_BEIGE \
-    (MiColor) { 211, 176, 131, 255 } // Beige
+    (MiColor){211, 176, 131, 255} // Beige
 #define MY_BROWN \
-    (MiColor) { 127, 106, 79, 255 } // Brown
+    (MiColor){127, 106, 79, 255} // Brown
 #define MY_DARKBROWN \
-    (MiColor) { 76, 63, 47, 255 } // Dark Brown
+    (MiColor){76, 63, 47, 255} // Dark Brown
 #define MY_WHITE \
-    (MiColor) { 255, 255, 255, 255 } // White
+    (MiColor){255, 255, 255, 255} // White
 #define MY_BLACK \
-    (MiColor) { 0, 0, 0, 255 } // Black
+    (MiColor){0, 0, 0, 255} // Black
 #define MY_BLANK \
-    (MiColor) { 0, 0, 0, 0 } // Blank (Transparent)
+    (MiColor){0, 0, 0, 0} // Blank (Transparent)
 #define MY_MAGENTA \
-    (MiColor) { 255, 0, 255, 255 } // Magenta
+    (MiColor){255, 0, 255, 255} // Magenta
 #define MY_RAYWHITE \
-    (MiColor) { 245, 245, 245, 255 } // My own White (raylib logo)
+    (MiColor){245, 245, 245, 255} // My own White (raylib logo)
 #define MY_TRANSPARENTE \
-    (MiColor) { 0, 121, 241, 130 } // My own White (raylib logo)
+    (MiColor){0, 121, 241, 130} // My own White (raylib logo)
 
 // Inicialización de miembros estáticos
 ElMotorRaylib *ElMotorRaylib::instancia_ = nullptr;
@@ -1068,15 +1067,18 @@ void ElMotorRaylib::LiberarTexturas()
     texturasCargadas.clear();
 }
 
-void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem  const &fisicasys)
+void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem const &fisicasys)
 {
     static int fps_i{60};
     static bool show_fps_window = false;
     static bool show_entities_window = false;
     static bool show_map_window = false;
     static bool show_fisicas = false;
-    
+    static bool show_paint_map_window = false;
+
     const std::vector<std::vector<int>> &mapMatrix = map.getMap();
+    const std::vector<std::vector<int>> &paintMatrix = map.getColorMap();
+
     rlImGuiBegin();
 
     if (show_debugger_window)
@@ -1092,6 +1094,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
             ImGui::Checkbox("Mostrar FPS", &show_fps_window);
             ImGui::Checkbox("Mostrar Entidades", &show_entities_window);
             ImGui::Checkbox("Mostrar Mapa", &show_map_window);
+            ImGui::Checkbox("Mostrar Mapa de Pintura", &show_paint_map_window);
             ImGui::Checkbox("Mostrar Fisicas", &show_fisicas);
             ImGui::Checkbox("Activar MoveOrDie", &enableMoveOrDie);
             ImGui::Checkbox("Pausar juego", &PausarJuego);
@@ -1103,7 +1106,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
         {
             // Crear una ventana más grande para el mapa
             ImGui::SetNextWindowPos(ImVec2(10, GetScreenHeight() - 510), ImGuiCond_Once); // Posición: lado izquierdo abajo
-            ImGui::SetNextWindowSize(ImVec2(600, 500), ImGuiCond_Once);                   // Tamaño más grande de la ventana
+            ImGui::SetNextWindowSize(ImVec2(300, 300), ImGuiCond_Once);                   // Tamaño más grande de la ventana
 
             ImGui::Begin("Mapa");
 
@@ -1171,6 +1174,76 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
             }
 
             ImGui::End(); // Finalizar la ventana del mapa
+        }
+        if (show_paint_map_window)
+        {
+            // Obtener la matriz del mapa de pintura
+            
+
+            ImGui::SetNextWindowPos(ImVec2(10, GetScreenHeight() - 310), ImGuiCond_Once); // Ubicación a la derecha del mapa normal
+            ImGui::SetNextWindowSize(ImVec2(300, 300), ImGuiCond_Once);
+
+            ImGui::Begin("Mapa de Pintura");
+
+            ImGui::Text("Mapa de Pintura:");
+
+            // Coordenadas de selección de celda
+            static int selectedX = -1, selectedY = -1;
+            static int newValue = 0;
+
+            if (ImGui::BeginTable("PaintTable", paintMatrix[0].size(), ImGuiTableFlags_Borders | ImGuiTableFlags_ScrollX | ImGuiTableFlags_ScrollY))
+            {
+                for (size_t i = 0; i < paintMatrix.size(); ++i)
+                {
+                    ImGui::TableNextRow();
+                    for (size_t j = 0; j < paintMatrix[i].size(); ++j)
+                    {
+                        ImGui::TableSetColumnIndex(j);
+
+                        std::string cellLabel = "PaintCell[" + std::to_string(i) + "][" + std::to_string(j) + "]";
+
+                        if (ImGui::Selectable((std::to_string(paintMatrix[i][j]) + "##" + cellLabel).c_str(), selectedX == j && selectedY == i))
+                        {
+                            selectedX = j;
+                            selectedY = i;
+                            newValue = paintMatrix[i][j];
+                        }
+                    }
+                }
+                ImGui::EndTable();
+            }
+
+            // Si hay una celda seleccionada, permitir edición
+            if (selectedX != -1 && selectedY != -1)
+            {
+                ImGui::OpenPopup("Editar Celda Pintura");
+
+                if (ImGui::BeginPopup("Editar Celda Pintura"))
+                {
+                    ImGui::Text("Editar posición [%d, %d]:", selectedY, selectedX);
+                    ImGui::InputInt("Nuevo Valor", &newValue);
+
+                    if (ImGui::Button("Aplicar"))
+                    {
+                        map.setTileColor(selectedX, selectedY, newValue); // Función que debes implementar en MapSystem
+                        selectedX = -1;
+                        selectedY = -1;
+                        ImGui::CloseCurrentPopup();
+                    }
+
+                    ImGui::SameLine();
+                    if (ImGui::Button("Cancelar"))
+                    {
+                        selectedX = -1;
+                        selectedY = -1;
+                        ImGui::CloseCurrentPopup();
+                    }
+
+                    ImGui::EndPopup();
+                }
+            }
+
+            ImGui::End();
         }
 
         if (show_fps_window)
@@ -1339,8 +1412,8 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                         }
                     }
                     // Desplegable IAComponent
-                     // Desplegable IAComponent
-                   if (ImGui::CollapsingHeader("IAComponent"))
+                    // Desplegable IAComponent
+                    if (ImGui::CollapsingHeader("IAComponent"))
                     {
                         auto &iacomponent = em.ia.get(entities[current_entity_index].ia_key);
                         // Mostrar si tiene BT usando ImGui
@@ -1357,7 +1430,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                             // Coordenadas base (ajusta según el espacio que desees)
                             ImVec2 root = ImVec2(cursorPos.x + 170, cursorPos.y + 50); // Nodo raíz
                             ImVec2 leftChild = ImVec2(root.x - 100, root.y + 100);     // Hijo izquierdo
-                            ImVec2 rightChild = ImVec2(root.x + 50, root.y + 100);    // Hijo derecho
+                            ImVec2 rightChild = ImVec2(root.x + 50, root.y + 100);     // Hijo derecho
 
                             // Subnodos del hijo izquierdo
                             ImVec2 leftSub1 = ImVec2(leftChild.x - 50, leftChild.y + 100);
@@ -1370,7 +1443,8 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                             ImVec2 rightSub3 = ImVec2(rightChild.x + 50, rightChild.y + 100);
 
                             // Función para dibujar nodos
-                            auto DrawNode = [&](ImVec2 position, const char *label, const char *tooltipText, bool isActive, float additionalInfo) {
+                            auto DrawNode = [&](ImVec2 position, const char *label, const char *tooltipText, bool isActive, float additionalInfo)
+                            {
                                 float radius = 20.0f;
 
                                 // Cambiar el color del nodo según si está activo
@@ -1381,7 +1455,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                                 // Detectar si el ratón está encima
                                 ImVec2 mousePos = ImGui::GetMousePos();
                                 float dist = sqrtf((mousePos.x - position.x) * (mousePos.x - position.x) +
-                                                (mousePos.y - position.y) * (mousePos.y - position.y));
+                                                   (mousePos.y - position.y) * (mousePos.y - position.y));
 
                                 if (dist <= radius)
                                 {
@@ -1393,7 +1467,8 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                             };
 
                             // Función para dibujar líneas entre nodos
-                            auto DrawConnection = [&](ImVec2 from, ImVec2 to) {
+                            auto DrawConnection = [&](ImVec2 from, ImVec2 to)
+                            {
                                 drawList->AddLine(from, to, IM_COL32(255, 255, 0, 255), 2.0f); // Línea amarilla
                             };
 
@@ -1412,18 +1487,18 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                             DrawConnection(rightChild, rightSub3);
 
                             // Dibujar nodos principales
-                            DrawNode(root, "->", "Estoy a salvo", iacomponent.estadoDebugger == 0,iacomponent.waitsUsados);
-                            DrawNode(leftChild, "SI", "Respuesta: Sí", false,iacomponent.waitsUsados);
-                            DrawNode(rightChild, "NO", "Respuesta: No", false,iacomponent.waitsUsados);
+                            DrawNode(root, "->", "Estoy a salvo", iacomponent.estadoDebugger == 0, iacomponent.waitsUsados);
+                            DrawNode(leftChild, "SI", "Respuesta: Sí", false, iacomponent.waitsUsados);
+                            DrawNode(rightChild, "NO", "Respuesta: No", false, iacomponent.waitsUsados);
 
                             // Dibujar subnodos (hijo izquierdo)
-                            DrawNode(leftSub1, "H", "Generar un camino de huida", iacomponent.estadoDebugger == 1,iacomponent.dangerLevel*(1-iacomponent.hasHuidaPath));
-                            DrawNode(leftSub2, "I", "Generar un camino de ida", iacomponent.estadoDebugger == 2,(1-iacomponent.dangerLevel)*(1-iacomponent.hasPath));
-                            DrawNode(leftSub3, "W", "Esperar para decidir", iacomponent.estadoDebugger == 5,iacomponent.waitsUsados);
+                            DrawNode(leftSub1, "H", "Generar un camino de huida", iacomponent.estadoDebugger == 1, iacomponent.dangerLevel * (1 - iacomponent.hasHuidaPath));
+                            DrawNode(leftSub2, "I", "Generar un camino de ida", iacomponent.estadoDebugger == 2, (1 - iacomponent.dangerLevel) * (1 - iacomponent.hasPath));
+                            DrawNode(leftSub3, "W", "Esperar para decidir", iacomponent.estadoDebugger == 5, iacomponent.waitsUsados);
 
                             // Dibujar subnodos (hijo derecho)
-                            DrawNode(rightSub1, "NPC", "Mover al NPC a una nueva posición", iacomponent.estadoDebugger == 3, iacomponent.hasPath*(1-iacomponent.inPositionToPlaceBomb));
-                            DrawNode(rightSub2, "B", "Poner una bomba en la posición actual", iacomponent.estadoDebugger == 4, iacomponent.inPositionToPlaceBomb*iacomponent.canEscapeAfterBomb);
+                            DrawNode(rightSub1, "NPC", "Mover al NPC a una nueva posición", iacomponent.estadoDebugger == 3, iacomponent.hasPath * (1 - iacomponent.inPositionToPlaceBomb));
+                            DrawNode(rightSub2, "B", "Poner una bomba en la posición actual", iacomponent.estadoDebugger == 4, iacomponent.inPositionToPlaceBomb * iacomponent.canEscapeAfterBomb);
                             DrawNode(rightSub3, "W", "Esperar y no realizar ninguna acción", iacomponent.estadoDebugger == 6, iacomponent.waitsUsados);
 
                             // Espaciado para evitar superposición con otros elementos
@@ -1446,18 +1521,18 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                             ImGui::BulletText("Distancia: %.2f", iacomponent.distanceTraveled);
 
                             EmpezarModo3D();
-                            DibujarCubo({iacomponent.dondeVoyZ *2, 0.0f, iacomponent.dondeVoyX *2}, size, size/2, size, MY_VIOLET);
-                            DibujarAlambresCubo({iacomponent.dondeVoyZ *2, 0.0f, iacomponent.dondeVoyX *2}, size, size/2, size, MY_BLACK);
+                            DibujarCubo({iacomponent.dondeVoyZ * 2, 0.0f, iacomponent.dondeVoyX * 2}, size, size / 2, size, MY_VIOLET);
+                            DibujarAlambresCubo({iacomponent.dondeVoyZ * 2, 0.0f, iacomponent.dondeVoyX * 2}, size, size / 2, size, MY_BLACK);
 
-                            DibujarCubo({iacomponent.buscoCaminoZ *2, 0.0f, iacomponent.buscoCaminoX *2}, size, size*2, size, MY_LIME);
-                            DibujarAlambresCubo({iacomponent.buscoCaminoZ *2, 0.0f, iacomponent.buscoCaminoX *2}, size, size*2, size, MY_BLACK);
+                            DibujarCubo({iacomponent.buscoCaminoZ * 2, 0.0f, iacomponent.buscoCaminoX * 2}, size, size * 2, size, MY_LIME);
+                            DibujarAlambresCubo({iacomponent.buscoCaminoZ * 2, 0.0f, iacomponent.buscoCaminoX * 2}, size, size * 2, size, MY_BLACK);
 
                             // DibujarCubo({iacomponent.siguienteCaminoZ *2, 0.0f, iacomponent.siguienteCaminoX *2}, size, size*2, size, MY_SKYBLUE);
                             // DibujarAlambresCubo({iacomponent.siguienteCaminoZ *2, 0.0f, iacomponent.siguienteCaminoX *2}, size, size*2, size, MY_BLACK);
 
-
                             // Recorrer los vectores camx y camz
-                            for (size_t i = 1; i < iacomponent.camx.size(); ++i) {
+                            for (size_t i = 1; i < iacomponent.camx.size(); ++i)
+                            {
                                 float posX = iacomponent.camx[i] * 2.0f;
                                 float posZ = iacomponent.camz[i] * 2.0f;
 
@@ -1552,35 +1627,41 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
             }
         }
 
-        if(show_fisicas){
-            for(auto e : em.getEntities()){
-                if(e.type == EntityType::PLAYER || e.type == EntityType::NPC){
-                    auto &fisica = em.fisicas.get(e.fisica_key); 
+        if (show_fisicas)
+        {
+            for (auto e : em.getEntities())
+            {
+                if (e.type == EntityType::PLAYER || e.type == EntityType::NPC)
+                {
+                    auto &fisica = em.fisicas.get(e.fisica_key);
                     auto &render = em.renders.get(e.render_key);
-                    //ImGui::SetNextWindowPos(ImVec2(10, GetScreenHeight() - 510), ImGuiCond_Once); // Posición: lado izquierdo abajo
-                    //ImGui::SetNextWindowSize(ImVec2(600, 500), ImGuiCond_Once);                   // Tamaño más grande de la ventana
-                    //ImGui::Begin("Mapa");
+                    // ImGui::SetNextWindowPos(ImVec2(10, GetScreenHeight() - 510), ImGuiCond_Once); // Posición: lado izquierdo abajo
+                    // ImGui::SetNextWindowSize(ImVec2(600, 500), ImGuiCond_Once);                   // Tamaño más grande de la ventana
+                    // ImGui::Begin("Mapa");
                     //// Dibujar la matriz como una tabla editable
-                    //ImGui::Text("Mapa del juego:");
-                    //ImGui::End();
-
+                    // ImGui::Text("Mapa del juego:");
+                    // ImGui::End();
 
                     EmpezarModo3D();
-                    DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, size, size/2, size, MY_VIOLET);
-                    //render.size = 1.5f;
+                    DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, size, size / 2, size, MY_VIOLET);
+                    // render.size = 1.5f;
                     render.color = MY_TRANSPARENTE;
 
-                    if(fisica.vx > 0){
-                        DibujarCubo({fisica.x, fisica.y+1.5f, fisica.z+1.0f}, 0.5f, 0.0f, 2.0f, MY_WHITE);
+                    if (fisica.vx > 0)
+                    {
+                        DibujarCubo({fisica.x, fisica.y + 1.5f, fisica.z + 1.0f}, 0.5f, 0.0f, 2.0f, MY_WHITE);
                     }
-                    if(fisica.vx < 0){
-                        DibujarCubo({fisica.x, fisica.y+1.5f, fisica.z-1.0f}, 0.5f, 0.0f, 2.0f, MY_WHITE);
+                    if (fisica.vx < 0)
+                    {
+                        DibujarCubo({fisica.x, fisica.y + 1.5f, fisica.z - 1.0f}, 0.5f, 0.0f, 2.0f, MY_WHITE);
                     }
-                    if(fisica.vz > 0){
-                        DibujarCubo({fisica.x+1.0f, fisica.y+1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_WHITE);
+                    if (fisica.vz > 0)
+                    {
+                        DibujarCubo({fisica.x + 1.0f, fisica.y + 1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_WHITE);
                     }
-                    if(fisica.vz < 0){
-                        DibujarCubo({fisica.x-1.0f, fisica.y+1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_WHITE);
+                    if (fisica.vz < 0)
+                    {
+                        DibujarCubo({fisica.x - 1.0f, fisica.y + 1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_WHITE);
                     }
 
                     // DibujarCubo({iacomponent.dondeVoyZ *2, 0.0f, iacomponent.dondeVoyX *2}, size, size/2, size, MY_VIOLET);
@@ -1601,22 +1682,27 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                     AcabarModo3D();
                 }
             }
-        } else {
-            for(auto e : em.getEntities()){
-                if(e.type == EntityType::PLAYER){
-                    auto &fisica = em.fisicas.get(e.fisica_key); 
+        }
+        else
+        {
+            for (auto e : em.getEntities())
+            {
+                if (e.type == EntityType::PLAYER)
+                {
+                    auto &fisica = em.fisicas.get(e.fisica_key);
                     auto &render = em.renders.get(e.render_key);
                     EmpezarModo3D();
-                    //DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, size, size/2, size, MY_VIOLET);
+                    // DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, size, size/2, size, MY_VIOLET);
                     render.size = 2.0f;
                     render.color = MY_BLUE;
                     AcabarModo3D();
                 }
-                if(e.type == EntityType::NPC){
-                    auto &fisica = em.fisicas.get(e.fisica_key); 
+                if (e.type == EntityType::NPC)
+                {
+                    auto &fisica = em.fisicas.get(e.fisica_key);
                     auto &render = em.renders.get(e.render_key);
                     EmpezarModo3D();
-                    //DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, size, size/2, size, MY_VIOLET);
+                    // DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, size, size/2, size, MY_VIOLET);
                     render.size = 2.0f;
                     render.color = MY_RED;
                     AcabarModo3D();

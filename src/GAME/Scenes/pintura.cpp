@@ -186,7 +186,7 @@ void Pintura::iniciarTodo()
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
-    mapSystem.printMap();
+    mapSystem.printColorMap();
 }
 
 void Pintura::reset()
@@ -399,4 +399,58 @@ void Pintura::probarPowerUp()
     {
         gameplay.aplicarPowerUp(em.getEntityOfType(EntityType::PLAYER), PowerUpType::BOMB_UP);
     }
+}
+
+
+
+int Pintura::setGanador()
+{
+    auto matrizPintura = mapSystem.getColorMap();
+
+    int contPlayer = 0;
+    int contNpc = 0;
+    int contNpc2 = 0;
+    int contNpc3 = 0;
+
+    for (int i = 0; i < matrizPintura.size(); i++)
+    {
+        for (int j = 0; j < matrizPintura[i].size(); j++)
+        {
+            if (matrizPintura[i][j] == 1)
+            {
+                contPlayer++;
+            }
+            if (matrizPintura[i][j] == 2)
+            {
+                contNpc++;
+            }
+            if (matrizPintura[i][j] == 3)
+            {
+                contNpc2++;
+            }
+            if (matrizPintura[i][j] == 4)
+            {
+                contNpc3++;
+            }
+        }
+    }
+
+    if (contPlayer > contNpc && contPlayer > contNpc2 && contPlayer > contNpc3)
+    {
+        return 1;
+    }
+    if (contNpc > contPlayer && contNpc > contNpc2 && contNpc > contNpc3)
+    {
+        return 2;
+    }
+    if (contNpc2 > contPlayer && contNpc2 > contNpc && contNpc2 > contNpc3)
+    {
+        return 3;
+    }
+    if (contNpc3 > contPlayer && contNpc3 > contNpc && contNpc3 > contNpc2)
+    {
+        return 4;
+    }
+
+
 }

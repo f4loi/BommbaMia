@@ -30,8 +30,18 @@ public:
 
     int getHeight() const;
 
+    //METODOS PARA EL MODO PINTURA
+    void setTileColor(int x, int y, int value);
+
+    int getTileColor(int x, int y) const;
+
+    void printColorMap() const;
+
+    const std::vector<std::vector<int>> &getColorMap() const;
+
 private:
     std::vector<std::vector<int>> mapMatrix; // La matriz bidimensional del mapa
+    std::vector<std::vector<int>> ColorMatrix;
     int width, height;                       // Dimensiones del mapa
 };
 

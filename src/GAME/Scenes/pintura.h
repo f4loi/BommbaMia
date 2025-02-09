@@ -63,6 +63,7 @@ public:
     void comprobarEscena(EntityManager &em, Entity &p);
     void iniciarMap();
     void configurarEventos();
+    int setGanador();
 
     void probarPowerUp();
 
