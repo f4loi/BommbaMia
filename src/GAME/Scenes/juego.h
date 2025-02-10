@@ -44,6 +44,7 @@ private:
     const int cuadrosSegundosIniciales = 180;
     bool perdido;
     bool animacion;
+    bool pintura = false;
 
     void manejarInput();
 

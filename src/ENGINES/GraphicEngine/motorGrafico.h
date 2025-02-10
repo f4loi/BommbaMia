@@ -126,7 +126,7 @@ public:
             - sistema de fisicas
             -bool de si la animacion esta en marcha
     */
-    void gameRender(EntityManager &em, int seleccionActual, float, MapSystem &mapMatrix, int, const FisicaSystem &physics, bool perdido, bool &animacion);
+    void gameRender(EntityManager &em, int seleccionActual, float, MapSystem &mapMatrix, int, const FisicaSystem &physics, bool perdido, bool &animacion, bool pintura);
 
     /*
         Método: menuRender

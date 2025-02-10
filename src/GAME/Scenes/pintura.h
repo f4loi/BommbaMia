@@ -24,13 +24,13 @@ private:
     GameplaySystem gameplay;
     RenderSystem renderSys;
     EntityManager em;
-    std::shared_ptr<AlmondSE> soundEngine; // Usar un puntero único para AlmondSE 
+    std::shared_ptr<AlmondSE> soundEngine; // Usar un puntero único para AlmondSE
     FisicaSystem physics;
     IASystem iaSystem;
     InputSystem inputSystem;
     MapSystem mapSystem;
     EventSystem eventSystem;
-    //Enemy enemy;
+    // Enemy enemy;
 
     bool jugando;
     int seleccionActual;
@@ -44,6 +44,7 @@ private:
     const int cuadrosSegundosIniciales = 180;
     bool perdido;
     bool animacion;
+    bool pintura = true;
 
     void manejarInput();
 

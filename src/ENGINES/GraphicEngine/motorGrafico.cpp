@@ -342,7 +342,7 @@ void ElMotorRaylib::dibujaHud(float r)
 void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
                                MapSystem &mapMatrix,
                                int contadorCuadrosSegundosIniciales,
-                               const FisicaSystem &physics, bool perdido, bool &animacion)
+                               const FisicaSystem &physics, bool perdido, bool &animacion, bool pintura)
 {
 
     // Renderizar el contenido del juego con Raylib
@@ -367,7 +367,11 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
     em.forEach(EntityType::POWERUP, [this, &em, &physics](const Entity &e)
                { this->dibujaEntidad(em, e, physics); });
 
-    pintarCuadrados(mapMatrix);
+    if (pintura)
+    {
+        pintarCuadrados(mapMatrix);
+    }
+
     AcabarModo3D();
 
     dibujaHud(r);
