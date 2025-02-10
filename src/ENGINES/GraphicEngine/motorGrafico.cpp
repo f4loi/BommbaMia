@@ -367,6 +367,7 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
     em.forEach(EntityType::POWERUP, [this, &em, &physics](const Entity &e)
                { this->dibujaEntidad(em, e, physics); });
 
+    pintarCuadrados(mapMatrix);
     AcabarModo3D();
 
     dibujaHud(r);
@@ -374,10 +375,49 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
     dibujaTiempoInicial(contadorCuadrosSegundosIniciales, animacion);
     dibujaGameover(perdido);
     animacionInicio(animacion);
-
+    
     DrawFPS(10, 10);
 
     ImGuiRendeUI(em, mapMatrix, physics);
+}
+
+/*
+    pintarCuadros
+
+*/
+
+void ElMotorRaylib::pintarCuadrados(MapSystem &mapMatrix)
+{
+    auto mapaPintar = mapMatrix.getColorMap();
+    MiVector3 aux{size, size, size};
+    MiVector3 aux2{0.0f, 0.0f, 0.0f};
+
+    for (int i = 0; i < mapaPintar.size(); i++)
+    {
+        for (int j = 0; j < mapaPintar[i].size(); j++)
+        {
+            if (mapaPintar[i][j] == 1)
+            {
+                DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_BLACK);
+                DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
+            }
+            else if (mapaPintar[i][j] == 2)
+            {
+                DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_BLUE);
+                DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
+            }
+            else if (mapaPintar[i][j] == 3)
+            {
+                DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_BROWN);
+                DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
+            }
+            else if (mapaPintar[i][j]== 4)
+            {
+                DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_GREEN);
+                DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
+            }
+        }
+    }
 }
 
 /*
@@ -1178,7 +1218,6 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
         if (show_paint_map_window)
         {
             // Obtener la matriz del mapa de pintura
-            
 
             ImGui::SetNextWindowPos(ImVec2(10, GetScreenHeight() - 310), ImGuiCond_Once); // Ubicación a la derecha del mapa normal
             ImGui::SetNextWindowSize(ImVec2(300, 300), ImGuiCond_Once);

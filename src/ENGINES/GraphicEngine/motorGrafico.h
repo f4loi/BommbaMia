@@ -285,6 +285,8 @@ public:
     void DibujarTextura(const std::string &nombre, float x, float y, float escala = 1.0f, float rotacion = 0.0f, MiColor color = {255, 255, 255, 255});
     void LiberarTexturas();
 
+    void pintarCuadrados(MapSystem &mapMatrix);
+
 private:
     /*
         Constructor: ElMotorRaylib
