@@ -34,7 +34,12 @@ Juego::Juego(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine)
 
 Juego::~Juego()
 {
-    soundEngine->shutdown();
+    if (soundEngine)
+    {
+        soundEngine->shutdown();
+    }
+    eventSystem.clear();
+    em.clear();
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     motorRaylib.closeMotor();
 }
@@ -53,6 +58,8 @@ void Juego::configurarEventos()
 
     eventSystem.subscribe(EventType::MOVE_DOWN, [this](Entity &entity) {});
 
+    eventSystem.subscribe(EventType::ENTER, [this](Entity &entity) {});
+
     // Suscribirse al evento de colocar bomba.
     eventSystem.subscribe(EventType::PLACE_BOMB, [this](Entity &entity)
                           { bombSystem.crearBomba(entity, em, mapSystem); });
@@ -60,8 +67,6 @@ void Juego::configurarEventos()
     // Suscribirse al evento de pausa.
     eventSystem.subscribe(EventType::PAUSE, [this](Entity &entity)
                           { jugando = !jugando; });
-
-    
 }
 
 // ================================================================
@@ -193,31 +198,40 @@ void Juego::iniciarTodo()
 
 void Juego::reset()
 {
-    // bt b;
-    Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
-    soundEngine->stopSound(em, musicaPartida);
+    // Detener la música de la partida.
+    try
+    {
+        Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
+        soundEngine->stopSound(em, musicaPartida);
+    }
+    catch (const std::runtime_error &ex)
+    {
+        // Si no se encuentra la entidad SOUND, se puede omitir.
+    }
 
+    // Eliminar todas las entidades existentes.
     auto entities = em.getEntities();
     for (int i = entities.size() - 1; i >= 0; --i)
     {
         em.eraseEntity(entities[i].getId());
     }
 
-    this->iniciarEntidades();
-    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
-    const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
-    iniciarMap();
-    // limpiamos los nodos antes de iniciar la ia
-    iniciarIA();
-    // b.limpiarNpcPath(); // Limpia el vector
-    motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
-
+    // Reiniciar contadores y banderas del estado de la partida.
     minutosDeJuego = 3;
     contadorCuadrosJuego = 0;
     segundosIniciales = true;
     contadorCuadrosSegundosIniciales = 0;
     perdido = false;
     animacion = true;
+
+    // Re-inicializar la escena:
+    iniciarEntidades();
+    iniciarMap();
+    iniciarIA();
+
+    // Redibujar los bloques destruibles usando la instancia existente de motorRaylib.
+    const auto &mapMatrix = mapSystem.getMap();
+    motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
 }
 
 // ================================================================
@@ -235,8 +249,8 @@ void Juego::bucleJuegoUpdate()
     // Obtenemos la entidad del jugador
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
 
-    Entity &npc = em.getEntityOfType(EntityType::NPC);
-    auto &fisica = em.fisicas.get(npc.fisica_key);
+    // Entity &npc = em.getEntityOfType(EntityType::NPC);
+    // auto &fisica = em.fisicas.get(npc.fisica_key);
     if (!PausarJuego)
     {
         if (!segundosIniciales && !perdido && !animacion)
@@ -291,7 +305,7 @@ void Juego::bucleJuegoRender()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.empezarEscena();
-    
+
     motorRaylib.gameRender(em, seleccionActual, tiempoRestante, mapSystem, contadorCuadrosSegundosIniciales, physics, perdido, animacion, pintura);
     motorRaylib.acabarEscena();
 }
@@ -299,6 +313,25 @@ void Juego::bucleJuegoRender()
 // ================================================================
 //                    MÉTODOS AUXILIARES
 // ================================================================
+
+void Juego::iniciarRonda()
+{
+    reset();
+}
+
+void Juego::finalizarRonda(bool ganaJugador, int id)
+{
+    auto npc = em.getEntity(id);
+    auto &fisica = em.fisicas.get(npc.fisica_key);
+    if (ganaJugador)
+    {
+        rondasGanadasPlayer++;
+    }
+    else
+    {
+        fisica.rondasGanadasNPC++;
+    }
+}
 
 bool Juego::getTiempo()
 {
@@ -329,57 +362,68 @@ bool Juego::getTiempo()
 
 void Juego::comprobarEscena(EntityManager &em, Entity &p)
 {
-    int contadorEnemigosVivos = 0;
+    int rondasTotales = gameplay.getRondasTotales();
     auto &fisica = em.fisicas.get(p.fisica_key);
-    auto &pw = em.powerUps.get(p.powerUp_key);
-    if (fisica.vida <= 0.0f) // Si el jugador está muerto
-    {
-        perdido = true;
-        // compruebo que tecle enter para volver al menu
-        if (IsKeyPressed(KEY_ENTER))
-        {
-            reset();
-            this->getESM()->SetAnterior(1);
-            getESM()->cambiarEstado("Menu");
-            return;
-        }
-    }
-
+    auto NPCs = em.getEntitiesByType(EntityType::NPC);
+    //--------caso 1: Finaliza tiempo------------
     if (getTiempo() == false)
     {
-        perdido = true;
-        // compruebo que tecle enter para volver al menu
-        if (IsKeyPressed(KEY_ENTER))
+        if (fisica.vida > 0.0f)
+        {
+            finalizarRonda(true, p.getId());
+        }
+        for (auto &npc : NPCs)
+        {
+            auto &fisica = em.fisicas.get(npc.fisica_key);
+            if (fisica.vida > 0.0f)
+            {
+                finalizarRonda(false, npc.getId());
+            }
+        }
+        if (inputSystem.getInputMap().at("enter"))
         {
             reset();
-            this->getESM()->SetAnterior(1);
-            this->getESM()->cambiarEstado("Menu");
         }
     }
 
-    std::vector<Entity> NPCs = em.getEntitiesByType(EntityType::NPC);
-    for (auto &e : NPCs)
+    //--------caso 2: Jugador mata NPCS------------
+
+    if (NPCs.size() == 0)
     {
-        auto &fisica = em.fisicas.get(e.fisica_key);
-        auto &pw = em.powerUps.get(e.powerUp_key);
-        if (fisica.vida != 0)
+        finalizarRonda(true, p.getId());
+        if (inputSystem.getInputMap().at("enter"))
         {
-            contadorEnemigosVivos++;
+            reset();
         }
-        if (fisica.vida == 0.0f)
+    }
+
+    //--------caso 3: Jugador muere------------
+    if (fisica.vida <= 0.0f)
+    {
+        if (NPCs.size() == 1)
         {
-            if (pw.collectedPowerUps.size() > 0)
+            finalizarRonda(false, NPCs[0].getId());
+            if (inputSystem.getInputMap().at("enter"))
             {
-                gameplay.recolocarPowerUps(mapSystem, pw.collectedPowerUps);
+                reset();
             }
         }
     }
 
-    if (contadorEnemigosVivos == 0)
+    if (rondasGanadasPlayer == rondasTotales)
     {
-        this->reset();
         this->getESM()->SetAnterior(1);
-        this->getESM()->cambiarEstado("Menu");
+        this->getESM()->cambiarEstado("Victoria");
+    }
+    else
+    {
+        for (auto npc : NPCs)
+        {
+            auto ganador = gameplay.determinarGanadorNPC(em.fisicas.get(npc.fisica_key).rondasGanadasNPC);
+            break;
+        }
+        this->getESM()->SetAnterior(1);
+        this->getESM()->cambiarEstado("Derrota");
     }
     if (segundosIniciales == true && animacion == false && PausarJuego == false)
     {

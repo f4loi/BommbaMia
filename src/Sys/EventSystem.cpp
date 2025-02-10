@@ -16,3 +16,4 @@ void EventSystem::triggerEvent(EventType eventType, Entity& entity) {
 void EventSystem::clear() {
     listeners.clear();
 }
+

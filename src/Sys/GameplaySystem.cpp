@@ -190,3 +190,31 @@ void GameplaySystem::recolocarPowerUps(MapSystem &mapSystem, std::vector<PowerUp
         mapSystem.setTile(x, y, static_cast<int>(powerUp));
     }
 }
+
+
+void GameplaySystem::setRondas(int rondas)
+{
+    if(rondas > 0 && rondas <= 5) 
+    {
+        rondasTotales = rondas;
+    }
+    
+}   
+
+int GameplaySystem::determinarGanadorNPC(int rondasNPC)
+{
+    int ganadorID = 0;
+
+    auto NPCs = em.getEntitiesByType(EntityType::NPC);
+
+    for (auto &npc : NPCs)
+    {
+        
+        if (rondasNPC == rondasTotales)
+        {
+            ganadorID = npc.getId();
+            break;
+        }
+    }
+    return ganadorID;
+}

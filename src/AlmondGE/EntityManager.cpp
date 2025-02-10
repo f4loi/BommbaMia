@@ -228,3 +228,14 @@ MiVector2 EntityManager::getTilePosition(MiVector3 position)
     tilePos.y = (position.z / TILE_SIZE);
     return tilePos;
 }
+
+void EntityManager::clear()
+{
+    entities_.clear();
+    fisicas.clear();
+    renders.clear();
+    powerUps.clear();
+    sounds.clear();
+    bombs.clear();
+    ia.clear();
+}

@@ -31,6 +31,8 @@ struct fisicaComponent
     int maxBombs{3};
     bool encimaBomba{false};
 
+    int rondasGanadasNPC{0};
+
     bool canPushBombs{false}; // Indica si la entidad puede empujar bombas
 
     MiVector3 size{2.0f, 2.0f, 2.0f}; // Tamaño del objeto en el espacio tridimensional
