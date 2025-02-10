@@ -375,7 +375,7 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
     dibujaTiempoInicial(contadorCuadrosSegundosIniciales, animacion);
     dibujaGameover(perdido);
     animacionInicio(animacion);
-    
+
     DrawFPS(10, 10);
 
     ImGuiRendeUI(em, mapMatrix, physics);
@@ -411,7 +411,7 @@ void ElMotorRaylib::pintarCuadrados(MapSystem &mapMatrix)
                 DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_BROWN);
                 DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
             }
-            else if (mapaPintar[i][j]== 4)
+            else if (mapaPintar[i][j] == 4)
             {
                 DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_GREEN);
                 DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
