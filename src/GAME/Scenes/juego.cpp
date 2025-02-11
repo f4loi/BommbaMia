@@ -22,7 +22,7 @@ Juego::Juego(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine)
       inputSystem(&eventSystem),
       seleccionActual(0),
       tiempoRestante(0.0f),
-      minutosDeJuego(3),
+      minutosDeJuego(1),
       contadorCuadrosJuego(0),
       compruebaJuego(true),
       mapSystem(15, 13),
@@ -199,22 +199,13 @@ void Juego::iniciarTodo()
 void Juego::reset()
 {
     // Detener la música de la partida.
-    try
-    {
-        Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
-        soundEngine->stopSound(em, musicaPartida);
-    }
-    catch (const std::runtime_error &ex)
-    {
-        // Si no se encuentra la entidad SOUND, se puede omitir.
-    }
 
+    Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
+    soundEngine->stopSound(em, musicaPartida);
+
+    eventSystem.clear();
     // Eliminar todas las entidades existentes.
-    auto entities = em.getEntities();
-    for (int i = entities.size() - 1; i >= 0; --i)
-    {
-        em.eraseEntity(entities[i].getId());
-    }
+    em.clear();
 
     // Reiniciar contadores y banderas del estado de la partida.
     minutosDeJuego = 3;
@@ -224,14 +215,9 @@ void Juego::reset()
     perdido = false;
     animacion = true;
 
+    configurarEventos();
     // Re-inicializar la escena:
-    iniciarEntidades();
-    iniciarMap();
-    iniciarIA();
-
-    // Redibujar los bloques destruibles usando la instancia existente de motorRaylib.
-    const auto &mapMatrix = mapSystem.getMap();
-    motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
+    iniciarTodo();
 }
 
 // ================================================================
