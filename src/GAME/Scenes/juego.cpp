@@ -64,6 +64,10 @@ void Juego::configurarEventos()
     eventSystem.subscribe(EventType::PLACE_BOMB, [this](Entity &entity)
                           { bombSystem.crearBomba(entity, em, mapSystem); });
 
+    eventSystem.subscribe(EventType::ENTER, [this](Entity &entity)
+                          { reset(); });
+
+
     // Suscribirse al evento de pausa.
     eventSystem.subscribe(EventType::PAUSE, [this](Entity &entity)
                           { jugando = !jugando; });
@@ -351,6 +355,11 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
     int rondasTotales = gameplay.getRondasTotales();
     auto &fisica = em.fisicas.get(p.fisica_key);
     auto NPCs = em.getEntitiesByType(EntityType::NPC);
+
+
+    
+
+
     //--------caso 1: Finaliza tiempo------------
     if (getTiempo() == false)
     {
@@ -366,10 +375,7 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
                 finalizarRonda(false, npc.getId());
             }
         }
-        if (inputSystem.getInputMap().at("enter"))
-        {
-            reset();
-        }
+        
     }
 
     //--------caso 2: Jugador mata NPCS------------
@@ -377,10 +383,7 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
     if (NPCs.size() == 0)
     {
         finalizarRonda(true, p.getId());
-        if (inputSystem.getInputMap().at("enter"))
-        {
-            reset();
-        }
+        
     }
 
     //--------caso 3: Jugador muere------------
@@ -389,12 +392,11 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
         if (NPCs.size() == 1)
         {
             finalizarRonda(false, NPCs[0].getId());
-            if (inputSystem.getInputMap().at("enter"))
-            {
-                reset();
-            }
+            
         }
     }
+
+    
 
     if (rondasGanadasPlayer == rondasTotales)
     {
