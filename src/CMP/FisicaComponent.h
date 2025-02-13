@@ -31,6 +31,7 @@ struct fisicaComponent
     int maxBombs{3};
     bool encimaBomba{false};
 
+    int rondasGanadas{0};
     int rondasGanadasNPC{0};
 
     bool canPushBombs{false}; // Indica si la entidad puede empujar bombas

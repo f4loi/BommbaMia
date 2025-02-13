@@ -64,10 +64,6 @@ void Juego::configurarEventos()
     eventSystem.subscribe(EventType::PLACE_BOMB, [this](Entity &entity)
                           { bombSystem.crearBomba(entity, em, mapSystem); });
 
-    eventSystem.subscribe(EventType::ENTER, [this](Entity &entity)
-                          { reset(); });
-
-
     // Suscribirse al evento de pausa.
     eventSystem.subscribe(EventType::PAUSE, [this](Entity &entity)
                           { jugando = !jugando; });
@@ -221,7 +217,19 @@ void Juego::reset()
 
     configurarEventos();
     // Re-inicializar la escena:
-    iniciarTodo();
+    animacion = true;
+    perdido = false;
+    compruebaJuego = true;
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
+
+    iniciarEntidades();
+    iniciarMap();
+    iniciarIA();
+    motorRaylib.iniciarMotor();
+
+    const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
+    motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
+    mapSystem.printMap();
 }
 
 // ================================================================
@@ -311,11 +319,11 @@ void Juego::iniciarRonda()
 
 void Juego::finalizarRonda(bool ganaJugador, int id)
 {
-    auto npc = em.getEntity(id);
-    auto &fisica = em.fisicas.get(npc.fisica_key);
+    auto entidad = em.getEntity(id);
+    auto &fisica = em.fisicas.get(entidad.fisica_key);
     if (ganaJugador)
     {
-        rondasGanadasPlayer++;
+        fisica.rondasGanadas++;
     }
     else
     {
@@ -356,9 +364,11 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
     auto &fisica = em.fisicas.get(p.fisica_key);
     auto NPCs = em.getEntitiesByType(EntityType::NPC);
 
-
-    
-
+    if (IsKeyPressed(KEY_ENTER))
+    {
+        finalizarRonda(true, p.getId());
+        // reset();
+    }
 
     //--------caso 1: Finaliza tiempo------------
     if (getTiempo() == false)
@@ -375,7 +385,6 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
                 finalizarRonda(false, npc.getId());
             }
         }
-        
     }
 
     //--------caso 2: Jugador mata NPCS------------
@@ -383,7 +392,6 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
     if (NPCs.size() == 0)
     {
         finalizarRonda(true, p.getId());
-        
     }
 
     //--------caso 3: Jugador muere------------
@@ -392,27 +400,27 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
         if (NPCs.size() == 1)
         {
             finalizarRonda(false, NPCs[0].getId());
-            
         }
     }
 
-    
-
-    if (rondasGanadasPlayer == rondasTotales)
+    if (fisica.rondasGanadas == rondasTotales)
     {
         this->getESM()->SetAnterior(1);
-        this->getESM()->cambiarEstado("Victoria");
+        this->getESM()->cambiarEstado("Menu");
     }
-    else
+
+    for (auto npc : NPCs)
     {
-        for (auto npc : NPCs)
+        auto &fisicaNPC = em.fisicas.get(npc.fisica_key);
+        if (fisicaNPC.rondasGanadasNPC == rondasTotales)
         {
             auto ganador = gameplay.determinarGanadorNPC(em.fisicas.get(npc.fisica_key).rondasGanadasNPC);
             break;
         }
-        this->getESM()->SetAnterior(1);
-        this->getESM()->cambiarEstado("Derrota");
     }
+    this->getESM()->SetAnterior(1);
+    this->getESM()->cambiarEstado("Menu");
+
     if (segundosIniciales == true && animacion == false && PausarJuego == false)
     {
         contadorCuadrosSegundosIniciales++;

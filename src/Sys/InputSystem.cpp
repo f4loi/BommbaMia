@@ -26,7 +26,6 @@ void InputSystem::actualizarInputMap(Entity& player) {
         if (inputMap["moveDown"]) eventSystem->triggerEvent(EventType::MOVE_DOWN, player);
         if (inputMap["placeBomb"]) eventSystem->triggerEvent(EventType::PLACE_BOMB, player);
         if (inputMap["pause"]) eventSystem->triggerEvent(EventType::PAUSE, player);
-        if (inputMap["enter"]) eventSystem->triggerEvent(EventType::ENTER, player);
     }
 }
 
