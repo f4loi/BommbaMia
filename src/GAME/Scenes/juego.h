@@ -70,6 +70,7 @@ public:
     void configurarEventos();
     void iniciarRonda();
     void finalizarRonda(bool ganaJugador, int id);
+    void comprobarJugadores();
 
 
     void probarPowerUp();

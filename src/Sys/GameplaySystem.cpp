@@ -84,7 +84,7 @@ void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porc
     int filas = mapSystem.getHeight();
     int columnas = mapSystem.getWidth();
 
-     // Lista predefinida de power-ups
+    // Lista predefinida de power-ups
     std::vector<PowerUpType> listaPowerUps = {
         // 9 BOMB_UP
         PowerUpType::BOMB_UP, PowerUpType::BOMB_UP, PowerUpType::BOMB_UP,
@@ -103,7 +103,7 @@ void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porc
         PowerUpType::EXP_RANGE_DOWN,
 
         // 4 SPEED_UP
-        //PowerUpType::SPEED_UP, PowerUpType::SPEED_UP, PowerUpType::SPEED_UP, PowerUpType::SPEED_UP,
+        // PowerUpType::SPEED_UP, PowerUpType::SPEED_UP, PowerUpType::SPEED_UP, PowerUpType::SPEED_UP,
 
         // 4 SPEED_DOWN
         PowerUpType::SPEED_DOWN, PowerUpType::SPEED_DOWN, PowerUpType::SPEED_DOWN, PowerUpType::SPEED_DOWN,
@@ -191,15 +191,13 @@ void GameplaySystem::recolocarPowerUps(MapSystem &mapSystem, std::vector<PowerUp
     }
 }
 
-
 void GameplaySystem::setRondas(int rondas)
 {
-    if(rondas > 0 && rondas <= 5) 
+    if (rondas > 0 && rondas <= 5)
     {
         rondasTotales = rondas;
     }
-    
-}   
+}
 
 int GameplaySystem::determinarGanadorNPC(int rondasNPC)
 {
@@ -209,7 +207,7 @@ int GameplaySystem::determinarGanadorNPC(int rondasNPC)
 
     for (auto &npc : NPCs)
     {
-        
+
         if (rondasNPC == rondasTotales)
         {
             ganadorID = npc.getId();
@@ -217,4 +215,52 @@ int GameplaySystem::determinarGanadorNPC(int rondasNPC)
         }
     }
     return ganadorID;
+}
+
+/*
+        Método: aplicarModoFantasma
+        -------------------
+        Vuelve a la entidad pasada a su modo fantasma
+        INPUTS:
+
+entitymanager para acceder a los componentes
+entidad: la entidad que se vuelve fantasma, ya sea un jugador o un npc*/
+void GameplaySystem::aplicarModoFantasma(EntityManager &em, Entity &entidad)
+{
+    auto &fisica = em.fisicas.get(entidad.fisica_key);
+
+    if (fisica.esFantasma == false)
+    {
+        auto &render = em.renders.get(entidad.render_key);
+        render.color.r = 253;
+        render.color.g = 249;
+        render.color.b = 0;
+        render.color.a = 127;
+
+        // les bajo la velocidad, la inicial es 0.15f
+        fisica.vx = 0.05f;
+        fisica.vz = 0.05f;
+    }
+}
+
+/*
+        Método: aplicarModoFantasmaNPC
+        -------------------
+        Vuelve a la entidad pasada a su modo fantasma no modifica velocidad
+        INPUTS:
+
+entitymanager para acceder a los componentes
+entidad: la entidad que se vuelve fantasma, ya sea un jugador o un npc*/
+void GameplaySystem::aplicarModoFantasmaNPC(EntityManager &em, Entity &entidad)
+{
+    auto &fisica = em.fisicas.get(entidad.fisica_key);
+
+    if (fisica.esFantasma == false)
+    {
+        auto &render = em.renders.get(entidad.render_key);
+        render.color.r = 253;
+        render.color.g = 249;
+        render.color.b = 0;
+        render.color.a = 127;
+    }
 }

@@ -17,9 +17,10 @@ public:
     void setRondas(int rondas);
     int determinarGanadorNPC(int rondasNPC);
     int getRondasTotales() { return rondasTotales; }
+    void aplicarModoFantasma(EntityManager &em, Entity &entidad);
+    void aplicarModoFantasmaNPC(EntityManager &em, Entity &entidad);
 
-private:
-    EntityManager &em;
+    private : EntityManager &em;
 
     int rondasTotales = 3;
 };

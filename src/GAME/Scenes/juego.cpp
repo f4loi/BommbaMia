@@ -61,8 +61,8 @@ void Juego::configurarEventos()
     eventSystem.subscribe(EventType::ENTER, [this](Entity &entity) {});
 
     // Suscribirse al evento de colocar bomba.
-    eventSystem.subscribe(EventType::PLACE_BOMB, [this](Entity &entity)
-                          { bombSystem.crearBomba(entity, em, mapSystem); });
+    // eventSystem.subscribe(EventType::PLACE_BOMB, [this](Entity &entity)
+    //                       { bombSystem.crearBomba(entity, em, mapSystem); });
 
     // Suscribirse al evento de pausa.
     eventSystem.subscribe(EventType::PAUSE, [this](Entity &entity)
@@ -246,7 +246,7 @@ void Juego::bucleJuegoUpdate()
 
     // Obtenemos la entidad del jugador
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
-
+    auto fisicaPlayer = em.fisicas.get(player.fisica_key);
     // Entity &npc = em.getEntityOfType(EntityType::NPC);
     // auto &fisica = em.fisicas.get(npc.fisica_key);
     if (!PausarJuego)
@@ -272,6 +272,19 @@ void Juego::bucleJuegoUpdate()
             float deltaTime = 0.016f;
             physics.update(em, inputMap, mapSystem, gameplay);
 
+            if(fisicaPlayer.vida<=0)
+            {
+                fisicaPlayer.esFantasma = true;
+            }
+
+            if (inputMap.at("placeBomb") && fisicaPlayer.esFantasma == false)
+            {
+                bombSystem.crearBomba(player, em, mapSystem);
+            }
+            else if (inputMap.at("placeBomb") && fisicaPlayer.esFantasma == true)
+            {
+                fisicaPlayer.estuneo = true;
+            }
             // 3 Actualizar bombas
             bombSystem.updateBombs(em, soundEngine.get(), deltaTime, mapSystem);
 
@@ -295,6 +308,7 @@ void Juego::bucleJuegoUpdate()
     soundEngine->update();
 
     // 6) Comprobar condiciones del juego
+    comprobarJugadores();
     comprobarEscena(em, player);
 }
 
@@ -358,11 +372,26 @@ bool Juego::getTiempo()
     return true;
 }
 
+void Juego::comprobarJugadores()
+{
+    auto player = em.getEntityOfType(EntityType::PLAYER);
+    auto fisicaPlayer = em.fisicas.get(player.fisica_key);
+
+    if(fisicaPlayer.vida<=0)
+    {
+        fisicaPlayer.esFantasma = true;
+        gameplay.aplicarModoFantasma(em, player);
+    }
+
+}
+
 void Juego::comprobarEscena(EntityManager &em, Entity &p)
 {
     int rondasTotales = gameplay.getRondasTotales();
     auto &fisica = em.fisicas.get(p.fisica_key);
     auto NPCs = em.getEntitiesByType(EntityType::NPC);
+
+    
 
     if (IsKeyPressed(KEY_ENTER))
     {
@@ -418,8 +447,8 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
             break;
         }
     }
-    this->getESM()->SetAnterior(1);
-    this->getESM()->cambiarEstado("Menu");
+    // this->getESM()->SetAnterior(1);
+    // this->getESM()->cambiarEstado("Menu");
 
     if (segundosIniciales == true && animacion == false && PausarJuego == false)
     {

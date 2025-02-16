@@ -353,7 +353,32 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
     em.forEach(EntityType::PLAYER, [this, &em, &physics](const Entity &e)
                {
         auto &fisica = em.fisicas.get(e.fisica_key);
-        this->dibujaEntidad(em, e, physics); });
+        this->dibujaEntidad(em, e, physics); 
+        if(fisica.estuneo == true){
+            auto &render = em.renders.get(e.render_key);
+            fisica.tiempoCarga += GetFrameTime();  // Acumular tiempo
+             // Calcular opacidad basada en el tiempo (0.0 -> 127, 1.0 -> 255)
+            float progreso = std::clamp(fisica.tiempoCarga / 1.0f, 0.0f, 1.0f);
+            render.color.a = 127 + (progreso * (255 - 127));  // Aumentar opacidad progresivamente
+
+        if (fisica.tiempoCarga >= 1.0f)  // Si ha pasado 1 segundo
+        {
+            fisica.cargaCompletada = true;
+        }
+
+        if (fisica.cargaCompletada)
+        {
+            // Dibujar un cubo amarillo encima de la entidad
+            DibujarCubo({fisica.x, fisica.y, fisica.z}, 2.0f, 4.0f, 2.0f, MY_ORANGE);
+            if(fisica.tiempoCarga >= 1.5f){
+            fisica.tiempoCarga = 0.0f;
+            fisica.cargaCompletada = false;
+            fisica.estuneo = false;
+            render.color.a = 127;
+            }
+
+        }
+        } });
 
     em.forEach(EntityType::BOMBA, [this, &em, &physics](const Entity &e)
                { this->dibujaEntidad(em, e, physics); });

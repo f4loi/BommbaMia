@@ -31,6 +31,11 @@ struct fisicaComponent
     int maxBombs{3};
     bool encimaBomba{false};
 
+    bool esFantasma{false};
+    bool cargaCompletada{false};
+    float tiempoCarga{0.0f};
+    bool estuneo{false};
+
     int rondasGanadas{0};
     int rondasGanadasNPC{0};
 
