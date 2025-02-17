@@ -65,6 +65,7 @@ public:
     void iniciarMap();
     void configurarEventos();
     int setGanador();
+    void finalizarRonda(bool ganaJugador, int id);
 
     void probarPowerUp();
 

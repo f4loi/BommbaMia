@@ -324,60 +324,83 @@ bool Pintura::getTiempo()
     return true;
 }
 
+void Pintura::finalizarRonda(bool ganaJugador, int id)
+{
+    auto entidad = em.getEntity(id);
+    auto &fisica = em.fisicas.get(entidad.fisica_key);
+    if (ganaJugador)
+    {
+        fisica.rondasGanadas++;
+    }
+    else
+    {
+        fisica.rondasGanadasNPC++;
+    }
+}
+
 void Pintura::comprobarEscena(EntityManager &em, Entity &p)
 {
-    int contadorEnemigosVivos = 0;
+    int rondasTotales = gameplay.getRondasTotales();
     auto &fisica = em.fisicas.get(p.fisica_key);
-    auto &pw = em.powerUps.get(p.powerUp_key);
-    if (fisica.vida <= 0.0f) // Si el jugador está muerto
+    auto NPCs = em.getEntitiesByType(EntityType::NPC);
+
+    if (IsKeyPressed(KEY_ENTER))
     {
-        perdido = true;
-        // compruebo que tecle enter para volver al menu
-        if (IsKeyPressed(KEY_ENTER))
-        {
-            reset();
-            this->getESM()->SetAnterior(1);
-            getESM()->cambiarEstado("Menu");
-            return;
-        }
+        finalizarRonda(true, p.getId());
+        // reset();
     }
 
+    //--------caso 1: Finaliza tiempo------------
     if (getTiempo() == false)
     {
-        perdido = true;
-        // compruebo que tecle enter para volver al menu
-        if (IsKeyPressed(KEY_ENTER))
+        if (fisica.vida > 0.0f)
         {
-            reset();
-            this->getESM()->SetAnterior(1);
-            this->getESM()->cambiarEstado("Menu");
+            finalizarRonda(true, p.getId());
         }
-    }
-
-    std::vector<Entity> NPCs = em.getEntitiesByType(EntityType::NPC);
-    for (auto &e : NPCs)
-    {
-        auto &fisica = em.fisicas.get(e.fisica_key);
-        auto &pw = em.powerUps.get(e.powerUp_key);
-        if (fisica.vida != 0)
+        for (auto &npc : NPCs)
         {
-            contadorEnemigosVivos++;
-        }
-        if (fisica.vida == 0.0f)
-        {
-            if (pw.collectedPowerUps.size() > 0)
+            auto &fisica = em.fisicas.get(npc.fisica_key);
+            if (fisica.vida > 0.0f)
             {
-                gameplay.recolocarPowerUps(mapSystem, pw.collectedPowerUps);
+                finalizarRonda(false, npc.getId());
             }
         }
     }
 
-    if (contadorEnemigosVivos == 0)
+    //--------caso 2: Jugador mata NPCS------------
+
+    if (NPCs.size() == 0)
     {
-        this->reset();
+        finalizarRonda(true, p.getId());
+    }
+
+    //--------caso 3: Jugador muere------------
+    if (fisica.vida <= 0.0f)
+    {
+        if (NPCs.size() == 1)
+        {
+            finalizarRonda(false, NPCs[0].getId());
+        }
+    }
+
+    if (fisica.rondasGanadas == rondasTotales)
+    {
         this->getESM()->SetAnterior(1);
         this->getESM()->cambiarEstado("Menu");
     }
+
+    for (auto npc : NPCs)
+    {
+        auto &fisicaNPC = em.fisicas.get(npc.fisica_key);
+        if (fisicaNPC.rondasGanadasNPC == rondasTotales)
+        {
+            auto ganador = gameplay.determinarGanadorNPC(em.fisicas.get(npc.fisica_key).rondasGanadasNPC);
+            break;
+        }
+    }
+    // this->getESM()->SetAnterior(1);
+    // this->getESM()->cambiarEstado("Menu");
+
     if (segundosIniciales == true && animacion == false && PausarJuego == false)
     {
         contadorCuadrosSegundosIniciales++;
@@ -400,8 +423,6 @@ void Pintura::probarPowerUp()
         gameplay.aplicarPowerUp(em.getEntityOfType(EntityType::PLAYER), PowerUpType::BOMB_UP);
     }
 }
-
-
 
 int Pintura::setGanador()
 {
@@ -451,6 +472,4 @@ int Pintura::setGanador()
     {
         return 4;
     }
-
-
 }

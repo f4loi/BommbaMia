@@ -272,9 +272,17 @@ void Juego::bucleJuegoUpdate()
             float deltaTime = 0.016f;
             physics.update(em, inputMap, mapSystem, gameplay);
 
-            if(fisicaPlayer.vida<=0)
+            if (fisicaPlayer.vida <= 0)
             {
                 fisicaPlayer.esFantasma = true;
+            }
+            auto NPCs = em.getEntitiesByType(EntityType::NPC);
+            for(auto npc : NPCs){
+                auto &fisica = em.fisicas.get(npc.fisica_key);
+                if (fisica.vida <= 0)
+                {
+                    fisica.esFantasma = true;
+                }
             }
 
             if (inputMap.at("placeBomb") && fisicaPlayer.esFantasma == false)
@@ -377,12 +385,23 @@ void Juego::comprobarJugadores()
     auto player = em.getEntityOfType(EntityType::PLAYER);
     auto fisicaPlayer = em.fisicas.get(player.fisica_key);
 
-    if(fisicaPlayer.vida<=0)
+    auto NPCs = em.getEntitiesByType(EntityType::NPC);
+
+    if (fisicaPlayer.vida <= 0)
     {
         fisicaPlayer.esFantasma = true;
         gameplay.aplicarModoFantasma(em, player);
     }
 
+    for (auto &npc : NPCs)
+    {
+        auto &fisica = em.fisicas.get(npc.fisica_key);
+        if (fisica.vida <= 0)
+        {
+            fisica.esFantasma = true;
+            gameplay.aplicarModoFantasmaNPC(em, npc);
+        }
+    }
 }
 
 void Juego::comprobarEscena(EntityManager &em, Entity &p)
@@ -390,8 +409,6 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
     int rondasTotales = gameplay.getRondasTotales();
     auto &fisica = em.fisicas.get(p.fisica_key);
     auto NPCs = em.getEntitiesByType(EntityType::NPC);
-
-    
 
     if (IsKeyPressed(KEY_ENTER))
     {
