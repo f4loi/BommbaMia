@@ -17,7 +17,7 @@ struct BoundingBOX
 
 struct fisicaComponent
 {
-    float x{}, y{}, z{};                            // Posición actual en el espacio tridimensional
+    float x{}, y{}, z{}; // Posición actual en el espacio tridimensional
     float nextX{x}, nextY{y}, nextZ{z};
     int tileX{static_cast<int>(x / 2)};
     int tileZ{static_cast<int>(z / 2)};
@@ -36,6 +36,9 @@ struct fisicaComponent
     float tiempoCarga{0.0f};
     bool estuneo{false};
 
+    bool estaMuerto{false};
+    float respawn{3.0f};
+
     int rondasGanadas{0};
     int rondasGanadasNPC{0};
 
@@ -45,7 +48,8 @@ struct fisicaComponent
     BoundingBOX boundingBox;          // Caja delimitadora para detectar colisiones
     BoundingBOX siguienteBB;
 
-    void updateBoundingBox(){
+    void updateBoundingBox()
+    {
         float reduccion = 0.9f; // Escala para reducir el tamaño de la caja respecto a la entidad
         boundingBox.min = {x - (size.x * reduccion) / 2.0f,
                            y - (size.y * reduccion) / 2.0f,
@@ -55,7 +59,8 @@ struct fisicaComponent
                            z + (size.z * reduccion) / 2.0f};
     }
 
-    void updateSiguienteBB(){
+    void updateSiguienteBB()
+    {
         float reduccion = 0.9f; // Escala para reducir el tamaño de la caja respecto a la entidad
         siguienteBB.min = {nextX - (size.x * reduccion) / 2.0f,
                            nextY - (size.y * reduccion) / 2.0f,

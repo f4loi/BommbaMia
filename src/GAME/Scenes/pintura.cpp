@@ -232,13 +232,31 @@ void Pintura::buclePinturaUpdate()
 
     // Obtenemos la entidad del jugador
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
-
+    auto &fisicaPLAYER = em.fisicas.get(player.fisica_key);
     Entity &npc = em.getEntityOfType(EntityType::NPC);
     auto &fisica = em.fisicas.get(npc.fisica_key);
     if (!PausarJuego)
     {
         if (!segundosIniciales && !perdido && !animacion)
-        {
+        {   
+            float deltaTime = 0.016f;
+            if(fisicaPLAYER.vida <= 0)
+            {
+                fisicaPLAYER.estaMuerto = true;
+            }
+            if(fisicaPLAYER.estaMuerto)
+            {
+                fisicaPLAYER.respawn -= deltaTime;
+                if(fisicaPLAYER.respawn <= 0.0f)
+                {
+                    fisicaPLAYER.estaMuerto = false;
+                    fisicaPLAYER.vida = 200; 
+                    fisicaPLAYER.x = 2.0f;
+                    fisicaPLAYER.y = 0.0f;
+                    fisicaPLAYER.z =2.0f;
+                }
+            }
+
             Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
             soundEngine->playSound(em, musicaPartida);
             if (this->getESM()->estado == 3)
@@ -255,7 +273,7 @@ void Pintura::buclePinturaUpdate()
 
             // 2) Actualizar físicas
             // float deltaTime = GetFrameTime();
-            float deltaTime = 0.016f;
+            
             physics.update(em, inputMap, mapSystem, gameplay);
 
             // 3 Actualizar bombas

@@ -349,9 +349,14 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
     ActivaPintadoDebbuger();
     EmpezarModo3D();
     dibujaMapa(mapMatrix.getMap());
+    auto player = em.getEntityOfType(EntityType::PLAYER);
+    auto &fisicaPLAYER = em.fisicas.get(player.fisica_key);
 
-    em.forEach(EntityType::PLAYER, [this, &em, &physics](const Entity &e)
-               {
+    if (fisicaPLAYER.estaMuerto == false)
+    {
+
+        em.forEach(EntityType::PLAYER, [this, &em, &physics](const Entity &e)
+                   {
         auto &fisica = em.fisicas.get(e.fisica_key);
         this->dibujaEntidad(em, e, physics); 
         if(fisica.estuneo == true){
@@ -379,6 +384,7 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
 
         }
         } });
+    }
 
     em.forEach(EntityType::BOMBA, [this, &em, &physics](const Entity &e)
                { this->dibujaEntidad(em, e, physics); });
