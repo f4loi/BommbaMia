@@ -22,9 +22,9 @@ struct fisicaComponent
     int tileX{static_cast<int>(x / 2)};
     int tileZ{static_cast<int>(z / 2)};
     float prev_tileX{}, prev_tileY{}, prev_tileZ{}; // Posición anterior, útil para detectar cambios o aplicar lógica de movimiento
-    float vx{0.15f}, vy{}, vz{0.15f};               // Velocidad en los ejes X, Y y Z
-    float ax{0.0f}, az{0.0f};                       // Aceleración en los ejes X y Z (Y suele ser constante o controlada por gravedad)
-    float maxSpeed{0.2f};                           // Velocidad máxima permitida
+    float vx{0.0f}, vy{}, vz{0.0f};               // Velocidad en los ejes X, Y y Z
+    float ax{0.005f}, az{0.005f};                       // Aceleración en los ejes X y Z (Y suele ser constante o controlada por gravedad)
+    float maxSpeed{0.1f};                           // Velocidad máxima permitida
     float delay{0.5f};                              // Tiempo de retraso entre ciertas acciones, como colocar bombas
     float vida{200};                                // Vida de la entidad (puede decrecer con daño o tiempo)
     int range{3};                                   // Rango de explosión de las bombas colocadas por la entidad
