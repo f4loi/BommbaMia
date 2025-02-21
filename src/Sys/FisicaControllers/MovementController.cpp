@@ -12,60 +12,101 @@
     INPUT: &InputMap, Entity (el que se quiera manejar por teclado), EntityManager, mapMaptrix
     OUTPUT: nada
 */
-void MovementController::moverEntityPorTeclado(const std::unordered_map<std::string, bool> &inputMap, EntityManager &em, CollisionController &collisionController, const std::vector<std::vector<int>> &mapMatrix)
-{
+void MovementController::moverEntityPorTeclado(const std::unordered_map<std::string, bool>& inputMap, EntityManager &em, CollisionController &collisionController, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem){
+    
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
     auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
 
-    //posicion actual
+    // Inicializamos next con la posición actual
     fisicaPlayer.nextX = fisicaPlayer.x;
     fisicaPlayer.nextZ = fisicaPlayer.z;
 
-    //resetear la aceleración
-    fisicaPlayer.ax = 0.0f;
-    fisicaPlayer.az = 0.0f;
-
-    //EJE X
-    float oldNextX = fisicaPlayer.nextX;
-
-    // Si pulsan moveRight/moveLeft, ajustamos nextX
-    if (inputMap.at("moveRight")) {
-        fisicaPlayer.nextX += fisicaPlayer.vx;
-    } 
-    else if (inputMap.at("moveLeft")) {
-        fisicaPlayer.nextX -= fisicaPlayer.vx;
-    }
-    fisicaPlayer.updateSiguienteBB();
-
-    // Comprobamos antes de mover que si el PLAYER chocaría contra algo al moverse
-    bool colisionX = collisionController.collisionConBloques(fisicaPlayer.siguienteBB, em, mapMatrix);
-    if (colisionX) {
-        fisicaPlayer.nextX = oldNextX;  //si colisiona, no se mueve
-    }
-
-    //EJJE Z
-    float oldNextZ = fisicaPlayer.nextZ; // Guardamos Z antes de movernos
-
-    if (inputMap.at("moveUp")) {
-        fisicaPlayer.nextZ -= fisicaPlayer.vz;
-    }
-    else if (inputMap.at("moveDown")) {
-        fisicaPlayer.nextZ += fisicaPlayer.vz;
-    }
-    fisicaPlayer.updateSiguienteBB();
-
-    // Comprobamos antes de mover que si el PLAYER chocaría contra algo al moverse
-    bool colisionZ = collisionController.collisionConBloques(fisicaPlayer.siguienteBB, em, mapMatrix);
-    if (colisionZ) {
-        fisicaPlayer.nextZ = oldNextZ;  //Si choca, no se mueve
+    // --- Detectar qué teclas están activas ---
+    bool moveRight = inputMap.at("moveRight");
+    bool moveLeft = inputMap.at("moveLeft");
+    bool moveDown = inputMap.at("moveDown");
+    bool moveUp = inputMap.at("moveUp");
     
+    bool moviendoX = moveRight || moveLeft;
+    bool moviendoZ = moveDown || moveUp;
+    bool hayInput = moviendoX || moviendoZ;  // Si hay alguna tecla presionada
+
+    // --- Eje X ---
+    if (moviendoX) {
+        if (moveRight) {
+            if (fisicaPlayer.vx < 0){
+                fisicaPlayer.vx = std::min(fisicaPlayer.maxSpeed, -fisicaPlayer.vx);
+            }
+            fisicaPlayer.vx = std::min(fisicaPlayer.vx + fisicaPlayer.ax, fisicaPlayer.maxSpeed);
+        } 
+        else if (moveLeft) {
+            if (fisicaPlayer.vx > 0){
+                fisicaPlayer.vx = std::max(-fisicaPlayer.maxSpeed, -fisicaPlayer.vx);
+            }
+            fisicaPlayer.vx = std::max(fisicaPlayer.vx - fisicaPlayer.ax, -fisicaPlayer.maxSpeed);
+        }
+    } 
+    else {
+        fisicaPlayer.vx = 0.0f; // Si no hay input en X, detener movimiento horizontal
     }
 
-    //Si no va a chocar, nextX/nextZ será la posición futura a la que se va a mover, si han chocado, la posición es la misma en la que están
-    fisicaPlayer.x = fisicaPlayer.nextX;
-    fisicaPlayer.z = fisicaPlayer.nextZ;
+    // --- Eje Z ---
+    if (moviendoZ) {
+        if (moveDown) {
+            if (fisicaPlayer.vz < 0){
+                fisicaPlayer.vz = std::min(fisicaPlayer.maxSpeed, -fisicaPlayer.vz);
+            }
+            fisicaPlayer.vz = std::min(fisicaPlayer.vz + fisicaPlayer.az, fisicaPlayer.maxSpeed);
+        } 
+        else if (moveUp) {
+            if (fisicaPlayer.vz > 0){
+                fisicaPlayer.vz = std::max(-fisicaPlayer.maxSpeed, -fisicaPlayer.vz);
+            }
+            fisicaPlayer.vz = std::max(fisicaPlayer.vz - fisicaPlayer.az, -fisicaPlayer.maxSpeed);
+        }
+    } 
+    else {
+        fisicaPlayer.vz = 0.0f; // Si no hay input en Z, detener movimiento vertical
+    }
 
-    fisicaPlayer.updateBoundingBox();
+    // --- Aplicar el movimiento ---
+    float oldNextX = fisicaPlayer.nextX;
+    fisicaPlayer.nextX += fisicaPlayer.vx;
+    fisicaPlayer.updateSiguienteBB();
+
+    bool colisionX = collisionController.collisionConBloques(player, em, mapMatrix, mapSystem);
+    if (colisionX) {
+        fisicaPlayer.nextX = oldNextX;
+        if (!hayInput){
+            fisicaPlayer.vx = 0.0f; // Solo detener si no hay más input
+        }
+    }
+
+    float oldNextZ = fisicaPlayer.nextZ;
+    fisicaPlayer.nextZ += fisicaPlayer.vz;
+    fisicaPlayer.updateSiguienteBB();
+
+    bool colisionZ = collisionController.collisionConBloques(player, em, mapMatrix, mapSystem);
+    if (colisionZ) {
+        fisicaPlayer.nextZ = oldNextZ;
+        if (!hayInput){
+            fisicaPlayer.vz = 0.0f; // Solo detener si no hay más input
+        }
+    }
+
+    // --- Mover la entidad ---
+    moverEntity(em, player);
+}
+
+
+
+void MovementController::moverEntity(EntityManager &em, Entity &e) {
+    auto &jugador = em.fisicas.get(e.fisica_key);
+
+    jugador.x = jugador.nextX;
+    jugador.z = jugador.nextZ;
+
+    jugador.updateBoundingBox();
 }
 
 

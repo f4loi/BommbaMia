@@ -51,17 +51,23 @@ MiVector3 CollisionController::checkCollisionDirection(BoundingBOX &box1, Boundi
 /*
     Este metodo llama a las funciones que comprueban si hay colisión con los bloques irrompibles y destruibles.
     INPUT: BoudingBOX, EntityManager, mapMatrix
-    OUTPUT: true -> si colisiona
+    OUTPUT: true  -> si colisiona
             false -> si no colisiona
 */
-bool CollisionController::collisionConBloques(BoundingBOX &futureBB, EntityManager &em, const std::vector<std::vector<int>> &mapMatrix)
-{
-    if (irrompibleCollision(futureBB, mapMatrix))
+bool CollisionController::collisionConBloques(Entity &e, EntityManager &em, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem){
+    
+    auto &player = em.fisicas.get(e.fisica_key);
+
+    if (irrompibleCollision(player.siguienteBB, mapMatrix))
         return true;
 
-    if (destruibleCollision(futureBB, em))
+    if (destruibleCollision(player.siguienteBB, em))
         return true;
 
+/*
+    if (collisionPersonajeBomba(em, e, mapSystem))
+        return true;
+*/
     return false; // Si pasa todos los chequeos, no colisiona
 }
 
@@ -143,6 +149,17 @@ std::vector<MiVector3> CollisionController::getPosicionesCubos(const std::vector
     return posiciones;
 }
 
+void CollisionController::recogerPowerUp(EntityManager &em, GameplaySystem &gameplaySystem){
+    //Recoger el PLAYER el powerup
+    Entity &player = em.getEntityOfType(EntityType::PLAYER);
+    collisionPersonajePowerUp(em, player, gameplaySystem);
+
+    //Recoger los NPCs el powerup
+    for(auto& npc : em.getEntitiesByType(EntityType::NPC)){
+    collisionPersonajePowerUp(em, npc, gameplaySystem);
+    }
+}
+
 
 /*
     Verifica si una entidad (el PLAYER) colisiona con algún power-up y se le aplica ese power-up.
@@ -189,7 +206,7 @@ void CollisionController::collisionPersonajeBomba(EntityManager &em, Entity &e, 
             bombaFisica.updateBoundingBox();
 
             // Comprobar si el jugador colisiona con la bomba
-            bool colisiona = checkBoxesCollision(bombaFisica.boundingBox, jugadorFisicas.boundingBox);
+            bool colisiona = checkBoxesCollision(bombaFisica.boundingBox, jugadorFisicas.siguienteBB);
 
             if (!bombaFisica.encimaBomba){
                 // Activar la bomba solo si el jugador ya no está colisionando
@@ -203,9 +220,18 @@ void CollisionController::collisionPersonajeBomba(EntityManager &em, Entity &e, 
             // Si el personaje colisona con la boma y tiene el powerUp de empujar bombas
             if (colisiona && jugadorFisicas.canPushBombs){
                 // Detectar la dirección de la colisión
-                MiVector3 direccionEnLaQueChoca = checkCollisionDirection(bombaFisica.boundingBox, jugadorFisicas.boundingBox);
+                MiVector3 direccionEnLaQueChoca = checkCollisionDirection(bombaFisica.boundingBox, jugadorFisicas.siguienteBB);
                 empujarBomba(em, entidad, direccionEnLaQueChoca, mapSystem);
+                //return true;
             }
+            /*
+            else if(colisiona && !jugadorFisicas.canPushBombs){
+                return true;
+            }
+            else{
+                return false;
+            }
+            */
         }
     }
 }

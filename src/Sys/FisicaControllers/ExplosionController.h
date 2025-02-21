@@ -13,6 +13,9 @@ public:
     void procesarPowerUp(int tileValue, int tileX, int tileZ, const fisicaComponent &fisicaBloque, EntityManager &em, MapSystem &mapSystem);
     bool calcularExplosionConIrrompible(int checkX, int checkZ, const std::vector<MiVector3> &posicionesIrrompibles, float tileSize);
     bool calcularExplosionConDestruible(int checkX, int checkZ, std::vector<Entity> &bloquesDestruibles, std::vector<Entity> &bloquesAEliminar, EntityManager &em, float tileSize, bombaComponent &bombaPOS);
+    bool calcularExplosionConBomba(int checkX, int checkZ, EntityManager &em, float tileSize);
+    bool calcularExplosionConPersonajes(int checkX, int checkZ, EntityManager &em, float tileSize);
+    
     void actualizarExplosionRastro(float deltaTime, EntityManager &em, MapSystem &mapSystem);
     void collisionPersonajeRastroExplosion(EntityManager &em, MapSystem &mapSystem);
     

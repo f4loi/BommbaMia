@@ -20,11 +20,12 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
 
     // mover al player
-    movementController.moverEntityPorTeclado(inputMap, em, collisionController, mapMatrix);
+    movementController.moverEntityPorTeclado(inputMap, em, collisionController, mapMatrix, mapSystem);
     movementController.moverNPC(em);
    
     //Maneja las colisiones del personaje
-    collisionController.collisionPersonajePowerUp(em, player, gameplaySystem);
+    collisionController.recogerPowerUp(em, gameplaySystem);
+    //collisionController.collisionPersonajePowerUp(em, player, gameplaySystem);
     collisionController.collisionPersonajeBomba(em, player, mapSystem);
 
     //Maneja las explosiones de la bomba

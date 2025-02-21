@@ -8,7 +8,8 @@ class CollisionController;
 
 class MovementController{
 public:
-    void moverEntityPorTeclado(const std::unordered_map<std::string, bool> &inputMap, EntityManager &em, CollisionController &collisionController, const std::vector<std::vector<int>> &mapMatrix);
+    void moverEntityPorTeclado(const std::unordered_map<std::string, bool> &inputMap, EntityManager &em, CollisionController &collisionController, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem);
+    void moverEntity(EntityManager& em, Entity& e);
     void moverNPC(EntityManager& em);
 
 private:
