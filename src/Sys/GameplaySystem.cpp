@@ -255,7 +255,7 @@ void GameplaySystem::aplicarModoFantasmaNPC(EntityManager &em, Entity &entidad)
 {
     auto &fisica = em.fisicas.get(entidad.fisica_key);
 
-    if (fisica.esFantasma == false)
+    if (fisica.esFantasma == true)
     {
         auto &render = em.renders.get(entidad.render_key);
         render.color.r = 253;

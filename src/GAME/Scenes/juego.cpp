@@ -413,7 +413,7 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
     if (IsKeyPressed(KEY_ENTER))
     {
         finalizarRonda(true, p.getId());
-        // reset();
+        reset();
     }
 
     //--------caso 1: Finaliza tiempo------------
