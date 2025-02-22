@@ -243,6 +243,9 @@ std::vector<Entity> ExplosionController::calcularExplosion(EntityManager &em, fi
             // Si no hay colisión, añadir rastro a la bomba actual
             bombaComp.explosionRastros.push_back({bombaComp.explosionDuration, checkX, checkZ});
             mapSystem.setTile(checkX, checkZ, BOMBA);
+            
+            mapSystem.setTileColor(checkX, checkZ, bombaComp.ownerId+1);
+            
         }
     }
 

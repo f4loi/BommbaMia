@@ -3,6 +3,7 @@
 #include "miVector3.h"
 #include "miVector2.h"
 
+
 //================================================================ MOTOR GRAFICO ================================================================
 constexpr int TileY = 0;
 
@@ -45,4 +46,6 @@ constexpr int DESTRUIBLE = 2;
 constexpr int ESQUINAS = 9;
 constexpr int POWERUP = 100;
 constexpr int BOMBA = 7;
+
+
 
