@@ -15,6 +15,7 @@ void InputSystem::actualizarInputMap(Entity& player) {
     inputMap["moveUp"] = IsKeyDown(KEY_W);
     inputMap["moveDown"] = IsKeyDown(KEY_S);
     inputMap["placeBomb"] = IsKeyPressed(KEY_SPACE);
+    inputMap["enter"] = IsKeyPressed(KEY_ENTER);
     inputMap["pause"] = IsKeyPressed(KEY_P);
 
     // Si el EventSystem está disponible, disparamos los eventos de forma instantánea

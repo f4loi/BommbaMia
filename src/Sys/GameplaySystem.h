@@ -5,7 +5,8 @@
 #include "../CMP/PowerupComponent.h" // Incluye el archivo donde está PowerUpType
 #include "../Sys/MapSystem.h"
 
-class GameplaySystem {
+class GameplaySystem
+{
 public:
     GameplaySystem(EntityManager &em) : em(em) {}
 
@@ -13,10 +14,15 @@ public:
     void moveOrDie();
     void rellenarBloquesDestruibles(MapSystem &mapSystem, float porcentaje);
     void recolocarPowerUps(MapSystem &mapSystem, std::vector<PowerUpType> collectedPowerUps);
+    void setRondas(int rondas);
+    int determinarGanadorNPC(int rondasNPC);
+    int getRondasTotales() { return rondasTotales; }
+    void aplicarModoFantasma(EntityManager &em, Entity &entidad);
+    void aplicarModoFantasmaNPC(EntityManager &em, Entity &entidad);
 
+    private : EntityManager &em;
 
-private:
-    EntityManager &em;
+    int rondasTotales = 3;
 };
 
 #endif

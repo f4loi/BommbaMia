@@ -228,3 +228,47 @@ MiVector2 EntityManager::getTilePosition(MiVector3 position)
     tilePos.y = (position.z / TILE_SIZE);
     return tilePos;
 }
+
+void EntityManager::clear()
+{
+    // Elimina todas las entidades y sus componentes asociados.
+    for (auto &e : entities_)
+    {
+        // Elimina los componentes asociados a la entidad si son válidos
+        if (fisicas.is_valid(e.fisica_key))
+        {
+            fisicas.erase(e.fisica_key);
+        }
+
+        if (renders.is_valid(e.render_key))
+        {
+            renders.erase(e.render_key);
+        }
+
+        if (powerUps.is_valid(e.powerUp_key))
+        {
+            powerUps.erase(e.powerUp_key);
+        }
+
+        if (sounds.is_valid(e.sound_key))
+        {
+            sounds.erase(e.sound_key);
+        }
+
+        if (bombs.is_valid(e.bomb_key))
+        {
+            bombs.erase(e.bomb_key);
+        }
+
+        if (ia.is_valid(e.ia_key))
+        {
+            ia.erase(e.ia_key);
+        }
+    }
+
+    // Borra el vector de entidades
+    entities_.clear(); 
+
+    // Reinicia cualquier otro estado que se deba restablecer
+    nextId = 0; // Reinicia el contador de IDs para nuevas entidades
+}

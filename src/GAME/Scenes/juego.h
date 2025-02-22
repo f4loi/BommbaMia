@@ -44,6 +44,11 @@ private:
     const int cuadrosSegundosIniciales = 180;
     bool perdido;
     bool animacion;
+    bool pintura = false;
+    int rondasGanadasPlayer = 0;
+    
+   
+    bool ganaJugador = false;
 
     void manejarInput();
 
@@ -63,6 +68,10 @@ public:
     void comprobarEscena(EntityManager &em, Entity &p);
     void iniciarMap();
     void configurarEventos();
+    void iniciarRonda();
+    void finalizarRonda(bool ganaJugador, int id);
+    void comprobarJugadores();
+
 
     void probarPowerUp();
 

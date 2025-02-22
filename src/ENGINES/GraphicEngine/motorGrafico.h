@@ -126,7 +126,7 @@ public:
             - sistema de fisicas
             -bool de si la animacion esta en marcha
     */
-    void gameRender(EntityManager &em, int seleccionActual, float, MapSystem &mapMatrix, int, const FisicaSystem &physics, bool perdido, bool &animacion);
+    void gameRender(EntityManager &em, int seleccionActual, float, MapSystem &mapMatrix, int, const FisicaSystem &physics, bool perdido, bool &animacion, bool pintura);
 
     /*
         Método: menuRender
@@ -284,6 +284,8 @@ public:
     void CargarTextura(const std::string &nombre, const std::string &ruta);
     void DibujarTextura(const std::string &nombre, float x, float y, float escala = 1.0f, float rotacion = 0.0f, MiColor color = {255, 255, 255, 255});
     void LiberarTexturas();
+
+    void pintarCuadrados(MapSystem &mapMatrix);
 
 private:
     /*

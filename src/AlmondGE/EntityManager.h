@@ -119,6 +119,8 @@ public:
 
     MiVector2 getTilePosition(MiVector3 position);
 
+    void clear();
+
     Slotmap<fisicaComponent, 100> fisicas;   // Gestor de componentes físicos
     Slotmap<renderComponent, 100> renders;   // Gestor de componentes de renderizado
     Slotmap<powerUpComponent, 100> powerUps; // Gestor de componentes de power-ups

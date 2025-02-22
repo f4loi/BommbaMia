@@ -53,6 +53,11 @@
             est="Seleccion";
             estado=4;
         }
+        if(estadoRecibido=="Pintura")
+        {
+            est="Pintura";
+            estado=5;
+        }
     }
 
     void SceneManager::actualizar() {

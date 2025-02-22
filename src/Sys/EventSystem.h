@@ -14,7 +14,7 @@ enum class EventType {
     MOVE_DOWN,
     PLACE_BOMB,
     PAUSE,
-    CUSTOM_TRIGGER // Puedes agregar más eventos personalizados
+    ENTER
 };
 
 class EventSystem {
@@ -24,6 +24,8 @@ public:
 
     // Registra una función callback para un tipo de evento
     void subscribe(EventType eventType, EventCallback callback);
+
+
 
     // Dispara el evento de forma inmediata: se invocan todos los callbacks registrados
     void triggerEvent(EventType eventType, Entity& entity);

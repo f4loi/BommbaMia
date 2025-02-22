@@ -78,6 +78,7 @@ void BombSystem::updateBombs(EntityManager &em, AlmondSE *soundEngine, float del
             {
                 bombsToRemove.push_back(b.id);
                 mapSystem.setTile(fisica.x/2, fisica.z/2, 0); // Bloque vacío
+                mapSystem.setTileColor(fisica.x/2, fisica.z/2, bombComp.ownerId+1);
             }
         }
     }
