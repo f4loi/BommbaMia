@@ -246,6 +246,7 @@ void CollisionController::collisionPersonajeBomba(EntityManager &em, Entity &e, 
 void CollisionController::empujarBomba(EntityManager &em, Entity &bomba, MiVector3 &direccionEnLaQueChoca, MapSystem &mapSystem)
 {
     auto &bombaFisica = em.fisicas.get(bomba.fisica_key);
+    auto &bombComp = em.bombs.get(bomba.bomb_key);
 
     // Obtener todos los elementos que podrían colisionar
     std::vector<MiVector3> posicionesIrrompibles = getPosicionesCubos(mapSystem.getMap());
@@ -256,13 +257,17 @@ void CollisionController::empujarBomba(EntityManager &em, Entity &bomba, MiVecto
     int maxSteps = 100; // Límite de pasos para evitar bucles infinitos
     int stepCount = 0;
 
+    // Variables para almacenar la última posición válida antes de colisionar
+    int ultimoTileX = (int)(round(bombaFisica.x / tileSize));
+    int ultimoTileZ = (int)(round(bombaFisica.z / tileSize));
+
     while (stepCount < maxSteps)
     {
         stepCount++;
 
         // Calcular la nueva posición tentativa de la bomba
-        int nuevoTileX = (int)(round(bombaFisica.x / tileSize)) + (int)direccionEnLaQueChoca.x;
-        int nuevoTileZ = (int)(round(bombaFisica.z / tileSize)) + (int)direccionEnLaQueChoca.z;
+        int nuevoTileX = ultimoTileX + (int)direccionEnLaQueChoca.x;
+        int nuevoTileZ = ultimoTileZ + (int)direccionEnLaQueChoca.z;
 
         // Verificar colisión con bloques irrompibles
         bool colisiona = false;
@@ -305,17 +310,19 @@ void CollisionController::empujarBomba(EntityManager &em, Entity &bomba, MiVecto
             }
         }
 
-        // Detener el movimiento si hay colisión
+        // Si hay colisión, romper el bucle
         if (colisiona)
         {
             break;
         }
 
-        // Mover la bomba a la nueva posición
-        bombaFisica.x = nuevoTileX * tileSize;
-        bombaFisica.z = nuevoTileZ * tileSize;
-
-        bombaFisica.tileX = (int)(round(bombaFisica.x / 2));
-        bombaFisica.tileZ = (int)(round(bombaFisica.z / 2));
+        // Actualizar la última posición válida antes de la colisión
+        ultimoTileX = nuevoTileX;
+        ultimoTileZ = nuevoTileZ;
     }
+
+    // Guardar la última posición antes de la colisión
+    bombComp.TX = ultimoTileX;
+    bombComp.TZ = ultimoTileZ;
+    bombComp.empujada = true;
 }

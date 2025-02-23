@@ -22,5 +22,7 @@ struct bombaComponent
     float elapsedTime{0.0f};
     float tiempoTotalBomba{3.0f};
     std::vector<ExplosionRastro> explosionRastros;
+    bool empujada{false};
+    int TX{-2},TZ{-2};
 };
 

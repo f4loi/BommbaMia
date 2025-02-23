@@ -56,6 +56,32 @@ void BombSystem::updateBombs(EntityManager &em, AlmondSE *soundEngine, float del
         auto &soundComp = em.sounds.get(b.sound_key);
         auto &bombComp = em.bombs.get(b.bomb_key);
 
+        if(bombComp.empujada){
+            // Mover la bomba a la nueva posición
+            if(bombComp.TX < fisica.tileX){
+                fisica.x -= 0.2f;
+            }else if(bombComp.TX > fisica.tileX){
+                fisica.x += 0.2f;
+            }
+            if(bombComp.TZ < fisica.tileZ){
+                fisica.z -= 0.2f;
+            }else if(bombComp.TZ > fisica.tileZ){
+                fisica.z += 0.2f;
+            }
+
+            if(bombComp.TX == fisica.tileX && bombComp.TZ == fisica.tileZ){
+                bombComp.empujada = false;
+                fisica.tileX = (int)(round(fisica.x / 2));
+                fisica.tileZ = (int)(round(fisica.z / 2));
+                fisica.x = fisica.tileX*2;
+                fisica.z = fisica.tileZ*2;
+            }
+
+            fisica.tileX = (int)(round(fisica.x / 2));
+            fisica.tileZ = (int)(round(fisica.z / 2));
+        }
+
+        if(!bombComp.empujada){ //mientras se empuja no explota
         // Lógica de lifetime
         if (!bombComp.isExploding)
         {
@@ -81,6 +107,7 @@ void BombSystem::updateBombs(EntityManager &em, AlmondSE *soundEngine, float del
                 mapSystem.setTileColor(fisica.x/2, fisica.z/2, bombComp.ownerId+1);
             }
         }
+    }
     }
     
     removeBombs(em, bombsToRemove);
