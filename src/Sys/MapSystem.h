@@ -39,6 +39,8 @@ public:
 
     const std::vector<std::vector<int>> &getColorMap() const;
 
+    void resetColorMap();
+
 private:
     std::vector<std::vector<int>> mapMatrix; // La matriz bidimensional del mapa
     std::vector<std::vector<int>> ColorMatrix;

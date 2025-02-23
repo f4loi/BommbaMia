@@ -22,7 +22,7 @@ Pintura::Pintura(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngi
       inputSystem(&eventSystem),
       seleccionActual(0),
       tiempoRestante(0.0f),
-      minutosDePintura(3),
+      minutosDePintura(1),
       contadorCuadrosPintura(0),
       compruebaPintura(true),
       mapSystem(15, 13),
@@ -191,31 +191,39 @@ void Pintura::iniciarTodo()
 
 void Pintura::reset()
 {
-    // bt b;
+    // Detener la música de la partida.
+
     Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
     soundEngine->stopSound(em, musicaPartida);
 
-    auto entities = em.getEntities();
-    for (int i = entities.size() - 1; i >= 0; --i)
-    {
-        em.eraseEntity(entities[i].getId());
-    }
+    eventSystem.clear();
+    // Eliminar todas las entidades existentes.
+    em.clear();
+    mapSystem.resetColorMap();
 
-    this->iniciarEntidades();
-    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
-    const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
-    iniciarMap();
-    // limpiamos los nodos antes de iniciar la ia
-    iniciarIA();
-    // b.limpiarNpcPath(); // Limpia el vector
-    motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
-
-    minutosDePintura = 3;
+    // Reiniciar contadores y banderas del estado de la partida.
+    minutosDePintura = 1;
     contadorCuadrosPintura = 0;
     segundosIniciales = true;
     contadorCuadrosSegundosIniciales = 0;
     perdido = false;
     animacion = true;
+
+    configurarEventos();
+    // Re-inicializar la escena:
+    animacion = true;
+    perdido = false;
+    compruebaPintura = true;
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
+
+    iniciarEntidades();
+    iniciarMap();
+    iniciarIA();
+    motorRaylib.iniciarMotor();
+
+    const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
+    motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
+    mapSystem.printMap();
 }
 
 // ================================================================
@@ -233,8 +241,11 @@ void Pintura::buclePinturaUpdate()
     // Obtenemos la entidad del jugador
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
     auto &fisicaPLAYER = em.fisicas.get(player.fisica_key);
-    Entity &npc = em.getEntityOfType(EntityType::NPC);
-    auto &fisica = em.fisicas.get(npc.fisica_key);
+    auto NPCs = em.getEntitiesByType(EntityType::NPC);
+    auto &fisicaNPC1 = em.fisicas.get(NPCs[0].fisica_key);
+    auto &fisicaNPC2 = em.fisicas.get(NPCs[1].fisica_key);
+    auto &fisicaNPC3 = em.fisicas.get(NPCs[2].fisica_key);
+
     if (!PausarJuego)
     {
         if (!segundosIniciales && !perdido && !animacion)
@@ -254,6 +265,58 @@ void Pintura::buclePinturaUpdate()
                     fisicaPLAYER.x = 2.0f;
                     fisicaPLAYER.y = 0.0f;
                     fisicaPLAYER.z = 2.0f;
+                    fisicaPLAYER.respawn = 3.0f;
+                }
+            }
+            if (fisicaNPC1.vida <= 0)
+            {
+                fisicaNPC1.estaMuerto = true;
+            }
+            if (fisicaNPC1.estaMuerto)
+            {
+                fisicaNPC1.respawn -= deltaTime;
+                if (fisicaNPC1.respawn <= 0.0f)
+                {
+                    fisicaNPC1.estaMuerto = false;
+                    fisicaNPC1.vida = 200;
+                    fisicaNPC1.x = 26.0f;
+                    fisicaNPC1.y = 0.0f;
+                    fisicaNPC1.z = 22.0f;
+                    fisicaNPC1.respawn = 3.0f;
+                }
+            }
+            if (fisicaNPC2.vida <= 0)
+            {
+                fisicaNPC2.estaMuerto = true;
+            }
+            if (fisicaNPC2.estaMuerto)
+            {
+                fisicaNPC2.respawn -= deltaTime;
+                if (fisicaNPC2.respawn <= 0.0f)
+                {
+                    fisicaNPC2.estaMuerto = false;
+                    fisicaNPC2.vida = 200;
+                    fisicaNPC2.x = 2.0f;
+                    fisicaNPC2.y = 0.0f;
+                    fisicaNPC2.z = 22.0f;
+                    fisicaNPC2.respawn = 3.0f;
+                }
+            }
+            if (fisicaNPC3.vida <= 0)
+            {
+                fisicaNPC3.estaMuerto = true;
+            }
+            if (fisicaNPC3.estaMuerto)
+            {
+                fisicaNPC3.respawn -= deltaTime;
+                if (fisicaNPC3.respawn <= 0.0f)
+                {
+                    fisicaNPC3.estaMuerto = false;
+                    fisicaNPC3.vida = 200;
+                    fisicaNPC3.x = 26.0f;
+                    fisicaNPC3.y = 0.0f;
+                    fisicaNPC3.z = 2.0f;
+                    fisicaNPC3.respawn = 3.0f;
                 }
             }
 
@@ -365,65 +428,46 @@ void Pintura::comprobarEscena(EntityManager &em, Entity &p)
     //--------caso 1: Finaliza tiempo------------
     if (getTiempo() == false)
     {
-        if (fisica.vida > 0.0f)
+        auto ganador = setGanador();
+        if (ganador == 1)
         {
-            finalizarRonda(true, p.getId());
-        }
-        for (auto &npc : NPCs)
-        {
-            auto &fisica = em.fisicas.get(npc.fisica_key);
-            if (fisica.vida > 0.0f)
-            {
-                finalizarRonda(false, npc.getId());
-            }
-        }
-    }
-
-    //--------caso 2: Jugador mata NPCS------------
-
-    if (NPCs.size() == 0)
-    {
-        finalizarRonda(true, p.getId());
-    }
-
-    //--------caso 3: Jugador muere------------
-    if (fisica.vida <= 0.0f)
-    {
-        if (NPCs.size() == 1)
-        {
-            finalizarRonda(false, NPCs[0].getId());
-        }
-    }
-
-    if (contPlayer == rondasTotales)
-    {
-        this->getESM()->SetAnterior(1);
-        this->getESM()->cambiarEstado("Menu");
-    }
-
-    for (auto &npc : NPCs)
-    {
-        auto &fisicaNPC = em.fisicas.get(npc.fisica_key);
-        if (contNPC == rondasTotales)
-        {
-            auto ganador = gameplay.determinarGanadorNPC(npc.getId());
+            int contPlayer = 0;
+            int contNpc = 0;
+            int contNpc2 = 0;
+            int contNpc3 = 0;
+            reset();
             this->getESM()->SetAnterior(1);
             this->getESM()->cambiarEstado("Menu");
-            break;
         }
-        if (contNPC2 == rondasTotales)
+        if (ganador == 2)
         {
-            auto ganador = gameplay.determinarGanadorNPC(npc.getId());
+            int contPlayer = 0;
+            int contNpc = 0;
+            int contNpc2 = 0;
+            int contNpc3 = 0;
+            reset();
             this->getESM()->SetAnterior(1);
             this->getESM()->cambiarEstado("Menu");
-            break;
         }
-        if (contNPC3 == rondasTotales)
+        if (ganador == 3)
         {
-            auto ganador = gameplay.determinarGanadorNPC(npc.getId());
+            int contPlayer = 0;
+            int contNpc = 0;
+            int contNpc2 = 0;
+            int contNpc3 = 0;
+            reset();
             this->getESM()->SetAnterior(1);
             this->getESM()->cambiarEstado("Menu");
-            break;
+        }
+        if (ganador == 4)
+        {
+            int contPlayer = 0;
+            int contNpc = 0;
+            int contNpc2 = 0;
+            int contNpc3 = 0;
+            reset();
+            this->getESM()->SetAnterior(1);
+            this->getESM()->cambiarEstado("Menu");
         }
     }
 
@@ -437,11 +481,6 @@ void Pintura::comprobarEscena(EntityManager &em, Entity &p)
         {
             segundosIniciales = false;
         }
-    }
-    if (IsKeyPressed(KEY_ENTER))
-    {
-        finalizarRonda(true, p.getId());
-        reset();
     }
 }
 
@@ -461,11 +500,6 @@ void Pintura::probarPowerUp()
 int Pintura::setGanador()
 {
     auto matrizPintura = mapSystem.getColorMap();
-
-    int contPlayer = 0;
-    int contNpc = 0;
-    int contNpc2 = 0;
-    int contNpc3 = 0;
 
     for (int i = 0; i < matrizPintura.size(); i++)
     {

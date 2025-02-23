@@ -131,3 +131,8 @@ const std::vector<std::vector<int>> &MapSystem::getColorMap() const
 {
     return ColorMatrix;
 }
+
+void MapSystem::resetColorMap()
+{
+    ColorMatrix = std::vector<std::vector<int>>(height, std::vector<int>(width, 0));
+}

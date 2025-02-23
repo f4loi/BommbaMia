@@ -45,10 +45,10 @@ private:
     bool perdido;
     bool animacion;
     bool pintura = true;
-    int contNPC = 0;
-    int contNPC2 = 0;
-    int contNPC3 = 0;
     int contPlayer = 0;
+    int contNpc = 0;
+    int contNpc2 = 0;
+    int contNpc3 = 0;
 
     void manejarInput();
 
