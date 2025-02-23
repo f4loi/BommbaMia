@@ -45,7 +45,11 @@ private:
     bool perdido;
     bool animacion;
     bool pintura = false;
-    int rondasGanadasPlayer = 0;
+    // int rondasGanadasPlayer = 0;
+    int contNPC = 0;
+    int contNPC2 = 0;
+    int contNPC3 = 0;
+    int contPlayer = 0;
     
    
     bool ganaJugador = false;

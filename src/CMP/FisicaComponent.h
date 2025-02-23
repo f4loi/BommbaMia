@@ -39,8 +39,6 @@ struct fisicaComponent
     bool estaMuerto{false};
     float respawn{3.0f};
 
-    int rondasGanadas{0};
-    int rondasGanadasNPC{0};
 
     bool canPushBombs{false}; // Indica si la entidad puede empujar bombas
 

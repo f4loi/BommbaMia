@@ -238,22 +238,22 @@ void Pintura::buclePinturaUpdate()
     if (!PausarJuego)
     {
         if (!segundosIniciales && !perdido && !animacion)
-        {   
+        {
             float deltaTime = 0.016f;
-            if(fisicaPLAYER.vida <= 0)
+            if (fisicaPLAYER.vida <= 0)
             {
                 fisicaPLAYER.estaMuerto = true;
             }
-            if(fisicaPLAYER.estaMuerto)
+            if (fisicaPLAYER.estaMuerto)
             {
                 fisicaPLAYER.respawn -= deltaTime;
-                if(fisicaPLAYER.respawn <= 0.0f)
+                if (fisicaPLAYER.respawn <= 0.0f)
                 {
                     fisicaPLAYER.estaMuerto = false;
-                    fisicaPLAYER.vida = 200; 
+                    fisicaPLAYER.vida = 200;
                     fisicaPLAYER.x = 2.0f;
                     fisicaPLAYER.y = 0.0f;
-                    fisicaPLAYER.z =2.0f;
+                    fisicaPLAYER.z = 2.0f;
                 }
             }
 
@@ -273,7 +273,7 @@ void Pintura::buclePinturaUpdate()
 
             // 2) Actualizar físicas
             // float deltaTime = GetFrameTime();
-            
+
             physics.update(em, inputMap, mapSystem, gameplay);
 
             // 3 Actualizar bombas
@@ -348,11 +348,11 @@ void Pintura::finalizarRonda(bool ganaJugador, int id)
     auto &fisica = em.fisicas.get(entidad.fisica_key);
     if (ganaJugador)
     {
-        fisica.rondasGanadas++;
+        // fisica.rondasGanadas++;
     }
     else
     {
-        fisica.rondasGanadasNPC++;
+        // fisica.rondasGanadasNPC++;
     }
 }
 
@@ -361,12 +361,6 @@ void Pintura::comprobarEscena(EntityManager &em, Entity &p)
     int rondasTotales = gameplay.getRondasTotales();
     auto &fisica = em.fisicas.get(p.fisica_key);
     auto NPCs = em.getEntitiesByType(EntityType::NPC);
-
-    if (IsKeyPressed(KEY_ENTER))
-    {
-        finalizarRonda(true, p.getId());
-        // reset();
-    }
 
     //--------caso 1: Finaliza tiempo------------
     if (getTiempo() == false)
@@ -401,21 +395,38 @@ void Pintura::comprobarEscena(EntityManager &em, Entity &p)
         }
     }
 
-    if (fisica.rondasGanadas == rondasTotales)
+    if (contPlayer == rondasTotales)
     {
         this->getESM()->SetAnterior(1);
         this->getESM()->cambiarEstado("Menu");
     }
 
-    for (auto npc : NPCs)
+    for (auto &npc : NPCs)
     {
         auto &fisicaNPC = em.fisicas.get(npc.fisica_key);
-        if (fisicaNPC.rondasGanadasNPC == rondasTotales)
+        if (contNPC == rondasTotales)
         {
-            auto ganador = gameplay.determinarGanadorNPC(em.fisicas.get(npc.fisica_key).rondasGanadasNPC);
+            auto ganador = gameplay.determinarGanadorNPC(npc.getId());
+            this->getESM()->SetAnterior(1);
+            this->getESM()->cambiarEstado("Menu");
+            break;
+        }
+        if (contNPC2 == rondasTotales)
+        {
+            auto ganador = gameplay.determinarGanadorNPC(npc.getId());
+            this->getESM()->SetAnterior(1);
+            this->getESM()->cambiarEstado("Menu");
+            break;
+        }
+        if (contNPC3 == rondasTotales)
+        {
+            auto ganador = gameplay.determinarGanadorNPC(npc.getId());
+            this->getESM()->SetAnterior(1);
+            this->getESM()->cambiarEstado("Menu");
             break;
         }
     }
+
     // this->getESM()->SetAnterior(1);
     // this->getESM()->cambiarEstado("Menu");
 
@@ -426,6 +437,11 @@ void Pintura::comprobarEscena(EntityManager &em, Entity &p)
         {
             segundosIniciales = false;
         }
+    }
+    if (IsKeyPressed(KEY_ENTER))
+    {
+        finalizarRonda(true, p.getId());
+        reset();
     }
 }
 

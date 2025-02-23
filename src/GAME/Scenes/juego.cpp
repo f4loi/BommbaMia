@@ -208,7 +208,7 @@ void Juego::reset()
     em.clear();
 
     // Reiniciar contadores y banderas del estado de la partida.
-    minutosDeJuego = 3;
+    minutosDeJuego = 1;
     contadorCuadrosJuego = 0;
     segundosIniciales = true;
     contadorCuadrosSegundosIniciales = 0;
@@ -277,7 +277,8 @@ void Juego::bucleJuegoUpdate()
                 fisicaPlayer.esFantasma = true;
             }
             auto NPCs = em.getEntitiesByType(EntityType::NPC);
-            for(auto npc : NPCs){
+            for (auto npc : NPCs)
+            {
                 auto &fisica = em.fisicas.get(npc.fisica_key);
                 if (fisica.vida <= 0)
                 {
@@ -345,11 +346,22 @@ void Juego::finalizarRonda(bool ganaJugador, int id)
     auto &fisica = em.fisicas.get(entidad.fisica_key);
     if (ganaJugador)
     {
-        fisica.rondasGanadas++;
+        contPlayer++;
     }
     else
     {
-        fisica.rondasGanadasNPC++;
+        if (id == 1)
+        {
+            contNPC++;
+        }
+        if (id == 2)
+        {
+            contNPC2++;
+        }
+        if (id == 3)
+        {
+            contNPC3++;
+        }
     }
 }
 
@@ -410,35 +422,10 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
     auto &fisica = em.fisicas.get(p.fisica_key);
     auto NPCs = em.getEntitiesByType(EntityType::NPC);
 
-    if (IsKeyPressed(KEY_ENTER))
-    {
-        finalizarRonda(true, p.getId());
-        reset();
-    }
-
-    //--------caso 1: Finaliza tiempo------------
-    if (getTiempo() == false)
-    {
-        if (fisica.vida > 0.0f)
-        {
-            finalizarRonda(true, p.getId());
-        }
-        for (auto &npc : NPCs)
-        {
-            auto &fisica = em.fisicas.get(npc.fisica_key);
-            if (fisica.vida > 0.0f)
-            {
-                finalizarRonda(false, npc.getId());
-            }
-        }
-    }
-
-    //--------caso 2: Jugador mata NPCS------------
-
-    if (NPCs.size() == 0)
-    {
-        finalizarRonda(true, p.getId());
-    }
+    
+    
+        
+    
 
     //--------caso 3: Jugador muere------------
     if (fisica.vida <= 0.0f)
@@ -449,21 +436,69 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
         }
     }
 
-    if (fisica.rondasGanadas == rondasTotales)
+    if (contPlayer == rondasTotales)
     {
+        contPlayer = 0;
+        contNPC = 0;
+        contNPC2 = 0;
+        contNPC3 = 0;
         this->getESM()->SetAnterior(1);
         this->getESM()->cambiarEstado("Menu");
     }
 
-    for (auto npc : NPCs)
+    for (auto &npc : NPCs)
     {
         auto &fisicaNPC = em.fisicas.get(npc.fisica_key);
-        if (fisicaNPC.rondasGanadasNPC == rondasTotales)
+        if (contNPC == rondasTotales)
         {
-            auto ganador = gameplay.determinarGanadorNPC(em.fisicas.get(npc.fisica_key).rondasGanadasNPC);
+            auto ganador = gameplay.determinarGanadorNPC(npc.getId());
+            contPlayer = 0;
+            contNPC = 0;
+            contNPC2 = 0;
+            contNPC3 = 0;
+            this->getESM()->SetAnterior(1);
+            this->getESM()->cambiarEstado("Menu");
+            break;
+        }
+        if (contNPC2 == rondasTotales)
+        {
+            auto ganador = gameplay.determinarGanadorNPC(npc.getId());
+            contPlayer = 0;
+            contNPC = 0;
+            contNPC2 = 0;
+            contNPC3 = 0;
+            this->getESM()->SetAnterior(1);
+            this->getESM()->cambiarEstado("Menu");
+            break;
+        }
+        if (contNPC3 == rondasTotales)
+        {
+            auto ganador = gameplay.determinarGanadorNPC(npc.getId());
+            contPlayer = 0;
+            contNPC = 0;
+            contNPC2 = 0;
+            contNPC3 = 0;
+            this->getESM()->SetAnterior(1);
+            this->getESM()->cambiarEstado("Menu");
             break;
         }
     }
+    //--------caso 2: Jugador mata NPCS------------
+    auto& fisicaNPC1 = em.fisicas.get(NPCs[0].fisica_key);
+    auto& fisicaNPC2 = em.fisicas.get(NPCs[1].fisica_key);
+    auto& fisicaNPC3 = em.fisicas.get(NPCs[2].fisica_key);
+    if (fisicaNPC1.vida <= 0.0f && fisicaNPC2.vida <= 0.0f && fisicaNPC3.vida <= 0.0f)
+    {
+        finalizarRonda(true, p.getId());
+        reset();
+    }
+    //--------caso 1: Finaliza tiempo------------
+    if (getTiempo() == false)
+    {
+        reset();
+    }
+
+
     // this->getESM()->SetAnterior(1);
     // this->getESM()->cambiarEstado("Menu");
 
@@ -474,6 +509,11 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
         {
             segundosIniciales = false;
         }
+    }
+    if (IsKeyPressed(KEY_ENTER))
+    {
+        finalizarRonda(true, p.getId());
+        reset();
     }
 }
 
