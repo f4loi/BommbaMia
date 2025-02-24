@@ -174,12 +174,16 @@ void Juego::iniciarIA()
             {
                 iaSystem.crearUtility(em, entidad);
             }
-            scheduler.addTask(Task([this, &entidad]()
-                                   { iaSystem.ejecutarUtility(em, entidad, mapSystem.getMap(), bombSystem, mapSystem); }, 2, 0));
+            int id = entidad.getId();
+            scheduler.addTask(Task([this, id]()
+                                   {
+    // Buscar la entidad en el EntityManager usando su id
+    Entity &ent = em.getEntity(id);
+    iaSystem.ejecutarIASlice(em, ent, mapSystem.getMap(), bombSystem, mapSystem, 0.005f);
+    }, 2, 0));
         }
     }
 }
-
 void Juego::iniciarTodo()
 {
     animacion = true;
@@ -190,7 +194,6 @@ void Juego::iniciarTodo()
     iniciarEntidades();
     iniciarMap();
     iniciarIA();
-
 
     motorRaylib.iniciarMotor();
 
