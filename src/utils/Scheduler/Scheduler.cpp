@@ -18,4 +18,19 @@
     *           si se cumple la condicion se ejecuta la tarea. Por ejemplo, si frameCount es 7, y una tarea tiene frequency = 5 y phase = 2, se verifica si 7 % 5 == 2. 
     *           Como 7 % 5 es 2, se ejecuta la tarea.
 */
+#include "Scheduler.h"
 
+void Scheduler::addTask(Task &tarea)
+{
+    tareas.push_back(tarea);
+}
+
+
+void Scheduler::update()
+{
+    frameCont++;
+    for()
+    {
+
+    }
+}
