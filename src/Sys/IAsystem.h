@@ -2,7 +2,7 @@
 #define IASYSTEM_H
 
 #include <random> // Para std::random_device, std::mt19937, std::uniform_int_distribution
-//#include "../utils/graph.h"
+// #include "../utils/graph.h"
 #include "../utils/astar.h"
 #include <vector>
 #include <unordered_map>
@@ -10,56 +10,57 @@
 #include "../CMP/Entity.h"
 
 // Heurística simple
-//class SimpleHeuristic : public Heuristics {
-//public:
+// class SimpleHeuristic : public Heuristics {
+// public:
 //    double estimate(Nodo *current, Nodo *goal) const override
 //    {
 //        return 0;
 //    }
 //};
 
-class IASystem {
+class IASystem
+{
 private:
-    Grafo grafo;  // Instancia del grafo usado por el sistema de IA
-    //SimpleHeuristic heuristic;
+    Grafo grafo; // Instancia del grafo usado por el sistema de IA
+    // SimpleHeuristic heuristic;
 
 public:
     // Inicialización del sistema
-    void init(const std::vector<std::vector<int>> mapSystem);  // Configura los nodos y conexiones del grafo
+    void init(const std::vector<std::vector<int>> mapSystem); // Configura los nodos y conexiones del grafo
 
     // Métodos para manejar el grafo
-    Nodo* agregarNodo(int x, int y);
+    Nodo *agregarNodo(int x, int y);
     void agregarConexion(int idDesde, int idHacia, double coste);
 
     // Métodos de búsqueda
-    std::vector<Conexion*> encontrarCamino(int posX1, int posY1, int posX2, int posY2, const Heuristics& heuristica);
+    std::vector<Conexion *> encontrarCamino(int posX1, int posY1, int posX2, int posY2, const Heuristics &heuristica);
 
     // Métodos auxiliares
-    Nodo* obtenerNodoPorId(int id) const;
+    Nodo *obtenerNodoPorId(int id) const;
 
-    Grafo& getGrafo() { return grafo; }
+    Grafo &getGrafo() { return grafo; }
 
     // void crearBT(EntityManager&, Entity&);
     // void ejecutarBT(EntityManager& em, Entity& entidad, std::vector<std::vector<int>> mapa, MapSystem& mapsys, BombSystem& bombsys);
 
-    void ejecutarUtility(EntityManager&, Entity&, std::vector<std::vector<int>>, BombSystem&, MapSystem&);
-    void crearUtility(EntityManager&, Entity&);
+    void ejecutarUtility(EntityManager &, Entity &, std::vector<std::vector<int>>, BombSystem &, MapSystem &);
+    void crearUtility(EntityManager &, Entity &);
 
+    // Funciones Utility
+    bool casillaEsSalva(std::vector<std::vector<int>> mapa, EntityManager &em, int miposx, int miposz) const;
 
-    // Funciones Utility    
-    bool casillaEsSalva(std::vector<std::vector<int>> mapa, EntityManager& em, int miposx, int miposz) const;
+    bool calcularDanger(EntityManager &, Entity &, std::vector<std::vector<int>>) const;
+    float calcularBombaCercana(EntityManager &em, Entity &entidad) const;
+    float calcularDistanciaToTarget(EntityManager &em, Entity &entidad) const;
+    bool calcularPosToTarget(EntityManager &em, Entity &entidad) const;
+    bool calcularCanEscapeAfterBomb(EntityManager &em, Entity &entidad, std::vector<std::vector<int>> mapa);
+    float calcularDistanceTraveled(EntityManager &em, Entity &entidad);
 
-    bool calcularDanger(EntityManager&, Entity&, std::vector<std::vector<int>>) const;
-    float calcularBombaCercana(EntityManager& em, Entity& entidad) const;
-    float calcularDistanciaToTarget(EntityManager& em, Entity& entidad) const;
-    bool calcularPosToTarget(EntityManager& em, Entity& entidad) const;
-    bool calcularCanEscapeAfterBomb(EntityManager& em, Entity& entidad, std::vector<std::vector<int>> mapa);
-    float calcularDistanceTraveled(EntityManager& em, Entity& entidad);
-
-    int generarNumeroAleatorio(int min, int max) {
+    int generarNumeroAleatorio(int min, int max)
+    {
         // Crear un generador de números aleatorios
-        static std::random_device rd; // Fuente de entropía
-        static std::mt19937 gen(rd()); // Generador Mersenne Twister con semilla aleatoria
+        static std::random_device rd;                      // Fuente de entropía
+        static std::mt19937 gen(rd());                     // Generador Mersenne Twister con semilla aleatoria
         std::uniform_int_distribution<> distrib(min, max); // Distribución uniforme
 
         return distrib(gen); // Devuelve un número aleatorio en el rango [min, max]
@@ -70,13 +71,12 @@ public:
 
     bool isOnTileEnemy(float position, float tileSize, float velocity);
 
-
+    // METODOS PARA EL SCHDULER
+    void ejecutarIASlice(EntityManager &em, Entity &entidad, const std::vector<std::vector<int>> &mapa,
+                         BombSystem &bombsystem, MapSystem &mapsystem, float tiempoMaximo);
+    bool iaStep(EntityManager &em, Entity &entidad, const std::vector<std::vector<int>> &mapa,
+                BombSystem &bombsystem, MapSystem &mapsystem);
 };
-
-
-
-
-
 
 // VARIABLES
 

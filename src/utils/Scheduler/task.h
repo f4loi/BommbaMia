@@ -18,7 +18,7 @@ public:
     void setFrecuencia(int frecuencia) { this->frecuencia = frecuencia; }
     void setFase(int fase) { this->fase = fase; }
     int getFrecuencia() { return frecuencia; }
-    int getfase() { return fase; }
+    int getFase() { return fase; }
     std::function<void()> getFuncion() { return funcion; }
 
 private:

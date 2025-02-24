@@ -30,6 +30,7 @@ include_directories(
     "${SRC_DIR}/CMP"
     "${SRC_DIR}/utils"
     "${SRC_DIR}/utils/niveles"
+    "${SRC_DIR}/utils/Scheduler"
     "${CMAKE_SOURCE_DIR}/imgui/src"
     "${CMAKE_SOURCE_DIR}/fmod/api/core/inc"    # Cabeceras de FMOD core
     "${CMAKE_SOURCE_DIR}/fmod/api/studio/inc"  # Cabeceras de FMOD studio

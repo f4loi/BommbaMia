@@ -2,6 +2,7 @@
 #include <iostream>
 // #include "../utils/bt.h"
 #include "../utils/utility.h"
+#include <chrono>
 
 constexpr int K_rondas = 5;
 constexpr float K_speed = 0.10f;
@@ -103,6 +104,61 @@ void IASystem::ejecutarUtility(EntityManager& em, Entity& entidad, std::vector<s
     iaComponent.actionsSelector.evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem);
 
 }
+
+
+// Ejecuta slices de la actualización de IA hasta agotar el tiempo asignado (tiempoMaximo, en segundos)
+// o hasta que se complete toda la actualización.
+void IASystem::ejecutarIASlice(EntityManager &em, Entity &entidad, const std::vector<std::vector<int>> &mapa,
+                                BombSystem &bombsystem, MapSystem &mapsystem, float tiempoMaximo) {
+    auto start = std::chrono::high_resolution_clock::now();
+    bool completado = false;
+    while (!completado) {
+        completado = iaStep(em, entidad, mapa, bombsystem, mapsystem);
+        auto now = std::chrono::high_resolution_clock::now();
+        std::chrono::duration<float> elapsed = now - start;
+        if (elapsed.count() >= tiempoMaximo) {
+            break;  // Se agotó el tiempo asignado para este slice
+        }
+    }
+}
+
+
+// Realiza un único paso (slice) del proceso de actualización de IA.
+// Divide el proceso en tres pasos:
+//   - sliceStep == 0: Actualiza variables de utilidad.
+//   - sliceStep == 1: Evalúa y ejecuta el selector A* (o Utility Behavior).
+//   - sliceStep == 2: Evalúa y ejecuta el selector de acciones (mover, colocar bomba, etc.).
+// Retorna true cuando la actualización completa se ha realizado.
+bool IASystem::iaStep(EntityManager &em, Entity &entidad, const std::vector<std::vector<int>> &mapa,
+                      BombSystem &bombsystem, MapSystem &mapsystem) {
+    auto &iaComponent = em.ia.get(entidad.ia_key);
+
+    if (iaComponent.sliceStep == 0) {
+        // Paso 0: Actualizar variables de utilidad.
+        iaComponent.dangerLevel        = calcularDanger(em, entidad, mapa);
+        iaComponent.distanceToBomb     = calcularBombaCercana(em, entidad);
+        iaComponent.distanceToTarget   = calcularDistanciaToTarget(em, entidad);
+        iaComponent.distanceTraveled   = calcularDistanceTraveled(em, entidad);
+        iaComponent.hasPath            = !iaComponent.camino.empty();
+        iaComponent.canEscapeAfterBomb = calcularCanEscapeAfterBomb(em, entidad, mapa);
+        iaComponent.sliceStep = 1;
+        return false;
+    }
+    else if (iaComponent.sliceStep == 1) {
+        // Paso 1: Evaluar y ejecutar el selector A* o Utility Behavior.
+        iaComponent.astarSelector.evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem);
+        iaComponent.sliceStep = 2;
+        return false;
+    }
+    else if (iaComponent.sliceStep == 2) {
+        // Paso 2: Evaluar y ejecutar el selector de acciones.
+        iaComponent.actionsSelector.evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem);
+        iaComponent.sliceStep = 0; // Reiniciar para la siguiente actualización.
+        return true;
+    }
+    return true;
+}
+
 
 /*
     Calcula si el npc esta en peligro. 

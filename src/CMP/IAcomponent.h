@@ -76,6 +76,9 @@ struct iaComponent {
     std::vector<float> camz;
    
     float waitsUsados{0}; 
+
+    //Variable para el scheduler
+    int sliceStep{0};
 };
 
 

@@ -21,7 +21,7 @@ public:
      * INPUTS: Task tarea -> se le pasa uan tarea de la clase Task.
      * OUTPUT: void
      */
-    void addTask(Task &tarea);
+    void addTask(Task tarea);
 
     /*
      * Metodo: update
@@ -37,7 +37,7 @@ public:
      * INPUTS: void
      * OUTPUT: int
      */
-    int getFrameCount();
+    int getFrameCont();
 
     /*
      * Metodo: clearTasks

@@ -12,6 +12,7 @@
 #include "../../GAME/Scenes/escena.h"
 #include "../../GAME/Scenes/sceneManager.h"
 #include "../../Sys/MapSystem.h"
+#include "../../utils/Scheduler/Scheduler.h"
 // #include "../../Sys/Enemy.h"
 #include <vector>
 #include <memory> // Para std::unique_ptr
@@ -30,6 +31,7 @@ private:
     InputSystem inputSystem;
     MapSystem mapSystem;
     EventSystem eventSystem;
+    Scheduler scheduler;
     //Enemy enemy;
 
     bool jugando;
