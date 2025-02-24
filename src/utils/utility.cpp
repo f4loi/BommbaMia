@@ -283,7 +283,12 @@ void ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& em, En
         canEscapeAfterBomb      = 1 si puede escapar 0 si no puede escapar
 */
 float CrearCaminoHuida::calculateUtility() const{
-    return dangerLevel*(1-hasHuidaPath);
+    float size = 2.0f;
+    float originalScore = dangerLevel*(1-hasHuidaPath);
+    float modFactor     = 1-(1/size);
+    float makeupValue   = (1-originalScore)*modFactor;
+    float score         = originalScore + (makeupValue*originalScore);
+    return score;
 }
 
 float CrearCaminoIda::calculateUtility() const{
