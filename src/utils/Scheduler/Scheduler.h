@@ -11,39 +11,45 @@
 class Scheduler
 {
 private:
-    std::vector<Task> tareas;
-    int frameCont = 0;
+    std::vector<Task> tareasIA;
+    std::vector<Task> tareasFisica;
+    int frameContIA = 0;
+    int frameContFisica = 0;
 
 public:
     /*
-     * Metodo: addTask
+     * Metodos: addTask(IA/Fisica)
      * Funcion: Metodo para agregar una tarea al Scheduler.
      * INPUTS: Task tarea -> se le pasa uan tarea de la clase Task.
      * OUTPUT: void
      */
-    void addTask(Task tarea);
+    void addTaskIA(Task tarea);
+    void addTaskFisica(Task tarea);
 
     /*
-     * Metodo: update
+     * Metodos: updates(IA/Fisica)
      * Funcion: Metodo para actualizar el Scheduler.
      * INPUTS: void
      * OUTPUT: void
      */
-    void update();
+    void updateIA();
+    void updateFisica();
 
     /*
-     * Metodo: getFrameCont
+     * Metodos: getFrameCont(IA/Fisica)
      * Funcion: Metodo para obtener el frameCont.
      * INPUTS: void
      * OUTPUT: int
      */
-    int getFrameCont();
+    int getFrameContIA();
+    int getFrameContFisica();
 
     /*
-     * Metodo: clearTasks
+     * Metodos: clearTasks(IA/Fisica)
      * Funcion: Metodo para limpiar las tareas del Scheduler.
      * INPUTS: void
      * OUTPUT: void
      */
-    void clearTasks();
+    void clearTasksIA();
+    void clearTasksFisica();
 };

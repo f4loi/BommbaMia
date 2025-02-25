@@ -106,8 +106,7 @@ void IASystem::ejecutarUtility(EntityManager& em, Entity& entidad, std::vector<s
 }
 
 
-// Ejecuta slices de la actualización de IA hasta agotar el tiempo asignado (tiempoMaximo, en segundos)
-// o hasta que se complete toda la actualización.
+
 void IASystem::ejecutarIASlice(EntityManager &em, Entity &entidad, const std::vector<std::vector<int>> &mapa,
                                 BombSystem &bombsystem, MapSystem &mapsystem, float tiempoMaximo) {
     auto start = std::chrono::high_resolution_clock::now();

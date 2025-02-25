@@ -175,12 +175,19 @@ void Juego::iniciarIA()
                 iaSystem.crearUtility(em, entidad);
             }
             int id = entidad.getId();
-            scheduler.addTask(Task([this, id]()
+            scheduler.addTaskIA(Task([this, id]()
                                    {
-    // Buscar la entidad en el EntityManager usando su id
-    Entity &ent = em.getEntity(id);
-    iaSystem.ejecutarIASlice(em, ent, mapSystem.getMap(), bombSystem, mapSystem, 0.005f);
-    }, 2, 0));
+            // Buscar la entidad en el EntityManager usando su id
+            Entity &ent = em.getEntity(id);
+            iaSystem.ejecutarIASlice(em, ent, mapSystem.getMap(), bombSystem, mapSystem, 0.032f); }, 2, 0));
+        }
+        if(entidad.type == EntityType::PLAYER){
+            int id = entidad.getId();
+            scheduler.addTaskFisica(Task([this, id]()
+                                   {
+            // Buscar la entidad en el EntityManager usando su id
+            Entity &ent = em.getEntity(id);
+            physics.update(em, inputSystem.getInputMap(), mapSystem, gameplay); }, 1, 0));
         }
     }
 }
@@ -278,7 +285,8 @@ void Juego::bucleJuegoUpdate()
             // 2) Actualizar físicas
             // float deltaTime = GetFrameTime();
             float deltaTime = 0.016f;
-            physics.update(em, inputMap, mapSystem, gameplay);
+            //physics.update(em, inputMap, mapSystem, gameplay);
+            scheduler.updateFisica();
 
             if (fisicaPlayer.vida <= 0)
             {
@@ -306,7 +314,7 @@ void Juego::bucleJuegoUpdate()
             bombSystem.updateBombs(em, soundEngine.get(), deltaTime, mapSystem);
 
             // 4) Actualizar IA:
-            scheduler.update();
+            scheduler.updateIA();
 
             if (enableMoveOrDie)
             {

@@ -20,29 +20,79 @@
  */
 #include "Scheduler.h"
 
-void Scheduler::addTask(Task tarea)
+/*
+ *=====================================================================
+ *                            AGREGAR TASKS
+ * ====================================================================
+ */
+void Scheduler::addTaskIA(Task tarea)
 {
-    tareas.push_back(tarea);
+    tareasIA.push_back(tarea);
 }
 
-void Scheduler::update()
+void Scheduler::addTaskFisica(Task tarea)
 {
-    frameCont++;
-    for (auto &task : tareas)
+    tareasFisica.push_back(tarea);
+}
+
+/*
+ *=====================================================================
+ *                            UPDATES
+ * ====================================================================
+ */
+
+void Scheduler::updateIA()
+{
+    frameContIA++;
+    for (auto &task : tareasIA)
     {
-        if (frameCont % task.getFrecuencia() == task.getFase())
+        if (frameContIA % task.getFrecuencia() == task.getFase())
         {
             task.getFuncion()();
         }
     }
 }
 
-int Scheduler::getFrameCont()
+void Scheduler::updateFisica()
 {
-    return frameCont;
+    frameContFisica++;
+    for (auto &task : tareasFisica)
+    {
+        if (frameContFisica % task.getFrecuencia() == task.getFase())
+        {
+            task.getFuncion()();
+        }
+    }
 }
 
-void Scheduler::clearTasks()
+/*
+ *=====================================================================
+ *                            GETTERS
+ * ====================================================================
+ */
+
+int Scheduler::getFrameContIA()
 {
-    tareas.clear();
+    return frameContIA;
+}
+
+int Scheduler::getFrameContFisica()
+{
+    return frameContFisica;
+}
+
+/*
+ *=====================================================================
+ *                               CLEARS
+ * ====================================================================
+ */
+
+void Scheduler::clearTasksIA()
+{
+    tareasIA.clear();
+}
+
+void Scheduler::clearTasksFisica()
+{
+    tareasFisica.clear();
 }
