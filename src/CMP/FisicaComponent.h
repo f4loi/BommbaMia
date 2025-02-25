@@ -39,6 +39,9 @@ struct fisicaComponent
     bool estaMuerto{false};
     float respawn{3.0f};
 
+    bool chocaX{false};
+    bool chocaZ{false};
+
 
     bool canPushBombs{false}; // Indica si la entidad puede empujar bombas
 

@@ -77,9 +77,12 @@ void MovementController::moverEntityPorTeclado(const std::unordered_map<std::str
     bool colisionX = collisionController.collisionConBloques(player, em, mapMatrix, mapSystem);
     if (colisionX) {
         fisicaPlayer.nextX = oldNextX;
+        fisicaPlayer.chocaX = true; //para el debugger visual de las fisicas
         if (!hayInput){
             fisicaPlayer.vx = 0.0f; // Solo detener si no hay más input
         }
+    }else{
+        fisicaPlayer.chocaX = false;
     }
 
     float oldNextZ = fisicaPlayer.nextZ;
@@ -89,9 +92,12 @@ void MovementController::moverEntityPorTeclado(const std::unordered_map<std::str
     bool colisionZ = collisionController.collisionConBloques(player, em, mapMatrix, mapSystem);
     if (colisionZ) {
         fisicaPlayer.nextZ = oldNextZ;
+        fisicaPlayer.chocaZ = true; //para el debugger visual de las fisicas
         if (!hayInput){
             fisicaPlayer.vz = 0.0f; // Solo detener si no hay más input
         }
+    }else{
+        fisicaPlayer.chocaZ = false;
     }
 
     // --- Mover la entidad ---

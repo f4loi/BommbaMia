@@ -1707,7 +1707,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
         {
             for (auto e : em.getEntities())
             {
-                if (e.type == EntityType::PLAYER || e.type == EntityType::NPC)
+                if (e.type == EntityType::NPC)
                 {
                     auto &fisica = em.fisicas.get(e.fisica_key);
                     auto &render = em.renders.get(e.render_key);
@@ -1722,23 +1722,48 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                     DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, size, size / 2, size, MY_VIOLET);
                     // render.size = 1.5f;
                     render.color = MY_TRANSPARENTE;
-
                     if (fisica.vx > 0)
                     {
-                        DibujarCubo({fisica.x, fisica.y + 1.5f, fisica.z + 1.0f}, 0.5f, 0.0f, 2.0f, MY_WHITE);
+                        if(fisica.chocaZ)
+                        {
+                            DibujarCubo({fisica.x, fisica.y + 1.5f, fisica.z + 1.0f}, 0.5f, 0.0f, 2.0f, MY_RED);
+                        }
+                        else{
+                            DibujarCubo({fisica.x, fisica.y + 1.5f, fisica.z + 1.0f}, 0.5f, 0.0f, 2.0f, MY_WHITE);
+                        }
                     }
                     if (fisica.vx < 0)
                     {
-                        DibujarCubo({fisica.x, fisica.y + 1.5f, fisica.z - 1.0f}, 0.5f, 0.0f, 2.0f, MY_WHITE);
+                        if(fisica.chocaZ)
+                        {
+                            DibujarCubo({fisica.x, fisica.y + 1.5f, fisica.z - 1.0f}, 0.5f, 0.0f, 2.0f, MY_RED);
+                        }
+                        else{
+                            DibujarCubo({fisica.x, fisica.y + 1.5f, fisica.z -
+                             1.0f}, 0.5f, 0.0f, 2.0f, MY_WHITE);
+                        }
                     }
                     if (fisica.vz > 0)
                     {
-                        DibujarCubo({fisica.x + 1.0f, fisica.y + 1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_WHITE);
+                        if(fisica.chocaX)
+                        {
+                            DibujarCubo({fisica.x + 1.0f, fisica.y + 1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_RED);
+                        }
+                        else{
+                            DibujarCubo({fisica.x + 1.0f, fisica.y + 1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_WHITE);
+                        }
                     }
                     if (fisica.vz < 0)
                     {
-                        DibujarCubo({fisica.x - 1.0f, fisica.y + 1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_WHITE);
+                        if(fisica.chocaX)
+                        {
+                            DibujarCubo({fisica.x - 1.0f, fisica.y + 1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_RED);
+                        }
+                        else{
+                            DibujarCubo({fisica.x - 1.0f, fisica.y + 1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_WHITE);
+                        }
                     }
+
 
                     // DibujarCubo({iacomponent.dondeVoyZ *2, 0.0f, iacomponent.dondeVoyX *2}, size, size/2, size, MY_VIOLET);
                     // DibujarAlambresCubo({iacomponent.dondeVoyZ *2, 0.0f, iacomponent.dondeVoyX *2}, size, size/2, size, MY_BLACK);
@@ -1756,6 +1781,62 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                     //     DibujarAlambresCubo({posZ, 0.0f, posX}, size, size * 2, size, MY_BLACK);
                     // }
                     AcabarModo3D();
+                } else if(e.type == EntityType::PLAYER){
+                    auto &fisica = em.fisicas.get(e.fisica_key);
+                    auto &render = em.renders.get(e.render_key);
+                    // ImGui::SetNextWindowPos(ImVec2(10, GetScreenHeight() - 510), ImGuiCond_Once); // Posición: lado izquierdo abajo
+                    // ImGui::SetNextWindowSize(ImVec2(600, 500), ImGuiCond_Once);                   // Tamaño más grande de la ventana
+                    // ImGui::Begin("Mapa");
+                    //// Dibujar la matriz como una tabla editable
+                    // ImGui::Text("Mapa del juego:");
+                    // ImGui::End();
+
+                    EmpezarModo3D();
+                    DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, size, size / 2, size, MY_VIOLET);
+                    // render.size = 1.5f;
+                    render.color = MY_TRANSPARENTE;
+
+                    if (fisica.vz > 0)
+                    {
+                        if(fisica.chocaZ){
+                            DibujarCubo({fisica.x, fisica.y + 1.5f, fisica.z + 1.0f}, 0.5f, 0.0f, 2.0f, MY_RED);
+                        }
+                        else{
+                            DibujarCubo({fisica.x, fisica.y + 1.5f, fisica.z + 1.0f}, 0.5f, 0.0f, 2.0f, MY_WHITE);
+                        } 
+                    }
+                    if (fisica.vz< 0)
+                    {
+                        if(fisica.chocaZ){
+                            DibujarCubo({fisica.x, fisica.y + 1.5f, fisica.z - 1.0f}, 0.5f, 0.0f, 2.0f, MY_RED);
+                        }
+                        else{
+                            DibujarCubo({fisica.x, fisica.y + 1.5f, fisica.z - 1.0f}, 0.5f, 0.0f, 2.0f, MY_WHITE);
+                        } 
+                    }
+                    if (fisica.vx > 0)
+                    {
+                        if(fisica.chocaX){
+                            DibujarCubo({fisica.x + 1.0f, fisica.y + 1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_RED);
+                        }
+                        else{
+                            DibujarCubo({fisica.x + 1.0f, fisica.y + 1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_WHITE);
+                        } 
+                    }
+                    if (fisica.vx < 0)
+                    {
+                        if(fisica.chocaX){
+                            DibujarCubo({fisica.x - 1.0f, fisica.y + 1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_RED);
+                        }
+                        else{
+                            DibujarCubo({fisica.x - 1.0f, fisica.y + 1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_WHITE);
+                        } 
+                    }
+
+                    //if(fisicasys.)
+
+                    AcabarModo3D();
+
                 }
             }
         }
