@@ -433,22 +433,22 @@ void ElMotorRaylib::pintarCuadrados(MapSystem &mapMatrix)
         {
             if (mapaPintar[i][j] == 1)
             {
-                DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_BLACK);
+                DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_RED);
                 DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
             }
             else if (mapaPintar[i][j] == 2)
             {
-                DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_BLUE);
+                DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_GREEN);
                 DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
             }
             else if (mapaPintar[i][j] == 3)
             {
-                DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_BROWN);
+                DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_PINK);
                 DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
             }
             else if (mapaPintar[i][j] == 4)
             {
-                DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_GREEN);
+                DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_YELLOW);
                 DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
             }
         }

@@ -16,6 +16,7 @@ Juego::Juego(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine)
       renderSys(motorRaylib, em),
       jugando(true),
       physics(),
+      scheduler(),
       iaSystem(),
       bombSystem(),
       gameplay(em),
@@ -173,10 +174,23 @@ void Juego::iniciarIA()
             {
                 iaSystem.crearUtility(em, entidad);
             }
+            int id = entidad.getId();
+            scheduler.addTaskIA(Task([this, id]()
+                                   {
+            // Buscar la entidad en el EntityManager usando su id
+            Entity &ent = em.getEntity(id);
+            iaSystem.ejecutarIASlice(em, ent, mapSystem.getMap(), bombSystem, mapSystem, 0.032f); }, 2, 0));
+        }
+        if(entidad.type == EntityType::PLAYER){
+            int id = entidad.getId();
+            scheduler.addTaskFisica(Task([this, id]()
+                                   {
+            // Buscar la entidad en el EntityManager usando su id
+            Entity &ent = em.getEntity(id);
+            physics.update(em, inputSystem.getInputMap(), mapSystem, gameplay); }, 1, 0));
         }
     }
 }
-
 void Juego::iniciarTodo()
 {
     animacion = true;
@@ -187,6 +201,7 @@ void Juego::iniciarTodo()
     iniciarEntidades();
     iniciarMap();
     iniciarIA();
+
     motorRaylib.iniciarMotor();
 
     soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
@@ -270,7 +285,8 @@ void Juego::bucleJuegoUpdate()
             // 2) Actualizar físicas
             // float deltaTime = GetFrameTime();
             float deltaTime = 0.016f;
-            physics.update(em, inputMap, mapSystem, gameplay);
+            //physics.update(em, inputMap, mapSystem, gameplay);
+            scheduler.updateFisica();
 
             if (fisicaPlayer.vida <= 0)
             {
@@ -298,13 +314,7 @@ void Juego::bucleJuegoUpdate()
             bombSystem.updateBombs(em, soundEngine.get(), deltaTime, mapSystem);
 
             // 4) Actualizar IA:
-            for (Entity &npc : em.getEntities())
-            {
-                if (npc.type == EntityType::NPC)
-                {
-                    iaSystem.ejecutarUtility(em, npc, mapSystem.getMap(), bombSystem, mapSystem);
-                }
-            }
+            scheduler.updateIA();
 
             if (enableMoveOrDie)
             {
@@ -422,11 +432,6 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
     auto &fisica = em.fisicas.get(p.fisica_key);
     auto NPCs = em.getEntitiesByType(EntityType::NPC);
 
-    
-    
-        
-    
-
     //--------caso 3: Jugador muere------------
     if (fisica.vida <= 0.0f)
     {
@@ -484,9 +489,9 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
         }
     }
     //--------caso 2: Jugador mata NPCS------------
-    auto& fisicaNPC1 = em.fisicas.get(NPCs[0].fisica_key);
-    auto& fisicaNPC2 = em.fisicas.get(NPCs[1].fisica_key);
-    auto& fisicaNPC3 = em.fisicas.get(NPCs[2].fisica_key);
+    auto &fisicaNPC1 = em.fisicas.get(NPCs[0].fisica_key);
+    auto &fisicaNPC2 = em.fisicas.get(NPCs[1].fisica_key);
+    auto &fisicaNPC3 = em.fisicas.get(NPCs[2].fisica_key);
     if (fisicaNPC1.vida <= 0.0f && fisicaNPC2.vida <= 0.0f && fisicaNPC3.vida <= 0.0f)
     {
         finalizarRonda(true, p.getId());
@@ -497,7 +502,6 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
     {
         reset();
     }
-
 
     // this->getESM()->SetAnterior(1);
     // this->getESM()->cambiarEstado("Menu");
