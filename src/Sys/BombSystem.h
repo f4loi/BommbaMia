@@ -16,6 +16,9 @@ public:
 
     // Eliminación de bombas explotadas
     void removeBombs(EntityManager &em, const std::vector<int> &ids);
+
+    //Buscar la celda libre
+    void buscarTileLibre(fisicaComponent &fisica, MapSystem &mapSystem);
 };
 
 #endif
