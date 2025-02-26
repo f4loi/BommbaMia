@@ -58,6 +58,11 @@
             est="Pintura";
             estado=5;
         }
+        if(estadoRecibido=="GameOver")
+        {
+            est="GameOver";
+            estado=6;
+        }
     }
 
     void SceneManager::actualizar() {
