@@ -50,7 +50,7 @@ MiVector3 CollisionController::checkCollisionDirection(BoundingBOX &box1, Boundi
 
 /*
     Este metodo llama a las funciones que comprueban si hay colisión con los bloques irrompibles y destruibles.
-    INPUT: BoudingBOX, EntityManager, mapMatrix
+    INPUT: Entity, EntityManager, mapMatrix, mapsystem
     OUTPUT: true  -> si colisiona
             false -> si no colisiona
 */
@@ -64,10 +64,23 @@ bool CollisionController::collisionConBloques(Entity &e, EntityManager &em, cons
     if (destruibleCollision(player.siguienteBB, em))
         return true;
 
+    return false; // Si pasa todos los chequeos, no colisiona
+}
+
 /*
-    if (collisionPersonajeBomba(em, e, mapSystem))
-        return true;
+    Este metodo llama a las funciones que comprueban si hay colisión con los bloques irrompibles y destruibles.
+    INPUT: BoudingBOX, EntityManager, mapMatrix, mapsystem
+    OUTPUT: true  -> si colisiona
+            false -> si no colisiona
 */
+bool CollisionController::collisionConBloques(BoundingBOX bb, EntityManager &em, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem){
+    
+    if (irrompibleCollision(bb, mapMatrix))
+        return true;
+
+    if (destruibleCollision(bb, em))
+        return true;
+        
     return false; // Si pasa todos los chequeos, no colisiona
 }
 
