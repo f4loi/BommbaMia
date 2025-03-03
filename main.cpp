@@ -8,6 +8,8 @@
 #include "src/GAME/Scenes/escena.h"
 #include "src/GAME/Scenes/seleccionJuego.h"
 #include "src/GAME/Scenes/gameOver.h"
+#include "src/GAME/Scenes/win.h"
+
 #include "src/Sys/RenderSystem.h"
 #include "src/utils/Const.h"
 
@@ -32,6 +34,7 @@ int main() {
     Ajustes ajustes(fmodEngine);
     Seleccion seleccion(fmodEngine);
     GameOver gameOver(fmodEngine);  
+    Win win(fmodEngine);
     //inicializa las escenas
     juego.init();
     menu.init();
@@ -40,6 +43,7 @@ int main() {
     ajustes.init();
     seleccion.init();
     gameOver.init();
+    win.init();
 
     //les pasa el esm para despues poder usarlo y cambiar de escena
     juego.inicializarEscena(&ESM);
@@ -49,6 +53,7 @@ int main() {
     seleccion.inicializarEscena(&ESM);
     pintura.inicializarEscena(&ESM);
     gameOver.inicializarEscena(&ESM);
+    win.inicializarEscena(&ESM);
 
     
 
@@ -81,6 +86,9 @@ int main() {
         }
         else if(ESM.estado == 6){
             ESM.ActualmenteUsada = &gameOver;
+        }
+        else if(ESM.estado == 7){
+            ESM.ActualmenteUsada = &win;
         }
 
 

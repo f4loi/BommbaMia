@@ -448,7 +448,7 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
         contNPC2 = 0;
         contNPC3 = 0;
         this->getESM()->SetAnterior(1);
-        this->getESM()->cambiarEstado("Menu");
+        this->getESM()->cambiarEstado("Win");
     }
 
     for (auto &npc : NPCs)
@@ -462,7 +462,7 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
             contNPC2 = 0;
             contNPC3 = 0;
             this->getESM()->SetAnterior(1);
-            this->getESM()->cambiarEstado("Menu");
+            this->getESM()->cambiarEstado("GameOver");
             break;
         }
         if (contNPC2 == rondasTotales)
@@ -473,7 +473,7 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
             contNPC2 = 0;
             contNPC3 = 0;
             this->getESM()->SetAnterior(1);
-            this->getESM()->cambiarEstado("Menu");
+            this->getESM()->cambiarEstado("GameOver");
             break;
         }
         if (contNPC3 == rondasTotales)
@@ -484,7 +484,7 @@ void Juego::comprobarEscena(EntityManager &em, Entity &p)
             contNPC2 = 0;
             contNPC3 = 0;
             this->getESM()->SetAnterior(1);
-            this->getESM()->cambiarEstado("Menu");
+            this->getESM()->cambiarEstado("GameOver");
             break;
         }
     }

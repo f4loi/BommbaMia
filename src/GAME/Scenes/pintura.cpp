@@ -437,7 +437,7 @@ void Pintura::comprobarEscena(EntityManager &em, Entity &p)
             int contNpc3 = 0;
             reset();
             this->getESM()->SetAnterior(1);
-            this->getESM()->cambiarEstado("Menu");
+            this->getESM()->cambiarEstado("Win");
         }
         if (ganador == 2)
         {
@@ -447,7 +447,7 @@ void Pintura::comprobarEscena(EntityManager &em, Entity &p)
             int contNpc3 = 0;
             reset();
             this->getESM()->SetAnterior(1);
-            this->getESM()->cambiarEstado("Menu");
+            this->getESM()->cambiarEstado("GameOver");
         }
         if (ganador == 3)
         {
@@ -457,7 +457,7 @@ void Pintura::comprobarEscena(EntityManager &em, Entity &p)
             int contNpc3 = 0;
             reset();
             this->getESM()->SetAnterior(1);
-            this->getESM()->cambiarEstado("Menu");
+            this->getESM()->cambiarEstado("GameOver");
         }
         if (ganador == 4)
         {
@@ -467,7 +467,7 @@ void Pintura::comprobarEscena(EntityManager &em, Entity &p)
             int contNpc3 = 0;
             reset();
             this->getESM()->SetAnterior(1);
-            this->getESM()->cambiarEstado("Menu");
+            this->getESM()->cambiarEstado("GameOver");
         }
     }
 

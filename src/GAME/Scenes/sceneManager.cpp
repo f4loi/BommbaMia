@@ -63,6 +63,11 @@
             est="GameOver";
             estado=6;
         }
+        if(estadoRecibido=="Win")
+        {
+            est="Win";
+            estado=7;
+        }
     }
 
     void SceneManager::actualizar() {
