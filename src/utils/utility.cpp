@@ -283,11 +283,21 @@ void ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& em, En
         canEscapeAfterBomb      = 1 si puede escapar 0 si no puede escapar
 */
 float CrearCaminoHuida::calculateUtility() const{
-    return dangerLevel*(1-hasHuidaPath);
+    float size = 2.0f;
+    float originalScore = dangerLevel*(1-hasHuidaPath);
+    float modFactor     = 1-(1/size);
+    float makeupValue   = (1-originalScore)*modFactor;
+    float score         = originalScore + (makeupValue*originalScore);
+    return score;
 }
 
 float CrearCaminoIda::calculateUtility() const{
-    return (1-dangerLevel)*(1-hasPath);
+    float size = 2.0f;
+    float originalScore =  (1-dangerLevel)*(1-hasPath);
+    float modFactor     = 1-(1/size);
+    float makeupValue   = (1-originalScore)*modFactor;
+    float score         = originalScore + (makeupValue*originalScore);
+    return score;
 }
 
 float Wait::calculateUtility() const{
@@ -301,11 +311,21 @@ float Wait::calculateUtility() const{
 }
 
 float MoverNPC::calculateUtility() const{
-    return hasPath*(1-inPositionToPlaceBomb);
+    float size = 2.0f;
+    float originalScore = hasPath*(1-inPositionToPlaceBomb);
+    float modFactor     = 1-(1/size);
+    float makeupValue   = (1-originalScore)*modFactor;
+    float score         = originalScore + (makeupValue*originalScore);
+    return score;
 }
 
 float ColocarBomba::calculateUtility() const{ 
-   return inPositionToPlaceBomb*canEscapeAfterBomb; 
+    float size = 2.0f;
+    float originalScore = inPositionToPlaceBomb*canEscapeAfterBomb; 
+    float modFactor     = 1-(1/size);
+    float makeupValue   = (1-originalScore)*modFactor;
+    float score         = originalScore + (makeupValue*originalScore);
+    return score;
 }
 
 /*
