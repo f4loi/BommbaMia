@@ -75,14 +75,20 @@ void MovementController::moverEntityPorTeclado(const std::unordered_map<std::str
     fisicaPlayer.updateSiguienteBB();
 
     bool colisionX = collisionController.collisionConBloques(player, em, mapMatrix, mapSystem);
+    //si colisiona en el eje x
     if (colisionX) {
         fisicaPlayer.nextX = oldNextX;
         fisicaPlayer.chocaX = true; //para el debugger visual de las fisicas
         if (!hayInput){
             fisicaPlayer.vx = 0.0f; // Solo detener si no hay más input
         }
-    }else{
+    }
+    else{
         fisicaPlayer.chocaX = false;
+    }
+    fisicaPlayer.updateBoundingBox();
+    if(fisicaPlayer.chocaX){
+        desplazarMovimientoVertical(em, player, moveLeft, moveRight, moveUp, moveDown, collisionController, mapMatrix, mapSystem);
     }
 
     float oldNextZ = fisicaPlayer.nextZ;
@@ -90,6 +96,7 @@ void MovementController::moverEntityPorTeclado(const std::unordered_map<std::str
     fisicaPlayer.updateSiguienteBB();
 
     bool colisionZ = collisionController.collisionConBloques(player, em, mapMatrix, mapSystem);
+    //si colisiona en el eje x
     if (colisionZ) {
         fisicaPlayer.nextZ = oldNextZ;
         fisicaPlayer.chocaZ = true; //para el debugger visual de las fisicas
@@ -100,12 +107,21 @@ void MovementController::moverEntityPorTeclado(const std::unordered_map<std::str
         fisicaPlayer.chocaZ = false;
     }
 
+    fisicaPlayer.updateBoundingBox();
+    if(fisicaPlayer.chocaZ){
+        desplazarMovimientoLateral(em, player, moveLeft, moveRight, moveUp, moveDown, collisionController, mapMatrix, mapSystem);
+    }
+
     // --- Mover la entidad ---
     moverEntity(em, player);
 }
 
 
-
+/*
+    Actualiza la posición del Player según nextX y nextZ.
+    INPUT: Entity, EntityManager.
+    OUTPUT: nada.
+*/
 void MovementController::moverEntity(EntityManager &em, Entity &e) {
     auto &jugador = em.fisicas.get(e.fisica_key);
 
@@ -116,11 +132,116 @@ void MovementController::moverEntity(EntityManager &em, Entity &e) {
 }
 
 
+/*
+    Ajusta el movimiento vertical del Player cuando choca (divide la siguienteBB en mitades arriba/abajo).
+    INPUT: Entity, EntityManager, booleans (dirección), CollisionController, mapMatrix, MapSystem.
+    OUTPUT: nada.
+*/
+void MovementController::desplazarMovimientoVertical(EntityManager& em, Entity& e, bool moveLeft, bool moveRight, bool moveUp, bool moveDown, CollisionController &collisionController, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem){
+    auto &fisica = em.fisicas.get(e.fisica_key);
+
+    //calcular el punto medio de z
+    float midZ = (fisica.siguienteBB.min.z + fisica.siguienteBB.max.z) / 2.0f;
+
+    // Mitad superior: desde midZ hasta playerBB.max.z
+    BoundingBOX mitadArriba = fisica.siguienteBB;
+    mitadArriba.max.z = midZ;  
+
+    // Mitad inferior: desde playerBB.min.z hasta midZ
+    BoundingBOX mitadAbajo = fisica.siguienteBB;
+    mitadAbajo.min.z = midZ;
+
+    //comprobar las colisiones en cada mitad
+    bool colisionArriba = collisionController.collisionConBloques(mitadArriba, em, mapMatrix, mapSystem);
+    bool colisionAbajo  = collisionController.collisionConBloques(mitadAbajo, em, mapMatrix, mapSystem);
+
+    //solo choca la mitad de arriba
+    if (colisionArriba && !colisionAbajo) {
+        //movemos el jugador hacia abajo
+        if(moveRight && (!moveUp && !moveDown)){
+            fisica.nextZ += fisica.vx;
+            fisica.updateSiguienteBB();
+        }
+        if(moveLeft && (!moveUp && !moveDown)){
+            fisica.nextZ -= fisica.vx;
+            fisica.updateSiguienteBB();
+        }
+        
+    }
+    //solo choca la mitad de abajo
+    else if (colisionAbajo && !colisionArriba) {
+        //movemos el jugador hacia arriba
+        if(moveRight && (!moveUp && !moveDown)){
+            fisica.nextZ -= fisica.vx;  
+            fisica.updateSiguienteBB();
+        }
+        if(moveLeft && (!moveUp && !moveDown)){
+            fisica.nextZ += fisica.vx;  
+            fisica.updateSiguienteBB();
+        }
+        
+    }
+}
+
+
+
+/*
+    Ajusta el movimiento lateral del Player cuando choca (divide la siguienteBB en mitades izquierda/derecha).
+    INPUT: Entity, EntityManager, booleans (dirección), CollisionController, mapMatrix, MapSystem.
+    OUTPUT: nada.
+*/
+void MovementController::desplazarMovimientoLateral(EntityManager& em, Entity& e, bool moveLeft, bool moveRight, bool moveUp, bool moveDown, CollisionController &collisionController, const std::vector<std::vector<int>> &mapMatrix,  MapSystem &mapSystem){
+    auto &fisica = em.fisicas.get(e.fisica_key);
+
+    //calcular el punto medio en x
+    float midX = (fisica.siguienteBB.min.x + fisica.siguienteBB.max.x) / 2.0f;
+
+    // Mitad izquierda: desde min.x hasta midX
+    BoundingBOX mitadIzquierda = fisica.siguienteBB;
+    mitadIzquierda.max.x = midX;  
+
+    // Mitad derecha: desde midX hasta max.x
+    BoundingBOX mitadDerecha = fisica.siguienteBB;
+    mitadDerecha.min.x = midX;
+
+    //comprobar las colisiones en cada mitad
+    bool colisionIzquierda = collisionController.collisionConBloques(mitadIzquierda, em, mapMatrix, mapSystem);
+    bool colisionDerecha   = collisionController.collisionConBloques(mitadDerecha,  em, mapMatrix, mapSystem);
+
+    //solo choca la mitad de la izquierda
+    if (colisionIzquierda && !colisionDerecha) {
+        //movemos el jugador hacia la derecha
+        if(moveUp && (!moveLeft && !moveRight)){
+            fisica.nextX -= fisica.vz;
+            fisica.updateSiguienteBB();
+        }
+        if(moveDown && (!moveLeft && !moveRight)){
+            fisica.nextX += fisica.vz;
+            fisica.updateSiguienteBB();
+        } 
+    }
+    //solo choca la mitad de la derecha
+    else if (colisionDerecha && !colisionIzquierda) {
+        //movemos el jugador hacia la izquierda
+        if(moveUp && (!moveLeft && !moveRight)){
+            fisica.nextX += fisica.vz;  
+            fisica.updateSiguienteBB();
+        }
+        if(moveDown && (!moveLeft && !moveRight)){
+            fisica.nextX -= fisica.vz;  
+            fisica.updateSiguienteBB();
+        }
+    }
+}
+
+
+
 bool MovementController::isOnTileEnemy(float position, float tileSize, float velocity) {
     int tileIndex = static_cast<int>(position / tileSize);
     float exactTilePosition = tileIndex * tileSize;
     return std::abs(position - exactTilePosition) <= velocity; // Permitir un margen pequeño
 }
+
 
 
 // Actualiza la posición del NPC basándose en las velocidades

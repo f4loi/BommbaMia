@@ -11,6 +11,7 @@ public:
     bool checkBoxesCollision(BoundingBOX &box1, BoundingBOX &box2);
     MiVector3 checkCollisionDirection(BoundingBOX &box1, BoundingBOX &box2);
     bool collisionConBloques(Entity &e, EntityManager &em, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem);
+    bool collisionConBloques(BoundingBOX bb, EntityManager &em, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem);
     bool irrompibleCollision(BoundingBOX &playerBB, const std::vector<std::vector<int>> &mapMatrix);
     bool destruibleCollision(BoundingBOX &playerBB, EntityManager &em);
     void recogerPowerUp (EntityManager &em, GameplaySystem &gameplaySystem);
