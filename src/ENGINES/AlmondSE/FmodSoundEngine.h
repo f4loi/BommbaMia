@@ -8,6 +8,12 @@
 #include <string>
 #include <iostream>
 
+// Macro para verificación de errores FMOD
+#define ERR_CHECK(result) \
+    if ((result) != FMOD_OK) { \
+        std::cerr << "FMOD Error: " << FMOD_ErrorString(result) << std::endl; \
+    }
+
 class FmodSoundEngine : public AlmondSE {
 public:
     explicit FmodSoundEngine(EntityManager &entityManager);
@@ -24,7 +30,6 @@ public:
     void update() override;
 
     void loadBank(const std::string &bankPath);
-
     void setBusVolume(const std::string &busPath, float volume);
     void playUnaVez(const std::string &eventPath);
 
@@ -35,4 +40,9 @@ private:
 
     std::unordered_map<std::string, FMOD_STUDIO_BANK *> banks;
     std::unordered_map<uint32_t, FMOD_STUDIO_EVENTINSTANCE *> eventInstances;
+    // Registro de EventDescriptions para caching
+    std::unordered_map<std::string, FMOD_STUDIO_EVENTDESCRIPTION*> eventDescriptionsCache;
+
+    // Función interna para obtener (o cargar) la descripción del evento de forma cacheada.
+    FMOD_STUDIO_EVENTDESCRIPTION* getEventDescription(const std::string &eventPath);
 };

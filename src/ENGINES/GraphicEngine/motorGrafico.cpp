@@ -1108,7 +1108,7 @@ void ElMotorRaylib::CargarTextura(const std::string &nombre, const std::string &
     }
     else
     {
-        std::cerr << "La textura con el nombre '" << nombre << "' ya está cargada.\n";
+        //std::cerr << "La textura con el nombre '" << nombre << "' ya está cargada.\n";
     }
 }
 
