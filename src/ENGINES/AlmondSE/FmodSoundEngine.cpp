@@ -1,247 +1,144 @@
 #include "FmodSoundEngine.h"
 #include "../../utils/json.hpp"
 #include <fstream>
+#include <iostream>
+#include <stdexcept>
 
 FmodSoundEngine::FmodSoundEngine(EntityManager &entityManager)
     : entityManager(entityManager), system(nullptr), coreSystem(nullptr) {}
 
-FmodSoundEngine::~FmodSoundEngine()
-{
+FmodSoundEngine::~FmodSoundEngine() {
     shutdown();
 }
 
-
-void FmodSoundEngine::init(const std::string &configFilePath)
-{
+void FmodSoundEngine::init(const std::string &configFilePath) {
     // Leer el archivo JSON
     std::ifstream configFile(configFilePath);
-    if (!configFile.is_open())
-    {
+    if (!configFile.is_open()) {
         throw std::runtime_error("No se pudo abrir el archivo de configuración: " + configFilePath);
     }
 
     nlohmann::json config;
     configFile >> config;
 
-    // Configurar logging si está habilitado
-    if (config.contains("logging") && config["logging"].get<bool>())
-    {
-        FMOD::Debug_Initialize(FMOD_DEBUG_LEVEL_LOG, FMOD_DEBUG_MODE_FILE);
-    }
-
     // Crear el sistema FMOD
-    FMOD_RESULT result = FMOD::Studio::System::create(&system);
-    if (result != FMOD_OK)
-    {
+    FMOD_RESULT result = FMOD_Studio_System_Create(&system, FMOD_VERSION);
+    if (result != FMOD_OK) {
         throw std::runtime_error("Error al crear el sistema FMOD: " + std::string(FMOD_ErrorString(result)));
     }
 
-    result = system->initialize(512, FMOD_STUDIO_INIT_NORMAL, FMOD_INIT_NORMAL, nullptr);
-    if (result != FMOD_OK)
-    {
-        throw std::runtime_error("Error al inicializar el sistema FMOD: " + std::string(FMOD_ErrorString(result)));
+    result = FMOD_Studio_System_Initialize(system, 512, FMOD_STUDIO_INIT_NORMAL, FMOD_INIT_NORMAL, nullptr);
+    if (result != FMOD_OK) {
+        throw std::runtime_error("Error al inicializar FMOD: " + std::string(FMOD_ErrorString(result)));
     }
 
-    system->getCoreSystem(&coreSystem);
+    FMOD_Studio_System_GetCoreSystem(system, &coreSystem);
 
-    // Cargar bancos de sonido
-    if (config.contains("banks"))
-    {
-        for (const auto &bankPath : config["banks"])
-        {
+    if (config.contains("banks")) {
+        for (const auto &bankPath : config["banks"]) {
             loadBank(bankPath.get<std::string>());
         }
     }
-
 }
 
-void FmodSoundEngine::shutdown()
-{
-    for (auto &pair : banks)
-    {
-        pair.second->unload();
+void FmodSoundEngine::shutdown() {
+    for (auto &pair : banks) {
+        FMOD_Studio_Bank_Unload(pair.second);
     }
     banks.clear();
 
-    if (system)
-    {
-        system->release();
+    if (system) {
+        FMOD_Studio_System_Release(system);
         system = nullptr;
     }
-
     std::cout << "FMOD system shut down." << std::endl;
 }
 
-void FmodSoundEngine::update()
-{
-    if (system)
-    {
-        system->update();
+void FmodSoundEngine::update() {
+    if (system) {
+        FMOD_Studio_System_Update(system);
     }
 }
 
-
-
-void FmodSoundEngine::playSound(EntityManager &em, Entity &entity)
-{
-    // Obtén el componente de sonido asociado a la entidad
+void FmodSoundEngine::playSound(EntityManager &em, Entity &entity) {
     auto &soundComp = em.sounds.get(entity.sound_key);
+    if (!soundComp.isPlaying) {
+        FMOD_STUDIO_EVENTDESCRIPTION *eventDescription = nullptr;
+        FMOD_RESULT result = FMOD_Studio_System_GetEvent(system, soundComp.eventPath.c_str(), &eventDescription);
 
-    if (!soundComp.isPlaying)
-    {
-        FMOD::Studio::EventDescription *eventDescription = nullptr;
-        FMOD_RESULT result = system->getEvent(soundComp.eventPath.c_str(), &eventDescription);
-
-        if (result != FMOD_OK || !eventDescription)
-        {
-            std::cerr << "Failed to find event description for: " << soundComp.eventPath
-                      << " (FMOD error: " << FMOD_ErrorString(result) << ")\n";
+        if (result != FMOD_OK || !eventDescription) {
+            std::cerr << "Error obteniendo evento: " << soundComp.eventPath << "\n";
             return;
         }
 
-        // Crear una instancia del evento
-        FMOD::Studio::EventInstance *eventInstance = nullptr;
-        result = eventDescription->createInstance(&eventInstance);
+        FMOD_STUDIO_EVENTINSTANCE *eventInstance = nullptr;
+        result = FMOD_Studio_EventDescription_CreateInstance(eventDescription, &eventInstance);
 
-        if (result != FMOD_OK || !eventInstance)
-        {
-            std::cerr << "Failed to create event instance for: " << soundComp.eventPath
-                      << " (FMOD error: " << FMOD_ErrorString(result) << ")\n";
+        if (result != FMOD_OK || !eventInstance) {
+            std::cerr << "Error creando instancia de evento: " << soundComp.eventPath << "\n";
             return;
         }
 
-        // Configurar volumen y otras propiedades
-        eventInstance->setVolume(soundComp.volume);
-        // Iniciar reproducción
-        result = eventInstance->start();
-        if (result != FMOD_OK)
-        {
-            std::cerr << "Failed to start event instance for: " << soundComp.eventPath
-                      << " (FMOD error: " << FMOD_ErrorString(result) << ")\n";
-            eventInstance->release();
-            return;
-        }
-
-        // Guardar la instancia en el soundComponent
-        soundComp.eventInstance = eventInstance;
-        soundComp.isPlaying = true;
-
-        // Registrar la instancia en el mapa para esta entidad
+        FMOD_Studio_EventInstance_Start(eventInstance);
         eventInstances[entity.id] = eventInstance;
+        soundComp.isPlaying = true;
     }
 }
 
-void FmodSoundEngine::stopSound(EntityManager &em, Entity &entity)
-{
-    auto &soundComp = em.sounds.get(entity.sound_key);
+void FmodSoundEngine::stopSound(EntityManager &em, Entity &entity) {
     auto it = eventInstances.find(entity.id);
-    if (it != eventInstances.end())
-    {
-        it->second->stop(FMOD_STUDIO_STOP_IMMEDIATE);
-        it->second->release();
+    if (it != eventInstances.end()) {
+        FMOD_Studio_EventInstance_Stop(it->second, FMOD_STUDIO_STOP_IMMEDIATE);
+        FMOD_Studio_EventInstance_Release(it->second);
         eventInstances.erase(it);
-        soundComp.isPlaying = false;
     }
 }
 
-void FmodSoundEngine::pauseSound(EntityManager &em, Entity &entity, bool pause)
-{
+void FmodSoundEngine::pauseSound(EntityManager &em, Entity &entity, bool pause) {
     auto it = eventInstances.find(entity.id);
-    if (it != eventInstances.end())
-    {
-        it->second->setPaused(pause);
+    if (it != eventInstances.end()) {
+        FMOD_Studio_EventInstance_SetPaused(it->second, pause);
     }
 }
 
-void FmodSoundEngine::updateSoundParameters(EntityManager &em, Entity &entity)
-{
+void FmodSoundEngine::updateSoundParameters(EntityManager &em, Entity &entity) {
     auto &soundComp = em.sounds.get(entity.sound_key);
     auto it = eventInstances.find(entity.id);
-    if (it != eventInstances.end())
-    {
-        for (const auto &param : soundComp.parameters)
-        {
-            it->second->setParameterByName(param.first.c_str(), param.second);
+    if (it != eventInstances.end()) {
+        for (const auto &param : soundComp.parameters) {
+            FMOD_Studio_EventInstance_SetParameterByName(it->second, param.first.c_str(), param.second, false);
         }
     }
 }
 
+void FmodSoundEngine::loadBank(const std::string &bankPath) {
+    if (banks.find(bankPath) != banks.end()) return;
 
+    FMOD_STUDIO_BANK *bank = nullptr;
+    FMOD_RESULT result = FMOD_Studio_System_LoadBankFile(system, bankPath.c_str(), FMOD_STUDIO_LOAD_BANK_NORMAL, &bank);
 
-void FmodSoundEngine::loadBank(const std::string &bankPath)
-{
-    if (banks.find(bankPath) != banks.end())
-    {
-        std::cerr << "Bank already loaded: " << bankPath << std::endl;
-        return;
+    if (result == FMOD_OK) {
+        banks[bankPath] = bank;
     }
-
-    FMOD::Studio::Bank *bank = nullptr;
-    FMOD_RESULT result = system->loadBankFile(bankPath.c_str(), FMOD_STUDIO_LOAD_BANK_NORMAL, &bank);
-
-    if (result != FMOD_OK || !bank)
-    {
-        std::cerr << "Error loading bank: " << bankPath << " (FMOD error: " << FMOD_ErrorString(result) << ")\n";
-        return;
-    }
-
-    banks[bankPath] = bank;
-    std::cout << "Bank loaded: " << bankPath << std::endl;
 }
 
-
-void FmodSoundEngine::setBusVolume(const std::string &busPath, float volume)
-{
-    FMOD::Studio::Bus *bus = nullptr;
-    FMOD_RESULT result = system->getBus(busPath.c_str(), &bus);
-
-    if (result != FMOD_OK || !bus)
-    {
-        std::cerr << "Failed to find bus: " << busPath << " (FMOD error: " << FMOD_ErrorString(result) << ")\n";
-        return;
+void FmodSoundEngine::setBusVolume(const std::string &busPath, float volume) {
+    FMOD_STUDIO_BUS *bus = nullptr;
+    FMOD_RESULT result = FMOD_Studio_System_GetBus(system, busPath.c_str(), &bus);
+    if (result == FMOD_OK) {
+        FMOD_Studio_Bus_SetVolume(bus, volume);
     }
-
-    bus->setVolume(volume);
 }
-
 
 void FmodSoundEngine::playUnaVez(const std::string &eventPath) {
-    if (!system) {
-        std::cerr << "FMOD System is not initialized." << std::endl;
-        return;
-    }
+    FMOD_STUDIO_EVENTDESCRIPTION *eventDescription = nullptr;
+    FMOD_RESULT result = FMOD_Studio_System_GetEvent(system, eventPath.c_str(), &eventDescription);
+    if (result != FMOD_OK) return;
 
-    // Obtener la descripción del evento
-    FMOD::Studio::EventDescription *eventDescription = nullptr;
-    FMOD_RESULT result = system->getEvent(eventPath.c_str(), &eventDescription);
-    if (result != FMOD_OK || !eventDescription) {
-        std::cerr << "Failed to find event description for: " << eventPath
-                  << " (FMOD error: " << FMOD_ErrorString(result) << ")\n";
-        return;
-    }
+    FMOD_STUDIO_EVENTINSTANCE *eventInstance = nullptr;
+    result = FMOD_Studio_EventDescription_CreateInstance(eventDescription, &eventInstance);
+    if (result != FMOD_OK) return;
 
-    // Crear una instancia del evento
-    FMOD::Studio::EventInstance *eventInstance = nullptr;
-    result = eventDescription->createInstance(&eventInstance);
-    if (result != FMOD_OK || !eventInstance) {
-        std::cerr << "Failed to create event instance for: " << eventPath
-                  << " (FMOD error: " << FMOD_ErrorString(result) << ")\n";
-        return;
-    }
-
-    // Reproducir el evento
-    result = eventInstance->start();
-    if (result != FMOD_OK) {
-        std::cerr << "Failed to start event instance for: " << eventPath
-                  << " (FMOD error: " << FMOD_ErrorString(result) << ")\n";
-        eventInstance->release(); // Liberar la instancia en caso de error
-        return;
-    }
-
-    // Liberar la instancia automáticamente después de reproducirla
-    result = eventInstance->release();
-    if (result != FMOD_OK) {
-        std::cerr << "Failed to release event instance for: " << eventPath
-                  << " (FMOD error: " << FMOD_ErrorString(result) << ")\n";
-    }
+    FMOD_Studio_EventInstance_Start(eventInstance);
+    FMOD_Studio_EventInstance_Release(eventInstance);
 }
