@@ -1,8 +1,4 @@
 #include "graph.h"
-#include <algorithm>
-#include <stdexcept>
-#include <iostream>
-#include <iomanip>
 
 //=============Clase Conexion=============//
 
@@ -122,7 +118,7 @@ Nodo* Grafo::getNodoByPos(int getX, int getY) const {
     return nullptr;
 }
 
-void Grafo::inicializar(const std::vector<std::vector<int>> mapaMatriz) {
+void Grafo::inicializar(const std::vector<std::vector<int>>& mapaMatriz) {
      std::cout << "Grafo sin inicializar con " << nodos.size() << " nodos.\n";
     // Queremos 13 filas (i = 0..12) y 15 columnas (j = 0..14)
     // con el patrón de Bomberman:
@@ -263,16 +259,14 @@ void Grafo::printConexionesNodos() const {
     for (size_t i = 0; i < nodos.size(); i++) {
         std::cout << "nodo[" << i << "] = " << nodos[i] << std::endl;
     }
-for (int i = 0; i < 13; i++) {
-    for (int j = 0; j < 15; j++) {
-        if (matrizIdNodos[i][j] == nullptr) std::cout << "(N) ";
-        else std::cout << matrizIdNodos[i][j]->getId() << " ";
+
+    for (int i = 0; i < 13; i++) {
+        for (int j = 0; j < 15; j++) {
+            if (matrizIdNodos[i][j] == nullptr) std::cout << "(N) ";
+            else std::cout << matrizIdNodos[i][j]->getId() << " ";
+        }
+        std::cout << "\n";
     }
-    std::cout << "\n";
-}
-
-
-
 
     for (int i = 0; i < filas; i++) {
         for (int j = 0; j < cols; j++) {
@@ -287,7 +281,6 @@ for (int i = 0; i < 13; i++) {
         }
     }
 }
-
 
 void Grafo::limpiarNodos() {
     std::cout << "Limpiando nodos...\n";
@@ -308,4 +301,78 @@ void Grafo::limpiarNodos() {
     std::cout << "Tamaño de matrizIdNodos: " << matrizIdNodos.size() << std::endl;
 
     std::cout << "Todos los nodos y conexiones han sido limpiados." << std::endl;
+}
+
+void Grafo::actualizarZonaInfluencia(int x, int y, const std::vector<std::vector<int>>& mapa) {
+    Nodo* nodo = getNodoByPos(x, y);
+    if (nodo == nullptr) {
+        std::cerr << "Error: No se encontró un nodo en la posición (" << x << ", " << y << ").\n";
+        return;
+    }
+
+    int valorTile = mapa[x][y];
+    int suma_o_resta = 1;
+    int radio = 0;
+    float valor = 0.0f;
+    float multiplicador = 0.0f;
+
+    if(valorTile > 109 && valorTile <118) { //POWER_UP
+        suma_o_resta = -1;
+        radio = K_radio_PowerUp;
+        valor = K_valor_PowerUp;
+        multiplicador = K_multiplicador_PowerUp;
+    } else if (valorTile == 7) { //BOMBA
+        radio = K_radio_Bomba;
+        valor = K_valor_Bomba;
+        multiplicador = K_multiplicador_Bomba;
+    } else if(valorTile == 30) {   //FUEGO
+        radio = K_radio_Fuego;
+        valor = K_valor_Fuego;
+        multiplicador = K_multiplicador_Fuego;
+    }else { //No es un tile especial
+        return;
+    }
+
+    std::unordered_set<int> idsNodosVisitados;
+    Nodo* nodoActual = getNodoByPos(x, y);
+
+    float coste = 0.0f;
+    for(int w=0;w<radio;w++){
+        for(int i=y-w;i<=y+w;i++){
+            for(int j=x-w;j<=x+w;j++){
+                if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0 ){
+                    if(i==y-w || i==y+w || j==x-w || j==x+w){
+                        nodoActual = getNodoByPos(j, i);
+                        if (nodoActual == nullptr) {
+                            continue;
+                        }
+                        idsNodosVisitados.insert(nodoActual->getId());
+
+                        for (auto& conec : nodoActual->getConexiones()) {
+                            if(conec->getTo() != nullptr){
+                                //Busca si el nodo ya fue visitado
+                                if (idsNodosVisitados.find(conec->getTo()->getId()) == idsNodosVisitados.end()) {
+                                    // Calcua el peso de la conexión
+                                    float costeTotal = conec->getCoste() + (((valor * multiplicador) / (1 + w)) * suma_o_resta);
+                                    if (costeTotal < 0) {
+                                        costeTotal = 0;
+                                    }
+                                    conec->setCoste(costeTotal);
+
+                                    // Actualizar la conexión inversa
+                                    Nodo* nodoDestino = conec->getTo();
+                                    for (auto& conecInversa : nodoDestino->getConexiones()) {
+                                        if (conecInversa->getTo() != nullptr && conecInversa->getTo()->getId() == nodoActual->getId()) {
+                                            conecInversa->setCoste(costeTotal);
+                                            break;  // Salimos una vez encontrada la conexión inversa
+                                        }
+                                    }
+                                }                             
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
