@@ -3,6 +3,20 @@
 
 #include <vector>
 #include <iostream>
+#include <unordered_set>
+#include <algorithm>
+#include <stdexcept>
+#include <iomanip>
+
+constexpr int K_radio_Bomba = 3;
+constexpr int K_radio_Fuego = 1;
+constexpr int K_radio_PowerUp = 5;
+constexpr float K_valor_Bomba = 0.7f;
+constexpr float K_valor_Fuego = 0.9f;
+constexpr float K_valor_PowerUp = 0.8f;
+constexpr float K_multiplicador_Bomba = 0.6f;
+constexpr float K_multiplicador_Fuego = 0.5f;
+constexpr float K_multiplicador_PowerUp = 0.4f;
 
 class Conexion; //Declaracion adelantada
 
@@ -81,6 +95,8 @@ class Nodo {
             *   - Vector con las conexiones del nodo (std::vector<Conexion*>).
         */
         const std::vector<Conexion*>& getConexiones() const; //Devuevle array de todas las conexiones salientes del nodo 
+
+        
 };
 
 class Conexion {
@@ -129,6 +145,10 @@ class Conexion {
             *   - Coste de la conexion (double).
         */
         double getCoste() const;    //-------. Coste
+        /*
+        */
+        void setCoste(double newCoste) { coste = newCoste; }
+
 };
 
 /*
@@ -182,7 +202,7 @@ class Grafo{
             * >INPUTS: Ninguno.
             * >OUTPUTS: Ninguno.
         */
-        void inicializar(const std::vector<std::vector<int>> mapaMatriz); // Crea todos los nodos y conexiones
+        void inicializar(const std::vector<std::vector<int>>& mapaMatriz); // Crea todos los nodos y conexiones
         /*
             * Método: getNodoById
             * --------------------
@@ -222,6 +242,8 @@ class Grafo{
             Se usa en el reset porque sino al volver a iniciar la ia, se mantienen los nodos de la partida anterior y salta exception
         */
         void limpiarNodos();
+
+        void actualizarZonaInfluencia(int x, int y, const std::vector<std::vector<int>>& mapa);
 };
 
 #endif // GRAPH_H
