@@ -8,7 +8,7 @@ constexpr int K_rondas = 5;
 constexpr float K_speed = 0.10f;
 
 // Inicializa el grafo con nodos y conexiones
-void IASystem::init(const std::vector<std::vector<int>> mapSystem) {
+void IASystem::init(const std::vector<std::vector<int>>& mapSystem) {
     //limpio los nodos siempre antes de inicializar, para que no haya nada en el reser etc...
     grafo.limpiarNodos(); // Limpia el grafo, incluso si ya está vacío
     grafo.inicializar(mapSystem); // Llama al método `inicializar` del grafo para crear nodos y conexiones
@@ -471,3 +471,58 @@ void IASystem::actualizarCamino(EntityManager &em, Entity &entidad) {
     // std::cout << "Velocidad: (" << velocidad.x << ", " << velocidad.y << ")\n";
     // std::cout << "----------------------------\n";
 }
+
+//CALCULOS IA ESCUTIA
+
+float IASystem::bombasCercanas(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const {
+    auto &iaComponent = em.ia.get(entidad.ia_key);
+    auto &fisica = em.fisicas.get(entidad.fisica_key);
+
+    int posX = fisica.tileX;
+    int posZ = fisica.tileZ;
+    int radio = 3;  //Deberia de ir con la personalidad
+    double sumaBombas = 0.0f;
+    double sumaFuegos = 0.0f;
+    double alpha = 2.0f;
+    double beta = 10.0f;
+
+    for(int w=0;w<radio;w++){
+        for(int i=posZ-w;i<=posZ+w;i++){
+            for(int j=posX-w;j<=posX+w;j++){
+                if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0 ){
+                    if(i==posZ-w || i==posZ+w || j==posX-w || j==posX+w){
+                        if(mapa[i][j] == 7) {//BOMBA
+                            sumaBombas += 1.0 / (1 + w);
+                        } else if (mapa[i][j] == 30) {//FUEGO 
+                            sumaFuegos += 1.0 / pow(1 + w, 2);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    // Aplicamos la fórmula final
+    return 1 - exp(-(alpha * sumaBombas + beta * sumaFuegos));
+}
+
+float IASystem::enemigosCercanos(EntityManager& em, Entity& entidad) const {
+    auto &iaComponent = em.ia.get(entidad.ia_key);
+    auto &fisica = em.fisicas.get(entidad.fisica_key);
+
+    std::array<std::pair<int,int>,3> enemigosPos;
+    int iterator = 0;
+
+    for (auto& e : em.getEntitiesByType(EntityType::BOMBA)) {
+        if( entidad.getId() != e.getId() ){
+            if (!em.fisicas.get(e.fisica_key).estaMuerto) {
+                enemigosPos[iterator] = {em.fisicas.get(e.fisica_key).tileX,em.fisicas.get(e.fisica_key).tileZ};
+                iterator ++;
+            }
+        }
+    }
+    const auto& player = em.getEntitiesByType(EntityType::PLAYER);
+    // enemigosPos[iterator] = {em.fisicas.get(player.begin().).tileX,em.fisicas.get(player.begin().fisica_key).tileZ};
+}
+
+
+//CALCULOS IA MANU

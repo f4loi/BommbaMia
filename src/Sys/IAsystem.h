@@ -6,6 +6,7 @@
 #include "../utils/astar.h"
 #include <vector>
 #include <unordered_map>
+#include <cmath>
 #include "../AlmondGE/EntityManager.h"
 #include "../CMP/Entity.h"
 
@@ -26,7 +27,7 @@ private:
 
 public:
     // Inicialización del sistema
-    void init(const std::vector<std::vector<int>> mapSystem); // Configura los nodos y conexiones del grafo
+    void init(const std::vector<std::vector<int>>& mapSystem); // Configura los nodos y conexiones del grafo
 
     // Métodos para manejar el grafo
     Nodo *agregarNodo(int x, int y);
@@ -76,6 +77,14 @@ public:
                          BombSystem &bombsystem, MapSystem &mapsystem, float tiempoMaximo);
     bool iaStep(EntityManager &em, Entity &entidad, const std::vector<std::vector<int>> &mapa,
                 BombSystem &bombsystem, MapSystem &mapsystem);
+
+
+    // METODOS CALCULO IA ESCUTIA
+
+    float enemigosCercanos(EntityManager &em, Entity &entidad) const;
+    float bombasCercanas(EntityManager &em, Entity &entidad, std::vector<std::vector<int>>& mapa) const;
+
+    // METODOS CALCULO IA MANU
 };
 
 // VARIABLES
