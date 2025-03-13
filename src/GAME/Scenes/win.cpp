@@ -1,7 +1,6 @@
 #include "win.h"
 
-Win::Win(std::shared_ptr<AlmondSE> soundEngine)
-    : soundEngine(std::move(soundEngine)) {}
+Win::Win() {}
 
 Win::~Win()
 {
@@ -23,23 +22,23 @@ void Win::iniciarWin()
     int posXBotones = 500;
     int posYInicial = 220;
 
-    guiManager.agregarBoton(
-        "win",
-        posXBotones, posYInicial,
-        anchoBoton, altoBoton,
-        "YOU WIN",
-        colorBotonNormal, colorBotonHover, colorTextoBoton,
-        motorRaylib, *soundEngine,
-        "event:/PowerUps/RecogerItem", // Sonido clic
-        "event:/PowerUps/RecogerItem"  // Sonido hover
-    );
+    // guiManager.agregarBoton(
+    //     "win",
+    //     posXBotones, posYInicial,
+    //     anchoBoton, altoBoton,
+    //     "YOU WIN",
+    //     colorBotonNormal, colorBotonHover, colorTextoBoton,
+    //     motorRaylib, *soundEngine,
+    //     "event:/PowerUps/RecogerItem", // Sonido clic
+    //     "event:/PowerUps/RecogerItem"  // Sonido hover
+    // );
 }
 
 void Win::bucleWinUpdate()
 {
     guiManager.Update();
     manejarClicBoton();
-    soundEngine->update();
+    //soundEngine->update();
 }
 
 void Win::bucleWinRender()

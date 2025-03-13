@@ -9,7 +9,7 @@
 class Win : public Escena
 {
 public:
-    Win(std::shared_ptr<AlmondSE> soundEngine); // Constructor para inicializar el estado del juego
+    Win(); // Constructor para inicializar el estado del juego
     ~Win();                                     // Destructor para limpiar los recursos
 
     /*
@@ -51,6 +51,5 @@ public:
     void manejarClicBoton();
 
 private:
-    std::shared_ptr<AlmondSE> soundEngine;
     GUIManager guiManager; // Administrador de la interfaz gráfica
 };

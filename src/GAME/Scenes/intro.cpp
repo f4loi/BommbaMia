@@ -1,8 +1,17 @@
 #include "intro.h"
 
 #include "../../ENGINES/GraphicEngine/GUISprite.h"
+#include "../../ENGINES/AlmondSE/FmodSoundEngine.h"
 
-Intro::Intro() : alpha(0.0f), fadingIn(true) {}
+
+Intro::Intro()
+    : alpha(0.0f), fadingIn(true), logoVisible(true), guiManager(), em()
+{
+    // Se crea la implementación concreta del motor de sonido (FmodSoundEngine) usando el EntityManager de esta escena.
+    soundSystem = std::make_unique<SoundSystem>(
+        std::make_unique<FmodSoundEngine>(em),
+        &em);
+}
 
 Intro::~Intro()
 {
@@ -10,7 +19,27 @@ Intro::~Intro()
 
 void Intro::iniciarIntro()
 {
+    soundSystem->init("/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    soundSystem->loadAllBanks("/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+
+    Entity &musicaPartida = em.createEntity(EntityType::SOUND);
+    fisicaComponent fisicaMusica{};
+    MiColor colorPersonalizado3(0, 0, 0, 0);
+    renderComponent renderMusica{0, colorPersonalizado3};
+    soundComponent soundMusica{
+        "event:/Musica/TemaPropio", // Ruta del evento
+        false,                      // Reproducir inmediatamente
+        false,                      // En bucle
+        false,                      // Está reproduciendo
+        1.0f                        // Volumen predeterminado
+    };
+    powerUpComponent powerBloqueMusica{};
+    bombaComponent bombaMusica{};
+    iaComponent musicatieneBT{false};
+
+    em.createEntityComponents(musicaPartida, fisicaMusica, renderMusica, powerBloqueMusica, soundMusica, bombaMusica, musicatieneBT);
 }
+
 
 void Intro::bucleIntroUpdate()
 {
@@ -25,6 +54,7 @@ void Intro::bucleIntroUpdate()
             {
                 fadingIn = false;
             }
+            soundSystem->playSound(em.getEntityOfType(EntityType::SOUND));
         }
         else
         {
@@ -35,13 +65,13 @@ void Intro::bucleIntroUpdate()
                 logoVisible = false;
 
                 // Agregar el sprite del juego al GUIManager
-                int logoX = 1280 / 2 - 270;             // Centrado horizontalmente
-                int logoY = 720/2 -200;                       // Posición vertical
-                int logoWidth = 400;                   // Ancho del sprite
-                int logoHeight = 200;                  // Alto del sprite
-                float logoScale = 1.0f;                // Escala predeterminada
-                float logoRotation = 0.0f;             // Sin rotación
-                MiColor logoTint(255, 255, 255, 255);  // Blanco (sin cambios de color)
+                int logoX = 1280 / 2 - 270;           // Centrado horizontalmente
+                int logoY = 720 / 2 - 200;            // Posición vertical
+                int logoWidth = 400;                  // Ancho del sprite
+                int logoHeight = 200;                 // Alto del sprite
+                float logoScale = 1.0f;               // Escala predeterminada
+                float logoRotation = 0.0f;            // Sin rotación
+                MiColor logoTint(255, 255, 255, 255); // Blanco (sin cambios de color)
 
                 guiManager.AgregarSprite(
                     "logoMenu",   // ID único
@@ -70,7 +100,6 @@ void Intro::bucleIntroUpdate()
     }
 }
 
-
 void Intro::bucleIntroRender()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
@@ -82,7 +111,7 @@ void Intro::bucleIntroRender()
         motorRaylib.introRender(alpha);
     }
     else
-    {   
+    {
         MiColor colorFondo(217, 181, 137, 255);
         ClearBackground({colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a}); // Fondo personalizado
         // Dibujar el sprite del juego a través del GUIManager
@@ -95,7 +124,6 @@ void Intro::bucleIntroRender()
 
     motorRaylib.acabarEscena();
 }
-
 
 bool Intro::isFinished()
 {

@@ -5,6 +5,7 @@
 #include <iostream>
 #include "../../ENGINES/GraphicEngine/motorGrafico.h" // Motor gráfico
 #include "../../ENGINES/GraphicEngine/GUIManager.h"
+#include "../../Sys/SoundSystem.h"
 
 class Intro : public Escena
 {
@@ -52,6 +53,9 @@ private:
     bool fadingIn = true; // Indica si la intro está en transición de entrada
     bool logoVisible = true; // Indica si el logo inicial todavía está visible
     GUIManager guiManager; // Administrador de la interfaz gráfica
+    std::unique_ptr<SoundSystem> soundSystem;
+    EntityManager em;
+
 };
 
 #endif 

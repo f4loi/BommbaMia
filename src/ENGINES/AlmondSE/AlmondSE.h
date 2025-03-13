@@ -56,6 +56,12 @@ public:
 
     virtual void playUnaVez(const std::string &eventPath) = 0;
 
+    
+    virtual void loadBanksForScene(const std::string &sceneName, const std::string &jsonPath) = 0;
+    virtual void unloadBanksForScene(const std::string &sceneName, const std::string &jsonPath) = 0;
+    virtual void loadAllBanks(const std::string &jsonPath) = 0;
+
+
     /*
         * Actualiza el motor de sonido
     */

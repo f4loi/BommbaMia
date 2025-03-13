@@ -1,7 +1,6 @@
 #include "gameOver.h"
 
-GameOver::GameOver(std::shared_ptr<AlmondSE> soundEngine)
-    : soundEngine(std::move(soundEngine)) {}
+GameOver::GameOver() {}
 
 GameOver::~GameOver()
 {
@@ -23,23 +22,23 @@ void GameOver::iniciarGameOver()
     int posXBotones = 500;
     int posYInicial = 220;
 
-    guiManager.agregarBoton(
-        "gameover",
-        posXBotones, posYInicial,
-        anchoBoton, altoBoton,
-        "GAME OVER",
-        colorBotonNormal, colorBotonHover, colorTextoBoton,
-        motorRaylib, *soundEngine,
-        "event:/PowerUps/RecogerItem", // Sonido clic
-        "event:/PowerUps/RecogerItem"  // Sonido hover
-    );
+    // guiManager.agregarBoton(
+    //     "gameover",
+    //     posXBotones, posYInicial,
+    //     anchoBoton, altoBoton,
+    //     "GAME OVER",
+    //     colorBotonNormal, colorBotonHover, colorTextoBoton,
+    //     motorRaylib, *soundEngine,
+    //     "event:/PowerUps/RecogerItem", // Sonido clic
+    //     "event:/PowerUps/RecogerItem"  // Sonido hover
+    // );
 }
 
 void GameOver::bucleGameOverUpdate()
 {
     guiManager.Update();
     manejarClicBoton();
-    soundEngine->update();
+    //soundEngine->update();
 }
 
 void GameOver::bucleGameOverRender()

@@ -3,8 +3,8 @@
 #include "../AlmondGE/EntityManager.h"
 
 // Constructor y destructor
-Menu::Menu(std::shared_ptr<AlmondSE> soundEngine)
-    : soundEngine(std::move(soundEngine)), clickMenuEntity(nullptr) {}
+Menu::Menu()
+    : clickMenuEntity(nullptr) {}
 
 Menu::~Menu() {}
 
@@ -41,37 +41,36 @@ void Menu::iniciarMenu()
     int posYInicial = 220;
 
     // Crear botones (JUGAR, AJUSTES, SALIR)
-    guiManager.agregarBoton(
-        "jugar",
-        posXBotones, posYInicial,
-        anchoBoton, altoBoton,
-        "JUGAR",
-        colorBotonNormal, colorBotonHover, colorTextoBoton,
-        motorRaylib, *soundEngine,
-        "event:/PowerUps/RecogerItem", // Sonido clic
-        "event:/PowerUps/RecogerItem"  // Sonido hover
-    );
+    // guiManager.agregarBoton(
+    //     "jugar",
+    //     posXBotones, posYInicial,
+    //     anchoBoton, altoBoton,
+    //     "JUGAR",
+    //     colorBotonNormal, colorBotonHover, colorTextoBoton,
+    //     motorRaylib, *soundEngine,
+    //     "event:/PowerUps/RecogerItem", // Sonido clic
+    //     "event:/PowerUps/RecogerItem"  // Sonido hover
+    // );
 
-    guiManager.agregarBoton(
-        "ajustes",
-        posXBotones, posYInicial + altoBoton + espaciado,
-        anchoBoton, altoBoton,
-        "AJUSTES",
-        colorBotonNormal, colorBotonHover, colorTextoBoton,
-        motorRaylib, *soundEngine,
-        "event:/PowerUps/RecogerItem",
-        "event:/PowerUps/RecogerItem");
+    // guiManager.agregarBoton(
+    //     "ajustes",
+    //     posXBotones, posYInicial + altoBoton + espaciado,
+    //     anchoBoton, altoBoton,
+    //     "AJUSTES",
+    //     colorBotonNormal, colorBotonHover, colorTextoBoton,
+    //     motorRaylib, *soundEngine,
+    //     "event:/PowerUps/RecogerItem",
+    //     "event:/PowerUps/RecogerItem");
 
-    guiManager.agregarBoton(
-        "salir",
-        posXBotones, posYInicial + 2 * (altoBoton + espaciado),
-        anchoBoton, altoBoton,
-        "SALIR",
-        colorBotonNormal, colorBotonHover, colorTextoBoton,
-        motorRaylib, *soundEngine,
-        "event:/PowerUps/RecogerItem",
-        "event:/PowerUps/RecogerItem");
-
+    // guiManager.agregarBoton(
+    //     "salir",
+    //     posXBotones, posYInicial + 2 * (altoBoton + espaciado),
+    //     anchoBoton, altoBoton,
+    //     "SALIR",
+    //     colorBotonNormal, colorBotonHover, colorTextoBoton,
+    //     motorRaylib, *soundEngine,
+    //     "event:/PowerUps/RecogerItem",
+    //     "event:/PowerUps/RecogerItem");
 }
 // -----------------------------------------------------------------------------
 //                               bucleMenuUpdate()
@@ -92,7 +91,7 @@ void Menu::bucleMenuUpdate()
     manejarClicBoton();
 
     // Actualizar sonido
-    soundEngine->update();
+    //soundEngine->update();
 }
 
 // -----------------------------------------------------------------------------
@@ -117,7 +116,6 @@ void Menu::bucleMenuRender()
     // Finalizar renderizado
     motorRaylib.acabarEscena();
 }
-
 
 // -----------------------------------------------------------------------------
 //                             manejarClicBoton()

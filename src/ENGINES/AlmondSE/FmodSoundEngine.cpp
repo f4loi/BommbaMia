@@ -36,14 +36,16 @@ void FmodSoundEngine::init(const std::string &configFilePath) {
 
     FMOD_Studio_System_GetCoreSystem(system, &coreSystem);
 
-    // Cargar bancos especificados en la configuración
-    if (config.contains("banks")) {
-        for (const auto &bankPath : config["banks"]) {
-            loadBank(bankPath.get<std::string>());
-            std::cout << "Bank loaded: " << bankPath << std::endl;
-        }
+}
+
+void FmodSoundEngine::unloadBank(const std::string &bankPath) {
+    auto it = banks.find(bankPath);
+    if (it != banks.end()) {
+        FMOD_Studio_Bank_Unload(it->second);
+        banks.erase(it);
     }
 }
+
 
 void FmodSoundEngine::shutdown() {
     // Liberar bancos
@@ -145,6 +147,11 @@ void FmodSoundEngine::updateSoundParameters(EntityManager &em, Entity &entity) {
 void FmodSoundEngine::loadBank(const std::string &bankPath) {
     if (banks.find(bankPath) != banks.end()) return;
 
+    if (!system) {
+        std::cerr << "Error: FMOD system is not initialized. Cannot load bank: " << bankPath << std::endl;
+        return;
+    }
+
     FMOD_STUDIO_BANK *bank = nullptr;
     FMOD_RESULT result = FMOD_Studio_System_LoadBankFile(system, bankPath.c_str(), FMOD_STUDIO_LOAD_BANK_NORMAL, &bank);
     ERR_CHECK(result);
@@ -152,6 +159,7 @@ void FmodSoundEngine::loadBank(const std::string &bankPath) {
         banks[bankPath] = bank;
     }
 }
+
 
 void FmodSoundEngine::setBusVolume(const std::string &busPath, float volume) {
     FMOD_STUDIO_BUS *bus = nullptr;
@@ -173,4 +181,73 @@ void FmodSoundEngine::playUnaVez(const std::string &eventPath) {
 
     FMOD_Studio_EventInstance_Start(eventInstance);
     FMOD_Studio_EventInstance_Release(eventInstance);
+}
+
+
+void FmodSoundEngine::loadBanksForScene(const std::string &sceneName, const std::string &jsonPath) {
+    std::ifstream file(jsonPath);
+    if (!file.is_open()) {
+        std::cerr << "No se pudo abrir " << jsonPath << std::endl;
+        return;
+    }
+    nlohmann::json config;
+    file >> config;
+    if (config.contains(sceneName)) {
+        auto banksList = config[sceneName]["banks"];
+        for (const auto &bank : banksList) {
+            std::string bankPath = bank.get<std::string>();
+            loadBank(bankPath);
+            std::cout << "Cargado banco: " << bankPath << " para la escena " << sceneName << std::endl;
+        }
+    } else {
+        std::cerr << "No se definieron bancos para la escena: " << sceneName << std::endl;
+    }
+}
+
+void FmodSoundEngine::unloadBanksForScene(const std::string &sceneName, const std::string &jsonPath) {
+    std::ifstream file(jsonPath);
+    if (!file.is_open()) {
+        std::cerr << "No se pudo abrir " << jsonPath << std::endl;
+        return;
+    }
+    nlohmann::json config;
+    file >> config;
+    if (config.contains(sceneName)) {
+        auto banksList = config[sceneName]["banks"];
+        for (const auto &bank : banksList) {
+            std::string bankPath = bank.get<std::string>();
+            unloadBank(bankPath);
+            std::cout << "Descargado banco: " << bankPath << " para la escena " << sceneName << std::endl;
+        }
+    }
+}
+
+
+void FmodSoundEngine::loadAllBanks(const std::string &jsonPath) {
+    std::ifstream file(jsonPath);
+    if (!file.is_open()) {
+        std::cerr << "No se pudo abrir " << jsonPath << std::endl;
+        return;
+    }
+    nlohmann::json config;
+    file >> config;
+    
+    // Cargar bancos globales
+    if (config.contains("global") && config["global"].contains("banks")) {
+        for (const auto &bankPath : config["global"]["banks"]) {
+            loadBank(bankPath.get<std::string>());
+            std::cout << "Banco global cargado: " << bankPath << std::endl;
+        }
+    }
+    
+    // Cargar bancos de todas las escenas
+    if (config.contains("scenes")) {
+        for (auto& scene : config["scenes"].items()) {
+            auto banksList = scene.value()["banks"];
+            for (const auto &bank : banksList) {
+                loadBank(bank.get<std::string>());
+                std::cout << "Banco de escena (" << scene.key() << ") cargado: " << bank << std::endl;
+            }
+        }
+    }
 }

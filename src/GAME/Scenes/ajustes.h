@@ -8,7 +8,7 @@
 class Ajustes : public Escena
 {
 public:
-    Ajustes(std::shared_ptr<AlmondSE> soundEngine);
+    Ajustes();
     ~Ajustes();
 
     void iniciarAjustes();     // Inicializa las variables del menú
@@ -37,7 +37,7 @@ public:
     float valor_sfx = 0.78; 
 
 private:
-    std::shared_ptr<AlmondSE> soundEngine;
+    
     
 };
 

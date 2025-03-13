@@ -32,6 +32,10 @@ public:
     void loadBank(const std::string &bankPath);
     void setBusVolume(const std::string &busPath, float volume);
     void playUnaVez(const std::string &eventPath);
+    void unloadBank(const std::string &bankPath);
+    void loadBanksForScene(const std::string &sceneName, const std::string &jsonPath) override;
+    void unloadBanksForScene(const std::string &sceneName, const std::string &jsonPath ) override;
+    void loadAllBanks(const std::string &jsonPath);
 
 private:
     EntityManager &entityManager;

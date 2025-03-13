@@ -12,7 +12,7 @@
 class Menu : public Escena
 {
 public:
-    Menu(std::shared_ptr<AlmondSE> soundEngine);
+    Menu();
     ~Menu();
 
     // Métodos principales
@@ -35,7 +35,6 @@ public:
     };
 
 private:
-    std::shared_ptr<AlmondSE> soundEngine; // Motor de sonido
     EntityManager em;                      // Administrador de entidades
     Entity *clickMenuEntity;               // Puntero a la entidad de sonido del menú
 
