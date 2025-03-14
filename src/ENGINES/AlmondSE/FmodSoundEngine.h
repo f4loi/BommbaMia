@@ -36,6 +36,7 @@ public:
     void loadBanksForScene(const std::string &sceneName, const std::string &jsonPath) override;
     void unloadBanksForScene(const std::string &sceneName, const std::string &jsonPath ) override;
     void loadAllBanks(const std::string &jsonPath);
+    void unloadAllBanks();
 
 private:
     EntityManager &entityManager;

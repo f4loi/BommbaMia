@@ -59,3 +59,8 @@ void SoundSystem::unloadBanksForScene(const std::string &sceneName, const std::s
 void SoundSystem::loadAllBanks(const std::string &jsonPath) {
     engine->loadAllBanks(jsonPath);
 }
+
+
+void SoundSystem::unloadAllBanks() {
+    engine->unloadAllBanks();
+}

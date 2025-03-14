@@ -10,7 +10,8 @@
  * permitiendo inicializar, detener, reproducir, pausar y actualizar sonidos, así como
  * gestionar la carga y descarga de bancos de audio.
  */
-class AlmondSE {
+class AlmondSE
+{
 public:
     /**
      * @brief Destructor virtual por defecto.
@@ -24,12 +25,12 @@ public:
      *
      * @param configFilePath Ruta del archivo de configuración.
      */
-    virtual void init(const std::string &configFilePath) = 0; 
+    virtual void init(const std::string &configFilePath) = 0;
 
     /**
      * @brief Detiene el motor de sonido.
      */
-    virtual void shutdown() = 0; 
+    virtual void shutdown() = 0;
 
     /**
      * @brief Reproduce el sonido asociado a una entidad.
@@ -47,7 +48,7 @@ public:
      * @param em Referencia al EntityManager.
      * @param entity Entidad que contiene el componente de sonido.
      */
-    virtual void stopSound(EntityManager &em, Entity &entity) = 0;  
+    virtual void stopSound(EntityManager &em, Entity &entity) = 0;
 
     /**
      * @brief Pausa o reanuda el sonido asociado a una entidad.
@@ -66,7 +67,7 @@ public:
      * @param em Referencia al EntityManager.
      * @param entity Entidad que contiene el componente de sonido.
      */
-    virtual void updateSoundParameters(EntityManager &em, Entity &entity) = 0;  
+    virtual void updateSoundParameters(EntityManager &em, Entity &entity) = 0;
 
     /**
      * @brief Establece el volumen de un bus de audio.
@@ -114,9 +115,14 @@ public:
     virtual void loadAllBanks(const std::string &jsonPath) = 0;
 
     /**
+     * @brief Descarga todos los bancos de audio cargados.
+     */
+    virtual void unloadAllBanks() = 0;
+
+    /**
      * @brief Actualiza el motor de sonido.
      *
      * Debe llamarse de forma regular para procesar los eventos y actualizaciones internas.
      */
-    virtual void update() = 0;                                
+    virtual void update() = 0;
 };

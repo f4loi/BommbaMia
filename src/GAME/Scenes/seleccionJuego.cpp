@@ -4,7 +4,8 @@
 #include "../utils/Const.h"
 
 Seleccion::Seleccion()
-{}
+{
+}
 
 Seleccion::~Seleccion()
 {
@@ -26,33 +27,28 @@ void Seleccion::iniciarSeleccion()
     int posXBotones = 500;
     int posYInicial = 220;
 
-    // guiManager.agregarBoton(
-    //     "clasico",
-    //     posXBotones-150, posYInicial,
-    //     anchoBoton, altoBoton,
-    //     "MODO CLASICO",
-    //     colorBotonNormal, colorBotonHover, colorTextoBoton,
-    //     motorRaylib, *soundEngine,
-    //     "event:/PowerUps/RecogerItem", // Sonido clic
-    //     "event:/PowerUps/RecogerItem"  // Sonido hover
-    // );
+    guiManager.agregarBoton(
+        "clasico",
+        posXBotones - 150, posYInicial,
+        anchoBoton, altoBoton,
+        "MODO CLASICO",
+        colorBotonNormal, colorBotonHover, colorTextoBoton,
+        motorRaylib // Sonido hover
+    );
 
-    // guiManager.agregarBoton(
-    //     "pintura",
-    //     posXBotones + 200, posYInicial,
-    //     anchoBoton, altoBoton,
-    //     "MODO PINTURA",
-    //     colorBotonNormal, colorBotonHover, colorTextoBoton,
-    //     motorRaylib, *soundEngine,
-    //     "event:/PowerUps/RecogerItem",
-    //     "event:/PowerUps/RecogerItem");
+    guiManager.agregarBoton(
+        "pintura",
+        posXBotones + 200, posYInicial,
+        anchoBoton, altoBoton,
+        "MODO PINTURA",
+        colorBotonNormal, colorBotonHover, colorTextoBoton,
+        motorRaylib);
 }
 
 void Seleccion::bucleSeleccionUpdate()
 {
     guiManager.Update();
     manejarClicBoton();
-    //soundEngine->update();
 }
 
 void Seleccion::bucleSeleccionRender()
@@ -76,17 +72,17 @@ void Seleccion::manejarClicBoton()
         // Acciones según el botón presionado
         if (id == "clasico")
         {
-            
-            //guiManager.limpiarComponentes();
+
+            // guiManager.limpiarComponentes();
             motorRaylib.LiberarTexturas();
             this->getESM()->SetAnterior(0);
             this->getESM()->cambiarEstado("Juego");
         }
         else if (id == "pintura")
         {
-            
+
             motorRaylib.LiberarTexturas();
-            //guiManager.limpiarComponentes();
+            // guiManager.limpiarComponentes();
             this->getESM()->SetAnterior(0);
             this->getESM()->cambiarEstado("Pintura");
         }

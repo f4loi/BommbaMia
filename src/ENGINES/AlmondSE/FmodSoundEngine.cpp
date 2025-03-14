@@ -338,3 +338,11 @@ void FmodSoundEngine::loadAllBanks(const std::string &jsonPath) {
         }
     }
 }
+
+void FmodSoundEngine::unloadAllBanks() {
+    for (auto &pair : banks) {
+        FMOD_Studio_Bank_Unload(pair.second);
+    }
+    banks.clear();
+    std::cout << "Todos los bancos descargados." << std::endl;
+}

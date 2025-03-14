@@ -31,6 +31,7 @@ public:
     void loadBanksForScene(const std::string &sceneName, const std::string &jsonPath);
     void unloadBanksForScene(const std::string &sceneName, const std::string &jsonPath);
     void loadAllBanks(const std::string &jsonPath);
+    void unloadAllBanks();
 
 private:
     std::unique_ptr<AlmondSE> engine;
