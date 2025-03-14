@@ -1,38 +1,67 @@
 \doxysection{Referencia de la estructura Entity}
 \hypertarget{structEntity}{}\label{structEntity}\index{Entity@{Entity}}
+
+
+Estructura que representa una entidad en el juego.  
+
+
+
+
+{\ttfamily \#include $<$Entity.\+h$>$}
+
 \doxysubsubsection*{Métodos públicos}
 \begin{DoxyCompactItemize}
 \item 
-\Hypertarget{structEntity_a6cb5ba93ecc7c9cb85c71af69b5aeff8}\label{structEntity_a6cb5ba93ecc7c9cb85c71af69b5aeff8} 
-int {\bfseries get\+Id} ()
-\end{DoxyCompactItemize}
+int \mbox{\hyperlink{structEntity_a6cb5ba93ecc7c9cb85c71af69b5aeff8}{get\+Id}} ()
+\begin{DoxyCompactList}\small\item\em Obtiene el identificador de la entidad. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Atributos públicos}
 \begin{DoxyCompactItemize}
 \item 
 \Hypertarget{structEntity_aa4425a59c337b4d3b71c217ccaf511bc}\label{structEntity_aa4425a59c337b4d3b71c217ccaf511bc} 
 int {\bfseries id}
-\item 
+\begin{DoxyCompactList}\small\item\em Identificador único de la entidad. \end{DoxyCompactList}\item 
 \Hypertarget{structEntity_a4bc4656e671f86ebd33eaa78d1855ea9}\label{structEntity_a4bc4656e671f86ebd33eaa78d1855ea9} 
 Entity\+Type {\bfseries type}
-\item 
+\begin{DoxyCompactList}\small\item\em Tipo de entidad, basado en la enumeración Entity\+Type. \end{DoxyCompactList}\item 
 \Hypertarget{structEntity_aa0c0487484ffda4a364596872dee3bc0}\label{structEntity_aa0c0487484ffda4a364596872dee3bc0} 
 \mbox{\hyperlink{structSlotmap}{Slotmap}}$<$ \mbox{\hyperlink{structfisicaComponent}{fisica\+Component}}, 100 $>$\+::key\+\_\+type {\bfseries fisica\+\_\+key}
-\item 
+\begin{DoxyCompactList}\small\item\em Clave para el componente físico (posición, movimiento, etc.). \end{DoxyCompactList}\item 
 \Hypertarget{structEntity_ae7b7b279e25e3ae6bdddfdf1b21124b1}\label{structEntity_ae7b7b279e25e3ae6bdddfdf1b21124b1} 
 \mbox{\hyperlink{structSlotmap}{Slotmap}}$<$ \mbox{\hyperlink{structrenderComponent}{render\+Component}}, 100 $>$\+::key\+\_\+type {\bfseries render\+\_\+key}
-\item 
+\begin{DoxyCompactList}\small\item\em Clave para el componente de renderizado (apariencia de la entidad). \end{DoxyCompactList}\item 
 \Hypertarget{structEntity_a70daa27ced5b3eb2a1a0bbe878debc67}\label{structEntity_a70daa27ced5b3eb2a1a0bbe878debc67} 
 \mbox{\hyperlink{structSlotmap}{Slotmap}}$<$ \mbox{\hyperlink{structpowerUpComponent}{power\+Up\+Component}}, 100 $>$\+::key\+\_\+type {\bfseries power\+Up\+\_\+key}
-\item 
+\begin{DoxyCompactList}\small\item\em Clave para el componente de power-\/up (ventajas temporales). \end{DoxyCompactList}\item 
 \Hypertarget{structEntity_a8369fa976e0fd3efaf514b538e6ebdcb}\label{structEntity_a8369fa976e0fd3efaf514b538e6ebdcb} 
 \mbox{\hyperlink{structSlotmap}{Slotmap}}$<$ \mbox{\hyperlink{structsoundComponent}{sound\+Component}}, 100 $>$\+::key\+\_\+type {\bfseries sound\+\_\+key}
-\item 
+\begin{DoxyCompactList}\small\item\em Clave para el componente de sonido. \end{DoxyCompactList}\item 
 \Hypertarget{structEntity_a785d92349e5730ea3a3644a33ce36128}\label{structEntity_a785d92349e5730ea3a3644a33ce36128} 
 \mbox{\hyperlink{structSlotmap}{Slotmap}}$<$ \mbox{\hyperlink{structbombaComponent}{bomba\+Component}}, 100 $>$\+::key\+\_\+type {\bfseries bomb\+\_\+key}
-\item 
+\begin{DoxyCompactList}\small\item\em Clave para el componente de bomba. \end{DoxyCompactList}\item 
 \Hypertarget{structEntity_aa8cc24cceda58e10649f62480733dc5f}\label{structEntity_aa8cc24cceda58e10649f62480733dc5f} 
 \mbox{\hyperlink{structSlotmap}{Slotmap}}$<$ \mbox{\hyperlink{structiaComponent}{ia\+Component}}, 100 $>$\+::key\+\_\+type {\bfseries ia\+\_\+key}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Clave para el componente de IA. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descripción detallada}
+Estructura que representa una entidad en el juego. 
+
+Una entidad actúa como un contenedor que vincula componentes específicos a un identificador único, permitiendo asociar comportamientos y datos de forma modular. 
+
+\doxysubsection{Documentación de funciones miembro}
+\Hypertarget{structEntity_a6cb5ba93ecc7c9cb85c71af69b5aeff8}\index{Entity@{Entity}!getId@{getId}}
+\index{getId@{getId}!Entity@{Entity}}
+\doxysubsubsection{\texorpdfstring{getId()}{getId()}}
+{\footnotesize\ttfamily \label{structEntity_a6cb5ba93ecc7c9cb85c71af69b5aeff8} 
+int Entity\+::get\+Id (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Obtiene el identificador de la entidad. 
+
+\begin{DoxyReturn}{Devuelve}
+El ID de la entidad. 
+\end{DoxyReturn}
 
 
 La documentación de esta estructura está generada del siguiente archivo\+:\begin{DoxyCompactItemize}

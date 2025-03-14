@@ -1,9 +1,9 @@
 #pragma once
 
 #include "../CMP/Entity.h"
-#include "../utils/slotmap.hpp"  // Incluye la estructura de Slotmap para gestionar componentes
+#include "../utils/slotmap.hpp" // Incluye la estructura de Slotmap para gestionar componentes
 #include <vector>
-#include <functional>   // Permite usar std::function para aplicar funciones a entidades
+#include <functional> // Permite usar std::function para aplicar funciones a entidades
 #include "../utils/miVector2.h"
 #include "../utils/miVector3.h"
 
@@ -139,8 +139,8 @@ public:
     Slotmap<renderComponent, 100> renders;   ///< Gestor de componentes de renderizado.
     Slotmap<powerUpComponent, 100> powerUps; ///< Gestor de componentes de power-ups.
     Slotmap<soundComponent, 100> sounds;     ///< Gestor de componentes de sonido.
-    Slotmap<bombaComponent, 100> bombs;       ///< Gestor de componentes de bombas.
-    Slotmap<iaComponent, 100> ia;             ///< Gestor de componentes de IA.
+    Slotmap<bombaComponent, 100> bombs;      ///< Gestor de componentes de bombas.
+    Slotmap<iaComponent, 100> ia;            ///< Gestor de componentes de IA.
 
 private:
     /**

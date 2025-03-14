@@ -108,165 +108,90 @@ $(function(){initNavTree('EntityManager_8h_source.html',''); initResizable(true)
 <div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;../CMP/Entity.h&quot;</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;../utils/slotmap.hpp&quot;</span>  <span class="comment">// Incluye la estructura de Slotmap para gestionar componentes</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;../utils/slotmap.hpp&quot;</span> <span class="comment">// Incluye la estructura de Slotmap para gestionar componentes</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;functional&gt;</span>   <span class="comment">// Permite usar std::function para aplicar funciones a entidades</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;functional&gt;</span> <span class="comment">// Permite usar std::function para aplicar funciones a entidades</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;../utils/miVector2.h&quot;</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;../utils/miVector3.h&quot;</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">/*</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> * Clase EntityManager</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> * --------------------</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment"> * Esta clase actúa como un gestor centralizado para las entidades del juego y sus componentes.</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"> * Es responsable de crear, gestionar y eliminar entidades, así como de asociarles componentes.</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span></div>
 <div class="foldopen" id="foldopen00016" data-start="{" data-end="};">
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="classEntityManager.html">   16</a></span><span class="keyword">class </span>EntityManager</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="classEntityManager.html">   16</a></span><span class="keyword">class </span><a class="code hl_function" href="classEntityManager.html#af388badd637708c1a3e0e05b3b8ac674">EntityManager</a></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>{</div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="comment">/*</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment">     * Constructor: EntityManager</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">     * ---------------------------</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">     * Inicializa el gestor de entidades con un tamaño inicial predeterminado.</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">     * INPUTS:</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment">     *   - defaultSize: Tamaño inicial para la reserva de espacio en el vector de entidades.</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment">     *                  Por defecto, 100.</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment">     * OUTPUTS: Ninguno.</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">     */</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    EntityManager(std::size_t defaultSize = 100);</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="comment">/*</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">     * Método: createEntity</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment">     * ---------------------</span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment">     * Crea una nueva entidad con un tipo especificado y un identificador único.</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment">     * INPUTS:</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment">     *   - type: Tipo de entidad (EntityType) a crear.</span></div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment">     * OUTPUTS:</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment">     *   - Referencia a la entidad recién creada.</span></div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="comment">     */</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <a class="code hl_struct" href="structEntity.html">Entity</a> &amp;createEntity(EntityType type);</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="comment">/*</span></div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment">     * Método: createEntityComponents</span></div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="comment">     * -------------------------------</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="comment">     * Asocia componentes de física, renderizado y power-up a una entidad existente.</span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="comment">     * INPUTS:</span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment">     *   - entity: Referencia a la entidad a la que se asignarán los componentes.</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment">     *   - fisica: Componente de física (fisicaComponent).</span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment">     *   - render: Componente de renderizado (renderComponent).</span></div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="comment">     *   - powerUp: Componente de power-up (powerUpComponent).</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="comment">     * OUTPUTS: Ninguno.</span></div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="comment">     */</span></div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordtype">void</span> createEntityComponents(<a class="code hl_struct" href="structEntity.html">Entity</a> &amp;entity, <span class="keyword">const</span> <a class="code hl_struct" href="structfisicaComponent.html">fisicaComponent</a> &amp;fisica, <span class="keyword">const</span> <a class="code hl_struct" href="structrenderComponent.html">renderComponent</a> &amp;render, <span class="keyword">const</span> <a class="code hl_struct" href="structpowerUpComponent.html">powerUpComponent</a> &amp;powerUp, <span class="keyword">const</span> <a class="code hl_struct" href="structsoundComponent.html">soundComponent</a> &amp;sound, <span class="keyword">const</span> <a class="code hl_struct" href="structbombaComponent.html">bombaComponent</a> &amp;bomba, <span class="keyword">const</span> <a class="code hl_struct" href="structiaComponent.html">iaComponent</a>&amp;);</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="comment">/*</span></div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="comment">     * Método: drawAll</span></div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="comment">     * ----------------</span></div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment">     * Dibuja todas las entidades que tienen componentes válidos de física y renderizado.</span></div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment">     * INPUTS: Ninguno.</span></div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="comment">     * OUTPUTS: Ninguno.</span></div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="comment">     */</span></div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordtype">void</span> drawAll();</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="comment">/*</span></div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="comment">     * Método: eraseEntity</span></div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="comment">     * --------------------</span></div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="comment">     * Elimina una entidad específica junto con todos sus componentes asociados.</span></div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="comment">     * INPUTS:</span></div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="comment">     *   - entityId: Identificador único de la entidad a eliminar.</span></div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="comment">     * OUTPUTS: Ninguno.</span></div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="comment">     */</span></div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordtype">void</span> eraseEntity(<span class="keywordtype">int</span> entityId);</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="comment">/*</span></div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="comment">     * Método: getEntities</span></div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="comment">     * --------------------</span></div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="comment">     * Devuelve una lista de todas las entidades almacenadas.</span></div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="comment">     * INPUTS: Ninguno.</span></div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="comment">     * OUTPUTS:</span></div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="comment">     *   - Vector que contiene todas las entidades.</span></div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="comment">     */</span></div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    std::vector&lt;Entity&gt; getEntities();</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="comment">/*</span></div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="comment">     * Método: forEach</span></div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="comment">     * ----------------</span></div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="comment">     * Aplica una función a todas las entidades de un tipo específico.</span></div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="comment">     * INPUTS:</span></div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="comment">     *   - tipo: Tipo de entidad (EntityType) a filtrar.</span></div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="comment">     *   - func: Función (std::function&lt;void(Entity&amp;)&gt;) a aplicar a cada entidad del tipo especificado.</span></div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="comment">     * OUTPUTS: Ninguno.</span></div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="comment">     */</span></div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="keywordtype">void</span> forEach(EntityType tipo, std::function&lt;<span class="keywordtype">void</span>(<a class="code hl_struct" href="structEntity.html">Entity</a> &amp;)&gt; func);</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="comment">/*</span></div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="comment">     * Método: getEntityOfType</span></div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="comment">     * ------------------------</span></div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="comment">     * Devuelve la primera entidad encontrada de un tipo específico.</span></div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="comment">     * INPUTS:</span></div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="comment">     *   - tipo: Tipo de entidad (EntityType) a buscar.</span></div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="comment">     * OUTPUTS:</span></div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="comment">     *   - Referencia a la entidad encontrada.</span></div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="comment">     * EXCEPCIÓN: Lanza std::runtime_error si no se encuentra ninguna entidad del tipo especificado.</span></div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="comment">     */</span></div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <a class="code hl_struct" href="structEntity.html">Entity</a> &amp;getEntityOfType(EntityType tipo);</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    std::vector&lt;Entity&gt; getEntitiesByType(EntityType tipo);</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <span class="comment">/*</span></div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="comment">     * Método: getEntity</span></div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="comment">     * ------------------</span></div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="comment">     * Devuelve una entidad basada en su identificador único.</span></div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="comment">     * INPUTS:</span></div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="comment">     *   - entityId: Identificador único de la entidad a buscar.</span></div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span><span class="comment">     * OUTPUTS:</span></div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="comment">     *   - Referencia a la entidad encontrada.</span></div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span><span class="comment">     * EXCEPCIÓN: Lanza std::runtime_error si no se encuentra ninguna entidad con el ID especificado.</span></div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="comment">     */</span></div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <a class="code hl_struct" href="structEntity.html">Entity</a> &amp;getEntity(<span class="keywordtype">int</span> entityId);</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="comment">/*</span></div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="comment">     * Slotmaps para la gestión de componentes</span></div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span><span class="comment">     * ----------------------------------------</span></div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span><span class="comment">     * Slotmaps son estructuras que permiten almacenar componentes de manera eficiente</span></div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="comment">     * y acceder a ellos utilizando claves únicas. Aquí se gestionan:</span></div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span><span class="comment">     *   - Componentes de física (`fisicas`): Incluyen posición, movimiento, etc.</span></div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="comment">     *   - Componentes de renderizado (`renders`): Definen la apariencia de las entidades.</span></div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="comment">     *   - Componentes de power-ups (`powerUps`): Representan ventajas recolectables.</span></div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span><span class="comment">     */</span></div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <a class="code hl_class" href="classMiVector2.html">MiVector2</a> getTilePosition(<a class="code hl_class" href="classMiVector3.html">MiVector3</a> position);</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keywordtype">void</span> clear();</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <a class="code hl_struct" href="structSlotmap.html">Slotmap&lt;fisicaComponent, 100&gt;</a> fisicas;   <span class="comment">// Gestor de componentes físicos</span></div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <a class="code hl_struct" href="structSlotmap.html">Slotmap&lt;renderComponent, 100&gt;</a> renders;   <span class="comment">// Gestor de componentes de renderizado</span></div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <a class="code hl_struct" href="structSlotmap.html">Slotmap&lt;powerUpComponent, 100&gt;</a> powerUps; <span class="comment">// Gestor de componentes de power-ups</span></div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <a class="code hl_struct" href="structSlotmap.html">Slotmap&lt;soundComponent, 100&gt;</a> sounds;     <span class="comment">// Gestor de componentes de power-ups</span></div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <a class="code hl_struct" href="structSlotmap.html">Slotmap&lt;bombaComponent, 100&gt;</a> bombs;     <span class="comment">// Gestor de componentes de power-ups</span></div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <a class="code hl_struct" href="structSlotmap.html">Slotmap&lt;iaComponent, 100&gt;</a> ia;          <span class="comment">// Gestor de componenetes de IA</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <a class="code hl_function" href="classEntityManager.html#af388badd637708c1a3e0e05b3b8ac674">EntityManager</a>(std::size_t defaultSize = 100);</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <a class="code hl_struct" href="structEntity.html">Entity</a> &amp;<a class="code hl_function" href="classEntityManager.html#a959581d07ed086abc2d9547f443b5a3b">createEntity</a>(EntityType type);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classEntityManager.html#ad15632d5917e321040ba9d7ddc82d928">createEntityComponents</a>(<a class="code hl_struct" href="structEntity.html">Entity</a> &amp;entity, <span class="keyword">const</span> <a class="code hl_struct" href="structfisicaComponent.html">fisicaComponent</a> &amp;fisica, <span class="keyword">const</span> <a class="code hl_struct" href="structrenderComponent.html">renderComponent</a> &amp;render, <span class="keyword">const</span> <a class="code hl_struct" href="structpowerUpComponent.html">powerUpComponent</a> &amp;powerUp, <span class="keyword">const</span> <a class="code hl_struct" href="structsoundComponent.html">soundComponent</a> &amp;sound, <span class="keyword">const</span> <a class="code hl_struct" href="structbombaComponent.html">bombaComponent</a> &amp;bomba, <span class="keyword">const</span> <a class="code hl_struct" href="structiaComponent.html">iaComponent</a> &amp;);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="classEntityManager.html#af669d9a650f69eb90787c1ef9833ba6f">   58</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classEntityManager.html#af669d9a650f69eb90787c1ef9833ba6f">drawAll</a>();</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classEntityManager.html#ada57b887837164077d05e667ba8d5b3f">eraseEntity</a>(<span class="keywordtype">int</span> entityId);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    std::vector&lt;Entity&gt; <a class="code hl_function" href="classEntityManager.html#a6106ec86c3c703f8885e53d0cde23688">getEntities</a>();</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classEntityManager.html#abcfb5781f75779387f35bac80d78af32">forEach</a>(EntityType tipo, std::function&lt;<span class="keywordtype">void</span>(<a class="code hl_struct" href="structEntity.html">Entity</a> &amp;)&gt; func);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <a class="code hl_struct" href="structEntity.html">Entity</a> &amp;<a class="code hl_function" href="classEntityManager.html#ab30f05366d105789d1a516d26e9cdb2d">getEntityOfType</a>(EntityType tipo);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    std::vector&lt;Entity&gt; <a class="code hl_function" href="classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129">getEntitiesByType</a>(EntityType tipo);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <a class="code hl_struct" href="structEntity.html">Entity</a> &amp;<a class="code hl_function" href="classEntityManager.html#ac4bdee989902b17996ab53b9db680805">getEntity</a>(<span class="keywordtype">int</span> entityId);</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <a class="code hl_class" href="classMiVector2.html">MiVector2</a> <a class="code hl_function" href="classEntityManager.html#add5a66b2d559bfdac511058f6f4a7d10">getTilePosition</a>(<a class="code hl_class" href="classMiVector3.html">MiVector3</a> position);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classEntityManager.html#a322d6323d3d2b22581ca50efd1e253f5">clear</a>();</div>
 <div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="comment">/*</span></div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span><span class="comment">     * Vector de entidades</span></div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span><span class="comment">     * --------------------</span></div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span><span class="comment">     * Almacena todas las entidades activas en el juego.</span></div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span><span class="comment">     */</span></div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    std::vector&lt;Entity&gt; entities_;</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <span class="keywordtype">int</span> TILE_SIZE = 2.0f;</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span> </div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="comment">/*</span></div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span><span class="comment">     * ID único para cada entidad</span></div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span><span class="comment">     * ---------------------------</span></div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span><span class="comment">     * Se incrementa automáticamente con cada nueva entidad creada para garantizar</span></div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span><span class="comment">     * que cada entidad tenga un identificador único.</span></div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span><span class="comment">     */</span></div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    <span class="keywordtype">int</span> nextId;</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>};</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <span class="comment">// Slotmaps para la gestión de componentes:</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="comment">// - fisicas: Componentes de física (posición, movimiento, etc.).</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="comment">// - renders: Componentes de renderizado.</span></div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="comment">// - powerUps: Componentes de power-up.</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <span class="comment">// - sounds: Componentes de sonido.</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="comment">// - bombs: Componentes de bomba.</span></div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <span class="comment">// - ia: Componentes de IA.</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="classEntityManager.html#a4d5e5ac6f35f7cb3c67f72237fcc07de">  138</a></span>    <a class="code hl_struct" href="structSlotmap.html">Slotmap&lt;fisicaComponent, 100&gt;</a> <a class="code hl_variable" href="classEntityManager.html#a4d5e5ac6f35f7cb3c67f72237fcc07de">fisicas</a>;   </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="classEntityManager.html#ab37d6a638c094ed80494035cb5789677">  139</a></span>    <a class="code hl_struct" href="structSlotmap.html">Slotmap&lt;renderComponent, 100&gt;</a> <a class="code hl_variable" href="classEntityManager.html#ab37d6a638c094ed80494035cb5789677">renders</a>;   </div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno"><a class="line" href="classEntityManager.html#a0d984e44d1854426b74b07690a80a849">  140</a></span>    <a class="code hl_struct" href="structSlotmap.html">Slotmap&lt;powerUpComponent, 100&gt;</a> <a class="code hl_variable" href="classEntityManager.html#a0d984e44d1854426b74b07690a80a849">powerUps</a>; </div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno"><a class="line" href="classEntityManager.html#ac3c60ba4e7eff945fa5e98d21caff2a6">  141</a></span>    <a class="code hl_struct" href="structSlotmap.html">Slotmap&lt;soundComponent, 100&gt;</a> <a class="code hl_variable" href="classEntityManager.html#ac3c60ba4e7eff945fa5e98d21caff2a6">sounds</a>;     </div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="classEntityManager.html#ac9e125e9568104d6e233790c8d3f1d1b">  142</a></span>    <a class="code hl_struct" href="structSlotmap.html">Slotmap&lt;bombaComponent, 100&gt;</a> <a class="code hl_variable" href="classEntityManager.html#ac9e125e9568104d6e233790c8d3f1d1b">bombs</a>;      </div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno"><a class="line" href="classEntityManager.html#ad4c16819b15801f47c7ac65a11ade0f1">  143</a></span>    <a class="code hl_struct" href="structSlotmap.html">Slotmap&lt;iaComponent, 100&gt;</a> <a class="code hl_variable" href="classEntityManager.html#ad4c16819b15801f47c7ac65a11ade0f1">ia</a>;            </div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span> </div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    std::vector&lt;Entity&gt; entities_;</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <span class="keywordtype">int</span> TILE_SIZE = 2.0f; </div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span></div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    <span class="keywordtype">int</span> nextId;</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>};</div>
 </div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span> </div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
+<div class="ttc" id="aclassEntityManager_html_a0d984e44d1854426b74b07690a80a849"><div class="ttname"><a href="classEntityManager.html#a0d984e44d1854426b74b07690a80a849">EntityManager::powerUps</a></div><div class="ttdeci">Slotmap&lt; powerUpComponent, 100 &gt; powerUps</div><div class="ttdoc">Gestor de componentes de power-ups.</div><div class="ttdef"><b>Definition</b> EntityManager.h:140</div></div>
+<div class="ttc" id="aclassEntityManager_html_a0ff6a4d59d9c6e7bf8d08e1ef1cc2129"><div class="ttname"><a href="classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129">EntityManager::getEntitiesByType</a></div><div class="ttdeci">std::vector&lt; Entity &gt; getEntitiesByType(EntityType tipo)</div><div class="ttdoc">Devuelve todas las entidades de un tipo específico.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:207</div></div>
+<div class="ttc" id="aclassEntityManager_html_a322d6323d3d2b22581ca50efd1e253f5"><div class="ttname"><a href="classEntityManager.html#a322d6323d3d2b22581ca50efd1e253f5">EntityManager::clear</a></div><div class="ttdeci">void clear()</div><div class="ttdoc">Elimina todas las entidades y componentes.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:241</div></div>
+<div class="ttc" id="aclassEntityManager_html_a4d5e5ac6f35f7cb3c67f72237fcc07de"><div class="ttname"><a href="classEntityManager.html#a4d5e5ac6f35f7cb3c67f72237fcc07de">EntityManager::fisicas</a></div><div class="ttdeci">Slotmap&lt; fisicaComponent, 100 &gt; fisicas</div><div class="ttdoc">Gestor de componentes físicos.</div><div class="ttdef"><b>Definition</b> EntityManager.h:138</div></div>
+<div class="ttc" id="aclassEntityManager_html_a6106ec86c3c703f8885e53d0cde23688"><div class="ttname"><a href="classEntityManager.html#a6106ec86c3c703f8885e53d0cde23688">EntityManager::getEntities</a></div><div class="ttdeci">std::vector&lt; Entity &gt; getEntities()</div><div class="ttdoc">Devuelve todas las entidades.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:128</div></div>
+<div class="ttc" id="aclassEntityManager_html_a959581d07ed086abc2d9547f443b5a3b"><div class="ttname"><a href="classEntityManager.html#a959581d07ed086abc2d9547f443b5a3b">EntityManager::createEntity</a></div><div class="ttdeci">Entity &amp; createEntity(EntityType type)</div><div class="ttdoc">Crea una nueva entidad.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:27</div></div>
+<div class="ttc" id="aclassEntityManager_html_ab30f05366d105789d1a516d26e9cdb2d"><div class="ttname"><a href="classEntityManager.html#ab30f05366d105789d1a516d26e9cdb2d">EntityManager::getEntityOfType</a></div><div class="ttdeci">Entity &amp; getEntityOfType(EntityType tipo)</div><div class="ttdoc">Obtiene la primera entidad de un tipo específico.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:159</div></div>
+<div class="ttc" id="aclassEntityManager_html_ab37d6a638c094ed80494035cb5789677"><div class="ttname"><a href="classEntityManager.html#ab37d6a638c094ed80494035cb5789677">EntityManager::renders</a></div><div class="ttdeci">Slotmap&lt; renderComponent, 100 &gt; renders</div><div class="ttdoc">Gestor de componentes de renderizado.</div><div class="ttdef"><b>Definition</b> EntityManager.h:139</div></div>
+<div class="ttc" id="aclassEntityManager_html_abcfb5781f75779387f35bac80d78af32"><div class="ttname"><a href="classEntityManager.html#abcfb5781f75779387f35bac80d78af32">EntityManager::forEach</a></div><div class="ttdeci">void forEach(EntityType tipo, std::function&lt; void(Entity &amp;)&gt; func)</div><div class="ttdoc">Aplica una función a cada entidad de un tipo específico.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:141</div></div>
+<div class="ttc" id="aclassEntityManager_html_ac3c60ba4e7eff945fa5e98d21caff2a6"><div class="ttname"><a href="classEntityManager.html#ac3c60ba4e7eff945fa5e98d21caff2a6">EntityManager::sounds</a></div><div class="ttdeci">Slotmap&lt; soundComponent, 100 &gt; sounds</div><div class="ttdoc">Gestor de componentes de sonido.</div><div class="ttdef"><b>Definition</b> EntityManager.h:141</div></div>
+<div class="ttc" id="aclassEntityManager_html_ac4bdee989902b17996ab53b9db680805"><div class="ttname"><a href="classEntityManager.html#ac4bdee989902b17996ab53b9db680805">EntityManager::getEntity</a></div><div class="ttdeci">Entity &amp; getEntity(int entityId)</div><div class="ttdoc">Obtiene una entidad por su ID.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:184</div></div>
+<div class="ttc" id="aclassEntityManager_html_ac9e125e9568104d6e233790c8d3f1d1b"><div class="ttname"><a href="classEntityManager.html#ac9e125e9568104d6e233790c8d3f1d1b">EntityManager::bombs</a></div><div class="ttdeci">Slotmap&lt; bombaComponent, 100 &gt; bombs</div><div class="ttdoc">Gestor de componentes de bombas.</div><div class="ttdef"><b>Definition</b> EntityManager.h:142</div></div>
+<div class="ttc" id="aclassEntityManager_html_ad15632d5917e321040ba9d7ddc82d928"><div class="ttname"><a href="classEntityManager.html#ad15632d5917e321040ba9d7ddc82d928">EntityManager::createEntityComponents</a></div><div class="ttdeci">void createEntityComponents(Entity &amp;entity, const fisicaComponent &amp;fisica, const renderComponent &amp;render, const powerUpComponent &amp;powerUp, const soundComponent &amp;sound, const bombaComponent &amp;bomba, const iaComponent &amp;)</div><div class="ttdoc">Asocia componentes a una entidad.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:49</div></div>
+<div class="ttc" id="aclassEntityManager_html_ad4c16819b15801f47c7ac65a11ade0f1"><div class="ttname"><a href="classEntityManager.html#ad4c16819b15801f47c7ac65a11ade0f1">EntityManager::ia</a></div><div class="ttdeci">Slotmap&lt; iaComponent, 100 &gt; ia</div><div class="ttdoc">Gestor de componentes de IA.</div><div class="ttdef"><b>Definition</b> EntityManager.h:143</div></div>
+<div class="ttc" id="aclassEntityManager_html_ada57b887837164077d05e667ba8d5b3f"><div class="ttname"><a href="classEntityManager.html#ada57b887837164077d05e667ba8d5b3f">EntityManager::eraseEntity</a></div><div class="ttdeci">void eraseEntity(int entityId)</div><div class="ttdoc">Elimina una entidad.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:67</div></div>
+<div class="ttc" id="aclassEntityManager_html_add5a66b2d559bfdac511058f6f4a7d10"><div class="ttname"><a href="classEntityManager.html#add5a66b2d559bfdac511058f6f4a7d10">EntityManager::getTilePosition</a></div><div class="ttdeci">MiVector2 getTilePosition(MiVector3 position)</div><div class="ttdoc">Calcula la posición en el mapa.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:228</div></div>
+<div class="ttc" id="aclassEntityManager_html_af388badd637708c1a3e0e05b3b8ac674"><div class="ttname"><a href="classEntityManager.html#af388badd637708c1a3e0e05b3b8ac674">EntityManager::EntityManager</a></div><div class="ttdeci">EntityManager(std::size_t defaultSize=100)</div><div class="ttdoc">Constructor de EntityManager.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:14</div></div>
+<div class="ttc" id="aclassEntityManager_html_af669d9a650f69eb90787c1ef9833ba6f"><div class="ttname"><a href="classEntityManager.html#af669d9a650f69eb90787c1ef9833ba6f">EntityManager::drawAll</a></div><div class="ttdeci">void drawAll()</div><div class="ttdoc">Dibuja todas las entidades.</div></div>
 <div class="ttc" id="aclassMiVector2_html"><div class="ttname"><a href="classMiVector2.html">MiVector2</a></div><div class="ttdef"><b>Definition</b> miVector2.h:7</div></div>
 <div class="ttc" id="aclassMiVector3_html"><div class="ttname"><a href="classMiVector3.html">MiVector3</a></div><div class="ttdef"><b>Definition</b> miVector3.h:7</div></div>
-<div class="ttc" id="astructEntity_html"><div class="ttname"><a href="structEntity.html">Entity</a></div><div class="ttdef"><b>Definition</b> Entity.h:36</div></div>
+<div class="ttc" id="astructEntity_html"><div class="ttname"><a href="structEntity.html">Entity</a></div><div class="ttdoc">Estructura que representa una entidad en el juego.</div><div class="ttdef"><b>Definition</b> Entity.h:35</div></div>
 <div class="ttc" id="astructSlotmap_html"><div class="ttname"><a href="structSlotmap.html">Slotmap</a></div><div class="ttdef"><b>Definition</b> slotmap.hpp:20</div></div>
-<div class="ttc" id="astructbombaComponent_html"><div class="ttname"><a href="structbombaComponent.html">bombaComponent</a></div><div class="ttdef"><b>Definition</b> BombaComponent.h:11</div></div>
-<div class="ttc" id="astructfisicaComponent_html"><div class="ttname"><a href="structfisicaComponent.html">fisicaComponent</a></div><div class="ttdef"><b>Definition</b> FisicaComponent.h:19</div></div>
-<div class="ttc" id="astructiaComponent_html"><div class="ttname"><a href="structiaComponent.html">iaComponent</a></div><div class="ttdef"><b>Definition</b> IAcomponent.h:7</div></div>
-<div class="ttc" id="astructpowerUpComponent_html"><div class="ttname"><a href="structpowerUpComponent.html">powerUpComponent</a></div><div class="ttdef"><b>Definition</b> PowerupComponent.h:24</div></div>
-<div class="ttc" id="astructrenderComponent_html"><div class="ttname"><a href="structrenderComponent.html">renderComponent</a></div><div class="ttdef"><b>Definition</b> RenderComponent.h:12</div></div>
-<div class="ttc" id="astructsoundComponent_html"><div class="ttname"><a href="structsoundComponent.html">soundComponent</a></div><div class="ttdef"><b>Definition</b> SoundComponent.h:23</div></div>
+<div class="ttc" id="astructbombaComponent_html"><div class="ttname"><a href="structbombaComponent.html">bombaComponent</a></div><div class="ttdoc">Componente de bomba.</div><div class="ttdef"><b>Definition</b> BombaComponent.h:24</div></div>
+<div class="ttc" id="astructfisicaComponent_html"><div class="ttname"><a href="structfisicaComponent.html">fisicaComponent</a></div><div class="ttdoc">Componente de física.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:25</div></div>
+<div class="ttc" id="astructiaComponent_html"><div class="ttname"><a href="structiaComponent.html">iaComponent</a></div><div class="ttdoc">Componente de IA.</div><div class="ttdef"><b>Definition</b> IAcomponent.h:13</div></div>
+<div class="ttc" id="astructpowerUpComponent_html"><div class="ttname"><a href="structpowerUpComponent.html">powerUpComponent</a></div><div class="ttdoc">Componente de power-up.</div><div class="ttdef"><b>Definition</b> PowerupComponent.h:30</div></div>
+<div class="ttc" id="astructrenderComponent_html"><div class="ttname"><a href="structrenderComponent.html">renderComponent</a></div><div class="ttdoc">Componente de renderizado.</div><div class="ttdef"><b>Definition</b> RenderComponent.h:13</div></div>
+<div class="ttc" id="astructsoundComponent_html"><div class="ttname"><a href="structsoundComponent.html">soundComponent</a></div><div class="ttdoc">Componente de sonido.</div><div class="ttdef"><b>Definition</b> SoundComponent.h:52</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

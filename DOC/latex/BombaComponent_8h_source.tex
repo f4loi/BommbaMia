@@ -6,29 +6,28 @@
 \DoxyCodeLine{00002\ }
 \DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <vector>}}
 \DoxyCodeLine{00004\ }
-\DoxyCodeLine{00005\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structExplosionRastro}{ExplosionRastro}}\ \{}
-\DoxyCodeLine{00006\ \ \ \ \ \textcolor{keywordtype}{float}\ remainingTime;\ \ \textcolor{comment}{//\ Tiempo\ restante\ para\ que\ el\ rastro\ desaparezca}}
-\DoxyCodeLine{00007\ \ \ \ \ \textcolor{keywordtype}{int}\ tileX,\ tileZ;\ \ \ \ \ \textcolor{comment}{//\ Coordenadas\ de\ la\ cuadrícula\ afectada}}
-\DoxyCodeLine{00008\ \};}
-\DoxyCodeLine{00009\ }
-\DoxyCodeLine{00010\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structbombaComponent}{bombaComponent}}}
-\DoxyCodeLine{00011\ \{}
-\DoxyCodeLine{00012\ \ \ \ \ \textcolor{comment}{//\ Propiedades\ relacionadas\ con\ bombas}}
-\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordtype}{bool}\ isExploding\{\textcolor{keyword}{false}\};\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Indica\ si\ la\ bomba\ está\ en\ proceso\ de\ explosión}}
-\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keywordtype}{float}\ explosionDuration\{1.0f\};\ \ \ \textcolor{comment}{//\ Duración\ en\ segundos\ de\ la\ explosión}}
-\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{int}\ expRange\{3\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Rango\ de\ la\ explosión\ (en\ tiles)}}
-\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordtype}{int}\ maxBombs\{3\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Máximo\ de\ bombas\ que\ la\ entidad\ puede\ colocar\ simultáneamente}}
-\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{int}\ bombsPlaced\{0\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Bombas\ actualmente\ colocadas\ por\ la\ entidad}}
-\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{int}\ ownerId\{-\/1\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Identificador\ de\ la\ entidad\ que\ colocó\ la\ bomba}}
-\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{float}\ lifetime\{3.0f\};\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Tiempo\ de\ vida\ restante\ de\ la\ bomba}}
-\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{bool}\ explosionPropagated\{\textcolor{keyword}{false}\};\ \textcolor{comment}{//\ Indica\ si\ la\ explosión\ ya\ se\ propagó}}
-\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{int}\ ContadorSegundos\{0\};}
-\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{float}\ elapsedTime\{0.0f\};}
-\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{float}\ tiempoTotalBomba\{3.0f\};}
-\DoxyCodeLine{00024\ \ \ \ \ std::vector<ExplosionRastro>\ explosionRastros;}
-\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{bool}\ empujada\{\textcolor{keyword}{false}\};}
-\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{int}\ TX\{-\/2\},TZ\{-\/2\};}
-\DoxyCodeLine{00027\ \};}
-\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structExplosionRastro}{ExplosionRastro}}\ \{}
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structExplosionRastro_a2aa7523596ccb77075d8ca712ac9f7ae}{remainingTime}};\ \ }
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structExplosionRastro_a5fa0dee5f19c44a843bdf65061d8aeea}{tileX}};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structExplosionRastro_a7ca386b4cefc87ee870ed8738eb40da1}{tileZ}};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00015\ \};}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structbombaComponent}{bombaComponent}}\ \{}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structbombaComponent_a7489dace7f7ea8109c926bccea615172}{isExploding}}\{\textcolor{keyword}{false}\};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structbombaComponent_a7d5f21c6dc8b8af8d0b0c07fd189fd88}{explosionDuration}}\{1.0f\};\ \ \ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structbombaComponent_a19073134a93696cc92b8586f8f587a5f}{expRange}}\{3\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structbombaComponent_a40ba0bd5b48d8a780ee50b7203b856d6}{maxBombs}}\{3\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structbombaComponent_a2d77270a67b7b34bf000389bdeb6d8e9}{bombsPlaced}}\{0\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structbombaComponent_a31deebc89675790231a96686a9d101ce}{ownerId}}\{-\/1\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structbombaComponent_a763af68363fea6bafc73c35d6a2f5283}{lifetime}}\{3.0f\};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structbombaComponent_af1bbdae4563e6e8614cf36e32835e4de}{explosionPropagated}}\{\textcolor{keyword}{false}\};\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structbombaComponent_ae8243f53dd71eb438f535eaaeae9a7de}{ContadorSegundos}}\{0\};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structbombaComponent_a75018ac42f9e09c8fc9a9c4f796df879}{elapsedTime}}\{0.0f\};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structbombaComponent_a7acc61b9b440632f371d2df12522bb19}{tiempoTotalBomba}}\{3.0f\};\ \ \ \ }
+\DoxyCodeLine{00036\ \ \ \ \ std::vector<ExplosionRastro>\ \mbox{\hyperlink{structbombaComponent_a0c3b00e59567299dcb2004da61a4fa2c}{explosionRastros}};\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structbombaComponent_a237e3e0625c4cba8f6e4ff0a84089484}{empujada}}\{\textcolor{keyword}{false}\};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structbombaComponent_a081a8ea441c80f85f5af7b2d95115b2c}{TX}}\{-\/2\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structbombaComponent_a567f2949602a61e9332cb478a9dfa0f4}{TZ}}\{-\/2\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00040\ \};}
 
 \end{DoxyCode}

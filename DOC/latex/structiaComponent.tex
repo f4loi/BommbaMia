@@ -1,117 +1,131 @@
 \doxysection{Referencia de la estructura ia\+Component}
 \hypertarget{structiaComponent}{}\label{structiaComponent}\index{iaComponent@{iaComponent}}
+
+
+Componente de IA.  
+
+
+
+
+{\ttfamily \#include $<$IAcomponent.\+h$>$}
+
 \doxysubsubsection*{Atributos públicos}
 \begin{DoxyCompactItemize}
 \item 
 \Hypertarget{structiaComponent_a018268beec0efcc2100ba4f33c81b919}\label{structiaComponent_a018268beec0efcc2100ba4f33c81b919} 
 bool {\bfseries tiene\+BT} \{\}
-\item 
+\begin{DoxyCompactList}\small\item\em Indica si la entidad dispone de un árbol de comportamiento (BT). \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_acb1458427f227f0b289399459cdd43cf}\label{structiaComponent_acb1458427f227f0b289399459cdd43cf} 
 float {\bfseries elapsed\+Time} \{0.\+0f\}
-\item 
+\begin{DoxyCompactList}\small\item\em Tiempo transcurrido desde la última acción. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_aa0606477e13e81cb295948539658a6e0}\label{structiaComponent_aa0606477e13e81cb295948539658a6e0} 
 float {\bfseries tiempo\+Entre\+Bombas} \{0.\+3f\}
-\item 
+\begin{DoxyCompactList}\small\item\em Tiempo mínimo en segundos entre colocación de bombas. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a9779dea13296f1ed7d810aa6ef8b728f}\label{structiaComponent_a9779dea13296f1ed7d810aa6ef8b728f} 
 float {\bfseries waited\+Time} \{0.\+0f\}
-\item 
+\begin{DoxyCompactList}\small\item\em Tiempo que ha esperado la IA. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a65fef0330dd6cb80733c180f6a70de5c}\label{structiaComponent_a65fef0330dd6cb80733c180f6a70de5c} 
 float {\bfseries tiempo\+Esperando} \{5.\+0f\}
-\item 
+\begin{DoxyCompactList}\small\item\em Tiempo máximo de espera en segundos. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a45632d285a189d54642e83101fa2e3eb}\label{structiaComponent_a45632d285a189d54642e83101fa2e3eb} 
 float {\bfseries danger\+Level} \{0.\+8f\}
-\item 
+\begin{DoxyCompactList}\small\item\em Nivel de peligro actual (0.\+0 a 1.\+0). \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a1605eac821f666bd1681aaf6a6ad9ce2}\label{structiaComponent_a1605eac821f666bd1681aaf6a6ad9ce2} 
 float {\bfseries distance\+To\+Bomb} \{5.\+0f\}
-\item 
+\begin{DoxyCompactList}\small\item\em Distancia a la bomba más cercana. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a98d864691f2d34b3b772548993857588}\label{structiaComponent_a98d864691f2d34b3b772548993857588} 
 float {\bfseries distance\+To\+Target} \{10.\+0f\}
-\item 
+\begin{DoxyCompactList}\small\item\em Distancia al objetivo. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_aa4d88b66c60c0d4e5a1ccfb9bb5c6426}\label{structiaComponent_aa4d88b66c60c0d4e5a1ccfb9bb5c6426} 
 float {\bfseries distance\+Traveled} \{0.\+0f\}
-\item 
+\begin{DoxyCompactList}\small\item\em Distancia total recorrida. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a5d6aa18602d81041d96218dd819aca48}\label{structiaComponent_a5d6aa18602d81041d96218dd819aca48} 
 float {\bfseries total\+Path\+Distance} \{0.\+0f\}
-\item 
+\begin{DoxyCompactList}\small\item\em Distancia total del camino calculado. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a673a5757f6c769901508a5096b905bad}\label{structiaComponent_a673a5757f6c769901508a5096b905bad} 
 bool {\bfseries has\+Path} \{false\}
-\item 
+\begin{DoxyCompactList}\small\item\em Indica si ya existe un camino calculado. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a4e290e4bfd789205b5a2c9b492b4af14}\label{structiaComponent_a4e290e4bfd789205b5a2c9b492b4af14} 
 bool {\bfseries in\+Position\+To\+Place\+Bomb} \{false\}
-\item 
+\begin{DoxyCompactList}\small\item\em Indica si la entidad está en posición para colocar una bomba. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a75d5f5dd5be5eba8e894528a0e3128ad}\label{structiaComponent_a75d5f5dd5be5eba8e894528a0e3128ad} 
 bool {\bfseries can\+Escape\+After\+Bomb} \{true\}
-\item 
+\begin{DoxyCompactList}\small\item\em Indica si la entidad puede escapar después de colocar una bomba. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_ab36678cba8403393f942bfd0b881dc55}\label{structiaComponent_ab36678cba8403393f942bfd0b881dc55} 
 bool {\bfseries has\+Huida\+Path} \{false\}
-\item 
+\begin{DoxyCompactList}\small\item\em Indica si ya se ha calculado un camino de huida. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_af9695d67a56989e1168852967802054b}\label{structiaComponent_af9695d67a56989e1168852967802054b} 
 \mbox{\hyperlink{classUtilitySelector}{Utility\+Selector}} {\bfseries astar\+Selector}
-\item 
+\begin{DoxyCompactList}\small\item\em Selector utilizado para la planificación de caminos con A\texorpdfstring{$\ast$}{*}. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a688bcc2480f0c843348a0eb62cbdd8bf}\label{structiaComponent_a688bcc2480f0c843348a0eb62cbdd8bf} 
 std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classAction}{Action}} $>$ {\bfseries crear\+Camino\+Huida}
-\item 
+\begin{DoxyCompactList}\small\item\em Acción para crear un camino de huida. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a74cb20ceeb14c329cfa9b3da7f1bafd5}\label{structiaComponent_a74cb20ceeb14c329cfa9b3da7f1bafd5} 
 std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classAction}{Action}} $>$ {\bfseries crear\+Camino\+Ida}
-\item 
+\begin{DoxyCompactList}\small\item\em Acción para crear un camino hacia el objetivo. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a3c7171860e9eeada588cb36d6a7458a8}\label{structiaComponent_a3c7171860e9eeada588cb36d6a7458a8} 
 std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classAction}{Action}} $>$ {\bfseries wait\+Left}
-\item 
+\begin{DoxyCompactList}\small\item\em Acción de espera para la rama izquierda. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a4836df0cd793d79679103cf7bf7d4079}\label{structiaComponent_a4836df0cd793d79679103cf7bf7d4079} 
 \mbox{\hyperlink{classUtilitySelector}{Utility\+Selector}} {\bfseries actions\+Selector}
-\item 
+\begin{DoxyCompactList}\small\item\em Selector para las acciones de la entidad. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a5431fe2204b390030a7a32c341010f66}\label{structiaComponent_a5431fe2204b390030a7a32c341010f66} 
 std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classAction}{Action}} $>$ {\bfseries mover\+NPC}
-\item 
+\begin{DoxyCompactList}\small\item\em Acción para mover al NPC. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_aeb1061002577763cc88edb69310abe8a}\label{structiaComponent_aeb1061002577763cc88edb69310abe8a} 
 std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classAction}{Action}} $>$ {\bfseries colocar\+Bomba}
-\item 
+\begin{DoxyCompactList}\small\item\em Acción para colocar una bomba. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a0392b3f93f140c86fe1309f4e8b27686}\label{structiaComponent_a0392b3f93f140c86fe1309f4e8b27686} 
 std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classAction}{Action}} $>$ {\bfseries wait\+Right}
-\item 
+\begin{DoxyCompactList}\small\item\em Acción de espera para la rama derecha. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_aae8709d62eae02cc8423b1b08482b516}\label{structiaComponent_aae8709d62eae02cc8423b1b08482b516} 
 std\+::vector$<$ \mbox{\hyperlink{classConexion}{Conexion}} \texorpdfstring{$\ast$}{*} $>$ {\bfseries camino}
-\item 
+\begin{DoxyCompactList}\small\item\em Camino calculado para alcanzar el objetivo. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a011f6d6bb10c19dce50a7e06a387c05f}\label{structiaComponent_a011f6d6bb10c19dce50a7e06a387c05f} 
 std\+::vector$<$ \mbox{\hyperlink{classConexion}{Conexion}} \texorpdfstring{$\ast$}{*} $>$ {\bfseries camino\+Huida}
-\item 
+\begin{DoxyCompactList}\small\item\em Camino calculado para escapar. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_acb6a567b81904574560a95fa63ea2e0f}\label{structiaComponent_acb6a567b81904574560a95fa63ea2e0f} 
 std\+::vector$<$ std\+::vector$<$ int $>$ $>$ {\bfseries casilla\+Visitada}
-\item 
+\begin{DoxyCompactList}\small\item\em Matriz que indica las casillas visitadas en el camino. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a9c1dd3dd2c2436fc3e75fb910021b31e}\label{structiaComponent_a9c1dd3dd2c2436fc3e75fb910021b31e} 
 int {\bfseries estado\+Debugger} \{0\}
-\item 
+\begin{DoxyCompactList}\small\item\em Estado actual del depurador de IA. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a545d4f71dc79e68dc51550647d3b2afc}\label{structiaComponent_a545d4f71dc79e68dc51550647d3b2afc} 
 float {\bfseries donde\+VoyX} \{0\}
-\item 
+\begin{DoxyCompactList}\small\item\em Posición X a la que se dirige la IA. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a9d06b7a284d2cd6b09c101d092901354}\label{structiaComponent_a9d06b7a284d2cd6b09c101d092901354} 
 float {\bfseries donde\+VoyZ} \{0\}
-\item 
+\begin{DoxyCompactList}\small\item\em Posición Z a la que se dirige la IA. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a92c50c4dc7dbd71c1059313ed48ce984}\label{structiaComponent_a92c50c4dc7dbd71c1059313ed48ce984} 
 float {\bfseries busco\+CaminoX} \{0\}
-\item 
+\begin{DoxyCompactList}\small\item\em Coordenada X al buscar un camino. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a766ebfbe7b4d26b407acf81b300633f2}\label{structiaComponent_a766ebfbe7b4d26b407acf81b300633f2} 
 float {\bfseries busco\+CaminoZ} \{0\}
-\item 
+\begin{DoxyCompactList}\small\item\em Coordenada Z al buscar un camino. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_abe7b2d19baf0d5b992d9dce6d31a80b0}\label{structiaComponent_abe7b2d19baf0d5b992d9dce6d31a80b0} 
 float {\bfseries siguiente\+CaminoX} \{0\}
-\item 
+\begin{DoxyCompactList}\small\item\em Coordenada X del siguiente nodo del camino. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_ad9223a00826f61f94829de0dc584d8c2}\label{structiaComponent_ad9223a00826f61f94829de0dc584d8c2} 
 float {\bfseries siguiente\+CaminoZ} \{0\}
-\item 
+\begin{DoxyCompactList}\small\item\em Coordenada Z del siguiente nodo del camino. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a0b5169e9bb56940257442d6202ec0f46}\label{structiaComponent_a0b5169e9bb56940257442d6202ec0f46} 
 std\+::vector$<$ float $>$ {\bfseries camx}
-\item 
+\begin{DoxyCompactList}\small\item\em Historial de coordenadas X durante el camino. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a621689b6edbaf88497d26b718a89d3fe}\label{structiaComponent_a621689b6edbaf88497d26b718a89d3fe} 
 std\+::vector$<$ float $>$ {\bfseries camz}
-\item 
+\begin{DoxyCompactList}\small\item\em Historial de coordenadas Z durante el camino. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_a76fc13030689257fc7d89e8a85bc2594}\label{structiaComponent_a76fc13030689257fc7d89e8a85bc2594} 
 float {\bfseries waits\+Usados} \{0\}
-\item 
+\begin{DoxyCompactList}\small\item\em Cantidad de tiempos de espera utilizados. \end{DoxyCompactList}\item 
 \Hypertarget{structiaComponent_ac2ba2faa45fbe5ec75c5eaf99efa3c6b}\label{structiaComponent_ac2ba2faa45fbe5ec75c5eaf99efa3c6b} 
 int {\bfseries slice\+Step} \{0\}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Paso actual en la ejecución programada (scheduler). \end{DoxyCompactList}\end{DoxyCompactItemize}
 
+
+\doxysubsection{Descripción detallada}
+Componente de IA. 
+
+Define los parámetros y variables necesarios para la inteligencia artificial de una entidad. Incluye información relacionada con el comportamiento, tiempo, distancias y estrategias (como la planificación de caminos y acciones) mediante selectores y acciones para el A\texorpdfstring{$\ast$}{*} y otras lógicas. 
 
 La documentación de esta estructura está generada del siguiente archivo\+:\begin{DoxyCompactItemize}
 \item 

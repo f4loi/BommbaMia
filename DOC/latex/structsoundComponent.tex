@@ -1,20 +1,70 @@
 \doxysection{Referencia de la estructura sound\+Component}
 \hypertarget{structsoundComponent}{}\label{structsoundComponent}\index{soundComponent@{soundComponent}}
+
+
+Componente de sonido.  
+
+
+
+
+{\ttfamily \#include $<$Sound\+Component.\+h$>$}
+
 \doxysubsubsection*{Métodos públicos}
 \begin{DoxyCompactItemize}
 \item 
-\Hypertarget{structsoundComponent_ad952a68c84bea764b49213935d8f3c04}\label{structsoundComponent_ad952a68c84bea764b49213935d8f3c04} 
-void {\bfseries add\+Sound\+Event} (const \mbox{\hyperlink{structSoundEvent}{Sound\+Event}} \&event)
-\item 
-\Hypertarget{structsoundComponent_ae2cda7d63780ef6df8abf9eb29b8e6b8}\label{structsoundComponent_ae2cda7d63780ef6df8abf9eb29b8e6b8} 
-\mbox{\hyperlink{structSoundEvent}{Sound\+Event}} \texorpdfstring{$\ast$}{*} {\bfseries get\+Sound\+Event} (const std\+::string \&event\+Path)
-\end{DoxyCompactItemize}
+void \mbox{\hyperlink{structsoundComponent_ad952a68c84bea764b49213935d8f3c04}{add\+Sound\+Event}} (const \mbox{\hyperlink{structSoundEvent}{Sound\+Event}} \&event)
+\begin{DoxyCompactList}\small\item\em Agrega un nuevo evento de sonido. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structSoundEvent}{Sound\+Event}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structsoundComponent_ae2cda7d63780ef6df8abf9eb29b8e6b8}{get\+Sound\+Event}} (const std\+::string \&event\+Path)
+\begin{DoxyCompactList}\small\item\em Busca un evento de sonido por su ruta. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Atributos públicos}
 \begin{DoxyCompactItemize}
 \item 
 \Hypertarget{structsoundComponent_ab6545352afe92e33d5bdc0a7443c10c8}\label{structsoundComponent_ab6545352afe92e33d5bdc0a7443c10c8} 
 std\+::vector$<$ \mbox{\hyperlink{structSoundEvent}{Sound\+Event}} $>$ {\bfseries events}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Contenedor de eventos de sonido asociados a la entidad. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descripción detallada}
+Componente de sonido. 
+
+Este componente permite asociar múltiples eventos de sonido a una entidad. Cada evento se almacena en un contenedor, lo que permite gestionar de forma independiente la reproducción, pausa y actualización de cada sonido. 
+
+\doxysubsection{Documentación de funciones miembro}
+\Hypertarget{structsoundComponent_ad952a68c84bea764b49213935d8f3c04}\index{soundComponent@{soundComponent}!addSoundEvent@{addSoundEvent}}
+\index{addSoundEvent@{addSoundEvent}!soundComponent@{soundComponent}}
+\doxysubsubsection{\texorpdfstring{addSoundEvent()}{addSoundEvent()}}
+{\footnotesize\ttfamily \label{structsoundComponent_ad952a68c84bea764b49213935d8f3c04} 
+void sound\+Component\+::add\+Sound\+Event (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structSoundEvent}{Sound\+Event}} \&}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Agrega un nuevo evento de sonido. 
+
+
+\begin{DoxyParams}{Parámetros}
+{\em event} & Evento de sonido a agregar. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{structsoundComponent_ae2cda7d63780ef6df8abf9eb29b8e6b8}\index{soundComponent@{soundComponent}!getSoundEvent@{getSoundEvent}}
+\index{getSoundEvent@{getSoundEvent}!soundComponent@{soundComponent}}
+\doxysubsubsection{\texorpdfstring{getSoundEvent()}{getSoundEvent()}}
+{\footnotesize\ttfamily \label{structsoundComponent_ae2cda7d63780ef6df8abf9eb29b8e6b8} 
+\mbox{\hyperlink{structSoundEvent}{Sound\+Event}} \texorpdfstring{$\ast$}{*} sound\+Component\+::get\+Sound\+Event (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{event\+Path}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Busca un evento de sonido por su ruta. 
+
+Itera sobre la lista de eventos y devuelve un puntero al primer evento que coincida con la ruta especificada.
+
+
+\begin{DoxyParams}{Parámetros}
+{\em event\+Path} & Ruta del evento a buscar. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Devuelve}
+Puntero al evento si se encuentra; de lo contrario, nullptr. 
+\end{DoxyReturn}
 
 
 La documentación de esta estructura está generada del siguiente archivo\+:\begin{DoxyCompactItemize}

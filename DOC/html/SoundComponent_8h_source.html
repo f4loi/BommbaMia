@@ -108,51 +108,67 @@ $(function(){initNavTree('SoundComponent_8h_source.html',''); initResizable(true
 <div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;unordered_map&gt;</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
-<div class="foldopen" id="foldopen00005" data-start="{" data-end="};">
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno"><a class="line" href="structSoundEvent.html">    5</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structSoundEvent.html">SoundEvent</a> {</div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span>    std::string eventPath;                             <span class="comment">// Ruta del evento de FMOD (por ejemplo: &quot;event:/Explosion&quot;)</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span>    <span class="keywordtype">bool</span> playOnce{<span class="keyword">false</span>};                              <span class="comment">// Indica si se debe reproducir una sola vez</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>    <span class="keywordtype">bool</span> looping{<span class="keyword">false</span>};                               <span class="comment">// Indica si el sonido se repite en bucle</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>    <span class="keywordtype">bool</span> isPlaying{<span class="keyword">false</span>};                             <span class="comment">// Estado de reproducción del sonido</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>    <span class="keywordtype">float</span> volume{1.0f};                                <span class="comment">// Volumen del sonido (0.0f a 1.0f)</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    std::unordered_map&lt;std::string, float&gt; parameters; <span class="comment">// Parámetros personalizados (ej.: posición, intensidad, etc.)</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    <span class="keywordtype">void</span> setParameter(<span class="keyword">const</span> std::string &amp;name, <span class="keywordtype">float</span> value) {</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>        parameters[name] = value;</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    }</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="keywordtype">float</span> getParameter(<span class="keyword">const</span> std::string &amp;name)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>        <span class="keyword">auto</span> it = parameters.find(name);</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>        <span class="keywordflow">return</span> (it != parameters.end()) ? it-&gt;second : 0.0f;</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    }</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>};</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span></div>
+<div class="foldopen" id="foldopen00013" data-start="{" data-end="};">
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="structSoundEvent.html">   13</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structSoundEvent.html">SoundEvent</a> {</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="structSoundEvent.html#ae91615cb448f5b4e59768807a25a9137">   14</a></span>    std::string <a class="code hl_variable" href="structSoundEvent.html#ae91615cb448f5b4e59768807a25a9137">eventPath</a>;  </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="structSoundEvent.html#ae00ea6cb0c36b8651ac66c79df359402">   15</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structSoundEvent.html#ae00ea6cb0c36b8651ac66c79df359402">playOnce</a>{<span class="keyword">false</span>};   </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="structSoundEvent.html#a2dcab6f1e115c09e10d1958ef47c91f8">   16</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structSoundEvent.html#a2dcab6f1e115c09e10d1958ef47c91f8">looping</a>{<span class="keyword">false</span>};    </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="structSoundEvent.html#a933c068e012d52e494c7b7385a0a3977">   17</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structSoundEvent.html#a933c068e012d52e494c7b7385a0a3977">isPlaying</a>{<span class="keyword">false</span>};  </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="structSoundEvent.html#a0100c6cec4a1a99a744caea77c63a5e2">   18</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structSoundEvent.html#a0100c6cec4a1a99a744caea77c63a5e2">volume</a>{1.0f};     </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="structSoundEvent.html#a3038482e8e580d828cb2cb9e09700188">   19</a></span>    std::unordered_map&lt;std::string, float&gt; <a class="code hl_variable" href="structSoundEvent.html#a3038482e8e580d828cb2cb9e09700188">parameters</a>; </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
+<div class="foldopen" id="foldopen00027" data-start="{" data-end="}">
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="structSoundEvent.html#af5eb51110e6be6cc996c59f139ffcca4">   27</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structSoundEvent.html#af5eb51110e6be6cc996c59f139ffcca4">setParameter</a>(<span class="keyword">const</span> std::string &amp;name, <span class="keywordtype">float</span> value) {</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        <a class="code hl_variable" href="structSoundEvent.html#a3038482e8e580d828cb2cb9e09700188">parameters</a>[name] = value;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    }</div>
 </div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
-<div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="structsoundComponent.html">   23</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structsoundComponent.html">soundComponent</a> {</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="comment">// Contenedor de eventos de sonido asociados a la entidad</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    std::vector&lt;SoundEvent&gt; events;</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="comment">// Agregar un nuevo evento de sonido</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordtype">void</span> addSoundEvent(<span class="keyword">const</span> <a class="code hl_struct" href="structSoundEvent.html">SoundEvent</a> &amp;event) {</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        events.push_back(event);</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    }</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="comment">// Puedes implementar métodos para remover o buscar un evento por su eventPath o un ID personalizado</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="comment">// Por ejemplo, para buscar el primer evento con cierta ruta:</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <a class="code hl_struct" href="structSoundEvent.html">SoundEvent</a>* getSoundEvent(<span class="keyword">const</span> std::string &amp;eventPath) {</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span> &amp;event : events) {</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>            <span class="keywordflow">if</span> (event.eventPath == eventPath)</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>                <span class="keywordflow">return</span> &amp;event;</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        }</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    }</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>};</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span></div>
+<div class="foldopen" id="foldopen00039" data-start="{" data-end="}">
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structSoundEvent.html#ae2481d8693af03f32dd42142a0d2d233">   39</a></span>    <span class="keywordtype">float</span> <a class="code hl_function" href="structSoundEvent.html#ae2481d8693af03f32dd42142a0d2d233">getParameter</a>(<span class="keyword">const</span> std::string &amp;name)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        <span class="keyword">auto</span> it = <a class="code hl_variable" href="structSoundEvent.html#a3038482e8e580d828cb2cb9e09700188">parameters</a>.find(name);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        <span class="keywordflow">return</span> (it != <a class="code hl_variable" href="structSoundEvent.html#a3038482e8e580d828cb2cb9e09700188">parameters</a>.end()) ? it-&gt;second : 0.0f;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    }</div>
 </div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
-<div class="ttc" id="astructSoundEvent_html"><div class="ttname"><a href="structSoundEvent.html">SoundEvent</a></div><div class="ttdef"><b>Definition</b> SoundComponent.h:5</div></div>
-<div class="ttc" id="astructsoundComponent_html"><div class="ttname"><a href="structsoundComponent.html">soundComponent</a></div><div class="ttdef"><b>Definition</b> SoundComponent.h:23</div></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>};</div>
+</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
+<div class="foldopen" id="foldopen00052" data-start="{" data-end="};">
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="structsoundComponent.html">   52</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structsoundComponent.html">soundComponent</a> {</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="structsoundComponent.html#ab6545352afe92e33d5bdc0a7443c10c8">   53</a></span>    std::vector&lt;SoundEvent&gt; <a class="code hl_variable" href="structsoundComponent.html#ab6545352afe92e33d5bdc0a7443c10c8">events</a>; </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
+<div class="foldopen" id="foldopen00060" data-start="{" data-end="}">
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="structsoundComponent.html#ad952a68c84bea764b49213935d8f3c04">   60</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structsoundComponent.html#ad952a68c84bea764b49213935d8f3c04">addSoundEvent</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structSoundEvent.html">SoundEvent</a> &amp;event) {</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        <a class="code hl_variable" href="structsoundComponent.html#ab6545352afe92e33d5bdc0a7443c10c8">events</a>.push_back(event);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    }</div>
+</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span></div>
+<div class="foldopen" id="foldopen00073" data-start="{" data-end="}">
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="structsoundComponent.html#ae2cda7d63780ef6df8abf9eb29b8e6b8">   73</a></span>    <a class="code hl_struct" href="structSoundEvent.html">SoundEvent</a>* <a class="code hl_function" href="structsoundComponent.html#ae2cda7d63780ef6df8abf9eb29b8e6b8">getSoundEvent</a>(<span class="keyword">const</span> std::string &amp;eventPath) {</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span> &amp;event : <a class="code hl_variable" href="structsoundComponent.html#ab6545352afe92e33d5bdc0a7443c10c8">events</a>) {</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>            <span class="keywordflow">if</span> (event.eventPath == eventPath)</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>                <span class="keywordflow">return</span> &amp;event;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        }</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    }</div>
+</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>};</div>
+</div>
+<div class="ttc" id="astructSoundEvent_html"><div class="ttname"><a href="structSoundEvent.html">SoundEvent</a></div><div class="ttdoc">Representa un evento de sonido.</div><div class="ttdef"><b>Definition</b> SoundComponent.h:13</div></div>
+<div class="ttc" id="astructSoundEvent_html_a0100c6cec4a1a99a744caea77c63a5e2"><div class="ttname"><a href="structSoundEvent.html#a0100c6cec4a1a99a744caea77c63a5e2">SoundEvent::volume</a></div><div class="ttdeci">float volume</div><div class="ttdoc">Volumen del sonido (rango de 0.0f a 1.0f).</div><div class="ttdef"><b>Definition</b> SoundComponent.h:18</div></div>
+<div class="ttc" id="astructSoundEvent_html_a2dcab6f1e115c09e10d1958ef47c91f8"><div class="ttname"><a href="structSoundEvent.html#a2dcab6f1e115c09e10d1958ef47c91f8">SoundEvent::looping</a></div><div class="ttdeci">bool looping</div><div class="ttdoc">Indica si el sonido se repite en bucle.</div><div class="ttdef"><b>Definition</b> SoundComponent.h:16</div></div>
+<div class="ttc" id="astructSoundEvent_html_a3038482e8e580d828cb2cb9e09700188"><div class="ttname"><a href="structSoundEvent.html#a3038482e8e580d828cb2cb9e09700188">SoundEvent::parameters</a></div><div class="ttdeci">std::unordered_map&lt; std::string, float &gt; parameters</div><div class="ttdoc">Parámetros personalizados (ej.: posición, intensidad, etc.).</div><div class="ttdef"><b>Definition</b> SoundComponent.h:19</div></div>
+<div class="ttc" id="astructSoundEvent_html_a933c068e012d52e494c7b7385a0a3977"><div class="ttname"><a href="structSoundEvent.html#a933c068e012d52e494c7b7385a0a3977">SoundEvent::isPlaying</a></div><div class="ttdeci">bool isPlaying</div><div class="ttdoc">Estado de reproducción del sonido.</div><div class="ttdef"><b>Definition</b> SoundComponent.h:17</div></div>
+<div class="ttc" id="astructSoundEvent_html_ae00ea6cb0c36b8651ac66c79df359402"><div class="ttname"><a href="structSoundEvent.html#ae00ea6cb0c36b8651ac66c79df359402">SoundEvent::playOnce</a></div><div class="ttdeci">bool playOnce</div><div class="ttdoc">Indica si el sonido se reproduce solo una vez.</div><div class="ttdef"><b>Definition</b> SoundComponent.h:15</div></div>
+<div class="ttc" id="astructSoundEvent_html_ae2481d8693af03f32dd42142a0d2d233"><div class="ttname"><a href="structSoundEvent.html#ae2481d8693af03f32dd42142a0d2d233">SoundEvent::getParameter</a></div><div class="ttdeci">float getParameter(const std::string &amp;name) const</div><div class="ttdoc">Obtiene el valor de un parámetro.</div><div class="ttdef"><b>Definition</b> SoundComponent.h:39</div></div>
+<div class="ttc" id="astructSoundEvent_html_ae91615cb448f5b4e59768807a25a9137"><div class="ttname"><a href="structSoundEvent.html#ae91615cb448f5b4e59768807a25a9137">SoundEvent::eventPath</a></div><div class="ttdeci">std::string eventPath</div><div class="ttdoc">Ruta del evento de FMOD (por ejemplo: &quot;event:/Explosion&quot;).</div><div class="ttdef"><b>Definition</b> SoundComponent.h:14</div></div>
+<div class="ttc" id="astructSoundEvent_html_af5eb51110e6be6cc996c59f139ffcca4"><div class="ttname"><a href="structSoundEvent.html#af5eb51110e6be6cc996c59f139ffcca4">SoundEvent::setParameter</a></div><div class="ttdeci">void setParameter(const std::string &amp;name, float value)</div><div class="ttdoc">Establece un parámetro para el evento.</div><div class="ttdef"><b>Definition</b> SoundComponent.h:27</div></div>
+<div class="ttc" id="astructsoundComponent_html"><div class="ttname"><a href="structsoundComponent.html">soundComponent</a></div><div class="ttdoc">Componente de sonido.</div><div class="ttdef"><b>Definition</b> SoundComponent.h:52</div></div>
+<div class="ttc" id="astructsoundComponent_html_ab6545352afe92e33d5bdc0a7443c10c8"><div class="ttname"><a href="structsoundComponent.html#ab6545352afe92e33d5bdc0a7443c10c8">soundComponent::events</a></div><div class="ttdeci">std::vector&lt; SoundEvent &gt; events</div><div class="ttdoc">Contenedor de eventos de sonido asociados a la entidad.</div><div class="ttdef"><b>Definition</b> SoundComponent.h:53</div></div>
+<div class="ttc" id="astructsoundComponent_html_ad952a68c84bea764b49213935d8f3c04"><div class="ttname"><a href="structsoundComponent.html#ad952a68c84bea764b49213935d8f3c04">soundComponent::addSoundEvent</a></div><div class="ttdeci">void addSoundEvent(const SoundEvent &amp;event)</div><div class="ttdoc">Agrega un nuevo evento de sonido.</div><div class="ttdef"><b>Definition</b> SoundComponent.h:60</div></div>
+<div class="ttc" id="astructsoundComponent_html_ae2cda7d63780ef6df8abf9eb29b8e6b8"><div class="ttname"><a href="structsoundComponent.html#ae2cda7d63780ef6df8abf9eb29b8e6b8">soundComponent::getSoundEvent</a></div><div class="ttdeci">SoundEvent * getSoundEvent(const std::string &amp;eventPath)</div><div class="ttdoc">Busca un evento de sonido por su ruta.</div><div class="ttdef"><b>Definition</b> SoundComponent.h:73</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

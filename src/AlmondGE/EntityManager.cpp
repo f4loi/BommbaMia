@@ -1,5 +1,3 @@
-#pragma once
-
 #include "EntityManager.h"
 #include "raylib.h"
 #include <algorithm>
@@ -50,12 +48,12 @@ Entity &EntityManager::createEntity(EntityType type)
  */
 void EntityManager::createEntityComponents(Entity &entity, const fisicaComponent &fisica, const renderComponent &render, const powerUpComponent &powerUp, const soundComponent &sound, const bombaComponent &bomba, const iaComponent &bt)
 {
-    entity.fisica_key   = fisicas.push_back(fisica);
-    entity.render_key   = renders.push_back(render);
-    entity.powerUp_key  = powerUps.push_back(powerUp);
-    entity.sound_key    = sounds.push_back(sound);
-    entity.bomb_key     = bombs.push_back(bomba);
-    entity.ia_key       = ia.push_back(bt);
+    entity.fisica_key = fisicas.push_back(fisica);
+    entity.render_key = renders.push_back(render);
+    entity.powerUp_key = powerUps.push_back(powerUp);
+    entity.sound_key = sounds.push_back(sound);
+    entity.bomb_key = bombs.push_back(bomba);
+    entity.ia_key = ia.push_back(bt);
 }
 
 /**
@@ -112,7 +110,7 @@ void EntityManager::eraseEntity(int entityId)
         {
             bombs.erase(it->bomb_key);
         }
-        if(ia.is_valid(it->ia_key))
+        if (ia.is_valid(it->ia_key))
         {
             ia.erase(it->ia_key);
         }
@@ -175,9 +173,54 @@ Entity &EntityManager::getEntityOfType(EntityType tipo)
 }
 
 /**
- * @brief Obtiene la posición en el mapa a partir de una posición 3D.
+ * @brief Obtiene una entidad basada en su identificador único.
  *
- * Calcula la posición en la cuadrícula (tile) a partir de una posición en 3D.
+ * Busca y devuelve la entidad que coincida con el identificador dado.
+ *
+ * @param entityId Identificador único de la entidad.
+ * @return Referencia a la entidad encontrada.
+ * @throws std::runtime_error si no se encuentra la entidad.
+ */
+Entity &EntityManager::getEntity(int entityId)
+{
+    auto it = std::find_if(entities_.begin(), entities_.end(),
+                           [entityId](const Entity &e)
+                           { return e.id == entityId; });
+    if (it != entities_.end())
+    {
+        return *it;
+    }
+    else
+    {
+        throw std::runtime_error("Entity with specified ID not found!");
+    }
+}
+
+/**
+ * @brief Obtiene todas las entidades de un tipo específico.
+ *
+ * Filtra y devuelve un vector con todas las entidades que tengan el tipo especificado.
+ *
+ * @param tipo Tipo de entidad a buscar.
+ * @return Vector con todas las entidades del tipo especificado.
+ */
+std::vector<Entity> EntityManager::getEntitiesByType(EntityType tipo)
+{
+    std::vector<Entity> result;
+    for (const auto &entity : entities_)
+    {
+        if (entity.type == tipo)
+        {
+            result.push_back(entity);
+        }
+    }
+    return result;
+}
+
+/**
+ * @brief Calcula la posición en el mapa a partir de una posición 3D.
+ *
+ * A partir de una posición en 3D, calcula la posición en la cuadrícula (tile) correspondiente.
  *
  * @param position Posición 3D.
  * @return Posición en 2D (tile).
@@ -191,9 +234,9 @@ MiVector2 EntityManager::getTilePosition(MiVector3 position)
 }
 
 /**
- * @brief Elimina todas las entidades y reinicia el contador de IDs.
+ * @brief Elimina todas las entidades y sus componentes asociados.
  *
- * Borra todas las entidades y sus componentes asociados, y reinicia el estado interno.
+ * Borra todas las entidades y reinicia el contador de IDs para nuevas entidades.
  */
 void EntityManager::clear()
 {

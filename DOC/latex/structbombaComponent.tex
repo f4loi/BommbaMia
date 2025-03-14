@@ -1,54 +1,68 @@
 \doxysection{Referencia de la estructura bomba\+Component}
 \hypertarget{structbombaComponent}{}\label{structbombaComponent}\index{bombaComponent@{bombaComponent}}
+
+
+Componente de bomba.  
+
+
+
+
+{\ttfamily \#include $<$Bomba\+Component.\+h$>$}
+
 \doxysubsubsection*{Atributos públicos}
 \begin{DoxyCompactItemize}
 \item 
 \Hypertarget{structbombaComponent_a7489dace7f7ea8109c926bccea615172}\label{structbombaComponent_a7489dace7f7ea8109c926bccea615172} 
 bool {\bfseries is\+Exploding} \{false\}
-\item 
+\begin{DoxyCompactList}\small\item\em Indica si la bomba está en proceso de explosión. \end{DoxyCompactList}\item 
 \Hypertarget{structbombaComponent_a7d5f21c6dc8b8af8d0b0c07fd189fd88}\label{structbombaComponent_a7d5f21c6dc8b8af8d0b0c07fd189fd88} 
 float {\bfseries explosion\+Duration} \{1.\+0f\}
-\item 
+\begin{DoxyCompactList}\small\item\em Duración en segundos de la explosión. \end{DoxyCompactList}\item 
 \Hypertarget{structbombaComponent_a19073134a93696cc92b8586f8f587a5f}\label{structbombaComponent_a19073134a93696cc92b8586f8f587a5f} 
 int {\bfseries exp\+Range} \{3\}
-\item 
+\begin{DoxyCompactList}\small\item\em Rango de la explosión (en tiles). \end{DoxyCompactList}\item 
 \Hypertarget{structbombaComponent_a40ba0bd5b48d8a780ee50b7203b856d6}\label{structbombaComponent_a40ba0bd5b48d8a780ee50b7203b856d6} 
 int {\bfseries max\+Bombs} \{3\}
-\item 
+\begin{DoxyCompactList}\small\item\em Máximo de bombas que la entidad puede colocar simultáneamente. \end{DoxyCompactList}\item 
 \Hypertarget{structbombaComponent_a2d77270a67b7b34bf000389bdeb6d8e9}\label{structbombaComponent_a2d77270a67b7b34bf000389bdeb6d8e9} 
 int {\bfseries bombs\+Placed} \{0\}
-\item 
+\begin{DoxyCompactList}\small\item\em Número de bombas actualmente colocadas por la entidad. \end{DoxyCompactList}\item 
 \Hypertarget{structbombaComponent_a31deebc89675790231a96686a9d101ce}\label{structbombaComponent_a31deebc89675790231a96686a9d101ce} 
 int {\bfseries owner\+Id} \{-\/1\}
-\item 
+\begin{DoxyCompactList}\small\item\em Identificador de la entidad que colocó la bomba. \end{DoxyCompactList}\item 
 \Hypertarget{structbombaComponent_a763af68363fea6bafc73c35d6a2f5283}\label{structbombaComponent_a763af68363fea6bafc73c35d6a2f5283} 
 float {\bfseries lifetime} \{3.\+0f\}
-\item 
+\begin{DoxyCompactList}\small\item\em Tiempo de vida restante de la bomba. \end{DoxyCompactList}\item 
 \Hypertarget{structbombaComponent_af1bbdae4563e6e8614cf36e32835e4de}\label{structbombaComponent_af1bbdae4563e6e8614cf36e32835e4de} 
 bool {\bfseries explosion\+Propagated} \{false\}
-\item 
+\begin{DoxyCompactList}\small\item\em Indica si la explosión ya se propagó. \end{DoxyCompactList}\item 
 \Hypertarget{structbombaComponent_ae8243f53dd71eb438f535eaaeae9a7de}\label{structbombaComponent_ae8243f53dd71eb438f535eaaeae9a7de} 
 int {\bfseries Contador\+Segundos} \{0\}
-\item 
+\begin{DoxyCompactList}\small\item\em Contador de segundos para el temporizador de la bomba. \end{DoxyCompactList}\item 
 \Hypertarget{structbombaComponent_a75018ac42f9e09c8fc9a9c4f796df879}\label{structbombaComponent_a75018ac42f9e09c8fc9a9c4f796df879} 
 float {\bfseries elapsed\+Time} \{0.\+0f\}
-\item 
+\begin{DoxyCompactList}\small\item\em Tiempo transcurrido desde que la bomba fue activada. \end{DoxyCompactList}\item 
 \Hypertarget{structbombaComponent_a7acc61b9b440632f371d2df12522bb19}\label{structbombaComponent_a7acc61b9b440632f371d2df12522bb19} 
 float {\bfseries tiempo\+Total\+Bomba} \{3.\+0f\}
-\item 
+\begin{DoxyCompactList}\small\item\em Tiempo total de vida de la bomba. \end{DoxyCompactList}\item 
 \Hypertarget{structbombaComponent_a0c3b00e59567299dcb2004da61a4fa2c}\label{structbombaComponent_a0c3b00e59567299dcb2004da61a4fa2c} 
 std\+::vector$<$ \mbox{\hyperlink{structExplosionRastro}{Explosion\+Rastro}} $>$ {\bfseries explosion\+Rastros}
-\item 
+\begin{DoxyCompactList}\small\item\em Lista de rastros generados por la explosión. \end{DoxyCompactList}\item 
 \Hypertarget{structbombaComponent_a237e3e0625c4cba8f6e4ff0a84089484}\label{structbombaComponent_a237e3e0625c4cba8f6e4ff0a84089484} 
 bool {\bfseries empujada} \{false\}
-\item 
+\begin{DoxyCompactList}\small\item\em Indica si la bomba ha sido empujada. \end{DoxyCompactList}\item 
 \Hypertarget{structbombaComponent_a081a8ea441c80f85f5af7b2d95115b2c}\label{structbombaComponent_a081a8ea441c80f85f5af7b2d95115b2c} 
 int {\bfseries TX} \{-\/2\}
-\item 
+\begin{DoxyCompactList}\small\item\em Coordenada X de la posición de empuje. \end{DoxyCompactList}\item 
 \Hypertarget{structbombaComponent_a567f2949602a61e9332cb478a9dfa0f4}\label{structbombaComponent_a567f2949602a61e9332cb478a9dfa0f4} 
 int {\bfseries TZ} \{-\/2\}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Coordenada Z de la posición de empuje. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
+
+\doxysubsection{Descripción detallada}
+Componente de bomba. 
+
+Define las propiedades relacionadas con el comportamiento de las bombas, incluyendo su estado de explosión, duración, rango, cantidad máxima, y otros atributos necesarios para la simulación de explosiones en el juego. 
 
 La documentación de esta estructura está generada del siguiente archivo\+:\begin{DoxyCompactItemize}
 \item 

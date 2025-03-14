@@ -3,55 +3,66 @@
 #include <raylib.h>
 #include "../utils/miVector3.h"
 
-/*------------------ COMPONENTES DE FÍSICA ------------------
- * Este componente se utiliza para representar la posición, velocidad, aceleración,
- * y otros aspectos físicos de una entidad. También incluye información sobre bombas
- * y colisiones.
+/**
+ * @brief Representa un BoundingBox (caja delimitadora) en 3D.
+ *
+ * Define las coordenadas mínimas y máximas que encierran un objeto en el espacio tridimensional.
  */
-
 struct BoundingBOX
 {
-    MiVector3 min; // Coordenadas mínimas del BoundingBox
-    MiVector3 max; // Coordenadas máximas del BoundingBox
+    MiVector3 min; ///< Coordenadas mínimas del BoundingBox.
+    MiVector3 max; ///< Coordenadas máximas del BoundingBox.
 };
 
+/**
+ * @brief Componente de física.
+ *
+ * Este componente se utiliza para representar la posición, velocidad, aceleración y otros
+ * aspectos físicos de una entidad, incluyendo la gestión de colisiones y propiedades relacionadas
+ * con bombas.
+ */
 struct fisicaComponent
 {
-    float x{}, y{}, z{}; // Posición actual en el espacio tridimensional
-    float nextX{x}, nextY{y}, nextZ{z};
-    int tileX{static_cast<int>(x / 2)};
-    int tileZ{static_cast<int>(z / 2)};
-    float prev_tileX{}, prev_tileY{}, prev_tileZ{}; // Posición anterior, útil para detectar cambios o aplicar lógica de movimiento
-    float vx{0.0f}, vy{}, vz{0.0f};               // Velocidad en los ejes X, Y y Z
-    float ax{0.005f}, az{0.005f};                       // Aceleración en los ejes X y Z (Y suele ser constante o controlada por gravedad)
-    float maxSpeed{0.1f};                           // Velocidad máxima permitida
-    float delay{0.5f};                              // Tiempo de retraso entre ciertas acciones, como colocar bombas
-    float vida{200};                                // Vida de la entidad (puede decrecer con daño o tiempo)
-    int range{3};                                   // Rango de explosión de las bombas colocadas por la entidad
-    int maxBombs{3};
-    bool encimaBomba{false};
+    float x{}, y{}, z{};         ///< Posición actual en el espacio tridimensional.
+    float nextX{x}, nextY{y}, nextZ{z}; ///< Posición futura.
+    int tileX{static_cast<int>(x / 2)}; ///< Coordenada de la cuadrícula en X.
+    int tileZ{static_cast<int>(z / 2)}; ///< Coordenada de la cuadrícula en Z.
+    float prev_tileX{}, prev_tileY{}, prev_tileZ{}; ///< Posición anterior, útil para detectar cambios o aplicar lógica de movimiento.
+    float vx{0.0f}, vy{}, vz{0.0f};  ///< Velocidad en los ejes X, Y y Z.
+    float ax{0.005f}, az{0.005f};    ///< Aceleración en los ejes X y Z (Y suele ser constante o controlada por gravedad).
+    float maxSpeed{0.1f};            ///< Velocidad máxima permitida.
+    float delay{0.5f};               ///< Tiempo de retraso entre ciertas acciones, como colocar bombas.
+    float vida{200};                 ///< Vida de la entidad (puede decrecer con daño o tiempo).
+    int range{3};                  ///< Rango de explosión de las bombas colocadas por la entidad.
+    int maxBombs{3};               ///< Máximo de bombas que la entidad puede colocar simultáneamente.
+    bool encimaBomba{false};       ///< Indica si la entidad se encuentra sobre una bomba.
 
-    bool esFantasma{false};
-    bool cargaCompletada{false};
-    float tiempoCarga{0.0f};
-    bool estuneo{false};
+    bool esFantasma{false};        ///< Indica si la entidad se comporta como un "fantasma" (sin colisiones, por ejemplo).
+    bool cargaCompletada{false};   ///< Indica si la carga de algún recurso ha finalizado.
+    float tiempoCarga{0.0f};       ///< Tiempo acumulado en la carga.
+    bool estuneo{false};           ///< Indica si la entidad está estuneada.
 
-    bool estaMuerto{false};
-    float respawn{3.0f};
+    bool estaMuerto{false};        ///< Indica si la entidad está muerta.
+    float respawn{3.0f};           ///< Tiempo de respawn en segundos.
 
-    bool chocaX{false};
-    bool chocaZ{false};
+    bool chocaX{false};            ///< Indica colisión en el eje X.
+    bool chocaZ{false};            ///< Indica colisión en el eje Z.
 
+    bool canPushBombs{false};      ///< Indica si la entidad puede empujar bombas.
 
-    bool canPushBombs{false}; // Indica si la entidad puede empujar bombas
+    MiVector3 size{2.0f, 2.0f, 2.0f}; ///< Tamaño del objeto en el espacio tridimensional.
+    BoundingBOX boundingBox;          ///< Caja delimitadora para detectar colisiones.
+    BoundingBOX siguienteBB;          ///< Caja delimitadora para la posición futura.
 
-    MiVector3 size{2.0f, 2.0f, 2.0f}; // Tamaño del objeto en el espacio tridimensional
-    BoundingBOX boundingBox;          // Caja delimitadora para detectar colisiones
-    BoundingBOX siguienteBB;
-
+    /**
+     * @brief Actualiza el BoundingBox.
+     *
+     * Calcula y actualiza las coordenadas mínimas y máximas del boundingBox,
+     * reduciendo su tamaño en función de un factor para ajustarlo a la entidad.
+     */
     void updateBoundingBox()
     {
-        float reduccion = 0.9f; // Escala para reducir el tamaño de la caja respecto a la entidad
+        float reduccion = 0.9f; // Escala para reducir el tamaño de la caja respecto a la entidad.
         boundingBox.min = {x - (size.x * reduccion) / 2.0f,
                            y - (size.y * reduccion) / 2.0f,
                            z - (size.z * reduccion) / 2.0f};
@@ -60,9 +71,15 @@ struct fisicaComponent
                            z + (size.z * reduccion) / 2.0f};
     }
 
+    /**
+     * @brief Actualiza el siguiente BoundingBox.
+     *
+     * Calcula y actualiza las coordenadas mínimas y máximas de la siguienteBB,
+     * basándose en las posiciones futuras (nextX, nextY, nextZ) de la entidad.
+     */
     void updateSiguienteBB()
     {
-        float reduccion = 0.9f; // Escala para reducir el tamaño de la caja respecto a la entidad
+        float reduccion = 0.9f; // Escala para reducir el tamaño de la caja respecto a la entidad.
         siguienteBB.min = {nextX - (size.x * reduccion) / 2.0f,
                            nextY - (size.y * reduccion) / 2.0f,
                            nextZ - (size.z * reduccion) / 2.0f};

@@ -14,6 +14,14 @@ var searchData=
   ['get_5fstring_11',['get_string',['../classdetail_1_1lexer.html#aae63a63a83ae7e7bd5dc1a83669ba281',1,'detail::lexer']]],
   ['get_5fto_12',['get_to',['../classbasic__json.html#a8773ee34154b4f492549f5496c640ce5',1,'basic_json']]],
   ['get_5ftoken_5fstring_13',['get_token_string',['../classdetail_1_1lexer.html#a41481d87dc1bcaaf532f529fbc0e690b',1,'detail::lexer']]],
-  ['grisu2_14',['grisu2',['../namespacedetail_1_1dtoa__impl.html#ad549352ed1a9676a092d143a2daa3dee',1,'detail::dtoa_impl::grisu2(char *buf, int &amp;len, int &amp;decimal_exponent, diyfp m_minus, diyfp v, diyfp m_plus)'],['../namespacedetail_1_1dtoa__impl.html#abdf6bc05c54068a5930f66c2e803e8b8',1,'detail::dtoa_impl::grisu2(char *buf, int &amp;len, int &amp;decimal_exponent, FloatType value)']]],
-  ['grisu2_5fdigit_5fgen_15',['grisu2_digit_gen',['../namespacedetail_1_1dtoa__impl.html#ae877aa13ab872c99a1c614e5e1524807',1,'detail::dtoa_impl']]]
+  ['getentities_14',['getEntities',['../classEntityManager.html#a6106ec86c3c703f8885e53d0cde23688',1,'EntityManager']]],
+  ['getentitiesbytype_15',['getEntitiesByType',['../classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129',1,'EntityManager']]],
+  ['getentity_16',['getEntity',['../classEntityManager.html#ac4bdee989902b17996ab53b9db680805',1,'EntityManager']]],
+  ['getentityoftype_17',['getEntityOfType',['../classEntityManager.html#ab30f05366d105789d1a516d26e9cdb2d',1,'EntityManager']]],
+  ['getid_18',['getId',['../structEntity.html#a6cb5ba93ecc7c9cb85c71af69b5aeff8',1,'Entity']]],
+  ['getparameter_19',['getParameter',['../structSoundEvent.html#ae2481d8693af03f32dd42142a0d2d233',1,'SoundEvent']]],
+  ['getsoundevent_20',['getSoundEvent',['../structsoundComponent.html#ae2cda7d63780ef6df8abf9eb29b8e6b8',1,'soundComponent']]],
+  ['gettileposition_21',['getTilePosition',['../classEntityManager.html#add5a66b2d559bfdac511058f6f4a7d10',1,'EntityManager']]],
+  ['grisu2_22',['grisu2',['../namespacedetail_1_1dtoa__impl.html#ad549352ed1a9676a092d143a2daa3dee',1,'detail::dtoa_impl::grisu2(char *buf, int &amp;len, int &amp;decimal_exponent, diyfp m_minus, diyfp v, diyfp m_plus)'],['../namespacedetail_1_1dtoa__impl.html#abdf6bc05c54068a5930f66c2e803e8b8',1,'detail::dtoa_impl::grisu2(char *buf, int &amp;len, int &amp;decimal_exponent, FloatType value)']]],
+  ['grisu2_5fdigit_5fgen_23',['grisu2_digit_gen',['../namespacedetail_1_1dtoa__impl.html#ae877aa13ab872c99a1c614e5e1524807',1,'detail::dtoa_impl']]]
 ];

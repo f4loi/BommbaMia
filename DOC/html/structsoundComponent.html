@@ -109,22 +109,100 @@ $(function(){initNavTree('structsoundComponent.html',''); initResizable(true); }
   <div class="headertitle"><div class="title">Referencia de la estructura soundComponent</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Componente de sonido.  
+ <a href="#details">Más...</a></p>
+
+<p><code>#include &lt;<a class="el" href="SoundComponent_8h_source.html">SoundComponent.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
-<tr class="memitem:ad952a68c84bea764b49213935d8f3c04" id="r_ad952a68c84bea764b49213935d8f3c04"><td class="memItemLeft" align="right" valign="top"><a id="ad952a68c84bea764b49213935d8f3c04" name="ad952a68c84bea764b49213935d8f3c04"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>addSoundEvent</b> (const <a class="el" href="structSoundEvent.html">SoundEvent</a> &amp;event)</td></tr>
+<tr class="memitem:ad952a68c84bea764b49213935d8f3c04" id="r_ad952a68c84bea764b49213935d8f3c04"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad952a68c84bea764b49213935d8f3c04">addSoundEvent</a> (const <a class="el" href="structSoundEvent.html">SoundEvent</a> &amp;event)</td></tr>
+<tr class="memdesc:ad952a68c84bea764b49213935d8f3c04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Agrega un nuevo evento de sonido.  <br /></td></tr>
 <tr class="separator:ad952a68c84bea764b49213935d8f3c04"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae2cda7d63780ef6df8abf9eb29b8e6b8" id="r_ae2cda7d63780ef6df8abf9eb29b8e6b8"><td class="memItemLeft" align="right" valign="top"><a id="ae2cda7d63780ef6df8abf9eb29b8e6b8" name="ae2cda7d63780ef6df8abf9eb29b8e6b8"></a>
-<a class="el" href="structSoundEvent.html">SoundEvent</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>getSoundEvent</b> (const std::string &amp;eventPath)</td></tr>
+<tr class="memitem:ae2cda7d63780ef6df8abf9eb29b8e6b8" id="r_ae2cda7d63780ef6df8abf9eb29b8e6b8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structSoundEvent.html">SoundEvent</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2cda7d63780ef6df8abf9eb29b8e6b8">getSoundEvent</a> (const std::string &amp;eventPath)</td></tr>
+<tr class="memdesc:ae2cda7d63780ef6df8abf9eb29b8e6b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Busca un evento de sonido por su ruta.  <br /></td></tr>
 <tr class="separator:ae2cda7d63780ef6df8abf9eb29b8e6b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Atributos públicos</h2></td></tr>
 <tr class="memitem:ab6545352afe92e33d5bdc0a7443c10c8" id="r_ab6545352afe92e33d5bdc0a7443c10c8"><td class="memItemLeft" align="right" valign="top"><a id="ab6545352afe92e33d5bdc0a7443c10c8" name="ab6545352afe92e33d5bdc0a7443c10c8"></a>
 std::vector&lt; <a class="el" href="structSoundEvent.html">SoundEvent</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>events</b></td></tr>
+<tr class="memdesc:ab6545352afe92e33d5bdc0a7443c10c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contenedor de eventos de sonido asociados a la entidad. <br /></td></tr>
 <tr class="separator:ab6545352afe92e33d5bdc0a7443c10c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Componente de sonido. </p>
+<p>Este componente permite asociar múltiples eventos de sonido a una entidad. Cada evento se almacena en un contenedor, lo que permite gestionar de forma independiente la reproducción, pausa y actualización de cada sonido. </p>
+</div><h2 class="groupheader">Documentación de funciones miembro</h2>
+<a id="ad952a68c84bea764b49213935d8f3c04" name="ad952a68c84bea764b49213935d8f3c04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad952a68c84bea764b49213935d8f3c04">&#9670;&#160;</a></span>addSoundEvent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void soundComponent::addSoundEvent </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structSoundEvent.html">SoundEvent</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>event</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Agrega un nuevo evento de sonido. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">event</td><td>Evento de sonido a agregar. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae2cda7d63780ef6df8abf9eb29b8e6b8" name="ae2cda7d63780ef6df8abf9eb29b8e6b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2cda7d63780ef6df8abf9eb29b8e6b8">&#9670;&#160;</a></span>getSoundEvent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structSoundEvent.html">SoundEvent</a> * soundComponent::getSoundEvent </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>eventPath</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Busca un evento de sonido por su ruta. </p>
+<p>Itera sobre la lista de eventos y devuelve un puntero al primer evento que coincida con la ruta especificada.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">eventPath</td><td>Ruta del evento a buscar. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Puntero al evento si se encuentra; de lo contrario, nullptr. </dd></dl>
+
+</div>
+</div>
 <hr/>La documentación de esta estructura está generada del siguiente archivo:<ul>
 <li>src/CMP/<a class="el" href="SoundComponent_8h_source.html">SoundComponent.h</a></li>
 </ul>
