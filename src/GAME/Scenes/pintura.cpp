@@ -116,22 +116,22 @@ void Pintura::iniciarEntidades()
 
     em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3);
 
-    Entity &musicaPartida = em.createEntity(EntityType::SOUND);
-    fisicaComponent fisicaMusica{};
-    MiColor colorPersonalizado3(0, 0, 0, 0);
-    renderComponent renderMusica{0, colorPersonalizado3};
-    soundComponent soundMusica{
-        "event:/Musica/TemaPropio", // Ruta del evento
-        false,                      // Reproducir inmediatamente
-        false,                      // En bucle
-        false,                      // Está reproduciendo
-        1.0f                        // Volumen predeterminado
-    };
-    powerUpComponent powerBloqueMusica{};
-    bombaComponent bombaMusica{};
-    iaComponent musicatieneBT{false};
+    // Entity &musicaPartida = em.createEntity(EntityType::SOUND);
+    // fisicaComponent fisicaMusica{};
+    // MiColor colorPersonalizado3(0, 0, 0, 0);
+    // renderComponent renderMusica{0, colorPersonalizado3};
+    // soundComponent soundMusica{
+    //     "event:/Musica/TemaPropio", // Ruta del evento
+    //     false,                      // Reproducir inmediatamente
+    //     false,                      // En bucle
+    //     false,                      // Está reproduciendo
+    //     1.0f                        // Volumen predeterminado
+    // };
+    // powerUpComponent powerBloqueMusica{};
+    // bombaComponent bombaMusica{};
+    // iaComponent musicatieneBT{false};
 
-    em.createEntityComponents(musicaPartida, fisicaMusica, renderMusica, powerBloqueMusica, soundMusica, bombaMusica, musicatieneBT);
+    // em.createEntityComponents(musicaPartida, fisicaMusica, renderMusica, powerBloqueMusica, soundMusica, bombaMusica, musicatieneBT);
 }
 
 void Pintura::iniciarMap()

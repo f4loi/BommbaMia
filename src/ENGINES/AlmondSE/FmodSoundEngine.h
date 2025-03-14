@@ -43,7 +43,7 @@ private:
     FMOD_SYSTEM *coreSystem;
 
     std::unordered_map<std::string, FMOD_STUDIO_BANK *> banks;
-    std::unordered_map<uint32_t, FMOD_STUDIO_EVENTINSTANCE *> eventInstances;
+    std::unordered_map<uint16_t, std::vector<FMOD_STUDIO_EVENTINSTANCE*>> eventInstances;
     // Registro de EventDescriptions para caching
     std::unordered_map<std::string, FMOD_STUDIO_EVENTDESCRIPTION*> eventDescriptionsCache;
 

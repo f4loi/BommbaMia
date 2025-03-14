@@ -1,33 +1,42 @@
 #pragma once
 
-#include <string>
 #include <unordered_map>
 
-
-/*------------------ COMPONENTES DE SONIDO ------------------
- * Este componente se utiliza para reproducir sonidos en el juego.
- * Define la ruta del evento de FMOD, el volumen, los parámetros personalizados
- * y si el sonido debe reproducirse una vez o en bucle.
- */
-
-struct soundComponent
-{
+struct SoundEvent {
     std::string eventPath;                             // Ruta del evento de FMOD (por ejemplo: "event:/Explosion")
-    bool playOnce{false};                              // Indica si el sonido debe reproducirse una vez
-    bool looping{false};                               // Indica si el sonido debe repetirse en bucle
-    bool isPlaying{false};                             // Estado del sonido (si está activo o no)
+    bool playOnce{false};                              // Indica si se debe reproducir una sola vez
+    bool looping{false};                               // Indica si el sonido se repite en bucle
+    bool isPlaying{false};                             // Estado de reproducción del sonido
     float volume{1.0f};                                // Volumen del sonido (0.0f a 1.0f)
-    std::unordered_map<std::string, float> parameters; // Parámetros del evento (ej.: posición, intensidad, etc.)
+    std::unordered_map<std::string, float> parameters; // Parámetros personalizados (ej.: posición, intensidad, etc.)
 
-    void setParameter(const std::string &name, float value)
-    {
+    void setParameter(const std::string &name, float value) {
         parameters[name] = value;
-        
     }
 
-    float getParameter(const std::string &name) const
-    {
+    float getParameter(const std::string &name) const {
         auto it = parameters.find(name);
         return (it != parameters.end()) ? it->second : 0.0f;
     }
 };
+
+struct soundComponent {
+    // Contenedor de eventos de sonido asociados a la entidad
+    std::vector<SoundEvent> events;
+
+    // Agregar un nuevo evento de sonido
+    void addSoundEvent(const SoundEvent &event) {
+        events.push_back(event);
+    }
+
+    // Puedes implementar métodos para remover o buscar un evento por su eventPath o un ID personalizado
+    // Por ejemplo, para buscar el primer evento con cierta ruta:
+    SoundEvent* getSoundEvent(const std::string &eventPath) {
+        for (auto &event : events) {
+            if (event.eventPath == eventPath)
+                return &event;
+        }
+        return nullptr;
+    }
+};
+

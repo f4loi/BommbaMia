@@ -3,7 +3,6 @@
 #include "../../ENGINES/GraphicEngine/GUISprite.h"
 #include "../../ENGINES/AlmondSE/FmodSoundEngine.h"
 
-
 Intro::Intro()
     : alpha(0.0f), fadingIn(true), logoVisible(true), guiManager(), em()
 {
@@ -15,31 +14,39 @@ Intro::Intro()
 
 Intro::~Intro()
 {
+    soundSystem->unloadBanksForScene("global", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    soundSystem->unloadBanksForScene("EscenaGameplay", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
 }
 
 void Intro::iniciarIntro()
 {
     soundSystem->init("/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
-    soundSystem->loadAllBanks("/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    soundSystem->loadBanksForScene("global", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    soundSystem->loadBanksForScene("EscenaGameplay", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
 
     Entity &musicaPartida = em.createEntity(EntityType::SOUND);
     fisicaComponent fisicaMusica{};
     MiColor colorPersonalizado3(0, 0, 0, 0);
     renderComponent renderMusica{0, colorPersonalizado3};
-    soundComponent soundMusica{
-        "event:/Musica/TemaPropio", // Ruta del evento
-        false,                      // Reproducir inmediatamente
-        false,                      // En bucle
-        false,                      // Está reproduciendo
-        1.0f                        // Volumen predeterminado
-    };
+
+    // Nuevo soundComponent que admite múltiples eventos de sonido
+    soundComponent soundMusica;
+    SoundEvent se;
+    se.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
+    se.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
+    se.looping = false;                           // No en bucle
+    se.isPlaying = false;                         // No está reproduciéndose inicialmente
+    se.volume = 1.0f;                             // Volumen predeterminado
+
+    // Agrega el evento al componente
+    soundMusica.addSoundEvent(se);
+
     powerUpComponent powerBloqueMusica{};
     bombaComponent bombaMusica{};
     iaComponent musicatieneBT{false};
 
     em.createEntityComponents(musicaPartida, fisicaMusica, renderMusica, powerBloqueMusica, soundMusica, bombaMusica, musicatieneBT);
 }
-
 
 void Intro::bucleIntroUpdate()
 {
@@ -54,10 +61,10 @@ void Intro::bucleIntroUpdate()
             {
                 fadingIn = false;
             }
-            soundSystem->playSound(em.getEntityOfType(EntityType::SOUND));
         }
         else
         {
+
             alpha -= 0.01f; // Decrementar opacidad
             if (alpha <= 0.0f)
             {
@@ -93,11 +100,15 @@ void Intro::bucleIntroUpdate()
         // Esperar a que el usuario presione Enter para continuar
         if (IsKeyPressed(KEY_ENTER))
         {
+
+            soundSystem->playSound(em.getEntityOfType(EntityType::SOUND));
+
             motorRaylib.LiberarTexturas();
             this->getESM()->SetAnterior(2);
             this->getESM()->cambiarEstado("Menu");
         }
     }
+    soundSystem->update(GetFrameTime());
 }
 
 void Intro::bucleIntroRender()
@@ -124,7 +135,6 @@ void Intro::bucleIntroRender()
 
     motorRaylib.acabarEscena();
 }
-
 bool Intro::isFinished()
 {
     return alpha <= 0.0f && !fadingIn;

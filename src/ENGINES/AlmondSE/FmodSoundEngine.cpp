@@ -85,61 +85,113 @@ FMOD_STUDIO_EVENTDESCRIPTION* FmodSoundEngine::getEventDescription(const std::st
 }
 
 void FmodSoundEngine::playSound(EntityManager &em, Entity &entity) {
+    // Obtenemos el componente de sonido, que ahora contiene un vector de SoundEvent
     auto &soundComp = em.sounds.get(entity.sound_key);
 
-    // Si ya existe una instancia para esta entidad, la reutilizamos (reiniciando el sonido)
+    // Verificamos si ya existen instancias para esta entidad
     auto it = eventInstances.find(entity.id);
     if (it != eventInstances.end()) {
-        FMOD_Studio_EventInstance_Stop(it->second, FMOD_STUDIO_STOP_IMMEDIATE);
-        FMOD_Studio_EventInstance_Start(it->second);
-        soundComp.isPlaying = true;
+        // Si ya existen, iteramos sobre cada evento y reiniciamos su instancia
+        for (size_t i = 0; i < soundComp.events.size(); i++) {
+            // Si existe una instancia para este índice, la reiniciamos
+            if (i < it->second.size() && it->second[i]) {
+                FMOD_Studio_EventInstance_Stop(it->second[i], FMOD_STUDIO_STOP_IMMEDIATE);
+                FMOD_Studio_EventInstance_Start(it->second[i]);
+                soundComp.events[i].isPlaying = true;
+            } else {
+                // Si no existe, creamos una nueva instancia para este evento
+                SoundEvent &se = soundComp.events[i];
+                FMOD_STUDIO_EVENTDESCRIPTION *eventDesc = getEventDescription(se.eventPath);
+                if (!eventDesc) {
+                    std::cerr << "Error obteniendo evento: " << se.eventPath << "\n";
+                    continue;
+                }
+                FMOD_STUDIO_EVENTINSTANCE *eventInstance = nullptr;
+                FMOD_RESULT result = FMOD_Studio_EventDescription_CreateInstance(eventDesc, &eventInstance);
+                ERR_CHECK(result);
+                if (result != FMOD_OK || !eventInstance) {
+                    std::cerr << "Error creando instancia de evento: " << se.eventPath << "\n";
+                    continue;
+                }
+                FMOD_Studio_EventInstance_Start(eventInstance);
+                it->second.push_back(eventInstance);
+                se.isPlaying = true;
+            }
+        }
         return;
     }
-
-    // Obtener la descripción del evento usando el cache
-    FMOD_STUDIO_EVENTDESCRIPTION *eventDescription = getEventDescription(soundComp.eventPath);
-    if (!eventDescription) {
-        std::cerr << "Error obteniendo evento: " << soundComp.eventPath << "\n";
-        return;
+    // Si no hay instancias para la entidad, creamos una nueva entrada con un vector de instancias
+    std::vector<FMOD_STUDIO_EVENTINSTANCE*> instances;
+    for (auto &se : soundComp.events) {
+        FMOD_STUDIO_EVENTDESCRIPTION *eventDesc = getEventDescription(se.eventPath);
+        if (!eventDesc) {
+            std::cerr << "Error obteniendo evento: " << se.eventPath << "\n";
+            instances.push_back(nullptr);
+            continue;
+        }
+        FMOD_STUDIO_EVENTINSTANCE *eventInstance = nullptr;
+        FMOD_RESULT result = FMOD_Studio_EventDescription_CreateInstance(eventDesc, &eventInstance);
+        ERR_CHECK(result);
+        if (result != FMOD_OK || !eventInstance) {
+            std::cerr << "Error creando instancia de evento: " << se.eventPath << "\n";
+            instances.push_back(nullptr);
+            continue;
+        }
+        FMOD_Studio_EventInstance_Start(eventInstance);
+        instances.push_back(eventInstance);
+        se.isPlaying = true;
     }
-
-    // Crear una nueva instancia del evento
-    FMOD_STUDIO_EVENTINSTANCE *eventInstance = nullptr;
-    FMOD_RESULT result = FMOD_Studio_EventDescription_CreateInstance(eventDescription, &eventInstance);
-    ERR_CHECK(result);
-    if (result != FMOD_OK || !eventInstance) {
-        std::cerr << "Error creando instancia de evento: " << soundComp.eventPath << "\n";
-        return;
-    }
-
-    FMOD_Studio_EventInstance_Start(eventInstance);
-    eventInstances[entity.id] = eventInstance;
-    soundComp.isPlaying = true;
+    eventInstances[entity.id] = instances;
 }
 
 void FmodSoundEngine::stopSound(EntityManager &em, Entity &entity) {
     auto it = eventInstances.find(entity.id);
     if (it != eventInstances.end()) {
-        FMOD_Studio_EventInstance_Stop(it->second, FMOD_STUDIO_STOP_IMMEDIATE);
-        FMOD_Studio_EventInstance_Release(it->second);
+        for (auto instance : it->second) {
+            if (instance) {
+                FMOD_Studio_EventInstance_Stop(instance, FMOD_STUDIO_STOP_IMMEDIATE);
+                FMOD_Studio_EventInstance_Release(instance);
+            }
+        }
         eventInstances.erase(it);
     }
+    // Marcar todos los eventos como no reproducidos
+    auto &soundComp = em.sounds.get(entity.sound_key);
+    for (auto &se : soundComp.events) {
+        se.isPlaying = false;
+    }
 }
+
 
 void FmodSoundEngine::pauseSound(EntityManager &em, Entity &entity, bool pause) {
     auto it = eventInstances.find(entity.id);
     if (it != eventInstances.end()) {
-        FMOD_Studio_EventInstance_SetPaused(it->second, pause);
+        for (auto instance : it->second) {
+            if (instance) {
+                FMOD_Studio_EventInstance_SetPaused(instance, pause);
+            }
+        }
     }
 }
+
 
 void FmodSoundEngine::updateSoundParameters(EntityManager &em, Entity &entity) {
     auto &soundComp = em.sounds.get(entity.sound_key);
     auto it = eventInstances.find(entity.id);
     if (it != eventInstances.end()) {
-        for (const auto &param : soundComp.parameters) {
-            FMOD_RESULT result = FMOD_Studio_EventInstance_SetParameterByName(it->second, param.first.c_str(), param.second, false);
-            ERR_CHECK(result);
+        // Asumimos que el orden del vector en soundEvents es el mismo que el de eventInstances
+        for (size_t i = 0; i < soundComp.events.size(); i++) {
+            if (i < it->second.size() && it->second[i]) {
+                for (const auto &param : soundComp.events[i].parameters) {
+                    FMOD_RESULT result = FMOD_Studio_EventInstance_SetParameterByName(
+                        it->second[i],
+                        param.first.c_str(),
+                        param.second,
+                        false
+                    );
+                    ERR_CHECK(result);
+                }
+            }
         }
     }
 }
@@ -192,17 +244,35 @@ void FmodSoundEngine::loadBanksForScene(const std::string &sceneName, const std:
     }
     nlohmann::json config;
     file >> config;
-    if (config.contains(sceneName)) {
-        auto banksList = config[sceneName]["banks"];
-        for (const auto &bank : banksList) {
-            std::string bankPath = bank.get<std::string>();
-            loadBank(bankPath);
-            std::cout << "Cargado banco: " << bankPath << " para la escena " << sceneName << std::endl;
+
+    // Si es "global", los bancos se encuentran en la clave "global"
+    if (sceneName == "global") {
+        if (config.contains("global") && config["global"].contains("banks")) {
+            auto banksList = config["global"]["banks"];
+            for (const auto &bank : banksList) {
+                std::string bankPath = bank.get<std::string>();
+                loadBank(bankPath);
+                std::cout << "Cargado banco: " << bankPath << " para la escena global" << std::endl;
+            }
+        } else {
+            std::cerr << "No se definieron bancos globales en el JSON." << std::endl;
         }
-    } else {
-        std::cerr << "No se definieron bancos para la escena: " << sceneName << std::endl;
+    }
+    else {
+        // Buscar en la sección "scenes"
+        if (config.contains("scenes") && config["scenes"].contains(sceneName)) {
+            auto banksList = config["scenes"][sceneName]["banks"];
+            for (const auto &bank : banksList) {
+                std::string bankPath = bank.get<std::string>();
+                loadBank(bankPath);
+                std::cout << "Cargado banco: " << bankPath << " para la escena " << sceneName << std::endl;
+            }
+        } else {
+            std::cerr << "No se definieron bancos para la escena: " << sceneName << std::endl;
+        }
     }
 }
+
 
 void FmodSoundEngine::unloadBanksForScene(const std::string &sceneName, const std::string &jsonPath) {
     std::ifstream file(jsonPath);
@@ -212,15 +282,32 @@ void FmodSoundEngine::unloadBanksForScene(const std::string &sceneName, const st
     }
     nlohmann::json config;
     file >> config;
-    if (config.contains(sceneName)) {
-        auto banksList = config[sceneName]["banks"];
-        for (const auto &bank : banksList) {
-            std::string bankPath = bank.get<std::string>();
-            unloadBank(bankPath);
-            std::cout << "Descargado banco: " << bankPath << " para la escena " << sceneName << std::endl;
+    
+    if (sceneName == "global") {
+        if (config.contains("global") && config["global"].contains("banks")) {
+            auto banksList = config["global"]["banks"];
+            for (const auto &bank : banksList) {
+                std::string bankPath = bank.get<std::string>();
+                unloadBank(bankPath);
+                std::cout << "Descargado banco: " << bankPath << " para la escena global" << std::endl;
+            }
+        } else {
+            std::cerr << "No se definieron bancos globales en el JSON." << std::endl;
+        }
+    } else {
+        if (config.contains("scenes") && config["scenes"].contains(sceneName)) {
+            auto banksList = config["scenes"][sceneName]["banks"];
+            for (const auto &bank : banksList) {
+                std::string bankPath = bank.get<std::string>();
+                unloadBank(bankPath);
+                std::cout << "Descargado banco: " << bankPath << " para la escena " << sceneName << std::endl;
+            }
+        } else {
+            std::cerr << "No se definieron bancos para la escena: " << sceneName << std::endl;
         }
     }
 }
+
 
 
 void FmodSoundEngine::loadAllBanks(const std::string &jsonPath) {

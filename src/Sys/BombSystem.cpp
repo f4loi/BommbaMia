@@ -25,22 +25,22 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em, MapSystem 
         float bombaX = gridX * tileSize;
         float bombaZ = gridZ * tileSize;
 
-        Entity &bomba = em.createEntity(EntityType::BOMBA);
-        fisicaComponent fisicaBomba{bombaX, TileY, bombaZ};
-        MiColor colorPersonalizado(230, 41, 55, 255);
-        renderComponent renderBomba{sizeBomba, colorPersonalizado};
-        powerUpComponent powerBloque{};
-        soundComponent soundBomba{
-            "event:/Efectos/Explosion", // Ruta del evento
-            false,                       // No reproducir inmediatamente
-            false,                       // No en bucle
-            false,                       // No está reproduciendo todavía
-            1.0f                         // Volumen predeterminado
-        };
-        bombaComponent bombaCMP{false, explosionDuration, bombComp.expRange, fisica.maxBombs, bombComp.bombsPlaced, jugador.id, lifetime, false};
-        iaComponent bombatieneBT{false};
+        // Entity &bomba = em.createEntity(EntityType::BOMBA);
+        // fisicaComponent fisicaBomba{bombaX, TileY, bombaZ};
+        // MiColor colorPersonalizado(230, 41, 55, 255);
+        // renderComponent renderBomba{sizeBomba, colorPersonalizado};
+        // powerUpComponent powerBloque{};
+        // soundComponent soundBomba{
+        //     "event:/Efectos/Explosion", // Ruta del evento
+        //     false,                       // No reproducir inmediatamente
+        //     false,                       // No en bucle
+        //     false,                       // No está reproduciendo todavía
+        //     1.0f                         // Volumen predeterminado
+        // };
+        // bombaComponent bombaCMP{false, explosionDuration, bombComp.expRange, fisica.maxBombs, bombComp.bombsPlaced, jugador.id, lifetime, false};
+        // iaComponent bombatieneBT{false};
 
-        em.createEntityComponents(bomba, fisicaBomba, renderBomba, powerBloque, soundBomba, bombaCMP, bombatieneBT);
+        // em.createEntityComponents(bomba, fisicaBomba, renderBomba, powerBloque, soundBomba, bombaCMP, bombatieneBT);
 
         bombComp.bombsPlaced++;
         // Actualizar el mapa con las coordenadas de la celda donde se coloca la bomba
