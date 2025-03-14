@@ -1,0 +1,34 @@
+\doxysection{Powerup\+Component.\+h}
+\hypertarget{PowerupComponent_8h_source}{}\label{PowerupComponent_8h_source}\index{src/CMP/PowerupComponent.h@{src/CMP/PowerupComponent.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{comment}{/*\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ COMPONENTES\ DE\ POWER-\/UPS\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ Este\ componente\ representa\ un\ power-\/up,\ que\ son\ objetos\ que\ el\ jugador}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ puede\ recoger\ para\ obtener\ ventajas\ como\ aumentar\ el\ rango\ de\ explosión}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ o\ incrementar\ la\ velocidad.}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{enum\ class}\ PowerUpType}
+\DoxyCodeLine{00011\ \{}
+\DoxyCodeLine{00012\ \ \ \ \ BOMB\_UP\ =\ 10,\ \ \ \textcolor{comment}{//\ Incrementa\ el\ número\ máximo\ de\ bombas\ que\ se\ pueden\ colocar}}
+\DoxyCodeLine{00013\ \ \ \ \ BOMB\_DOWN,\ \ \ \ \ \ \textcolor{comment}{//\ Reduce\ el\ número\ máximo\ de\ bombas}}
+\DoxyCodeLine{00014\ \ \ \ \ EXP\_RANGE\_UP,\ \ \ \textcolor{comment}{//\ Incrementa\ el\ rango\ de\ explosión}}
+\DoxyCodeLine{00015\ \ \ \ \ EXP\_RANGE\_DOWN,\ \textcolor{comment}{//\ Reduce\ el\ rango\ de\ explosión}}
+\DoxyCodeLine{00016\ \ \ \ \ EXP\_RANGE\_MAX,\ \ \textcolor{comment}{//\ Establece\ el\ rango\ de\ explosión\ al\ máximo\ permitido}}
+\DoxyCodeLine{00017\ \ \ \ \ SPEED\_UP,\ \ \ \ \ \ \ \textcolor{comment}{//\ Incrementa\ la\ velocidad\ máxima}}
+\DoxyCodeLine{00018\ \ \ \ \ SPEED\_DOWN,\ \ \ \ \ \textcolor{comment}{//\ Reduce\ la\ velocidad\ máxima}}
+\DoxyCodeLine{00019\ \ \ \ \ PUSH\_BOMB\ \ \ \ \ \ \ \textcolor{comment}{//\ Permite\ empujar\ bombas}}
+\DoxyCodeLine{00020\ \};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ Este\ componente\ define\ un\ power-\/up\ activo\ en\ el\ juego}}
+\DoxyCodeLine{00023\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structpowerUpComponent}{powerUpComponent}}}
+\DoxyCodeLine{00024\ \{}
+\DoxyCodeLine{00025\ \ \ \ \ PowerUpType\ type;\ \textcolor{comment}{//\ Tipo\ de\ power-\/up}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ std::vector<PowerUpType>\ collectedPowerUps;}
+\DoxyCodeLine{00028\ \};}
+
+\end{DoxyCode}

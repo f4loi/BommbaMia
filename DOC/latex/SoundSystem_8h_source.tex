@@ -1,0 +1,44 @@
+\doxysection{Sound\+System.\+h}
+\hypertarget{SoundSystem_8h_source}{}\label{SoundSystem_8h_source}\index{src/Sys/SoundSystem.h@{src/Sys/SoundSystem.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}../../AlmondGE/EntityManager.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}../ENGINES/AlmondSE/AlmondSE.h"{}}\ \textcolor{comment}{//\ Ajusta\ la\ ruta\ si\ es\ necesario}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}../../utils/miVector3.h"{}}\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Asegúrate\ de\ que\ este\ archivo\ define\ Vector3}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{class\ }SoundSystem\ \{}
+\DoxyCodeLine{00009\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00010\ \ \ \ \ \textcolor{comment}{//\ Constructor:\ recibe\ un\ unique\_ptr\ a\ AlmondSE\ (por\ ejemplo,\ FmodSoundEngine)\ y\ un\ puntero\ al\ EntityManager.}}
+\DoxyCodeLine{00011\ \ \ \ \ SoundSystem(std::unique\_ptr<AlmondSE>\ engine,\ \mbox{\hyperlink{classEntityManager}{EntityManager}}*\ entityManager);}
+\DoxyCodeLine{00012\ \ \ \ \ \string~SoundSystem();}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keywordtype}{void}\ init(\textcolor{keyword}{const}\ std::string\ \&configFilePath);}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{comment}{//\ Actualiza\ el\ sistema\ de\ sonido\ cada\ frame.}}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordtype}{void}\ update(\textcolor{keywordtype}{float}\ deltaTime);}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{comment}{//\ Reproduce\ el\ sonido\ asociado\ a\ una\ entidad.}}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{void}\ playSound(\mbox{\hyperlink{structEntity}{Entity}}\ \&entity);}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{comment}{//\ Detiene\ el\ sonido\ asociado\ a\ una\ entidad.}}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{void}\ stopSound(\mbox{\hyperlink{structEntity}{Entity}}\ \&entity);}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{comment}{//\ Pausa\ o\ reanuda\ el\ sonido\ asociado\ a\ una\ entidad.}}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{void}\ pauseSound(\mbox{\hyperlink{structEntity}{Entity}}\ \&entity,\ \textcolor{keywordtype}{bool}\ pause);}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{comment}{//\ Actualiza\ la\ posición\ y\ orientación\ del\ listener.}}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{void}\ updateListener(\textcolor{keyword}{const}\ Vector3\ \&position,\ \textcolor{keyword}{const}\ Vector3\ \&forward,\ \textcolor{keyword}{const}\ Vector3\ \&up);}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{void}\ loadBank(\textcolor{keyword}{const}\ std::string\ \&bankPath);}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{void}\ unloadBank(\textcolor{keyword}{const}\ std::string\ \&bankPath);}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{void}\ loadBanksForScene(\textcolor{keyword}{const}\ std::string\ \&sceneName,\ \textcolor{keyword}{const}\ std::string\ \&jsonPath);}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{void}\ unloadBanksForScene(\textcolor{keyword}{const}\ std::string\ \&sceneName,\ \textcolor{keyword}{const}\ std::string\ \&jsonPath);}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{void}\ loadAllBanks(\textcolor{keyword}{const}\ std::string\ \&jsonPath);}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00036\ \ \ \ \ std::unique\_ptr<AlmondSE>\ engine;}
+\DoxyCodeLine{00037\ \ \ \ \ \mbox{\hyperlink{classEntityManager}{EntityManager}}*\ entityManager;}
+\DoxyCodeLine{00038\ \};}
+
+\end{DoxyCode}

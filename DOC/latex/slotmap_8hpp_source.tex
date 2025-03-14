@@ -1,0 +1,244 @@
+\doxysection{slotmap.\+hpp}
+\hypertarget{slotmap_8hpp_source}{}\label{slotmap_8hpp_source}\index{src/utils/slotmap.hpp@{src/utils/slotmap.hpp}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <array>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <stdexcept>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <cassert>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ Slotmap}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ -\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *\ Estructura\ de\ datos\ genérica\ que\ permite\ almacenar\ elementos\ con\ acceso\ eficiente}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ utilizando\ claves\ únicas\ generadas\ dinámicamente.\ Implementa\ un\ sistema\ de\ manejo}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ de\ memoria\ que\ reutiliza\ los\ espacios\ liberados.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ INPUTS:}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *\ \ \ -\/\ DataType:\ Tipo\ de\ los\ datos\ a\ almacenar.}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ \ -\/\ Capacity:\ Capacidad\ máxima\ del\ Slotmap\ (número\ máximo\ de\ elementos).}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00018\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ DataType,\ std::\textcolor{keywordtype}{size\_t}\ Capacity>}
+\DoxyCodeLine{00019\ \textcolor{keyword}{struct\ }Slotmap}
+\DoxyCodeLine{00020\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{comment}{//\ Definiciones\ de\ tipos\ internos}}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keyword}{using\ }value\_type\ =\ DataType;\ \ \ \ \ \ \textcolor{comment}{//\ Tipo\ de\ los\ datos\ almacenados}}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{using\ }index\_type\ =\ std::uint32\_t;\ \textcolor{comment}{//\ Tipo\ para\ índices\ y\ referencias\ internas}}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keyword}{using\ }gen\_type\ =\ index\_type;\ \ \ \ \ \ \textcolor{comment}{//\ Tipo\ para\ la\ generación\ de\ las\ claves}}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keyword}{using\ }key\_type\ =\ \textcolor{keyword}{struct\ \ \ \ \ \ \ \ \ \ \ }\textcolor{comment}{//\ Clave\ única\ que\ combina\ un\ índice\ y\ una\ generación}}
+\DoxyCodeLine{00026\ \ \ \ \ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ index\_type\ id;\ \ \textcolor{comment}{//\ Índice\ del\ elemento}}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ index\_type\ gen;\ \textcolor{comment}{//\ Generación\ de\ la\ clave}}
+\DoxyCodeLine{00029\ \ \ \ \ \};}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keyword}{using\ }iterator\ =\ value\_type\ *;\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Iterador\ para\ datos\ modificables}}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keyword}{using\ }const\_iterator\ =\ value\_type\ \textcolor{keyword}{const}\ *;\ \textcolor{comment}{//\ Iterador\ para\ datos\ constantes}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00034\ \textcolor{comment}{\ \ \ \ \ *\ Constructor:\ Slotmap}}
+\DoxyCodeLine{00035\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00036\ \textcolor{comment}{\ \ \ \ \ *\ Inicializa\ la\ estructura,\ configurando\ sus\ datos\ internos\ y\ preparando\ la\ lista\ de\ espacios\ libres.}}
+\DoxyCodeLine{00037\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{explicit}\ Slotmap()\ :\ size\_(0),\ freelist\_(0),\ generation\_(0)}
+\DoxyCodeLine{00039\ \ \ \ \ \{}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ clear();\ \textcolor{comment}{//\ Inicializa\ las\ estructuras\ internas}}
+\DoxyCodeLine{00041\ \ \ \ \ \}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00044\ \textcolor{comment}{\ \ \ \ \ *\ Método:\ size}}
+\DoxyCodeLine{00045\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00046\ \textcolor{comment}{\ \ \ \ \ *\ Devuelve\ el\ número\ actual\ de\ elementos\ almacenados\ en\ el\ Slotmap.}}
+\DoxyCodeLine{00047\ \textcolor{comment}{\ \ \ \ \ *\ OUTPUT:\ std::size\_t\ -\/\ Número\ de\ elementos\ almacenados.}}
+\DoxyCodeLine{00048\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00049\ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{constexpr}\ std::size\_t\ size()\ \textcolor{keyword}{const}\ \textcolor{keyword}{noexcept}\ \{\ \textcolor{keywordflow}{return}\ size\_;\ \}}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00052\ \textcolor{comment}{\ \ \ \ \ *\ Método:\ capacity}}
+\DoxyCodeLine{00053\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00054\ \textcolor{comment}{\ \ \ \ \ *\ Devuelve\ la\ capacidad\ máxima\ del\ Slotmap.}}
+\DoxyCodeLine{00055\ \textcolor{comment}{\ \ \ \ \ *\ OUTPUT:\ std::size\_t\ -\/\ Número\ máximo\ de\ elementos\ que\ se\ pueden\ almacenar.}}
+\DoxyCodeLine{00056\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00057\ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{constexpr}\ std::size\_t\ capacity()\ \textcolor{keyword}{const}\ \textcolor{keyword}{noexcept}\ \{\ \textcolor{keywordflow}{return}\ Capacity;\ \}}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00060\ \textcolor{comment}{\ \ \ \ \ *\ Método:\ push\_back\ (rvalue)}}
+\DoxyCodeLine{00061\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00062\ \textcolor{comment}{\ \ \ \ \ *\ Agrega\ un\ nuevo\ elemento\ al\ Slotmap\ moviendo\ su\ valor.}}
+\DoxyCodeLine{00063\ \textcolor{comment}{\ \ \ \ \ *\ INPUT:\ value\_type\&\&\ -\/\ Referencia\ rvalue\ al\ nuevo\ valor.}}
+\DoxyCodeLine{00064\ \textcolor{comment}{\ \ \ \ \ *\ OUTPUT:\ key\_type\ -\/\ Clave\ única\ asociada\ al\ nuevo\ elemento.}}
+\DoxyCodeLine{00065\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00066\ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{constexpr}\ key\_type\ push\_back(value\_type\ \&\&newVal)}
+\DoxyCodeLine{00067\ \ \ \ \ \{}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ reserveid\ =\ allocate();\ \textcolor{comment}{//\ Reserva\ un\ nuevo\ espacio\ en\ el\ Slotmap}}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (reserveid\ ==\ -\/1)\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Si\ no\ hay\ espacio\ disponible,\ retorna\ una\ clave\ inválida}}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \{\};}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \&slot\ =\ indices\_[reserveid];}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ data\_[slot.id]\ =\ std::move(newVal);\ \textcolor{comment}{//\ Mueve\ el\ nuevo\ valor\ al\ espacio\ reservado}}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ erase\_[slot.id]\ =\ reserveid;}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ key\{slot\};}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ key.id\ =\ reserveid;}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ key;\ \textcolor{comment}{//\ Retorna\ la\ clave\ única\ asociada}}
+\DoxyCodeLine{00082\ \ \ \ \ \}}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00085\ \textcolor{comment}{\ \ \ \ \ *\ Método:\ push\_back\ (const\ reference)}}
+\DoxyCodeLine{00086\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00087\ \textcolor{comment}{\ \ \ \ \ *\ Agrega\ un\ nuevo\ elemento\ al\ Slotmap\ copiando\ su\ valor.}}
+\DoxyCodeLine{00088\ \textcolor{comment}{\ \ \ \ \ *\ INPUT:\ value\_type\ const\&\ -\/\ Referencia\ constante\ al\ nuevo\ valor.}}
+\DoxyCodeLine{00089\ \textcolor{comment}{\ \ \ \ \ *\ OUTPUT:\ key\_type\ -\/\ Clave\ única\ asociada\ al\ nuevo\ elemento.}}
+\DoxyCodeLine{00090\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00091\ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{constexpr}\ key\_type\ push\_back(value\_type\ \textcolor{keyword}{const}\ \&newVal)}
+\DoxyCodeLine{00092\ \ \ \ \ \{}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ push\_back(value\_type\{newVal\});\ \textcolor{comment}{//\ Crea\ una\ copia\ del\ valor\ y\ delega\ en\ el\ otro\ método}}
+\DoxyCodeLine{00094\ \ \ \ \ \}}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00097\ \textcolor{comment}{\ \ \ \ \ *\ Método:\ clear}}
+\DoxyCodeLine{00098\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00099\ \textcolor{comment}{\ \ \ \ \ *\ Vacía\ todos\ los\ elementos\ del\ Slotmap\ y\ reinicia\ las\ estructuras\ internas.}}
+\DoxyCodeLine{00100\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{void}\ clear()\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00102\ \ \ \ \ \{}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ freelist\_init();\ \textcolor{comment}{//\ Reconfigura\ la\ lista\ de\ espacios\ libres}}
+\DoxyCodeLine{00104\ \ \ \ \ \}}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00107\ \textcolor{comment}{\ \ \ \ \ *\ Método:\ erase}}
+\DoxyCodeLine{00108\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00109\ \textcolor{comment}{\ \ \ \ \ *\ Elimina\ un\ elemento\ del\ Slotmap\ utilizando\ su\ clave.}}
+\DoxyCodeLine{00110\ \textcolor{comment}{\ \ \ \ \ *\ INPUT:\ key\_type\ -\/\ Clave\ del\ elemento\ a\ eliminar.}}
+\DoxyCodeLine{00111\ \textcolor{comment}{\ \ \ \ \ *\ OUTPUT:\ bool\ -\/\ True\ si\ la\ eliminación\ fue\ exitosa,\ False\ en\ caso\ contrario.}}
+\DoxyCodeLine{00112\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ erase(key\_type\ key)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00114\ \ \ \ \ \{}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!is\_valid(key))\ \textcolor{comment}{//\ Verifica\ si\ la\ clave\ es\ válida}}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ free(key);\ \textcolor{comment}{//\ Libera\ el\ espacio\ asociado\ a\ la\ clave}}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00119\ \ \ \ \ \}}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00122\ \textcolor{comment}{\ \ \ \ \ *\ Método:\ is\_valid}}
+\DoxyCodeLine{00123\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00124\ \textcolor{comment}{\ \ \ \ \ *\ Verifica\ si\ una\ clave\ es\ válida\ dentro\ del\ Slotmap.}}
+\DoxyCodeLine{00125\ \textcolor{comment}{\ \ \ \ \ *\ INPUT:\ key\_type\ -\/\ Clave\ a\ verificar.}}
+\DoxyCodeLine{00126\ \textcolor{comment}{\ \ \ \ \ *\ OUTPUT:\ bool\ -\/\ True\ si\ la\ clave\ es\ válida,\ False\ en\ caso\ contrario.}}
+\DoxyCodeLine{00127\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00128\ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{bool}\ is\_valid(key\_type\ key)\ \textcolor{keyword}{const}\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00129\ \ \ \ \ \{}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ La\ clave\ es\ válida\ si\ el\ índice\ está\ dentro\ del\ rango\ y\ la\ generación\ coincide}}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ key.id\ <\ Capacity\ \&\&\ indices\_[key.id].gen\ ==\ key.gen;}
+\DoxyCodeLine{00132\ \ \ \ \ \}}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00135\ \textcolor{comment}{\ \ \ \ \ *\ Métodos:\ begin\ /\ end}}
+\DoxyCodeLine{00136\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00137\ \textcolor{comment}{\ \ \ \ \ *\ Devuelven\ iteradores\ para\ recorrer\ los\ datos\ del\ Slotmap.}}
+\DoxyCodeLine{00138\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00139\ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{constexpr}\ iterator\ begin()\ \textcolor{keyword}{noexcept}\ \{\ \textcolor{keywordflow}{return}\ data\_.begin();\ \}}
+\DoxyCodeLine{00140\ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{constexpr}\ iterator\ end()\ \textcolor{keyword}{noexcept}\ \{\ \textcolor{keywordflow}{return}\ data\_.begin()\ +\ size\_;\ \}}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00143\ \textcolor{comment}{\ \ \ \ \ *\ Métodos:\ cbegin\ /\ cend}}
+\DoxyCodeLine{00144\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00145\ \textcolor{comment}{\ \ \ \ \ *\ Devuelven\ iteradores\ constantes\ para\ recorrer\ los\ datos\ del\ Slotmap.}}
+\DoxyCodeLine{00146\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00147\ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{constexpr}\ iterator\ cbegin()\ \textcolor{keyword}{const}\ \textcolor{keyword}{noexcept}\ \{\ \textcolor{keywordflow}{return}\ data\_.cbegin();\ \}}
+\DoxyCodeLine{00148\ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{constexpr}\ iterator\ cend()\ \textcolor{keyword}{const}\ \textcolor{keyword}{noexcept}\ \{\ \textcolor{keywordflow}{return}\ data\_.cbegin()\ +\ size\_;\ \}}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00151\ \textcolor{comment}{\ \ \ \ \ *\ Método:\ get}}
+\DoxyCodeLine{00152\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00153\ \textcolor{comment}{\ \ \ \ \ *\ Devuelve\ una\ referencia\ al\ elemento\ asociado\ a\ una\ clave\ específica.}}
+\DoxyCodeLine{00154\ \textcolor{comment}{\ \ \ \ \ *\ INPUT:\ key\_type\ -\/\ Clave\ del\ elemento.}}
+\DoxyCodeLine{00155\ \textcolor{comment}{\ \ \ \ \ *\ OUTPUT:\ value\_type\&\ -\/\ Referencia\ al\ elemento\ asociado.}}
+\DoxyCodeLine{00156\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{keyword}{constexpr}\ value\_type\ \&get(key\_type\ key)}
+\DoxyCodeLine{00158\ \ \ \ \ \{}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ assert(is\_valid(key));\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Verifica\ que\ la\ clave\ es\ válida}}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ data\_[indices\_[key.id].id];\ \textcolor{comment}{//\ Devuelve\ el\ elemento\ correspondiente}}
+\DoxyCodeLine{00161\ \ \ \ \ \}}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00163\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00164\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00165\ \textcolor{comment}{\ \ \ \ \ *\ Método:\ allocate}}
+\DoxyCodeLine{00166\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00167\ \textcolor{comment}{\ \ \ \ \ *\ Reserva\ un\ nuevo\ espacio\ en\ el\ Slotmap\ y\ devuelve\ su\ índice.}}
+\DoxyCodeLine{00168\ \textcolor{comment}{\ \ \ \ \ *\ OUTPUT:\ index\_type\ -\/\ Índice\ del\ espacio\ reservado\ o\ -\/1\ si\ no\ hay\ espacio\ disponible.}}
+\DoxyCodeLine{00169\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00170\ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{constexpr}\ index\_type\ allocate()\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00171\ \ \ \ \ \{}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (freelist\_\ >=\ Capacity)\ \textcolor{comment}{//\ Verifica\ si\ hay\ espacios\ disponibles}}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ -\/1;\ \textcolor{comment}{//\ Retorna\ -\/1\ si\ no\ hay\ más\ espacio}}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ assert(freelist\_\ <\ Capacity);}
+\DoxyCodeLine{00177\ }
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ slotid\ =\ freelist\_;\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Obtiene\ el\ siguiente\ slot\ libre}}
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ freelist\_\ =\ indices\_[slotid].id;\ \textcolor{comment}{//\ Actualiza\ la\ lista\ de\ libres}}
+\DoxyCodeLine{00180\ }
+\DoxyCodeLine{00181\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \&slot\ =\ indices\_[slotid];}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ slot.id\ =\ size\_;\ \ \ \ \ \ \ \ \textcolor{comment}{//\ Asigna\ el\ índice\ actual}}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ slot.gen\ =\ generation\_;\ \textcolor{comment}{//\ Asigna\ la\ generación\ actual}}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ ++size\_;\ \ \ \ \ \ \ \textcolor{comment}{//\ Incrementa\ el\ tamaño}}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ ++generation\_;\ \textcolor{comment}{//\ Incrementa\ la\ generación\ global}}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ slotid;}
+\DoxyCodeLine{00189\ \ \ \ \ \}}
+\DoxyCodeLine{00190\ }
+\DoxyCodeLine{00191\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00192\ \textcolor{comment}{\ \ \ \ \ *\ Método:\ free}}
+\DoxyCodeLine{00193\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00194\ \textcolor{comment}{\ \ \ \ \ *\ Libera\ un\ espacio\ en\ el\ Slotmap\ asociado\ a\ una\ clave\ específica.}}
+\DoxyCodeLine{00195\ \textcolor{comment}{\ \ \ \ \ *\ INPUT:\ key\_type\ -\/\ Clave\ del\ espacio\ a\ liberar.}}
+\DoxyCodeLine{00196\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00197\ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{void}\ free(key\_type\ key)\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00198\ \ \ \ \ \{}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ assert(is\_valid(key));\ \textcolor{comment}{//\ Verifica\ que\ la\ clave\ es\ válida}}
+\DoxyCodeLine{00200\ }
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \&slot\ =\ indices\_[key.id];}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ dataid\ =\ slot.id;}
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (dataid\ !=\ size\_\ -\/\ 1)\ \textcolor{comment}{//\ Si\ no\ es\ el\ último\ elemento,\ reorganiza\ los\ datos}}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \ \ \ \ data\_[dataid]\ =\ data\_[size\_\ -\/\ 1];}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \ \ \ \ erase\_[dataid]\ =\ erase\_[size\_\ -\/\ 1];}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \ \ \ \ indices\_[erase\_[dataid]].id\ =\ dataid;}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00210\ }
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ slot.id\ =\ freelist\_;\ \ \ \ \textcolor{comment}{//\ Agrega\ el\ slot\ a\ la\ lista\ de\ libres}}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ slot.gen\ =\ generation\_;\ \textcolor{comment}{//\ Incrementa\ la\ generación}}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ freelist\_\ =\ key.id;\ \ \ \ \ \textcolor{comment}{//\ Actualiza\ freelist\_}}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ -\/-\/size\_;}
+\DoxyCodeLine{00215\ \ \ \ \ \}}
+\DoxyCodeLine{00216\ }
+\DoxyCodeLine{00217\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00218\ \textcolor{comment}{\ \ \ \ \ *\ Método:\ freelist\_init}}
+\DoxyCodeLine{00219\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00220\ \textcolor{comment}{\ \ \ \ \ *\ Inicializa\ la\ lista\ de\ espacios\ libres\ para\ reutilización.}}
+\DoxyCodeLine{00221\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00222\ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{void}\ freelist\_init()\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00223\ \ \ \ \ \{}
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (index\_type\ i\ =\ 0;\ i\ <\ indices\_.size();\ ++i)}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \ \ \ \ indices\_[i].id\ =\ i\ +\ 1;\ \textcolor{comment}{//\ Configura\ el\ siguiente\ espacio\ libre}}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ freelist\_\ =\ 0;\ \textcolor{comment}{//\ Inicializa\ el\ primer\ espacio\ libre}}
+\DoxyCodeLine{00229\ \ \ \ \ \}}
+\DoxyCodeLine{00230\ }
+\DoxyCodeLine{00231\ \ \ \ \ \textcolor{comment}{//\ Atributos\ internos}}
+\DoxyCodeLine{00232\ \ \ \ \ index\_type\ size\_\{\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Número\ actual\ de\ elementos\ almacenados}}
+\DoxyCodeLine{00233\ \ \ \ \ index\_type\ freelist\_\{\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Índice\ del\ primer\ espacio\ libre}}
+\DoxyCodeLine{00234\ \ \ \ \ gen\_type\ generation\_\{\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Contador\ de\ generación\ para\ claves}}
+\DoxyCodeLine{00235\ \ \ \ \ std::array<value\_type,\ Capacity>\ data\_\{\};\ \ \textcolor{comment}{//\ Almacena\ los\ datos}}
+\DoxyCodeLine{00236\ \ \ \ \ std::array<key\_type,\ Capacity>\ indices\_\{\};\ \textcolor{comment}{//\ Indices\ que\ gestionan\ las\ claves}}
+\DoxyCodeLine{00237\ \ \ \ \ std::array<index\_type,\ Capacity>\ erase\_\{\};\ \textcolor{comment}{//\ Almacena\ referencias\ inversas\ para\ reordenar}}
+\DoxyCodeLine{00238\ \};}
+
+\end{DoxyCode}

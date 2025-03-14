@@ -1,0 +1,79 @@
+\doxysection{Fisica\+Component.\+h}
+\hypertarget{FisicaComponent_8h_source}{}\label{FisicaComponent_8h_source}\index{src/CMP/FisicaComponent.h@{src/CMP/FisicaComponent.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <raylib.h>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}../utils/miVector3.h"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{comment}{/*-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ COMPONENTES\ DE\ FÍSICA\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ Este\ componente\ se\ utiliza\ para\ representar\ la\ posición,\ velocidad,\ aceleración,}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ y\ otros\ aspectos\ físicos\ de\ una\ entidad.\ También\ incluye\ información\ sobre\ bombas}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ y\ colisiones.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structBoundingBOX}{BoundingBOX}}}
+\DoxyCodeLine{00013\ \{}
+\DoxyCodeLine{00014\ \ \ \ \ \mbox{\hyperlink{classMiVector3}{MiVector3}}\ min;\ \textcolor{comment}{//\ Coordenadas\ mínimas\ del\ BoundingBox}}
+\DoxyCodeLine{00015\ \ \ \ \ \mbox{\hyperlink{classMiVector3}{MiVector3}}\ max;\ \textcolor{comment}{//\ Coordenadas\ máximas\ del\ BoundingBox}}
+\DoxyCodeLine{00016\ \};}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structfisicaComponent}{fisicaComponent}}}
+\DoxyCodeLine{00019\ \{}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{float}\ x\{\},\ y\{\},\ z\{\};\ \textcolor{comment}{//\ Posición\ actual\ en\ el\ espacio\ tridimensional}}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{float}\ nextX\{x\},\ nextY\{y\},\ nextZ\{z\};}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{int}\ tileX\{\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(x\ /\ 2)\};}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{int}\ tileZ\{\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(z\ /\ 2)\};}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{float}\ prev\_tileX\{\},\ prev\_tileY\{\},\ prev\_tileZ\{\};\ \textcolor{comment}{//\ Posición\ anterior,\ útil\ para\ detectar\ cambios\ o\ aplicar\ lógica\ de\ movimiento}}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{float}\ vx\{0.0f\},\ vy\{\},\ vz\{0.0f\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Velocidad\ en\ los\ ejes\ X,\ Y\ y\ Z}}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{float}\ ax\{0.005f\},\ az\{0.005f\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Aceleración\ en\ los\ ejes\ X\ y\ Z\ (Y\ suele\ ser\ constante\ o\ controlada\ por\ gravedad)}}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{float}\ maxSpeed\{0.1f\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Velocidad\ máxima\ permitida}}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{float}\ delay\{0.5f\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Tiempo\ de\ retraso\ entre\ ciertas\ acciones,\ como\ colocar\ bombas}}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{float}\ vida\{200\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Vida\ de\ la\ entidad\ (puede\ decrecer\ con\ daño\ o\ tiempo)}}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{int}\ range\{3\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Rango\ de\ explosión\ de\ las\ bombas\ colocadas\ por\ la\ entidad}}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{int}\ maxBombs\{3\};}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{bool}\ encimaBomba\{\textcolor{keyword}{false}\};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{bool}\ esFantasma\{\textcolor{keyword}{false}\};}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{bool}\ cargaCompletada\{\textcolor{keyword}{false}\};}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{float}\ tiempoCarga\{0.0f\};}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{bool}\ estuneo\{\textcolor{keyword}{false}\};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{bool}\ estaMuerto\{\textcolor{keyword}{false}\};}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{float}\ respawn\{3.0f\};}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{bool}\ chocaX\{\textcolor{keyword}{false}\};}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{bool}\ chocaZ\{\textcolor{keyword}{false}\};}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{bool}\ canPushBombs\{\textcolor{keyword}{false}\};\ \textcolor{comment}{//\ Indica\ si\ la\ entidad\ puede\ empujar\ bombas}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ \mbox{\hyperlink{classMiVector3}{MiVector3}}\ size\{2.0f,\ 2.0f,\ 2.0f\};\ \textcolor{comment}{//\ Tamaño\ del\ objeto\ en\ el\ espacio\ tridimensional}}
+\DoxyCodeLine{00049\ \ \ \ \ \mbox{\hyperlink{structBoundingBOX}{BoundingBOX}}\ boundingBox;\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Caja\ delimitadora\ para\ detectar\ colisiones}}
+\DoxyCodeLine{00050\ \ \ \ \ \mbox{\hyperlink{structBoundingBOX}{BoundingBOX}}\ siguienteBB;}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{void}\ updateBoundingBox()}
+\DoxyCodeLine{00053\ \ \ \ \ \{}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ reduccion\ =\ 0.9f;\ \textcolor{comment}{//\ Escala\ para\ reducir\ el\ tamaño\ de\ la\ caja\ respecto\ a\ la\ entidad}}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ boundingBox.min\ =\ \{x\ -\/\ (size.x\ *\ reduccion)\ /\ 2.0f,}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ y\ -\/\ (size.y\ *\ reduccion)\ /\ 2.0f,}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ z\ -\/\ (size.z\ *\ reduccion)\ /\ 2.0f\};}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ boundingBox.max\ =\ \{x\ +\ (size.x\ *\ reduccion)\ /\ 2.0f,}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ y\ +\ (size.y\ *\ reduccion)\ /\ 2.0f,}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ z\ +\ (size.z\ *\ reduccion)\ /\ 2.0f\};}
+\DoxyCodeLine{00061\ \ \ \ \ \}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{void}\ updateSiguienteBB()}
+\DoxyCodeLine{00064\ \ \ \ \ \{}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ reduccion\ =\ 0.9f;\ \textcolor{comment}{//\ Escala\ para\ reducir\ el\ tamaño\ de\ la\ caja\ respecto\ a\ la\ entidad}}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ siguienteBB.min\ =\ \{nextX\ -\/\ (size.x\ *\ reduccion)\ /\ 2.0f,}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ nextY\ -\/\ (size.y\ *\ reduccion)\ /\ 2.0f,}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ nextZ\ -\/\ (size.z\ *\ reduccion)\ /\ 2.0f\};}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ siguienteBB.max\ =\ \{nextX\ +\ (size.x\ *\ reduccion)\ /\ 2.0f,}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ nextY\ +\ (size.y\ *\ reduccion)\ /\ 2.0f,}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ nextZ\ +\ (size.z\ *\ reduccion)\ /\ 2.0f\};}
+\DoxyCodeLine{00072\ \ \ \ \ \}}
+\DoxyCodeLine{00073\ \};}
+
+\end{DoxyCode}

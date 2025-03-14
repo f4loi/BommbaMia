@@ -1,0 +1,44 @@
+\doxysection{Referencia de la clase Explosion\+Controller}
+\hypertarget{classExplosionController}{}\label{classExplosionController}\index{ExplosionController@{ExplosionController}}
+\doxysubsubsection*{Métodos públicos}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classExplosionController_a663017f4b65932863eaafee60faa9148}\label{classExplosionController_a663017f4b65932863eaafee60faa9148} 
+std\+::vector$<$ \mbox{\hyperlink{structEntity}{Entity}} $>$ {\bfseries calcular\+Explosion} (\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, \mbox{\hyperlink{structfisicaComponent}{fisica\+Component}} \&bomba, \mbox{\hyperlink{structbombaComponent}{bomba\+Component}} \&bomba\+POS, const std\+::vector$<$ std\+::vector$<$ int $>$ $>$ \&map\+Matrix, \mbox{\hyperlink{classMapSystem}{Map\+System}} \&map\+System)
+\item 
+\Hypertarget{classExplosionController_a40b95712e81b724d743e0aa13e7a52a9}\label{classExplosionController_a40b95712e81b724d743e0aa13e7a52a9} 
+void {\bfseries bomba\+Bloque\+Rompible} (\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, const std\+::vector$<$ std\+::vector$<$ int $>$ $>$ \&map\+Matrix, \mbox{\hyperlink{classMapSystem}{Map\+System}} \&map\+System)
+\item 
+\Hypertarget{classExplosionController_ad4c9f5e3358361d9f0a687d50c651170}\label{classExplosionController_ad4c9f5e3358361d9f0a687d50c651170} 
+void {\bfseries procesar\+Power\+Up} (int tile\+Value, int tileX, int tileZ, const \mbox{\hyperlink{structfisicaComponent}{fisica\+Component}} \&fisica\+Bloque, \mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, \mbox{\hyperlink{classMapSystem}{Map\+System}} \&map\+System)
+\item 
+\Hypertarget{classExplosionController_acae359aff6b92ad43a091b714721bdda}\label{classExplosionController_acae359aff6b92ad43a091b714721bdda} 
+bool {\bfseries calcular\+Explosion\+Con\+Irrompible} (int checkX, int checkZ, const std\+::vector$<$ \mbox{\hyperlink{classMiVector3}{Mi\+Vector3}} $>$ \&posiciones\+Irrompibles, float tile\+Size)
+\item 
+\Hypertarget{classExplosionController_ad7e801fdcd07cdbf7c3093a0c34acaba}\label{classExplosionController_ad7e801fdcd07cdbf7c3093a0c34acaba} 
+bool {\bfseries calcular\+Explosion\+Con\+Destruible} (int checkX, int checkZ, std\+::vector$<$ \mbox{\hyperlink{structEntity}{Entity}} $>$ \&bloques\+Destruibles, std\+::vector$<$ \mbox{\hyperlink{structEntity}{Entity}} $>$ \&bloques\+AEliminar, \mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, float tile\+Size, \mbox{\hyperlink{structbombaComponent}{bomba\+Component}} \&bomba\+POS)
+\item 
+\Hypertarget{classExplosionController_a9ef15d6a58509e8106e160d1c0369011}\label{classExplosionController_a9ef15d6a58509e8106e160d1c0369011} 
+bool {\bfseries calcular\+Explosion\+Con\+Bomba} (int checkX, int checkZ, \mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, float tile\+Size)
+\item 
+\Hypertarget{classExplosionController_a1ee1054679aa7f79853a2ccf1281eb73}\label{classExplosionController_a1ee1054679aa7f79853a2ccf1281eb73} 
+bool {\bfseries calcular\+Explosion\+Con\+Personajes} (int checkX, int checkZ, \mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, float tile\+Size)
+\item 
+\Hypertarget{classExplosionController_a27d07fccdf7d299958fb82f45e4acd62}\label{classExplosionController_a27d07fccdf7d299958fb82f45e4acd62} 
+void {\bfseries actualizar\+Explosion\+Rastro} (float delta\+Time, \mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, \mbox{\hyperlink{classMapSystem}{Map\+System}} \&map\+System)
+\item 
+\Hypertarget{classExplosionController_a63efceb9238ec80129ac728f7638e22a}\label{classExplosionController_a63efceb9238ec80129ac728f7638e22a} 
+void {\bfseries collision\+Personaje\+Rastro\+Explosion} (\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, \mbox{\hyperlink{classMapSystem}{Map\+System}} \&map\+System)
+\item 
+\Hypertarget{classExplosionController_a44fb67c7a88b04bac7d6bc56de7a6501}\label{classExplosionController_a44fb67c7a88b04bac7d6bc56de7a6501} 
+std\+::vector$<$ \mbox{\hyperlink{classMiVector3}{Mi\+Vector3}} $>$ {\bfseries get\+Posiciones\+Cubos} (const std\+::vector$<$ std\+::vector$<$ int $>$ $>$ \&map\+Matrix)
+\item 
+\Hypertarget{classExplosionController_aad8dedf9e58542ab67e8a9df59cf5f98}\label{classExplosionController_aad8dedf9e58542ab67e8a9df59cf5f98} 
+void {\bfseries save\+Ia\+System} (\mbox{\hyperlink{classIASystem}{IASystem}} \&ia\+System)
+\end{DoxyCompactItemize}
+
+
+La documentación de esta clase está generada de los siguientes archivos\+:\begin{DoxyCompactItemize}
+\item 
+src/\+Sys/\+Fisica\+Controllers/Explosion\+Controller.\+h\item 
+src/\+Sys/\+Fisica\+Controllers/Explosion\+Controller.\+cpp\end{DoxyCompactItemize}

@@ -1,0 +1,70 @@
+\doxysection{Entity.\+h}
+\hypertarget{Entity_8h_source}{}\label{Entity_8h_source}\index{src/CMP/Entity.h@{src/CMP/Entity.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ ENTITY\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ ENTITY\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}../../utils/slotmap.hpp"{}}\ \ \ \ \ \textcolor{comment}{//\ Incluye\ la\ definición\ de\ Slotmap\ para\ gestionar\ componentes}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}BombaComponent.h"{}}\ \ \ \ \textcolor{comment}{//\ Incluye\ las\ definiciones\ de\ fisicaComponent,\ renderComponent\ y\ powerUpComponent}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}FisicaComponent.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}PowerupComponent.h"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}SoundComponent.h"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}RenderComponent.h"{}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}IAcomponent.h"{}}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{comment}{/*\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ ENUMERACIÓN:\ TIPOS\ DE\ ENTIDAD\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ Define\ los\ diferentes\ tipos\ de\ entidades\ que\ pueden\ existir\ en\ el\ juego.}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *\ Esto\ permite\ clasificar\ las\ entidades\ y\ determinar\ su\ comportamiento\ o}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ propiedades\ específicas\ en\ base\ al\ tipo.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{enum\ class}\ EntityType}
+\DoxyCodeLine{00020\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ PLAYER,\ \ \ \ \ \ \ \textcolor{comment}{//\ Entidad\ controlada\ por\ el\ jugador}}
+\DoxyCodeLine{00022\ \ \ \ \ NPC,\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Entidad\ controlada\ por\ IA\ (enemigos\ o\ aliados)}}
+\DoxyCodeLine{00023\ \ \ \ \ BOMBA,\ \ \ \ \ \ \ \ \textcolor{comment}{//\ Bomba\ colocada\ por\ un\ jugador\ o\ NPC}}
+\DoxyCodeLine{00024\ \ \ \ \ POWERUP,\ \ \ \ \ \ \textcolor{comment}{//\ Objeto\ recolectable\ que\ otorga\ beneficios}}
+\DoxyCodeLine{00025\ \ \ \ \ DESTRUIBLE,\ \ \ \ \textcolor{comment}{//\ Objeto\ que\ puede\ ser\ destruido,\ como\ bloques\ o\ muros}}
+\DoxyCodeLine{00026\ \ \ \ \ SOUND}
+\DoxyCodeLine{00027\ \};}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{comment}{/*\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ ESTRUCTURA:\ ENTITY\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ Representa\ una\ entidad\ en\ el\ juego.}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ *\ Una\ entidad\ actúa\ como\ un\ contenedor\ que\ vincula\ componentes\ específicos}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ *\ a\ un\ identificador\ único,\ permitiendo\ asociar\ comportamientos\ y\ datos.}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structEntity}{Entity}}}
+\DoxyCodeLine{00036\ \{}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{int}\ id;\ \textcolor{comment}{//\ Identificador\ único\ de\ la\ entidad,\ necesario\ para\ distinguir\ entre\ entidades.}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ EntityType\ type;\ \textcolor{comment}{//\ Tipo\ de\ entidad,\ basado\ en\ la\ enumeración\ \`{}EntityType`.}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{int}\ getId()\{}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ id;}
+\DoxyCodeLine{00043\ \ \ \ \ \};}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{comment}{//\ Claves\ para\ acceder\ a\ los\ diferentes\ componentes\ asociados\ a\ la\ entidad.}}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{comment}{//\ Estas\ claves\ son\ generadas\ por\ el\ \`{}Slotmap`\ y\ permiten\ acceder\ a\ los\ datos\ }}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{comment}{//\ almacenados\ en\ las\ estructuras\ de\ componentes\ correspondientes.}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keyword}{typename}\ Slotmap<fisicaComponent,\ 100>::key\_type\ fisica\_key;\ \textcolor{comment}{//\ Clave\ para\ el\ componente\ físico,\ que\ gestiona\ posición,\ movimiento,\ etc.}}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keyword}{typename}\ Slotmap<renderComponent,\ 100>::key\_type\ render\_key;\ \textcolor{comment}{//\ Clave\ para\ el\ componente\ de\ renderizado,\ que\ define\ cómo\ se\ dibuja\ la\ entidad.}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keyword}{typename}\ Slotmap<powerUpComponent,\ 100>::key\_type\ powerUp\_key;\ \textcolor{comment}{//\ Clave\ para\ el\ componente\ de\ power-\/up,\ que\ gestiona\ ventajas\ temporales.}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keyword}{typename}\ Slotmap<soundComponent,\ 100>::key\_type\ sound\_key;\ \textcolor{comment}{//\ Clave\ para\ el\ componente\ de\ power-\/up,\ que\ gestiona\ ventajas\ temporales.}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keyword}{typename}\ Slotmap<bombaComponent,\ 100>::key\_type\ bomb\_key;\ \textcolor{comment}{//\ Clave\ para\ el\ componente\ de\ power-\/up,\ que\ gestiona\ ventajas\ temporales.}}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keyword}{typename}\ Slotmap<iaComponent,\ 100>::key\_type\ ia\_key;\ \textcolor{comment}{//\ Clave\ para\ el\ componente\ de\ power-\/up,\ que\ gestiona\ ventajas\ temporales.}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \};}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ ENTITY\_H}}
+
+\end{DoxyCode}

@@ -1,49 +1,55 @@
+#pragma once
+
 #include "EntityManager.h"
 #include "raylib.h"
 #include <algorithm>
 #include <iostream>
 #include <cmath>
 
-/*
-EntityManager::EntityManager
-Constructor de la clase EntityManager que inicializa la lista de entidades con un tamaño inicial predeterminado.
-INPUTS:
-  - defaultSize: Tamaño inicial para la reserva de la lista de entidades (std::size_t).
-OUTPUTS: Ninguno.
-*/
+/**
+ * @brief Constructor de la clase EntityManager.
+ *
+ * Inicializa la lista de entidades y reserva espacio para evitar múltiples realocaciones.
+ *
+ * @param defaultSize Tamaño inicial para la reserva de la lista de entidades.
+ */
 EntityManager::EntityManager(std::size_t defaultSize) : nextId(0)
 {
-    entities_.reserve(defaultSize); // Reserva espacio para evitar múltiples realocaciones
+    entities_.reserve(defaultSize);
 }
 
-/*
-EntityManager::createEntity
-Crea una nueva entidad con un tipo especificado y un identificador único.
-INPUTS:
-  - type: Tipo de la entidad (EntityType).
-OUTPUTS: Referencia a la entidad recién creada (Entity&).
-*/
+/**
+ * @brief Crea una nueva entidad.
+ *
+ * Crea y configura una entidad asignándole un identificador único y el tipo especificado.
+ *
+ * @param type Tipo de la entidad.
+ * @return Referencia a la entidad recién creada.
+ */
 Entity &EntityManager::createEntity(EntityType type)
 {
-    auto &entity = entities_.emplace_back(); // Añade una nueva entidad al vector
-    entity.id = nextId++;                    // Asigna un ID único a la entidad
-    entity.type = type;                      // Establece el tipo de la entidad
-    return entity;                           // Devuelve la referencia a la entidad creada
+    auto &entity = entities_.emplace_back();
+    entity.id = nextId++;
+    entity.type = type;
+    return entity;
 }
 
-/*
-EntityManager::createEntityComponents
-Asocia componentes específicos a una entidad existente.
-INPUTS:
-  - entity: Referencia a la entidad a la que se asignarán los componentes (Entity&).
-  - fisica: Componente de física (fisicaComponent).
-  - render: Componente de renderizado (renderComponent).
-  - powerUp: Componente de Power-Up (powerUpComponent).
-OUTPUTS: Ninguno.
-*/
+/**
+ * @brief Asocia componentes a una entidad.
+ *
+ * Vincula los componentes de física, renderizado, power-up, sonido, bomba e IA a la entidad,
+ * asignando claves únicas para cada componente.
+ *
+ * @param entity Referencia a la entidad a la que se asignarán los componentes.
+ * @param fisica Componente de física.
+ * @param render Componente de renderizado.
+ * @param powerUp Componente de power-up.
+ * @param sound Componente de sonido.
+ * @param bomba Componente de bomba.
+ * @param bt Componente de IA.
+ */
 void EntityManager::createEntityComponents(Entity &entity, const fisicaComponent &fisica, const renderComponent &render, const powerUpComponent &powerUp, const soundComponent &sound, const bombaComponent &bomba, const iaComponent &bt)
 {
-    // Asocia los componentes con claves únicas generadas por el Slotmap
     entity.fisica_key   = fisicas.push_back(fisica);
     entity.render_key   = renders.push_back(render);
     entity.powerUp_key  = powerUps.push_back(powerUp);
@@ -52,14 +58,14 @@ void EntityManager::createEntityComponents(Entity &entity, const fisicaComponent
     entity.ia_key       = ia.push_back(bt);
 }
 
-
-/*
-EntityManager::eraseEntity
-Elimina una entidad específica basada en su identificador único, junto con sus componentes.
-INPUTS:
-  - entityId: Identificador único de la entidad a eliminar (int).
-OUTPUTS: Ninguno.
-*/
+/**
+ * @brief Elimina una entidad y sus componentes asociados.
+ *
+ * Busca la entidad por su identificador único y, si se encuentra, elimina todos sus componentes válidos
+ * (física, renderizado, power-up, sonido, bomba, IA) y la remueve del vector de entidades.
+ *
+ * @param entityId Identificador único de la entidad a eliminar.
+ */
 void EntityManager::eraseEntity(int entityId)
 {
     auto it = std::find_if(entities_.begin(), entities_.end(),
@@ -82,7 +88,7 @@ void EntityManager::eraseEntity(int entityId)
             }
         }
 
-        // Borrar los componentes de la entidad
+        // Borrar los componentes asociados, verificando su validez
         if (fisicas.is_valid(it->fisica_key))
         {
             fisicas.erase(it->fisica_key);
@@ -111,49 +117,47 @@ void EntityManager::eraseEntity(int entityId)
             ia.erase(it->ia_key);
         }
 
-        // Borrar la entidad del vector
+        // Elimina la entidad del vector
         entities_.erase(it);
     }
 }
 
-/*
-EntityManager::getEntities
-Devuelve una lista de todas las entidades almacenadas.
-INPUTS: Ninguno.
-OUTPUTS: Vector con todas las entidades (std::vector<Entity>).
-*/
+/**
+ * @brief Devuelve todas las entidades.
+ *
+ * @return Un vector con todas las entidades almacenadas.
+ */
 std::vector<Entity> EntityManager::getEntities()
 {
-    return entities_; // Devuelve el vector que contiene todas las entidades
+    return entities_;
 }
 
-/*
-EntityManager::forEach
-Aplica una función a todas las entidades de un tipo específico.
-INPUTS:
-  - tipo: Tipo de entidad a filtrar (EntityType).
-  - func: Función a aplicar a cada entidad filtrada (std::function<void(const Entity&)>).
-OUTPUTS: Ninguno.
-*/
+/**
+ * @brief Aplica una función a cada entidad de un tipo específico.
+ *
+ * Itera sobre todas las entidades y, si coinciden con el tipo especificado, aplica la función dada.
+ *
+ * @param tipo Tipo de entidad a filtrar.
+ * @param func Función a aplicar a cada entidad filtrada.
+ */
 void EntityManager::forEach(EntityType tipo, std::function<void(Entity &)> func)
 {
     for (auto &e : entities_)
     {
-        if (e.type == tipo) // Filtra por el tipo de entidad
+        if (e.type == tipo)
         {
-            func(e); // Aplica la función pasada como argumento
+            func(e);
         }
     }
 }
 
-/*
-EntityManager::getEntityOfType
-Obtiene la primera entidad de un tipo específico.
-INPUTS:
-  - tipo: Tipo de entidad a buscar (EntityType).
-OUTPUTS: Referencia a la entidad encontrada (Entity&).
-EXCEPCIÓN: Lanza std::runtime_error si no se encuentra ninguna entidad del tipo especificado.
-*/
+/**
+ * @brief Obtiene la primera entidad de un tipo específico.
+ *
+ * @param tipo Tipo de entidad a buscar.
+ * @return Referencia a la entidad encontrada.
+ * @throws std::runtime_error si no se encuentra ninguna entidad del tipo especificado.
+ */
 Entity &EntityManager::getEntityOfType(EntityType tipo)
 {
     auto it = std::find_if(entities_.begin(), entities_.end(),
@@ -162,65 +166,22 @@ Entity &EntityManager::getEntityOfType(EntityType tipo)
 
     if (it != entities_.end())
     {
-        return *it; // Devuelve la entidad si se encuentra
+        return *it;
     }
     else
     {
-        throw std::runtime_error("Entity of type not found!"); // Lanza una excepción si no se encuentra
+        throw std::runtime_error("Entity of type not found!");
     }
 }
 
-/*
-EntityManager::getEntitiesByType
---------------------------------
-Devuelve todas las entidades de un tipo específico.
-INPUTS:
-
-tipo: Tipo de entidad a buscar (EntityType).
-OUTPUTS:
-
-std::vector<Entity>: Vector con todas las entidades del tipo especificado.
-*/
-std::vector<Entity> EntityManager::getEntitiesByType(EntityType tipo)
-{
-    std::vector<Entity> result; // Vector para almacenar las entidades encontradas
-
-    // Iterar sobre todas las entidades y filtrar por tipo
-    for (const auto &entity : entities_)
-    {
-        if (entity.type == tipo)
-        {
-            result.push_back(entity);
-        }
-    }
-
-    return result; // Devuelve el vector con las entidades encontradas
-}
-
-/*
-EntityManager::getEntity
-Obtiene una entidad basada en su identificador único.
-INPUTS:
-  - entityId: Identificador único de la entidad a buscar (int).
-OUTPUTS: Referencia a la entidad encontrada (Entity&).
-EXCEPCIÓN: Lanza std::runtime_error si no se encuentra ninguna entidad con el ID especificado.
-*/
-Entity &EntityManager::getEntity(int entityId)
-{
-    auto it = std::find_if(entities_.begin(), entities_.end(),
-                           [entityId](const Entity &e)
-                           { return e.id == entityId; });
-
-    if (it != entities_.end())
-    {
-        return *it; // Devuelve la entidad que coincide con el ID
-    }
-    else
-    {
-        throw std::runtime_error("Entity with specified ID not found!"); // Lanza una excepción si no se encuentra
-    }
-}
-
+/**
+ * @brief Obtiene la posición en el mapa a partir de una posición 3D.
+ *
+ * Calcula la posición en la cuadrícula (tile) a partir de una posición en 3D.
+ *
+ * @param position Posición 3D.
+ * @return Posición en 2D (tile).
+ */
 MiVector2 EntityManager::getTilePosition(MiVector3 position)
 {
     MiVector2 tilePos;
@@ -229,12 +190,15 @@ MiVector2 EntityManager::getTilePosition(MiVector3 position)
     return tilePos;
 }
 
+/**
+ * @brief Elimina todas las entidades y reinicia el contador de IDs.
+ *
+ * Borra todas las entidades y sus componentes asociados, y reinicia el estado interno.
+ */
 void EntityManager::clear()
 {
-    // Elimina todas las entidades y sus componentes asociados.
     for (auto &e : entities_)
     {
-        // Elimina los componentes asociados a la entidad si son válidos
         if (fisicas.is_valid(e.fisica_key))
         {
             fisicas.erase(e.fisica_key);
@@ -266,9 +230,6 @@ void EntityManager::clear()
         }
     }
 
-    // Borra el vector de entidades
-    entities_.clear(); 
-
-    // Reinicia cualquier otro estado que se deba restablecer
-    nextId = 0; // Reinicia el contador de IDs para nuevas entidades
+    entities_.clear();
+    nextId = 0;
 }

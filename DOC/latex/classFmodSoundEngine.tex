@@ -1,0 +1,304 @@
+\doxysection{Referencia de la clase Fmod\+Sound\+Engine}
+\hypertarget{classFmodSoundEngine}{}\label{classFmodSoundEngine}\index{FmodSoundEngine@{FmodSoundEngine}}
+Diagrama de herencia de Fmod\+Sound\+Engine\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classFmodSoundEngine}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Métodos públicos}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classFmodSoundEngine_a5327624f02996c065adaa99d5630f7d1}\label{classFmodSoundEngine_a5327624f02996c065adaa99d5630f7d1} 
+{\bfseries Fmod\+Sound\+Engine} (\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&entity\+Manager)
+\item 
+void \mbox{\hyperlink{classFmodSoundEngine_a9ca095c80bd035b8ce09e370aa3ef1bc}{init}} (const std\+::string \&config\+File\+Path) override
+\begin{DoxyCompactList}\small\item\em Inicializa el motor de sonido. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classFmodSoundEngine_a8033837fe6889d0bc2816dd061535efe}{shutdown}} () override
+\begin{DoxyCompactList}\small\item\em Detiene el motor de sonido. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classFmodSoundEngine_ab08f791140779b02bfaed5617156d0e5}{play\+Sound}} (\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, \mbox{\hyperlink{structEntity}{Entity}} \&entity) override
+\begin{DoxyCompactList}\small\item\em Reproduce el sonido asociado a una entidad. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classFmodSoundEngine_a021c01df4f64c4d4fe8d6d9d27e0e26b}{stop\+Sound}} (\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, \mbox{\hyperlink{structEntity}{Entity}} \&entity) override
+\begin{DoxyCompactList}\small\item\em Detiene el sonido asociado a una entidad. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classFmodSoundEngine_ae3e5e2966b1819f6faccf29a22dccd49}{pause\+Sound}} (\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, \mbox{\hyperlink{structEntity}{Entity}} \&entity, bool pause) override
+\begin{DoxyCompactList}\small\item\em Pausa o reanuda el sonido asociado a una entidad. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classFmodSoundEngine_aeb7eb2898bc2a60e37733c4fd16ec0ef}{update\+Sound\+Parameters}} (\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, \mbox{\hyperlink{structEntity}{Entity}} \&entity) override
+\begin{DoxyCompactList}\small\item\em Actualiza los parámetros del sonido asociado a una entidad. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classFmodSoundEngine_abac6f4ac2d2225b2b538ff4c03e9c66b}{update}} () override
+\begin{DoxyCompactList}\small\item\em Actualiza el motor de sonido. \end{DoxyCompactList}\item 
+\Hypertarget{classFmodSoundEngine_ad54f18cfd760e4e1b35157a6c53acb59}\label{classFmodSoundEngine_ad54f18cfd760e4e1b35157a6c53acb59} 
+void {\bfseries load\+Bank} (const std\+::string \&bank\+Path)
+\item 
+void \mbox{\hyperlink{classFmodSoundEngine_a45fd15a45c01427e9f866ec361bf7372}{set\+Bus\+Volume}} (const std\+::string \&bus\+Path, float volume)
+\begin{DoxyCompactList}\small\item\em Establece el volumen de un bus de audio. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classFmodSoundEngine_acfcf99fc7a3434c7362a7e3388e6804e}{play\+Una\+Vez}} (const std\+::string \&event\+Path)
+\begin{DoxyCompactList}\small\item\em Reproduce un evento de sonido de forma única. \end{DoxyCompactList}\item 
+\Hypertarget{classFmodSoundEngine_a972e290cd335fca1b472eb05616c1a50}\label{classFmodSoundEngine_a972e290cd335fca1b472eb05616c1a50} 
+void {\bfseries unload\+Bank} (const std\+::string \&bank\+Path)
+\item 
+void \mbox{\hyperlink{classFmodSoundEngine_aa5dabd3c5b9f4f9b337c46c7a12447df}{load\+Banks\+For\+Scene}} (const std\+::string \&scene\+Name, const std\+::string \&json\+Path) override
+\begin{DoxyCompactList}\small\item\em Carga los bancos de audio para una escena específica. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classFmodSoundEngine_afe3cf1de118dccf853c0a9c680f05317}{unload\+Banks\+For\+Scene}} (const std\+::string \&scene\+Name, const std\+::string \&json\+Path) override
+\begin{DoxyCompactList}\small\item\em Descarga los bancos de audio para una escena específica. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classFmodSoundEngine_a1e65617fc8218f8f3d241d7fa6b1e273}{load\+All\+Banks}} (const std\+::string \&json\+Path)
+\begin{DoxyCompactList}\small\item\em Carga todos los bancos de audio definidos en el archivo JSON. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Métodos públicos heredados de \mbox{\hyperlink{classAlmondSE}{Almond\+SE}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Almond\+SE} ()=default
+\begin{DoxyCompactList}\small\item\em Destructor virtual por defecto. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Documentación de funciones miembro}
+\Hypertarget{classFmodSoundEngine_a9ca095c80bd035b8ce09e370aa3ef1bc}\index{FmodSoundEngine@{FmodSoundEngine}!init@{init}}
+\index{init@{init}!FmodSoundEngine@{FmodSoundEngine}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily \label{classFmodSoundEngine_a9ca095c80bd035b8ce09e370aa3ef1bc} 
+void Fmod\+Sound\+Engine\+::init (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{config\+File\+Path}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Inicializa el motor de sonido. 
+
+Lee la configuración desde el archivo especificado.
+
+
+\begin{DoxyParams}{Parámetros}
+{\em config\+File\+Path} & Ruta del archivo de configuración. \\
+\hline
+\end{DoxyParams}
+
+
+Implementa \mbox{\hyperlink{classAlmondSE_a1fa24412c12945aefc967f47500bc8f4}{Almond\+SE}}.
+
+\Hypertarget{classFmodSoundEngine_a1e65617fc8218f8f3d241d7fa6b1e273}\index{FmodSoundEngine@{FmodSoundEngine}!loadAllBanks@{loadAllBanks}}
+\index{loadAllBanks@{loadAllBanks}!FmodSoundEngine@{FmodSoundEngine}}
+\doxysubsubsection{\texorpdfstring{loadAllBanks()}{loadAllBanks()}}
+{\footnotesize\ttfamily \label{classFmodSoundEngine_a1e65617fc8218f8f3d241d7fa6b1e273} 
+void Fmod\+Sound\+Engine\+::load\+All\+Banks (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{json\+Path}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Carga todos los bancos de audio definidos en el archivo JSON. 
+
+
+\begin{DoxyParams}{Parámetros}
+{\em json\+Path} & Ruta del archivo JSON con la configuración de bancos. \\
+\hline
+\end{DoxyParams}
+
+
+Implementa \mbox{\hyperlink{classAlmondSE_ab99dd03fc335047be3480c4a0b91ec77}{Almond\+SE}}.
+
+\Hypertarget{classFmodSoundEngine_aa5dabd3c5b9f4f9b337c46c7a12447df}\index{FmodSoundEngine@{FmodSoundEngine}!loadBanksForScene@{loadBanksForScene}}
+\index{loadBanksForScene@{loadBanksForScene}!FmodSoundEngine@{FmodSoundEngine}}
+\doxysubsubsection{\texorpdfstring{loadBanksForScene()}{loadBanksForScene()}}
+{\footnotesize\ttfamily \label{classFmodSoundEngine_aa5dabd3c5b9f4f9b337c46c7a12447df} 
+void Fmod\+Sound\+Engine\+::load\+Banks\+For\+Scene (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{scene\+Name}{, }\item[{const std\+::string \&}]{json\+Path}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Carga los bancos de audio para una escena específica. 
+
+Lee la configuración del JSON y carga los bancos definidos para la escena.
+
+
+\begin{DoxyParams}{Parámetros}
+{\em scene\+Name} & Nombre de la escena. \\
+\hline
+{\em json\+Path} & Ruta del archivo JSON con la configuración de bancos. \\
+\hline
+\end{DoxyParams}
+
+
+Implementa \mbox{\hyperlink{classAlmondSE_af6837666a81c4b0171681e8311726e0d}{Almond\+SE}}.
+
+\Hypertarget{classFmodSoundEngine_ae3e5e2966b1819f6faccf29a22dccd49}\index{FmodSoundEngine@{FmodSoundEngine}!pauseSound@{pauseSound}}
+\index{pauseSound@{pauseSound}!FmodSoundEngine@{FmodSoundEngine}}
+\doxysubsubsection{\texorpdfstring{pauseSound()}{pauseSound()}}
+{\footnotesize\ttfamily \label{classFmodSoundEngine_ae3e5e2966b1819f6faccf29a22dccd49} 
+void Fmod\+Sound\+Engine\+::pause\+Sound (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&}]{em}{, }\item[{\mbox{\hyperlink{structEntity}{Entity}} \&}]{entity}{, }\item[{bool}]{pause}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Pausa o reanuda el sonido asociado a una entidad. 
+
+
+\begin{DoxyParams}{Parámetros}
+{\em em} & Referencia al \doxylink{classEntityManager}{Entity\+Manager}. \\
+\hline
+{\em entity} & Entidad que contiene el componente de sonido. \\
+\hline
+{\em pause} & Si es true, pausa el sonido; si es false, lo reanuda. \\
+\hline
+\end{DoxyParams}
+
+
+Implementa \mbox{\hyperlink{classAlmondSE_a8889a844f6cc26bebdc5667d801d06a5}{Almond\+SE}}.
+
+\Hypertarget{classFmodSoundEngine_ab08f791140779b02bfaed5617156d0e5}\index{FmodSoundEngine@{FmodSoundEngine}!playSound@{playSound}}
+\index{playSound@{playSound}!FmodSoundEngine@{FmodSoundEngine}}
+\doxysubsubsection{\texorpdfstring{playSound()}{playSound()}}
+{\footnotesize\ttfamily \label{classFmodSoundEngine_ab08f791140779b02bfaed5617156d0e5} 
+void Fmod\+Sound\+Engine\+::play\+Sound (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&}]{em}{, }\item[{\mbox{\hyperlink{structEntity}{Entity}} \&}]{entity}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reproduce el sonido asociado a una entidad. 
+
+Utiliza la información del componente de sonido de la entidad para reproducir el evento correspondiente.
+
+
+\begin{DoxyParams}{Parámetros}
+{\em em} & Referencia al \doxylink{classEntityManager}{Entity\+Manager}. \\
+\hline
+{\em entity} & Entidad que contiene el componente de sonido. \\
+\hline
+\end{DoxyParams}
+
+
+Implementa \mbox{\hyperlink{classAlmondSE_a4877db2c702c8681c27f1cafee3c212f}{Almond\+SE}}.
+
+\Hypertarget{classFmodSoundEngine_acfcf99fc7a3434c7362a7e3388e6804e}\index{FmodSoundEngine@{FmodSoundEngine}!playUnaVez@{playUnaVez}}
+\index{playUnaVez@{playUnaVez}!FmodSoundEngine@{FmodSoundEngine}}
+\doxysubsubsection{\texorpdfstring{playUnaVez()}{playUnaVez()}}
+{\footnotesize\ttfamily \label{classFmodSoundEngine_acfcf99fc7a3434c7362a7e3388e6804e} 
+void Fmod\+Sound\+Engine\+::play\+Una\+Vez (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{event\+Path}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Reproduce un evento de sonido de forma única. 
+
+Este método se utiliza para reproducir un sonido que no se mantendrá activo, sino que se reproducirá una única vez.
+
+
+\begin{DoxyParams}{Parámetros}
+{\em event\+Path} & Ruta del evento de FMOD. \\
+\hline
+\end{DoxyParams}
+
+
+Implementa \mbox{\hyperlink{classAlmondSE_a4ceb00cd1df872ef3babf5d5f91d7e4d}{Almond\+SE}}.
+
+\Hypertarget{classFmodSoundEngine_a45fd15a45c01427e9f866ec361bf7372}\index{FmodSoundEngine@{FmodSoundEngine}!setBusVolume@{setBusVolume}}
+\index{setBusVolume@{setBusVolume}!FmodSoundEngine@{FmodSoundEngine}}
+\doxysubsubsection{\texorpdfstring{setBusVolume()}{setBusVolume()}}
+{\footnotesize\ttfamily \label{classFmodSoundEngine_a45fd15a45c01427e9f866ec361bf7372} 
+void Fmod\+Sound\+Engine\+::set\+Bus\+Volume (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{bus\+Path}{, }\item[{float}]{volume}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Establece el volumen de un bus de audio. 
+
+
+\begin{DoxyParams}{Parámetros}
+{\em bus\+Path} & Ruta del bus. \\
+\hline
+{\em volume} & Volumen a establecer (por ejemplo, de 0.\+0f a 1.\+0f). \\
+\hline
+\end{DoxyParams}
+
+
+Implementa \mbox{\hyperlink{classAlmondSE_ae8d0b3476011b8d3d4ae1f383be85cd6}{Almond\+SE}}.
+
+\Hypertarget{classFmodSoundEngine_a8033837fe6889d0bc2816dd061535efe}\index{FmodSoundEngine@{FmodSoundEngine}!shutdown@{shutdown}}
+\index{shutdown@{shutdown}!FmodSoundEngine@{FmodSoundEngine}}
+\doxysubsubsection{\texorpdfstring{shutdown()}{shutdown()}}
+{\footnotesize\ttfamily \label{classFmodSoundEngine_a8033837fe6889d0bc2816dd061535efe} 
+void Fmod\+Sound\+Engine\+::shutdown (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Detiene el motor de sonido. 
+
+
+
+Implementa \mbox{\hyperlink{classAlmondSE_a629d6606e6670a63f39521a72db74577}{Almond\+SE}}.
+
+\Hypertarget{classFmodSoundEngine_a021c01df4f64c4d4fe8d6d9d27e0e26b}\index{FmodSoundEngine@{FmodSoundEngine}!stopSound@{stopSound}}
+\index{stopSound@{stopSound}!FmodSoundEngine@{FmodSoundEngine}}
+\doxysubsubsection{\texorpdfstring{stopSound()}{stopSound()}}
+{\footnotesize\ttfamily \label{classFmodSoundEngine_a021c01df4f64c4d4fe8d6d9d27e0e26b} 
+void Fmod\+Sound\+Engine\+::stop\+Sound (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&}]{em}{, }\item[{\mbox{\hyperlink{structEntity}{Entity}} \&}]{entity}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Detiene el sonido asociado a una entidad. 
+
+
+\begin{DoxyParams}{Parámetros}
+{\em em} & Referencia al \doxylink{classEntityManager}{Entity\+Manager}. \\
+\hline
+{\em entity} & Entidad que contiene el componente de sonido. \\
+\hline
+\end{DoxyParams}
+
+
+Implementa \mbox{\hyperlink{classAlmondSE_a77905cf408d9031514ff40ee59efef05}{Almond\+SE}}.
+
+\Hypertarget{classFmodSoundEngine_afe3cf1de118dccf853c0a9c680f05317}\index{FmodSoundEngine@{FmodSoundEngine}!unloadBanksForScene@{unloadBanksForScene}}
+\index{unloadBanksForScene@{unloadBanksForScene}!FmodSoundEngine@{FmodSoundEngine}}
+\doxysubsubsection{\texorpdfstring{unloadBanksForScene()}{unloadBanksForScene()}}
+{\footnotesize\ttfamily \label{classFmodSoundEngine_afe3cf1de118dccf853c0a9c680f05317} 
+void Fmod\+Sound\+Engine\+::unload\+Banks\+For\+Scene (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{scene\+Name}{, }\item[{const std\+::string \&}]{json\+Path}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Descarga los bancos de audio para una escena específica. 
+
+Lee la configuración del JSON y descarga los bancos definidos para la escena.
+
+
+\begin{DoxyParams}{Parámetros}
+{\em scene\+Name} & Nombre de la escena. \\
+\hline
+{\em json\+Path} & Ruta del archivo JSON con la configuración de bancos. \\
+\hline
+\end{DoxyParams}
+
+
+Implementa \mbox{\hyperlink{classAlmondSE_a8b6e81db6a9445cabe71be49ce1f1c33}{Almond\+SE}}.
+
+\Hypertarget{classFmodSoundEngine_abac6f4ac2d2225b2b538ff4c03e9c66b}\index{FmodSoundEngine@{FmodSoundEngine}!update@{update}}
+\index{update@{update}!FmodSoundEngine@{FmodSoundEngine}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily \label{classFmodSoundEngine_abac6f4ac2d2225b2b538ff4c03e9c66b} 
+void Fmod\+Sound\+Engine\+::update (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Actualiza el motor de sonido. 
+
+Debe llamarse de forma regular para procesar los eventos y actualizaciones internas. 
+
+Implementa \mbox{\hyperlink{classAlmondSE_a4ef9c00bd792eb8d7e7a4b3161bbdcea}{Almond\+SE}}.
+
+\Hypertarget{classFmodSoundEngine_aeb7eb2898bc2a60e37733c4fd16ec0ef}\index{FmodSoundEngine@{FmodSoundEngine}!updateSoundParameters@{updateSoundParameters}}
+\index{updateSoundParameters@{updateSoundParameters}!FmodSoundEngine@{FmodSoundEngine}}
+\doxysubsubsection{\texorpdfstring{updateSoundParameters()}{updateSoundParameters()}}
+{\footnotesize\ttfamily \label{classFmodSoundEngine_aeb7eb2898bc2a60e37733c4fd16ec0ef} 
+void Fmod\+Sound\+Engine\+::update\+Sound\+Parameters (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&}]{em}{, }\item[{\mbox{\hyperlink{structEntity}{Entity}} \&}]{entity}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Actualiza los parámetros del sonido asociado a una entidad. 
+
+Por ejemplo, puede actualizar la posición o la intensidad de un sonido.
+
+
+\begin{DoxyParams}{Parámetros}
+{\em em} & Referencia al \doxylink{classEntityManager}{Entity\+Manager}. \\
+\hline
+{\em entity} & Entidad que contiene el componente de sonido. \\
+\hline
+\end{DoxyParams}
+
+
+Implementa \mbox{\hyperlink{classAlmondSE_af852710729296d24a2795ff0afa2dcdb}{Almond\+SE}}.
+
+
+
+La documentación de esta clase está generada de los siguientes archivos\+:\begin{DoxyCompactItemize}
+\item 
+src/\+ENGINES/\+Almond\+SE/Fmod\+Sound\+Engine.\+h\item 
+src/\+ENGINES/\+Almond\+SE/Fmod\+Sound\+Engine.\+cpp\end{DoxyCompactItemize}

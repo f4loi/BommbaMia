@@ -1,0 +1,47 @@
+\doxysection{Event\+System.\+h}
+\hypertarget{EventSystem_8h_source}{}\label{EventSystem_8h_source}\index{src/Sys/EventSystem.h@{src/Sys/EventSystem.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ EVENTSYSTEM\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ EVENTSYSTEM\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}../AlmondGE/EntityManager.h"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ Define\ los\ tipos\ de\ evento\ según\ las\ necesidades\ del\ juego}}
+\DoxyCodeLine{00010\ \textcolor{keyword}{enum\ class}\ EventType\ \{}
+\DoxyCodeLine{00011\ \ \ \ \ MOVE\_RIGHT,}
+\DoxyCodeLine{00012\ \ \ \ \ MOVE\_LEFT,}
+\DoxyCodeLine{00013\ \ \ \ \ MOVE\_UP,}
+\DoxyCodeLine{00014\ \ \ \ \ MOVE\_DOWN,}
+\DoxyCodeLine{00015\ \ \ \ \ PLACE\_BOMB,}
+\DoxyCodeLine{00016\ \ \ \ \ PAUSE,}
+\DoxyCodeLine{00017\ \ \ \ \ ENTER}
+\DoxyCodeLine{00018\ \};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classEventSystem}{EventSystem}}\ \{}
+\DoxyCodeLine{00021\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{comment}{//\ Tipo\ de\ callback:\ recibe\ la\ entidad\ afectada\ por\ el\ evento}}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{using\ }EventCallback\ =\ std::function<void(\mbox{\hyperlink{structEntity}{Entity}}\&)>;}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{comment}{//\ Registra\ una\ función\ callback\ para\ un\ tipo\ de\ evento}}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{void}\ subscribe(EventType\ eventType,\ EventCallback\ callback);}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{comment}{//\ Dispara\ el\ evento\ de\ forma\ inmediata:\ se\ invocan\ todos\ los\ callbacks\ registrados}}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{void}\ triggerEvent(EventType\ eventType,\ \mbox{\hyperlink{structEntity}{Entity}}\&\ entity);}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{comment}{//\ Método\ opcional\ para\ limpiar\ todas\ las\ suscripciones}}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{void}\ clear();}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{comment}{//\ Mapa\ de\ eventos\ a\ vectores\ de\ callbacks}}
+\DoxyCodeLine{00038\ \ \ \ \ std::unordered\_map<EventType,\ std::vector<EventCallback>>\ listeners;}
+\DoxyCodeLine{00039\ \};}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ EVENTSYSTEM\_H}}
+
+\end{DoxyCode}

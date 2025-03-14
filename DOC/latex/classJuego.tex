@@ -1,0 +1,120 @@
+\doxysection{Referencia de la clase Juego}
+\hypertarget{classJuego}{}\label{classJuego}\index{Juego@{Juego}}
+Diagrama de herencia de Juego\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classJuego}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Métodos públicos}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classJuego_aef7536a71d383ffd97e50bf17828e96e}\label{classJuego_aef7536a71d383ffd97e50bf17828e96e} 
+{\bfseries Juego} (\mbox{\hyperlink{classElMotorRaylib}{El\+Motor\+Raylib}} \&motor\+Raylib)
+\item 
+void \mbox{\hyperlink{classJuego_aa7cb17336fd010806d29771af8861b65}{init}} ()
+\item 
+\Hypertarget{classJuego_aa93a3afe0d6dce6cacc9297eea3c4cd8}\label{classJuego_aa93a3afe0d6dce6cacc9297eea3c4cd8} 
+void {\bfseries reset} ()
+\item 
+\Hypertarget{classJuego_a2f817291bf02a28a70e395c02a62a33f}\label{classJuego_a2f817291bf02a28a70e395c02a62a33f} 
+void {\bfseries iniciar\+Entidades} ()
+\item 
+\Hypertarget{classJuego_accac31f6dd1aa77bae76d272753b2fe6}\label{classJuego_accac31f6dd1aa77bae76d272753b2fe6} 
+void {\bfseries iniciar\+IA} ()
+\item 
+\Hypertarget{classJuego_a2b801c81b7ea99aced90ca1a8e4fb058}\label{classJuego_a2b801c81b7ea99aced90ca1a8e4fb058} 
+void {\bfseries iniciar\+Todo} ()
+\item 
+\Hypertarget{classJuego_a306e3fe506d3a30d3b03ff7679756887}\label{classJuego_a306e3fe506d3a30d3b03ff7679756887} 
+void {\bfseries game} ()
+\item 
+\Hypertarget{classJuego_a6db57f3a38e5119333feb5cdb1d1dbdf}\label{classJuego_a6db57f3a38e5119333feb5cdb1d1dbdf} 
+void {\bfseries bucle\+Juego\+Update} ()
+\item 
+\Hypertarget{classJuego_aa333cf467940fd267e5fffd1148965c8}\label{classJuego_aa333cf467940fd267e5fffd1148965c8} 
+void {\bfseries bucle\+Juego\+Render} ()
+\item 
+\Hypertarget{classJuego_a90d375ecb32f5f802618bf36e0a36938}\label{classJuego_a90d375ecb32f5f802618bf36e0a36938} 
+bool {\bfseries get\+Tiempo} ()
+\item 
+\Hypertarget{classJuego_a5830eeb5e786b69c361b9cc728b7ed0b}\label{classJuego_a5830eeb5e786b69c361b9cc728b7ed0b} 
+void {\bfseries comprobar\+Escena} (\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, \mbox{\hyperlink{structEntity}{Entity}} \&p)
+\item 
+\Hypertarget{classJuego_aa245e54ac05bba82ae26f737a4a77988}\label{classJuego_aa245e54ac05bba82ae26f737a4a77988} 
+void {\bfseries iniciar\+Map} ()
+\item 
+\Hypertarget{classJuego_aec23412cc5bd6f135efa2c7ea9d4e383}\label{classJuego_aec23412cc5bd6f135efa2c7ea9d4e383} 
+void {\bfseries configurar\+Eventos} ()
+\item 
+\Hypertarget{classJuego_a77756ff96c6f6649b6fb92ad934bb8e9}\label{classJuego_a77756ff96c6f6649b6fb92ad934bb8e9} 
+void {\bfseries iniciar\+Ronda} ()
+\item 
+\Hypertarget{classJuego_a204e19960ecbe0357065d9803f0727e8}\label{classJuego_a204e19960ecbe0357065d9803f0727e8} 
+void {\bfseries finalizar\+Ronda} (bool gana\+Jugador, int id)
+\item 
+\Hypertarget{classJuego_a8a6e8172f3eea85e311103618f222021}\label{classJuego_a8a6e8172f3eea85e311103618f222021} 
+void {\bfseries comprobar\+Jugadores} ()
+\item 
+\Hypertarget{classJuego_a4a529c53c2dc78b8d9262def3a6722cc}\label{classJuego_a4a529c53c2dc78b8d9262def3a6722cc} 
+void {\bfseries probar\+Power\+Up} ()
+\item 
+void \mbox{\hyperlink{classJuego_a74a8689a0513f13a8dfa6729bae77ada}{update}} () override
+\item 
+void \mbox{\hyperlink{classJuego_a47650c6d1f242aa2982eaa84e1cf1992}{render}} () override
+\end{DoxyCompactItemize}
+\doxysubsection*{Métodos públicos heredados de \mbox{\hyperlink{classEscena}{Escena}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual void {\bfseries inicializar\+Escena} (\mbox{\hyperlink{classSceneManager}{Scene\+Manager}} \texorpdfstring{$\ast$}{*}manager)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Otros miembros heredados}
+\doxysubsection*{Métodos protegidos heredados de \mbox{\hyperlink{classEscena}{Escena}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSceneManager}{Scene\+Manager}} \texorpdfstring{$\ast$}{*} {\bfseries get\+ESM} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Atributos protegidos heredados de \mbox{\hyperlink{classEscena}{Escena}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSceneManager}{Scene\+Manager}} \texorpdfstring{$\ast$}{*} {\bfseries esm} = nullptr
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Documentación de funciones miembro}
+\Hypertarget{classJuego_aa7cb17336fd010806d29771af8861b65}\index{Juego@{Juego}!init@{init}}
+\index{init@{init}!Juego@{Juego}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily \label{classJuego_aa7cb17336fd010806d29771af8861b65} 
+void Juego\+::init (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Implementa \mbox{\hyperlink{classEscena}{Escena}}.
+
+\Hypertarget{classJuego_a47650c6d1f242aa2982eaa84e1cf1992}\index{Juego@{Juego}!render@{render}}
+\index{render@{render}!Juego@{Juego}}
+\doxysubsubsection{\texorpdfstring{render()}{render()}}
+{\footnotesize\ttfamily \label{classJuego_a47650c6d1f242aa2982eaa84e1cf1992} 
+void Juego\+::render (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implementa \mbox{\hyperlink{classEscena}{Escena}}.
+
+\Hypertarget{classJuego_a74a8689a0513f13a8dfa6729bae77ada}\index{Juego@{Juego}!update@{update}}
+\index{update@{update}!Juego@{Juego}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily \label{classJuego_a74a8689a0513f13a8dfa6729bae77ada} 
+void Juego\+::update (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implementa \mbox{\hyperlink{classEscena}{Escena}}.
+
+
+
+La documentación de esta clase está generada de los siguientes archivos\+:\begin{DoxyCompactItemize}
+\item 
+src/\+GAME/\+Scenes/juego.\+h\item 
+src/\+GAME/\+Scenes/juego.\+cpp\end{DoxyCompactItemize}

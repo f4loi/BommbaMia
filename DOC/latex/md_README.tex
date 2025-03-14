@@ -1,0 +1,941 @@
+\chapter{almond\+\_\+studio\+\_\+abp24}
+\hypertarget{md_README}{}\label{md_README}\index{almond\_studio\_abp24@{almond\_studio\_abp24}}
+\label{md_README_autotoc_md0}%
+\Hypertarget{md_README_autotoc_md0}%
+
+
+\mbox{[}ABPCE24\mbox{]} Proyecto de Videojuegos del grupo Almond Studio de ABP 2024/25 Rama develop
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{almond\_studio\_abp24}
+\DoxyCodeLine{├─\ CMakeLists.txt}
+\DoxyCodeLine{├─\ LICENSE}
+\DoxyCodeLine{├─\ README.md}
+\DoxyCodeLine{├─\ README\_V1.md}
+\DoxyCodeLine{├─\ assets}
+\DoxyCodeLine{│\ \ ├─\ almondLogo.png}
+\DoxyCodeLine{│\ \ ├─\ dos.png}
+\DoxyCodeLine{│\ \ ├─\ fondomenu.png}
+\DoxyCodeLine{│\ \ ├─\ gameOver.png}
+\DoxyCodeLine{│\ \ ├─\ logoJuego.png}
+\DoxyCodeLine{│\ \ ├─\ logoMenu.png}
+\DoxyCodeLine{│\ \ ├─\ sonidos}
+\DoxyCodeLine{│\ \ │\ \ ├─\ Assets}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ Externos}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ Grabados}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ Musica}
+\DoxyCodeLine{│\ \ │\ \ │\ \ └─\ Sintetizados}
+\DoxyCodeLine{│\ \ │\ \ ├─\ Build}
+\DoxyCodeLine{│\ \ │\ \ │\ \ └─\ Desktop}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ ├─\ EscenaGameOver.bank}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ ├─\ EscenaGameplay.bank}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ ├─\ EscenaMenu.bank}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ ├─\ EscenaWin.bank}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ ├─\ Master.bank}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ └─\ Master.strings.bank}
+\DoxyCodeLine{│\ \ │\ \ └─\ Metadata}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ ├─\ Asset}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{0081cce3-\/c8a1-\/473e-\/9ce8-\/0499efe8869e\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{49cce349-\/6e6e-\/4082-\/90cf-\/d6ce1f325b85\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{ae92a0ad-\/843f-\/4660-\/83ef-\/57c07ffa1f16\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{c1c3c78a-\/bcbc-\/4e9f-\/91d0-\/e694a420645e\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ └─\ \{fa762d49-\/6b4c-\/4c04-\/9f12-\/aeb670b6759f\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ ├─\ AudioFile}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{00093599-\/2414-\/452f-\/a3e2-\/f936d1da1183\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{03859040-\/bc1c-\/4fc5-\/8d46-\/0a9730beb89d\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{0c90619d-\/5c39-\/4af0-\/9e80-\/5a78e318ca3b\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{0d14629b-\/5948-\/486d-\/a7b8-\/f19982264ab7\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{0dcf3e57-\/e607-\/4882-\/bc6d-\/04326cc24469\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{0dd84241-\/d42e-\/4f02-\/9f73-\/a91f1a3ef6e2\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{0e34c13a-\/5635-\/48e4-\/beaf-\/1c57d0d9160f\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{1161e748-\/4164-\/4f23-\/98b3-\/02ab056c0023\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{116b8bf0-\/4dae-\/4ce7-\/9ccf-\/3c5ecaca2c15\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{121a1257-\/5a8e-\/4397-\/aa77-\/659c907c33d3\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{16589dbe-\/b76a-\/49f3-\/b7a9-\/22a3f637065c\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{23c78720-\/427a-\/43d1-\/b900-\/f3eeb70bc8b6\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{26f59bb3-\/9da9-\/4980-\/95b6-\/8041cf1bf09c\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{286d71bf-\/f790-\/48c6-\/b979-\/3389eefa189a\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{2ef525aa-\/5cb0-\/43f5-\/b4e1-\/84c20bea50e0\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{307bec9d-\/02c6-\/44ae-\/9289-\/4174b9451564\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{334644f3-\/150e-\/479a-\/9248-\/3a2e35b0a18e\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{37fc0e32-\/85b8-\/4233-\/9b95-\/c00d2acb7b2d\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{399110da-\/9ae8-\/4337-\/b2a6-\/75708064cc20\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{3ce85aac-\/3457-\/4887-\/b46a-\/815f0e282026\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{3e0d1876-\/c3f8-\/4067-\/a827-\/93d6b8f2d974\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{41e30599-\/8ae8-\/4816-\/bfbc-\/ae3f222e374e\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{429d4c23-\/1454-\/4ff2-\/bbeb-\/8f69bbe9bf72\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{476e44ca-\/3c93-\/4989-\/a75a-\/f8947d872e4c\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{4e8e7267-\/c967-\/4ae9-\/8489-\/c94ed61c23d0\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{549a3859-\/916d-\/4cff-\/93eb-\/f0e7f4549a5c\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{5575b755-\/ce5e-\/4ce4-\/bf6b-\/63fd5b748c29\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{55cbdd22-\/cd3c-\/4105-\/9ffe-\/6a49e654f655\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{5888ad7b-\/1a73-\/444d-\/bc3d-\/0539e5a879eb\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{5bca3585-\/a035-\/4804-\/b89f-\/02f45b012f90\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{5bd25c47-\/345b-\/4db4-\/a204-\/44ff4288e4c9\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{5c87474b-\/6ee7-\/4fa3-\/80c2-\/915f54b2f5e9\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{67cab5fd-\/6628-\/432a-\/90fb-\/8d88d36d4b58\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{7139a078-\/ca70-\/4123-\/9c1a-\/b07a4b94de02\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{72ef4d97-\/85fb-\/481b-\/b520-\/4ad40c49dc42\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{75adad9f-\/d97e-\/4e37-\/bfc1-\/9944a533e566\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{77ebdaaa-\/8aba-\/495a-\/b565-\/6d85a361f5f0\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{7ac1fca5-\/e27f-\/448e-\/8622-\/c5def33ed179\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{83334add-\/6e5d-\/4641-\/bc54-\/fc4710a55a1b\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{85a84d15-\/1a72-\/4f13-\/8f6a-\/4b6279e8f975\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{884b3801-\/bcc2-\/42a3-\/a993-\/b8fc9efa8c23\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{886bb237-\/0ebf-\/492c-\/9408-\/817b32943c2c\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{8891d346-\/495c-\/4c7e-\/a4c2-\/d15f9b0a511a\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{8ad55e93-\/e7e2-\/4955-\/9853-\/9586569417b4\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{913b9cab-\/7c54-\/478c-\/aa4a-\/683b398affc2\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{92b2ab67-\/7c76-\/4651-\/94c5-\/d6a20737fcd5\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{97698a33-\/4374-\/4e0e-\/b0cd-\/a1de6494a95e\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{9819dfc5-\/6a3c-\/45b0-\/a2da-\/5cc1a7d42c65\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{99f9e6ca-\/184f-\/4d38-\/80cf-\/f382e0e1f4d3\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{9f144a92-\/a739-\/4966-\/9f47-\/9d9e3d3a636b\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{a8d3cfd7-\/e1e5-\/4930-\/994d-\/3c769a7f22e6\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{a9e96299-\/0901-\/47a9-\/a34e-\/ecab02bfb72b\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{ad91affb-\/3953-\/4196-\/aab0-\/419cdfd9c08a\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{ae9f967f-\/f363-\/4a7a-\/a3bc-\/bc0caac018cf\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{b1c6888c-\/1498-\/40f7-\/b7b5-\/f7ff6d22603b\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{b5096996-\/51d7-\/45d0-\/84f9-\/3a364b6b421e\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{b52a3776-\/af20-\/4d17-\/bf93-\/699249805642\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{b7257a37-\/4fe6-\/494a-\/90d9-\/44f66a68adb7\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{c2b01739-\/80bd-\/433c-\/b718-\/71dad43a11fb\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{c5ce7bcc-\/77b0-\/4709-\/a446-\/a646dcf1bf23\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{ca2e4116-\/6bc3-\/4a5b-\/9e24-\/8365fae27cc3\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{cf862705-\/0625-\/4b29-\/8edd-\/5acc0d6e467f\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{d9fbb811-\/a1d7-\/4883-\/ab8c-\/82e135e3aed1\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{da7e9b63-\/2a24-\/4840-\/a38c-\/04b6811789e1\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{dd298e58-\/4830-\/4a26-\/bb9a-\/412b2e1d9e94\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{e06133ec-\/ab3c-\/47a6-\/8534-\/783080fd8026\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{e1bacefb-\/35fc-\/4f87-\/b15d-\/bf07e7d43e6f\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{e432d3b7-\/0be1-\/4d2b-\/9cdc-\/cd8b155676f8\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{e51cb0c2-\/554a-\/4efa-\/9d23-\/a1bb77c9190a\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{e6814efd-\/f220-\/4053-\/a168-\/688e62eb270d\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{e93845ff-\/f482-\/4d39-\/81c6-\/fc7b94f07627\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{e9d4d5bd-\/5d43-\/41ec-\/a406-\/b56ad6cd933a\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{ef9708f6-\/6ef6-\/4cfe-\/9058-\/ae3ec2dd3861\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{efaefea8-\/8a85-\/46d9-\/a6cf-\/4f44070b371f\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{f22c441a-\/fdeb-\/4370-\/a527-\/284c019868ee\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{f2c5af79-\/e471-\/4e89-\/8f8c-\/3edb8a915c1d\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ └─\ \{f6cea1c6-\/4ed9-\/45f4-\/ad3a-\/9acfcb148080\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ ├─\ Bank}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{4d6f58cd-\/b42f-\/4981-\/8e7f-\/23cc13301665\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{59e735b4-\/6c6e-\/4a05-\/ba67-\/630d581f3ff1\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{bfe9343e-\/36f3-\/4820-\/b21d-\/188c9c82cae8\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{c58d356d-\/ee19-\/4492-\/8d51-\/cade97b226af\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ └─\ \{f4f91f07-\/021a-\/4567-\/b182-\/06f4ef755653\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ ├─\ BankFolder}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ └─\ \{04a44975-\/c17e-\/4f67-\/b899-\/129c0c4553f2\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ ├─\ EffectPreset}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ └─\ \{356606cb-\/7893-\/4cc4-\/baff-\/65b95ccd0bf0\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ ├─\ EffectPresetFolder}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ └─\ \{cc7dc51f-\/9bcd-\/4f20-\/ae6d-\/93c38454b09f\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ ├─\ EncodingSetting}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ └─\ \{fae673ae-\/013e-\/4537-\/9a5e-\/b75460cc5f27\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ ├─\ Event}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{026eac47-\/45ad-\/4bd6-\/acc1-\/81481c7b64b0\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{079def9a-\/d646-\/4140-\/a89d-\/5dc7ae28f20b\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{09c7c092-\/5f9a-\/4ab1-\/bc88-\/6c38667fdd04\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{11d701e3-\/7f82-\/4532-\/9904-\/cd52efadd1b0\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{2a67fa4f-\/3997-\/49cc-\/9ffa-\/6b7ceef8e576\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{5c580940-\/9478-\/484e-\/9fdd-\/8a119925cf64\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{6631999f-\/f7e7-\/454b-\/b3a3-\/a7f17486876c\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{691ecd48-\/064b-\/49da-\/b36e-\/56a0ef76e0b9\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{6edea2f0-\/7371-\/47ba-\/8336-\/90c65a7eae7b\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{7c2a5858-\/0bb0-\/430a-\/a187-\/35b5af327797\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{7e06e276-\/91f5-\/42b7-\/a4da-\/9c03f75ebc45\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{9166e8b0-\/edf1-\/4d91-\/8409-\/c5e131232543\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{9ff6718b-\/775b-\/4b09-\/adb3-\/b9236242909b\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{a65b224d-\/d2a4-\/4021-\/a12c-\/585afbc90fa1\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{b098d9e6-\/9425-\/4ede-\/a973-\/b193eea76bed\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{b4590ffd-\/250a-\/4b5c-\/824f-\/a6ff22dd3bd8\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{c46882a0-\/6256-\/4673-\/8a8d-\/fa9a7ab4b25d\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{c7c1f1c5-\/4616-\/413e-\/b97b-\/52a04988028d\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{d9001538-\/0583-\/4c85-\/bd56-\/05b6da51c2d8\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{db92c895-\/f937-\/462e-\/a7da-\/d82b8aabe759\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{e801fe19-\/3844-\/472f-\/857a-\/05e76521e473\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{f6cb113c-\/2ef0-\/4829-\/abe1-\/b523933417d6\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ └─\ \{ff0e2684-\/dcb6-\/46f2-\/b713-\/7739d53f02b1\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ ├─\ EventFolder}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{023d0b41-\/b33e-\/45b3-\/b4e4-\/80c8181833f3\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{08b23473-\/eb40-\/4c0f-\/aa84-\/ffede5170501\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{0e641a5a-\/19fc-\/417f-\/a262-\/5948877cda41\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{a8a9db79-\/9751-\/4950-\/9dd4-\/49f379080d64\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{c3938fb0-\/1ccb-\/4272-\/b390-\/63497afd2fb4\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ \{ca634ca9-\/1516-\/40a0-\/b5e7-\/0105b3721bc4\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ └─\ \{f12817d1-\/ebc9-\/4f32-\/8d98-\/3638f6a0a519\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ ├─\ Master.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ ├─\ Mixer.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ ├─\ ParameterPresetFolder}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ └─\ \{74f425db-\/0ed5-\/40ec-\/90f5-\/025b5aabe117\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ ├─\ Platform}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ └─\ \{4cc3a787-\/90d1-\/4765-\/8605-\/faac3e4f2c5a\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ ├─\ ProfilerFolder}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ └─\ \{9cefa116-\/310d-\/4d1c-\/b510-\/c8256858344f\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ ├─\ Return}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ └─\ \{f1d3ed53-\/df69-\/4bdf-\/9f41-\/c0ff56f5ac9f\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ ├─\ SandboxFolder}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ └─\ \{97205e39-\/6bf3-\/40f1-\/88e6-\/941275cee1a2\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ ├─\ SnapshotGroup}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ └─\ \{2daf652a-\/4b4b-\/43d0-\/902f-\/ee7e897b8b2d\}.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ ├─\ Tags.xml}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ └─\ Workspace.xml}
+\DoxyCodeLine{│\ \ ├─\ tres.png}
+\DoxyCodeLine{│\ \ └─\ uno.png}
+\DoxyCodeLine{├─\ fmod}
+\DoxyCodeLine{│\ \ ├─\ api}
+\DoxyCodeLine{│\ \ │\ \ ├─\ core}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ examples}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ 3d}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ 3d.cflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ 3d.config}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ 3d.creator}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ 3d.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ 3d.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ 3d.files}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ 3d.includes}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ 3d.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ asyncio}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ asyncio.cflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ asyncio.config}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ asyncio.creator}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ asyncio.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ asyncio.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ asyncio.files}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ asyncio.includes}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ asyncio.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ channel\_groups}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ channel\_groups.cflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ channel\_groups.config}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ channel\_groups.creator}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ channel\_groups.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ channel\_groups.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ channel\_groups.files}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ channel\_groups.includes}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ channel\_groups.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ common.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ common.h}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ common\_platform.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ common\_platform.h}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ convolution\_reverb}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ convolution\_reverb.cflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ convolution\_reverb.config}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ convolution\_reverb.creator}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ convolution\_reverb.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ convolution\_reverb.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ convolution\_reverb.files}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ convolution\_reverb.includes}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ convolution\_reverb.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp\_custom}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ dsp\_custom.cflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ dsp\_custom.config}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ dsp\_custom.creator}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ dsp\_custom.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ dsp\_custom.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ dsp\_custom.files}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ dsp\_custom.includes}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp\_custom.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp\_effect\_per\_speaker}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ dsp\_effect\_per\_speaker.cflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ dsp\_effect\_per\_speaker.config}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ dsp\_effect\_per\_speaker.creator}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ dsp\_effect\_per\_speaker.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ dsp\_effect\_per\_speaker.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ dsp\_effect\_per\_speaker.files}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ dsp\_effect\_per\_speaker.includes}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp\_effect\_per\_speaker.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp\_inspector}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ dsp\_inspector.cflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ dsp\_inspector.config}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ dsp\_inspector.creator}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ dsp\_inspector.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ dsp\_inspector.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ dsp\_inspector.files}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ dsp\_inspector.includes}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp\_inspector.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ effects}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ effects.cflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ effects.config}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ effects.creator}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ effects.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ effects.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ effects.files}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ effects.includes}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ effects.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ gapless\_playback}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ gapless\_playback.cflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ gapless\_playback.config}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ gapless\_playback.creator}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ gapless\_playback.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ gapless\_playback.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ gapless\_playback.files}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ gapless\_playback.includes}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ gapless\_playback.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ generate\_tone}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ generate\_tone.cflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ generate\_tone.config}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ generate\_tone.creator}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ generate\_tone.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ generate\_tone.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ generate\_tone.files}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ generate\_tone.includes}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ generate\_tone.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ granular\_synth}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ granular\_synth.cflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ granular\_synth.config}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ granular\_synth.creator}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ granular\_synth.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ granular\_synth.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ granular\_synth.files}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ granular\_synth.includes}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ granular\_synth.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ load\_from\_memory}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ load\_from\_memory.cflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ load\_from\_memory.config}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ load\_from\_memory.creator}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ load\_from\_memory.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ load\_from\_memory.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ load\_from\_memory.files}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ load\_from\_memory.includes}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ load\_from\_memory.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ make}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ 3d.makefile}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ asyncio.makefile}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ channel\_groups.makefile}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ convolution\_reverb.makefile}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ dsp\_custom.makefile}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ dsp\_effect\_per\_speaker.makefile}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ dsp\_inspector.makefile}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ effects.makefile}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ gapless\_playback.makefile}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ generate\_tone.makefile}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ granular\_synth.makefile}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ load\_from\_memory.makefile}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ multiple\_speaker.makefile}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ multiple\_system.makefile}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ net\_stream.makefile}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ play\_sound.makefile}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ play\_stream.makefile}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ record.makefile}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ record\_enumeration.makefile}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ user\_created\_sound.makefile}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ media}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ drumloop.wav}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ granular}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ │\ \ ├─\ truck\_idle\_off\_01.wav}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ │\ \ ├─\ truck\_idle\_off\_02.wav}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ │\ \ ├─\ truck\_idle\_off\_03.wav}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ │\ \ ├─\ truck\_idle\_off\_04.wav}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ │\ \ ├─\ truck\_idle\_off\_05.wav}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ │\ \ └─\ truck\_idle\_off\_06.wav}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ jaguar.wav}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ singing.wav}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ standrews.wav}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ swish.wav}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ wave.mp3}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ wave\_vorbis.fsb}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ multiple\_speaker}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ multiple\_speaker.cflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ multiple\_speaker.config}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ multiple\_speaker.creator}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ multiple\_speaker.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ multiple\_speaker.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ multiple\_speaker.files}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ multiple\_speaker.includes}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ multiple\_speaker.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ multiple\_system}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ multiple\_system.cflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ multiple\_system.config}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ multiple\_system.creator}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ multiple\_system.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ multiple\_system.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ multiple\_system.files}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ multiple\_system.includes}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ multiple\_system.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ net\_stream}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ net\_stream.cflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ net\_stream.config}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ net\_stream.creator}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ net\_stream.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ net\_stream.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ net\_stream.files}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ net\_stream.includes}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ net\_stream.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ play\_sound}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ play\_sound.cflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ play\_sound.config}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ play\_sound.creator}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ play\_sound.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ play\_sound.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ play\_sound.files}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ play\_sound.includes}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ play\_sound.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ play\_stream}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ play\_stream.cflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ play\_stream.config}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ play\_stream.creator}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ play\_stream.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ play\_stream.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ play\_stream.files}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ play\_stream.includes}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ play\_stream.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ plugins}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ fmod\_codec\_raw.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ fmod\_distance\_filter.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ fmod\_gain.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ fmod\_noise.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ fmod\_rnbo.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ record}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ record.cflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ record.config}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ record.creator}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ record.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ record.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ record.files}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ record.includes}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ record.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ record\_enumeration}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ record\_enumeration.cflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ record\_enumeration.config}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ record\_enumeration.creator}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ record\_enumeration.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ record\_enumeration.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ record\_enumeration.files}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ record\_enumeration.includes}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ record\_enumeration.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ user\_created\_sound}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ user\_created\_sound.cflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ user\_created\_sound.config}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ user\_created\_sound.creator}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ user\_created\_sound.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ user\_created\_sound.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ ├─\ user\_created\_sound.files}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ │\ \ └─\ user\_created\_sound.includes}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ └─\ user\_created\_sound.cpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ inc}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ fmod.cs}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ fmod.h}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ fmod.hpp}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ fmod\_codec.h}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ fmod\_common.h}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ fmod\_dsp.cs}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ fmod\_dsp.h}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ fmod\_dsp\_effects.h}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ fmod\_errors.cs}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ fmod\_errors.h}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ └─\ fmod\_output.h}
+\DoxyCodeLine{│\ \ │\ \ │\ \ └─\ lib}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ ├─\ arm}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfmod.so}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfmod.so.13}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfmod.so.13.26}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfmodL.so}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfmodL.so.13}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ └─\ libfmodL.so.13.26}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ ├─\ arm64}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfmod.so}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfmod.so.13}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfmod.so.13.26}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfmodL.so}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfmodL.so.13}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ └─\ libfmodL.so.13.26}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ ├─\ x86}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfmod.so}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfmod.so.13}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfmod.so.13.26}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfmodL.so}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfmodL.so.13}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ └─\ libfmodL.so.13.26}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ └─\ x86\_64}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ \ \ \ ├─\ libfmod.so}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ \ \ \ ├─\ libfmod.so.13}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ \ \ \ ├─\ libfmod.so.13.26}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ \ \ \ ├─\ libfmodL.so}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ \ \ \ ├─\ libfmodL.so.13}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ \ \ \ └─\ libfmodL.so.13.26}
+\DoxyCodeLine{│\ \ │\ \ ├─\ fsbank}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ inc}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ fsbank.h}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ └─\ fsbank\_errors.h}
+\DoxyCodeLine{│\ \ │\ \ │\ \ └─\ lib}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ ├─\ x86}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfsbank.so}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfsbank.so.13}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfsbank.so.13.26}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfsbankL.so}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfsbankL.so.13}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfsbankL.so.13.26}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ ├─\ libfsbvorbis.so}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ │\ \ └─\ libopus.so}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ └─\ x86\_64}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ \ \ \ ├─\ libfsbank.so}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ \ \ \ ├─\ libfsbank.so.13}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ \ \ \ ├─\ libfsbank.so.13.26}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ \ \ \ ├─\ libfsbankL.so}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ \ \ \ ├─\ libfsbankL.so.13}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ \ \ \ ├─\ libfsbankL.so.13.26}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ \ \ \ ├─\ libfsbvorbis.so}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ \ \ \ └─\ libopus.so}
+\DoxyCodeLine{│\ \ │\ \ └─\ studio}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ ├─\ examples}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ 3d}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ 3d.cflags}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ 3d.config}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ 3d.creator}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ 3d.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ 3d.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ 3d.files}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ └─\ 3d.includes}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ 3d.cpp}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ 3d\_multi}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ 3d\_multi.cflags}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ 3d\_multi.config}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ 3d\_multi.creator}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ 3d\_multi.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ 3d\_multi.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ 3d\_multi.files}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ └─\ 3d\_multi.includes}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ 3d\_multi.cpp}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ common.cpp}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ common.h}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ common\_platform.cpp}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ common\_platform.h}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ event\_parameter}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ event\_parameter.cflags}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ event\_parameter.config}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ event\_parameter.creator}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ event\_parameter.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ event\_parameter.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ event\_parameter.files}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ └─\ event\_parameter.includes}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ event\_parameter.cpp}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ load\_banks}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ load\_banks.cflags}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ load\_banks.config}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ load\_banks.creator}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ load\_banks.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ load\_banks.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ load\_banks.files}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ └─\ load\_banks.includes}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ load\_banks.cpp}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ make}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ 3d.makefile}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ 3d\_multi.makefile}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ event\_parameter.makefile}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ load\_banks.makefile}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ music\_callbacks.makefile}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ objectpan.makefile}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ programmer\_sound.makefile}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ recording\_playback.makefile}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ └─\ simple\_event.makefile}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ media}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ Dialogue\_CN.bank}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ Dialogue\_EN.bank}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ Dialogue\_JP.bank}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ Master.bank}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ Master.strings.bank}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ Music.bank}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ SFX.bank}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ VO.bank}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ Vehicles.bank}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ └─\ programmer\_sound.fsb}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ music\_callbacks}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ music\_callbacks.cflags}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ music\_callbacks.config}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ music\_callbacks.creator}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ music\_callbacks.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ music\_callbacks.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ music\_callbacks.files}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ └─\ music\_callbacks.includes}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ music\_callbacks.cpp}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ objectpan}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ objectpan.cflags}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ objectpan.config}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ objectpan.creator}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ objectpan.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ objectpan.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ objectpan.files}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ └─\ objectpan.includes}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ objectpan.cpp}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ programmer\_sound}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ programmer\_sound.cflags}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ programmer\_sound.config}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ programmer\_sound.creator}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ programmer\_sound.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ programmer\_sound.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ programmer\_sound.files}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ └─\ programmer\_sound.includes}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ programmer\_sound.cpp}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ recording\_playback}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ recording\_playback.cflags}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ recording\_playback.config}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ recording\_playback.creator}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ recording\_playback.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ recording\_playback.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ recording\_playback.files}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ └─\ recording\_playback.includes}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ recording\_playback.cpp}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ simple\_event}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ simple\_event.cflags}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ simple\_event.config}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ simple\_event.creator}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ simple\_event.creator.shared}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ simple\_event.cxxflags}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ ├─\ simple\_event.files}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ │\ \ └─\ simple\_event.includes}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ └─\ simple\_event.cpp}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ ├─\ inc}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ fmod\_studio.cs}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ fmod\_studio.h}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ ├─\ fmod\_studio.hpp}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ │\ \ └─\ fmod\_studio\_common.h}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ └─\ lib}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ ├─\ arm}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ │\ \ ├─\ libfmodstudio.so}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ │\ \ ├─\ libfmodstudio.so.13}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ │\ \ ├─\ libfmodstudio.so.13.26}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ │\ \ ├─\ libfmodstudioL.so}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ │\ \ ├─\ libfmodstudioL.so.13}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ │\ \ └─\ libfmodstudioL.so.13.26}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ ├─\ arm64}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ │\ \ ├─\ libfmodstudio.so}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ │\ \ ├─\ libfmodstudio.so.13}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ │\ \ ├─\ libfmodstudio.so.13.26}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ │\ \ ├─\ libfmodstudioL.so}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ │\ \ ├─\ libfmodstudioL.so.13}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ │\ \ └─\ libfmodstudioL.so.13.26}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ ├─\ x86}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ │\ \ ├─\ libfmodstudio.so}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ │\ \ ├─\ libfmodstudio.so.13}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ │\ \ ├─\ libfmodstudio.so.13.26}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ │\ \ ├─\ libfmodstudioL.so}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ │\ \ ├─\ libfmodstudioL.so.13}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ │\ \ └─\ libfmodstudioL.so.13.26}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ └─\ x86\_64}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ \ \ \ ├─\ libfmodstudio.so}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ \ \ \ ├─\ libfmodstudio.so.13}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ \ \ \ ├─\ libfmodstudio.so.13.26}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ \ \ \ ├─\ libfmodstudioL.so}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ \ \ \ ├─\ libfmodstudioL.so.13}
+\DoxyCodeLine{│\ \ │\ \ \ \ \ \ \ \ \ \ \ └─\ libfmodstudioL.so.13.26}
+\DoxyCodeLine{│\ \ ├─\ bin}
+\DoxyCodeLine{│\ \ │\ \ ├─\ Qt}
+\DoxyCodeLine{│\ \ │\ \ │\ \ └─\ platforms}
+\DoxyCodeLine{│\ \ │\ \ │\ \ \ \ \ └─\ libqxcb.so}
+\DoxyCodeLine{│\ \ │\ \ ├─\ fmodprofiler}
+\DoxyCodeLine{│\ \ │\ \ ├─\ fsbank}
+\DoxyCodeLine{│\ \ │\ \ ├─\ fsbank\_gui}
+\DoxyCodeLine{│\ \ │\ \ ├─\ lib}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ libQt5Core.so.5}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ libQt5DBus.so.5}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ libQt5Gui.so.5}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ libQt5Network.so.5}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ libQt5Widgets.so.5}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ libQt5XcbQpa.so.5}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ libQt5Xml.so.5}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ libfmodL.so.13}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ libfsbankL.so.13}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ libfsbvorbis.so}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ libicudata.so.56}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ libicui18n.so.56}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ libicuuc.so.56}
+\DoxyCodeLine{│\ \ │\ \ │\ \ └─\ libopus.so}
+\DoxyCodeLine{│\ \ │\ \ └─\ qt.conf}
+\DoxyCodeLine{│\ \ ├─\ doc}
+\DoxyCodeLine{│\ \ │\ \ ├─\ FMOD\ API\ User\ Manual}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ core-\/api-\/channel.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ core-\/api-\/channelcontrol.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ core-\/api-\/channelgroup.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ core-\/api-\/common-\/dsp-\/effects.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ core-\/api-\/common.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ core-\/api-\/dsp.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ core-\/api-\/dspconnection.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ core-\/api-\/geometry.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ core-\/api-\/platform-\/android.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ core-\/api-\/platform-\/ios.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ core-\/api-\/reverb3d.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ core-\/api-\/sound.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ core-\/api-\/soundgroup.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ core-\/api-\/system.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ core-\/api.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ core-\/guide.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ effects-\/reference.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ fsbank-\/api.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ glossary.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ images}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ 3d-\/reverb.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ 3d-\/studio-\/1.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ 3d-\/studio-\/2.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ 3d-\/studio-\/3.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/chain.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/channelmix-\/grouping.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/channelmix-\/levels.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/channelmix-\/routing.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/chorus-\/wave.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/compressor.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/convolution-\/impulse.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/delay-\/wave.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/distortion-\/wave.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/echo-\/wave.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/fft-\/blackman.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/fft-\/blackmanharris.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/fft-\/hamming.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/fft-\/hanning.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/fft-\/process.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/fft-\/process.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/fft-\/rectangle.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/fft-\/triangle.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/flange-\/wave.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/limiter-\/signals.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/multibandeq-\/bands.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/normalize-\/signals.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/objectpanner-\/diagram.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/oscillator-\/waves.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/2d-\/height-\/side.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/2d-\/height.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/2d-\/stereo-\/anim.gif}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/2d-\/stereo.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/2d-\/surround-\/anim.gif}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/2d-\/surround-\/direction-\/anim.gif}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/2d-\/surround-\/discrete-\/anim.gif}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/2d-\/surround-\/discretesep-\/anim.gif}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/2d-\/surround-\/extent-\/5ch.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/2d-\/surround-\/height-\/714down.gif}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/2d-\/surround-\/height-\/714up.gif}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/2d-\/surround-\/height.gif}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/2d-\/surround-\/rotate-\/anim.gif}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/2d.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/2d.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/3d-\/extent-\/off.gif}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/3d-\/position.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/3d-\/rolloff-\/custom.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/3d-\/rolloff-\/inverse.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/3d-\/rolloff-\/invtaper.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/3d-\/rolloff-\/linear.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/3d-\/rolloff-\/linsquared.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/3d-\/surround-\/minextent.gif}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/3d-\/surround-\/soundsize.gif}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/pan-\/general-\/enabledspeakers.gif}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/send-\/return.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/sfxreverb.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/threeeq.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dsp-\/transceiver.svg}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dspnet-\/img001.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dspnet-\/img002.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dspnet-\/img003.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dspnet-\/img004.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dspnet-\/img005.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dspnet-\/img006.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dspnet-\/img007.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dspnet-\/img008.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dspnet-\/img009.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dspnet-\/img010.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dspnet-\/img011.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dspnet-\/img012.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dspnet-\/img013.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dspnet-\/img014.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ dspnet-\/img015.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ mpeg-\/frames.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ multi-\/channel-\/mpeg.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ object\_spatializer\_effect\_diagram.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ samples-\/bytes-\/milliseconds.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ studio-\/bank-\/layout.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ studio-\/thread-\/async.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ studio-\/thread-\/sync.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ └─\ virtual-\/dspgraph.png}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ platforms-\/android.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ platforms-\/html5.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ platforms-\/ios.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ platforms-\/linux.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ platforms-\/mac.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ platforms-\/openharmony.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ platforms-\/uwp.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ platforms-\/win.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ platforms.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ plugin-\/api-\/codec.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ plugin-\/api-\/dsp.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ plugin-\/api-\/output.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ plugin-\/api.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ scripts}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ └─\ language-\/selector.js}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ studio-\/api-\/bank.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ studio-\/api-\/bus.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ studio-\/api-\/commandreplay.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ studio-\/api-\/common.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ studio-\/api-\/eventdescription.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ studio-\/api-\/eventinstance.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ studio-\/api-\/system.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ studio-\/api-\/vca.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ studio-\/api.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ studio-\/guide.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ style}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ DINWeb-\/Medium.woff}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ DINWeb.woff}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ ├─\ code\_highlight.css}
+\DoxyCodeLine{│\ \ │\ \ │\ \ │\ \ └─\ docs.css}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ troubleshooting.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ welcome-\/revision-\/history.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ welcome-\/whats-\/new-\/110.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ welcome-\/whats-\/new-\/200.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ welcome-\/whats-\/new-\/201.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ welcome-\/whats-\/new-\/202.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ welcome.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ white-\/papers-\/3d-\/reverb.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ white-\/papers-\/3d-\/sounds.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ white-\/papers-\/asynchronous-\/io.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ white-\/papers-\/cpu-\/performance.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ white-\/papers-\/dsp-\/architecture.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ white-\/papers-\/dsp-\/plugin-\/api.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ white-\/papers-\/getting-\/started.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ white-\/papers-\/handle-\/system.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ white-\/papers-\/memory-\/management.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ white-\/papers-\/non-\/blocking-\/sound-\/creation.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ white-\/papers-\/spatial-\/audio.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ white-\/papers-\/studio-\/3d-\/events.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ white-\/papers-\/studio-\/threads.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ white-\/papers-\/threads.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ white-\/papers-\/transitioning-\/from-\/fmodex.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ white-\/papers-\/using-\/multiple-\/reverbs.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ ├─\ white-\/papers-\/virtual-\/voices.html}
+\DoxyCodeLine{│\ \ │\ \ │\ \ └─\ white-\/papers.html}
+\DoxyCodeLine{│\ \ │\ \ ├─\ LICENSE.TXT}
+\DoxyCodeLine{│\ \ │\ \ └─\ revision.txt}
+\DoxyCodeLine{│\ \ └─\ plugins}
+\DoxyCodeLine{│\ \ \ \ \ └─\ resonance\_audio}
+\DoxyCodeLine{│\ \ \ \ \ \ \ \ ├─\ inc}
+\DoxyCodeLine{│\ \ \ \ \ \ \ \ │\ \ └─\ RoomProperties.h}
+\DoxyCodeLine{│\ \ \ \ \ \ \ \ ├─\ lib}
+\DoxyCodeLine{│\ \ \ \ \ \ \ \ │\ \ └─\ libresonanceaudio.so}
+\DoxyCodeLine{│\ \ \ \ \ \ \ \ ├─\ license.txt}
+\DoxyCodeLine{│\ \ \ \ \ \ \ \ └─\ readme.txt}
+\DoxyCodeLine{├─\ imgui}
+\DoxyCodeLine{│\ \ └─\ src}
+\DoxyCodeLine{│\ \ \ \ \ ├─\ extras}
+\DoxyCodeLine{│\ \ \ \ \ │\ \ ├─\ FA6FreeSolidFontData.h}
+\DoxyCodeLine{│\ \ \ \ \ │\ \ ├─\ FontAwsome\_LICENSE.txt}
+\DoxyCodeLine{│\ \ \ \ \ │\ \ └─\ IconsFontAwesome6.h}
+\DoxyCodeLine{│\ \ \ \ \ ├─\ glfw3.h}
+\DoxyCodeLine{│\ \ \ \ \ ├─\ imconfig.h}
+\DoxyCodeLine{│\ \ \ \ \ ├─\ imgui.cpp}
+\DoxyCodeLine{│\ \ \ \ \ ├─\ imgui.h}
+\DoxyCodeLine{│\ \ \ \ \ ├─\ imgui\_demo.cpp}
+\DoxyCodeLine{│\ \ \ \ \ ├─\ imgui\_draw.cpp}
+\DoxyCodeLine{│\ \ \ \ \ ├─\ imgui\_impl\_glfw.cpp}
+\DoxyCodeLine{│\ \ \ \ \ ├─\ imgui\_impl\_glfw.h}
+\DoxyCodeLine{│\ \ \ \ \ ├─\ imgui\_impl\_opengl3.cpp}
+\DoxyCodeLine{│\ \ \ \ \ ├─\ imgui\_impl\_opengl3.h}
+\DoxyCodeLine{│\ \ \ \ \ ├─\ imgui\_impl\_opengl3\_loader.h}
+\DoxyCodeLine{│\ \ \ \ \ ├─\ imgui\_impl\_raylib.h}
+\DoxyCodeLine{│\ \ \ \ \ ├─\ imgui\_internal.h}
+\DoxyCodeLine{│\ \ \ \ \ ├─\ imgui\_tables.cpp}
+\DoxyCodeLine{│\ \ \ \ \ ├─\ imgui\_widgets.cpp}
+\DoxyCodeLine{│\ \ \ \ \ ├─\ imstb\_rectpack.h}
+\DoxyCodeLine{│\ \ \ \ \ ├─\ imstb\_textedit.h}
+\DoxyCodeLine{│\ \ \ \ \ ├─\ imstb\_truetype.h}
+\DoxyCodeLine{│\ \ \ \ \ ├─\ rlImGui.cpp}
+\DoxyCodeLine{│\ \ \ \ \ ├─\ rlImGui.h}
+\DoxyCodeLine{│\ \ \ \ \ └─\ rlImGuiColors.h}
+\DoxyCodeLine{├─\ main.cpp}
+\DoxyCodeLine{└─\ src}
+\DoxyCodeLine{\ \ \ ├─\ AlmondGE}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ EntityManager.cpp}
+\DoxyCodeLine{\ \ \ │\ \ └─\ EntityManager.h}
+\DoxyCodeLine{\ \ \ ├─\ CMP}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ BombaComponent.h}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ Entity.h}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ FisicaComponent.h}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ IAcomponent.h}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ PowerupComponent.h}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ RenderComponent.h}
+\DoxyCodeLine{\ \ \ │\ \ └─\ SoundComponent.h}
+\DoxyCodeLine{\ \ \ ├─\ ENGINES}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ AlmondSE}
+\DoxyCodeLine{\ \ \ │\ \ │\ \ ├─\ AlmondSE.h}
+\DoxyCodeLine{\ \ \ │\ \ │\ \ ├─\ FmodSoundEngine.cpp}
+\DoxyCodeLine{\ \ \ │\ \ │\ \ └─\ FmodSoundEngine.h}
+\DoxyCodeLine{\ \ \ │\ \ └─\ GraphicEngine}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ GUIButton.cpp}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ GUIButton.h}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ GUIManager.cpp}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ GUIManager.h}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ GUISprite.cpp}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ GUISprite.h}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ GUIcomponent.cpp}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ GUIcomponent.h}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ motorGrafico.cpp}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ └─\ motorGrafico.h}
+\DoxyCodeLine{\ \ \ ├─\ GAME}
+\DoxyCodeLine{\ \ \ │\ \ └─\ Scenes}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ ajustes.cpp}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ ajustes.h}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ escena.h}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ gameOver.cpp}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ gameOver.h}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ intro.cpp}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ intro.h}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ juego.cpp}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ juego.h}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ menu.cpp}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ menu.h}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ pintura.cpp}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ pintura.h}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ sceneManager.cpp}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ sceneManager.h}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ seleccionJuego.cpp}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ seleccionJuego.h}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ ├─\ win.cpp}
+\DoxyCodeLine{\ \ \ │\ \ \ \ \ └─\ win.h}
+\DoxyCodeLine{\ \ \ ├─\ Sys}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ BombSystem.cpp}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ BombSystem.h}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ EventSystem.cpp}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ EventSystem.h}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ FisicaControllers}
+\DoxyCodeLine{\ \ \ │\ \ │\ \ ├─\ CollisionController.cpp}
+\DoxyCodeLine{\ \ \ │\ \ │\ \ ├─\ CollisionController.h}
+\DoxyCodeLine{\ \ \ │\ \ │\ \ ├─\ ExplosionController.cpp}
+\DoxyCodeLine{\ \ \ │\ \ │\ \ ├─\ ExplosionController.h}
+\DoxyCodeLine{\ \ \ │\ \ │\ \ ├─\ MovementController.cpp}
+\DoxyCodeLine{\ \ \ │\ \ │\ \ └─\ MovementController.h}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ FisicaSystem.cpp}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ FisicaSystem.h}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ GameplaySystem.cpp}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ GameplaySystem.h}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ IAsystem.cpp}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ IAsystem.h}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ InputSystem.cpp}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ InputSystem.h}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ MapSystem.cpp}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ MapSystem.h}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ RenderSystem.cpp}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ RenderSystem.h}
+\DoxyCodeLine{\ \ \ │\ \ ├─\ SoundSystem.cpp}
+\DoxyCodeLine{\ \ \ │\ \ └─\ SoundSystem.h}
+\DoxyCodeLine{\ \ \ └─\ utils}
+\DoxyCodeLine{\ \ \ \ \ \ ├─\ Const.h}
+\DoxyCodeLine{\ \ \ \ \ \ ├─\ Scheduler}
+\DoxyCodeLine{\ \ \ \ \ \ │\ \ ├─\ Scheduler.cpp}
+\DoxyCodeLine{\ \ \ \ \ \ │\ \ ├─\ Scheduler.h}
+\DoxyCodeLine{\ \ \ \ \ \ │\ \ └─\ task.h}
+\DoxyCodeLine{\ \ \ \ \ \ ├─\ astar.cpp}
+\DoxyCodeLine{\ \ \ \ \ \ ├─\ astar.h}
+\DoxyCodeLine{\ \ \ \ \ \ ├─\ audioConfig.json}
+\DoxyCodeLine{\ \ \ \ \ \ ├─\ graph.cpp}
+\DoxyCodeLine{\ \ \ \ \ \ ├─\ graph.h}
+\DoxyCodeLine{\ \ \ \ \ \ ├─\ json.hpp}
+\DoxyCodeLine{\ \ \ \ \ \ ├─\ levelLoader.cpp}
+\DoxyCodeLine{\ \ \ \ \ \ ├─\ levelLoader.h}
+\DoxyCodeLine{\ \ \ \ \ \ ├─\ miColor.h}
+\DoxyCodeLine{\ \ \ \ \ \ ├─\ miVector2.h}
+\DoxyCodeLine{\ \ \ \ \ \ ├─\ miVector3.h}
+\DoxyCodeLine{\ \ \ \ \ \ ├─\ niveles}
+\DoxyCodeLine{\ \ \ \ \ \ │\ \ ├─\ juan.json}
+\DoxyCodeLine{\ \ \ \ \ \ │\ \ ├─\ nivel1.json}
+\DoxyCodeLine{\ \ \ \ \ \ │\ \ └─\ prueba.json}
+\DoxyCodeLine{\ \ \ \ \ \ ├─\ slotmap.hpp}
+\DoxyCodeLine{\ \ \ \ \ \ ├─\ utility.cpp}
+\DoxyCodeLine{\ \ \ \ \ \ └─\ utility.h}
+
+\end{DoxyCode}
+ 

@@ -1,0 +1,47 @@
+\doxysection{Referencia de la clase Mover\+NPC}
+\hypertarget{classMoverNPC}{}\label{classMoverNPC}\index{MoverNPC@{MoverNPC}}
+Diagrama de herencia de Mover\+NPC\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classMoverNPC}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Métodos públicos}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classMoverNPC_abb5e3cc74511bf9de462d44c2509cc1e}\label{classMoverNPC_abb5e3cc74511bf9de462d44c2509cc1e} 
+{\bfseries Mover\+NPC} (const bool \&has\+Path, const float \&distance\+Traveled, const float \&total\+Path\+Distance, const bool \&in\+Position\+To\+Place\+Bomb)
+\item 
+float \mbox{\hyperlink{classMoverNPC_af666532a3b747efcafecc4e28ed5b01a}{calculate\+Utility}} () const override
+\item 
+void \mbox{\hyperlink{classMoverNPC_ae2697c963b040f975eb9fe77fe2cd5a3}{run}} (std\+::vector$<$ std\+::vector$<$ int $>$ $>$ mapa, \mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, \mbox{\hyperlink{structEntity}{Entity}} \&e, \mbox{\hyperlink{classIASystem}{IASystem}} \&ia\+System, \mbox{\hyperlink{classBombSystem}{Bomb\+System}} \&\mbox{\hyperlink{classBombSystem}{Bomb\+System}}, \mbox{\hyperlink{classMapSystem}{Map\+System}} \&mapsystem) const override
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Documentación de funciones miembro}
+\Hypertarget{classMoverNPC_af666532a3b747efcafecc4e28ed5b01a}\index{MoverNPC@{MoverNPC}!calculateUtility@{calculateUtility}}
+\index{calculateUtility@{calculateUtility}!MoverNPC@{MoverNPC}}
+\doxysubsubsection{\texorpdfstring{calculateUtility()}{calculateUtility()}}
+{\footnotesize\ttfamily \label{classMoverNPC_af666532a3b747efcafecc4e28ed5b01a} 
+float Mover\+NPC\+::calculate\+Utility (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implementa \mbox{\hyperlink{classAction}{Action}}.
+
+\Hypertarget{classMoverNPC_ae2697c963b040f975eb9fe77fe2cd5a3}\index{MoverNPC@{MoverNPC}!run@{run}}
+\index{run@{run}!MoverNPC@{MoverNPC}}
+\doxysubsubsection{\texorpdfstring{run()}{run()}}
+{\footnotesize\ttfamily \label{classMoverNPC_ae2697c963b040f975eb9fe77fe2cd5a3} 
+void Mover\+NPC\+::run (\begin{DoxyParamCaption}\item[{std\+::vector$<$ std\+::vector$<$ int $>$ $>$}]{mapa}{, }\item[{\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&}]{em}{, }\item[{\mbox{\hyperlink{structEntity}{Entity}} \&}]{e}{, }\item[{\mbox{\hyperlink{classIASystem}{IASystem}} \&}]{ia\+System}{, }\item[{\mbox{\hyperlink{classBombSystem}{Bomb\+System}} \&}]{Bomb\+System}{, }\item[{\mbox{\hyperlink{classMapSystem}{Map\+System}} \&}]{mapsystem}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implementa \mbox{\hyperlink{classAction}{Action}}.
+
+
+
+La documentación de esta clase está generada de los siguientes archivos\+:\begin{DoxyCompactItemize}
+\item 
+src/utils/utility.\+h\item 
+src/utils/utility.\+cpp\end{DoxyCompactItemize}

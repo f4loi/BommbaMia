@@ -1,0 +1,40 @@
+\doxysection{GUIButton.\+h}
+\hypertarget{GUIButton_8h_source}{}\label{GUIButton_8h_source}\index{src/ENGINES/GraphicEngine/GUIButton.h@{src/ENGINES/GraphicEngine/GUIButton.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ GUIBUTTON\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ GUIBUTTON\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}GUIcomponent.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}../../ENGINES/AlmondSE/AlmondSE.h"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{keyword}{class\ }GUIButton\ :\ \textcolor{keyword}{public}\ GUIComponent\ \{}
+\DoxyCodeLine{00008\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00009\ \ \ \ \ std::string\ text;\ \ \ \ \ \ \ \ \textcolor{comment}{//\ Texto\ del\ botón}}
+\DoxyCodeLine{00010\ \ \ \ \ \mbox{\hyperlink{classMiColor}{MiColor}}\ normalColor;\ \ \ \ \ \textcolor{comment}{//\ Color\ normal}}
+\DoxyCodeLine{00011\ \ \ \ \ \mbox{\hyperlink{classMiColor}{MiColor}}\ hoverColor;\ \ \ \ \ \ \textcolor{comment}{//\ Color\ cuando\ el\ mouse\ está\ sobre\ el\ botón}}
+\DoxyCodeLine{00012\ \ \ \ \ \mbox{\hyperlink{classMiColor}{MiColor}}\ textColor;\ \ \ \ \ \ \ \textcolor{comment}{//\ Color\ del\ texto}}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordtype}{bool}\ isPressed;\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Estado\ del\ botón}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{comment}{//\ Sonidos}}
+\DoxyCodeLine{00016\ \ \ \ \ \mbox{\hyperlink{classAlmondSE}{AlmondSE}}*\ soundEngine;\ \ \ \ \ \ \ \textcolor{comment}{//\ Referencia\ al\ motor\ de\ sonido}}
+\DoxyCodeLine{00017\ \ \ \ \ std::string\ clickSoundPath;\ \ \textcolor{comment}{//\ Ruta\ del\ sonido\ de\ clic}}
+\DoxyCodeLine{00018\ \ \ \ \ std::string\ hoverSoundPath;\ \ \textcolor{comment}{//\ Ruta\ del\ sonido\ de\ hover}}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{bool}\ hoverPlayed;\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Controla\ si\ ya\ se\ reprodujo\ el\ sonido\ de\ hover}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00022\ \ \ \ \ GUIButton(\textcolor{keyword}{const}\ std::string\ \&\textcolor{keywordtype}{id},\ \textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y,\ \textcolor{keywordtype}{int}\ width,\ \textcolor{keywordtype}{int}\ height,\ \textcolor{keyword}{const}\ std::string\ \&text,}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classMiColor}{MiColor}}\ normalColor,\ \mbox{\hyperlink{classMiColor}{MiColor}}\ hoverColor,\ \mbox{\hyperlink{classMiColor}{MiColor}}\ textColor,\ \mbox{\hyperlink{classElMotorRaylib}{ElMotorRaylib}}\ \&motor);}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{void}\ Update()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{void}\ Draw()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{void}\ setClickSound(\mbox{\hyperlink{classAlmondSE}{AlmondSE}}\ \&engine,\ \textcolor{keyword}{const}\ std::string\ \&soundPath);}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{void}\ setHoverSound(\mbox{\hyperlink{classAlmondSE}{AlmondSE}}\ \&engine,\ \textcolor{keyword}{const}\ std::string\ \&soundPath);}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{bool}\ IsPressed()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ isPressed;\ \}}
+\DoxyCodeLine{00032\ \};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ GUIBUTTON\_H}}
+
+\end{DoxyCode}

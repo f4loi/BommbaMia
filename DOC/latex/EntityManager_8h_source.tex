@@ -1,0 +1,156 @@
+\doxysection{Entity\+Manager.\+h}
+\hypertarget{EntityManager_8h_source}{}\label{EntityManager_8h_source}\index{src/AlmondGE/EntityManager.h@{src/AlmondGE/EntityManager.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}../CMP/Entity.h"{}}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}../utils/slotmap.hpp"{}}\ \ \textcolor{comment}{//\ Incluye\ la\ estructura\ de\ Slotmap\ para\ gestionar\ componentes}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <functional>}\ \ \ \textcolor{comment}{//\ Permite\ usar\ std::function\ para\ aplicar\ funciones\ a\ entidades}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}../utils/miVector2.h"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}../utils/miVector3.h"{}}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ Clase\ EntityManager}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ Esta\ clase\ actúa\ como\ un\ gestor\ centralizado\ para\ las\ entidades\ del\ juego\ y\ sus\ componentes.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ Es\ responsable\ de\ crear,\ gestionar\ y\ eliminar\ entidades,\ así\ como\ de\ asociarles\ componentes.}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00016\ \textcolor{keyword}{class\ }EntityManager}
+\DoxyCodeLine{00017\ \{}
+\DoxyCodeLine{00018\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ \ \ \ \ *\ Constructor:\ EntityManager}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ \ \ \ *\ Inicializa\ el\ gestor\ de\ entidades\ con\ un\ tamaño\ inicial\ predeterminado.}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ \ \ \ *\ INPUTS:}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ \ \ \ *\ \ \ -\/\ defaultSize:\ Tamaño\ inicial\ para\ la\ reserva\ de\ espacio\ en\ el\ vector\ de\ entidades.}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ \ \ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Por\ defecto,\ 100.}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ \ \ \ *\ OUTPUTS:\ Ninguno.}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00028\ \ \ \ \ EntityManager(std::size\_t\ defaultSize\ =\ 100);}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ \ \ \ \ *\ Método:\ createEntity}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ \ \ \ \ *\ Crea\ una\ nueva\ entidad\ con\ un\ tipo\ especificado\ y\ un\ identificador\ único.}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ \ \ \ \ *\ INPUTS:}}
+\DoxyCodeLine{00034\ \textcolor{comment}{\ \ \ \ \ *\ \ \ -\/\ type:\ Tipo\ de\ entidad\ (EntityType)\ a\ crear.}}
+\DoxyCodeLine{00035\ \textcolor{comment}{\ \ \ \ \ *\ OUTPUTS:}}
+\DoxyCodeLine{00036\ \textcolor{comment}{\ \ \ \ \ *\ \ \ -\/\ Referencia\ a\ la\ entidad\ recién\ creada.}}
+\DoxyCodeLine{00037\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00038\ \ \ \ \ \mbox{\hyperlink{structEntity}{Entity}}\ \&createEntity(EntityType\ type);}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00040\ \textcolor{comment}{\ \ \ \ \ *\ Método:\ createEntityComponents}}
+\DoxyCodeLine{00041\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00042\ \textcolor{comment}{\ \ \ \ \ *\ Asocia\ componentes\ de\ física,\ renderizado\ y\ power-\/up\ a\ una\ entidad\ existente.}}
+\DoxyCodeLine{00043\ \textcolor{comment}{\ \ \ \ \ *\ INPUTS:}}
+\DoxyCodeLine{00044\ \textcolor{comment}{\ \ \ \ \ *\ \ \ -\/\ entity:\ Referencia\ a\ la\ entidad\ a\ la\ que\ se\ asignarán\ los\ componentes.}}
+\DoxyCodeLine{00045\ \textcolor{comment}{\ \ \ \ \ *\ \ \ -\/\ fisica:\ Componente\ de\ física\ (fisicaComponent).}}
+\DoxyCodeLine{00046\ \textcolor{comment}{\ \ \ \ \ *\ \ \ -\/\ render:\ Componente\ de\ renderizado\ (renderComponent).}}
+\DoxyCodeLine{00047\ \textcolor{comment}{\ \ \ \ \ *\ \ \ -\/\ powerUp:\ Componente\ de\ power-\/up\ (powerUpComponent).}}
+\DoxyCodeLine{00048\ \textcolor{comment}{\ \ \ \ \ *\ OUTPUTS:\ Ninguno.}}
+\DoxyCodeLine{00049\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{void}\ createEntityComponents(\mbox{\hyperlink{structEntity}{Entity}}\ \&entity,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structfisicaComponent}{fisicaComponent}}\ \&fisica,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structrenderComponent}{renderComponent}}\ \&render,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structpowerUpComponent}{powerUpComponent}}\ \&powerUp,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structsoundComponent}{soundComponent}}\ \&sound,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structbombaComponent}{bombaComponent}}\ \&bomba,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structiaComponent}{iaComponent}}\&);}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00052\ \textcolor{comment}{\ \ \ \ \ *\ Método:\ drawAll}}
+\DoxyCodeLine{00053\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00054\ \textcolor{comment}{\ \ \ \ \ *\ Dibuja\ todas\ las\ entidades\ que\ tienen\ componentes\ válidos\ de\ física\ y\ renderizado.}}
+\DoxyCodeLine{00055\ \textcolor{comment}{\ \ \ \ \ *\ INPUTS:\ Ninguno.}}
+\DoxyCodeLine{00056\ \textcolor{comment}{\ \ \ \ \ *\ OUTPUTS:\ Ninguno.}}
+\DoxyCodeLine{00057\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{void}\ drawAll();}
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00060\ \textcolor{comment}{\ \ \ \ \ *\ Método:\ eraseEntity}}
+\DoxyCodeLine{00061\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00062\ \textcolor{comment}{\ \ \ \ \ *\ Elimina\ una\ entidad\ específica\ junto\ con\ todos\ sus\ componentes\ asociados.}}
+\DoxyCodeLine{00063\ \textcolor{comment}{\ \ \ \ \ *\ INPUTS:}}
+\DoxyCodeLine{00064\ \textcolor{comment}{\ \ \ \ \ *\ \ \ -\/\ entityId:\ Identificador\ único\ de\ la\ entidad\ a\ eliminar.}}
+\DoxyCodeLine{00065\ \textcolor{comment}{\ \ \ \ \ *\ OUTPUTS:\ Ninguno.}}
+\DoxyCodeLine{00066\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordtype}{void}\ eraseEntity(\textcolor{keywordtype}{int}\ entityId);}
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00069\ \textcolor{comment}{\ \ \ \ \ *\ Método:\ getEntities}}
+\DoxyCodeLine{00070\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00071\ \textcolor{comment}{\ \ \ \ \ *\ Devuelve\ una\ lista\ de\ todas\ las\ entidades\ almacenadas.}}
+\DoxyCodeLine{00072\ \textcolor{comment}{\ \ \ \ \ *\ INPUTS:\ Ninguno.}}
+\DoxyCodeLine{00073\ \textcolor{comment}{\ \ \ \ \ *\ OUTPUTS:}}
+\DoxyCodeLine{00074\ \textcolor{comment}{\ \ \ \ \ *\ \ \ -\/\ Vector\ que\ contiene\ todas\ las\ entidades.}}
+\DoxyCodeLine{00075\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00076\ \ \ \ \ std::vector<Entity>\ getEntities();}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00078\ \textcolor{comment}{\ \ \ \ \ *\ Método:\ forEach}}
+\DoxyCodeLine{00079\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00080\ \textcolor{comment}{\ \ \ \ \ *\ Aplica\ una\ función\ a\ todas\ las\ entidades\ de\ un\ tipo\ específico.}}
+\DoxyCodeLine{00081\ \textcolor{comment}{\ \ \ \ \ *\ INPUTS:}}
+\DoxyCodeLine{00082\ \textcolor{comment}{\ \ \ \ \ *\ \ \ -\/\ tipo:\ Tipo\ de\ entidad\ (EntityType)\ a\ filtrar.}}
+\DoxyCodeLine{00083\ \textcolor{comment}{\ \ \ \ \ *\ \ \ -\/\ func:\ Función\ (std::function<void(Entity\&)>)\ a\ aplicar\ a\ cada\ entidad\ del\ tipo\ especificado.}}
+\DoxyCodeLine{00084\ \textcolor{comment}{\ \ \ \ \ *\ OUTPUTS:\ Ninguno.}}
+\DoxyCodeLine{00085\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordtype}{void}\ forEach(EntityType\ tipo,\ std::function<\textcolor{keywordtype}{void}(\mbox{\hyperlink{structEntity}{Entity}}\ \&)>\ func);}
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00088\ \textcolor{comment}{\ \ \ \ \ *\ Método:\ getEntityOfType}}
+\DoxyCodeLine{00089\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00090\ \textcolor{comment}{\ \ \ \ \ *\ Devuelve\ la\ primera\ entidad\ encontrada\ de\ un\ tipo\ específico.}}
+\DoxyCodeLine{00091\ \textcolor{comment}{\ \ \ \ \ *\ INPUTS:}}
+\DoxyCodeLine{00092\ \textcolor{comment}{\ \ \ \ \ *\ \ \ -\/\ tipo:\ Tipo\ de\ entidad\ (EntityType)\ a\ buscar.}}
+\DoxyCodeLine{00093\ \textcolor{comment}{\ \ \ \ \ *\ OUTPUTS:}}
+\DoxyCodeLine{00094\ \textcolor{comment}{\ \ \ \ \ *\ \ \ -\/\ Referencia\ a\ la\ entidad\ encontrada.}}
+\DoxyCodeLine{00095\ \textcolor{comment}{\ \ \ \ \ *\ EXCEPCIÓN:\ Lanza\ std::runtime\_error\ si\ no\ se\ encuentra\ ninguna\ entidad\ del\ tipo\ especificado.}}
+\DoxyCodeLine{00096\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00097\ \ \ \ \ \mbox{\hyperlink{structEntity}{Entity}}\ \&getEntityOfType(EntityType\ tipo);}
+\DoxyCodeLine{00098\ \ \ \ \ std::vector<Entity>\ getEntitiesByType(EntityType\ tipo);}
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00100\ \textcolor{comment}{\ \ \ \ \ *\ Método:\ getEntity}}
+\DoxyCodeLine{00101\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00102\ \textcolor{comment}{\ \ \ \ \ *\ Devuelve\ una\ entidad\ basada\ en\ su\ identificador\ único.}}
+\DoxyCodeLine{00103\ \textcolor{comment}{\ \ \ \ \ *\ INPUTS:}}
+\DoxyCodeLine{00104\ \textcolor{comment}{\ \ \ \ \ *\ \ \ -\/\ entityId:\ Identificador\ único\ de\ la\ entidad\ a\ buscar.}}
+\DoxyCodeLine{00105\ \textcolor{comment}{\ \ \ \ \ *\ OUTPUTS:}}
+\DoxyCodeLine{00106\ \textcolor{comment}{\ \ \ \ \ *\ \ \ -\/\ Referencia\ a\ la\ entidad\ encontrada.}}
+\DoxyCodeLine{00107\ \textcolor{comment}{\ \ \ \ \ *\ EXCEPCIÓN:\ Lanza\ std::runtime\_error\ si\ no\ se\ encuentra\ ninguna\ entidad\ con\ el\ ID\ especificado.}}
+\DoxyCodeLine{00108\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00109\ \ \ \ \ \mbox{\hyperlink{structEntity}{Entity}}\ \&getEntity(\textcolor{keywordtype}{int}\ entityId);}
+\DoxyCodeLine{00110\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00111\ \textcolor{comment}{\ \ \ \ \ *\ Slotmaps\ para\ la\ gestión\ de\ componentes}}
+\DoxyCodeLine{00112\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00113\ \textcolor{comment}{\ \ \ \ \ *\ Slotmaps\ son\ estructuras\ que\ permiten\ almacenar\ componentes\ de\ manera\ eficiente}}
+\DoxyCodeLine{00114\ \textcolor{comment}{\ \ \ \ \ *\ y\ acceder\ a\ ellos\ utilizando\ claves\ únicas.\ Aquí\ se\ gestionan:}}
+\DoxyCodeLine{00115\ \textcolor{comment}{\ \ \ \ \ *\ \ \ -\/\ Componentes\ de\ física\ (`fisicas`):\ Incluyen\ posición,\ movimiento,\ etc.}}
+\DoxyCodeLine{00116\ \textcolor{comment}{\ \ \ \ \ *\ \ \ -\/\ Componentes\ de\ renderizado\ (`renders`):\ Definen\ la\ apariencia\ de\ las\ entidades.}}
+\DoxyCodeLine{00117\ \textcolor{comment}{\ \ \ \ \ *\ \ \ -\/\ Componentes\ de\ power-\/ups\ (`powerUps`):\ Representan\ ventajas\ recolectables.}}
+\DoxyCodeLine{00118\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \ \ \ \ \mbox{\hyperlink{classMiVector2}{MiVector2}}\ getTilePosition(\mbox{\hyperlink{classMiVector3}{MiVector3}}\ position);}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keywordtype}{void}\ clear();}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \ \ \ \ \mbox{\hyperlink{structSlotmap}{Slotmap<fisicaComponent,\ 100>}}\ fisicas;\ \ \ \textcolor{comment}{//\ Gestor\ de\ componentes\ físicos}}
+\DoxyCodeLine{00125\ \ \ \ \ \mbox{\hyperlink{structSlotmap}{Slotmap<renderComponent,\ 100>}}\ renders;\ \ \ \textcolor{comment}{//\ Gestor\ de\ componentes\ de\ renderizado}}
+\DoxyCodeLine{00126\ \ \ \ \ \mbox{\hyperlink{structSlotmap}{Slotmap<powerUpComponent,\ 100>}}\ powerUps;\ \textcolor{comment}{//\ Gestor\ de\ componentes\ de\ power-\/ups}}
+\DoxyCodeLine{00127\ \ \ \ \ \mbox{\hyperlink{structSlotmap}{Slotmap<soundComponent,\ 100>}}\ sounds;\ \ \ \ \ \textcolor{comment}{//\ Gestor\ de\ componentes\ de\ power-\/ups}}
+\DoxyCodeLine{00128\ \ \ \ \ \mbox{\hyperlink{structSlotmap}{Slotmap<bombaComponent,\ 100>}}\ bombs;\ \ \ \ \ \textcolor{comment}{//\ Gestor\ de\ componentes\ de\ power-\/ups}}
+\DoxyCodeLine{00129\ \ \ \ \ \mbox{\hyperlink{structSlotmap}{Slotmap<iaComponent,\ 100>}}\ ia;\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Gestor\ de\ componenetes\ de\ IA}}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00133\ \textcolor{comment}{\ \ \ \ \ *\ Vector\ de\ entidades}}
+\DoxyCodeLine{00134\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00135\ \textcolor{comment}{\ \ \ \ \ *\ Almacena\ todas\ las\ entidades\ activas\ en\ el\ juego.}}
+\DoxyCodeLine{00136\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00137\ \ \ \ \ std::vector<Entity>\ entities\_;}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{keywordtype}{int}\ TILE\_SIZE\ =\ 2.0f;}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00141\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00142\ \textcolor{comment}{\ \ \ \ \ *\ ID\ único\ para\ cada\ entidad}}
+\DoxyCodeLine{00143\ \textcolor{comment}{\ \ \ \ \ *\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00144\ \textcolor{comment}{\ \ \ \ \ *\ Se\ incrementa\ automáticamente\ con\ cada\ nueva\ entidad\ creada\ para\ garantizar}}
+\DoxyCodeLine{00145\ \textcolor{comment}{\ \ \ \ \ *\ que\ cada\ entidad\ tenga\ un\ identificador\ único.}}
+\DoxyCodeLine{00146\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{keywordtype}{int}\ nextId;}
+\DoxyCodeLine{00148\ \};}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00150\ }
+
+\end{DoxyCode}

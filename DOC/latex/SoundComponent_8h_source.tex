@@ -1,0 +1,48 @@
+\doxysection{Sound\+Component.\+h}
+\hypertarget{SoundComponent_8h_source}{}\label{SoundComponent_8h_source}\index{src/CMP/SoundComponent.h@{src/CMP/SoundComponent.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structSoundEvent}{SoundEvent}}\ \{}
+\DoxyCodeLine{00006\ \ \ \ \ std::string\ eventPath;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Ruta\ del\ evento\ de\ FMOD\ (por\ ejemplo:\ "{}event:/Explosion"{})}}
+\DoxyCodeLine{00007\ \ \ \ \ \textcolor{keywordtype}{bool}\ playOnce\{\textcolor{keyword}{false}\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Indica\ si\ se\ debe\ reproducir\ una\ sola\ vez}}
+\DoxyCodeLine{00008\ \ \ \ \ \textcolor{keywordtype}{bool}\ looping\{\textcolor{keyword}{false}\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Indica\ si\ el\ sonido\ se\ repite\ en\ bucle}}
+\DoxyCodeLine{00009\ \ \ \ \ \textcolor{keywordtype}{bool}\ isPlaying\{\textcolor{keyword}{false}\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Estado\ de\ reproducción\ del\ sonido}}
+\DoxyCodeLine{00010\ \ \ \ \ \textcolor{keywordtype}{float}\ volume\{1.0f\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Volumen\ del\ sonido\ (0.0f\ a\ 1.0f)}}
+\DoxyCodeLine{00011\ \ \ \ \ std::unordered\_map<std::string,\ float>\ parameters;\ \textcolor{comment}{//\ Parámetros\ personalizados\ (ej.:\ posición,\ intensidad,\ etc.)}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordtype}{void}\ setParameter(\textcolor{keyword}{const}\ std::string\ \&name,\ \textcolor{keywordtype}{float}\ value)\ \{}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ parameters[name]\ =\ value;}
+\DoxyCodeLine{00015\ \ \ \ \ \}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{float}\ getParameter(\textcolor{keyword}{const}\ std::string\ \&name)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ it\ =\ parameters.find(name);}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (it\ !=\ parameters.end())\ ?\ it-\/>second\ :\ 0.0f;}
+\DoxyCodeLine{00020\ \ \ \ \ \}}
+\DoxyCodeLine{00021\ \};}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structsoundComponent}{soundComponent}}\ \{}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{comment}{//\ Contenedor\ de\ eventos\ de\ sonido\ asociados\ a\ la\ entidad}}
+\DoxyCodeLine{00025\ \ \ \ \ std::vector<SoundEvent>\ events;}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{comment}{//\ Agregar\ un\ nuevo\ evento\ de\ sonido}}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{void}\ addSoundEvent(\textcolor{keyword}{const}\ \mbox{\hyperlink{structSoundEvent}{SoundEvent}}\ \&event)\ \{}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ events.push\_back(event);}
+\DoxyCodeLine{00030\ \ \ \ \ \}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{comment}{//\ Puedes\ implementar\ métodos\ para\ remover\ o\ buscar\ un\ evento\ por\ su\ eventPath\ o\ un\ ID\ personalizado}}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{comment}{//\ Por\ ejemplo,\ para\ buscar\ el\ primer\ evento\ con\ cierta\ ruta:}}
+\DoxyCodeLine{00034\ \ \ \ \ \mbox{\hyperlink{structSoundEvent}{SoundEvent}}*\ getSoundEvent(\textcolor{keyword}{const}\ std::string\ \&eventPath)\ \{}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \&event\ :\ events)\ \{}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (event.eventPath\ ==\ eventPath)}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \&event;}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00040\ \ \ \ \ \}}
+\DoxyCodeLine{00041\ \};}
+\DoxyCodeLine{00042\ }
+
+\end{DoxyCode}

@@ -1,0 +1,92 @@
+\doxysection{IAcomponent.\+h}
+\hypertarget{IAcomponent_8h_source}{}\label{IAcomponent_8h_source}\index{src/CMP/IAcomponent.h@{src/CMP/IAcomponent.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ \#include\ "{}../utils/bt.h"{}}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}../utils/utility.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}../utils/graph.h"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structiaComponent}{iaComponent}}\ \{}
+\DoxyCodeLine{00008\ \ \ \ \ \textcolor{keywordtype}{bool}\ tieneBT\{\};}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \ \ \ \ \textcolor{comment}{//\ std::shared\_ptr<Sequence>\ root;}}
+\DoxyCodeLine{00011\ \ \ \ \ \textcolor{comment}{//\ std::shared\_ptr<Selector>\ selector;}}
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{comment}{//\ std::shared\_ptr<Sequence>\ sequence;}}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{comment}{//\ std::shared\_ptr<Condition>\ condition;}}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{comment}{//\ std::shared\_ptr<Act>\ act1;}}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{comment}{//\ std::shared\_ptr<Act>\ act2;}}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{comment}{//\ std::shared\_ptr<Act>\ act3;}}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{comment}{//\ std::shared\_ptr<Act>\ act4;}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{float}\ elapsedTime\{0.0f\};}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{float}\ tiempoEntreBombas\{0.3f\};\ \ \ \textcolor{comment}{//\ Duración\ en\ segundos\ de\ la\ explosión}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{float}\ waitedTime\{0.0f\};}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{float}\ tiempoEsperando\{5.0f\};\ \ \ \textcolor{comment}{//\ Duración\ en\ segundos\ de\ la\ explosión}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ \ \ \ \ \ \ ===================>\ COSAS\ DEL\ UTILITY\ <===================}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{comment}{//\ Variables\ dinámicas\ del\ juego\ (pueden\ cambiar\ en\ tiempo\ real)}}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{float}\ dangerLevel\{0.8f\};\ \ \ \ \ \ \ \ \textcolor{comment}{//\ Nivel\ de\ peligro\ actual\ (0.0\ a\ 1.0)}}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{float}\ distanceToBomb\{5.0f\};\ \ \ \ \ \textcolor{comment}{//\ Distancia\ a\ la\ bomba\ más\ cercana}}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{float}\ distanceToTarget\{10.0f\};\ \ \textcolor{comment}{//\ Distancia\ al\ objetivo}}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{comment}{//float\ distanceToNextNode\{2.0f\};\ //\ Distancia\ al\ siguiente\ nodo\ del\ camino}}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{float}\ distanceTraveled\{0.0f\};\ \ \ \ \textcolor{comment}{//\ Distancia\ caminada}}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{float}\ totalPathDistance\{0.0f\};\ \ \textcolor{comment}{//\ Distancia\ total\ del\ camino}}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{bool}\ hasPath\{\textcolor{keyword}{false}\};\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Indica\ si\ ya\ hay\ un\ camino\ calculado}}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{bool}\ inPositionToPlaceBomb\{\textcolor{keyword}{false}\};\ \ \textcolor{comment}{//\ Si\ el\ NPC\ está\ en\ posición\ para\ poner\ bomba}}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{bool}\ canEscapeAfterBomb\{\textcolor{keyword}{true}\};\ \ \textcolor{comment}{//\ Si\ puede\ escapar\ después\ de\ poner\ una\ bomba}}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{bool}\ hasHuidaPath\{\textcolor{keyword}{false}\};\ \ \ \ \ \ \ \textcolor{comment}{//\ Indica\ si\ ya\ hay\ un\ camino\ de\ huida\ calculado}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{comment}{//\ Crear\ el\ nodo\ raíz\ de\ la\ izquierda\ (gestión\ del\ A*)}}
+\DoxyCodeLine{00041\ \ \ \ \ \mbox{\hyperlink{classUtilitySelector}{UtilitySelector}}\ astarSelector;}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{comment}{//\ Crear\ hijos\ del\ nodo\ izquierdo}}
+\DoxyCodeLine{00044\ \ \ \ \ std::shared\_ptr<Action>\ crearCaminoHuida;\ }
+\DoxyCodeLine{00045\ \ \ \ \ std::shared\_ptr<Action>\ crearCaminoIda;\ \ \ \ \ }
+\DoxyCodeLine{00046\ \ \ \ \ std::shared\_ptr<Action>\ waitLeft;\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{comment}{//\ Agregar\ hijos\ al\ selector\ del\ A*}}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{comment}{//astarSelector.addAction(crearCaminoHuida);}}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{comment}{//astarSelector.addAction(crearCaminoIda);}}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{comment}{//astarSelector.addAction(waitLeft);}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{comment}{//\ Crear\ el\ nodo\ raíz\ de\ la\ derecha\ (gestión\ de\ acciones)}}
+\DoxyCodeLine{00054\ \ \ \ \ \mbox{\hyperlink{classUtilitySelector}{UtilitySelector}}\ actionsSelector;}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{comment}{//\ Crear\ hijos\ del\ nodo\ derecho}}
+\DoxyCodeLine{00057\ \ \ \ \ std::shared\_ptr<Action>\ moverNPC;}
+\DoxyCodeLine{00058\ \ \ \ \ std::shared\_ptr<Action>\ colocarBomba;}
+\DoxyCodeLine{00059\ \ \ \ \ std::shared\_ptr<Action>\ waitRight;}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ std::vector<Conexion*>\ \ camino;}
+\DoxyCodeLine{00063\ \ \ \ \ std::vector<Conexion*>\ \ caminoHuida;}
+\DoxyCodeLine{00064\ \ \ \ \ std::vector<std::vector<int>>\ casillaVisitada;}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{comment}{//debuggerIA}}
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordtype}{int}\ estadoDebugger\{0\};}
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{keywordtype}{float}\ dondeVoyX\{0\};}
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keywordtype}{float}\ dondeVoyZ\{0\};}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordtype}{float}\ buscoCaminoX\{0\};}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordtype}{float}\ buscoCaminoZ\{0\};}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{float}\ siguienteCaminoX\{0\};}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{float}\ siguienteCaminoZ\{0\};}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \ \ std::vector<float>\ camx;}
+\DoxyCodeLine{00076\ \ \ \ \ std::vector<float>\ camz;}
+\DoxyCodeLine{00077\ \ \ \ }
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordtype}{float}\ waitsUsados\{0\};\ }
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{comment}{//Variable\ para\ el\ scheduler}}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordtype}{int}\ sliceStep\{0\};}
+\DoxyCodeLine{00082\ \};}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ }
+
+\end{DoxyCode}

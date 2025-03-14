@@ -1,0 +1,351 @@
+\doxysection{motor\+Grafico.\+h}
+\hypertarget{motorGrafico_8h_source}{}\label{motorGrafico_8h_source}\index{src/ENGINES/GraphicEngine/motorGrafico.h@{src/ENGINES/GraphicEngine/motorGrafico.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ MOTORRAYLIB\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ MOTORRAYLIB\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}raylib.h"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Biblioteca\ gráfica\ Raylib}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <stdexcept>}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Manejo\ de\ excepciones}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <string>}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Uso\ de\ cadenas\ de\ texto}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}../../AlmondGE/EntityManager.h"{}}\ \textcolor{comment}{//\ Gestión\ de\ entidades\ del\ juego}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}../../utils/miVector3.h"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}../../Sys/MapSystem.h"{}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}../../Sys/FisicaSystem.h"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <GLFW/glfw3.h>}\ \textcolor{comment}{//\ Will\ drag\ system\ OpenGL\ headers}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ enableMoveOrDie;}
+\DoxyCodeLine{00016\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ PausarJuego;}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ \ \ \ Clase:\ ElMotorRaylib}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ \ \ Clase\ singleton\ que\ encapsula\ las\ funciones\ principales\ del\ motor\ gráfico\ utilizando\ Raylib.}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ \ \ Se\ encarga\ de\ inicializar\ la\ ventana,\ renderizar\ entidades,\ gestionar\ la\ cámara\ y\ dibujar\ elementos}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ \ \ como\ el\ mapa,\ HUD,\ y\ otros\ gráficos\ en\ pantalla.}}
+\DoxyCodeLine{00024\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00025\ \textcolor{keyword}{class\ }ElMotorRaylib}
+\DoxyCodeLine{00026\ \{}
+\DoxyCodeLine{00027\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00028\ \ \ \ \ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ CrearMotor}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método\ estático\ para\ inicializar\ una\ instancia\ única\ del\ motor\ gráfico.}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ \ \ \ \ \ \ \ INPUTS:}}
+\DoxyCodeLine{00034\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ w:\ Ancho\ de\ la\ ventana\ (int).}}
+\DoxyCodeLine{00035\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ h:\ Alto\ de\ la\ ventana\ (int).}}
+\DoxyCodeLine{00036\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ n:\ Nombre\ de\ la\ ventana\ (std::string).}}
+\DoxyCodeLine{00037\ \textcolor{comment}{\ \ \ \ \ \ \ \ OUTPUT:}}
+\DoxyCodeLine{00038\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ Referencia\ a\ la\ instancia\ única\ del\ motor\ gráfico.}}
+\DoxyCodeLine{00039\ \textcolor{comment}{\ \ \ \ \ \ \ \ EXCEPCIÓN:\ Lanza\ std::runtime\_error\ si\ ya\ existe\ una\ instancia\ del\ motor.}}
+\DoxyCodeLine{00040\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keyword}{static}\ ElMotorRaylib\ \&CrearMotor(\textcolor{keywordtype}{int}\ \textcolor{keyword}{const}\ w,\ \textcolor{keywordtype}{int}\ \textcolor{keyword}{const}\ h,\ \textcolor{keyword}{const}\ std::string\ \&n);}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00044\ \textcolor{comment}{\ \ \ \ \ \ \ \ Destructor:\ \string~ElMotorRaylib}}
+\DoxyCodeLine{00045\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00046\ \textcolor{comment}{\ \ \ \ \ \ \ \ Destructor\ que\ cierra\ la\ ventana\ y\ libera\ los\ recursos\ asociados\ al\ motor\ gráfico.}}
+\DoxyCodeLine{00047\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00048\ \ \ \ \ \string~ElMotorRaylib();}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00051\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ run}}
+\DoxyCodeLine{00052\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00053\ \textcolor{comment}{\ \ \ \ \ \ \ \ Verifica\ si\ la\ ventana\ está\ abierta.}}
+\DoxyCodeLine{00054\ \textcolor{comment}{\ \ \ \ \ \ \ \ OUTPUT:}}
+\DoxyCodeLine{00055\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ true:\ La\ ventana\ sigue\ abierta.}}
+\DoxyCodeLine{00056\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ false:\ La\ ventana\ está\ cerrada.}}
+\DoxyCodeLine{00057\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{bool}\ run();}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00061\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ closeMotor}}
+\DoxyCodeLine{00062\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00063\ \textcolor{comment}{\ \ \ \ \ \ \ \ Cierra\ el\ motor\ gráfico\ y\ libera\ los\ recursos\ asociados.}}
+\DoxyCodeLine{00064\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{void}\ closeMotor();}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00068\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ empezarEscena}}
+\DoxyCodeLine{00069\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00070\ \textcolor{comment}{\ \ \ \ \ \ \ \ Inicia\ el\ proceso\ de\ renderizado\ de\ una\ escena\ y\ limpia\ el\ fondo.}}
+\DoxyCodeLine{00071\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{void}\ empezarEscena();}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00075\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ acabarEscena}}
+\DoxyCodeLine{00076\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00077\ \textcolor{comment}{\ \ \ \ \ \ \ \ Finaliza\ el\ proceso\ de\ renderizado\ de\ una\ escena.}}
+\DoxyCodeLine{00078\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keywordtype}{void}\ acabarEscena();}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00082\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ dibujaEntidad}}
+\DoxyCodeLine{00083\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00084\ \textcolor{comment}{\ \ \ \ \ \ \ \ Renderiza\ una\ entidad\ en\ función\ de\ su\ tipo\ (jugador,\ bomba,\ bloque\ destructible).}}
+\DoxyCodeLine{00085\ \textcolor{comment}{\ \ \ \ \ \ \ \ INPUTS:}}
+\DoxyCodeLine{00086\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ em:\ EntityManager\ que\ gestiona\ las\ entidades.}}
+\DoxyCodeLine{00087\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ e:\ Referencia\ constante\ a\ la\ entidad\ a\ renderizar.}}
+\DoxyCodeLine{00088\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ physics:\ el\ sistema\ de\ fisicas}}
+\DoxyCodeLine{00089\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordtype}{void}\ dibujaEntidad(\mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&em,\ \mbox{\hyperlink{structEntity}{Entity}}\ \textcolor{keyword}{const}\ \&e,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classFisicaSystem}{FisicaSystem}}\ \&physics);}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00093\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ dibujaMapa}}
+\DoxyCodeLine{00094\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00095\ \textcolor{comment}{\ \ \ \ \ \ \ \ Renderiza\ el\ mapa,\ incluyendo\ el\ suelo,\ la\ cuadrícula,\ y\ los\ bloques.}}
+\DoxyCodeLine{00096\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keywordtype}{void}\ dibujaMapa(\textcolor{keyword}{const}\ std::vector<std::vector<int>>\ \&);}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00100\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ dibujaBloquesDestruibles}}
+\DoxyCodeLine{00101\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00102\ \textcolor{comment}{\ \ \ \ \ \ \ \ Renderiza\ los\ bloques\ destruibles.}}
+\DoxyCodeLine{00103\ \textcolor{comment}{\ \ \ \ \ \ \ \ INPUTS:}}
+\DoxyCodeLine{00104\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ em:\ EntityManager\ para\ gestionar\ las\ entidades\ de\ los\ bloques\ destruibles.}}
+\DoxyCodeLine{00105\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordtype}{void}\ dibujaBloquesDestruibles(\mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&em,\ \textcolor{keyword}{const}\ std::vector<std::vector<int>>\ \&);}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00109\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ dibujaHud}}
+\DoxyCodeLine{00110\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00111\ \textcolor{comment}{\ \ \ \ \ \ \ \ Renderiza\ el\ HUD\ del\ juego,\ incluyendo\ un\ contador\ de\ tiempo\ y\ otros\ elementos\ gráficos.}}
+\DoxyCodeLine{00112\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{keywordtype}{void}\ dibujaHud(\textcolor{keywordtype}{float});}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00116\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ gameRender}}
+\DoxyCodeLine{00117\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00118\ \textcolor{comment}{\ \ \ \ \ \ \ \ Renderiza\ todos\ los\ elementos\ del\ juego,\ incluyendo\ el\ mapa,\ las\ entidades,\ el\ HUD,}}
+\DoxyCodeLine{00119\ \textcolor{comment}{\ \ \ \ \ \ \ \ y\ otros\ elementos\ en\ pantalla.}}
+\DoxyCodeLine{00120\ \textcolor{comment}{\ \ \ \ \ \ \ \ INPUTS:}}
+\DoxyCodeLine{00121\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ em:\ EntityManager\ con\ las\ entidades\ del\ juego.}}
+\DoxyCodeLine{00122\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ seleccionActual:\ Elemento\ seleccionado\ en\ el\ menú\ de\ power-\/ups.}}
+\DoxyCodeLine{00123\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ ¿tiempo\ de\ juego?}}
+\DoxyCodeLine{00124\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ matriz\ del\ mapa}}
+\DoxyCodeLine{00125\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ contador\ para\ los\ 3\ segundos\ iniciales}}
+\DoxyCodeLine{00126\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ sistema\ de\ fisicas}}
+\DoxyCodeLine{00127\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/bool\ de\ si\ la\ animacion\ esta\ en\ marcha}}
+\DoxyCodeLine{00128\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{keywordtype}{void}\ gameRender(\mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&em,\ \textcolor{keywordtype}{int}\ seleccionActual,\ \textcolor{keywordtype}{float},\ \mbox{\hyperlink{classMapSystem}{MapSystem}}\ \&mapMatrix,\ \textcolor{keywordtype}{int},\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classFisicaSystem}{FisicaSystem}}\ \&physics,\ \textcolor{keywordtype}{bool}\ perdido,\ \textcolor{keywordtype}{bool}\ \&animacion,\ \textcolor{keywordtype}{bool}\ pintura);}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00132\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ menuRender}}
+\DoxyCodeLine{00133\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00134\ \textcolor{comment}{\ \ \ \ \ \ \ \ Renderiza\ el\ menú\ del\ juego.}}
+\DoxyCodeLine{00135\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordtype}{void}\ menuRender(\textcolor{keywordtype}{int});}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00139\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ iniciarMotor}}
+\DoxyCodeLine{00140\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00141\ \textcolor{comment}{\ \ \ \ \ \ \ \ Inicializa\ el\ motor\ gráfico\ configurando\ la\ cámara\ y\ estableciendo\ los\ FPS\ objetivo.}}
+\DoxyCodeLine{00142\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{keywordtype}{void}\ iniciarMotor();}
+\DoxyCodeLine{00144\ }
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00146\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ configurarCamara}}
+\DoxyCodeLine{00147\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00148\ \textcolor{comment}{\ \ \ \ \ \ \ \ Configura\ la\ posición,\ objetivo,\ y\ proyección\ de\ la\ cámara.}}
+\DoxyCodeLine{00149\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keywordtype}{void}\ configurarCamara();}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00153\ \textcolor{comment}{\ \ \ \ \ \ \ \ Métodos\ de\ renderizado\ básicos\ (Fachada)}}
+\DoxyCodeLine{00154\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00155\ \textcolor{comment}{\ \ \ \ \ \ \ \ Métodos\ que\ encapsulan\ las\ funciones\ de\ Raylib\ para\ facilitar\ el\ renderizado\ de\ cubos,\ esferas,}}
+\DoxyCodeLine{00156\ \textcolor{comment}{\ \ \ \ \ \ \ \ planos,\ triángulos,\ textos,\ lineas3D,\ rectangulos\ y\ circulos.\ Permiten\ modificar\ fácilmente\ la\ implementación\ sin\ afectar\ el\ resto\ del\ código.}}
+\DoxyCodeLine{00157\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00158\ \ \ \ \ \textcolor{keywordtype}{void}\ DibujarCubo(\mbox{\hyperlink{classMiVector3}{MiVector3}}\ position,\ \textcolor{keywordtype}{double}\ width,\ \textcolor{keywordtype}{double}\ height,\ \textcolor{keywordtype}{double}\ length,\ \mbox{\hyperlink{classMiColor}{MiColor}}\ color);}
+\DoxyCodeLine{00159\ \ \ \ \ \textcolor{keywordtype}{void}\ DibujarAlambresCubo(\mbox{\hyperlink{classMiVector3}{MiVector3}}\ position,\ \textcolor{keywordtype}{double}\ width,\ \textcolor{keywordtype}{double}\ height,\ \textcolor{keywordtype}{double}\ length,\ \mbox{\hyperlink{classMiColor}{MiColor}}\ color);}
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{keywordtype}{void}\ DibujarEsfera(\mbox{\hyperlink{classMiVector3}{MiVector3}}\ position,\ \textcolor{keywordtype}{double}\ radius,\ \mbox{\hyperlink{classMiColor}{MiColor}}\ color);}
+\DoxyCodeLine{00161\ \ \ \ \ \textcolor{keywordtype}{void}\ DibujarPlanos(\mbox{\hyperlink{classMiVector3}{MiVector3}}\ center,\ \mbox{\hyperlink{classMiVector2}{MiVector2}}\ size,\ \mbox{\hyperlink{classMiColor}{MiColor}}\ color);}
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{keywordtype}{void}\ DibujarTriangulos(\mbox{\hyperlink{classMiVector2}{MiVector2}}\ p1,\ \mbox{\hyperlink{classMiVector2}{MiVector2}}\ p2,\ \mbox{\hyperlink{classMiVector2}{MiVector2}}\ p3,\ \mbox{\hyperlink{classMiColor}{MiColor}}\ color);}
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{keywordtype}{void}\ DibujarTextos(std::string\ texto,\ \textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y,\ \textcolor{keywordtype}{int}\ tamanyoFuente,\ \mbox{\hyperlink{classMiColor}{MiColor}}\ color);}
+\DoxyCodeLine{00164\ \ \ \ \ \textcolor{keywordtype}{void}\ DibujarLinea3D(\mbox{\hyperlink{classMiVector3}{MiVector3}}\ startPos,\ \mbox{\hyperlink{classMiVector3}{MiVector3}}\ endPos,\ \mbox{\hyperlink{classMiColor}{MiColor}}\ color);}
+\DoxyCodeLine{00165\ \ \ \ \ \textcolor{keywordtype}{void}\ DibujarRectangulo(\textcolor{keywordtype}{int}\ posX,\ \textcolor{keywordtype}{int}\ posY,\ \textcolor{keywordtype}{int}\ width,\ \textcolor{keywordtype}{int}\ height,\ \mbox{\hyperlink{classMiColor}{MiColor}}\ color);}
+\DoxyCodeLine{00166\ \ \ \ \ \textcolor{keywordtype}{void}\ DibujarCirculo(\textcolor{keywordtype}{int}\ posX,\ \textcolor{keywordtype}{int}\ posY,\ \textcolor{keywordtype}{int}\ radio,\ \mbox{\hyperlink{classMiColor}{MiColor}}\ color);}
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00168\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00169\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ dibujarCuadricula}}
+\DoxyCodeLine{00170\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00171\ \textcolor{comment}{\ \ \ \ \ \ \ \ Renderiza\ una\ cuadrícula\ sobre\ el\ mapa.}}
+\DoxyCodeLine{00172\ \textcolor{comment}{\ \ \ \ \ \ \ \ INPUTS:}}
+\DoxyCodeLine{00173\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ tileSize:\ Tamaño\ de\ cada\ celda\ de\ la\ cuadrícula.}}
+\DoxyCodeLine{00174\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ gridWidth:\ Número\ de\ celdas\ en\ el\ ancho.}}
+\DoxyCodeLine{00175\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ gridHeight:\ Número\ de\ celdas\ en\ el\ alto.}}
+\DoxyCodeLine{00176\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00177\ \ \ \ \ \textcolor{keywordtype}{void}\ dibujarCuadricula(\textcolor{keywordtype}{float}\ tileSize,\ \textcolor{keywordtype}{int}\ gridWidth,\ \textcolor{keywordtype}{int}\ gridHeight);}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00179\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00180\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ manejarTiempoJuego}}
+\DoxyCodeLine{00181\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00182\ \textcolor{comment}{\ \ \ \ \ \ \ \ Actualiza\ el\ tiempo\ restante\ del\ juego.}}
+\DoxyCodeLine{00183\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00184\ \ \ \ \ \textcolor{keywordtype}{void}\ manejarTiempoJuego();}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00186\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00187\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ PintaTiempoJuego}}
+\DoxyCodeLine{00188\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00189\ \textcolor{comment}{\ \ \ \ \ \ \ \ Renderiza\ el\ tiempo\ restante\ del\ juego\ en\ pantalla.}}
+\DoxyCodeLine{00190\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00191\ \ \ \ \ \textcolor{keywordtype}{void}\ PintaTiempoJuego(\textcolor{keywordtype}{float});}
+\DoxyCodeLine{00192\ }
+\DoxyCodeLine{00193\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00194\ \textcolor{comment}{\ \ \ \ \ \ \ \ Métodos\ de\ modo\ 3D}}
+\DoxyCodeLine{00195\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00196\ \textcolor{comment}{\ \ \ \ \ \ \ \ Inician\ y\ finalizan\ el\ modo\ 3D\ para\ renderizar\ escenas\ tridimensionales.}}
+\DoxyCodeLine{00197\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00198\ \ \ \ \ \textcolor{keywordtype}{void}\ EmpezarModo3D();}
+\DoxyCodeLine{00199\ \ \ \ \ \textcolor{keywordtype}{void}\ AcabarModo3D();}
+\DoxyCodeLine{00200\ }
+\DoxyCodeLine{00201\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00202\ \textcolor{comment}{\ \ \ \ \ \ \ Métodos\ gettters}}
+\DoxyCodeLine{00203\ \textcolor{comment}{\ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00204\ \textcolor{comment}{\ \ \ \ \ \ \ DevuelvenVariables\ del\ juego;}}
+\DoxyCodeLine{00205\ \textcolor{comment}{\ \ \ */}}
+\DoxyCodeLine{00206\ \ \ \ \ \textcolor{keywordtype}{int}\ GetAlturaPantalla();}
+\DoxyCodeLine{00207\ \ \ \ \ \textcolor{keywordtype}{int}\ GetAnchuraPantalla();}
+\DoxyCodeLine{00208\ }
+\DoxyCodeLine{00209\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00210\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ introRender}}
+\DoxyCodeLine{00211\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00212\ \textcolor{comment}{\ \ \ \ \ \ \ \ Renderiza\ la\ intro\ del\ juego}}
+\DoxyCodeLine{00213\ \textcolor{comment}{\ \ \ \ \ \ \ \ INPUTS:}}
+\DoxyCodeLine{00214\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ el\ canal\ alpha\ para\ la\ transparencia\ del\ color}}
+\DoxyCodeLine{00215\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00216\ \ \ \ \ \textcolor{keywordtype}{void}\ introRender(\textcolor{keywordtype}{float});}
+\DoxyCodeLine{00217\ }
+\DoxyCodeLine{00218\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00219\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ dibujaTiempoInicial}}
+\DoxyCodeLine{00220\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00221\ \textcolor{comment}{\ \ \ \ \ \ \ \ Controla\ el\ tiempo\ inicial\ y\ el\ dibujado\ de\ los\ numeros\ de\ 3,2,1}}
+\DoxyCodeLine{00222\ \textcolor{comment}{\ \ \ \ \ \ \ \ INPUTS:}}
+\DoxyCodeLine{00223\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ el\ tiempo\ transcurrido\ para\ contabilizar\ los\ tres\ segundos}}
+\DoxyCodeLine{00224\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ bool\ de\ si\ la\ animacion\ a\ acabado}}
+\DoxyCodeLine{00225\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00226\ \ \ \ \ \textcolor{keywordtype}{void}\ dibujaTiempoInicial(\textcolor{keywordtype}{int},\ \textcolor{keywordtype}{bool});}
+\DoxyCodeLine{00227\ }
+\DoxyCodeLine{00228\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00229\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ dibujaBarraMoveOrDie}}
+\DoxyCodeLine{00230\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00231\ \textcolor{comment}{\ \ \ \ \ \ \ \ Dibuja\ la\ barra\ del\ move\ or\ die}}
+\DoxyCodeLine{00232\ \textcolor{comment}{\ \ \ \ \ \ \ \ INPUTS:}}
+\DoxyCodeLine{00233\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ el\ entitymanager,\ para\ obtener\ el\ jugador}}
+\DoxyCodeLine{00234\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00235\ \ \ \ \ \textcolor{keywordtype}{void}\ dibujaBarraMoveOrDie(\mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&em);}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00238\ \textcolor{comment}{\ \ \ \ \ \ \ \ Métodos\ controlador\ del\ debbuger}}
+\DoxyCodeLine{00239\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00240\ \textcolor{comment}{\ \ \ \ \ \ \ \ Activa\ o\ desactiva\ el\ debbuger\ pulsando\ la\ q;}}
+\DoxyCodeLine{00241\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00242\ \ \ \ \ \textcolor{keywordtype}{void}\ ActivaPintadoDebbuger();}
+\DoxyCodeLine{00243\ }
+\DoxyCodeLine{00244\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00245\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ ajustesRender}}
+\DoxyCodeLine{00246\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00247\ \textcolor{comment}{\ \ \ \ \ \ \ \ Renderiza\ los\ ajustes\ del\ juego}}
+\DoxyCodeLine{00248\ \textcolor{comment}{\ \ \ \ \ \ \ \ INPUTS:}}
+\DoxyCodeLine{00249\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/\ valor\ de\ la\ gridslide}}
+\DoxyCodeLine{00250\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00251\ \ \ \ \ \textcolor{keywordtype}{float}\ ajustesRenderMusica(\textcolor{keywordtype}{float}\ value);}
+\DoxyCodeLine{00252\ \ \ \ \ \textcolor{keywordtype}{float}\ ajustesRenderSFX(\textcolor{keywordtype}{float}\ value);}
+\DoxyCodeLine{00253\ }
+\DoxyCodeLine{00254\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00255\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ dibujaGameover}}
+\DoxyCodeLine{00256\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00257\ \textcolor{comment}{\ \ \ \ \ \ \ \ Renderiza\ la\ partida\ cuando\ has\ perdido}}
+\DoxyCodeLine{00258\ \textcolor{comment}{\ \ \ \ \ \ \ \ INPUTS:}}
+\DoxyCodeLine{00259\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/\ valor\ del\ bool\ de\ si\ ha\ perdido}}
+\DoxyCodeLine{00260\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00261\ \ \ \ \ \textcolor{keywordtype}{void}\ dibujaGameover(\textcolor{keywordtype}{bool}\ perdido);}
+\DoxyCodeLine{00262\ }
+\DoxyCodeLine{00263\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00264\ \textcolor{comment}{\ \ \ \ \ \ \ Método:\ animacionInicio}}
+\DoxyCodeLine{00265\ \textcolor{comment}{\ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00266\ \textcolor{comment}{\ \ \ \ \ \ \ Hace\ la\ animacion\ del\ inicio\ de\ la\ partida}}
+\DoxyCodeLine{00267\ \textcolor{comment}{\ \ \ \ \ \ \ INPUTS:}}
+\DoxyCodeLine{00268\ \textcolor{comment}{\ \ \ \ \ \ \ -\/\ valor\ del\ bool\ de\ si\ la\ animacion\ esta\ haciendose}}
+\DoxyCodeLine{00269\ \textcolor{comment}{\ \ \ */}}
+\DoxyCodeLine{00270\ \ \ \ \ \textcolor{keywordtype}{void}\ animacionInicio(\textcolor{keywordtype}{bool}\ \&animacion);}
+\DoxyCodeLine{00271\ }
+\DoxyCodeLine{00272\ \ \ \ \ \mbox{\hyperlink{classMiVector2}{MiVector2}}\ ObtenerPosicionMouse();}
+\DoxyCodeLine{00273\ }
+\DoxyCodeLine{00274\ \ \ \ \ \textcolor{comment}{//\ Verifica\ si\ un\ botón\ del\ mouse\ está\ siendo\ presionado}}
+\DoxyCodeLine{00275\ \ \ \ \ \textcolor{keywordtype}{bool}\ BotonMousePresionado(\textcolor{keywordtype}{int}\ boton);}
+\DoxyCodeLine{00276\ }
+\DoxyCodeLine{00277\ \ \ \ \ \textcolor{comment}{//\ Verifica\ si\ un\ botón\ del\ mouse\ está\ siendo\ soltado}}
+\DoxyCodeLine{00278\ \ \ \ \ \textcolor{keywordtype}{bool}\ BotonMouseSoltado(\textcolor{keywordtype}{int}\ boton);}
+\DoxyCodeLine{00279\ }
+\DoxyCodeLine{00280\ \ \ \ \ \textcolor{keywordtype}{int}\ CalcularAnchoTexto(\textcolor{keyword}{const}\ std::string\ \&texto,\ \textcolor{keywordtype}{int}\ tamanyoFuente);}
+\DoxyCodeLine{00281\ }
+\DoxyCodeLine{00282\ \ \ \ \ \textcolor{keywordtype}{void}\ DibujarRombo(\textcolor{keywordtype}{int}\ posX,\ \textcolor{keywordtype}{int}\ posY,\ \textcolor{keywordtype}{int}\ width,\ \textcolor{keywordtype}{int}\ height,\ \mbox{\hyperlink{classMiColor}{MiColor}}\ color);}
+\DoxyCodeLine{00283\ }
+\DoxyCodeLine{00284\ \ \ \ \ \textcolor{keywordtype}{void}\ CargarTextura(\textcolor{keyword}{const}\ std::string\ \&nombre,\ \textcolor{keyword}{const}\ std::string\ \&ruta);}
+\DoxyCodeLine{00285\ \ \ \ \ \textcolor{keywordtype}{void}\ DibujarTextura(\textcolor{keyword}{const}\ std::string\ \&nombre,\ \textcolor{keywordtype}{float}\ x,\ \textcolor{keywordtype}{float}\ y,\ \textcolor{keywordtype}{float}\ escala\ =\ 1.0f,\ \textcolor{keywordtype}{float}\ rotacion\ =\ 0.0f,\ \mbox{\hyperlink{classMiColor}{MiColor}}\ color\ =\ \{255,\ 255,\ 255,\ 255\});}
+\DoxyCodeLine{00286\ \ \ \ \ \textcolor{keywordtype}{void}\ LiberarTexturas();}
+\DoxyCodeLine{00287\ }
+\DoxyCodeLine{00288\ \ \ \ \ \textcolor{keywordtype}{void}\ pintarCuadrados(\mbox{\hyperlink{classMapSystem}{MapSystem}}\ \&mapMatrix);}
+\DoxyCodeLine{00289\ }
+\DoxyCodeLine{00290\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00291\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00292\ \textcolor{comment}{\ \ \ \ \ \ \ \ Constructor:\ ElMotorRaylib}}
+\DoxyCodeLine{00293\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00294\ \textcolor{comment}{\ \ \ \ \ \ \ \ Constructor\ privado\ para\ garantizar\ que\ la\ clase\ siga\ el\ patrón\ singleton.}}
+\DoxyCodeLine{00295\ \textcolor{comment}{\ \ \ \ \ \ \ \ INPUTS:}}
+\DoxyCodeLine{00296\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ w:\ Ancho\ de\ la\ ventana\ (int).}}
+\DoxyCodeLine{00297\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ h:\ Alto\ de\ la\ ventana\ (int).}}
+\DoxyCodeLine{00298\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ n:\ Nombre\ de\ la\ ventana\ (std::string).}}
+\DoxyCodeLine{00299\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00300\ \ \ \ \ ElMotorRaylib(\textcolor{keywordtype}{int}\ \textcolor{keyword}{const}\ w,\ \textcolor{keywordtype}{int}\ \textcolor{keyword}{const}\ h,\ \textcolor{keyword}{const}\ std::string\ \&n);}
+\DoxyCodeLine{00301\ }
+\DoxyCodeLine{00302\ \ \ \ \ \textcolor{comment}{//\ Dimensiones\ de\ la\ ventana}}
+\DoxyCodeLine{00303\ \ \ \ \ \textcolor{keywordtype}{int}\ width\_\{\},\ height\_\{\};}
+\DoxyCodeLine{00304\ }
+\DoxyCodeLine{00305\ \ \ \ \ \textcolor{comment}{//\ Nombre\ de\ la\ ventana}}
+\DoxyCodeLine{00306\ \ \ \ \ std::string\ \textcolor{keyword}{const}\ nombre\_\{\};}
+\DoxyCodeLine{00307\ }
+\DoxyCodeLine{00308\ \ \ \ \ \textcolor{comment}{//\ Cámara\ 3D}}
+\DoxyCodeLine{00309\ \ \ \ \ Camera3D\ camera\_;}
+\DoxyCodeLine{00310\ }
+\DoxyCodeLine{00311\ \ \ \ \ \textcolor{comment}{/*\ Variables\ para\ la\ gestión\ del\ tiempo\ de\ juego}}
+\DoxyCodeLine{00312\ \textcolor{comment}{\ \ \ \ int\ contadorCuadrosJuego\ =\ 0;}}
+\DoxyCodeLine{00313\ \textcolor{comment}{\ \ \ \ const\ int\ cuadrosMaximosJuego\ =\ 10800;\ //\ Máximo\ de\ cuadros\ por\ partida\ (equivalente\ a\ 3\ minutos)}}
+\DoxyCodeLine{00314\ \textcolor{comment}{\ \ \ \ bool\ compruebaJuego;}}
+\DoxyCodeLine{00315\ \textcolor{comment}{\ \ \ \ int\ minutosDeJuego\ =\ 3;*/}}
+\DoxyCodeLine{00316\ }
+\DoxyCodeLine{00317\ \ \ \ \ \textcolor{comment}{//\ Instancia\ única\ del\ motor\ (Singleton)}}
+\DoxyCodeLine{00318\ \ \ \ \ \textcolor{keyword}{static}\ ElMotorRaylib\ *instancia\_;}
+\DoxyCodeLine{00319\ }
+\DoxyCodeLine{00320\ \ \ \ \ \textcolor{comment}{//\ para\ los\ tres\ segundos\ del\ inicio}}
+\DoxyCodeLine{00321\ \ \ \ \ Texture2D\ tres;}
+\DoxyCodeLine{00322\ \ \ \ \ Texture2D\ dos;}
+\DoxyCodeLine{00323\ \ \ \ \ Texture2D\ uno;}
+\DoxyCodeLine{00324\ \ \ \ \ Texture2D\ logoTexture;}
+\DoxyCodeLine{00325\ \ \ \ \ Texture2D\ GameOver;}
+\DoxyCodeLine{00326\ }
+\DoxyCodeLine{00327\ \ \ \ \ std::unordered\_map<std::string,\ Texture2D>\ texturasCargadas;\ \textcolor{comment}{//\ Almacena\ las\ texturas\ cargadas\ por\ nombre}}
+\DoxyCodeLine{00328\ }
+\DoxyCodeLine{00329\ \ \ \ \ \textcolor{keywordtype}{bool}\ cargado\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00330\ \ \ \ \ \textcolor{comment}{//\ para\ pintar\ o\ no\ el\ debugger}}
+\DoxyCodeLine{00331\ \ \ \ \ \textcolor{keywordtype}{bool}\ pintaDebugger;}
+\DoxyCodeLine{00332\ \ \ \ \ \textcolor{keywordtype}{bool}\ show\_debugger\_window\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00333\ }
+\DoxyCodeLine{00334\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00335\ \textcolor{comment}{\ \ \ \ \ \ \ \ Método:\ ImGuiRendeUI}}
+\DoxyCodeLine{00336\ \textcolor{comment}{\ \ \ \ \ \ \ \ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00337\ \textcolor{comment}{\ \ \ \ \ \ \ \ Pinta\ el\ debugger}}
+\DoxyCodeLine{00338\ \textcolor{comment}{\ \ \ \ \ \ \ \ INPUTS:}}
+\DoxyCodeLine{00339\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ entitymanager}}
+\DoxyCodeLine{00340\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ \ \ -\/\ matriz\ del\ juego}}
+\DoxyCodeLine{00341\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00342\ \ \ \ \ \textcolor{keywordtype}{void}\ ImGuiRendeUI(\mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&em,\ \mbox{\hyperlink{classMapSystem}{MapSystem}}\ \&mapMatrix,\ \ \mbox{\hyperlink{classFisicaSystem}{FisicaSystem}}\ \ \textcolor{keyword}{const}\ \&fisicasys);}
+\DoxyCodeLine{00343\ \};}
+\DoxyCodeLine{00344\ }
+\DoxyCodeLine{00345\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ MOTORRAYLIB\_H}}
+
+\end{DoxyCode}

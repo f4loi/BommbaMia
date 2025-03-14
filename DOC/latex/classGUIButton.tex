@@ -1,0 +1,85 @@
+\doxysection{Referencia de la clase GUIButton}
+\hypertarget{classGUIButton}{}\label{classGUIButton}\index{GUIButton@{GUIButton}}
+Diagrama de herencia de GUIButton\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classGUIButton}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Métodos públicos}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classGUIButton_abb5f350edc85ddd97c4d3b3b81f96fe3}\label{classGUIButton_abb5f350edc85ddd97c4d3b3b81f96fe3} 
+{\bfseries GUIButton} (const std\+::string \&id, int x, int y, int width, int height, const std\+::string \&text, \mbox{\hyperlink{classMiColor}{Mi\+Color}} normal\+Color, \mbox{\hyperlink{classMiColor}{Mi\+Color}} hover\+Color, \mbox{\hyperlink{classMiColor}{Mi\+Color}} text\+Color, \mbox{\hyperlink{classElMotorRaylib}{El\+Motor\+Raylib}} \&motor)
+\item 
+void \mbox{\hyperlink{classGUIButton_a99a9a05795cf79e7216cbf90ef146e1c}{Update}} () override
+\item 
+void \mbox{\hyperlink{classGUIButton_a1457f6e91a788c561e36141263d972ae}{Draw}} () override
+\item 
+\Hypertarget{classGUIButton_adf9ec6cd180c73bb1a9053e6b4530d8c}\label{classGUIButton_adf9ec6cd180c73bb1a9053e6b4530d8c} 
+void {\bfseries set\+Click\+Sound} (\mbox{\hyperlink{classAlmondSE}{Almond\+SE}} \&engine, const std\+::string \&sound\+Path)
+\item 
+\Hypertarget{classGUIButton_a1d7cb7a9dfd3dbc5916942b9af5c9f8d}\label{classGUIButton_a1d7cb7a9dfd3dbc5916942b9af5c9f8d} 
+void {\bfseries set\+Hover\+Sound} (\mbox{\hyperlink{classAlmondSE}{Almond\+SE}} \&engine, const std\+::string \&sound\+Path)
+\item 
+\Hypertarget{classGUIButton_a028a2522ef3b506336edc01eaae71bfe}\label{classGUIButton_a028a2522ef3b506336edc01eaae71bfe} 
+bool {\bfseries Is\+Pressed} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Métodos públicos heredados de \mbox{\hyperlink{classGUIComponent}{GUIComponent}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries GUIComponent} (const std\+::string \&id, int x, int y, int width, int height, \mbox{\hyperlink{classElMotorRaylib}{El\+Motor\+Raylib}} \&motor)
+\item 
+virtual bool {\bfseries Is\+Mouse\+Over} () const
+\item 
+std\+::string {\bfseries Get\+Id} () const
+\item 
+void {\bfseries Set\+Position} (int newX, int newY)
+\item 
+void {\bfseries Set\+Size} (int new\+Width, int new\+Height)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Otros miembros heredados}
+\doxysubsection*{Atributos protegidos heredados de \mbox{\hyperlink{classGUIComponent}{GUIComponent}}}
+\begin{DoxyCompactItemize}
+\item 
+int {\bfseries x}
+\item 
+int {\bfseries y}
+\item 
+int {\bfseries width}
+\item 
+int {\bfseries height}
+\item 
+std\+::string {\bfseries id}
+\item 
+\mbox{\hyperlink{classElMotorRaylib}{El\+Motor\+Raylib}} \& {\bfseries motor}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Documentación de funciones miembro}
+\Hypertarget{classGUIButton_a1457f6e91a788c561e36141263d972ae}\index{GUIButton@{GUIButton}!Draw@{Draw}}
+\index{Draw@{Draw}!GUIButton@{GUIButton}}
+\doxysubsubsection{\texorpdfstring{Draw()}{Draw()}}
+{\footnotesize\ttfamily \label{classGUIButton_a1457f6e91a788c561e36141263d972ae} 
+void GUIButton\+::\+Draw (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implementa \mbox{\hyperlink{classGUIComponent}{GUIComponent}}.
+
+\Hypertarget{classGUIButton_a99a9a05795cf79e7216cbf90ef146e1c}\index{GUIButton@{GUIButton}!Update@{Update}}
+\index{Update@{Update}!GUIButton@{GUIButton}}
+\doxysubsubsection{\texorpdfstring{Update()}{Update()}}
+{\footnotesize\ttfamily \label{classGUIButton_a99a9a05795cf79e7216cbf90ef146e1c} 
+void GUIButton\+::\+Update (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implementa \mbox{\hyperlink{classGUIComponent}{GUIComponent}}.
+
+
+
+La documentación de esta clase está generada de los siguientes archivos\+:\begin{DoxyCompactItemize}
+\item 
+src/\+ENGINES/\+Graphic\+Engine/GUIButton.\+h\item 
+src/\+ENGINES/\+Graphic\+Engine/GUIButton.\+cpp\end{DoxyCompactItemize}
