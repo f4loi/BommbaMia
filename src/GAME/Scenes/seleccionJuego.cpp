@@ -3,8 +3,9 @@
 #include "../AlmondGE/EntityManager.h"
 #include "../utils/Const.h"
 
-Seleccion::Seleccion(std::shared_ptr<AlmondSE> soundEngine)
-    : soundEngine(std::move(soundEngine)) {}
+Seleccion::Seleccion()
+{
+}
 
 Seleccion::~Seleccion()
 {
@@ -28,13 +29,11 @@ void Seleccion::iniciarSeleccion()
 
     guiManager.agregarBoton(
         "clasico",
-        posXBotones-150, posYInicial,
+        posXBotones - 150, posYInicial,
         anchoBoton, altoBoton,
         "MODO CLASICO",
         colorBotonNormal, colorBotonHover, colorTextoBoton,
-        motorRaylib, *soundEngine,
-        "event:/PowerUps/RecogerItem", // Sonido clic
-        "event:/PowerUps/RecogerItem"  // Sonido hover
+        motorRaylib // Sonido hover
     );
 
     guiManager.agregarBoton(
@@ -43,16 +42,13 @@ void Seleccion::iniciarSeleccion()
         anchoBoton, altoBoton,
         "MODO PINTURA",
         colorBotonNormal, colorBotonHover, colorTextoBoton,
-        motorRaylib, *soundEngine,
-        "event:/PowerUps/RecogerItem",
-        "event:/PowerUps/RecogerItem");
+        motorRaylib);
 }
 
 void Seleccion::bucleSeleccionUpdate()
 {
     guiManager.Update();
     manejarClicBoton();
-    soundEngine->update();
 }
 
 void Seleccion::bucleSeleccionRender()
@@ -76,17 +72,17 @@ void Seleccion::manejarClicBoton()
         // Acciones según el botón presionado
         if (id == "clasico")
         {
-            
-            //guiManager.limpiarComponentes();
+
+            // guiManager.limpiarComponentes();
             motorRaylib.LiberarTexturas();
             this->getESM()->SetAnterior(0);
             this->getESM()->cambiarEstado("Juego");
         }
         else if (id == "pintura")
         {
-            
+
             motorRaylib.LiberarTexturas();
-            //guiManager.limpiarComponentes();
+            // guiManager.limpiarComponentes();
             this->getESM()->SetAnterior(0);
             this->getESM()->cambiarEstado("Pintura");
         }

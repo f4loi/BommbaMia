@@ -1,0 +1,45 @@
+\doxysection{GUIManager.\+h}
+\hypertarget{GUIManager_8h_source}{}\label{GUIManager_8h_source}\index{src/ENGINES/GraphicEngine/GUIManager.h@{src/ENGINES/GraphicEngine/GUIManager.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ GUIMANAGER\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ GUIMANAGER\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}GUIcomponent.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}../../ENGINES/AlmondSE/AlmondSE.h"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }GUIManager}
+\DoxyCodeLine{00010\ \{}
+\DoxyCodeLine{00011\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00012\ \ \ \ \ std::vector<GUIComponent\ *>\ components;\ \textcolor{comment}{//\ Almacena\ todos\ los\ componentes}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00015\ \ \ \ \ GUIManager()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00016\ \ \ \ \ \string~GUIManager();}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{void}\ AddComponent(\mbox{\hyperlink{classGUIComponent}{GUIComponent}}\ *component);}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{void}\ Update();}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{void}\ Draw();}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{void}\ limpiarComponentes();}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{comment}{//\ Agregar\ botones\ con\ soporte\ de\ sonido}}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{void}\ agregarBoton(\textcolor{keyword}{const}\ std::string\ \&\textcolor{keywordtype}{id},\ \textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y,\ \textcolor{keywordtype}{int}\ width,\ \textcolor{keywordtype}{int}\ height,}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\ \&text,\ \mbox{\hyperlink{classMiColor}{MiColor}}\ color,\ \mbox{\hyperlink{classMiColor}{MiColor}}\ hoverColor,}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classMiColor}{MiColor}}\ textColor,\ \mbox{\hyperlink{classElMotorRaylib}{ElMotorRaylib}}\ \&motorRaylib,}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classAlmondSE}{AlmondSE}}\ \&soundEngine,\ \textcolor{keyword}{const}\ std::string\ \&clickSound,}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\ \&hoverSound);}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \mbox{\hyperlink{classGUIComponent}{GUIComponent}}\ *GetComponentById(\textcolor{keyword}{const}\ std::string\ \&\textcolor{keywordtype}{id});}
+\DoxyCodeLine{00031\ \ \ \ \ std::vector<std::string>\ obtenerBotonesPresionados()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{bool}\ estaVacio()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{void}\ AgregarSprite(\textcolor{keyword}{const}\ std::string\ \&\textcolor{keywordtype}{id},\ \textcolor{keyword}{const}\ std::string\ \&spriteName,\ }
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y,\ \textcolor{keywordtype}{int}\ width,\ \textcolor{keywordtype}{int}\ height,\mbox{\hyperlink{classElMotorRaylib}{ElMotorRaylib}}\&\ motorRaylib,\ \textcolor{keywordtype}{float}\ scale\ =\ 1.0f,}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ rotation\ =\ 0.0f,\ \mbox{\hyperlink{classMiColor}{MiColor}}\ tint\ =\ \{255,\ 255,\ 255,\ 255\});}
+\DoxyCodeLine{00037\ \};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ GUIMANAGER\_H}}
+
+\end{DoxyCode}

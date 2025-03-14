@@ -23,16 +23,14 @@ public:
     // Agregar botones con soporte de sonido
     void agregarBoton(const std::string &id, int x, int y, int width, int height,
                       const std::string &text, MiColor color, MiColor hoverColor,
-                      MiColor textColor, ElMotorRaylib &motorRaylib,
-                      AlmondSE &soundEngine, const std::string &clickSound,
-                      const std::string &hoverSound);
+                      MiColor textColor, ElMotorRaylib &motorRaylib );
 
     GUIComponent *GetComponentById(const std::string &id);
     std::vector<std::string> obtenerBotonesPresionados() const;
     bool estaVacio() const;
 
-    void AgregarSprite(const std::string &id, const std::string &spriteName, 
-                       int x, int y, int width, int height,ElMotorRaylib& motorRaylib, float scale = 1.0f,
+    void AgregarSprite(const std::string &id, const std::string &spriteName,
+                       int x, int y, int width, int height, ElMotorRaylib &motorRaylib, float scale = 1.0f,
                        float rotation = 0.0f, MiColor tint = {255, 255, 255, 255});
 };
 

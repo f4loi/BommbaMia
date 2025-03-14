@@ -10,9 +10,9 @@
 // ================================================================
 //                CONSTRUCTOR Y DESTRUCTOR
 // ================================================================
-Juego::Juego(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine)
+Juego::Juego(ElMotorRaylib &motorRaylib)
     : motorRaylib(motorRaylib),
-      soundEngine(std::move(soundEngine)), // Asignar el shared_ptr
+      
       renderSys(motorRaylib, em),
       jugando(true),
       physics(),
@@ -35,10 +35,10 @@ Juego::Juego(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine)
 
 Juego::~Juego()
 {
-    if (soundEngine)
-    {
-        soundEngine->shutdown();
-    }
+    // if (soundEngine)
+    // {
+    //     soundEngine->shutdown();
+    // }
     eventSystem.clear();
     em.clear();
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
@@ -124,22 +124,6 @@ void Juego::iniciarEntidades()
 
     em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3);
 
-    Entity &musicaPartida = em.createEntity(EntityType::SOUND);
-    fisicaComponent fisicaMusica{};
-    MiColor colorPersonalizado3(0, 0, 0, 0);
-    renderComponent renderMusica{0, colorPersonalizado3};
-    soundComponent soundMusica{
-        "event:/Musica/TemaPropio", // Ruta del evento
-        false,                      // Reproducir inmediatamente
-        false,                      // En bucle
-        false,                      // Está reproduciendo
-        1.0f                        // Volumen predeterminado
-    };
-    powerUpComponent powerBloqueMusica{};
-    bombaComponent bombaMusica{};
-    iaComponent musicatieneBT{false};
-
-    em.createEntityComponents(musicaPartida, fisicaMusica, renderMusica, powerBloqueMusica, soundMusica, bombaMusica, musicatieneBT);
 }
 
 void Juego::iniciarMap()
@@ -204,7 +188,7 @@ void Juego::iniciarTodo()
 
     motorRaylib.iniciarMotor();
 
-    soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
+    //soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
@@ -215,8 +199,7 @@ void Juego::reset()
 {
     // Detener la música de la partida.
 
-    Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
-    soundEngine->stopSound(em, musicaPartida);
+    
 
     eventSystem.clear();
     // Eliminar todas las entidades existentes.
@@ -268,16 +251,16 @@ void Juego::bucleJuegoUpdate()
     {
         if (!segundosIniciales && !perdido && !animacion)
         {
-            Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
-            soundEngine->playSound(em, musicaPartida);
-            if (this->getESM()->estado == 3)
-            {
-                soundEngine->pauseSound(em, musicaPartida, true);
-            }
-            else
-            {
-                soundEngine->pauseSound(em, musicaPartida, false);
-            }
+            //Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
+            //soundEngine->playSound(em, musicaPartida);
+            // if (this->getESM()->estado == 3)
+            // {
+            //     soundEngine->pauseSound(em, musicaPartida, true);
+            // }
+            // else
+            // {
+            //     soundEngine->pauseSound(em, musicaPartida, false);
+            // }
             // 1) Actualizar input del jugador
             inputSystem.actualizarInputMap(player);
             const auto &inputMap = inputSystem.getInputMap();
@@ -311,7 +294,7 @@ void Juego::bucleJuegoUpdate()
                 fisicaPlayer.estuneo = true;
             }
             // 3 Actualizar bombas
-            bombSystem.updateBombs(em, soundEngine.get(), deltaTime, mapSystem);
+            bombSystem.updateBombs(em, deltaTime, mapSystem);
 
             // 4) Actualizar IA:
             scheduler.updateIA();
@@ -324,7 +307,7 @@ void Juego::bucleJuegoUpdate()
     }
 
     // 5) Actualizar sistema de audio
-    soundEngine->update();
+    //soundEngine->update();
 
     // 6) Comprobar condiciones del juego
     comprobarJugadores();

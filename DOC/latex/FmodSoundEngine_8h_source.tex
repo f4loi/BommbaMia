@@ -1,0 +1,58 @@
+\doxysection{Fmod\+Sound\+Engine.\+h}
+\hypertarget{FmodSoundEngine_8h_source}{}\label{FmodSoundEngine_8h_source}\index{src/ENGINES/AlmondSE/FmodSoundEngine.h@{src/ENGINES/AlmondSE/FmodSoundEngine.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}AlmondSE.h"{}}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}../../AlmondGE/EntityManager.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <fmod\_studio.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <fmod\_errors.h>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ Macro\ para\ verificación\ de\ errores\ FMOD}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ ERR\_CHECK(result)\ \(\backslash\)}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\ \ \ \ if\ ((result)\ !=\ FMOD\_OK)\ \{\ \(\backslash\)}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ std::cerr\ <<\ "{}FMOD\ Error:\ "{}\ <<\ FMOD\_ErrorString(result)\ <<\ std::endl;\ \(\backslash\)}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\ \ \ \ \}}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{class\ }FmodSoundEngine\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAlmondSE}{AlmondSE}}\ \{}
+\DoxyCodeLine{00018\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keyword}{explicit}\ FmodSoundEngine(\mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&entityManager);}
+\DoxyCodeLine{00020\ \ \ \ \ \string~FmodSoundEngine()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classFmodSoundEngine_a9ca095c80bd035b8ce09e370aa3ef1bc}{init}}(\textcolor{keyword}{const}\ std::string\ \&configFilePath)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classFmodSoundEngine_a8033837fe6889d0bc2816dd061535efe}{shutdown}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classFmodSoundEngine_ab08f791140779b02bfaed5617156d0e5}{playSound}}(\mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&em,\ \mbox{\hyperlink{structEntity}{Entity}}\ \&entity)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classFmodSoundEngine_a021c01df4f64c4d4fe8d6d9d27e0e26b}{stopSound}}(\mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&em,\ \mbox{\hyperlink{structEntity}{Entity}}\ \&entity)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classFmodSoundEngine_ae3e5e2966b1819f6faccf29a22dccd49}{pauseSound}}(\mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&em,\ \mbox{\hyperlink{structEntity}{Entity}}\ \&entity,\ \textcolor{keywordtype}{bool}\ pause)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classFmodSoundEngine_aeb7eb2898bc2a60e37733c4fd16ec0ef}{updateSoundParameters}}(\mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&em,\ \mbox{\hyperlink{structEntity}{Entity}}\ \&entity)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classFmodSoundEngine_abac6f4ac2d2225b2b538ff4c03e9c66b}{update}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{void}\ loadBank(\textcolor{keyword}{const}\ std::string\ \&bankPath);}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classFmodSoundEngine_a45fd15a45c01427e9f866ec361bf7372}{setBusVolume}}(\textcolor{keyword}{const}\ std::string\ \&busPath,\ \textcolor{keywordtype}{float}\ volume);}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classFmodSoundEngine_acfcf99fc7a3434c7362a7e3388e6804e}{playUnaVez}}(\textcolor{keyword}{const}\ std::string\ \&eventPath);}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{void}\ unloadBank(\textcolor{keyword}{const}\ std::string\ \&bankPath);}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classFmodSoundEngine_aa5dabd3c5b9f4f9b337c46c7a12447df}{loadBanksForScene}}(\textcolor{keyword}{const}\ std::string\ \&sceneName,\ \textcolor{keyword}{const}\ std::string\ \&jsonPath)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classFmodSoundEngine_afe3cf1de118dccf853c0a9c680f05317}{unloadBanksForScene}}(\textcolor{keyword}{const}\ std::string\ \&sceneName,\ \textcolor{keyword}{const}\ std::string\ \&jsonPath\ )\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classFmodSoundEngine_a1e65617fc8218f8f3d241d7fa6b1e273}{loadAllBanks}}(\textcolor{keyword}{const}\ std::string\ \&jsonPath);}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00041\ \ \ \ \ \mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&entityManager;}
+\DoxyCodeLine{00042\ \ \ \ \ FMOD\_STUDIO\_SYSTEM\ *system;}
+\DoxyCodeLine{00043\ \ \ \ \ FMOD\_SYSTEM\ *coreSystem;}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ std::unordered\_map<std::string,\ FMOD\_STUDIO\_BANK\ *>\ banks;}
+\DoxyCodeLine{00046\ \ \ \ \ std::unordered\_map<uint16\_t,\ std::vector<FMOD\_STUDIO\_EVENTINSTANCE*>>\ eventInstances;}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{comment}{//\ Registro\ de\ EventDescriptions\ para\ caching}}
+\DoxyCodeLine{00048\ \ \ \ \ std::unordered\_map<std::string,\ FMOD\_STUDIO\_EVENTDESCRIPTION*>\ eventDescriptionsCache;}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{comment}{//\ Función\ interna\ para\ obtener\ (o\ cargar)\ la\ descripción\ del\ evento\ de\ forma\ cacheada.}}
+\DoxyCodeLine{00051\ \ \ \ \ FMOD\_STUDIO\_EVENTDESCRIPTION*\ getEventDescription(\textcolor{keyword}{const}\ std::string\ \&eventPath);}
+\DoxyCodeLine{00052\ \};}
+
+\end{DoxyCode}

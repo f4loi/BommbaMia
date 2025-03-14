@@ -1,10 +1,17 @@
 #include "menu.h"
 #include <iostream> // Para depuración
 #include "../AlmondGE/EntityManager.h"
+#include "../../ENGINES/AlmondSE/FmodSoundEngine.h"
 
 // Constructor y destructor
-Menu::Menu(std::shared_ptr<AlmondSE> soundEngine)
-    : soundEngine(std::move(soundEngine)), clickMenuEntity(nullptr) {}
+Menu::Menu()
+    : clickMenuEntity(nullptr)
+{
+
+    soundSystem = std::make_unique<SoundSystem>(
+        std::make_unique<FmodSoundEngine>(em),
+        &em);
+}
 
 Menu::~Menu() {}
 
@@ -15,6 +22,11 @@ Menu::~Menu() {}
 // y los alineamos a la izquierda.
 void Menu::iniciarMenu()
 {
+    soundSystem->unloadAllBanks();
+    soundSystem->init("/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    soundSystem->loadBanksForScene("global", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    soundSystem->loadBanksForScene("EscenaGameplay", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
 
     // Paleta de colores en MiColor (RGBA):
@@ -47,10 +59,7 @@ void Menu::iniciarMenu()
         anchoBoton, altoBoton,
         "JUGAR",
         colorBotonNormal, colorBotonHover, colorTextoBoton,
-        motorRaylib, *soundEngine,
-        "event:/PowerUps/RecogerItem", // Sonido clic
-        "event:/PowerUps/RecogerItem"  // Sonido hover
-    );
+        motorRaylib);
 
     guiManager.agregarBoton(
         "ajustes",
@@ -58,9 +67,7 @@ void Menu::iniciarMenu()
         anchoBoton, altoBoton,
         "AJUSTES",
         colorBotonNormal, colorBotonHover, colorTextoBoton,
-        motorRaylib, *soundEngine,
-        "event:/PowerUps/RecogerItem",
-        "event:/PowerUps/RecogerItem");
+        motorRaylib);
 
     guiManager.agregarBoton(
         "salir",
@@ -68,10 +75,7 @@ void Menu::iniciarMenu()
         anchoBoton, altoBoton,
         "SALIR",
         colorBotonNormal, colorBotonHover, colorTextoBoton,
-        motorRaylib, *soundEngine,
-        "event:/PowerUps/RecogerItem",
-        "event:/PowerUps/RecogerItem");
-
+        motorRaylib);
 }
 // -----------------------------------------------------------------------------
 //                               bucleMenuUpdate()
@@ -92,7 +96,7 @@ void Menu::bucleMenuUpdate()
     manejarClicBoton();
 
     // Actualizar sonido
-    soundEngine->update();
+    // soundEngine->update();
 }
 
 // -----------------------------------------------------------------------------
@@ -117,7 +121,6 @@ void Menu::bucleMenuRender()
     // Finalizar renderizado
     motorRaylib.acabarEscena();
 }
-
 
 // -----------------------------------------------------------------------------
 //                             manejarClicBoton()

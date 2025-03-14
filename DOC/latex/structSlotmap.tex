@@ -1,0 +1,85 @@
+\doxysection{Referencia de la plantilla de la estructura Slotmap\texorpdfstring{$<$}{<} Data\+Type, Capacity \texorpdfstring{$>$}{>}}
+\hypertarget{structSlotmap}{}\label{structSlotmap}\index{Slotmap$<$ DataType, Capacity $>$@{Slotmap$<$ DataType, Capacity $>$}}
+\doxysubsubsection*{Tipos públicos}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structSlotmap_a8f8fbfe65b4179903efda363731e12b7}\label{structSlotmap_a8f8fbfe65b4179903efda363731e12b7} 
+using {\bfseries value\+\_\+type} = Data\+Type
+\item 
+\Hypertarget{structSlotmap_a8e42c5b28f1eafadf06b5e632b14ebdd}\label{structSlotmap_a8e42c5b28f1eafadf06b5e632b14ebdd} 
+using {\bfseries index\+\_\+type} = std\+::uint32\+\_\+t
+\item 
+\Hypertarget{structSlotmap_a18f774a030859fc5de3478589a10d2f1}\label{structSlotmap_a18f774a030859fc5de3478589a10d2f1} 
+using {\bfseries gen\+\_\+type} = index\+\_\+type
+\item 
+using \mbox{\hyperlink{structSlotmap_a2f8b89f49b43613ea1a2814d1bcd9707}{key\+\_\+type}}
+\item 
+\Hypertarget{structSlotmap_a6924cddf4ce093450e2003d4e205661e}\label{structSlotmap_a6924cddf4ce093450e2003d4e205661e} 
+using {\bfseries iterator} = value\+\_\+type \texorpdfstring{$\ast$}{*}
+\item 
+\Hypertarget{structSlotmap_a8ca123cc8b4e06487e08c3ad23f33951}\label{structSlotmap_a8ca123cc8b4e06487e08c3ad23f33951} 
+using {\bfseries const\+\_\+iterator} = value\+\_\+type const \texorpdfstring{$\ast$}{*}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Métodos públicos}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structSlotmap_abd05dca8e944a20449e608d650869c78}\label{structSlotmap_abd05dca8e944a20449e608d650869c78} 
+constexpr std\+::size\+\_\+t {\bfseries size} () const noexcept
+\item 
+\Hypertarget{structSlotmap_a7ef81271128e70a3c82745e962f2cd0c}\label{structSlotmap_a7ef81271128e70a3c82745e962f2cd0c} 
+constexpr std\+::size\+\_\+t {\bfseries capacity} () const noexcept
+\item 
+\Hypertarget{structSlotmap_adaa6e891101f39aa74c000d31ed59b93}\label{structSlotmap_adaa6e891101f39aa74c000d31ed59b93} 
+constexpr key\+\_\+type {\bfseries push\+\_\+back} (value\+\_\+type \&\&new\+Val)
+\item 
+\Hypertarget{structSlotmap_ad28fc2fa48ee9492c4041b4fdd697c39}\label{structSlotmap_ad28fc2fa48ee9492c4041b4fdd697c39} 
+constexpr key\+\_\+type {\bfseries push\+\_\+back} (value\+\_\+type const \&new\+Val)
+\item 
+\Hypertarget{structSlotmap_ae4381a5d8d1731fdfb7cefaf77525717}\label{structSlotmap_ae4381a5d8d1731fdfb7cefaf77525717} 
+constexpr void {\bfseries clear} () noexcept
+\item 
+\Hypertarget{structSlotmap_a66d4fcea0d1374d7706b60a6dca87904}\label{structSlotmap_a66d4fcea0d1374d7706b60a6dca87904} 
+constexpr bool {\bfseries erase} (key\+\_\+type key) noexcept
+\item 
+\Hypertarget{structSlotmap_adc9c722b1f09821d17c734d3c0c9e885}\label{structSlotmap_adc9c722b1f09821d17c734d3c0c9e885} 
+constexpr bool {\bfseries is\+\_\+valid} (key\+\_\+type key) const noexcept
+\item 
+\Hypertarget{structSlotmap_a49ed22f740638fe9ce9a2f522b95d0df}\label{structSlotmap_a49ed22f740638fe9ce9a2f522b95d0df} 
+constexpr iterator {\bfseries begin} () noexcept
+\item 
+\Hypertarget{structSlotmap_a6edcc431a87be8863d76b2f9e10540c8}\label{structSlotmap_a6edcc431a87be8863d76b2f9e10540c8} 
+constexpr iterator {\bfseries end} () noexcept
+\item 
+\Hypertarget{structSlotmap_acef95ec7cff7fd7f6fbedc907be5070b}\label{structSlotmap_acef95ec7cff7fd7f6fbedc907be5070b} 
+constexpr iterator {\bfseries cbegin} () const noexcept
+\item 
+\Hypertarget{structSlotmap_ab8483704deb4ebef802efd9755ecb71f}\label{structSlotmap_ab8483704deb4ebef802efd9755ecb71f} 
+constexpr iterator {\bfseries cend} () const noexcept
+\item 
+\Hypertarget{structSlotmap_ac8f3321a0c67e7db38d04f87ed658369}\label{structSlotmap_ac8f3321a0c67e7db38d04f87ed658369} 
+constexpr value\+\_\+type \& {\bfseries get} (key\+\_\+type key)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Documentación de los «\+Typedef» miembros de la clase}
+\Hypertarget{structSlotmap_a2f8b89f49b43613ea1a2814d1bcd9707}\index{Slotmap$<$ DataType, Capacity $>$@{Slotmap$<$ DataType, Capacity $>$}!key\_type@{key\_type}}
+\index{key\_type@{key\_type}!Slotmap$<$ DataType, Capacity $>$@{Slotmap$<$ DataType, Capacity $>$}}
+\doxysubsubsection{\texorpdfstring{key\_type}{key\_type}}
+{\footnotesize\ttfamily \label{structSlotmap_a2f8b89f49b43613ea1a2814d1bcd9707} 
+template$<$typename Data\+Type, std\+::size\+\_\+t Capacity$>$ \\
+using \mbox{\hyperlink{structSlotmap}{Slotmap}}$<$ Data\+Type, Capacity $>$\+::key\+\_\+type}
+
+{\bfseries Valor inicial\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \textcolor{keyword}{struct\ \ \ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{\ \ \ \ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ index\_type\ id;\ \ }
+\DoxyCodeLine{\ \ \ \ \ \ \ \ index\_type\ gen;\ }
+\DoxyCodeLine{\ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+La documentación de esta estructura está generada del siguiente archivo\+:\begin{DoxyCompactItemize}
+\item 
+src/utils/slotmap.\+hpp\end{DoxyCompactItemize}

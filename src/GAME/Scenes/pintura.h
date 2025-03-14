@@ -24,7 +24,6 @@ private:
     GameplaySystem gameplay;
     RenderSystem renderSys;
     EntityManager em;
-    std::shared_ptr<AlmondSE> soundEngine; // Usar un puntero único para AlmondSE
     FisicaSystem physics;
     IASystem iaSystem;
     InputSystem inputSystem;
@@ -53,7 +52,7 @@ private:
     void manejarInput();
 
 public:
-    Pintura(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine);
+    Pintura(ElMotorRaylib &motorRaylib);
     ~Pintura();
 
     void init();

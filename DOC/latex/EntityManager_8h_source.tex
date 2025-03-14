@@ -1,0 +1,63 @@
+\doxysection{Entity\+Manager.\+h}
+\hypertarget{EntityManager_8h_source}{}\label{EntityManager_8h_source}\index{src/AlmondGE/EntityManager.h@{src/AlmondGE/EntityManager.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}../CMP/Entity.h"{}}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}../utils/slotmap.hpp"{}}\ \textcolor{comment}{//\ Incluye\ la\ estructura\ de\ Slotmap\ para\ gestionar\ componentes}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <functional>}\ \textcolor{comment}{//\ Permite\ usar\ std::function\ para\ aplicar\ funciones\ a\ entidades}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}../utils/miVector2.h"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}../utils/miVector3.h"{}}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classEntityManager_af388badd637708c1a3e0e05b3b8ac674}{EntityManager}}}
+\DoxyCodeLine{00017\ \{}
+\DoxyCodeLine{00018\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00026\ \ \ \ \ \mbox{\hyperlink{classEntityManager_af388badd637708c1a3e0e05b3b8ac674}{EntityManager}}(std::size\_t\ defaultSize\ =\ 100);}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00036\ \ \ \ \ \mbox{\hyperlink{structEntity}{Entity}}\ \&\mbox{\hyperlink{classEntityManager_a959581d07ed086abc2d9547f443b5a3b}{createEntity}}(EntityType\ type);}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classEntityManager_ad15632d5917e321040ba9d7ddc82d928}{createEntityComponents}}(\mbox{\hyperlink{structEntity}{Entity}}\ \&entity,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structfisicaComponent}{fisicaComponent}}\ \&fisica,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structrenderComponent}{renderComponent}}\ \&render,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structpowerUpComponent}{powerUpComponent}}\ \&powerUp,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structsoundComponent}{soundComponent}}\ \&sound,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structbombaComponent}{bombaComponent}}\ \&bomba,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structiaComponent}{iaComponent}}\ \&);}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classEntityManager_af669d9a650f69eb90787c1ef9833ba6f}{drawAll}}();}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classEntityManager_ada57b887837164077d05e667ba8d5b3f}{eraseEntity}}(\textcolor{keywordtype}{int}\ entityId);}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00074\ \ \ \ \ std::vector<Entity>\ \mbox{\hyperlink{classEntityManager_a6106ec86c3c703f8885e53d0cde23688}{getEntities}}();}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classEntityManager_abcfb5781f75779387f35bac80d78af32}{forEach}}(EntityType\ tipo,\ std::function<\textcolor{keywordtype}{void}(\mbox{\hyperlink{structEntity}{Entity}}\ \&)>\ func);}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00093\ \ \ \ \ \mbox{\hyperlink{structEntity}{Entity}}\ \&\mbox{\hyperlink{classEntityManager_ab30f05366d105789d1a516d26e9cdb2d}{getEntityOfType}}(EntityType\ tipo);}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00101\ \ \ \ \ std::vector<Entity>\ \mbox{\hyperlink{classEntityManager_a0ff6a4d59d9c6e7bf8d08e1ef1cc2129}{getEntitiesByType}}(EntityType\ tipo);}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00112\ \ \ \ \ \mbox{\hyperlink{structEntity}{Entity}}\ \&\mbox{\hyperlink{classEntityManager_ac4bdee989902b17996ab53b9db680805}{getEntity}}(\textcolor{keywordtype}{int}\ entityId);}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00122\ \ \ \ \ \mbox{\hyperlink{classMiVector2}{MiVector2}}\ \mbox{\hyperlink{classEntityManager_add5a66b2d559bfdac511058f6f4a7d10}{getTilePosition}}(\mbox{\hyperlink{classMiVector3}{MiVector3}}\ position);}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classEntityManager_a322d6323d3d2b22581ca50efd1e253f5}{clear}}();}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{comment}{//\ Slotmaps\ para\ la\ gestión\ de\ componentes:}}
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{comment}{//\ -\/\ fisicas:\ Componentes\ de\ física\ (posición,\ movimiento,\ etc.).}}
+\DoxyCodeLine{00133\ \ \ \ \ \textcolor{comment}{//\ -\/\ renders:\ Componentes\ de\ renderizado.}}
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{comment}{//\ -\/\ powerUps:\ Componentes\ de\ power-\/up.}}
+\DoxyCodeLine{00135\ \ \ \ \ \textcolor{comment}{//\ -\/\ sounds:\ Componentes\ de\ sonido.}}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{comment}{//\ -\/\ bombs:\ Componentes\ de\ bomba.}}
+\DoxyCodeLine{00137\ \ \ \ \ \textcolor{comment}{//\ -\/\ ia:\ Componentes\ de\ IA.}}
+\DoxyCodeLine{00138\ \ \ \ \ \mbox{\hyperlink{structSlotmap}{Slotmap<fisicaComponent,\ 100>}}\ \mbox{\hyperlink{classEntityManager_a4d5e5ac6f35f7cb3c67f72237fcc07de}{fisicas}};\ \ \ }
+\DoxyCodeLine{00139\ \ \ \ \ \mbox{\hyperlink{structSlotmap}{Slotmap<renderComponent,\ 100>}}\ \mbox{\hyperlink{classEntityManager_ab37d6a638c094ed80494035cb5789677}{renders}};\ \ \ }
+\DoxyCodeLine{00140\ \ \ \ \ \mbox{\hyperlink{structSlotmap}{Slotmap<powerUpComponent,\ 100>}}\ \mbox{\hyperlink{classEntityManager_a0d984e44d1854426b74b07690a80a849}{powerUps}};\ }
+\DoxyCodeLine{00141\ \ \ \ \ \mbox{\hyperlink{structSlotmap}{Slotmap<soundComponent,\ 100>}}\ \mbox{\hyperlink{classEntityManager_ac3c60ba4e7eff945fa5e98d21caff2a6}{sounds}};\ \ \ \ \ }
+\DoxyCodeLine{00142\ \ \ \ \ \mbox{\hyperlink{structSlotmap}{Slotmap<bombaComponent,\ 100>}}\ \mbox{\hyperlink{classEntityManager_ac9e125e9568104d6e233790c8d3f1d1b}{bombs}};\ \ \ \ \ \ }
+\DoxyCodeLine{00143\ \ \ \ \ \mbox{\hyperlink{structSlotmap}{Slotmap<iaComponent,\ 100>}}\ \mbox{\hyperlink{classEntityManager_ad4c16819b15801f47c7ac65a11ade0f1}{ia}};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00144\ }
+\DoxyCodeLine{00145\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00151\ \ \ \ \ std::vector<Entity>\ entities\_;}
+\DoxyCodeLine{00152\ }
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{keywordtype}{int}\ TILE\_SIZE\ =\ 2.0f;\ }
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{keywordtype}{int}\ nextId;}
+\DoxyCodeLine{00161\ \};}
+
+\end{DoxyCode}

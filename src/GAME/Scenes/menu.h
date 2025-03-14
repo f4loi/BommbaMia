@@ -7,12 +7,13 @@
 #include "../../ENGINES/AlmondSE/AlmondSE.h"
 #include "../../ENGINES/GraphicEngine/GUIButton.h"
 #include "../../ENGINES/GraphicEngine/GUIManager.h"
+#include "../../Sys/SoundSystem.h"
 #include <memory>
 
 class Menu : public Escena
 {
 public:
-    Menu(std::shared_ptr<AlmondSE> soundEngine);
+    Menu();
     ~Menu();
 
     // Métodos principales
@@ -35,11 +36,11 @@ public:
     };
 
 private:
-    std::shared_ptr<AlmondSE> soundEngine; // Motor de sonido
     EntityManager em;                      // Administrador de entidades
     Entity *clickMenuEntity;               // Puntero a la entidad de sonido del menú
 
     GUIManager guiManager; // Administrador de la interfaz gráfica
+    std::unique_ptr<SoundSystem> soundSystem; // Motor de sonido
 
     void manejarClicBoton(); // Manejar acciones de clics
 };

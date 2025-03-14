@@ -1,0 +1,80 @@
+\doxysection{Fisica\+System.\+h}
+\hypertarget{FisicaSystem_8h_source}{}\label{FisicaSystem_8h_source}\index{src/Sys/FisicaSystem.h@{src/Sys/FisicaSystem.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ FISICASYSTEM\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ FISICASYSTEM\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}../AlmondGE/EntityManager.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}../utils/miVector3.h"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}IAsystem.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}FisicaControllers/MovementController.h"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}FisicaControllers/CollisionController.h"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}FisicaControllers/ExplosionController.h"{}}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classMapSystem}{MapSystem}};}
+\DoxyCodeLine{00015\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classGameplaySystem}{GameplaySystem}};}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{class\ }FisicaSystem}
+\DoxyCodeLine{00018\ \{}
+\DoxyCodeLine{00019\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \ \ \ \ FisicaSystem();}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ \ \ /****************\ UPDATE\ **************/}}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{void}\ update(\mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&em,\ \textcolor{keyword}{const}\ std::unordered\_map<std::string,\ bool>\ \&inputMap,\ \mbox{\hyperlink{classMapSystem}{MapSystem}}\ \&mapSystem,\ \mbox{\hyperlink{classGameplaySystem}{GameplaySystem}}\ \&gameplaySystem);}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ \ \ /****************\ Movimiento\ **************/}}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{comment}{//void\ moverEntityPorTeclado(const\ std::unordered\_map<std::string,\ bool>\ \&inputMap,\ Entity\ \&player,\ EntityManager\ \&em,\ const\ std::vector<std::vector<int>>\ \&mapMatrix);}}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{comment}{//void\ moverNPC(EntityManager\&\ em);}}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{comment}{//bool\ isOnTileEnemy(float\ position,\ float\ tileSize,\ float\ velocity);}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{comment}{\ \ \ \ /****************\ Colisiones\ ****************/}}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{comment}{//bool\ checkBoxesCollision(BoundingBOX\ \&box1,\ BoundingBOX\ \&box2);}}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{comment}{//MiVector3\ checkCollisionDirection(BoundingBOX\ \&box1,\ BoundingBOX\ \&box2);}}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{comment}{//bool\ collisionConBloques(BoundingBOX\ \&futureBB,\ EntityManager\ \&em,\ const\ std::vector<std::vector<int>>\ \&mapMatrix);}}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{comment}{//bool\ irrompibleCollision(BoundingBOX\ \&playerBB,\ const\ std::vector<std::vector<int>>\ \&mapMatrix);}}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{comment}{//bool\ destruibleCollision(BoundingBOX\ \&playerBB,\ EntityManager\ \&em);}}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{comment}{//void\ collisionPersonajeRastroExplosion(EntityManager\ \&em,\ MapSystem\ \&mapSystem);}}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{void}\ bombaBloqueRompible(\mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&em,\ \textcolor{keyword}{const}\ std::vector<std::vector<int>>\ \&mapMatrix,\ \mbox{\hyperlink{classMapSystem}{MapSystem}}\ \&mapSystem);}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{comment}{//void\ collisionPersonajePowerUp(EntityManager\ \&em,\ Entity\ \&e,\ GameplaySystem\ \&gameplaySystem);}}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{comment}{//void\ collisionPersonajeBomba(EntityManager\ \&em,\ Entity\ \&e,\ MapSystem\ \&mapSystem);}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{comment}{\ \ \ \ /****************\ Calcular\ explosiones\ ****************/}}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{comment}{//std::vector<Entity>\ calcularExplosion(EntityManager\ \&em,\ fisicaComponent\ \&bomba,\ bombaComponent\ \&bombaPOS,\ const\ std::vector<std::vector<int>>\ \&mapMatrix,\ MapSystem\ \&mapSystem);}}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{comment}{//bool\ calcularExplosionConIrrompible(int\ checkX,\ int\ checkZ,\ const\ std::vector<MiVector3>\ \&posicionesIrrompibles,\ float\ tileSize);}}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{comment}{//bool\ calcularExplosionConDestruible(int\ checkX,\ int\ checkZ,\ std::vector<Entity>\ \&bloquesDestruibles,\ std::vector<Entity>\ \&bloquesAEliminar,\ EntityManager\ \&em,\ float\ tileSize,\ bombaComponent\ \&bombaPOS);}}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordtype}{bool}\ calcularExplosionConBomba(\textcolor{keywordtype}{int}\ checkX,\ \textcolor{keywordtype}{int}\ checkZ,\ std::vector<Entity>\ \&bombas,\ \mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&em,\ \textcolor{keywordtype}{float}\ tileSize);}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{bool}\ calcularExplosionConPersonajes(\textcolor{keywordtype}{int}\ checkX,\ \textcolor{keywordtype}{int}\ checkZ,\ \mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&em,\ \textcolor{keywordtype}{float}\ tileSize);}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{comment}{//void\ actualizarExplosionRastro(float\ deltaTime,\ EntityManager\ \&em,\ MapSystem\ \&mapSystem);}}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{comment}{\ \ \ \ /****************\ Power-\/up\ ****************/}}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{comment}{//void\ procesarPowerUp(int\ tileValue,\ int\ tileX,\ int\ tileZ,\ const\ fisicaComponent\ \&fisicaBloque,\ EntityManager\ \&em,\ MapSystem\ \&mapSystem);}}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{comment}{//void\ empujarBomba(EntityManager\ \&em,\ Entity\ \&bomba,\ MiVector3\ \&direccionEnLaQueChoca,\ MapSystem\ \&mapSystem);}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{comment}{\ \ \ \ /****************\ GETs\ ****************/}}
+\DoxyCodeLine{00058\ \ \ \ \ std::vector<MiVector3>\ getPosicionesCubos(\textcolor{keyword}{const}\ std::vector<std::vector<int>>\ \&mapMatrix);}
+\DoxyCodeLine{00059\ \ \ \ \ std::vector<MiVector3>\ getGridCoordinates();}
+\DoxyCodeLine{00060\ \ \ \ \ std::vector<ExplosionRastro>\ getExplosionRastros(\mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&em);}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{void}\ saveIaSystem(\mbox{\hyperlink{classIASystem}{IASystem}}\&\ iaSystem);}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00066\ \ \ \ \ \mbox{\hyperlink{classCollisionController}{CollisionController}}\ collisionController;}
+\DoxyCodeLine{00067\ \ \ \ \ \mbox{\hyperlink{classMovementController}{MovementController}}\ \ movementController;}
+\DoxyCodeLine{00068\ \ \ \ \ \mbox{\hyperlink{classExplosionController}{ExplosionController}}\ explosionController;}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \ \ \ \ \mbox{\hyperlink{classIASystem}{IASystem}}\ iaSystem;}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \};}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ FISICASYSTEM\_H}}
+
+\end{DoxyCode}

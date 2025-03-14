@@ -1,0 +1,160 @@
+\doxysection{utility.\+h}
+\hypertarget{utility_8h_source}{}\label{utility_8h_source}\index{src/utils/utility.h@{src/utils/utility.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ \ Estructura\ de\ todos\ los\ nodos\ que\ se\ utilizan\ en\ el\ utility\ (basados\ en\ el\ bt)}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ \ Para\ meter\ el\ valor\ a\ danerLevel,\ distanceToBomb\ y\ todo\ eso\ hay\ que\ hacer\ otros\ metodos.\ Seguramente\ en\ IaSystem}}
+\DoxyCodeLine{00004\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifndef\ UTILITY\_SYSTEM\_H}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ UTILITY\_SYSTEM\_H}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <limits>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}astar.h"{}}}
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classEntityManager}{EntityManager}};}
+\DoxyCodeLine{00014\ \textcolor{keyword}{class\ }\mbox{\hyperlink{structEntity}{Entity}};}
+\DoxyCodeLine{00015\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classIASystem}{IASystem}};}
+\DoxyCodeLine{00016\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBombSystem}{BombSystem}};}
+\DoxyCodeLine{00017\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classMapSystem}{MapSystem}};}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ Clase\ base\ para\ los\ nodos\ del\ sistema\ de\ utilidad}}
+\DoxyCodeLine{00020\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classAction}{Action}}\ \{}
+\DoxyCodeLine{00021\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classAction}{\string~Action}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{comment}{//\ Método\ para\ calcular\ la\ utilidad\ del\ nodo}}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{float}\ calculateUtility()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{comment}{//\ Método\ para\ ejecutar\ la\ acción\ del\ nodo}}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ run(std::vector<std::vector<int>>\ mapa,\ \mbox{\hyperlink{classEntityManager}{EntityManager}}\&\ em,\ \mbox{\hyperlink{structEntity}{Entity}}\&\ e,\ \mbox{\hyperlink{classIASystem}{IASystem}}\&\ iaSystem,\ \mbox{\hyperlink{classBombSystem}{BombSystem}}\&\ \mbox{\hyperlink{classBombSystem}{BombSystem}},\ \mbox{\hyperlink{classMapSystem}{MapSystem}}\&\ mapsystem)\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00029\ \};}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{comment}{//\ Funciones\ adicionales}}
+\DoxyCodeLine{00032\ \textcolor{keywordtype}{bool}\ crearCamino(std::vector<std::vector<int>>\ mapa,\ \mbox{\hyperlink{classEntityManager}{EntityManager}}\&\ em,\ \mbox{\hyperlink{structEntity}{Entity}}\&\ e,\ \mbox{\hyperlink{classIASystem}{IASystem}}\&\ iaSystem);}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{comment}{//\ Clase\ para\ gestionar\ la\ evaluación\ de\ nodos\ basados\ en\ utilidad}}
+\DoxyCodeLine{00035\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classUtilitySelector}{UtilitySelector}}\ \{}
+\DoxyCodeLine{00036\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00037\ \ \ \ \ std::vector<std::shared\_ptr<Action>>\ childs;}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{comment}{//\ Agregar\ una\ acción\ al\ selector}}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{void}\ addAction(std::shared\_ptr<Action>\ action)\ \{}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ childs.push\_back(action);}
+\DoxyCodeLine{00043\ \ \ \ \ \}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{comment}{//\ Evaluar\ y\ ejecutar\ la\ acción\ con\ la\ utilidad\ más\ alta}}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{void}\ evaluateAndExecute(std::vector<std::vector<int>>\ mapa,\ \mbox{\hyperlink{classEntityManager}{EntityManager}}\&\ em,\ \mbox{\hyperlink{structEntity}{Entity}}\&\ e,\ \mbox{\hyperlink{classIASystem}{IASystem}}\&\ iaSystem,\ \mbox{\hyperlink{classBombSystem}{BombSystem}}\&\ bombsystem,\ \mbox{\hyperlink{classMapSystem}{MapSystem}}\&\ mapsystem);}
+\DoxyCodeLine{00047\ \};}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{comment}{//\ Nodo:\ Crear\ Camino\ de\ Huida}}
+\DoxyCodeLine{00050\ \textcolor{keyword}{class\ }CrearCaminoHuida\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAction}{Action}}\ \{}
+\DoxyCodeLine{00051\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\&\ dangerLevel;}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\&\ distanceToBomb;}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\&\ hasPath;}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\&\ hasHuidaPath;}
+\DoxyCodeLine{00056\ \ \ \ }
+\DoxyCodeLine{00057\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{comment}{//\ Constructor\ por\ defecto}}
+\DoxyCodeLine{00059\ \ \ \ \ CrearCaminoHuida(\textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\&\ dangerLevel,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\&\ distanceToBomb,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\&\ hasPath,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\&\ hasHuidaPath)}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ :\ dangerLevel(dangerLevel),\ distanceToBomb(distanceToBomb),\ hasPath(hasPath)\ ,\ hasHuidaPath(hasHuidaPath)\{\}}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{comment}{//\ Ejecuta\ la\ formula}}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{float}\ calculateUtility()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{void}\ run(std::vector<std::vector<int>>\ mapa,\ \mbox{\hyperlink{classEntityManager}{EntityManager}}\&\ em,\ \mbox{\hyperlink{structEntity}{Entity}}\&\ e,\ \mbox{\hyperlink{classIASystem}{IASystem}}\&\ iaSystem,\ \mbox{\hyperlink{classBombSystem}{BombSystem}}\&\ \mbox{\hyperlink{classBombSystem}{BombSystem}},\ \mbox{\hyperlink{classMapSystem}{MapSystem}}\&\ mapsystem)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00065\ \};}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{comment}{//\ Nodo:\ Crear\ Camino\ de\ Ida}}
+\DoxyCodeLine{00068\ \textcolor{keyword}{class\ }CrearCaminoIda\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAction}{Action}}\ \{}
+\DoxyCodeLine{00069\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\&\ dangerLevel;}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\&\ distanceToTarget;}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\&\ hasPath;}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00075\ \ \ \ \ CrearCaminoIda(\textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\&\ dangerLevel,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\&\ distanceToTarget,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\&\ hasPath)}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ :\ dangerLevel(dangerLevel),\ distanceToTarget(distanceToTarget),\ hasPath(hasPath)\ \{\}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordtype}{float}\ calculateUtility()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keywordtype}{void}\ run(std::vector<std::vector<int>>\ mapa,\ \mbox{\hyperlink{classEntityManager}{EntityManager}}\&\ em,\ \mbox{\hyperlink{structEntity}{Entity}}\&\ e,\ \mbox{\hyperlink{classIASystem}{IASystem}}\&\ iaSystem,\ \mbox{\hyperlink{classBombSystem}{BombSystem}}\&\ \mbox{\hyperlink{classBombSystem}{BombSystem}},\ \mbox{\hyperlink{classMapSystem}{MapSystem}}\&\ mapsystem)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00080\ \};}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \textcolor{comment}{//\ Nodo:\ Wait}}
+\DoxyCodeLine{00083\ \textcolor{keyword}{class\ }Wait\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAction}{Action}}\ \{}
+\DoxyCodeLine{00084\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keyword}{enum}\ Mode\ \{LEFT,\ RIGHT\};}
+\DoxyCodeLine{00086\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00087\ \ \ \ \ Mode\ mode;}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\&\ hasPath;}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\&\ dangerLevel;}
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\&\ canEscapeAfterBomb;}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00093\ \ \ \ \ Wait(Mode\ mode,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\&\ hasPath,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\&\ dangerLevel,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\&\ canEscapeAfterBomb)}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ :\ mode(mode),\ hasPath(hasPath),\ dangerLevel(dangerLevel),\ canEscapeAfterBomb(canEscapeAfterBomb)\ \{\}}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keywordtype}{float}\ calculateUtility()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keywordtype}{void}\ run(std::vector<std::vector<int>>\ mapa,\ \mbox{\hyperlink{classEntityManager}{EntityManager}}\&\ em,\ \mbox{\hyperlink{structEntity}{Entity}}\&\ e,\ \mbox{\hyperlink{classIASystem}{IASystem}}\&\ iaSystem,\ \mbox{\hyperlink{classBombSystem}{BombSystem}}\&\ \mbox{\hyperlink{classBombSystem}{BombSystem}},\ \mbox{\hyperlink{classMapSystem}{MapSystem}}\&\ mapsystem)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00098\ \};}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \textcolor{comment}{//\ Nodo:\ Mover\ NPC}}
+\DoxyCodeLine{00101\ \textcolor{keyword}{class\ }MoverNPC\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAction}{Action}}\ \{}
+\DoxyCodeLine{00102\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\&\ hasPath;}
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\&\ distanceTraveled;}
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\&\ totalPathDistance;}
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\&\ inPositionToPlaceBomb;}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00109\ \ \ \ \ MoverNPC(\textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\&\ hasPath,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\&\ distanceTraveled,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\&\ totalPathDistance,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\&\ inPositionToPlaceBomb)}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ :\ hasPath(hasPath),\ distanceTraveled(distanceTraveled),\ totalPathDistance(totalPathDistance),\ inPositionToPlaceBomb(inPositionToPlaceBomb)\ \{\}}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keywordtype}{float}\ calculateUtility()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{keywordtype}{void}\ run(std::vector<std::vector<int>>\ mapa,\ \mbox{\hyperlink{classEntityManager}{EntityManager}}\&\ em,\ \mbox{\hyperlink{structEntity}{Entity}}\&\ e,\ \mbox{\hyperlink{classIASystem}{IASystem}}\&\ iaSystem,\ \mbox{\hyperlink{classBombSystem}{BombSystem}}\&\ \mbox{\hyperlink{classBombSystem}{BombSystem}},\ \mbox{\hyperlink{classMapSystem}{MapSystem}}\&\ mapsystem)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00114\ \};}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \textcolor{comment}{//\ Nodo:\ Colocar\ Bomba}}
+\DoxyCodeLine{00117\ \textcolor{keyword}{class\ }ColocarBomba\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classAction}{Action}}\ \{}
+\DoxyCodeLine{00118\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00119\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\&\ inPositionToPlaceBomb;}
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\&\ canEscapeAfterBomb;}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00122\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00123\ \ \ \ \ ColocarBomba(\textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\&\ inPositionToPlaceBomb,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\&\ canEscapeAfterBomb)}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ :\ inPositionToPlaceBomb(inPositionToPlaceBomb),\ canEscapeAfterBomb(canEscapeAfterBomb)\ \{\}}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keywordtype}{float}\ calculateUtility()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{keywordtype}{void}\ run(std::vector<std::vector<int>>\ mapa,\ \mbox{\hyperlink{classEntityManager}{EntityManager}}\&\ em,\ \mbox{\hyperlink{structEntity}{Entity}}\&\ e,\ \mbox{\hyperlink{classIASystem}{IASystem}}\&\ iaSystem,\ \mbox{\hyperlink{classBombSystem}{BombSystem}}\&\ \mbox{\hyperlink{classBombSystem}{BombSystem}},\ \mbox{\hyperlink{classMapSystem}{MapSystem}}\&\ mapsystem)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00128\ \};}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00134\ \textcolor{comment}{\ \ \ \ NODO\ ROOT\ QUE\ EJECUTA\ LOS\ HIJOS}}
+\DoxyCodeLine{00135\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00136\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classSequenceNode}{SequenceNode}}\ \{}
+\DoxyCodeLine{00137\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00138\ \ \ \ \ std::vector<std::shared\_ptr<UtilitySelector>>\ children;}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00140\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00141\ \ \ \ \ \textcolor{comment}{//\ Agregar\ un\ nodo\ hijo\ al\ sequence}}
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{keywordtype}{void}\ addChild(std::shared\_ptr<UtilitySelector>\ child)\ \{}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ children.push\_back(child);}
+\DoxyCodeLine{00144\ \ \ \ \ \}}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{comment}{//\ Evaluar\ y\ ejecutar\ los\ nodos\ en\ orden}}
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{keywordtype}{void}\ evaluateAndExecute(std::vector<std::vector<int>>\ mapa,\ \mbox{\hyperlink{classEntityManager}{EntityManager}}\&\ em,\ \mbox{\hyperlink{structEntity}{Entity}}\&\ e,\ \mbox{\hyperlink{classIASystem}{IASystem}}\&\ iaSystem,\ \mbox{\hyperlink{classBombSystem}{BombSystem}}\&\ bombsystem,\ \mbox{\hyperlink{classMapSystem}{MapSystem}}\&\ mapsystem)\ \{}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ child\ :\ children)\ \{}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \ \ \ \ child-\/>evaluateAndExecute(mapa,\ em,\ e,\ iaSystem,\ bombsystem,\ mapsystem);}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00151\ \ \ \ \ \}}
+\DoxyCodeLine{00152\ \};}
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00154\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ UTILITY\_SYSTEM\_H}}
+
+\end{DoxyCode}

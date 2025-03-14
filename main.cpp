@@ -10,7 +10,6 @@
 #include "src/GAME/Scenes/gameOver.h"
 #include "src/GAME/Scenes/win.h"
 
-#include "src/Sys/RenderSystem.h"
 #include "src/utils/Const.h"
 
 /*
@@ -20,21 +19,18 @@
     */
 int main() {
     ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
-    SceneManager ESM;  //creamos el manegador de escenas
-    //creamos las escenas del juego
-     // Crear EntityManager
+    SceneManager ESM;  
     EntityManager entityManager;
 
-    // Crear un unique_ptr de FmodSoundEngine que implementa AlmondSE
-    std::shared_ptr<AlmondSE> fmodEngine = std::make_shared<FmodSoundEngine>(entityManager);
-    Juego juego(motorRaylib, fmodEngine);
-    Pintura pintura(motorRaylib, fmodEngine);
-    Menu menu(fmodEngine);
+    
+    Juego juego(motorRaylib);
+    Pintura pintura(motorRaylib);
+    Menu menu;
     Intro intro;
-    Ajustes ajustes(fmodEngine);
-    Seleccion seleccion(fmodEngine);
-    GameOver gameOver(fmodEngine);  
-    Win win(fmodEngine);
+    Ajustes ajustes;
+    Seleccion seleccion;
+    GameOver gameOver;  
+    Win win;
     //inicializa las escenas
     juego.init();
     menu.init();

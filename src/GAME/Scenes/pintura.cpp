@@ -10,9 +10,9 @@
 // ================================================================
 //                CONSTRUCTOR Y DESTRUCTOR
 // ================================================================
-Pintura::Pintura(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine)
+Pintura::Pintura(ElMotorRaylib &motorRaylib)
     : motorRaylib(motorRaylib),
-      soundEngine(std::move(soundEngine)), // Asignar el shared_ptr
+      //soundEngine(), // Asignar el shared_ptr
       renderSys(motorRaylib, em),
       jugando(true),
       physics(),
@@ -34,7 +34,7 @@ Pintura::Pintura(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngi
 
 Pintura::~Pintura()
 {
-    soundEngine->shutdown();
+    //soundEngine->shutdown();
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     motorRaylib.closeMotor();
 }
@@ -116,22 +116,6 @@ void Pintura::iniciarEntidades()
 
     em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3);
 
-    Entity &musicaPartida = em.createEntity(EntityType::SOUND);
-    fisicaComponent fisicaMusica{};
-    MiColor colorPersonalizado3(0, 0, 0, 0);
-    renderComponent renderMusica{0, colorPersonalizado3};
-    soundComponent soundMusica{
-        "event:/Musica/TemaPropio", // Ruta del evento
-        false,                      // Reproducir inmediatamente
-        false,                      // En bucle
-        false,                      // Está reproduciendo
-        1.0f                        // Volumen predeterminado
-    };
-    powerUpComponent powerBloqueMusica{};
-    bombaComponent bombaMusica{};
-    iaComponent musicatieneBT{false};
-
-    em.createEntityComponents(musicaPartida, fisicaMusica, renderMusica, powerBloqueMusica, soundMusica, bombaMusica, musicatieneBT);
 }
 
 void Pintura::iniciarMap()
@@ -182,7 +166,7 @@ void Pintura::iniciarTodo()
     iniciarIA();
     motorRaylib.iniciarMotor();
 
-    soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
+    //soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
@@ -193,8 +177,8 @@ void Pintura::reset()
 {
     // Detener la música de la partida.
 
-    Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
-    soundEngine->stopSound(em, musicaPartida);
+    //Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
+    //soundEngine->stopSound(em, musicaPartida);
 
     eventSystem.clear();
     // Eliminar todas las entidades existentes.
@@ -320,16 +304,16 @@ void Pintura::buclePinturaUpdate()
                 }
             }
 
-            Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
-            soundEngine->playSound(em, musicaPartida);
-            if (this->getESM()->estado == 3)
-            {
-                soundEngine->pauseSound(em, musicaPartida, true);
-            }
-            else
-            {
-                soundEngine->pauseSound(em, musicaPartida, false);
-            }
+            //Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
+            // //soundEngine->playSound(em, musicaPartida);
+            // if (this->getESM()->estado == 3)
+            // {
+            //     soundEngine->pauseSound(em, musicaPartida, true);
+            // }
+            // else
+            // {
+            //     soundEngine->pauseSound(em, musicaPartida, false);
+            // }
             // 1) Actualizar input del jugador
             inputSystem.actualizarInputMap(player);
             const auto &inputMap = inputSystem.getInputMap();
@@ -340,7 +324,7 @@ void Pintura::buclePinturaUpdate()
             physics.update(em, inputMap, mapSystem, gameplay);
 
             // 3 Actualizar bombas
-            bombSystem.updateBombs(em, soundEngine.get(), deltaTime, mapSystem);
+            bombSystem.updateBombs(em, deltaTime, mapSystem);
 
             // 4) Actualizar IA:
             for (Entity &npc : em.getEntities())
@@ -359,7 +343,7 @@ void Pintura::buclePinturaUpdate()
     }
 
     // 5) Actualizar sistema de audio
-    soundEngine->update();
+    //soundEngine->update();
 
     // 6) Comprobar condiciones del Pintura
     comprobarEscena(em, player);

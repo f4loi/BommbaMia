@@ -1,0 +1,74 @@
+\doxysection{Referencia de la clase IASystem}
+\hypertarget{classIASystem}{}\label{classIASystem}\index{IASystem@{IASystem}}
+\doxysubsubsection*{Métodos públicos}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classIASystem_a183b4e8b87d7d44061f4a9799300161d}\label{classIASystem_a183b4e8b87d7d44061f4a9799300161d} 
+void {\bfseries init} (const std\+::vector$<$ std\+::vector$<$ int $>$ $>$ map\+System)
+\item 
+\Hypertarget{classIASystem_a06199f95c7bd5b434bc530567db3a26e}\label{classIASystem_a06199f95c7bd5b434bc530567db3a26e} 
+\mbox{\hyperlink{classNodo}{Nodo}} \texorpdfstring{$\ast$}{*} {\bfseries agregar\+Nodo} (int x, int y)
+\item 
+\Hypertarget{classIASystem_a54fe1c799f544d3dd5b55b7bdd47461c}\label{classIASystem_a54fe1c799f544d3dd5b55b7bdd47461c} 
+void {\bfseries agregar\+Conexion} (int id\+Desde, int id\+Hacia, double coste)
+\item 
+\Hypertarget{classIASystem_aa76766e7f47cf89b77bff7af1bb9bf41}\label{classIASystem_aa76766e7f47cf89b77bff7af1bb9bf41} 
+std\+::vector$<$ \mbox{\hyperlink{classConexion}{Conexion}} \texorpdfstring{$\ast$}{*} $>$ {\bfseries encontrar\+Camino} (int pos\+X1, int pos\+Y1, int pos\+X2, int pos\+Y2, const \mbox{\hyperlink{classHeuristics}{Heuristics}} \&heuristica)
+\item 
+\Hypertarget{classIASystem_a851644d6d8066bc8b71b5db98e262463}\label{classIASystem_a851644d6d8066bc8b71b5db98e262463} 
+\mbox{\hyperlink{classNodo}{Nodo}} \texorpdfstring{$\ast$}{*} {\bfseries obtener\+Nodo\+Por\+Id} (int id) const
+\item 
+\Hypertarget{classIASystem_a93b065046f0296d1e54c40e48cfa458d}\label{classIASystem_a93b065046f0296d1e54c40e48cfa458d} 
+\mbox{\hyperlink{classGrafo}{Grafo}} \& {\bfseries get\+Grafo} ()
+\item 
+\Hypertarget{classIASystem_af4c3100b79392b5962d8fd8e603a061e}\label{classIASystem_af4c3100b79392b5962d8fd8e603a061e} 
+void {\bfseries ejecutar\+Utility} (\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&, \mbox{\hyperlink{structEntity}{Entity}} \&, std\+::vector$<$ std\+::vector$<$ int $>$ $>$, \mbox{\hyperlink{classBombSystem}{Bomb\+System}} \&, \mbox{\hyperlink{classMapSystem}{Map\+System}} \&)
+\item 
+\Hypertarget{classIASystem_aacd004d4fa57d2a550912e9460d884eb}\label{classIASystem_aacd004d4fa57d2a550912e9460d884eb} 
+void {\bfseries crear\+Utility} (\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&, \mbox{\hyperlink{structEntity}{Entity}} \&)
+\item 
+\Hypertarget{classIASystem_a3e6af0344c1275d9b33f5818e9ebe102}\label{classIASystem_a3e6af0344c1275d9b33f5818e9ebe102} 
+bool {\bfseries casilla\+Es\+Salva} (std\+::vector$<$ std\+::vector$<$ int $>$ $>$ mapa, \mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, int miposx, int miposz) const
+\item 
+\Hypertarget{classIASystem_a7669448e3f6b158518a733d860bef3da}\label{classIASystem_a7669448e3f6b158518a733d860bef3da} 
+bool {\bfseries calcular\+Danger} (\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&, \mbox{\hyperlink{structEntity}{Entity}} \&, std\+::vector$<$ std\+::vector$<$ int $>$ $>$) const
+\item 
+\Hypertarget{classIASystem_ab17e7d7c724c77677953eee13189f8d1}\label{classIASystem_ab17e7d7c724c77677953eee13189f8d1} 
+float {\bfseries calcular\+Bomba\+Cercana} (\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, \mbox{\hyperlink{structEntity}{Entity}} \&entidad) const
+\item 
+\Hypertarget{classIASystem_a9e8f2421f60f1c3047088a82c0ba2ccb}\label{classIASystem_a9e8f2421f60f1c3047088a82c0ba2ccb} 
+float {\bfseries calcular\+Distancia\+To\+Target} (\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, \mbox{\hyperlink{structEntity}{Entity}} \&entidad) const
+\item 
+\Hypertarget{classIASystem_a1bfd78547c84a412747cfa566c8c23e8}\label{classIASystem_a1bfd78547c84a412747cfa566c8c23e8} 
+bool {\bfseries calcular\+Pos\+To\+Target} (\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, \mbox{\hyperlink{structEntity}{Entity}} \&entidad) const
+\item 
+\Hypertarget{classIASystem_a595b1f8efa4ac55581c4903c4363a503}\label{classIASystem_a595b1f8efa4ac55581c4903c4363a503} 
+bool {\bfseries calcular\+Can\+Escape\+After\+Bomb} (\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, \mbox{\hyperlink{structEntity}{Entity}} \&entidad, std\+::vector$<$ std\+::vector$<$ int $>$ $>$ mapa)
+\item 
+\Hypertarget{classIASystem_a26f50af73edbee1cd2864ad1324f85d1}\label{classIASystem_a26f50af73edbee1cd2864ad1324f85d1} 
+float {\bfseries calcular\+Distance\+Traveled} (\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, \mbox{\hyperlink{structEntity}{Entity}} \&entidad)
+\item 
+\Hypertarget{classIASystem_a7375b5cb265874073b8556517252b132}\label{classIASystem_a7375b5cb265874073b8556517252b132} 
+int {\bfseries generar\+Numero\+Aleatorio} (int min, int max)
+\item 
+\Hypertarget{classIASystem_a03adcfb7e1ae9352fa7e045597d4ccbb}\label{classIASystem_a03adcfb7e1ae9352fa7e045597d4ccbb} 
+void {\bfseries actualizar\+Camino} (\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, \mbox{\hyperlink{structEntity}{Entity}} \&entidad)
+\item 
+\Hypertarget{classIASystem_a6f9c4472ec2b8f06ddc02ae248fff5f7}\label{classIASystem_a6f9c4472ec2b8f06ddc02ae248fff5f7} 
+void {\bfseries update} (\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em)
+\item 
+\Hypertarget{classIASystem_a5dde17cb3b993caa87c1e3809976f770}\label{classIASystem_a5dde17cb3b993caa87c1e3809976f770} 
+bool {\bfseries is\+On\+Tile\+Enemy} (float position, float tile\+Size, float velocity)
+\item 
+\Hypertarget{classIASystem_ac7a4b953bbfcc549efee2c60582efab1}\label{classIASystem_ac7a4b953bbfcc549efee2c60582efab1} 
+void {\bfseries ejecutar\+IASlice} (\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, \mbox{\hyperlink{structEntity}{Entity}} \&entidad, const std\+::vector$<$ std\+::vector$<$ int $>$ $>$ \&mapa, \mbox{\hyperlink{classBombSystem}{Bomb\+System}} \&bombsystem, \mbox{\hyperlink{classMapSystem}{Map\+System}} \&mapsystem, float tiempo\+Maximo)
+\item 
+\Hypertarget{classIASystem_afe81ce3c218263561fb8fe70c90277fd}\label{classIASystem_afe81ce3c218263561fb8fe70c90277fd} 
+bool {\bfseries ia\+Step} (\mbox{\hyperlink{classEntityManager}{Entity\+Manager}} \&em, \mbox{\hyperlink{structEntity}{Entity}} \&entidad, const std\+::vector$<$ std\+::vector$<$ int $>$ $>$ \&mapa, \mbox{\hyperlink{classBombSystem}{Bomb\+System}} \&bombsystem, \mbox{\hyperlink{classMapSystem}{Map\+System}} \&mapsystem)
+\end{DoxyCompactItemize}
+
+
+La documentación de esta clase está generada de los siguientes archivos\+:\begin{DoxyCompactItemize}
+\item 
+src/\+Sys/IAsystem.\+h\item 
+src/\+Sys/IAsystem.\+cpp\end{DoxyCompactItemize}

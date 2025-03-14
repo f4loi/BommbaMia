@@ -9,7 +9,7 @@
 class Seleccion : public Escena
 {
 public:
-    Seleccion(std::shared_ptr<AlmondSE> soundEngine);
+    Seleccion();
     ~Seleccion();
 
     void iniciarSeleccion();     // Inicializa las variables del menú
@@ -33,7 +33,6 @@ public:
     void manejarClicBoton();
 
 private:
-    std::shared_ptr<AlmondSE> soundEngine;
     GUIManager guiManager;
     
 };

@@ -1,0 +1,32 @@
+\doxysection{Collision\+Controller.\+h}
+\hypertarget{CollisionController_8h_source}{}\label{CollisionController_8h_source}\index{src/Sys/FisicaControllers/CollisionController.h@{src/Sys/FisicaControllers/CollisionController.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ COLLISIONCONTROLLER\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ COLLISIONCONTROLLER\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}../../AlmondGE/EntityManager.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}../../utils/miVector3.h"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classGameplaySystem}{GameplaySystem}};}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classCollisionController}{CollisionController}}\{}
+\DoxyCodeLine{00010\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00011\ \ \ \ \ \textcolor{keywordtype}{bool}\ checkBoxesCollision(\mbox{\hyperlink{structBoundingBOX}{BoundingBOX}}\ \&box1,\ \mbox{\hyperlink{structBoundingBOX}{BoundingBOX}}\ \&box2);}
+\DoxyCodeLine{00012\ \ \ \ \ \mbox{\hyperlink{classMiVector3}{MiVector3}}\ checkCollisionDirection(\mbox{\hyperlink{structBoundingBOX}{BoundingBOX}}\ \&box1,\ \mbox{\hyperlink{structBoundingBOX}{BoundingBOX}}\ \&box2);}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordtype}{bool}\ collisionConBloques(\mbox{\hyperlink{structEntity}{Entity}}\ \&e,\ \mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&em,\ \textcolor{keyword}{const}\ std::vector<std::vector<int>>\ \&mapMatrix,\ \mbox{\hyperlink{classMapSystem}{MapSystem}}\ \&mapSystem);}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keywordtype}{bool}\ collisionConBloques(\mbox{\hyperlink{structBoundingBOX}{BoundingBOX}}\ bb,\ \mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&em,\ \textcolor{keyword}{const}\ std::vector<std::vector<int>>\ \&mapMatrix,\ \mbox{\hyperlink{classMapSystem}{MapSystem}}\ \&mapSystem);}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{bool}\ irrompibleCollision(\mbox{\hyperlink{structBoundingBOX}{BoundingBOX}}\ \&playerBB,\ \textcolor{keyword}{const}\ std::vector<std::vector<int>>\ \&mapMatrix);}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordtype}{bool}\ destruibleCollision(\mbox{\hyperlink{structBoundingBOX}{BoundingBOX}}\ \&playerBB,\ \mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&em);}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{void}\ recogerPowerUp\ (\mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&em,\ \mbox{\hyperlink{classGameplaySystem}{GameplaySystem}}\ \&gameplaySystem);}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{void}\ collisionPersonajePowerUp(\mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&em,\ \mbox{\hyperlink{structEntity}{Entity}}\ \&e,\ \mbox{\hyperlink{classGameplaySystem}{GameplaySystem}}\ \&gameplaySystem);}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{void}\ collisionPersonajeBomba(\mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&em,\ \mbox{\hyperlink{structEntity}{Entity}}\ \&e,\ \mbox{\hyperlink{classMapSystem}{MapSystem}}\ \&mapSystem);}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{void}\ empujarBomba(\mbox{\hyperlink{classEntityManager}{EntityManager}}\ \&em,\ \mbox{\hyperlink{structEntity}{Entity}}\ \&bomba,\ \mbox{\hyperlink{classMiVector3}{MiVector3}}\ \&direccionEnLaQueChoca,\ \mbox{\hyperlink{classMapSystem}{MapSystem}}\ \&mapSystem);}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ std::vector<MiVector3>\ getPosicionesCubos(\textcolor{keyword}{const}\ std::vector<std::vector<int>>\ \&mapMatrix);}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

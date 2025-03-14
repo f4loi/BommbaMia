@@ -1,0 +1,46 @@
+\doxysection{mi\+Color.\+h}
+\hypertarget{miColor_8h_source}{}\label{miColor_8h_source}\index{src/utils/miColor.h@{src/utils/miColor.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ MICOLOR\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ MICOLOR\_H}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{keyword}{class\ }MiColor}
+\DoxyCodeLine{00007\ \{}
+\DoxyCodeLine{00008\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00009\ \ \ \ \ \textcolor{comment}{//\ Constructor\ por\ defecto\ (negro\ opaco)}}
+\DoxyCodeLine{00010\ \ \ \ \ MiColor()\ :\ r(0),\ g(0),\ b(0),\ a(255)\ \{\}}
+\DoxyCodeLine{00011\ \ \ \ \ \string~MiColor()\ =\ \textcolor{keywordflow}{default};\ \textcolor{comment}{//\ Destructor\ para\ limpiar\ los\ recursos}}
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{comment}{//\ Constructor\ con\ valores\ RGBA}}
+\DoxyCodeLine{00013\ \ \ \ \ MiColor(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ red,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ green,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ blue,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ alpha)}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ :\ r(red),\ g(green),\ b(blue),\ a(alpha)\ \{\}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \ \ \ \ }
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{comment}{//\ Cambia\ color\ desde\ valores\ RGBA}}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{void}\ set(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ red,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ green,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ blue,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ alpha)}
+\DoxyCodeLine{00019\ \ \ \ \ \{}
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ r\ =\ red;}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ g\ =\ green;}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ b\ =\ blue;}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ a\ =\ alpha;}
+\DoxyCodeLine{00024\ \ \ \ \ \}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{comment}{//\ Cambiar\ valor\ alpha}}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{void}\ setAlpha(\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ alpha)}
+\DoxyCodeLine{00028\ \ \ \ \ \{}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ a\ =\ alpha;}
+\DoxyCodeLine{00030\ \ \ \ \ \}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{comment}{//variables}}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ r,\ g,\ b,\ a;\ \textcolor{comment}{//\ Componentes\ RGBA\ como\ enteros\ (0-\/255)}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ }
+\DoxyCodeLine{00038\ \};}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#endif\ }}
+
+\end{DoxyCode}
