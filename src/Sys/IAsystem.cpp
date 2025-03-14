@@ -512,16 +512,49 @@ float IASystem::enemigosCercanos(EntityManager& em, Entity& entidad) const {
     std::array<std::pair<int,int>,3> enemigosPos;
     int iterator = 0;
 
-    for (auto& e : em.getEntitiesByType(EntityType::BOMBA)) {
+    for (auto& e : em.getEntitiesByType(EntityType::NPC)) {
         if( entidad.getId() != e.getId() ){
             if (!em.fisicas.get(e.fisica_key).estaMuerto) {
-                enemigosPos[iterator] = {em.fisicas.get(e.fisica_key).tileX,em.fisicas.get(e.fisica_key).tileZ};
-                iterator ++;
+                enemigosPos[iterator] = {em.fisicas.get(e.fisica_key).tileX, em.fisicas.get(e.fisica_key).tileZ};
+                iterator++;
             }
         }
     }
+
+    //Puede que necesite comprobar si el player esta vivo o muerto
     const auto& player = em.getEntitiesByType(EntityType::PLAYER);
-    // enemigosPos[iterator] = {em.fisicas.get(player.begin().).tileX,em.fisicas.get(player.begin().fisica_key).tileZ};
+    enemigosPos[iterator] = {em.fisicas.get(player.begin()->fisica_key).tileX, em.fisicas.get(player.begin()->fisica_key).tileZ};
+    iterator++;
+
+    int x = fisica.tileX;
+    int z = fisica.tileZ;
+
+    // Si no hay enemigos, peligrosidad = 0
+    if (iterator == 0) return 0.0f;
+
+    // Calcular la peligrosidad en base a la distancia de los enemigos
+    float peligrosidad = 0.0f;
+    float pesoMaximo = 1.0f / iterator;  // Cada enemigo aporta hasta 1/N
+
+    for (int i = 0; i < iterator; i++) {
+        int ex = enemigosPos[i].first;
+        int ez = enemigosPos[i].second;
+
+        // Calcular distancia Manhattan
+        int distancia = std::abs(ex - x) + std::abs(ez - z);
+
+        // Evitar división por cero si está en la misma posición
+        if (distancia == 0) distancia = 1;
+
+        // Sumar contribución de este enemigo
+        peligrosidad += pesoMaximo / (1.0f + distancia);
+    }
+
+    return peligrosidad;
+}
+
+float IASystem::peligrosidadEnUnPunto(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const {
+    return (0.6f * bombasCercanas(em, entidad, mapa)) + (0.4f * enemigosCercanos(em ,entidad));
 }
 
 

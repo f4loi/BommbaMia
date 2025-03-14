@@ -83,6 +83,7 @@ public:
 
     float enemigosCercanos(EntityManager &em, Entity &entidad) const;
     float bombasCercanas(EntityManager &em, Entity &entidad, std::vector<std::vector<int>>& mapa) const;
+    float peligrosidadEnUnPunto(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const;
 
     // METODOS CALCULO IA MANU
 };
