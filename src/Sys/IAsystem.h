@@ -90,6 +90,7 @@ public:
 
     float distanciaPowerUp(EntityManager &em, Entity &pw, Entity& personaje) const;
     float calculoVida(EntityManager &em, Entity &entidad) const;
+    float bloquesTotales(EntityManager &em, std::vector<std::vector<int>>& mapa)const;
 };
 
 // VARIABLES

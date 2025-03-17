@@ -643,3 +643,23 @@ float IASystem::calculoVida(EntityManager& em, Entity& entidad) const
 
     return dev;
 }
+
+
+float IASystem::bloquesTotales(EntityManager& em, std::vector<std::vector<int>>& mapa) const
+{
+    int bloques = 0;
+
+    for (int i = 0; i < mapa.size(); i++)
+    {
+        for (int j = 0; j < mapa[i].size(); j++)
+        {
+            if (mapa[i][j] == 2 || mapa[i][j] >109 && mapa[i][j] < 119)
+            {
+                bloques++;
+            }
+        }
+    }
+
+    return  1.0f - (static_cast<float>(bloques) / B_MAX);
+
+}
