@@ -584,20 +584,15 @@ float IASystem::calcularEspacioLibre(EntityManager& em, Entity& entidad, std::ve
 }
 
 bool IASystem::bloqueLibreAdyacente(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const {
-    auto &iaComponent = em.ia.get(entidad.ia_key);
     auto &fisica = em.fisicas.get(entidad.fisica_key);
     int posX = fisica.tileX;
     int posZ = fisica.tileZ;
 
-    for(int i=posX - 1; i<=posX + 1;i++) {
-        for(int j=posZ - 1;j<=posZ + 1;j++) {
-            if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0 ) {
-                if((i==posX || j==posZ) && (!(i==posX && j==posZ))){
-                    if(mapa[i][j] == 0 || (mapa[i][j]>109 && mapa[i][j]<119)) {
-                        return true;
-                    }
-                }
-            }
+    for(auto& conexiones : grafo.getNodoByPos(posX, posZ)->getConexiones()) {
+        int i = conexiones->getTo()->getPosX();
+        int j = conexiones->getTo()->getPosY();
+        if(mapa[i][j] == 0 || (mapa[i][j]>109 && mapa[i][j]<119)) {
+            return true;
         }
     }
     return false;
