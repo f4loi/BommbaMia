@@ -558,6 +558,51 @@ float IASystem::peligrosidadEnUnPunto(EntityManager& em, Entity& entidad, std::v
     return (0.6f * bombasCercanas(em, entidad, mapa)) + (0.4f * enemigosCercanos(em ,entidad));
 }
 
+float IASystem::calcularEspacioLibre(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const {
+    auto &iaComponent = em.ia.get(entidad.ia_key);
+    auto &fisica = em.fisicas.get(entidad.fisica_key);
+    int posX = fisica.tileX;
+    int posZ = fisica.tileZ;
+    int radio = 3;
+    float freeSpace = 0.0f;
+    float calculatedSpace = 0.0f;
+
+    for(int i=posX - radio; i<=posX + radio;i++) {
+        for(int j=posZ - radio;j<=posZ + radio;j++) {
+            if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0 ) {
+                if(mapa[i][j] != 1) {
+                    calculatedSpace++;
+                    if(mapa[i][j] == 30 || mapa[i][j] == 7 || mapa[i][j] == 0) {
+                        freeSpace++;
+                    }
+                }
+            }
+        }
+    }
+
+    return (freeSpace/calculatedSpace);
+}
+
+bool IASystem::bloqueLibreAdyacente(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const {
+    auto &iaComponent = em.ia.get(entidad.ia_key);
+    auto &fisica = em.fisicas.get(entidad.fisica_key);
+    int posX = fisica.tileX;
+    int posZ = fisica.tileZ;
+
+    for(int i=posX - 1; i<=posX + 1;i++) {
+        for(int j=posZ - 1;j<=posZ + 1;j++) {
+            if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0 ) {
+                if((i==posX || j==posZ) && (!(i==posX && j==posZ))){
+                    if(mapa[i][j] == 0 || (mapa[i][j]>109 && mapa[i][j]<119)) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return false;
+}
+
 
 //CALCULOS IA MANU
 

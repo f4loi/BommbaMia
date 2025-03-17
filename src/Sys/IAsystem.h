@@ -84,7 +84,8 @@ public:
     float enemigosCercanos(EntityManager &em, Entity &entidad) const;
     float bombasCercanas(EntityManager &em, Entity &entidad, std::vector<std::vector<int>>& mapa) const;
     float peligrosidadEnUnPunto(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const;
-
+    float calcularEspacioLibre(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const;
+    bool bloqueLibreAdyacente(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const;
     // METODOS CALCULO IA MANU
 
     float distanciaPowerUp(EntityManager &em, Entity &pw, Entity& personaje) const;
