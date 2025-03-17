@@ -2,6 +2,7 @@
 #include <iostream>
 // #include "../utils/bt.h"
 #include "../utils/utility.h"
+#include "../utils/Const.h"
 #include <chrono>
 
 constexpr int K_rondas = 5;
@@ -559,3 +560,46 @@ float IASystem::peligrosidadEnUnPunto(EntityManager& em, Entity& entidad, std::v
 
 
 //CALCULOS IA MANU
+
+float IASystem::distanciaPowerUp(EntityManager& em, Entity& pw, Entity& personaje) const
+{
+    float dev = 0.0f;
+    auto &fisicaPersonaje = em.fisicas.get(personaje.fisica_key);
+    auto &fisicaPowerUp = em.fisicas.get(pw.fisica_key);
+
+    int personajeX = fisicaPersonaje.tileX;
+    int personajeZ = fisicaPersonaje.tileZ;
+
+    int powerUpX = fisicaPowerUp.tileX;
+    int powerUpZ = fisicaPowerUp.tileZ;
+
+    int distancia = std::abs(powerUpX - personajeX) + std::abs(powerUpZ - personajeZ);
+
+    if (distancia == 0) 
+    {
+        dev = 1.0f;
+    }
+    else
+    {
+        dev = std::max(0.0f, 1.0f - (static_cast<float>(distancia) / D_MAX));
+    }
+
+    return dev;
+}
+
+float IASystem::calculoVida(EntityManager& em, Entity& entidad) const
+{
+    auto &fisicaPersonaje = em.fisicas.get(entidad.fisica_key);
+
+    float dev = 0.0f;
+
+
+    if(V_MAX == 0){
+        dev = 1.0f;
+    }
+    else{
+        dev = 1.0f - (static_cast<float>(fisicaPersonaje.vida) / V_MAX);
+    }
+
+    return dev;
+}

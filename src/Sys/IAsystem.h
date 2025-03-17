@@ -86,6 +86,9 @@ public:
     float peligrosidadEnUnPunto(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const;
 
     // METODOS CALCULO IA MANU
+
+    float distanciaPowerUp(EntityManager &em, Entity &pw, Entity& personaje) const;
+    float calculoVida(EntityManager &em, Entity &entidad) const;
 };
 
 // VARIABLES

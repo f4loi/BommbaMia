@@ -47,5 +47,7 @@ constexpr int ESQUINAS = 9;
 constexpr int POWERUP = 100;
 constexpr int BOMBA = 7;
 
+//================================================================ IA ================================================================
 
-
+constexpr int D_MAX = 10;
+constexpr int V_MAX = 200;
