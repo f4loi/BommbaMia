@@ -418,6 +418,7 @@ std::vector<Nodo*> Grafo::buscarNidoPorNodo(Nodo* nodo) const{
         for(int j=0; j<nidos[i].size(); j++) {
             if(nodo->getId() == nidos[i][j]->getId()) {
                 encontradoEnPosicion = {true,i};
+                break;
             }
         }
     }
