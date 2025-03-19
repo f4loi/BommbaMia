@@ -119,23 +119,16 @@ Nodo* Grafo::getNodoByPos(int getX, int getY) const {
 }
 
 void Grafo::inicializar(const std::vector<std::vector<int>>& mapaMatriz) {
-     std::cout << "Grafo sin inicializar con " << nodos.size() << " nodos.\n";
-    // Queremos 13 filas (i = 0..12) y 15 columnas (j = 0..14)
-    // con el patrón de Bomberman:
-    //  1) Bordes = 1 (bloque irrompible)
-    //  2) Interior: celdas pares (i%2==0 && j%2==0) => 1
-    //  3) Resto => 0
-    // Posteriormente, crearemos nodos sólo en las celdas == 0 (espacios).
-
-    int cols  = 15;
-    int filas = 13;
+    std::cout << "Grafo sin inicializar con " << nodos.size() << " nodos.\n";
     
     // A continuación, creamos los nodos SÓLO para las celdas == 0
     // (ya que 1 será un bloque no pasable).
-    std::vector<std::vector<Nodo*>> matrizNodos(filas, std::vector<Nodo*>(cols, nullptr));
+    std::vector<std::vector<Nodo*>> matrizNodos(mapaMatriz.size(), std::vector<Nodo*>(mapaMatriz[0].size(), nullptr));
     int contadorNodo = 0;
-    filas = mapaMatriz.size();
-    cols = mapaMatriz[0].size();
+
+
+    int filas = matrizNodos.size();
+    int cols = matrizNodos[0].size();
 
     for (int i = 1; i < filas-1; i++) {
         for (int j = 1; j < cols-1; j++) {
@@ -181,7 +174,10 @@ void Grafo::inicializar(const std::vector<std::vector<int>>& mapaMatriz) {
 
     // printConexionesNodos();
 
-     std::cout << "Grafo inicializado con " << nodos.size() << " nodos.\n";
+    std::cout << "Grafo inicializado con " << nodos.size() << " nodos.\n";
+
+    inicializarNidos();
+    std::cout << "Nidos iniciados.\n";
 }
 
 int Grafo::getLastNodoId() const {
@@ -229,7 +225,7 @@ void Grafo::instalarNodo(int x, int y) {
     // Actualizar la referencia en la matriz (si aplica)
     matrizIdNodos[x][y] = nodo;
 
-    printMatrizNodos();
+    // printMatrizNodos();
 }
 
 
@@ -375,4 +371,40 @@ void Grafo::actualizarZonaInfluencia(int x, int y, const std::vector<std::vector
             }
         }
     }
+}
+
+void Grafo::inicializarNidos() {
+    int contador = 0;
+    for (int i=0; i<nodos.size(); i++) {
+        //Si nodo no se encuentra en nigun nido
+        if( !nodoInNido(*nodos[i]) ){
+            //Funcion recursiva comprobar nodo y conexiones de este
+            
+            recursivaIncluirNodosEnNidos(*nodos[i], contador);
+            contador++;
+        }
+        
+    }
+}
+
+void Grafo::recursivaIncluirNodosEnNidos(Nodo& nodo, int idNodo) {
+    nidos[idNodo].push_back(&nodo);
+
+    for(int i=0; i<nodo.getConexiones().size(); i++) {
+        if( !nodoInNido(*nodo.getConexiones()[i]->getTo()) ){
+            //Funcion recursiva comprobar nodo y conexiones de este
+            recursivaIncluirNodosEnNidos(*nodo.getConexiones()[i]->getTo(), idNodo);
+        }
+    }
+}
+
+bool Grafo::nodoInNido(Nodo& nodo) const {
+    for(int i=0; i<nidos.size(); i++) {
+        for(int j=0; j<nidos[i].size(); j++) {
+            if(nidos[i][j]->getId() == nodo.getId()) {
+                return true;
+            }
+        }
+    }
+    return false;
 }

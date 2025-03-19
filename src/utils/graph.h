@@ -4,6 +4,7 @@
 #include <vector>
 #include <iostream>
 #include <unordered_set>
+#include <array>
 #include <algorithm>
 #include <stdexcept>
 #include <iomanip>
@@ -161,6 +162,8 @@ class Grafo{
     private:
         std::vector<Nodo*> nodos;   //Grafo es un conjunto de nodos conectados entre si
         std::vector<std::vector<Nodo*>> matrizIdNodos; //Matriz de nodos
+        std::array<std::vector<Nodo*>, 32> nidos;
+        
 
     public:
         /*
@@ -244,6 +247,19 @@ class Grafo{
         void limpiarNodos();
 
         void actualizarZonaInfluencia(int x, int y, const std::vector<std::vector<int>>& mapa);
+
+        void inicializarNidos();
+
+        /**
+         * @brief 
+         * 
+         * @param nodo 
+         * @return true 
+         * @return false 
+         */
+        bool nodoInNido(Nodo& nodo) const;
+
+        void recursivaIncluirNodosEnNidos(Nodo& nodo, int idNido);
 };
 
 #endif // GRAPH_H
