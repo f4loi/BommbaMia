@@ -5,6 +5,7 @@
 #include <iostream>
 #include <unordered_set>
 #include <array>
+#include <tuple>
 #include <algorithm>
 #include <stdexcept>
 #include <iomanip>
@@ -260,6 +261,8 @@ class Grafo{
         bool nodoInNido(Nodo& nodo) const;
 
         void recursivaIncluirNodosEnNidos(Nodo& nodo, int idNido);
+
+        std::vector<Nodo*> buscarNidoPorNodo(Nodo* nodo) const;
 };
 
 #endif // GRAPH_H

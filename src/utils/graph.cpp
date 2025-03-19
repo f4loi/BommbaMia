@@ -408,3 +408,24 @@ bool Grafo::nodoInNido(Nodo& nodo) const {
     }
     return false;
 }
+
+std::vector<Nodo*> Grafo::buscarNidoPorNodo(Nodo* nodo) const{
+    std::vector<Nodo*> nodosInNido;
+    bool encontrado = false;
+
+    std::pair<bool, int> encontradoEnPosicion;
+    for(int i=0; i<nidos.size(); i++) {
+        for(int j=0; j<nidos[i].size(); j++) {
+            if(nodo->getId() == nidos[i][j]->getId()) {
+                encontradoEnPosicion = {true,i};
+            }
+        }
+    }
+
+    if(encontradoEnPosicion.first) {
+        for(int i=0; i<nidos[encontradoEnPosicion.second].size(); i++) {
+            nodosInNido.push_back(nidos[encontradoEnPosicion.second][i]);
+        }
+    }
+    return nodosInNido;
+}
