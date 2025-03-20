@@ -2,6 +2,8 @@
 
 #include <raylib.h>
 #include "../utils/miVector3.h"
+#include "../utils/miVector2.h"
+
 
 /*------------------ COMPONENTES DE FÍSICA ------------------
  * Este componente se utiliza para representar la posición, velocidad, aceleración,
@@ -15,6 +17,12 @@ struct BoundingBOX
     MiVector3 max; // Coordenadas máximas del BoundingBox
 };
 
+// struct BoundingCIRCLE
+// {
+//     MiVector2 center;
+//     float radius;
+// };
+
 struct fisicaComponent
 {
     float x{}, y{}, z{}; // Posición actual en el espacio tridimensional
@@ -22,8 +30,8 @@ struct fisicaComponent
     int tileX{static_cast<int>(x / 2)};
     int tileZ{static_cast<int>(z / 2)};
     float prev_tileX{}, prev_tileY{}, prev_tileZ{}; // Posición anterior, útil para detectar cambios o aplicar lógica de movimiento
-    float vx{0.0f}, vy{}, vz{0.0f};               // Velocidad en los ejes X, Y y Z
-    float ax{0.005f}, az{0.005f};                       // Aceleración en los ejes X y Z (Y suele ser constante o controlada por gravedad)
+    float vx{0.0f}, vy{}, vz{0.0f};                 // Velocidad en los ejes X, Y y Z
+    float ax{0.005f}, az{0.005f};                   // Aceleración en los ejes X y Z (Y suele ser constante o controlada por gravedad)
     float maxSpeed{0.1f};                           // Velocidad máxima permitida
     float delay{0.5f};                              // Tiempo de retraso entre ciertas acciones, como colocar bombas
     float vida{200};                                // Vida de la entidad (puede decrecer con daño o tiempo)
@@ -35,6 +43,11 @@ struct fisicaComponent
     bool cargaCompletada{false};
     float tiempoCarga{0.0f};
     bool estuneo{false};
+    bool esta_estuneado {false};
+    // BoundingCIRCLE boundingCircle{
+    //     {x, z},
+    //     1.0f,
+    // };
 
     bool estaMuerto{false};
     float respawn{3.0f};
@@ -70,4 +83,10 @@ struct fisicaComponent
                            nextY + (size.y * reduccion) / 2.0f,
                            nextZ + (size.z * reduccion) / 2.0f};
     }
+
+    // void updateBoundingCircle()
+    // {
+    //     boundingCircle.center.x = x;
+    //     boundingCircle.center.y = z;
+    // }
 };

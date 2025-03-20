@@ -157,7 +157,7 @@ void Juego::iniciarIA()
     physics.saveIaSystem(iaSystem);
 
     // Calcula una sola vez la ruta A* (ejemplo: de nodo ID=112 a ID=0)
-    auto npc = em.getEntityOfType(EntityType::NPC);
+    auto &npc = em.getEntityOfType(EntityType::NPC);
     auto &fisica = em.fisicas.get(npc.fisica_key);
     fisica.vx = 0.0f;
     fisica.vz = 0.0f;
@@ -201,6 +201,7 @@ void Juego::iniciarTodo()
     iniciarEntidades();
     iniciarMap();
     iniciarIA();
+    physics.init(em);
 
     motorRaylib.iniciarMotor();
 
@@ -261,7 +262,7 @@ void Juego::bucleJuegoUpdate()
 
     // Obtenemos la entidad del jugador
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
-    auto fisicaPlayer = em.fisicas.get(player.fisica_key);
+    auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
     // Entity &npc = em.getEntityOfType(EntityType::NPC);
     // auto &fisica = em.fisicas.get(npc.fisica_key);
     if (!PausarJuego)
@@ -293,7 +294,7 @@ void Juego::bucleJuegoUpdate()
                 fisicaPlayer.esFantasma = true;
             }
             auto NPCs = em.getEntitiesByType(EntityType::NPC);
-            for (auto npc : NPCs)
+            for (auto &npc : NPCs)
             {
                 auto &fisica = em.fisicas.get(npc.fisica_key);
                 if (fisica.vida <= 0)
@@ -352,7 +353,7 @@ void Juego::iniciarRonda()
 
 void Juego::finalizarRonda(bool ganaJugador, int id)
 {
-    auto entidad = em.getEntity(id);
+    auto &entidad = em.getEntity(id);
     auto &fisica = em.fisicas.get(entidad.fisica_key);
     if (ganaJugador)
     {
@@ -404,14 +405,13 @@ bool Juego::getTiempo()
 
 void Juego::comprobarJugadores()
 {
-    auto player = em.getEntityOfType(EntityType::PLAYER);
-    auto fisicaPlayer = em.fisicas.get(player.fisica_key);
+    auto &player = em.getEntityOfType(EntityType::PLAYER);
+    auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
 
     auto NPCs = em.getEntitiesByType(EntityType::NPC);
 
     if (fisicaPlayer.vida <= 0)
     {
-        fisicaPlayer.esFantasma = true;
         gameplay.aplicarModoFantasma(em, player);
     }
 
@@ -420,8 +420,7 @@ void Juego::comprobarJugadores()
         auto &fisica = em.fisicas.get(npc.fisica_key);
         if (fisica.vida <= 0)
         {
-            fisica.esFantasma = true;
-            gameplay.aplicarModoFantasmaNPC(em, npc);
+            gameplay.aplicarModoFantasma(em, npc);
         }
     }
 }
