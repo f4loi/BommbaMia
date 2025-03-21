@@ -23,6 +23,11 @@ Nodo *IASystem::agregarNodo(int x, int y) {
     return nodo;
 }
 
+void IASystem::agregarNodoANido(int x, int y) {
+    auto nodo = grafo.getNodoByPos(x,y);
+    grafo.integrarNodoInNido(*nodo);
+}
+
 // Agrega una conexión entre dos nodos en el grafo
 void IASystem::agregarConexion(int idDesde, int idHacia, double coste) {
     Nodo *nodoDesde = grafo.getNodoById(idDesde);

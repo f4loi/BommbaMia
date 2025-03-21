@@ -411,8 +411,6 @@ bool Grafo::nodoInNido(Nodo& nodo) const {
 
 std::vector<Nodo*> Grafo::buscarNidoPorNodo(Nodo* nodo) const{
     std::vector<Nodo*> nodosInNido;
-    bool encontrado = false;
-
     std::pair<bool, int> encontradoEnPosicion;
     for(int i=0; i<nidos.size(); i++) {
         for(int j=0; j<nidos[i].size(); j++) {
@@ -420,6 +418,9 @@ std::vector<Nodo*> Grafo::buscarNidoPorNodo(Nodo* nodo) const{
                 encontradoEnPosicion = {true,i};
                 break;
             }
+        }
+        if(encontradoEnPosicion.first) {
+            break;
         }
     }
 
@@ -429,4 +430,63 @@ std::vector<Nodo*> Grafo::buscarNidoPorNodo(Nodo* nodo) const{
         }
     }
     return nodosInNido;
+}
+
+int Grafo::buscarIdNidoPorNodo(Nodo* nodo) const {
+    int posicion = 999;
+    for(int i=0; i<nidos.size(); i++) {
+        for(int j=0; j<nidos[i].size(); j++) {
+            if(nodo->getId() == nidos[i][j]->getId()) {
+                posicion = i;
+                return posicion;
+            }
+        }
+    }
+    return posicion;
+}
+
+int Grafo::buscarIdNidoPorPos(int x, int y) const {
+    int posicion = 999;
+    for(int i=0; i<nidos.size(); i++) {
+        for(int j=0; j<nidos[i].size(); j++) {
+            if(getNodoByPos(x,y)->getId() == nidos[i][j]->getId()) {
+                posicion = i;
+                return posicion;
+            }
+        }
+    }
+    return posicion;
+}
+
+void Grafo::integrarNodoInNido(Nodo& nodo) {
+    int idAuxNido = 999;
+    if(!nodoInNido(nodo)){
+        for(int i=0; i<nodo.getConexiones().size(); i++) {
+            //La primera de mis conexiones que tenga un nido me uno al nido
+            if( nodoInNido(*nodo.getConexiones()[i]->getTo()) ){
+                idAuxNido = buscarIdNidoPorNodo(nodo.getConexiones()[i]->getTo());
+                nidos[idAuxNido].push_back(&nodo);
+                break;
+            }
+        }
+    }
+    if(nodoInNido(nodo)) {
+        for(int i=0; i<nodo.getConexiones().size(); i++) {
+            if( !nodoInNido(*nodo.getConexiones()[i]->getTo()) ){
+                //Si una conexion no tiene nido
+                nidos[idAuxNido].push_back(nodo.getConexiones()[i]->getTo());
+            }
+            if( nodoInNido(*nodo.getConexiones()[i]->getTo()) ){
+                //Si una conexion tiene nodo
+                int idNidoAdyacente = buscarIdNidoPorNodo(nodo.getConexiones()[i]->getTo());
+                if(idNidoAdyacente != 999 && idNidoAdyacente != buscarIdNidoPorNodo(&nodo)) {
+                    std::vector<Nodo*> nidoAdyacente = buscarNidoPorNodo(nodo.getConexiones()[i]->getTo());
+                    for(int j=0; j<nidoAdyacente.size(); j++) {
+                        nidos[buscarIdNidoPorNodo(&nodo)].push_back(nidoAdyacente[j]);
+                    }
+                    nidos[idNidoAdyacente].clear();
+                }
+            }
+        }
+    }
 }

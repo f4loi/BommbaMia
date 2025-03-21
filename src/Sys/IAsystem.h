@@ -31,6 +31,7 @@ public:
 
     // Métodos para manejar el grafo
     Nodo *agregarNodo(int x, int y);
+    void agregarNodoANido(int x, int y);
     void agregarConexion(int idDesde, int idHacia, double coste);
 
     // Métodos de búsqueda
