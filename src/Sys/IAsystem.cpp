@@ -668,3 +668,21 @@ float IASystem::bloquesTotales(EntityManager& em, std::vector<std::vector<int>>&
     return  1.0f - (static_cast<float>(bloques) / B_MAX);
 
 }
+
+
+
+/*
+    Nodo recogerPW
+    - U = CH * (1-P)^a * Dpw^b * (1-pwObtenidos)^c
+     CH = booleano camino habil
+     P = peligrosidad
+     Dpw = distancia power up 
+     pwObtenidos = power ups obtenidos del player o npc     
+
+    ej: 1 * (1-0.9)^0.3 * 0.1^0.5 * (1-0.9)^0.8 = 
+
+*/
+
+/*
+    
+*/
