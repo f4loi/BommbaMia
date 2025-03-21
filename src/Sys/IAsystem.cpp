@@ -665,7 +665,7 @@ float IASystem::bloquesTotales(EntityManager& em, std::vector<std::vector<int>>&
         }
     }
 
-    return  1.0f - (static_cast<float>(bloques) / B_MAX);
+    return   static_cast<float>(bloques) / B_MAX; //3/70 = 
 
 }
 
@@ -684,5 +684,28 @@ float IASystem::bloquesTotales(EntityManager& em, std::vector<std::vector<int>>&
 */
 
 /*
-    
+    Nodo Huir 
+    - Peligrosidad  *  "coraje"
 */
+
+/*
+    Nodo Camino 
+    - Area nidos -> menos utilidad cuanto mas espacio tenga -> areaNidos
+    - Bloques totales -> menos utilidad cuanto mas bloques haya -> bloques totales
+    - Peligrosidad -> menos utilidad cuanto mas peligrosidad haya -> 1-peligrosidad
+
+    U = areaNidos * bloquesTotales * (1-peligrosidad)
+    ej: 0.6^0.8 * 0.3^0.3 * (1-0.5)^0.5 = 0.327 
+
+*/
+
+/*
+    Nodo atacar
+    - Distancia NPC -> cuanto mas cerca este el objetivo mayor utilidad -> distanciaNPC
+    - Bomba cerca -> cuanto mas cerca este la bomba menos util es el nodo -> bombaCerca
+    - Coraje 
+
+    U = distanciaNPC * (1-bombaCerca) = 0.8 * (1-0.7) = 0.24
+
+*/
+
