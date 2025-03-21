@@ -30,22 +30,21 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
         movementController.moverEntityPorTeclado(inputMap, em, collisionController, mapMatrix, mapSystem);
         movementController.moverNPC(em);
     
-        //Maneja las colisiones del personaje
-        collisionController.recogerPowerUp(em, gameplaySystem);
         //collisionController.collisionPersonajePowerUp(em, player, gameplaySystem);
         collisionController.collisionPersonajeBomba(em, player, mapSystem);
-
-        //Maneja las explosiones de la bomba
-        explosionController.bombaBloqueRompible(em, mapMatrix, mapSystem);
-        explosionController.collisionPersonajeRastroExplosion(em, mapSystem);
-        explosionController.actualizarExplosionRastro(GetFrameTime(), em, mapSystem);
     }
     else{
         movementController.moverFoco(inputMap, em, collisionController, mapMatrix, mapSystem);
         movementController.moverNPC(em);
         comprobarColisionEstuneo(em, player);
-
     }
+
+    //Maneja las colisiones del personaje
+    collisionController.recogerPowerUp(em, gameplaySystem);
+    //Maneja las explosiones de la bomba
+    explosionController.bombaBloqueRompible(em, mapMatrix, mapSystem);
+    explosionController.collisionPersonajeRastroExplosion(em, mapSystem);
+    explosionController.actualizarExplosionRastro(GetFrameTime(), em, mapSystem);
 
 }
 

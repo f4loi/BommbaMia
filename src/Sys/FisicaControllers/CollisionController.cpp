@@ -214,7 +214,7 @@ void CollisionController::recogerPowerUp(EntityManager &em, GameplaySystem &game
 
     //Recoger los NPCs el powerup
     for(auto& npc : em.getEntitiesByType(EntityType::NPC)){
-    collisionPersonajePowerUp(em, npc, gameplaySystem);
+        collisionPersonajePowerUp(em, npc, gameplaySystem);
     }
 }
 
