@@ -158,21 +158,17 @@ std::vector<Conexion*> buscarCaminoObjetivo(std::vector<std::vector<int>> mapa, 
 */
 
 /*
+    HACE FALTA QUE CUANDO UN NODO MOVERNPC O COLOCAR BOMBA DEVUELVA FALSE PQ NO SE HA PODIDO EJECUTAR QUE NO SE SIGA EJECUTANDO LA ACCION
+    QUE DEVUELVA FALSE Y SE VUELVA AL ROOT
+*/
+
+/*
     Nodo de espera, no ejecuta nada, simplemente pasa la ejecucion
     INPUTS -> NO
     OUTPUT -> NO
 */
 void Wait::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
-    
-    if(mode==LEFT){
-        std::cout<<"Espero IZQUIERDA\n";
-        auto &iaComponent = em.ia.get(e.ia_key);
-        iaComponent.estadoDebugger = 5;
-    } else{
-        std::cout<<"Espero DERECHA\n";
-        auto &iaComponent = em.ia.get(e.ia_key);
-        iaComponent.estadoDebugger = 6;
-    }
+    std::cout<<"Ejecuto nodo Wait\n";
 }
 
 /*
@@ -181,30 +177,11 @@ void Wait::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e,
     INPUTS -> 
     OUTPUT -> NO -> Guarda el camino en caminoNPC
 */
-void CrearCaminoHuida::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
-    std::cout<<"Creo camino HUIDA\n";
-    auto &iaComponent = em.ia.get(e.ia_key);
-    iaComponent.camino = iaComponent.caminoHuida;
-    iaComponent.hasHuidaPath = true;
-    iaComponent.totalPathDistance = iaComponent.camino.size();
-
-
-    //DEBUGGER IA
-    iaComponent.estadoDebugger = 1;
-    if (!iaComponent.caminoHuida.empty()) {
-        Conexion* lastConnection = iaComponent.caminoHuida.back();
-        if (lastConnection) {
-            // Obtener el nodo "to" de la última conexión
-            Nodo* toNode = lastConnection->getTo();
-            if (toNode) {
-                // Obtener las posiciones X e Y del nodo "to"
-                iaComponent.dondeVoyX = toNode->getPosX(); 
-                iaComponent.dondeVoyZ = toNode->getPosY(); 
-            } 
-        }
+void Huir::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
+    std::cout<<"Ejecuto nodo Huir\n";
+    for (const auto& action : childs) {
+        action->run(mapa, em, e, iaSystem, bombsystem, mapsystem);
     }
-    //DEBUGGER IA
-
 }
 
 /*
@@ -212,30 +189,25 @@ void CrearCaminoHuida::run(std::vector<std::vector<int>> mapa, EntityManager& em
     INPUTS -> Casilla en la que esta el npc
     OUTPUT -> NO -> Guarda el camino en caminoNPC
 */
-void CrearCaminoIda::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
-    std::cout<<"Creo camino IDA\n";
-    auto &iaComponent = em.ia.get(e.ia_key);
-    iaComponent.camino = buscarCaminoObjetivo(mapa, em, e, iaSystem);
-    iaComponent.hasHuidaPath = false;
-    iaComponent.totalPathDistance       = iaComponent.camino.size();
-    
-
-    //DEBUGGER IA
-    iaComponent.estadoDebugger = 2;
-
-    if (!iaComponent.camino.empty()) {
-        Conexion* lastConnection = iaComponent.camino.back(); // arreglar---------------------------------
-        if (lastConnection) {
-            // Obtener el nodo "to" de la última conexión
-            Nodo* toNode = lastConnection->getTo();
-            if (toNode) {
-                // Obtener las posiciones X e Y del nodo "to"
-                iaComponent.buscoCaminoX = toNode->getPosX(); 
-                iaComponent.buscoCaminoZ = toNode->getPosY(); 
-            } 
-        }
+void Camino::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
+    std::cout<<"Ejecuto nodo Camino\n";
+    for (const auto& action : childs) {
+        action->run(mapa, em, e, iaSystem, bombsystem, mapsystem);
     }
-    //DEBUGGER IA
+}
+
+void Atacar::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
+    std::cout<<"Ejecuto nodo Atacar\n";
+    for (const auto& action : childs) {
+        action->run(mapa, em, e, iaSystem, bombsystem, mapsystem);
+    }
+}
+
+void RecogerPowerup::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
+    std::cout<<"Ejecuto nodo RPW\n";
+    for (const auto& action : childs) {
+        action->run(mapa, em, e, iaSystem, bombsystem, mapsystem);
+    }
 }
 
 /*
@@ -282,22 +254,12 @@ void ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& em, En
         inPositionToPlaceBomb   = 1 si esta en la posicion 0 si no esta en esa posicion
         canEscapeAfterBomb      = 1 si puede escapar 0 si no puede escapar
 */
-float CrearCaminoHuida::calculateUtility() const{
-    float size = 2.0f;
-    float originalScore = dangerLevel*(1-hasHuidaPath);
-    float modFactor     = 1-(1/size);
-    float makeupValue   = (1-originalScore)*modFactor;
-    float score         = originalScore + (makeupValue*originalScore);
-    return score;
+float Huir::calculateUtility() const{
+    return 0;
 }
 
-float CrearCaminoIda::calculateUtility() const{
-    float size = 2.0f;
-    float originalScore =  (1-dangerLevel)*(1-hasPath);
-    float modFactor     = 1-(1/size);
-    float makeupValue   = (1-originalScore)*modFactor;
-    float score         = originalScore + (makeupValue*originalScore);
-    return score;
+float Camino::calculateUtility() const{
+    return 0;
 }
 
 float Wait::calculateUtility() const{
@@ -310,24 +272,13 @@ float Wait::calculateUtility() const{
         
 }
 
-float MoverNPC::calculateUtility() const{
-    float size = 2.0f;
-    float originalScore = hasPath*(1-inPositionToPlaceBomb);
-    float modFactor     = 1-(1/size);
-    float makeupValue   = (1-originalScore)*modFactor;
-    float score         = originalScore + (makeupValue*originalScore);
-    return score;
+float Atacar::calculateUtility() const{
+    return 0;
 }
 
-float ColocarBomba::calculateUtility() const{ 
-    float size = 2.0f;
-    float originalScore = inPositionToPlaceBomb*canEscapeAfterBomb; 
-    float modFactor     = 1-(1/size);
-    float makeupValue   = (1-originalScore)*modFactor;
-    float score         = originalScore + (makeupValue*originalScore);
-    return score;
+float RecogerPowerup::calculateUtility() const{
+    return 0;
 }
-
 /*
     ==============================================================
                 RUN DEL NODO UTILITY SELECTOR
@@ -336,17 +287,16 @@ float ColocarBomba::calculateUtility() const{
 
 void UtilitySelector::evaluateAndExecute(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) {
     float maxUtility = -std::numeric_limits<float>::infinity();
-    std::shared_ptr<Action> bestAction = nullptr;
+    std::unique_ptr<Action> bestAction = nullptr;
 
-    // Itera por todos los hijos
-    for (const auto& action : childs) {
+    for (auto& action : childs) {
         float utility = action->calculateUtility();
         if (utility > maxUtility) {
             maxUtility = utility;
-            bestAction = action;
+            bestAction = std::move(action);
         }
     }
-    // Ejecuta la mejor accion
+
     if (bestAction) {
         bestAction->run(mapa, em, e, iaSystem, bombsystem, mapsystem);
     }

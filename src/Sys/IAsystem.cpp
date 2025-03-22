@@ -67,21 +67,23 @@ Nodo *IASystem::obtenerNodoPorId(int id) const {
 void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     auto &iaComponent = em.ia.get(entidad.ia_key);
 
-    iaComponent.crearCaminoHuida = std::make_shared<CrearCaminoHuida>(iaComponent.dangerLevel, iaComponent.distanceToBomb, iaComponent.hasPath, iaComponent.hasHuidaPath);
-    iaComponent.crearCaminoIda   = std::make_shared<CrearCaminoIda>(iaComponent.dangerLevel, iaComponent.distanceToBomb, iaComponent.hasPath);
-    iaComponent.waitLeft         = std::make_shared<Wait>(Wait::LEFT, iaComponent.hasPath, iaComponent.dangerLevel, iaComponent.canEscapeAfterBomb);
+    iaComponent.root            = std::make_unique<UtilitySelector>();
 
-    iaComponent.moverNPC         = std::make_shared<MoverNPC>(iaComponent.hasPath, iaComponent.distanceTraveled, iaComponent.totalPathDistance, iaComponent.inPositionToPlaceBomb);
-    iaComponent.colocarBomba     = std::make_shared<ColocarBomba>(iaComponent.inPositionToPlaceBomb, iaComponent.canEscapeAfterBomb);
-    iaComponent.waitRight        = std::make_shared<Wait>(Wait::RIGHT, iaComponent.hasPath, iaComponent.dangerLevel, iaComponent.canEscapeAfterBomb);
+    iaComponent.Huir            = std::make_unique<Huir>();
+    iaComponent.Camino          = std::make_unique<Camino>();
+    iaComponent.Wait            = std::make_unique<Wait>();
+    iaComponent.Atacar          = std::make_unique<Atacar>();
+    iaComponent.RecogerPowerup  = std::make_unique<RecogerPowerup>();
 
-    iaComponent.astarSelector.addAction(iaComponent.waitLeft);
-    iaComponent.astarSelector.addAction(iaComponent.crearCaminoHuida);
-    iaComponent.astarSelector.addAction(iaComponent.crearCaminoIda);
-    
-    iaComponent.actionsSelector.addAction(iaComponent.waitRight);
-    iaComponent.actionsSelector.addAction(iaComponent.moverNPC);
-    iaComponent.actionsSelector.addAction(iaComponent.colocarBomba);
+    iaComponent.moverNPC        = std::make_unique<MoverNPC>();
+    iaComponent.colocarBomba    = std::make_unique<ColocarBomba>();
+
+    iaComponent.root->addAction(std::move(iaComponent.Huir));
+    iaComponent.root->addAction(std::move(iaComponent.Camino));
+    iaComponent.root->addAction(std::move(iaComponent.Wait));
+    iaComponent.root->addAction(std::move(iaComponent.Atacar));
+    iaComponent.root->addAction(std::move(iaComponent.RecogerPowerup));
+
 }
 
 // ============================================================================================================0
@@ -104,11 +106,7 @@ void IASystem::ejecutarUtility(EntityManager& em, Entity& entidad, std::vector<s
     iaComponent.canEscapeAfterBomb      = calcularCanEscapeAfterBomb(em, entidad, mapa);    // Si puede escapar después de poner una bomba                                (TRUE = 1 | FALSE = 0)
 
     // Ejecutar el UB
-
-    iaComponent.astarSelector.evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem);
-
-    iaComponent.actionsSelector.evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem);
-
+    iaComponent.root->evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem);
 }
 
 
@@ -151,13 +149,13 @@ bool IASystem::iaStep(EntityManager &em, Entity &entidad, const std::vector<std:
     }
     else if (iaComponent.sliceStep == 1) {
         // Paso 1: Evaluar y ejecutar el selector A* o Utility Behavior.
-        iaComponent.astarSelector.evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem);
+        iaComponent.root->evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem);
         iaComponent.sliceStep = 2;
         return false;
     }
     else if (iaComponent.sliceStep == 2) {
         // Paso 2: Evaluar y ejecutar el selector de acciones.
-        iaComponent.actionsSelector.evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem);
+        iaComponent.root->evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem);
         iaComponent.sliceStep = 0; // Reiniciar para la siguiente actualización.
         return true;
     }
@@ -707,5 +705,9 @@ float IASystem::bloquesTotales(EntityManager& em, std::vector<std::vector<int>>&
 
     U = distanciaNPC * (1-bombaCerca) = 0.8 * (1-0.7) = 0.24
 
+*/
+
+/*
+    Nodo Wait
 */
 

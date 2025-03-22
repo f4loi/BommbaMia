@@ -7,14 +7,35 @@
 struct iaComponent {
     bool tieneBT{};
 
-    // std::shared_ptr<Sequence> root;
-    // std::shared_ptr<Selector> selector;
-    // std::shared_ptr<Sequence> sequence;
-    // std::shared_ptr<Condition> condition;
-    // std::shared_ptr<Act> act1;
-    // std::shared_ptr<Act> act2;
-    // std::shared_ptr<Act> act3;
-    // std::shared_ptr<Act> act4;
+    std::unique_ptr<Action> action;
+    std::unique_ptr<UtilitySelector> utilitySelector;
+
+    // Constructor de copia eliminado
+    iaComponent(const iaComponent&) = delete;
+    iaComponent& operator=(const iaComponent&) = delete;
+
+    // Constructor de movimiento
+    iaComponent(iaComponent&& other) noexcept
+        : action(std::move(other.action)),
+          utilitySelector(std::move(other.utilitySelector)) {}
+
+    // Operador de asignación por movimiento
+    iaComponent& operator=(iaComponent&& other) noexcept {
+        if (this != &other) {
+            action = std::move(other.action);
+            utilitySelector = std::move(other.utilitySelector);
+        }
+        return *this;
+    }
+
+    // std::unique_ptr<Sequence> root;
+    // std::unique_ptr<Selector> selector;
+    // std::unique_ptr<Sequence> sequence;
+    // std::unique_ptr<Condition> condition;
+    // std::unique_ptr<Act> act1;
+    // std::unique_ptr<Act> act2;
+    // std::unique_ptr<Act> act3;
+    // std::unique_ptr<Act> act4;
 
     float elapsedTime{0.0f};
     float tiempoEntreBombas{0.3f};   // Duración en segundos de la explosión
@@ -37,26 +58,18 @@ struct iaComponent {
     bool canEscapeAfterBomb{true};  // Si puede escapar después de poner una bomba
     bool hasHuidaPath{false};       // Indica si ya hay un camino de huida calculado
 
-    // Crear el nodo raíz de la izquierda (gestión del A*)
-    UtilitySelector astarSelector;
 
-    // Crear hijos del nodo izquierdo
-    std::shared_ptr<Action> crearCaminoHuida; 
-    std::shared_ptr<Action> crearCaminoIda;     
-    std::shared_ptr<Action> waitLeft;           
-
-    // Agregar hijos al selector del A*
-    //astarSelector.addAction(crearCaminoHuida);
-    //astarSelector.addAction(crearCaminoIda);
-    //astarSelector.addAction(waitLeft);
-
-    // Crear el nodo raíz de la derecha (gestión de acciones)
-    UtilitySelector actionsSelector;
-
-    // Crear hijos del nodo derecho
-    std::shared_ptr<Action> moverNPC;
-    std::shared_ptr<Action> colocarBomba;
-    std::shared_ptr<Action> waitRight;
+    // Crear hijos del nodo primero
+    std::unique_ptr<Action> Huir; 
+    std::unique_ptr<Action> Camino;     
+    std::unique_ptr<Action> Wait;    
+    std::unique_ptr<Action> Atacar;
+    std::unique_ptr<Action> RecogerPowerup;           
+    std::unique_ptr<UtilitySelector> root;
+    
+    // Crear hijos nodo basico tal y cual
+    std::unique_ptr<Action> moverNPC;
+    std::unique_ptr<Action> colocarBomba;
 
 
     std::vector<Conexion*>  camino;
