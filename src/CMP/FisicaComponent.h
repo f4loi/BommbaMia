@@ -44,6 +44,7 @@ struct fisicaComponent
     float tiempoCarga{0.0f};
     bool estuneo{false};
     bool esta_estuneado {false};
+    float tiempoEstuneado {0.0f};
     // BoundingCIRCLE boundingCircle{
     //     {x, z},
     //     1.0f,

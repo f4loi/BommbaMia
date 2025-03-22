@@ -34,6 +34,7 @@ public:
     std::vector<ExplosionRastro> getExplosionRastros(EntityManager &em);
 
     void comprobarColisionEstuneo(EntityManager& em, Entity& e);
+    void actualizarEstuneo(EntityManager& em, float deltaTime);
 
     void saveIaSystem(IASystem& iaSystem);
 

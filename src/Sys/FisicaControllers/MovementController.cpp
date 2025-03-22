@@ -321,21 +321,25 @@ void MovementController::moverNPC(EntityManager &em)
         {
             auto &fisica = em.fisicas.get(npc.fisica_key);
 
-            // Usamos ControlDeAcceleraccion2 para actualizar velocidades
-            // MiVector3 velocity = ControlDeAcceleraccion2(fisica);
-            // Actualizamos la posición del NPC
-            fisica.x += fisica.vz;
-            fisica.z += fisica.vx;
-            if(isOnTileEnemy(fisica.x, 2.0f, 0.15f)){
-                fisica.tileX = static_cast<int>(fisica.x / 2);
+            if(!fisica.esta_estuneado){
+                // Usamos ControlDeAcceleraccion2 para actualizar velocidades
+                // MiVector3 velocity = ControlDeAcceleraccion2(fisica);
+                // Actualizamos la posición del NPC
+                fisica.x += fisica.vz;
+                fisica.z += fisica.vx;
+                if(isOnTileEnemy(fisica.x, 2.0f, 0.15f)){
+                    fisica.tileX = static_cast<int>(fisica.x / 2);
+                }
+                if(isOnTileEnemy(fisica.z, 2.0f, 0.15f)){
+                    fisica.tileZ = static_cast<int>(fisica.z / 2);
+                }
+                fisica.updateBoundingBox();
             }
-            if(isOnTileEnemy(fisica.z, 2.0f, 0.15f)){
-                fisica.tileZ = static_cast<int>(fisica.z / 2);
+            else{
+                fisica.vx = 0.0f;
+                fisica.vz = 0.0f;
             }
-            fisica.updateBoundingBox();
         
         }        
     }
 }
-
-

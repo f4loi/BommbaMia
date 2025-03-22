@@ -7,6 +7,7 @@
 #include "MapSystem.h"
 #include "GameplaySystem.h"
 #include "../utils/Const.h"
+#include "../ENGINES/GraphicEngine/motorGrafico.h"
 
 
 FisicaSystem::FisicaSystem() : collisionController(), movementController(), explosionController() {}
@@ -44,6 +45,10 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
     //Maneja las explosiones de la bomba
     explosionController.bombaBloqueRompible(em, mapMatrix, mapSystem);
     explosionController.collisionPersonajeRastroExplosion(em, mapSystem);
+
+    float tiempo = GetFrameTime(); //////////////////////////////////////
+    actualizarEstuneo(em, tiempo); //////////////////////////////////////
+
     explosionController.actualizarExplosionRastro(GetFrameTime(), em, mapSystem);
 
 }
@@ -55,8 +60,26 @@ void FisicaSystem::comprobarColisionEstuneo(EntityManager& em, Entity& e){
         if(jugador.cargaCompletada){
             if(collisionController.checkBoxesCollision(jugador.boundingBox, fisicaNPC.boundingBox)){
                 fisicaNPC.esta_estuneado = true;
-                fisicaNPC.vx = 0.0f;
-                fisicaNPC.vz = 0.0f;
+                fisicaNPC.tiempoEstuneado = 0.0f;
+            }
+        }
+        // if(fisicaNPC.esta_estuneado){
+        //     //TENGO QUE CAMBIARLO POR EL GETFRAMETIME DEL NUEVO MOTOR
+        // }
+    }
+}
+
+void FisicaSystem::actualizarEstuneo(EntityManager& em, float tiempo){
+
+    for (auto& npc : em.getEntitiesByType(EntityType::NPC)) {
+        auto &fisicaNPC = em.fisicas.get(npc.fisica_key);
+        
+        if (fisicaNPC.esta_estuneado) {
+            fisicaNPC.tiempoEstuneado += tiempo;
+            
+            if (fisicaNPC.tiempoEstuneado >= 1.5f) {
+                fisicaNPC.esta_estuneado = false;
+                fisicaNPC.tiempoEstuneado = 0.0f;
             }
         }
     }
