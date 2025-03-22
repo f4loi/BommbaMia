@@ -13,8 +13,7 @@
     INPUT: BoundingBOX, BoundingBOX
     OUTPUT: bool (true si colisionan, false si no)
 */
-bool CollisionController::checkBoxesCollision(BoundingBOX &box1, BoundingBOX &box2)
-{
+bool CollisionController::checkBoxesCollision(BoundingBOX &box1, BoundingBOX &box2){
     return !(box1.max.x < box2.min.x || box1.min.x > box2.max.x ||
              box1.max.y < box2.min.y || box1.min.y > box2.max.y ||
              box1.max.z < box2.min.z || box1.min.z > box2.max.z);
@@ -85,6 +84,7 @@ bool CollisionController::collisionConBloques(BoundingBOX bb, EntityManager &em,
 }
 
 
+
 /*
     Maneja las colisiones entre una boundingBOX y los bloques irrompibles.
     INPUT: BoundingBOX, std::vector<std::vector<int>> &mapMatrix (matriz del mapa)
@@ -133,6 +133,29 @@ bool CollisionController::destruibleCollision(BoundingBOX &playerBB, EntityManag
 }
 
 
+bool CollisionController::collisionConBordes(EntityManager& em, Entity &e, MapSystem &mapSystem){
+    
+    const auto &mapMatrix = mapSystem.getMap();
+    auto &player = em.fisicas.get(e.fisica_key);
+
+    std::vector<MiVector3> bordes = getPosicionesCubosBordes(mapMatrix);
+
+    for (const auto &pos : bordes)
+    {
+        BoundingBOX cubeBox {
+            {pos.x - 1.0f, pos.y - 1.0f, pos.z - 1.0f},
+            {pos.x + 1.0f, pos.y + 1.0f, pos.z + 1.0f}
+        };
+
+        if (checkBoxesCollision(player.siguienteBB, cubeBox)) {
+            return true;
+        }
+    }
+    // Si no se colisiona con ninguno, devolvemos false
+    return false;
+
+}
+
 
 /*
     Obtiene las posiciones de los cubos irrompibles según la matriz (en la matriz estos bloques son el '1')
@@ -143,24 +166,46 @@ std::vector<MiVector3> CollisionController::getPosicionesCubos(const std::vector
 {
     std::vector<MiVector3> posiciones;
 
-    // Parámetros de la cuadrícula
+    //cuadrícula
     float tileSize = 2.0f;
 
-    // Recorrer la matriz para obtener posiciones de cubos (valor 1)
-    for (int i = 0; i < mapMatrix.size(); i++) // Filas
-    {
-        for (int j = 0; j < mapMatrix[i].size(); j++) // Columnas
-        {
-            if (mapMatrix[i][j] == 1) // Solo cubos no destructibles
-            {
+    //recorro la matriz para obtener posiciones de cubos (valor 1)
+    for (int i=0; i<mapMatrix.size(); i++){ //filas
+
+        for (int j=0; j<mapMatrix[i].size(); j++){ //columnas
+
+            if (mapMatrix[i][j] == 1){ //cubos no destructibles
                 MiVector3 cubePos = {j * tileSize, 0.0f, i * tileSize};
                 posiciones.push_back(cubePos);
             }
         }
     }
-
     return posiciones;
 }
+
+
+
+std::vector<MiVector3> CollisionController::getPosicionesCubosBordes(const std::vector<std::vector<int>> &mapMatrix){
+    
+    std::vector<MiVector3> bordes;
+    float tileSize = 2.0f;
+    int filas = mapMatrix.size();
+    int columnas = mapMatrix[0].size();
+
+    //recorro la matriz
+    for(int i=0; i<filas; i++){
+        for(int j=0; j<columnas; j++){
+            if (i == 0 || i == filas - 1 || j == 0 || j == columnas - 1){  //si es borde
+                MiVector3 cubePos = { j * tileSize, 0.0f, i * tileSize };
+                bordes.push_back(cubePos);
+            }
+        }
+    }
+    return bordes;
+}
+
+
+
 
 void CollisionController::recogerPowerUp(EntityManager &em, GameplaySystem &gameplaySystem){
     //Recoger el PLAYER el powerup
@@ -169,7 +214,7 @@ void CollisionController::recogerPowerUp(EntityManager &em, GameplaySystem &game
 
     //Recoger los NPCs el powerup
     for(auto& npc : em.getEntitiesByType(EntityType::NPC)){
-    collisionPersonajePowerUp(em, npc, gameplaySystem);
+        collisionPersonajePowerUp(em, npc, gameplaySystem);
     }
 }
 

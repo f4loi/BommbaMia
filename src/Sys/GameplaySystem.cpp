@@ -229,38 +229,13 @@ void GameplaySystem::aplicarModoFantasma(EntityManager &em, Entity &entidad)
 {
     auto &fisica = em.fisicas.get(entidad.fisica_key);
 
-    if (fisica.esFantasma == false)
-    {
-        auto &render = em.renders.get(entidad.render_key);
-        render.color.r = 253;
-        render.color.g = 249;
-        render.color.b = 0;
-        render.color.a = 127;
+    fisica.esFantasma = true;
 
-        // les bajo la velocidad, la inicial es 0.15f
-        fisica.vx = 0.05f;
-        fisica.vz = 0.05f;
-    }
-}
+    //color
+    auto &render = em.renders.get(entidad.render_key);
+    render.color.r = 253;
+    render.color.g = 249;
+    render.color.b = 0;
+    render.color.a = 127;
 
-/*
-        Método: aplicarModoFantasmaNPC
-        -------------------
-        Vuelve a la entidad pasada a su modo fantasma no modifica velocidad
-        INPUTS:
-
-entitymanager para acceder a los componentes
-entidad: la entidad que se vuelve fantasma, ya sea un jugador o un npc*/
-void GameplaySystem::aplicarModoFantasmaNPC(EntityManager &em, Entity &entidad)
-{
-    auto &fisica = em.fisicas.get(entidad.fisica_key);
-
-    if (fisica.esFantasma == true)
-    {
-        auto &render = em.renders.get(entidad.render_key);
-        render.color.r = 253;
-        render.color.g = 249;
-        render.color.b = 0;
-        render.color.a = 127;
-    }
 }

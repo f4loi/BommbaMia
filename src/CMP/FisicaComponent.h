@@ -2,6 +2,8 @@
 
 #include <raylib.h>
 #include "../utils/miVector3.h"
+#include "../utils/miVector2.h"
+
 
 /**
  * @brief Representa un BoundingBox (caja delimitadora) en 3D.
@@ -14,13 +16,6 @@ struct BoundingBOX
     MiVector3 max; ///< Coordenadas máximas del BoundingBox.
 };
 
-/**
- * @brief Componente de física.
- *
- * Este componente se utiliza para representar la posición, velocidad, aceleración y otros
- * aspectos físicos de una entidad, incluyendo la gestión de colisiones y propiedades relacionadas
- * con bombas.
- */
 struct fisicaComponent
 {
     float x{}, y{}, z{};         ///< Posición actual en el espacio tridimensional.
@@ -37,10 +32,16 @@ struct fisicaComponent
     int maxBombs{3};               ///< Máximo de bombas que la entidad puede colocar simultáneamente.
     bool encimaBomba{false};       ///< Indica si la entidad se encuentra sobre una bomba.
 
-    bool esFantasma{false};        ///< Indica si la entidad se comporta como un "fantasma" (sin colisiones, por ejemplo).
-    bool cargaCompletada{false};   ///< Indica si la carga de algún recurso ha finalizado.
-    float tiempoCarga{0.0f};       ///< Tiempo acumulado en la carga.
-    bool estuneo{false};           ///< Indica si la entidad está estuneada.
+    bool esFantasma{false};
+    bool cargaCompletada{false};
+    float tiempoCarga{0.0f};
+    bool estuneo{false};
+    bool esta_estuneado {false};
+    float tiempoEstuneado {0.0f};
+    // BoundingCIRCLE boundingCircle{
+    //     {x, z},
+    //     1.0f,
+    // };
 
     bool estaMuerto{false};        ///< Indica si la entidad está muerta.
     float respawn{3.0f};           ///< Tiempo de respawn en segundos.
@@ -87,4 +88,10 @@ struct fisicaComponent
                            nextY + (size.y * reduccion) / 2.0f,
                            nextZ + (size.z * reduccion) / 2.0f};
     }
+
+    // void updateBoundingCircle()
+    // {
+    //     boundingCircle.center.x = x;
+    //     boundingCircle.center.y = z;
+    // }
 };
