@@ -7,35 +7,14 @@
 struct iaComponent {
     bool tieneBT{};
 
-    std::unique_ptr<Action> action;
-    std::unique_ptr<UtilitySelector> utilitySelector;
-
-    // Constructor de copia eliminado
-    iaComponent(const iaComponent&) = delete;
-    iaComponent& operator=(const iaComponent&) = delete;
-
-    // Constructor de movimiento
-    iaComponent(iaComponent&& other) noexcept
-        : action(std::move(other.action)),
-          utilitySelector(std::move(other.utilitySelector)) {}
-
-    // Operador de asignación por movimiento
-    iaComponent& operator=(iaComponent&& other) noexcept {
-        if (this != &other) {
-            action = std::move(other.action);
-            utilitySelector = std::move(other.utilitySelector);
-        }
-        return *this;
-    }
-
-    // std::unique_ptr<Sequence> root;
-    // std::unique_ptr<Selector> selector;
-    // std::unique_ptr<Sequence> sequence;
-    // std::unique_ptr<Condition> condition;
-    // std::unique_ptr<Act> act1;
-    // std::unique_ptr<Act> act2;
-    // std::unique_ptr<Act> act3;
-    // std::unique_ptr<Act> act4;
+    // std::shared_ptr<Sequence> root;
+    // std::shared_ptr<Selector> selector;
+    // std::shared_ptr<Sequence> sequence;
+    // std::shared_ptr<Condition> condition;
+    // std::shared_ptr<Act> act1;
+    // std::shared_ptr<Act> act2;
+    // std::shared_ptr<Act> act3;
+    // std::shared_ptr<Act> act4;
 
     float elapsedTime{0.0f};
     float tiempoEntreBombas{0.3f};   // Duración en segundos de la explosión
@@ -60,16 +39,16 @@ struct iaComponent {
 
 
     // Crear hijos del nodo primero
-    std::unique_ptr<Action> Huir; 
-    std::unique_ptr<Action> Camino;     
-    std::unique_ptr<Action> Wait;    
-    std::unique_ptr<Action> Atacar;
-    std::unique_ptr<Action> RecogerPowerup;           
-    std::unique_ptr<UtilitySelector> root;
+    std::shared_ptr<Action> Huir; 
+    std::shared_ptr<Action> Camino;     
+    std::shared_ptr<Action> Wait;    
+    std::shared_ptr<Action> Atacar;
+    std::shared_ptr<Action> RecogerPowerup;           
+    std::shared_ptr<UtilitySelector> root;
     
     // Crear hijos nodo basico tal y cual
-    std::unique_ptr<Action> moverNPC;
-    std::unique_ptr<Action> colocarBomba;
+    std::shared_ptr<Action> moverNPC;
+    std::shared_ptr<Action> colocarBomba;
 
 
     std::vector<Conexion*>  camino;

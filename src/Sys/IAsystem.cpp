@@ -67,22 +67,22 @@ Nodo *IASystem::obtenerNodoPorId(int id) const {
 void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     auto &iaComponent = em.ia.get(entidad.ia_key);
 
-    iaComponent.root            = std::make_unique<UtilitySelector>();
+    iaComponent.root            = std::make_shared<UtilitySelector>();
 
-    iaComponent.Huir            = std::make_unique<Huir>();
-    iaComponent.Camino          = std::make_unique<Camino>();
-    iaComponent.Wait            = std::make_unique<Wait>();
-    iaComponent.Atacar          = std::make_unique<Atacar>();
-    iaComponent.RecogerPowerup  = std::make_unique<RecogerPowerup>();
+    iaComponent.Huir            = std::make_shared<Huir>();
+    iaComponent.Camino          = std::make_shared<Camino>();
+    iaComponent.Wait            = std::make_shared<Wait>();
+    iaComponent.Atacar          = std::make_shared<Atacar>();
+    iaComponent.RecogerPowerup  = std::make_shared<RecogerPowerup>();
 
-    iaComponent.moverNPC        = std::make_unique<MoverNPC>();
-    iaComponent.colocarBomba    = std::make_unique<ColocarBomba>();
+    iaComponent.moverNPC        = std::make_shared<MoverNPC>();
+    iaComponent.colocarBomba    = std::make_shared<ColocarBomba>();
 
-    iaComponent.root->addAction(std::move(iaComponent.Huir));
-    iaComponent.root->addAction(std::move(iaComponent.Camino));
-    iaComponent.root->addAction(std::move(iaComponent.Wait));
-    iaComponent.root->addAction(std::move(iaComponent.Atacar));
-    iaComponent.root->addAction(std::move(iaComponent.RecogerPowerup));
+    iaComponent.root->addAction(iaComponent.Huir);
+    iaComponent.root->addAction(iaComponent.Camino);
+    iaComponent.root->addAction(iaComponent.Wait);
+    iaComponent.root->addAction(iaComponent.Atacar);
+    iaComponent.root->addAction(iaComponent.RecogerPowerup);
 
 }
 

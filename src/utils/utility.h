@@ -34,12 +34,12 @@ bool crearCamino(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& 
 // Clase para gestionar la evaluación de nodos basados en utilidad
 class UtilitySelector {
 private:
-    std::vector<std::unique_ptr<Action>> childs;
+    std::vector<std::shared_ptr<Action>> childs;
 
 public:
     // Agregar una acción al selector
-    void addAction(std::unique_ptr<Action> action) {
-        childs.push_back(std::move(action));
+    void addAction(std::shared_ptr<Action> action) {
+        childs.push_back(action);
     }
 
     // Evaluar y ejecutar la acción con la utilidad más alta
@@ -49,13 +49,13 @@ public:
 // Nodo: Crear Camino de Huida
 class Huir : public Action {
 private:
-    std::vector<std::unique_ptr<Action>> childs;
+    std::vector<std::shared_ptr<Action>> childs;
 public:
     // Constructor por defecto
-    Huir();
+    Huir() = default;
 
-    void addAction(std::unique_ptr<Action> action) {
-        childs.push_back(std::move(action));
+    void addAction(std::shared_ptr<Action> action) {
+        childs.push_back(action);
     }
 
     // Ejecuta la formula
@@ -66,12 +66,12 @@ public:
 // Nodo: Crear Camino de Ida
 class Camino : public Action {
 private:
-    std::vector<std::unique_ptr<Action>> childs;
+    std::vector<std::shared_ptr<Action>> childs;
 public:
-    Camino();
+    Camino() = default;
 
-    void addAction(std::unique_ptr<Action> action) {
-        childs.push_back(std::move(action));
+    void addAction(std::shared_ptr<Action> action) {
+        childs.push_back(action);
     }
 
     float calculateUtility() const override;
@@ -81,13 +81,13 @@ public:
 // Nodo: Atacar
 class Atacar : public Action {
 private:
-    std::vector<std::unique_ptr<Action>> childs;
+    std::vector<std::shared_ptr<Action>> childs;
 public:
     // Constructor por defecto
-    Atacar();
+    Atacar() = default;
 
-    void addAction(std::unique_ptr<Action> action) {
-        childs.push_back(std::move(action));
+    void addAction(std::shared_ptr<Action> action) {
+        childs.push_back(action);
     }
 
     // Ejecuta la formula
@@ -98,13 +98,13 @@ public:
 // Nodo: Crear Camino de Huida
 class RecogerPowerup : public Action {
 private:
-    std::vector<std::unique_ptr<Action>> childs;
+    std::vector<std::shared_ptr<Action>> childs;
 public:
     // Constructor por defecto
-    RecogerPowerup();
+    RecogerPowerup() = default;
 
-    void addAction(std::unique_ptr<Action> action) {
-        childs.push_back(std::move(action));
+    void addAction(std::shared_ptr<Action> action) {
+        childs.push_back(action);
     }
 
     // Ejecuta la formula
@@ -115,12 +115,12 @@ public:
 // Nodo: Wait
 class Wait : public Action {
 private:
-    std::vector<std::unique_ptr<Action>> childs;
+    std::vector<std::shared_ptr<Action>> childs;
 public:
-    Wait();
+    Wait() = default;
 
-    void addAction(std::unique_ptr<Action> action) {
-        childs.push_back(std::move(action));
+    void addAction(std::shared_ptr<Action> action) {
+        childs.push_back(action);
     }
 
     float calculateUtility() const override;
@@ -130,9 +130,9 @@ public:
 // NODO BASICO MOVERNPC
 class MoverNPC : public Action {
     private:
-        std::vector<std::unique_ptr<Action>> childs;
+        std::vector<std::shared_ptr<Action>> childs;
     public:
-        MoverNPC();
+        MoverNPC() = default;
         float calculateUtility() const override; // Agrega esta línea
         void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
     };
@@ -140,9 +140,9 @@ class MoverNPC : public Action {
     // NODO BASICO COLOCAR BOMBA
     class ColocarBomba : public Action {
     private:
-        std::vector<std::unique_ptr<Action>> childs;
+        std::vector<std::shared_ptr<Action>> childs;
     public:
-        ColocarBomba();
+        ColocarBomba() = default;
         float calculateUtility() const override; // Agrega esta línea
         void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
     };

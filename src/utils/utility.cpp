@@ -295,13 +295,13 @@ float ColocarBomba::calculateUtility() const {
 
 void UtilitySelector::evaluateAndExecute(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) {
     float maxUtility = -std::numeric_limits<float>::infinity();
-    std::unique_ptr<Action> bestAction = nullptr;
+    std::shared_ptr<Action> bestAction = nullptr;
 
     for (auto& action : childs) {
         float utility = action->calculateUtility();
         if (utility > maxUtility) {
             maxUtility = utility;
-            bestAction = std::move(action);
+            bestAction = action;
         }
     }
 
