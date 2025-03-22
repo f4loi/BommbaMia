@@ -279,6 +279,14 @@ float Atacar::calculateUtility() const{
 float RecogerPowerup::calculateUtility() const{
     return 0;
 }
+
+float MoverNPC::calculateUtility() const {
+    return 0; // Implementación básica inicial
+}
+
+float ColocarBomba::calculateUtility() const {
+    return 0; // Implementación básica inicial
+}
 /*
     ==============================================================
                 RUN DEL NODO UTILITY SELECTOR

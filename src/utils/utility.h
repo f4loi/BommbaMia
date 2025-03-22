@@ -129,21 +129,23 @@ public:
 
 // NODO BASICO MOVERNPC
 class MoverNPC : public Action {
-private:
-
-public:
-    MoverNPC();
-    void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
-};
-
-// NODO BASICO COLOCAR BOMBA
-class ColocarBomba : public Action {
-private:
-
-public:
-    ColocarBomba();
-    void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
-};
+    private:
+        std::vector<std::unique_ptr<Action>> childs;
+    public:
+        MoverNPC();
+        float calculateUtility() const override; // Agrega esta línea
+        void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
+    };
+    
+    // NODO BASICO COLOCAR BOMBA
+    class ColocarBomba : public Action {
+    private:
+        std::vector<std::unique_ptr<Action>> childs;
+    public:
+        ColocarBomba();
+        float calculateUtility() const override; // Agrega esta línea
+        void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
+    };
 
 
 #endif // UTILITY_SYSTEM_H
