@@ -16,6 +16,20 @@ struct BoundingBOX
     MiVector3 max; ///< Coordenadas máximas del BoundingBox.
 };
 
+// struct BoundingCIRCLE
+// {
+//     MiVector2 center;
+//     float radius;
+// };
+
+
+/**
+ * @brief Componente de física.
+ *
+ * Este componente se utiliza para representar la posición, velocidad, aceleración y otros
+ * aspectos físicos de una entidad, incluyendo la gestión de colisiones y propiedades relacionadas
+ * con bombas.
+ */
 struct fisicaComponent
 {
     float x{}, y{}, z{};         ///< Posición actual en el espacio tridimensional.
@@ -32,10 +46,12 @@ struct fisicaComponent
     int maxBombs{3};               ///< Máximo de bombas que la entidad puede colocar simultáneamente.
     bool encimaBomba{false};       ///< Indica si la entidad se encuentra sobre una bomba.
 
-    bool esFantasma{false};
-    bool cargaCompletada{false};
-    float tiempoCarga{0.0f};
-    bool estuneo{false};
+
+
+    bool esFantasma{false};        ///< Indica si la entidad se comporta como un "fantasma" (sin colisiones, por ejemplo).
+    bool cargaCompletada{false};   ///< Indica si la carga de algún recurso ha finalizado.
+    float tiempoCarga{0.0f};       ///< Tiempo acumulado en la carga.
+    bool estuneo{false};           ///< Indica si la entidad está estuneada.
     bool esta_estuneado {false};
     float tiempoEstuneado {0.0f};
     // BoundingCIRCLE boundingCircle{

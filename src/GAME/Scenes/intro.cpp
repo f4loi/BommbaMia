@@ -7,23 +7,23 @@ Intro::Intro()
     : alpha(0.0f), fadingIn(true), logoVisible(true), guiManager(), em()
 {
     // Se crea la implementación concreta del motor de sonido (FmodSoundEngine) usando el EntityManager de esta escena.
-    soundSystem = std::make_unique<SoundSystem>(
-        std::make_unique<FmodSoundEngine>(em),
-        &em);
+    // soundSystem = std::make_unique<SoundSystem>(
+    //     std::make_unique<FmodSoundEngine>(em),
+    //     &em);
 }
 
 Intro::~Intro()
 {
-    soundSystem->unloadBanksForScene("global", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
-    soundSystem->unloadBanksForScene("EscenaGameplay", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    //soundSystem->unloadBanksForScene("global", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    //soundSystem->unloadBanksForScene("EscenaGameplay", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
 }
 
 void Intro::iniciarIntro()
 {
-    soundSystem->unloadAllBanks();
-    soundSystem->init("/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
-    soundSystem->loadBanksForScene("global", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
-    soundSystem->loadBanksForScene("EscenaGameplay", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    //soundSystem->unloadAllBanks();
+    //soundSystem->init("/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    //soundSystem->loadBanksForScene("global", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    //soundSystem->loadBanksForScene("EscenaGameplay", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
 
     Entity &musicaPartida = em.createEntity(EntityType::SOUND);
     fisicaComponent fisicaMusica{};
@@ -102,14 +102,14 @@ void Intro::bucleIntroUpdate()
         if (IsKeyPressed(KEY_ENTER))
         {
 
-            soundSystem->playSound(em.getEntityOfType(EntityType::SOUND));
+            //soundSystem->playSound(em.getEntityOfType(EntityType::SOUND));
 
             motorRaylib.LiberarTexturas();
             this->getESM()->SetAnterior(2);
             this->getESM()->cambiarEstado("Menu");
         }
     }
-    soundSystem->update(GetFrameTime());
+    //soundSystem->update(GetFrameTime());
 }
 
 void Intro::bucleIntroRender()
