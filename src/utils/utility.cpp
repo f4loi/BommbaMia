@@ -255,11 +255,16 @@ void ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& em, En
         canEscapeAfterBomb      = 1 si puede escapar 0 si no puede escapar
 */
 float Huir::calculateUtility(EntityManager& em, Entity& e) const{
-    return 0;
+    auto &iaComponent = em.ia.get(e.ia_key);
+    return iaComponent.peligrosidad;
 }
 
 float Camino::calculateUtility(EntityManager& em, Entity& e) const{
-    return 0;
+    auto &iaComponent = em.ia.get(e.ia_key);
+    float a=0.3f, b=0.5f, c=0.8f;
+    float utilidad = pow(iaComponent.areaNidos,c) * pow(1-iaComponent.bloquesTotales,a) * pow(1-iaComponent.peligrosidad,b);
+    return utilidad;
+    //de aqui falta ver el areaNido ya que devuleve un tipo conexion y deberia devolver un float
 }
 
 float Wait::calculateUtility(EntityManager& em, Entity& e) const{
@@ -273,7 +278,9 @@ float Wait::calculateUtility(EntityManager& em, Entity& e) const{
 }
 
 float Atacar::calculateUtility(EntityManager& em, Entity& e) const{
-    return 0;
+    auto &iaComponent = em.ia.get(e.ia_key);
+    float utilidad = iaComponent.distanciaNPC * (1-iaComponent.bombaCercana);
+    return utilidad;
 }
 
 // MANU TE QUIERO MUCHO MUCHO ANIMO CON LAS FORMULAS <3

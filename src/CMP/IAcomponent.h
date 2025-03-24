@@ -39,6 +39,10 @@ struct iaComponent {
     float peligrosidad{0.0f};
     float distanciaPW{0.0f};
     float pwObtenidos{0.0f};
+    float areaNidos{0.0f};
+    float bloquesTotales{0.0f};
+    float distanciaNPC{0.0f};
+    float bombaCercana{0.0f};
 
     // Crear hijos del nodo primero
     std::shared_ptr<Action> Huir; 
