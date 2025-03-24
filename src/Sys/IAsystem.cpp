@@ -13,7 +13,7 @@ void IASystem::init(const std::vector<std::vector<int>>& mapSystem) {
     //limpio los nodos siempre antes de inicializar, para que no haya nada en el reser etc...
     grafo.limpiarNodos(); // Limpia el grafo, incluso si ya está vacío
     grafo.inicializar(mapSystem); // Llama al método `inicializar` del grafo para crear nodos y conexiones
-    
+
 }
 
 // Agrega un nodo al grafo
@@ -104,14 +104,16 @@ void IASystem::ejecutarUtility(EntityManager& em, Entity& entidad, std::vector<s
     iaComponent.distanceTraveled        = calcularDistanceTraveled(em, entidad);
     iaComponent.hasPath                 = !iaComponent.camino.empty();                      // Indica si ya hay un camino calculado                 (TRUE = 1 | FALSE = 0)
     iaComponent.canEscapeAfterBomb      = calcularCanEscapeAfterBomb(em, entidad, mapa);    // Si puede escapar después de poner una bomba                                (TRUE = 1 | FALSE = 0)
-
+    iaComponent.peligrosidad            = peligrosidadEnUnPunto(em,entidad,mapa);           // Peligrosidad de la casilla actual
+    iaComponent.distanciaPW             = distanciaPowerUp(em,entidad);              // Distancia al powerup
+    iaComponent.pwObtenidos             = pwObtenidos(em,entidad);             // Powerups obtenidos
     // Ejecutar el UB
     iaComponent.root->evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem);
 }
 
 
 
-void IASystem::ejecutarIASlice(EntityManager &em, Entity &entidad, const std::vector<std::vector<int>> &mapa,
+void IASystem::ejecutarIASlice(EntityManager &em, Entity &entidad,  std::vector<std::vector<int>> &mapa,
                                 BombSystem &bombsystem, MapSystem &mapsystem, float tiempoMaximo) {
     auto start = std::chrono::high_resolution_clock::now();
     bool completado = false;
@@ -132,7 +134,7 @@ void IASystem::ejecutarIASlice(EntityManager &em, Entity &entidad, const std::ve
 //   - sliceStep == 1: Evalúa y ejecuta el selector A* (o Utility Behavior).
 //   - sliceStep == 2: Evalúa y ejecuta el selector de acciones (mover, colocar bomba, etc.).
 // Retorna true cuando la actualización completa se ha realizado.
-bool IASystem::iaStep(EntityManager &em, Entity &entidad, const std::vector<std::vector<int>> &mapa,
+bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vector<int>> &mapa,
                       BombSystem &bombsystem, MapSystem &mapsystem) {
     auto &iaComponent = em.ia.get(entidad.ia_key);
 
@@ -144,6 +146,9 @@ bool IASystem::iaStep(EntityManager &em, Entity &entidad, const std::vector<std:
         iaComponent.distanceTraveled   = calcularDistanceTraveled(em, entidad);
         iaComponent.hasPath            = !iaComponent.camino.empty();
         iaComponent.canEscapeAfterBomb = calcularCanEscapeAfterBomb(em, entidad, mapa);
+        iaComponent.peligrosidad            = peligrosidadEnUnPunto(em,entidad,mapa);           // Peligrosidad de la casilla actual
+        iaComponent.distanciaPW             = distanciaPowerUp(em,entidad);              // Distancia al powerup
+        iaComponent.pwObtenidos             = pwObtenidos(em,entidad);
         iaComponent.sliceStep = 1;
         return false;
     }
@@ -164,7 +169,7 @@ bool IASystem::iaStep(EntityManager &em, Entity &entidad, const std::vector<std:
 
 
 /*
-    Calcula si el npc esta en peligro. 
+    Calcula si el npc esta en peligro.
     INPUTS -> EntityManager, la entidad y el mapa
     OUTPUT -> True si esta a salvo false si esta en peligro
 */
@@ -177,7 +182,7 @@ bool IASystem::calcularDanger(EntityManager& em, Entity& entidad, std::vector<st
 }
 
 /*
-    Calcula la distancia hacia la bomba mas cercana 
+    Calcula la distancia hacia la bomba mas cercana
     INPUTS -> EntityManager y la entidad
     OUTPUT -> Float de la distancia mas cercana (max 244 -> 300)
 */
@@ -209,7 +214,7 @@ float IASystem::calcularDistanciaToTarget(EntityManager& em, Entity& entidad) co
 
     int miposx = fisicaComponent.tileX;
     int miposz = fisicaComponent.tileZ;
-    
+
     int x = iaComponent.camino.back()->getTo()->getPosX();
     int z = iaComponent.camino.back()->getTo()->getPosY();
 
@@ -309,8 +314,8 @@ bool IASystem::casillaEsSalva(std::vector<std::vector<int>> mapa, EntityManager&
 
 /*
     Calcula si tiene una casilla a la que ir en caso de poner una bomba en ese lugar en un rango de x
-    INPUTS -> 
-    OUTPUT -> 
+    INPUTS ->
+    OUTPUT ->
 */
 bool IASystem::calcularCanEscapeAfterBomb(EntityManager& em, Entity& entidad, std::vector<std::vector<int>> mapa){
     auto &iaComponent = em.ia.get(entidad.ia_key);
@@ -318,8 +323,8 @@ bool IASystem::calcularCanEscapeAfterBomb(EntityManager& em, Entity& entidad, st
     int miposx = fisicaComponent.tileX;
     int miposz = fisicaComponent.tileZ;
     std::vector<std::vector<Conexion*>> caminosPosibles;
-    std::vector<Conexion*> caminoAux;  
-    SimpleHeuristic heuristic; 
+    std::vector<Conexion*> caminoAux;
+    SimpleHeuristic heuristic;
     std::vector<std::vector<int>> posicionesPosibles;
 
     if(!iaComponent.hasHuidaPath){              //Si no estas huyendo busca mas caminos
@@ -328,17 +333,17 @@ bool IASystem::calcularCanEscapeAfterBomb(EntityManager& em, Entity& entidad, st
                 for(int j=miposx-w;j<=miposx+w;j++){
                     if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0 ){// Compruebo que estoy en el mapa
                         if(i==miposz-w || i==miposz+w){                 //Si estoy en la fila arriba o abajo compruebo
-                            if((w > 3 && casillaEsSalva(mapa, em, j,i)) || 
+                            if((w > 3 && casillaEsSalva(mapa, em, j,i)) ||
                                ( j!= miposx && casillaEsSalva(mapa, em, j,i))) {
                                 posicionesPosibles.push_back({i,j});
                             }
                         }else if(j==miposx-w || j==miposx+w){           //Si estoy en la columna de izq o dcha compruebo
-                            if((w > 3 && casillaEsSalva(mapa, em, j,i)) || 
+                            if((w > 3 && casillaEsSalva(mapa, em, j,i)) ||
                                ( i!=miposz && casillaEsSalva(mapa, em, j,i))) {
                                 posicionesPosibles.push_back({i,j});
                             }
                         }
-                    }                    
+                    }
                 }
             }
         }
@@ -347,7 +352,7 @@ bool IASystem::calcularCanEscapeAfterBomb(EntityManager& em, Entity& entidad, st
         float pointsHuida = 0.0f;
         float pointsObjetivo = 0.0f;
         std::vector<float> vectorPuntuaciones;
-    
+
         //Busca la bomba mas cercana
         for(auto bomba : em.getEntitiesByType(EntityType::BOMBA)) {
             auto fisicaBomba = em.fisicas.get(bomba.fisica_key);
@@ -390,7 +395,7 @@ bool IASystem::calcularCanEscapeAfterBomb(EntityManager& em, Entity& entidad, st
                 break;
             }
         }
-    }    
+    }
     return !iaComponent.caminoHuida.empty();
 }
 
@@ -497,7 +502,7 @@ float IASystem::bombasCercanas(EntityManager& em, Entity& entidad, std::vector<s
                     if(i==posZ-w || i==posZ+w || j==posX-w || j==posX+w){
                         if(mapa[i][j] == 7) {//BOMBA
                             sumaBombas += 1.0 / (1 + w);
-                        } else if (mapa[i][j] == 30) {//FUEGO 
+                        } else if (mapa[i][j] == 30) {//FUEGO
                             sumaFuegos += 1.0 / pow(1 + w, 2);
                         }
                     }
@@ -562,24 +567,28 @@ float IASystem::peligrosidadEnUnPunto(EntityManager& em, Entity& entidad, std::v
 }
 
 float IASystem::calcularEspacioLibre(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const {
+    auto &iaComponent = em.ia.get(entidad.ia_key);
     auto &fisica = em.fisicas.get(entidad.fisica_key);
     int posX = fisica.tileX;
     int posZ = fisica.tileZ;
-
-    float valor = grafo.buscarNidoPorNodo(grafo.getNodoByPos(posX, posZ)).size();
+    int radio = 3;
     float freeSpace = 0.0f;
+    float calculatedSpace = 0.0f;
 
-    for(int i=0; i<=mapa.size();i++) {
-        for(int j=0;j<=mapa[0].size();j++) {
+    for(int i=posX - radio; i<=posX + radio;i++) {
+        for(int j=posZ - radio;j<=posZ + radio;j++) {
             if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0 ) {
-                if(mapa[i][j] == 30 || mapa[i][j] == 7 || mapa[i][j] == 0) {
-                    freeSpace++;
+                if(mapa[i][j] != 1) {
+                    calculatedSpace++;
+                    if(mapa[i][j] == 30 || mapa[i][j] == 7 || mapa[i][j] == 0) {
+                        freeSpace++;
+                    }
                 }
             }
         }
     }
 
-    return 1-(valor/freeSpace);
+    return (freeSpace/calculatedSpace);
 }
 
 bool IASystem::bloqueLibreAdyacente(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const {
@@ -600,31 +609,36 @@ bool IASystem::bloqueLibreAdyacente(EntityManager& em, Entity& entidad, std::vec
 
 //CALCULOS IA MANU
 
-float IASystem::distanciaPowerUp(EntityManager& em, Entity& pw, Entity& personaje) const
+float IASystem::distanciaPowerUp(EntityManager& em, Entity& entidad) const
 {
-    float dev = 0.0f;
-    auto &fisicaPersonaje = em.fisicas.get(personaje.fisica_key);
-    auto &fisicaPowerUp = em.fisicas.get(pw.fisica_key);
+    auto &fisica = em.fisicas.get(entidad.fisica_key);
 
-    int personajeX = fisicaPersonaje.tileX;
-    int personajeZ = fisicaPersonaje.tileZ;
+    std::vector<std::pair<int, int>> powerUpsPos;
 
-    int powerUpX = fisicaPowerUp.tileX;
-    int powerUpZ = fisicaPowerUp.tileZ;
-
-    int distancia = std::abs(powerUpX - personajeX) + std::abs(powerUpZ - personajeZ);
-
-    if (distancia == 0) 
-    {
-        dev = 1.0f;
-    }
-    else
-    {
-        dev = std::max(0.0f, 1.0f - (static_cast<float>(distancia) / D_MAX));
+    for (auto& p : em.getEntitiesByType(EntityType::POWERUP)) {
+        powerUpsPos.push_back({em.fisicas.get(p.fisica_key).tileX, em.fisicas.get(p.fisica_key).tileZ});
     }
 
-    return dev;
+    int x = fisica.tileX;
+    int z = fisica.tileZ;
+
+    // Si no hay power-ups, retorno 0.0f
+    if (powerUpsPos.empty()) return 0.0f;
+
+    // Calcular el valor basado en la distancia de los power-ups
+    float influencia = 0.0f;
+    float pesoMaximo = 1.0f / powerUpsPos.size();  // Cada power-up aporta hasta 1/N
+
+    for (const auto& [px, pz] : powerUpsPos) {
+        int distancia = std::abs(px - x) + std::abs(pz - z);
+        if (distancia == 0) distancia = 1;  // Evitar división por cero
+
+        influencia += pesoMaximo / (1.0f + distancia);
+    }
+
+    return influencia;
 }
+
 
 float IASystem::calculoVida(EntityManager& em, Entity& entidad) const
 {
@@ -659,8 +673,16 @@ float IASystem::bloquesTotales(EntityManager& em, std::vector<std::vector<int>>&
         }
     }
 
-    return   static_cast<float>(bloques) / B_MAX; //3/70 = 
+    return   static_cast<float>(bloques) / B_MAX; //3/70 =
 
+}
+
+float IASystem::pwObtenidos(EntityManager& em, Entity& entidad) const
+{
+    auto &pwComponent = em.powerUps.get(entidad.powerUp_key);
+
+
+    return static_cast<float>(pwComponent.collectedPowerUps.size()) / P_MAX;
 }
 
 
@@ -670,26 +692,26 @@ float IASystem::bloquesTotales(EntityManager& em, std::vector<std::vector<int>>&
     - U = CH * (1-P)^a * Dpw^b * (1-pwObtenidos)^c
      CH = booleano camino habil
      P = peligrosidad
-     Dpw = distancia power up 
-     pwObtenidos = power ups obtenidos del player o npc     
+     Dpw = distancia power up
+     pwObtenidos = power ups obtenidos del player o npc
 
-    ej: 1 * (1-0.9)^0.3 * 0.1^0.5 * (1-0.9)^0.8 = 
+    ej: 1 * (1-0.9)^0.3 * 0.1^0.5 * (1-0.9)^0.8 =
 
 */
 
 /*
-    Nodo Huir 
+    Nodo Huir
     - Peligrosidad  *  "coraje"
 */
 
 /*
-    Nodo Camino 
+    Nodo Camino
     - Area nidos -> menos utilidad cuanto mas espacio tenga -> areaNidos
     - Bloques totales -> menos utilidad cuanto mas bloques haya -> bloques totales
     - Peligrosidad -> menos utilidad cuanto mas peligrosidad haya -> 1-peligrosidad
 
     U = areaNidos * bloquesTotales * (1-peligrosidad)
-    ej: 0.6^0.8 * 0.3^0.3 * (1-0.5)^0.5 = 0.327 
+    ej: 0.6^0.8 * 0.3^0.3 * (1-0.5)^0.5 = 0.327
 
 */
 
@@ -697,7 +719,7 @@ float IASystem::bloquesTotales(EntityManager& em, std::vector<std::vector<int>>&
     Nodo atacar
     - Distancia NPC -> cuanto mas cerca este el objetivo mayor utilidad -> distanciaNPC
     - Bomba cerca -> cuanto mas cerca este la bomba menos util es el nodo -> bombaCerca
-    - Coraje 
+    - Coraje
 
     U = distanciaNPC * (1-bombaCerca) = 0.8 * (1-0.7) = 0.24
 
