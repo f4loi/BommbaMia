@@ -562,28 +562,24 @@ float IASystem::peligrosidadEnUnPunto(EntityManager& em, Entity& entidad, std::v
 }
 
 float IASystem::calcularEspacioLibre(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const {
-    auto &iaComponent = em.ia.get(entidad.ia_key);
     auto &fisica = em.fisicas.get(entidad.fisica_key);
     int posX = fisica.tileX;
     int posZ = fisica.tileZ;
-    int radio = 3;
-    float freeSpace = 0.0f;
-    float calculatedSpace = 0.0f;
 
-    for(int i=posX - radio; i<=posX + radio;i++) {
-        for(int j=posZ - radio;j<=posZ + radio;j++) {
+    float valor = grafo.buscarNidoPorNodo(grafo.getNodoByPos(posX, posZ)).size();
+    float freeSpace = 0.0f;
+
+    for(int i=0; i<=mapa.size();i++) {
+        for(int j=0;j<=mapa[0].size();j++) {
             if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0 ) {
-                if(mapa[i][j] != 1) {
-                    calculatedSpace++;
-                    if(mapa[i][j] == 30 || mapa[i][j] == 7 || mapa[i][j] == 0) {
-                        freeSpace++;
-                    }
+                if(mapa[i][j] == 30 || mapa[i][j] == 7 || mapa[i][j] == 0) {
+                    freeSpace++;
                 }
             }
         }
     }
 
-    return (freeSpace/calculatedSpace);
+    return 1-(valor/freeSpace);
 }
 
 bool IASystem::bloqueLibreAdyacente(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const {
