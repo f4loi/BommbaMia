@@ -74,9 +74,9 @@ public:
     bool isOnTileEnemy(float position, float tileSize, float velocity);
 
     // METODOS PARA EL SCHDULER
-    void ejecutarIASlice(EntityManager &em, Entity &entidad, const std::vector<std::vector<int>> &mapa,
+    void ejecutarIASlice(EntityManager &em, Entity &entidad,  std::vector<std::vector<int>> &mapa,
                          BombSystem &bombsystem, MapSystem &mapsystem, float tiempoMaximo);
-    bool iaStep(EntityManager &em, Entity &entidad, const std::vector<std::vector<int>> &mapa,
+    bool iaStep(EntityManager &em, Entity &entidad,  std::vector<std::vector<int>> &mapa,
                 BombSystem &bombsystem, MapSystem &mapsystem);
 
 
@@ -89,9 +89,10 @@ public:
     bool bloqueLibreAdyacente(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const;
     // METODOS CALCULO IA MANU
 
-    float distanciaPowerUp(EntityManager &em, Entity &pw, Entity& personaje) const;
+    float distanciaPowerUp(EntityManager &em, Entity &pw) const;
     float calculoVida(EntityManager &em, Entity &entidad) const;
     float bloquesTotales(EntityManager &em, std::vector<std::vector<int>>& mapa)const;
+    float pwObtenidos(EntityManager &em, Entity &entidad) const;
 };
 
 // VARIABLES

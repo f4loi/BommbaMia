@@ -53,3 +53,4 @@ constexpr int FUEGO = 30;
 constexpr int D_MAX = 10;
 constexpr int V_MAX = 200;
 constexpr int B_MAX = 70;
+constexpr int P_MAX = 20;
