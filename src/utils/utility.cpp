@@ -254,15 +254,15 @@ void ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& em, En
         inPositionToPlaceBomb   = 1 si esta en la posicion 0 si no esta en esa posicion
         canEscapeAfterBomb      = 1 si puede escapar 0 si no puede escapar
 */
-float Huir::calculateUtility() const{
+float Huir::calculateUtility(EntityManager& em, Entity& e) const{
     return 0;
 }
 
-float Camino::calculateUtility() const{
+float Camino::calculateUtility(EntityManager& em, Entity& e) const{
     return 0;
 }
 
-float Wait::calculateUtility() const{
+float Wait::calculateUtility(EntityManager& em, Entity& e) const{
     return 0;
     // if(mode == Mode::LEFT){
     //     return hasPath*(1-dangerLevel);
@@ -272,19 +272,25 @@ float Wait::calculateUtility() const{
         
 }
 
-float Atacar::calculateUtility() const{
+float Atacar::calculateUtility(EntityManager& em, Entity& e) const{
     return 0;
 }
 
-float RecogerPowerup::calculateUtility() const{
-    return 0;
+// MANU TE QUIERO MUCHO MUCHO ANIMO CON LAS FORMULAS <3
+
+float RecogerPowerup::calculateUtility(EntityManager& em, Entity& e) const{
+    auto &iaComponent = em.ia.get(e.ia_key);
+    float a=0.3f, b=0.5f, c=0.8f;
+    float utilidad = iaComponent.hasPath * pow(1 - iaComponent.peligrosidad, a) * pow(iaComponent.distanciaPW, b) * pow(1 - iaComponent.pwObtenidos, c);
+    return utilidad;
+
 }
 
-float MoverNPC::calculateUtility() const {
+float MoverNPC::calculateUtility(EntityManager& em, Entity& e) const {
     return 0; // Implementación básica inicial
 }
 
-float ColocarBomba::calculateUtility() const {
+float ColocarBomba::calculateUtility(EntityManager& em, Entity& e) const {
     return 0; // Implementación básica inicial
 }
 /*
@@ -298,7 +304,7 @@ void UtilitySelector::evaluateAndExecute(std::vector<std::vector<int>> mapa, Ent
     std::shared_ptr<Action> bestAction = nullptr;
 
     for (auto& action : childs) {
-        float utility = action->calculateUtility();
+        float utility = action->calculateUtility(em, e);
         if (utility > maxUtility) {
             maxUtility = utility;
             bestAction = action;
