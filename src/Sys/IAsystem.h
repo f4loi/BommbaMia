@@ -7,6 +7,7 @@
 #include <vector>
 #include <unordered_map>
 #include <cmath>
+#include <tuple>
 #include "../AlmondGE/EntityManager.h"
 #include "../CMP/Entity.h"
 
@@ -92,6 +93,12 @@ public:
     float distanciaPowerUp(EntityManager &em, Entity &pw, Entity& personaje) const;
     float calculoVida(EntityManager &em, Entity &entidad) const;
     float bloquesTotales(EntityManager &em, std::vector<std::vector<int>>& mapa)const;
+
+
+    //METODOS CALCULO OBJETIVO CAMINO
+    float destruccionCruz(int x, int y, std::vector<std::vector<int>>& mapa);
+    std::vector<Conexion*> valorarCasillas(int x, int y, std::vector<std::vector<int>>& mapa, EntityManager& em);
+
 };
 
 // VARIABLES

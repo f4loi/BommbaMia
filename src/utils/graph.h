@@ -268,6 +268,8 @@ class Grafo{
         int buscarIdNidoPorPos(int x, int y) const;
 
         void integrarNodoInNido(Nodo& nodo);
+
+        std::array<std::vector<Nodo*>, 32> getNidos() const {return nidos;}
 };
 
 #endif // GRAPH_H
