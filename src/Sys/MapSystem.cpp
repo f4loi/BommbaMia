@@ -49,7 +49,7 @@ void MapSystem::printMap() const
 }
 
 // Obtener la matriz del mapa
-const std::vector<std::vector<int>> &MapSystem::getMap() const
+std::vector<std::vector<int>> &MapSystem::getMap()
 {
     return mapMatrix;
 }

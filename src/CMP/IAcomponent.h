@@ -36,7 +36,9 @@ struct iaComponent {
     bool inPositionToPlaceBomb{false};  // Si el NPC está en posición para poner bomba
     bool canEscapeAfterBomb{true};  // Si puede escapar después de poner una bomba
     bool hasHuidaPath{false};       // Indica si ya hay un camino de huida calculado
-
+    float peligrosidad{0.0f};
+    float distanciaPW{0.0f};
+    float pwObtenidos{0.0f};
 
     // Crear hijos del nodo primero
     std::shared_ptr<Action> Huir; 

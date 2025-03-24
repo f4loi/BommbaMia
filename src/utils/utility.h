@@ -22,7 +22,7 @@ public:
     virtual ~Action() = default;
 
     // Método para calcular la utilidad del nodo
-    virtual float calculateUtility() const = 0;
+    virtual float calculateUtility(EntityManager& em, Entity& e) const = 0;
 
     // Método para ejecutar la acción del nodo
     virtual void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const = 0;
@@ -59,7 +59,7 @@ public:
     }
 
     // Ejecuta la formula
-    float calculateUtility() const override;
+    float calculateUtility(EntityManager& em, Entity& e) const override;
     void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
 };
 
@@ -74,7 +74,7 @@ public:
         childs.push_back(action);
     }
 
-    float calculateUtility() const override;
+    float calculateUtility(EntityManager& em, Entity& e) const override;
     void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
 };
 
@@ -91,7 +91,7 @@ public:
     }
 
     // Ejecuta la formula
-    float calculateUtility() const override;
+    float calculateUtility(EntityManager& em, Entity& e) const override;
     void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
 };
 
@@ -108,7 +108,7 @@ public:
     }
 
     // Ejecuta la formula
-    float calculateUtility() const override;
+    float calculateUtility(EntityManager& em, Entity& e) const override;
     void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
 };
 
@@ -123,7 +123,7 @@ public:
         childs.push_back(action);
     }
 
-    float calculateUtility() const override;
+    float calculateUtility(EntityManager& em, Entity& e) const override;
     void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
 };
 
@@ -133,19 +133,19 @@ class MoverNPC : public Action {
         std::vector<std::shared_ptr<Action>> childs;
     public:
         MoverNPC() = default;
-        float calculateUtility() const override; // Agrega esta línea
+        float calculateUtility(EntityManager& em, Entity& e) const override; // Agrega esta línea
         void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
     };
     
-    // NODO BASICO COLOCAR BOMBA
-    class ColocarBomba : public Action {
-    private:
-        std::vector<std::shared_ptr<Action>> childs;
-    public:
-        ColocarBomba() = default;
-        float calculateUtility() const override; // Agrega esta línea
-        void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
-    };
+// NODO BASICO COLOCAR BOMBA
+class ColocarBomba : public Action {
+private:
+    std::vector<std::shared_ptr<Action>> childs;
+public:
+    ColocarBomba() = default;
+    float calculateUtility(EntityManager& em, Entity& e) const override; // Agrega esta línea
+    void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
+};
 
 
 #endif // UTILITY_SYSTEM_H
