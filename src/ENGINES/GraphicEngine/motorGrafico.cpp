@@ -186,8 +186,14 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
     if (e.type == EntityType::PLAYER)
     {
         //Paso la posicion que de momento la cambio directamente y creo el personaje
-        const std::string& nombre = "assets/modelos/personajes.obj";
-        MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
+        
+        if(fisica.esFantasma){
+            const std::string& nombre = "assets/modelos/barril.obj";
+            MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
+        }else{
+            const std::string& nombre = "assets/modelos/personajes.obj";
+            MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
+        }
 
 
         //MiColor colorPersonalizado(0, 82, 172, 255);
@@ -379,6 +385,8 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
         {
             // Dibujar un cubo amarillo encima de la entidad
             //DibujarCubo({fisica.x, fisica.y, fisica.z}, 2.0f, 4.0f, 2.0f, MY_ORANGE);
+            const std::string& nombre = "assets/modelos/personajes.obj";
+            MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y+2.0f, fisica.z, nombre);
             if(fisica.tiempoCarga >= 1.5f){
             fisica.tiempoCarga = 0.0f;
             fisica.cargaCompletada = false;
