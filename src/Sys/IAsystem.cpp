@@ -710,7 +710,7 @@ float IASystem::pwObtenidos(EntityManager& em, Entity& entidad) const
 }
 
 //METODOs ENCONTRAR OBJETIVO
-std::vector<Conexion*> IASystem::valorarCasillas(int x, int y, std::vector<std::vector<int>>& mapa, EntityManager& em) {
+std::vector<Conexion*> IASystem::valorarCasillas(int x, int y, std::vector<std::vector<int>>& mapa, EntityManager& em, int id) {
     std::vector<std::tuple<int,int,float>> puntuacionPorCasilla;
     for(int i=0;i<mapa.size();i++){
         for(int j=0;j<mapa[0].size();j++){

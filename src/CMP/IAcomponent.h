@@ -59,7 +59,6 @@ struct iaComponent {
 
     std::shared_ptr<Action> nodoActual;
 
-
     std::vector<Conexion*>  camino;
     std::vector<Conexion*>  caminoHuida;
     std::vector<std::vector<int>> casillaVisitada;
