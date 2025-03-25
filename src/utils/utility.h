@@ -23,6 +23,7 @@ public:
 
     // Método para calcular la utilidad del nodo
     virtual float calculateUtility(EntityManager& em, Entity& e) const = 0;
+    virtual void addAction(std::shared_ptr<Action> action) = 0;
 
     // Método para ejecutar la acción del nodo
     virtual void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const = 0;
@@ -54,7 +55,7 @@ public:
     // Constructor por defecto
     Huir() = default;
 
-    void addAction(std::shared_ptr<Action> action) {
+    void addAction(std::shared_ptr<Action> action) override{
         childs.push_back(action);
     }
 
@@ -70,7 +71,7 @@ private:
 public:
     Camino() = default;
 
-    void addAction(std::shared_ptr<Action> action) {
+    void addAction(std::shared_ptr<Action> action) override {
         childs.push_back(action);
     }
 
@@ -86,7 +87,7 @@ public:
     // Constructor por defecto
     Atacar() = default;
 
-    void addAction(std::shared_ptr<Action> action) {
+    void addAction(std::shared_ptr<Action> action) override {
         childs.push_back(action);
     }
 
@@ -103,7 +104,7 @@ public:
     // Constructor por defecto
     RecogerPowerup() = default;
 
-    void addAction(std::shared_ptr<Action> action) {
+    void addAction(std::shared_ptr<Action> action) override {
         childs.push_back(action);
     }
 
@@ -119,7 +120,7 @@ private:
 public:
     Wait() = default;
 
-    void addAction(std::shared_ptr<Action> action) {
+    void addAction(std::shared_ptr<Action> action) override {
         childs.push_back(action);
     }
 
@@ -133,7 +134,10 @@ class MoverNPC : public Action {
         std::vector<std::shared_ptr<Action>> childs;
     public:
         MoverNPC() = default;
-        float calculateUtility(EntityManager& em, Entity& e) const override; // Agrega esta línea
+        void addAction(std::shared_ptr<Action> action) override {
+            childs.push_back(action);
+        }
+        float calculateUtility(EntityManager& em, Entity& e) const override;
         void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
     };
     
@@ -143,7 +147,10 @@ private:
     std::vector<std::shared_ptr<Action>> childs;
 public:
     ColocarBomba() = default;
-    float calculateUtility(EntityManager& em, Entity& e) const override; // Agrega esta línea
+    void addAction(std::shared_ptr<Action> action) override {
+        childs.push_back(action);
+    }
+    float calculateUtility(EntityManager& em, Entity& e) const override;
     void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
 };
 

@@ -83,6 +83,13 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     iaComponent.root->addAction(iaComponent.Wait);
     iaComponent.root->addAction(iaComponent.Atacar);
     iaComponent.root->addAction(iaComponent.RecogerPowerup);
+    iaComponent.Huir->addAction(iaComponent.moverNPC);
+    iaComponent.Camino->addAction(iaComponent.moverNPC);
+    iaComponent.Camino->addAction(iaComponent.colocarBomba);
+    iaComponent.Atacar->addAction(iaComponent.moverNPC);
+    iaComponent.Atacar->addAction(iaComponent.colocarBomba);
+    iaComponent.RecogerPowerup->addAction(iaComponent.moverNPC);
+
 
 }
 
@@ -153,7 +160,7 @@ bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vecto
         iaComponent.peligrosidad            = peligrosidadEnUnPunto(em,entidad,mapa);           // Peligrosidad de la casilla actual
         iaComponent.distanciaPW             = distanciaPowerUp(em,entidad);              // Distancia al powerup
         iaComponent.pwObtenidos             = pwObtenidos(em,entidad);
-        //iaComponent.areaNidos               = valorarCasillas();             // Area de nidos
+        iaComponent.areaNidos               = calcularEspacioLibre(em,entidad,mapa);             // Area de nidos
         iaComponent.bloquesTotales          = bloquesTotales(em,mapa);          // Bloques totales
         iaComponent.distanciaNPC            = enemigosCercanos(em,entidad);          // Distancia a los enemigos
         iaComponent.bombaCercana            = bombasCercanas(em,entidad,mapa);          // Distancia a las bomba
