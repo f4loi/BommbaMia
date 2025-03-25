@@ -12,6 +12,7 @@
         est= "Intro";
         estado = 2;
         estadoAnterior = 2;
+        ActualmenteUsada = nullptr;
     }
 
 

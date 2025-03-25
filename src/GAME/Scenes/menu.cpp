@@ -113,7 +113,8 @@ void Menu::bucleMenuRender()
 
     // Fondo del menú
     MiColor colorFondo(242, 205, 136, 255); // #F2CD88
-    motorRaylib.DibujarRectangulo(0, 0, 1280, 720, colorFondo);
+    //motorRaylib.DibujarRectangulo(0, 0, 1280, 720, colorFondo);
+    motorRaylib.getMotorDeJuego().limpiarPantalla(colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a);
 
     // Dibujar GUI
     guiManager.Draw();
@@ -135,20 +136,20 @@ void Menu::manejarClicBoton()
         if (id == "jugar")
         {
             guiManager.limpiarComponentes();
-            motorRaylib.LiberarTexturas();
+            //motorRaylib.LiberarTexturas();
             this->getESM()->SetAnterior(0);
             this->getESM()->cambiarEstado("Seleccion");
         }
         else if (id == "ajustes")
         {
-            motorRaylib.LiberarTexturas();
+            //motorRaylib.LiberarTexturas();
             guiManager.limpiarComponentes();
             this->getESM()->SetAnterior(0);
             this->getESM()->cambiarEstado("Ajustes");
         }
         else if (id == "salir")
         {
-            motorRaylib.LiberarTexturas();
+            //motorRaylib.LiberarTexturas();
             guiManager.limpiarComponentes();
             ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
             motorRaylib.closeMotor();

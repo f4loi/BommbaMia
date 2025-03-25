@@ -1,7 +1,7 @@
 #ifndef MOTORRAYLIB_H
 #define MOTORRAYLIB_H
 
-#include "raylib.h"                       // Biblioteca gráfica Raylib
+//#include "raylib.h"                       // Biblioteca gráfica Raylib
 #include <stdexcept>                      // Manejo de excepciones
 #include <string>                         // Uso de cadenas de texto
 #include "../../AlmondGE/EntityManager.h" // Gestión de entidades del juego
@@ -9,6 +9,7 @@
 #include "../../Sys/MapSystem.h"
 #include "../../Sys/FisicaSystem.h"
 #include <vector>
+#include "BellotaEngine/BellotaEngine.h"
 
 #include <GLFW/glfw3.h> // Will drag system OpenGL headers
 
@@ -287,7 +288,11 @@ public:
 
     void pintarCuadrados(MapSystem &mapMatrix);
 
+    BellotaEngine& getMotorDeJuego();
+
 private:
+
+    BellotaEngine MotorDeJuegoPropio;
     /*
         Constructor: ElMotorRaylib
         ---------------------------
@@ -340,6 +345,8 @@ private:
             - matriz del juego
     */
     void ImGuiRendeUI(EntityManager &em, MapSystem &mapMatrix,  FisicaSystem  const &fisicasys);
+
+    bool teclaQ_presionada = false;
 };
 
 #endif // MOTORRAYLIB_H

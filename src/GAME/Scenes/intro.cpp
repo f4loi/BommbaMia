@@ -82,8 +82,8 @@ void Intro::bucleIntroUpdate()
                 MiColor logoTint(255, 255, 255, 255); // Blanco (sin cambios de color)
 
                 guiManager.AgregarSprite(
-                    "logoMenu",   // ID único
-                    "logoMenu",   // Nombre de la textura cargada
+                    "assets/sprites/logoMenu.png",   // ID único
+                    "assets/sprites/logoMenu.png",   // Nombre de la textura cargada
                     logoX,        // Posición X
                     logoY,        // Posición Y
                     logoWidth,    // Ancho
@@ -99,12 +99,12 @@ void Intro::bucleIntroUpdate()
     else
     {
         // Esperar a que el usuario presione Enter para continuar
-        if (IsKeyPressed(KEY_ENTER))
+        if (glfwGetKey(motorRaylib.getMotorDeJuego().getWindow(), GLFW_KEY_ENTER) == GLFW_PRESS)
         {
 
             //soundSystem->playSound(em.getEntityOfType(EntityType::SOUND));
 
-            motorRaylib.LiberarTexturas();
+            //motorRaylib.LiberarTexturas();
             this->getESM()->SetAnterior(2);
             this->getESM()->cambiarEstado("Menu");
         }
@@ -125,13 +125,14 @@ void Intro::bucleIntroRender()
     else
     {
         MiColor colorFondo(217, 181, 137, 255);
-        ClearBackground({colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a}); // Fondo personalizado
+        //ClearBackground({colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a}); // Fondo personalizado
+        motorRaylib.getMotorDeJuego().limpiarPantalla(colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a);
         // Dibujar el sprite del juego a través del GUIManager
         guiManager.Draw();
 
         // Mostrar un mensaje para continuar
-        MiColor mensajeColor(0, 0, 0, 255); // Blanco
-        motorRaylib.DibujarTextos("Presiona Enter para continuar", 1280 / 2 - 100, 530, 20, mensajeColor);
+        //MiColor mensajeColor(0, 0, 0, 255); // Blanco
+        //motorRaylib.DibujarTextos("Presiona Enter para continuar", 1280 / 2 - 100, 530, 20, mensajeColor);
     }
 
     motorRaylib.acabarEscena();

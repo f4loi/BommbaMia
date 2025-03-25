@@ -1,0 +1,224 @@
+#ifndef ALMONDMALLA_H
+#define ALMONDMALLA_H
+#include <vector>
+#include <string>      // Para std::string
+#include <iostream>
+//includes de librerias de glm y glmatrix
+#include <glm/glm.hpp>  
+#include <glm/gtc/matrix_transform.hpp>  
+#include <glm/gtc/type_ptr.hpp>
+#include <GL/glew.h>
+#include "AlmondRecurso.h"
+#include "AlmondTextura.h"
+#include "AlmondMaterial.h"
+#include "AlmondShader.h"
+
+//librerias assimp
+#include <assimp/Importer.hpp>
+#include <assimp/scene.h>
+#include <assimp/postprocess.h>
+
+#include <unordered_map>
+class AlmondGestorRecursos;
+
+
+//estructura de los vertices 
+struct AlmondVertex {
+    glm::vec3 Position;
+    glm::vec3 Normal;
+    glm::vec2 TexCoords;
+};
+
+struct SubMalla {
+    std::vector<AlmondVertex> vertices;
+    std::vector<unsigned int> indices;
+    unsigned int VAO, VBO, EBO;
+    unsigned int materialIndex;
+    GLuint shaderProgram; // Programa de shaders
+    AlmondShader* shaderVertex; 
+    AlmondShader* shaderFragment;
+
+    SubMalla() : VAO(0), VBO(0), EBO(0), materialIndex(0) {}
+
+    void cargarShaders(AlmondShader* shaderVertexPAS,AlmondShader* shaderFragmentPAS){
+        shaderVertex = shaderVertexPAS;
+        shaderFragment = shaderFragmentPAS;
+    }
+
+    void setupMesh() {
+        // Crear el programa de shaders
+        shaderProgram = glCreateProgram();
+        // const std::string& ruta = "Recursos/shaderPrue.AlmondVertex";
+        // const std::string& ruta2 = "Recursos/shaderPrue.AlmondFragment";
+        glAttachShader(shaderProgram, shaderVertex->getShader());
+        glAttachShader(shaderProgram, shaderFragment->getShader());
+        glLinkProgram(shaderProgram);
+
+        GLint success;
+        GLchar infoLog[512];
+
+        glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);
+        if (!success) {
+            glGetProgramInfoLog(shaderProgram, 512, NULL, infoLog);
+            std::cerr << "Error linkeando el Shader Program: " << infoLog << std::endl;
+        }
+    // ----- CREAR Y COMPILAR SHADERS ----- SON DE PRUEBA, ESTE CODIGO SE BORRARA
+
+        // Genera los identificadores para el VAO, VBO y EBO
+        glGenVertexArrays(1, &VAO); // Almacena la configuración de los atributos de los vértices.
+        glGenBuffers(1, &VBO); // Almacena la información de los vértices (posiciones, normales, coordenadas de textura, etc.).
+        glGenBuffers(1, &EBO); // Almacena los índices de los vértices para dibujar elementos con glDrawElements.
+
+        // std::cerr << "VAO: " << VAO << ", VBO: " << VBO << ", EBO: " << EBO << std::endl;
+
+        // Vincula el VAO (esto comienza el proceso de configuración)
+        glBindVertexArray(VAO);
+
+        // Vincula el VBO (almacena los datos de los vértices)
+        glBindBuffer(GL_ARRAY_BUFFER, VBO);
+        glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(AlmondVertex), &vertices[0], GL_STATIC_DRAW);  // Sube los datos de los vértices a la GPU
+
+        // Vincula el EBO (almacena los índices)
+        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
+        glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices.size() * sizeof(unsigned int), &indices[0], GL_STATIC_DRAW);
+
+        // Especifica la estructura de los vértices:
+        // 1. Posiciones de los vértices
+        glEnableVertexAttribArray(0);
+        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(AlmondVertex), (void*)0);
+
+        // 2. Normales de los vértices
+        glEnableVertexAttribArray(1);
+        glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(AlmondVertex), (void*)offsetof(AlmondVertex, Normal));
+
+        // 3. Coordenadas de textura
+        glEnableVertexAttribArray(2);
+        glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(AlmondVertex), (void*)offsetof(AlmondVertex, TexCoords));
+
+        // Desvincula el VAO (para terminar la configuración)
+        glBindVertexArray(0);
+
+    }
+
+    void draw(const glm::mat4& transformacion, const std::vector<AlmondTextura*>& texturas, const glm::mat4& view, const glm::mat4& projection, const std::vector<AlmondMaterial*>& materiales, const std::vector<int>& materialesIndex) const{
+        //std::cout << "Material Index: " << materialIndex << std::endl; // Esto funciona
+            glUseProgram(shaderProgram);//aqui ira la funcion de usar del shader
+             
+            GLint modelLoc = glGetUniformLocation(shaderProgram, "model");
+            GLint viewLoc  = glGetUniformLocation(shaderProgram, "view");
+            GLint projLoc  = glGetUniformLocation(shaderProgram, "projection");
+            GLint texLoc   = glGetUniformLocation(shaderProgram, "texture1");  // Ubicación de la textura en el shader
+
+            // glUniformMatrix4fv(modelLoc, 1, GL_FALSE, &model[0][0]);
+            // glUniformMatrix4fv(viewLoc, 1, GL_FALSE, &view[0][0]);
+            // glUniformMatrix4fv(projLoc, 1, GL_FALSE, &projection[0][0]);
+            glUniformMatrix4fv(modelLoc, 1, GL_FALSE, &transformacion[0][0]);
+            glUniformMatrix4fv(viewLoc, 1, GL_FALSE, &view[0][0]);
+            glUniformMatrix4fv(projLoc, 1, GL_FALSE, &projection[0][0]);
+
+             // --- NUEVO: Pasar los uniformes de la luz ---    ESTO HAY QUE PASARSELO LUEGO DESDE LA LUZ COMO SEA(PENSARLO)
+            glm::vec3 lightPos(12.0f, 8.0f, 25.0f);  // Posición de la luz
+            glm::vec3 lightColor(1.0f, 1.0f, 1.0f); // Luz blanca
+            glm::vec3 objectColor(1.0f, 0.0f, 0.0f); // Objeto rojo
+            unsigned int textureIndex = 0;
+            //cojo el color del material
+            // Buscar la posición correcta en materialesIndex
+            auto it = std::find(materialesIndex.begin(), materialesIndex.end(), materialIndex);
+
+            if (it != materialesIndex.end()) {
+                size_t pos = std::distance(materialesIndex.begin(), it); // Obtener la posición en el vector
+
+                if (pos < materiales.size() && materiales[pos] != nullptr) {
+                    objectColor = materiales[pos]->getColor(); // Obtener el color correcto
+                    // std::cout << "MaterialIndex: " << materialIndex << " Color: "
+                    //         << objectColor.r << ", " << objectColor.g << ", " << objectColor.b << std::endl;
+                    //obtengo la textura
+                    AlmondTextura* aux = materiales[pos]->getTextura();
+                    if(aux != nullptr){
+                        textureIndex = aux->getId();
+                    }
+                } else {
+                    std::cerr << "Error: Índice fuera de rango en materiales." << std::endl;
+                }
+            } else {
+                std::cerr << "MaterialIndex no encontrado en materialesIndex: " << materialIndex << std::endl;
+            }
+
+            GLint lightPosLoc  = glGetUniformLocation(shaderProgram, "lightPos");
+            GLint lightColorLoc = glGetUniformLocation(shaderProgram, "lightColor");
+            GLint objectColorLoc = glGetUniformLocation(shaderProgram, "objectColor");
+
+            glUniform3fv(lightPosLoc, 1, glm::value_ptr(lightPos));
+            glUniform3fv(lightColorLoc, 1, glm::value_ptr(lightColor));
+            glUniform3fv(objectColorLoc, 1, glm::value_ptr(objectColor));
+            //--------------------------------------------------------------------------------------------
+
+            // Aplicar la textura correcta según el materialIndex de la submalla
+            //unsigned int textureIndex = materialIndex < texturas.size() ? materialIndex : texturas.size() - 1;
+            // if (materialIndex -1 < texturas.size() && texturas[materialIndex -1] != nullptr) {
+            //     glActiveTexture(GL_TEXTURE0);  // Activa la textura en la unidad 0
+            //     glBindTexture(GL_TEXTURE_2D, texturas[materialIndex -1]->getId());  // Vincula la textura correcta
+            // } else {
+            //     glBindTexture(GL_TEXTURE_2D, 0);  // Usa una textura vacía si no hay una válida
+            // }
+            // glActiveTexture(GL_TEXTURE0);  // Activa la textura en la unidad 0
+            // glBindTexture(GL_TEXTURE_2D, texturas[textureIndex]->getId());  // Vincula la textura correcta
+
+            // --- AHORA ENLAZAMOS LA TEXTURA ---
+            if (textureIndex != 0) {  // Verifica que la textura es válida
+                glUniform1i(glGetUniformLocation(shaderProgram, "hasTexture"), 1);
+                glActiveTexture(GL_TEXTURE0);  // Activa la unidad de textura 0
+                glBindTexture(GL_TEXTURE_2D, textureIndex);  // Vincula la textura
+                //glUniform1i(texLoc, 0);  // Asigna la textura a la unidad 0 en el shader
+            } else {
+               // std::cerr << "Advertencia: No se encontró una textura válida. Se usará una textura vacía." << std::endl;
+                glUniform1i(glGetUniformLocation(shaderProgram, "hasTexture"), 0);
+                glBindTexture(GL_TEXTURE_2D, 0);  // Usa una textura vacía si no hay una válida
+            }
+
+            // Asigna la textura al shader
+           glUniform1i(texLoc, 0);  // Indica que la textura está en la unidad 0
+
+        glBindVertexArray(VAO);
+        glDrawElements(GL_TRIANGLES, static_cast<unsigned int>(indices.size()), GL_UNSIGNED_INT, 0);
+        glBindVertexArray(0);
+    }
+};
+
+
+class AlmondMalla : public AlmondRecurso
+{
+public:
+    AlmondMalla();
+    ~AlmondMalla();
+    //constructor predefinido
+    AlmondMalla(const std::string& nombre);
+    AlmondMalla(const std::string& nombre,AlmondGestorRecursos* gestor);
+    void dibujar(const glm::mat4&, const glm::mat4&, const glm::mat4&);
+    void cargarFichero (const std::string& nombre) override; 
+    void cargarTexturaALaMalla(AlmondTextura* tex);
+
+    void cargarGestor(AlmondGestorRecursos* gestor);
+    void cargarAlmondVertexShader();
+    void cargarAlmondFragmentShader();
+    void PasarShadersASubmallas();
+    AlmondGestorRecursos* gestorGuardado;
+
+    std::vector<SubMalla> subMallas;
+    std::vector<AlmondTextura*> texturas; // seran de la clase AlmondTextura y sera un vector de punteros obtenidos con el get del gestor de recursos
+    //tendremos materiales y los materiales estan compuestos por las texturas(y mas cosas pero puede que solo sea una textura)
+    //almacenar los material index que indican a la malla que material usa cada malla
+    std::vector<AlmondMaterial*> materiales;
+    std::vector<int> materialesIndex;
+    //shaders
+    AlmondShader* shaderVertex; 
+    AlmondShader* shaderFragment;
+private:
+    
+    void procesarNodo(aiNode* nodo, const aiScene* scene);
+    void procesarMalla(aiMesh* mesh, const aiScene* scene);
+    
+    
+};
+
+#endif 

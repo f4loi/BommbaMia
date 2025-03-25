@@ -46,10 +46,12 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
     explosionController.bombaBloqueRompible(em, mapMatrix, mapSystem);
     explosionController.collisionPersonajeRastroExplosion(em, mapSystem);
 
-    float tiempo = GetFrameTime(); //////////////////////////////////////
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
+    //float tiempo = GetFrameTime(); //////////////////////////////////////
+    float tiempo = static_cast<float>(motorRaylib.getMotorDeJuego().getTiempoAcumulado());
     actualizarEstuneo(em, tiempo); //////////////////////////////////////
 
-    explosionController.actualizarExplosionRastro(GetFrameTime(), em, mapSystem);
+    explosionController.actualizarExplosionRastro(tiempo, em, mapSystem);
 
 }
 

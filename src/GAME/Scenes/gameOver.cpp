@@ -22,16 +22,13 @@ void GameOver::iniciarGameOver()
     int posXBotones = 500;
     int posYInicial = 220;
 
-    // guiManager.agregarBoton(
-    //     "gameover",
-    //     posXBotones, posYInicial,
-    //     anchoBoton, altoBoton,
-    //     "GAME OVER",
-    //     colorBotonNormal, colorBotonHover, colorTextoBoton,
-    //     motorRaylib, *soundEngine,
-    //     "event:/PowerUps/RecogerItem", // Sonido clic
-    //     "event:/PowerUps/RecogerItem"  // Sonido hover
-    // );
+    guiManager.agregarBoton(
+        "gameover",
+        posXBotones, posYInicial,
+        anchoBoton, altoBoton,
+        "GAME OVER",
+        colorBotonNormal, colorBotonHover, colorTextoBoton,
+        motorRaylib);
 }
 
 void GameOver::bucleGameOverUpdate()
@@ -46,7 +43,8 @@ void GameOver::bucleGameOverRender()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     motorRaylib.empezarEscena();
     MiColor colorFondo(242, 205, 136, 255); // #F2CD88
-    motorRaylib.DibujarRectangulo(0, 0, 1280, 720, colorFondo);
+    //motorRaylib.DibujarRectangulo(0, 0, 1280, 720, colorFondo);
+    motorRaylib.getMotorDeJuego().limpiarPantalla(colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a);
     guiManager.Draw();
     motorRaylib.acabarEscena();
 }
@@ -61,7 +59,7 @@ void GameOver::manejarClicBoton()
         {
 
             // guiManager.limpiarComponentes();
-            motorRaylib.LiberarTexturas();
+            //motorRaylib.LiberarTexturas();
             this->getESM()->SetAnterior(0);
             this->getESM()->cambiarEstado("Menu");
         }

@@ -57,7 +57,8 @@ void Seleccion::bucleSeleccionRender()
     motorRaylib.empezarEscena();
 
     MiColor colorFondo(242, 205, 136, 255); // #F2CD88
-    motorRaylib.DibujarRectangulo(0, 0, 1280, 720, colorFondo);
+    //motorRaylib.DibujarRectangulo(0, 0, 1280, 720, colorFondo);
+    motorRaylib.getMotorDeJuego().limpiarPantalla(colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a);
 
     guiManager.Draw();
 
@@ -74,14 +75,14 @@ void Seleccion::manejarClicBoton()
         {
 
             // guiManager.limpiarComponentes();
-            motorRaylib.LiberarTexturas();
+            //motorRaylib.LiberarTexturas();
             this->getESM()->SetAnterior(0);
             this->getESM()->cambiarEstado("Juego");
         }
         else if (id == "pintura")
         {
 
-            motorRaylib.LiberarTexturas();
+            //motorRaylib.LiberarTexturas();
             // guiManager.limpiarComponentes();
             this->getESM()->SetAnterior(0);
             this->getESM()->cambiarEstado("Pintura");

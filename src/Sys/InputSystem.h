@@ -5,6 +5,7 @@
 #include "EventSystem.h"
 #include <unordered_map>
 #include <string>
+#include "../ENGINES/GraphicEngine/motorGrafico.h" // Motor gráfico
 
 class InputSystem {
 public:
@@ -20,6 +21,11 @@ public:
 private:
     std::unordered_map<std::string, bool> inputMap;
     EventSystem* eventSystem;  // Puntero al sistema de eventos central
+
+    // Variables de estado para evitar múltiples detecciones
+    bool teclaEnter_presionada = false;
+    bool teclaEspacio_presionada = false;
+    bool teclaPause_presionada = false;
 };
 
 #endif // INPUTSYSTEM_H

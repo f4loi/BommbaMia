@@ -1,0 +1,65 @@
+#ifndef BELLOTAENGINE_H
+#define BELLOTAENGINE_H
+#include <vector>
+#include <iostream>
+#include <string>
+#include <memory>
+#include "AlmondNode.h"
+#include "AlmondEntidad.h"
+#include "AlmondEntidadLuz.h"
+#include "AlmondEntidadCamara.h"
+#include "AlmondEntidadModelo.h"
+#include "AlmondGestorRecursos.h"
+
+//LIBRERIAS DE OPENGL
+#include <GL/glew.h>
+#include <GLFW/glfw3.h> // Will drag system OpenGL headers
+
+class BellotaEngine {
+public:
+
+    //funciones clasicas
+    BellotaEngine();
+    ~BellotaEngine();
+    BellotaEngine(int const w, int const h, const std::string &n);
+    void inicializarMotor(int const w, int const h, const std::string &n);
+    void finalizarMotor();
+    bool motorEnFuncionamiento();
+    void actualizarPantalla();
+    void configurarOpenGL();
+    void limpiarPantalla(unsigned char r, unsigned char g, unsigned char b, unsigned char a);
+    GLFWwindow* getWindow();
+    void dibujarRectanguloConColor(float x, float y, float width, float height, float r, float g, float b, float a);//dibuja un rectangulo de la forma mas basica
+    void PintarSpriteTextura(const std::string &nombre, float x, float y, float escala, float rotacion,float r, float g, float b, float a);
+    void CrearArbolDeJuego();
+    void CargarMapa(float x, float y, float z, unsigned char r, unsigned char g, unsigned char b, unsigned char a);
+    void RecorrerArbolDeJuego();
+    void CrearCamara(glm::vec3 targetn, glm::vec3 upn, float fov, bool pers, glm::vec3 campos);
+    double getTiempoAcumulado();
+    void CargarPersonajes(float x, float y, float z, const std::string &nombre);
+    void SetTargetFPS(int fps); // Función para establecer el FPS objetivo
+    int GetFPS();
+    void ModificarCamara(glm::vec3 targetn, glm::vec3 upn, float fov, bool pers, glm::vec3 campos);
+    void DibujarCubos(float x, float y, float z, double width, double height, double length, float r, float g, float b, float a);
+
+    //variables
+    GLFWwindow* window; //puntero a la ventana que sera la que muestre el juego
+    //creo el gestor de recursos
+    AlmondGestorRecursos gestor;  // Crear el gestor de recursos
+    std::vector<std::unique_ptr<AlmondNode>> nodosJuego;    //arbol del juego
+    std::vector<AlmondNode*> camaras;
+
+    //para los fotogramas
+    double lastFrameTime;  // Tiempo del último frame
+    int fpsTarget;      // FPS objetivo
+    float tiempoPorFrame; // Tiempo por frame (en segundos)
+    double tiempoDeInicio; // Tiempo de inicio del frame
+
+    // Variables miembro
+    double tiempoTranscurrido = 0.0;
+
+private:
+    
+};
+
+#endif

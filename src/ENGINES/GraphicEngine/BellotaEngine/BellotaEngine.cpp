@@ -1,0 +1,620 @@
+#include "BellotaEngine.h"
+#include "../../../utils/Const.h"
+#include "../../../../imgui/src/imgui.h"
+#include "../../../../imgui/src/imgui_impl_glfw.h"
+#include "../../../../imgui/src/imgui_impl_opengl3.h"
+
+
+BellotaEngine::BellotaEngine(){
+    window = nullptr;
+    int w = 800;
+    int h = 600;
+    std::string n = "Ventana del juego";
+    inicializarMotor(w, h, n); //inicializamos glew opengl etc...
+    lastFrameTime = glfwGetTime();;
+}
+
+BellotaEngine::~BellotaEngine(){
+    finalizarMotor();
+}
+
+BellotaEngine::BellotaEngine(int const w, int const h, const std::string &n){
+    window = nullptr;
+    inicializarMotor(w,h,n); //inicializamos glew opengl etc...
+    lastFrameTime = glfwGetTime();;
+    CrearArbolDeJuego();
+}
+
+void BellotaEngine::inicializarMotor(int const w, int const h, const std::string &n){
+    // Inicializar GLFW
+    if (!glfwInit()) {
+        std::cerr << "Error al inicializar GLFW" << std::endl;
+        //return -1;
+    }
+
+    //para imgui
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_COMPAT_PROFILE);
+    //para imgui
+
+     // Crear una ventana con GLFW
+    window = glfwCreateWindow(w, h, n.c_str(), nullptr, nullptr);
+    if (!window) {
+        std::cerr << "Error al crear la ventana GLFW" << std::endl;
+        glfwTerminate();
+        //return -1;
+    }
+
+    // Hago que la ventana sea el contexto actual de opengl(QUE SEA LA VENTANA QUE SE VE)
+    glfwMakeContextCurrent(window);
+
+    // Inicializar GLEW, para cargar las funciones de opengl(PARA PODER USAR LAS FUNCIONES DE OPENGL)
+    glewExperimental = GL_TRUE; // Habilita funciones modernas de OpenGL
+    if (glewInit() != GLEW_OK) {
+        std::cerr << "Error al inicializar GLEW" << std::endl;
+        //return -1;
+    }
+
+    //configuramos opengl con lo que nos interesa
+    configurarOpenGL();
+
+    //inicializamos los fps a 60
+    SetTargetFPS(60);
+}
+
+void BellotaEngine::finalizarMotor(){
+    // Limpiar ImGui
+    ImGui_ImplOpenGL3_Shutdown();
+    ImGui_ImplGlfw_Shutdown();
+    ImGui::DestroyContext();
+    //destruyo la ventana y cierro el glfw de opengl
+    if (window) {
+        glfwDestroyWindow(window);
+        window = nullptr;
+    }
+    glfwTerminate();
+}
+
+bool BellotaEngine::motorEnFuncionamiento(){
+    return !glfwWindowShouldClose(window); // Devuelve true mientras la ventana NO deba cerrarse
+}
+
+void BellotaEngine::actualizarPantalla(){
+    double tiempoDeFinal = glfwGetTime();             // Tiempo al final del frame
+    double deltaTime = tiempoDeFinal - tiempoDeInicio; // Calcular el deltaTime (tiempo transcurrido)
+
+    // Si el tiempo transcurrido es menor que el tiempo por frame, esperar
+    if (deltaTime < tiempoPorFrame) {
+        // Esperar el tiempo necesario para mantener el FPS objetivo
+        glfwWaitEventsTimeout(tiempoPorFrame - deltaTime);
+    }
+
+
+    glfwSwapBuffers(window); // Intercambia los buffers de la ventana para actualizar la imagen
+    glfwPollEvents();        // Procesa eventos de entrada (teclado, mouse, etc.)
+
+    // Actualizar el tiempo de inicio para el siguiente frame
+    tiempoDeInicio = glfwGetTime();
+}
+
+void BellotaEngine::configurarOpenGL(){
+    glEnable(GL_DEPTH_TEST); // Habilita la prueba de profundidad
+}
+
+void BellotaEngine::limpiarPantalla(unsigned char r, unsigned char g, unsigned char b, unsigned char a){
+    //los convertimos a floats
+    float rn = static_cast<float>(r) / 255.0f;
+    float gn = static_cast<float>(g) / 255.0f;
+    float bn = static_cast<float>(b) / 255.0f;
+    float an = static_cast<float>(a) / 255.0f;
+    glClearColor(rn, gn, bn, an); // Establece el color de limpieza
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); // Limpia la pantalla con el color definido
+}
+
+GLFWwindow* BellotaEngine::getWindow(){
+    return window;
+}
+
+
+void BellotaEngine::dibujarRectanguloConColor(float x, float y, float width, float height, float r, float g, float b, float a) {
+    // Forzar un estado limpio de OpenGL antes de dibujar en 2D
+    glUseProgram(0);  // Desactiva shaders
+    glBindVertexArray(0);  // Desvincula cualquier VAO
+    glBindBuffer(GL_ARRAY_BUFFER, 0);  // Desvincula VBO
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);  // Desvincula EBO
+
+    // Asegurar que no haya atributos de vértices extra activados
+    for (int i = 0; i < 8; i++) {
+        glDisableVertexAttribArray(i);
+    }
+
+    // Restaurar la matriz de proyección ortográfica para 2D
+    glMatrixMode(GL_PROJECTION);
+    glPushMatrix();
+    glLoadIdentity();
+    glOrtho(0, screenW, screenH, 0, -1, 1);  // Cambia según tu tamaño de ventana
+
+    glMatrixMode(GL_MODELVIEW);
+    glPushMatrix();
+    glLoadIdentity();
+
+    // Desactivar cosas que pueden interferir con 2D
+    glDisable(GL_DEPTH_TEST);
+    glDisable(GL_LIGHTING);
+    glDisable(GL_CULL_FACE);
+    glDisable(GL_TEXTURE_2D);  // Si no usas texturas en el rectángulo
+    glDisable(GL_BLEND);  // Si no necesitas transparencias
+
+
+
+    // Establecer el color
+    glColor4f(r / 255.0f, g / 255.0f, b / 255.0f, a / 255.0f);
+
+    // Dibujar el rectángulo con `GL_QUADS`
+    std::cout << "Dibujando el rectángulo..." << std::endl;
+    glBegin(GL_QUADS);
+        glVertex2f(x, y);                   
+        glVertex2f(x + width, y);           
+        glVertex2f(x + width, y + height);  
+        glVertex2f(x, y + height);          
+    glEnd();
+
+
+    // Restaurar las matrices
+    glPopMatrix(); // Restaurar la matriz de modelo
+    glMatrixMode(GL_PROJECTION);
+    glPopMatrix(); // Restaurar la matriz de proyección
+    glMatrixMode(GL_MODELVIEW);
+
+    // Restaurar configuraciones para 3D
+    std::cout << "Restaurando configuraciones para 3D..." << std::endl;
+    glEnable(GL_DEPTH_TEST);
+    glEnable(GL_LIGHTING);
+    glEnable(GL_CULL_FACE);
+    glEnable(GL_ALPHA_TEST);
+    glDepthMask(GL_TRUE);
+
+}
+
+
+
+void BellotaEngine::PintarSpriteTextura(const std::string &nombre, float x, float y, float escala, float rotacion, float r, float g, float b, float a){
+    // Guardar todo el estado de OpenGL
+    glPushAttrib(GL_ALL_ATTRIB_BITS);  // Guarda todos los estados de OpenGL
+    glPushMatrix();  // Guardar las matrices actuales (modelo y proyección)
+
+    AlmondTextura* textu = gestor.getRecurso<AlmondTextura>(nombre);
+    if (!textu) return;
+
+    GLuint texturaID = textu->getId();
+    int width = textu->getWidth();
+    int height = textu->getHeight();
+
+    // Si no se especifican coordenadas, centrar el sprite en la pantalla
+    if (x == -1 && y == -1) {
+        x = (screenW - width * escala) / 2.0f;
+        y = (screenH - height * escala) / 2.0f;
+    }
+
+     // Forzar un estado limpio de OpenGL antes de dibujar en 2D
+     glUseProgram(0);  // Desactiva shaders
+     glBindVertexArray(0);  // Desvincula cualquier VAO
+     glBindBuffer(GL_ARRAY_BUFFER, 0);  // Desvincula VBO
+     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);  // Desvincula EBO
+ 
+     // Asegurar que no haya atributos de vértices extra activados
+     for (int i = 0; i < 8; i++) {
+         glDisableVertexAttribArray(i);
+     }
+
+    // Desactivar el depth test y otros estados de OpenGL que puedan afectar el renderizado de los sprites
+    glDisable(GL_DEPTH_TEST);      // Desactiva el test de profundidad
+    glDisable(GL_LIGHTING);        // Desactiva la iluminación
+    glDisable(GL_CULL_FACE);       // Desactiva el culling
+    glDisable(GL_TEXTURE_3D);      // Desactiva texturas 3D
+    glDisable(GL_ALPHA_TEST);      // Desactiva el alpha test
+
+    glDepthMask(GL_FALSE);         // Evita escribir en el depth buffer
+    glEnable(GL_TEXTURE_2D);      // Habilitar texturas 2D
+    glBindTexture(GL_TEXTURE_2D, texturaID);
+
+    glEnable(GL_BLEND);            // Habilitar blending
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+    // Cambiar a modo ortográfico para renderizar en 2D
+    glMatrixMode(GL_PROJECTION);
+    glPushMatrix();
+    glLoadIdentity();
+    glOrtho(0, screenW, screenH, 0, -1, 1);  // Definir el área de proyección ortográfica
+
+    glMatrixMode(GL_MODELVIEW);
+    glPushMatrix();
+    glLoadIdentity();
+
+    // Aplicar transformaciones de traslación, rotación y escala
+    glTranslatef(x + (width * escala) / 2, y + (height * escala) / 2, 0);
+    glRotatef(rotacion, 0, 0, 1);  // Rotación en el eje Z (2D)
+    glScalef(escala, escala, 1);   // Escala del sprite
+    glTranslatef(-width / 2, -height / 2, 0);  // Mover el origen a la esquina superior izquierda
+
+    // Aplicar el color del sprite (en formato de 0 a 1)
+    glColor4f(r / 255.0f, g / 255.0f, b / 255.0f, a / 255.0f);
+
+    // Dibujar el sprite (cuadro con textura)
+    glBegin(GL_QUADS);
+        glTexCoord2f(0, 0); glVertex2f(0, 0);
+        glTexCoord2f(1, 0); glVertex2f(width, 0);
+        glTexCoord2f(1, 1); glVertex2f(width, height);
+        glTexCoord2f(0, 1); glVertex2f(0, height);
+    glEnd();
+
+    // Restaurar las matrices de OpenGL a su estado anterior
+    glPopMatrix(); // Restaurar modelo
+    glMatrixMode(GL_PROJECTION);
+    glPopMatrix(); // Restaurar proyección
+    glMatrixMode(GL_MODELVIEW);
+
+    // Restaurar el estado de OpenGL a lo que estaba antes del renderizado del sprite
+    glPopAttrib();  // Restaurar todos los estados de OpenGL (como blending, depth test, etc.)
+}
+
+
+
+
+void BellotaEngine::CrearArbolDeJuego(){
+    // Crear nodos utilizando std::make_unique y agregar al vector
+    nodosJuego.push_back(std::make_unique<AlmondNode>());  // nEscena Padre RAIZ
+    nodosJuego.push_back(std::make_unique<AlmondNode>());  // nLuces del juego
+    nodosJuego.push_back(std::make_unique<AlmondNode>());  // nCamaras del juego
+    nodosJuego.push_back(std::make_unique<AlmondNode>());  // nPersonajes del juego
+    nodosJuego.push_back(std::make_unique<AlmondNode>());  // nMapa del juego
+    nodosJuego.push_back(std::make_unique<AlmondNode>());  // nDecoracionesMapa del juego
+
+    //añado hijos
+    nodosJuego[0]->addHijo(nodosJuego[1].get());  // nEscena -> luces
+    nodosJuego[0]->addHijo(nodosJuego[2].get());  // nEscena -> camaras
+    nodosJuego[0]->addHijo(nodosJuego[3].get());  // nEscena -> personajes
+    nodosJuego[0]->addHijo(nodosJuego[4].get());  // nEscena -> mapa
+    nodosJuego[0]->addHijo(nodosJuego[5].get());  // nEscena -> decoraciones
+}
+
+void BellotaEngine::CargarMapa(float x, float y, float z, unsigned char r, unsigned char g, unsigned char b, unsigned char a){
+    //creo el nodo que contendra el modelo
+    nodosJuego.push_back(std::make_unique<AlmondNode>());
+    //lo añado al padre que es mapa
+    //lo obtengo porque es el ultimo que he metido
+    AlmondNode* nodoMapa = nodosJuego.back().get();
+    nodosJuego[4]->addHijo(nodoMapa);  // nEscena -> mapa
+    nodoMapa->trasladar(glm::vec3(x, y, z));
+
+    nodoMapa->setEntidad(std::make_unique<AlmondEntidadModelo>());
+
+    auto entidad = nodoMapa->getEntidad();
+    if (entidad) {
+        // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
+        //         << ", Dirección de la entidad: " << entidad << std::endl;
+    } else {
+        std::cerr << "Entidad es nula." << std::endl;
+    }
+
+    if (auto* entidadModelo = dynamic_cast<AlmondEntidadModelo*>(entidad)) {
+        //std::cout << "Entidad modelo correctamente asignada." << std::endl;
+        entidadModelo->guardarGestor(&gestor);
+        entidadModelo->cargarModelo("assets/modelos/bloqueIndestructible.obj", &gestor);
+    } else {
+        std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadModelo." << std::endl;
+    }
+
+}
+
+void BellotaEngine::RecorrerArbolDeJuego() {
+    glm::mat4 view;
+    glm::mat4 projection;
+
+    // Necesito pasar la matriz vista y proyección, por lo que las cojo del vector de cámaras
+    auto entidad = camaras[0]->getEntidad();
+    if (entidad) {
+        // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
+        //           << ", Dirección de la entidad: " << entidad << std::endl;
+    } else {
+        std::cerr << "Entidad es nula." << std::endl;
+    }
+
+    if (auto* entidadCamara = dynamic_cast<AlmondEntidadCamara*>(entidad)) {
+        // Calculamos la matriz de vista usando lookAt y las variables de la cámara
+        view = entidadCamara->getMatrizDeVista();
+        projection = entidadCamara->getMatrizDeProjection();
+    } else {
+        std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadCamara." << std::endl;
+    }
+
+    // Guardar el estado actual de OpenGL (todas las configuraciones)
+    glPushAttrib(GL_ALL_ATTRIB_BITS);  // Guarda todos los estados de OpenGL
+    glPushMatrix();  // Guardar las matrices actuales (modelo y proyección)
+
+    // Cambiar la proyección a ortográfica para renderizar en 2D
+    glMatrixMode(GL_PROJECTION);
+    glPushMatrix();
+    glLoadIdentity();  // Limpiar la matriz de proyección
+    glOrtho(0, screenW, screenH, 0, -1, 1);  // Definir el área de proyección ortográfica
+
+    glMatrixMode(GL_MODELVIEW);
+    glPushMatrix();
+    glLoadIdentity();  // Limpiar la matriz de modelo-vista
+
+    // Le paso la matriz de vista y la de proyección para que las usen los nodos de los modelos
+    nodosJuego[0]->recorrer(glm::mat4(1.0f), view, projection);
+
+    // Aquí podrías realizar otras operaciones o transformaciones necesarias
+
+    // Ahora eliminamos los nodos hijos de nodosJuego[0] (que son nodos 3 y 4)
+    if (nodosJuego.size() <= 4) return; // Asegurar que nodos 3 y 4 existen
+
+    // Limpiar hijos de nodosJuego[3]
+    for (AlmondNode* hijo : nodosJuego[3]->hijos) {
+        auto it = std::find_if(nodosJuego.begin(), nodosJuego.end(),
+            [hijo](const std::unique_ptr<AlmondNode>& nodo) { return nodo.get() == hijo; });
+
+        if (it != nodosJuego.end()) {
+            it->reset();  // Libera la memoria del nodo
+        }
+    }
+    nodosJuego[3]->hijos.clear(); // Limpia la referencia de los hijos
+
+    // Limpiar hijos de nodosJuego[4]
+    for (AlmondNode* hijo : nodosJuego[4]->hijos) {
+        auto it = std::find_if(nodosJuego.begin(), nodosJuego.end(),
+            [hijo](const std::unique_ptr<AlmondNode>& nodo) { return nodo.get() == hijo; });
+
+        if (it != nodosJuego.end()) {
+            it->reset();  // Libera la memoria del nodo
+        }
+    }
+    nodosJuego[4]->hijos.clear(); // Limpia la referencia de los hijos
+
+    // Eliminar nodos NULL de `nodosJuego`
+    nodosJuego.erase(
+        std::remove_if(nodosJuego.begin(), nodosJuego.end(),
+            [](const std::unique_ptr<AlmondNode>& nodo) { return !nodo; }),
+        nodosJuego.end()
+    );
+
+    std::cout << "Tamaño del vector después del borrado: " << nodosJuego.size() << std::endl;
+
+    // Restaurar las matrices de OpenGL a su estado anterior
+    glPopMatrix();  // Restaurar modelo
+    glMatrixMode(GL_PROJECTION);
+    glPopMatrix();  // Restaurar proyección
+    glMatrixMode(GL_MODELVIEW);
+
+    // Restaurar el estado de OpenGL a lo que estaba antes del renderizado de los sprites
+    glPopAttrib();  // Restaurar todos los estados de OpenGL (como blending, depth test, etc.)
+
+}
+
+
+
+void BellotaEngine::CrearCamara(glm::vec3 targetn, glm::vec3 upn, float fov, bool pers, glm::vec3 campos){
+    //creo el nodo que contendra el modelo
+    nodosJuego.push_back(std::make_unique<AlmondNode>());
+    //lo añado al padre que es mapa
+    //lo obtengo porque es el ultimo que he metido
+    AlmondNode* nodoCamara = nodosJuego.back().get();
+    nodosJuego[2]->addHijo(nodoCamara);  // nEscena -> camaras
+    //nodoCamara->trasladar(glm::vec3(x, y, z));
+
+    nodoCamara->setEntidad(std::make_unique<AlmondEntidadCamara>());
+
+    auto entidad = nodoCamara->getEntidad();
+    if (entidad) {
+        // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
+        //         << ", Dirección de la entidad: " << entidad << std::endl;
+    } else {
+        std::cerr << "Entidad es nula." << std::endl;
+    }
+
+    if (auto* entidadCamara = dynamic_cast<AlmondEntidadCamara*>(entidad)) {
+        //std::cout << "Entidad modelo correctamente asignada." << std::endl;
+        entidadCamara->ConfigurarCamara(targetn, upn, fov, pers, campos);
+        
+    } else {
+        std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadCamara." << std::endl;
+    }
+
+    //meto la camara al vector de camaras
+    camaras.push_back(nodosJuego.back().get());
+}
+
+double BellotaEngine::getTiempoAcumulado() {
+    static double lastFrameTime = glfwGetTime();  // Inicialización estática para la primera llamada
+    double currentTime = glfwGetTime();
+    double deltaTime = currentTime - lastFrameTime;
+    lastFrameTime = currentTime;
+    return deltaTime;
+}
+
+void BellotaEngine::CargarPersonajes(float x, float y, float z, const std::string &nombre){
+    //creo el nodo que contendra el modelo
+    nodosJuego.push_back(std::make_unique<AlmondNode>());
+    //lo añado al padre que es personajes
+    //lo obtengo porque es el ultimo que he metido
+    AlmondNode* nodoPersonaje = nodosJuego.back().get();
+    nodosJuego[3]->addHijo(nodoPersonaje);  // nEscena -> personajes
+    nodoPersonaje->trasladar(glm::vec3(x, y, z));
+
+    nodoPersonaje->setEntidad(std::make_unique<AlmondEntidadModelo>());
+
+    auto entidad = nodoPersonaje->getEntidad();
+    if (entidad) {
+        // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
+        //         << ", Dirección de la entidad: " << entidad << std::endl;
+    } else {
+        std::cerr << "Entidad es nula." << std::endl;
+    }
+
+    if (auto* entidadModelo = dynamic_cast<AlmondEntidadModelo*>(entidad)) {
+        //std::cout << "Entidad modelo correctamente asignada." << std::endl;
+        entidadModelo->guardarGestor(&gestor);
+        entidadModelo->cargarModelo(nombre, &gestor);
+    } else {
+        std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadModelo." << std::endl;
+    }
+
+}
+
+void BellotaEngine::SetTargetFPS(int fps) {
+    fpsTarget = fps;                            // Establecer FPS objetivo
+    tiempoPorFrame = 1.0f / fpsTarget;          // Calcular el tiempo por frame
+    tiempoDeInicio = glfwGetTime();              // Inicializar el tiempo de inicio para el primer frame
+}
+
+int BellotaEngine::GetFPS() {   //esto no va bien
+     // Obtener el tiempo actual
+    double tiempoActual = glfwGetTime();
+
+    // Calcular el tiempo transcurrido desde el último frame
+    tiempoTranscurrido = tiempoActual - tiempoDeInicio;
+
+    // Actualizar el tiempo de inicio para el próximo frame
+    tiempoDeInicio = tiempoActual;
+
+    // Calcular los FPS actuales (1 / tiempo transcurrido)
+    int fps = static_cast<int>(1.0 / tiempoTranscurrido);
+
+    // Retornar el valor de FPS (puedes redondearlo para hacerlo más estable)
+    return fps;
+}
+
+void BellotaEngine::ModificarCamara(glm::vec3 targetn, glm::vec3 upn, float fov, bool pers, glm::vec3 campos){
+
+    auto entidad = camaras[0]->getEntidad();
+    if (entidad) {
+       // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
+        //        << ", Dirección de la entidad: " << entidad << std::endl;
+    } else {
+        std::cerr << "Entidad es nula." << std::endl;
+    }
+
+    if (auto* entidadCamara = dynamic_cast<AlmondEntidadCamara*>(entidad)) {
+        //std::cout << "Entidad modelo correctamente asignada." << std::endl;
+        entidadCamara->ConfigurarCamara(targetn, upn, fov, pers, campos);
+        
+    } else {
+        std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadCamara." << std::endl;
+    }
+}
+
+void BellotaEngine::DibujarCubos(float x, float y, float z, double width, double height, double length, float r, float g, float b, float a) {
+    // Inicialización del cubo-----------------
+    float w = static_cast<float>(width) / 2.0f;
+    float h = static_cast<float>(height) / 2.0f;
+    float l = static_cast<float>(length) / 2.0f;
+
+    float rn = r / 255.0f;
+    float gn = g / 255.0f;
+    float bn = b / 255.0f;
+    float an = a / 255.0f;
+
+    float vertices[] = {
+        // Cara trasera
+        -w, -h, -l,  w, -h, -l,  w,  h, -l,
+        w,  h, -l, -w,  h, -l, -w, -h, -l,
+
+        // Cara delantera
+        -w, -h,  l,  w, -h,  l,  w,  h,  l,
+        w,  h,  l, -w,  h,  l, -w, -h,  l,
+
+        // Cara izquierda
+        -w, -h, -l, -w,  h, -l, -w,  h,  l,
+        -w,  h,  l, -w, -h,  l, -w, -h, -l,
+
+        // Cara derecha
+        w, -h, -l,  w,  h, -l,  w,  h,  l,
+        w,  h,  l,  w, -h,  l,  w, -h, -l,
+
+        // Cara inferior
+        -w, -h, -l,  w, -h, -l,  w, -h,  l,
+        w, -h,  l, -w, -h,  l, -w, -h, -l,
+
+        // Cara superior
+        -w,  h, -l,  w,  h, -l,  w,  h,  l,
+        w,  h,  l, -w,  h,  l, -w,  h, -l
+    };
+
+    // Guardar los vértices
+    unsigned int lightVAO, lightVBO;
+    glGenVertexArrays(1, &lightVAO);
+    glGenBuffers(1, &lightVBO);
+    
+    glBindVertexArray(lightVAO);
+    
+    glBindBuffer(GL_ARRAY_BUFFER, lightVBO);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+    
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+    glEnableVertexAttribArray(0);
+
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+    glBindVertexArray(0);
+
+    // Crear programa con los shaders----------
+    const std::string& nombre = "assets/shaders/shaderCubo.AlmondVertex";
+    const std::string& nombre2 = "assets/shaders/shaderCubo.AlmondFragment";
+    AlmondShader* shaderFiguraVertex = gestor.getRecurso<AlmondShader>(nombre); //este es un VERTEX SHADER para poder pintar el cubo
+    AlmondShader* shaderLuzYFigura = gestor.getRecurso<AlmondShader>(nombre2);
+
+    GLuint shaderProgramCUBO = glCreateProgram();
+    glAttachShader(shaderProgramCUBO, shaderFiguraVertex->getShader());
+    glAttachShader(shaderProgramCUBO, shaderLuzYFigura->getShader());
+    glLinkProgram(shaderProgramCUBO);
+
+    GLint success;
+    GLchar infoLog[512];
+
+    glGetProgramiv(shaderProgramCUBO, GL_LINK_STATUS, &success);
+    if (!success) {
+        glGetProgramInfoLog(shaderProgramCUBO, 512, NULL, infoLog);
+        std::cerr << "Error linkeando el Shader Program: " << infoLog << std::endl;
+    }
+
+    // Desactivar el culling de caras (si lo deseas)
+    glDisable(GL_CULL_FACE); // Desactiva el culling si quieres ver todas las caras
+     // Habilitar el blending (transparencia)
+     glEnable(GL_BLEND);
+     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA); // Establece el modo de mezcla para la transparencia
+ 
+
+    // Pintado del cubo----------------
+    glm::mat4 view;
+    glm::mat4 projection;
+
+    // Obtener las matrices de la cámara
+    auto entidad = camaras[0]->getEntidad();
+    if (auto* entidadCamara = dynamic_cast<AlmondEntidadCamara*>(entidad)) {
+        view = entidadCamara->getMatrizDeVista();
+        projection = entidadCamara->getMatrizDeProjection();
+    } else {
+        std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadCamara." << std::endl;
+    }
+
+    glUseProgram(shaderProgramCUBO);
+
+    GLuint modelLoc = glGetUniformLocation(shaderProgramCUBO, "model");
+    GLuint viewLoc = glGetUniformLocation(shaderProgramCUBO, "view");
+    GLuint projLoc = glGetUniformLocation(shaderProgramCUBO, "projection");
+    GLuint colorLoc = glGetUniformLocation(shaderProgramCUBO, "objectColor");
+    glm::mat4 transform = glm::mat4(1.0f);
+    transform = glm::translate(transform, glm::vec3(x, y, z));
+
+    glUniform4f(colorLoc, rn, gn, bn, an);
+    glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(transform));
+    glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(view));
+    glUniformMatrix4fv(projLoc, 1, GL_FALSE, glm::value_ptr(projection));
+
+    // Vincular el VAO del cubo y dibujarlo
+    glBindVertexArray(lightVAO);
+    glDrawArrays(GL_TRIANGLES, 0, 36);
+    glBindVertexArray(0);
+    // Pintado del cubo----------------
+}
