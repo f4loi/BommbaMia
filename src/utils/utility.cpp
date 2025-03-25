@@ -238,6 +238,12 @@ void ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& em, En
     iaComponent.estadoDebugger = 4;
 }
 
+void CrearCamino::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
+
+    auto &iaComponent = em.ia.get(e.ia_key);
+    std::cout<<"CreoCamino\n";
+}
+
 /*
     ==============================================================
                         EVALUATE DE CADA NODO
@@ -298,6 +304,10 @@ float MoverNPC::calculateUtility(EntityManager& em, Entity& e) const {
 }
 
 float ColocarBomba::calculateUtility(EntityManager& em, Entity& e) const {
+    return 0; // Implementación básica inicial
+}
+
+float CrearCamino::calculateUtility(EntityManager& em, Entity& e) const {
     return 0; // Implementación básica inicial
 }
 /*

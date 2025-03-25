@@ -77,17 +77,26 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
 
     iaComponent.moverNPC        = std::make_shared<MoverNPC>();
     iaComponent.colocarBomba    = std::make_shared<ColocarBomba>();
+    iaComponent.crearCamino    = std::make_shared<CrearCamino>();
 
     iaComponent.root->addAction(iaComponent.Huir);
     iaComponent.root->addAction(iaComponent.Camino);
     iaComponent.root->addAction(iaComponent.Wait);
     iaComponent.root->addAction(iaComponent.Atacar);
     iaComponent.root->addAction(iaComponent.RecogerPowerup);
+
+    iaComponent.Huir->addAction(iaComponent.crearCamino);
     iaComponent.Huir->addAction(iaComponent.moverNPC);
+
+    iaComponent.Camino->addAction(iaComponent.crearCamino);
     iaComponent.Camino->addAction(iaComponent.moverNPC);
     iaComponent.Camino->addAction(iaComponent.colocarBomba);
+
+    iaComponent.Atacar->addAction(iaComponent.crearCamino);
     iaComponent.Atacar->addAction(iaComponent.moverNPC);
     iaComponent.Atacar->addAction(iaComponent.colocarBomba);
+
+    iaComponent.RecogerPowerup->addAction(iaComponent.crearCamino);
     iaComponent.RecogerPowerup->addAction(iaComponent.moverNPC);
 
 

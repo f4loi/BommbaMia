@@ -154,5 +154,18 @@ public:
     void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
 };
 
+class CrearCamino : public Action {
+private:
+    std::vector<std::shared_ptr<Action>> childs;
+public:
+    CrearCamino() = default;
+    void addAction(std::shared_ptr<Action> action) override {
+        childs.push_back(action);
+    }
+    float calculateUtility(EntityManager& em, Entity& e) const override;
+    void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
+};
+
+
 
 #endif // UTILITY_SYSTEM_H

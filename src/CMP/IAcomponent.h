@@ -55,6 +55,9 @@ struct iaComponent {
     // Crear hijos nodo basico tal y cual
     std::shared_ptr<Action> moverNPC;
     std::shared_ptr<Action> colocarBomba;
+    std::shared_ptr<Action> crearCamino;
+
+    std::shared_ptr<Action> nodoActual;
 
 
     std::vector<Conexion*>  camino;
