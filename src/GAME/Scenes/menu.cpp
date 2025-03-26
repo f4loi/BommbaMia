@@ -7,7 +7,7 @@
 Menu::Menu()
     : clickMenuEntity(nullptr)
 {
-
+    // Se crea la implementación concreta del motor de sonido (FmodSoundEngine) usando el EntityManager de esta escena.
     soundSystem = std::make_unique<SoundSystem>(
         std::make_unique<FmodSoundEngine>(em),
         &em);
@@ -22,60 +22,34 @@ Menu::~Menu() {}
 // y los alineamos a la izquierda.
 void Menu::iniciarMenu()
 {
-    //soundSystem->unloadAllBanks();
-    //soundSystem->init("/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
-    //soundSystem->loadBanksForScene("global", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
-    //soundSystem->loadBanksForScene("EscenaGameplay", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    // soundSystem->unloadAllBanks();
+    // soundSystem->init("/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    // soundSystem->loadBanksForScene("global", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    // soundSystem->loadBanksForScene("EscenaGameplay", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
 
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
 
-    // Paleta de colores en MiColor (RGBA):
-    // F2CD88 -> (242, 205, 136, 255)
-    // D9B589 -> (217, 181, 137, 255)
-    // A67951 -> (166, 121, 81, 255)
-    // 593028 -> (89, 48, 40, 255)
-    // 2C1516 -> (44, 21, 22, 255)
+    Entity &boton = em.createEntity(EntityType::BUTTON);
+    fisicaComponent fisicaBoton{};
+    MiColor colorPersonalizado2(0, 0, 0, 0);
+    renderComponent renderBoton{0, colorPersonalizado2};
+    soundComponent soundBoton;
+    SoundEvent se2;
+    se2.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
+    se2.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
+    se2.looping = false;                           // No en bucle
+    se2.isPlaying = false;                         // No está reproduciéndose inicialmente
+    se2.volume = 1.0f;                             // Volumen predeterminado
 
-    // Usamos un color de botón normal y uno para hover
-    // y un color oscuro para el texto de botón:
-    MiColor colorBotonNormal(217, 181, 137, 255); // #D9B589
-    MiColor colorBotonHover(166, 121, 81, 255);   // #A67951
-    MiColor colorTextoBoton(44, 21, 22, 255);     // #2C1516
+    // Agrega el evento al componente
+    soundBoton.addSoundEvent(se2);
 
-    // Medidas y posición de botones
-    int anchoBoton = 250;
-    int altoBoton = 60;
-    int espaciado = 20;
-
-    // Posición X a la izquierda (p.e. 50 píxeles de margen)
-    int posXBotones = 500;
-    // Posición Y inicial para el primer botón (puedes ajustar si lo deseas)
-    int posYInicial = 220;
-
-    // Crear botones (JUGAR, AJUSTES, SALIR)
-    guiManager.agregarBoton(
-        "jugar",
-        posXBotones, posYInicial,
-        anchoBoton, altoBoton,
-        "JUGAR",
-        colorBotonNormal, colorBotonHover, colorTextoBoton,
-        motorRaylib);
-
-    guiManager.agregarBoton(
-        "ajustes",
-        posXBotones, posYInicial + altoBoton + espaciado,
-        anchoBoton, altoBoton,
-        "AJUSTES",
-        colorBotonNormal, colorBotonHover, colorTextoBoton,
-        motorRaylib);
-
-    guiManager.agregarBoton(
-        "salir",
-        posXBotones, posYInicial + 2 * (altoBoton + espaciado),
-        anchoBoton, altoBoton,
-        "SALIR",
-        colorBotonNormal, colorBotonHover, colorTextoBoton,
-        motorRaylib);
+    powerUpComponent powerBloqueBoton{};
+    bombaComponent bombaBoton{};
+    iaComponent botontieneBT{false};
+    buttonComponent buttonBoton{
+        300, 300, 200, 100, "assets/sprites/prueba.png", false};
+    em.createEntityComponents(boton, fisicaBoton, renderBoton, powerBloqueBoton, soundBoton, bombaBoton, botontieneBT, buttonBoton);
 }
 // -----------------------------------------------------------------------------
 //                               bucleMenuUpdate()
@@ -83,14 +57,6 @@ void Menu::iniciarMenu()
 // Se encarga de actualizar la lógica del menú (eventos de los botones, etc.)
 void Menu::bucleMenuUpdate()
 {
-    // Verificar si los botones están inicializados
-    if (guiManager.estaVacio())
-    {
-        iniciarMenu(); // Inicializar el menú si los botones no están configurados
-    }
-
-    // Actualizar estado de la GUI
-    guiManager.Update();
 
     // Manejar clics en los botones
     manejarClicBoton();
@@ -107,17 +73,21 @@ void Menu::bucleMenuUpdate()
 void Menu::bucleMenuRender()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-
     // Comenzar renderizado
     motorRaylib.empezarEscena();
-
     // Fondo del menú
     MiColor colorFondo(242, 205, 136, 255); // #F2CD88
-    //motorRaylib.DibujarRectangulo(0, 0, 1280, 720, colorFondo);
-    motorRaylib.getMotorDeJuego().limpiarPantalla(colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a);
 
-    // Dibujar GUI
-    guiManager.Draw();
+    em.forEach(EntityType::BUTTON, [this, &motorRaylib](const Entity &e)
+               {
+                   auto &render = em.renders.get(e.render_key);
+                   auto &button = em.buttons.get(e.button_key);
+
+                   motorRaylib.DibujarTextura(em.buttons.get(e.button_key).pathSprite, button.x, button.y, 1.0f, 0.0f, render.color);
+               });
+
+    // motorRaylib.DibujarRectangulo(0, 0, 1280, 720, colorFondo);
+    motorRaylib.getMotorDeJuego().limpiarPantalla(colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a);
 
     // Finalizar renderizado
     motorRaylib.acabarEscena();
@@ -129,30 +99,4 @@ void Menu::bucleMenuRender()
 // Aquí defines la acción que ocurre cuando se hace clic en cada botón.
 void Menu::manejarClicBoton()
 {
-    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-    for (const auto &id : guiManager.obtenerBotonesPresionados())
-    {
-        // Acciones según el botón presionado
-        if (id == "jugar")
-        {
-            guiManager.limpiarComponentes();
-            //motorRaylib.LiberarTexturas();
-            this->getESM()->SetAnterior(0);
-            this->getESM()->cambiarEstado("Seleccion");
-        }
-        else if (id == "ajustes")
-        {
-            //motorRaylib.LiberarTexturas();
-            guiManager.limpiarComponentes();
-            this->getESM()->SetAnterior(0);
-            this->getESM()->cambiarEstado("Ajustes");
-        }
-        else if (id == "salir")
-        {
-            //motorRaylib.LiberarTexturas();
-            guiManager.limpiarComponentes();
-            ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-            motorRaylib.closeMotor();
-        }
-    }
 }

@@ -182,6 +182,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
     auto &fisica = em.fisicas.get(e.fisica_key);
     auto &bomb = em.bombs.get(e.bomb_key);
     auto &render = em.renders.get(e.render_key);
+    auto &button = em.buttons.get(e.button_key);
 
     if (e.type == EntityType::PLAYER)
     {
@@ -254,6 +255,12 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
         // DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_BLACK);
        const std::string& nombre = "assets/modelos/poweruprpovisional.obj";
        MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
+    }
+    else if(e.type == EntityType::BUTTON){
+        // DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
+        // DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_BLACK);
+        
+        MotorDeJuegoPropio.CargarPersonajes(button.x, button.y, 0, button.pathSprite);
     }
 }
 /*

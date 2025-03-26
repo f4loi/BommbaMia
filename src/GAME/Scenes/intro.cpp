@@ -13,16 +13,16 @@ Intro::Intro()
 
 Intro::~Intro()
 {
-    //soundSystem->unloadBanksForScene("global", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
-    //soundSystem->unloadBanksForScene("EscenaGameplay", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    // soundSystem->unloadBanksForScene("global", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    // soundSystem->unloadBanksForScene("EscenaGameplay", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
 }
 
 void Intro::iniciarIntro()
 {
-    //soundSystem->unloadAllBanks();
-    //soundSystem->init("/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
-    //soundSystem->loadBanksForScene("global", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
-    //soundSystem->loadBanksForScene("EscenaGameplay", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    // soundSystem->unloadAllBanks();
+    // soundSystem->init("/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    // soundSystem->loadBanksForScene("global", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    // soundSystem->loadBanksForScene("EscenaGameplay", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
 
     Entity &musicaPartida = em.createEntity(EntityType::SOUND);
     fisicaComponent fisicaMusica{};
@@ -47,6 +47,7 @@ void Intro::iniciarIntro()
     buttonComponent buttonMusica{};
 
     em.createEntityComponents(musicaPartida, fisicaMusica, renderMusica, powerBloqueMusica, soundMusica, bombaMusica, musicatieneBT, buttonMusica);
+
 }
 
 void Intro::bucleIntroUpdate()
@@ -80,7 +81,6 @@ void Intro::bucleIntroUpdate()
                 float logoScale = 1.0f;               // Escala predeterminada
                 float logoRotation = 0.0f;            // Sin rotación
                 MiColor logoTint(255, 255, 255, 255); // Blanco (sin cambios de color)
-
             }
         }
     }
@@ -90,14 +90,14 @@ void Intro::bucleIntroUpdate()
         if (glfwGetKey(motorRaylib.getMotorDeJuego().getWindow(), GLFW_KEY_ENTER) == GLFW_PRESS)
         {
 
-            //soundSystem->playSound(em.getEntityOfType(EntityType::SOUND));
+            // soundSystem->playSound(em.getEntityOfType(EntityType::SOUND));
 
-            //motorRaylib.LiberarTexturas();
+            // motorRaylib.LiberarTexturas();
             this->getESM()->SetAnterior(2);
             this->getESM()->cambiarEstado("Menu");
         }
     }
-    //soundSystem->update(GetFrameTime());
+    // soundSystem->update(GetFrameTime());
 }
 
 void Intro::bucleIntroRender()
@@ -113,13 +113,12 @@ void Intro::bucleIntroRender()
     else
     {
         MiColor colorFondo(217, 181, 137, 255);
-        //ClearBackground({colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a}); // Fondo personalizado
+        // ClearBackground({colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a}); // Fondo personalizado
         motorRaylib.getMotorDeJuego().limpiarPantalla(colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a);
-    
 
         // Mostrar un mensaje para continuar
-        //MiColor mensajeColor(0, 0, 0, 255); // Blanco
-        //motorRaylib.DibujarTextos("Presiona Enter para continuar", 1280 / 2 - 100, 530, 20, mensajeColor);
+        // MiColor mensajeColor(0, 0, 0, 255); // Blanco
+        // motorRaylib.DibujarTextos("Presiona Enter para continuar", 1280 / 2 - 100, 530, 20, mensajeColor);
     }
 
     motorRaylib.acabarEscena();

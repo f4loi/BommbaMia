@@ -4,7 +4,6 @@
 #include "sceneManager.h"
 #include <iostream>
 #include "../../ENGINES/GraphicEngine/motorGrafico.h" // Motor gráfico
-#include "../../ENGINES/GraphicEngine/GUIManager.h"
 
 class Win : public Escena
 {
@@ -51,5 +50,4 @@ public:
     void manejarClicBoton();
 
 private:
-    GUIManager guiManager; // Administrador de la interfaz gráfica
 };

@@ -4,7 +4,6 @@
 #include "sceneManager.h"
 #include "../../ENGINES/GraphicEngine/motorGrafico.h" // Motor gráfico
 #include "../../ENGINES/AlmondSE/AlmondSE.h"          // Interfaz AlmondSE
-#include "../../ENGINES/GraphicEngine/GUIManager.h"
 
 class Seleccion : public Escena
 {
@@ -33,7 +32,7 @@ public:
     void manejarClicBoton();
 
 private:
-    GUIManager guiManager;
+    
     
 };
 
