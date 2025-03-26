@@ -778,17 +778,20 @@ float IASystem::destruccionCruz(int x, int y, std::vector<std::vector<int>>& map
                     break;
             }
             if (Up_Right_Down_Left[j] != 1 && (xx >= 0 && xx < filas && yy >= 0 && yy < columnas)) {
-                if (mapa[xx][yy] == 1) {
-                    Up_Right_Down_Left[j] = 1;
-                } else if (Up_Right_Down_Left[j] == 2 && mapa[xx][yy] == 0) {
-                    Up_Right_Down_Left[j] = 3;
-                    auto nAUX = grafo.getNodoByPos(xx, yy);
-                    auto nAUX2 = grafo.buscarIdNidoPorNodo(nAUX);
-                    auto nAUX3 = grafo.getNidos()[nAUX2];
-                    freeSpaceCounter += nAUX3.size();
-                } else if (Up_Right_Down_Left[j] != 3 && mapa[xx][yy] == 2) {
-                    Up_Right_Down_Left[j] = 2;
+                if(grafo.getNodoByPos(xx,yy) != nullptr){
+                    if (mapa[xx][yy] == 1) {
+                        Up_Right_Down_Left[j] = 1;
+                    } else if (Up_Right_Down_Left[j] == 2 && mapa[xx][yy] == 0) {
+                        Up_Right_Down_Left[j] = 3;
+                        auto nAUX = grafo.getNodoByPos(xx, yy);
+                        auto nAUX2 = grafo.buscarIdNidoPorNodo(nAUX);
+                        auto nAUX3 = grafo.getNido(nAUX2);
+                        freeSpaceCounter += nAUX3.size();
+                    } else if (Up_Right_Down_Left[j] != 3 && mapa[xx][yy] == 2) {
+                        Up_Right_Down_Left[j] = 2;
+                    }
                 }
+
             }
         }
         

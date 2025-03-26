@@ -269,7 +269,10 @@ class Grafo{
 
         void integrarNodoInNido(Nodo& nodo);
 
-        std::array<std::vector<Nodo*>, 32> getNidos() const {return nidos;}
+        std::vector<Nodo*> getNido(int id) const {
+            if(nidos[id][0] != nullptr) { return nidos[id];}
+            // else {return nullptr;}
+        }
 };
 
 #endif // GRAPH_H
