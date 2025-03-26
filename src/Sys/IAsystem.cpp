@@ -266,6 +266,7 @@ bool IASystem::casillaEsSalva(std::vector<std::vector<int>> mapa, EntityManager&
 
     // Si la casilla no es ni 0, ni 9 (vacias) ni tampoco esta entre 10 y 17 (powerup) no es una casilla valida a la que ir
     // MENCIONAR MANUEL LOGICA DE MATRIZ
+    
     if((mapa[miposz][miposx] != 0 && mapa[miposz][miposx] != 9) && !(mapa[miposz][miposx] > 9 && mapa[miposz][miposx] < 18)){
         return false;
     }
@@ -732,7 +733,8 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y, std::vector<std::
     for(int i=puntuacionPorCasilla.size()-1; i>=0; i--){
         auto nodoFinish = grafo.getNodoByPos(std::get<0>(puntuacionPorCasilla[i]),std::get<1>(puntuacionPorCasilla[i]));
         elVeldaeroCamino = AStar::pathfindAStar(grafo, nodoStart, nodoFinish, heuristic);
-        if(elVeldaeroCamino.size()>0) break;
+        if(elVeldaeroCamino.size()>0) 
+            break;
     }
 
     return elVeldaeroCamino;
@@ -746,54 +748,110 @@ float IASystem::destruccionCruz(int x, int y, std::vector<std::vector<int>>& map
     std::array<int,4> Up_Right_Down_Left {0,0,0,0};
     int freeSpaceCounter = 0;
 
+    int xx = x;
+    int yy = y;
+
     for (int i = 1; i <= rango; i++) {
-        // ARRIBA
-        if (Up_Right_Down_Left[0] != 1 && x - i >= 0) {
-            if (mapa[x - i][y] == 1) {
-                Up_Right_Down_Left[0] = 1;
-            } else if (Up_Right_Down_Left[0] == 2 && mapa[x - i][y] == 0) {
-                Up_Right_Down_Left[0] = 3;
-                freeSpaceCounter += grafo.getNidos()[grafo.buscarIdNidoPorNodo(grafo.getNodoByPos(x - i, y))].size();
-            } else if (Up_Right_Down_Left[0] != 3 && mapa[x - i][y] == 2) {
-                Up_Right_Down_Left[0] = 2;
-            }
-        }
+        for (int j = 0; j < 4; j++) {
+            switch (j) {
+                case 0:
+                    xx = x-i;
+                    yy = y;
+                    break;
 
-        // DERECHA
-        if (Up_Right_Down_Left[1] != 1 && y + i < columnas) {
-            if (mapa[x][y + i] == 1) {
-                Up_Right_Down_Left[1] = 1;
-            } else if (Up_Right_Down_Left[1] == 2 && mapa[x][y + i] == 0) {
-                Up_Right_Down_Left[1] = 3;
-                freeSpaceCounter += grafo.getNidos()[grafo.buscarIdNidoPorNodo(grafo.getNodoByPos(x, y + i))].size();
-            } else if (Up_Right_Down_Left[1] != 3 && mapa[x][y + i] == 2) {
-                Up_Right_Down_Left[1] = 2;
-            }
-        }
+                case 1:
+                    xx = x;
+                    yy = y+i;
+                    break;
 
-        // ABAJO
-        if (Up_Right_Down_Left[2] != 1 && x + i < filas) {
-            if (mapa[x + i][y] == 1) {
-                Up_Right_Down_Left[2] = 1;
-            } else if (Up_Right_Down_Left[2] == 2 && mapa[x + i][y] == 0) {
-                Up_Right_Down_Left[2] = 3;
-                freeSpaceCounter += grafo.getNidos()[grafo.buscarIdNidoPorNodo(grafo.getNodoByPos(x + i, y))].size();
-            } else if (Up_Right_Down_Left[2] != 3 && mapa[x + i][y] == 2) {
-                Up_Right_Down_Left[2] = 2;
-            }
-        }
+                case 2:
+                    xx = x+i;
+                    yy = y;
+                    break;
 
-        // IZQUIERDA
-        if (Up_Right_Down_Left[3] != 1 && y - i >= 0) {
-            if (mapa[x][y - i] == 1) {
-                Up_Right_Down_Left[3] = 1;
-            } else if (Up_Right_Down_Left[3] == 2 && mapa[x][y - i] == 0) {
-                Up_Right_Down_Left[3] = 3;
-                freeSpaceCounter += grafo.getNidos()[grafo.buscarIdNidoPorNodo(grafo.getNodoByPos(x, y - 1))].size();
-            } else if (Up_Right_Down_Left[3] != 3 && mapa[x][y - i] == 2) {
-                Up_Right_Down_Left[3] = 2;
+                case 3:
+                    xx = x;
+                    yy = y-i;
+                    break;
+                
+                default:
+                    break;
+            }
+            if (Up_Right_Down_Left[j] != 1 && (xx >= 0 && xx < filas && yy >= 0 && yy < columnas)) {
+                if (mapa[xx][yy] == 1) {
+                    Up_Right_Down_Left[j] = 1;
+                } else if (Up_Right_Down_Left[j] == 2 && mapa[xx][yy] == 0) {
+                    Up_Right_Down_Left[j] = 3;
+                    auto nAUX = grafo.getNodoByPos(xx, yy);
+                    auto nAUX2 = grafo.buscarIdNidoPorNodo(nAUX);
+                    auto nAUX3 = grafo.getNidos()[nAUX2];
+                    freeSpaceCounter += nAUX3.size();
+                } else if (Up_Right_Down_Left[j] != 3 && mapa[xx][yy] == 2) {
+                    Up_Right_Down_Left[j] = 2;
+                }
             }
         }
+        
+        // // ARRIBA
+
+        // if (Up_Right_Down_Left[0] != 1 && x - i >= 0) {
+        //     if (mapa[x - i][y] == 1) {
+        //         Up_Right_Down_Left[0] = 1;
+        //     } else if (Up_Right_Down_Left[0] == 2 && mapa[x - i][y] == 0) {
+        //         Up_Right_Down_Left[0] = 3;
+        //         auto nAUX = grafo.getNodoByPos(x - i, y);
+        //         auto nAUX2 = grafo.buscarIdNidoPorNodo(nAUX);
+        //         auto nAUX3 = grafo.getNidos()[nAUX2];
+        //         freeSpaceCounter += nAUX3.size();
+        //     } else if (Up_Right_Down_Left[0] != 3 && mapa[x - i][y] == 2) {
+        //         Up_Right_Down_Left[0] = 2;
+        //     }
+        // }
+
+        // // DERECHA
+        // if (Up_Right_Down_Left[1] != 1 && y + i < columnas) {
+        //     if (mapa[x][y + i] == 1) {
+        //         Up_Right_Down_Left[1] = 1;
+        //     } else if (Up_Right_Down_Left[1] == 2 && mapa[x][y + i] == 0) {
+        //         Up_Right_Down_Left[1] = 3;
+        //         auto nAUX = grafo.getNodoByPos(x, y + i);                
+        //         auto nAUX2 = grafo.buscarIdNidoPorNodo(nAUX);
+        //         auto nAUX3 = grafo.getNidos()[nAUX2];
+        //         freeSpaceCounter += nAUX3.size();
+        //     } else if (Up_Right_Down_Left[1] != 3 && mapa[x][y + i] == 2) {
+        //         Up_Right_Down_Left[1] = 2;
+        //     }
+        // }
+
+        // // ABAJO
+        // if (Up_Right_Down_Left[2] != 1 && x + i < filas) {
+        //     if (mapa[x + i][y] == 1) {
+        //         Up_Right_Down_Left[2] = 1;
+        //     } else if (Up_Right_Down_Left[2] == 2 && mapa[x + i][y] == 0) {
+        //         Up_Right_Down_Left[2] = 3;
+        //         auto nAUX = grafo.getNodoByPos(x +i, y);                
+        //         auto nAUX2 = grafo.buscarIdNidoPorNodo(nAUX);
+        //         auto nAUX3 = grafo.getNidos()[nAUX2];
+        //         freeSpaceCounter += nAUX3.size();
+        //     } else if (Up_Right_Down_Left[2] != 3 && mapa[x + i][y] == 2) {
+        //         Up_Right_Down_Left[2] = 2;
+        //     }
+        // }
+
+        // // IZQUIERDA
+        // if (Up_Right_Down_Left[3] != 1 && y - i >= 0) {
+        //     if (mapa[x][y - i] == 1) {
+        //         Up_Right_Down_Left[3] = 1;
+        //     } else if (Up_Right_Down_Left[3] == 2 && mapa[x][y - i] == 0) {
+        //         Up_Right_Down_Left[3] = 3;
+        //         auto nAUX = grafo.getNodoByPos(x, y-i);                
+        //         auto nAUX2 = grafo.buscarIdNidoPorNodo(nAUX);
+        //         auto nAUX3 = grafo.getNidos()[nAUX2];
+        //         freeSpaceCounter += nAUX3.size();
+        //     } else if (Up_Right_Down_Left[3] != 3 && mapa[x][y - i] == 2) {
+        //         Up_Right_Down_Left[3] = 2;
+        //     }
+        // }
     }
 
     float destruccionCruz = 0.0f;

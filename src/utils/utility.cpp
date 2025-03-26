@@ -258,7 +258,7 @@ void ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& em, En
 void CrearCamino::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
     auto &iaComponent = em.ia.get(e.ia_key);
     auto &fisicaComponent = em.fisicas.get(e.fisica_key);
-    iaComponent.camino = iaSystem.valorarCasillas(fisicaComponent.tileX, fisicaComponent.tileZ, mapa, em, 3);
+    iaComponent.camino = iaSystem.valorarCasillas(fisicaComponent.tileZ, fisicaComponent.tileX, mapa, em, 3);
     std::cout<<"CreoCamino\n";
 }
 
