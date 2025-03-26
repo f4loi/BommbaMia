@@ -84,3 +84,16 @@
     AlmondTextura* AlmondMaterial::getTextura(){
         return textura;
     }
+
+    glm::vec3 AlmondMaterial::getAmbient(){
+        return ambient;
+    }
+    glm::vec3 AlmondMaterial::getDiffuse(){
+        return diffuse;
+    }
+    glm::vec3 AlmondMaterial::getSpecular(){
+        return specular;
+    }
+    float AlmondMaterial::getShininess(){
+        return shininess;
+    }

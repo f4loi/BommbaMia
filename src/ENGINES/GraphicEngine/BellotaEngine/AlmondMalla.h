@@ -119,9 +119,14 @@ struct SubMalla {
             glUniform3fv(viewPosLoc, 1, glm::value_ptr(campos));
 
              // --- NUEVO: Pasar los uniformes de la luz ---    ESTO HAY QUE PASARSELO LUEGO DESDE LA LUZ COMO SEA(PENSARLO)
-            glm::vec3 lightPos(12.0f, 8.0f, 25.0f);  // Posición de la luz
+            glm::vec3 lightPos(12.0f, 20.0f, 25.0f);  // Posición de la luz
             glm::vec3 lightColor(1.0f, 1.0f, 1.0f); // Luz blanca
             glm::vec3 objectColor(1.0f, 0.0f, 0.0f); // Objeto rojo
+            glm::vec3 amb(0.0f, 0.0f, 0.0f); // ambiente
+            glm::vec3 dif(0.0f, 0.0f, 0.0f); // Objeto rojo
+            glm::vec3 spe(0.0f, 0.0f, 0.0f); // Objeto rojo
+            float shi = 0.0f;
+
             unsigned int textureIndex = 0;
             //cojo el color del material
             // Buscar la posición correcta en materialesIndex
@@ -132,6 +137,11 @@ struct SubMalla {
 
                 if (pos < materiales.size() && materiales[pos] != nullptr) {
                     objectColor = materiales[pos]->getColor(); // Obtener el color correcto
+                    //obtengo los variasbles para las luces del material
+                    amb = materiales[pos]->getAmbient();
+                    dif = materiales[pos]->getDiffuse();
+                    spe = materiales[pos]->getSpecular();
+                    shi = materiales[pos]->getShininess();
                     // std::cout << "MaterialIndex: " << materialIndex << " Color: "
                     //         << objectColor.r << ", " << objectColor.g << ", " << objectColor.b << std::endl;
                     //obtengo la textura
@@ -149,10 +159,18 @@ struct SubMalla {
             GLint lightPosLoc  = glGetUniformLocation(shaderProgram, "lightPos");
             GLint lightColorLoc = glGetUniformLocation(shaderProgram, "lightColor");
             GLint objectColorLoc = glGetUniformLocation(shaderProgram, "objectColor");
+            GLint ambLoc = glGetUniformLocation(shaderProgram, "amb");
+            GLint difLoc = glGetUniformLocation(shaderProgram, "dif");
+            GLint speLoc = glGetUniformLocation(shaderProgram, "spe");
+            GLint shiLoc = glGetUniformLocation(shaderProgram, "shi");
 
             glUniform3fv(lightPosLoc, 1, glm::value_ptr(lightPos));
             glUniform3fv(lightColorLoc, 1, glm::value_ptr(lightColor));
             glUniform3fv(objectColorLoc, 1, glm::value_ptr(objectColor));
+            glUniform3fv(ambLoc, 1, glm::value_ptr(amb));
+            glUniform3fv(difLoc, 1, glm::value_ptr(dif));
+            glUniform3fv(speLoc, 1, glm::value_ptr(spe));
+            glUniform1f(shiLoc, shi);  // Correcto para un float
             //--------------------------------------------------------------------------------------------
 
             // Aplicar la textura correcta según el materialIndex de la submalla

@@ -1851,7 +1851,7 @@ BellotaEngine& ElMotorRaylib::getMotorDeJuego(){
 
 void ElMotorRaylib::pintarDecoraciones(){
     const std::string& nombre = "assets/modelos/poker.obj";
-    MotorDeJuegoPropio.CargarDecoraciones(-12.0f, 0.0f, 0.0f, nombre, 60.0f);
+    MotorDeJuegoPropio.CargarDecoraciones(-10.0f, 0.0f, 0.0f, nombre, 60.0f);
 }
 
 

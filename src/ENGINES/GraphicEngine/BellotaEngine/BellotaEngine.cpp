@@ -647,6 +647,7 @@ void BellotaEngine::CargarDecoraciones(float x, float y, float z, const std::str
     AlmondNode* nodoDecoracion = nodosJuego.back().get();
     nodosJuego[5]->addHijo(nodoDecoracion);  // nEscena -> personajes
     nodoDecoracion->trasladar(glm::vec3(x, y, z));
+    //nodoDecoracion->escalar(glm::vec3(2.0f, 2.0f, 2.0f));
     if(rota != 0.0f){
     nodoDecoracion->setRotacion(glm::vec3(0.0f, rota, 0.0f));
     }

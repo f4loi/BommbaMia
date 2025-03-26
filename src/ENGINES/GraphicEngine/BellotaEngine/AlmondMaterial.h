@@ -30,6 +30,10 @@ public:
     void guardarSuTextura(AlmondTextura* te);
     glm::vec3 getColor();
     AlmondTextura* getTextura();
+    glm::vec3 getAmbient();
+    glm::vec3 getDiffuse();
+    glm::vec3 getSpecular();
+    float getShininess();
 
     //variables
     //Coeficientes luz
