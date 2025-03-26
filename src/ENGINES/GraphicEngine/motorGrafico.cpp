@@ -244,7 +244,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
         {
             // DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
             // DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_RED);
-            const std::string& nombre = "assets/modelos/personajes.obj";
+            const std::string& nombre = "assets/modelos/npc.obj";
             MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
         }
     }
@@ -360,6 +360,7 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
     // Renderizar el contenido del juego con Raylib
     ActivaPintadoDebbuger();
     dibujaMapa(mapMatrix.getMap());
+    pintarDecoraciones();   //para pintar las decoraciones del mapa
     auto player = em.getEntityOfType(EntityType::PLAYER);
     auto &fisicaPLAYER = em.fisicas.get(player.fisica_key);
 
@@ -1761,6 +1762,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
 
                    // EmpezarModo3D();
                     //DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, size, size / 2, size, MY_VIOLET);
+                    DibujarCubo({fisica.x, fisica.y, fisica.z}, size, size, size, MY_VIOLET);
                     // render.size = 1.5f;
                     render.color = MY_TRANSPARENTE;
                     if (fisica.vx > 0)
@@ -1833,6 +1835,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
 
                     //EmpezarModo3D();
                     //DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, size, size / 2, size, MY_VIOLET);
+                    DibujarCubo({fisica.x, fisica.y, fisica.z}, size, size, size, MY_VIOLET);
                     // render.size = 1.5f;
                     render.color = MY_TRANSPARENTE;
 
@@ -1917,4 +1920,9 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
 
 BellotaEngine& ElMotorRaylib::getMotorDeJuego(){
     return MotorDeJuegoPropio;
+}
+
+void ElMotorRaylib::pintarDecoraciones(){
+    const std::string& nombre = "assets/modelos/poker.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(-12.0f, 0.0f, 0.0f, nombre, 60.0f);
 }
