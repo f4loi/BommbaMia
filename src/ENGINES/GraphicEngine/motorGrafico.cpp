@@ -1760,6 +1760,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
 
                    // EmpezarModo3D();
                     //DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, size, size / 2, size, MY_VIOLET);
+                    DibujarCubo({fisica.x, fisica.y, fisica.z}, size, size, size, MY_VIOLET);
                     // render.size = 1.5f;
                     render.color = MY_TRANSPARENTE;
                     if (fisica.vx > 0)
@@ -1832,6 +1833,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
 
                     //EmpezarModo3D();
                     //DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, size, size / 2, size, MY_VIOLET);
+                    DibujarCubo({fisica.x, fisica.y, fisica.z}, size, size, size, MY_VIOLET);
                     // render.size = 1.5f;
                     render.color = MY_TRANSPARENTE;
 
