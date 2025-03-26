@@ -359,6 +359,7 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
     // Renderizar el contenido del juego con Raylib
     ActivaPintadoDebbuger();
     dibujaMapa(mapMatrix.getMap());
+    pintarDecoraciones();   //para pintar las decoraciones del mapa
     auto player = em.getEntityOfType(EntityType::PLAYER);
     auto &fisicaPLAYER = em.fisicas.get(player.fisica_key);
 
@@ -1918,4 +1919,9 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
 
 BellotaEngine& ElMotorRaylib::getMotorDeJuego(){
     return MotorDeJuegoPropio;
+}
+
+void ElMotorRaylib::pintarDecoraciones(){
+    const std::string& nombre = "assets/modelos/poker.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(-12.0f, 0.0f, 0.0f, nombre, 60.0f);
 }

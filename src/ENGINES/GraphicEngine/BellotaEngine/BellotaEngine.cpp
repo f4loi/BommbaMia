@@ -349,7 +349,7 @@ void BellotaEngine::RecorrerArbolDeJuego() {
     // Aquí podrías realizar otras operaciones o transformaciones necesarias
 
     // Ahora eliminamos los nodos hijos de nodosJuego[0] (que son nodos 3 y 4)
-    if (nodosJuego.size() <= 4) return; // Asegurar que nodos 3 y 4 existen
+    if (nodosJuego.size() <= 5) return; // Asegurar que nodos 3 y 4 existen
 
     // Limpiar hijos de nodosJuego[3]
     for (AlmondNode* hijo : nodosJuego[3]->hijos) {
@@ -372,6 +372,17 @@ void BellotaEngine::RecorrerArbolDeJuego() {
         }
     }
     nodosJuego[4]->hijos.clear(); // Limpia la referencia de los hijos
+
+    // Limpiar hijos de nodosJuego[5]
+    for (AlmondNode* hijo : nodosJuego[5]->hijos) {
+        auto it = std::find_if(nodosJuego.begin(), nodosJuego.end(),
+            [hijo](const std::unique_ptr<AlmondNode>& nodo) { return nodo.get() == hijo; });
+
+        if (it != nodosJuego.end()) {
+            it->reset();  // Libera la memoria del nodo
+        }
+    }
+    nodosJuego[5]->hijos.clear(); // Limpia la referencia de los hijos
 
     // Eliminar nodos NULL de `nodosJuego`
     nodosJuego.erase(
@@ -617,4 +628,36 @@ void BellotaEngine::DibujarCubos(float x, float y, float z, double width, double
     glDrawArrays(GL_TRIANGLES, 0, 36);
     glBindVertexArray(0);
     // Pintado del cubo----------------
+}
+
+void BellotaEngine::CargarDecoraciones(float x, float y, float z, const std::string &nombre, float rota){
+    //creo el nodo que contendra el modelo
+    nodosJuego.push_back(std::make_unique<AlmondNode>());
+    //lo añado al padre que es personajes
+    //lo obtengo porque es el ultimo que he metido
+    AlmondNode* nodoDecoracion = nodosJuego.back().get();
+    nodosJuego[5]->addHijo(nodoDecoracion);  // nEscena -> personajes
+    nodoDecoracion->trasladar(glm::vec3(x, y, z));
+    if(rota != 0.0f){
+    nodoDecoracion->setRotacion(glm::vec3(0.0f, rota, 0.0f));
+    }
+
+    nodoDecoracion->setEntidad(std::make_unique<AlmondEntidadModelo>());
+
+    auto entidad = nodoDecoracion->getEntidad();
+    if (entidad) {
+        // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
+        //         << ", Dirección de la entidad: " << entidad << std::endl;
+    } else {
+        std::cerr << "Entidad es nula." << std::endl;
+    }
+
+    if (auto* entidadModelo = dynamic_cast<AlmondEntidadModelo*>(entidad)) {
+        //std::cout << "Entidad modelo correctamente asignada." << std::endl;
+        entidadModelo->guardarGestor(&gestor);
+        entidadModelo->cargarModelo(nombre, &gestor);
+    } else {
+        std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadModelo." << std::endl;
+    }
+
 }

@@ -289,6 +289,7 @@ public:
     void pintarCuadrados(MapSystem &mapMatrix);
 
     BellotaEngine& getMotorDeJuego();
+    void pintarDecoraciones();
 
 private:
 
