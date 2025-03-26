@@ -149,9 +149,20 @@ std::vector<Conexion*> buscarCaminoObjetivo(std::vector<std::vector<int>> mapa, 
     return elVeldaeroCamino;
 }
 
-
-
 /*
+    ==============================================================
+                            TODOS LOS INVOKE
+    ==============================================================
+*/
+
+bool Wait::invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem){
+    bool meQuedaTiempo = true;
+    if(meQuedaTiempo){
+        run(mapa, em, e, iaSystem, BombSystem, mapsystem);
+    }
+}
+ 
+/* 
     ==============================================================
                             TODOS LOS RUN
     ==============================================================
@@ -167,7 +178,7 @@ std::vector<Conexion*> buscarCaminoObjetivo(std::vector<std::vector<int>> mapa, 
     INPUTS -> NO
     OUTPUT -> NO
 */
-void Wait::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
+bool Wait::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
     std::cout<<"Ejecuto nodo Wait\n";
     auto &iaComponent = em.ia.get(e.ia_key);
     iaComponent.nodoActual = iaComponent.Wait;
@@ -179,12 +190,27 @@ void Wait::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e,
     INPUTS -> 
     OUTPUT -> NO -> Guarda el camino en caminoNPC
 */
-void Huir::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
+bool Huir::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
     std::cout<<"Ejecuto nodo Huir\n";
     auto &iaComponent = em.ia.get(e.ia_key);
     iaComponent.nodoActual = iaComponent.Huir;
-    for (const auto& action : childs) {
-        action->run(mapa, em, e, iaSystem, bombsystem, mapsystem);
+
+    static int i = 0;
+
+    while (i<childs.size()) {
+
+        const auto& action = childs[i];
+        action->invoke();
+
+        if(action->getStatus() == TaskStatus::RUNNING){
+            action->run(mapa, em, e, iaSystem, bombsystem, mapsystem);
+        }
+        if(action->getStatus() == TaskStatus::SUCCESS){
+            i++;
+        }
+        if(action->getStatus() == TaskStatus::FAILURE){
+            return false;
+        }
     }
 }
 
@@ -193,7 +219,7 @@ void Huir::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e,
     INPUTS -> Casilla en la que esta el npc
     OUTPUT -> NO -> Guarda el camino en caminoNPC
 */
-void Camino::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
+bool Camino::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
     std::cout<<"Ejecuto nodo Camino\n";
      auto &iaComponent = em.ia.get(e.ia_key);
      iaComponent.nodoActual = iaComponent.Camino;
@@ -202,7 +228,7 @@ void Camino::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& 
     }
 }
 
-void Atacar::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
+bool Atacar::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
     std::cout<<"Ejecuto nodo Atacar\n";
     auto &iaComponent = em.ia.get(e.ia_key);
     iaComponent.nodoActual = iaComponent.Atacar;
@@ -211,7 +237,7 @@ void Atacar::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& 
     }
 }
 
-void RecogerPowerup::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
+bool RecogerPowerup::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
     std::cout<<"Ejecuto nodo RPW\n";
     auto &iaComponent = em.ia.get(e.ia_key);
     iaComponent.nodoActual = iaComponent.RecogerPowerup;
@@ -225,7 +251,7 @@ void RecogerPowerup::run(std::vector<std::vector<int>> mapa, EntityManager& em, 
     INPUTS -> NO
     OUTPUT -> NO -> El resultado es el movimiento mediante las fisics
 */
-void MoverNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
+bool MoverNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
     std::cout<<"MOVIENDOME\n";
     
     iaSystem.actualizarCamino(em, e);
@@ -239,7 +265,7 @@ void MoverNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity
     INPUTS -> NO
     OUTPUT -> NO
 */
-void ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
+bool ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
 
     auto &iaComponent = em.ia.get(e.ia_key);
     std::cout<<"BOMBA\n";
@@ -255,7 +281,7 @@ void ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& em, En
     Camino camino romper
     Camino PW
 */
-void CrearCamino::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
+bool CrearCamino::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
     auto &iaComponent = em.ia.get(e.ia_key);
     auto &fisicaComponent = em.fisicas.get(e.fisica_key);
     //iaComponent.camino = iaSystem.valorarCasillas(fisicaComponent.tileX, fisicaComponent.tileZ, mapa, em, 3);
