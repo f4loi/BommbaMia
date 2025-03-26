@@ -88,8 +88,9 @@ void Juego::iniciarEntidades()
     soundComponent soundJugador{};
     bombaComponent bombaJugador{};
     iaComponent playertieneBT{false};
+    buttonComponent buttonJugador{};
 
-    em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador, playertieneBT);
+    em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador, playertieneBT, buttonJugador);
 
     Entity &npc = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaNpc{26.0f, 0, 22.0f};
@@ -100,7 +101,7 @@ void Juego::iniciarEntidades()
     bombaComponent bombaNpc{};
     iaComponent npctieneBT{true};
 
-    em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT);
+    em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT, buttonJugador);
 
     Entity &npc2 = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaNpc2{2.0f, 0, 22.0f};
@@ -111,7 +112,7 @@ void Juego::iniciarEntidades()
     bombaComponent bombaNpc2{};
     iaComponent npctieneBT2{true};
 
-    em.createEntityComponents(npc2, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2);
+    em.createEntityComponents(npc2, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2,buttonJugador);
 
     Entity &npc3 = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
@@ -122,7 +123,7 @@ void Juego::iniciarEntidades()
     bombaComponent bombaNpc3{};
     iaComponent npctieneBT3{true};
 
-    em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3);
+    em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3,buttonJugador);
 
 }
 

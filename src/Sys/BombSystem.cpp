@@ -45,8 +45,9 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em, MapSystem 
 
         bombaComponent bombaCMP{false, explosionDuration, bombComp.expRange, fisica.maxBombs, bombComp.bombsPlaced, jugador.id, lifetime, false};
         iaComponent bombatieneBT{false};
+        buttonComponent bombaButton{};
 
-        em.createEntityComponents(bomba, fisicaBomba, renderBomba, powerBloque, soundMusica, bombaCMP, bombatieneBT);
+        em.createEntityComponents(bomba, fisicaBomba, renderBomba, powerBloque, soundMusica, bombaCMP, bombatieneBT, bombaButton);
 
         bombComp.bombsPlaced++;
         // Actualizar el mapa con las coordenadas de la celda donde se coloca la bomba

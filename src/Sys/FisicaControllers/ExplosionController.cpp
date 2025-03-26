@@ -71,7 +71,8 @@ void ExplosionController::procesarPowerUp(int tileValue, int tileX, int tileZ, c
         soundComponent soundPowerUp{};
         bombaComponent bombaPowerUp{};
         iaComponent pwuptieneBT{false};
-        em.createEntityComponents(powerUp, fisicaPowerUp, renderPowerUp, powerUpComp, soundPowerUp, bombaPowerUp, pwuptieneBT);
+        buttonComponent buttonPowerUp{};
+        em.createEntityComponents(powerUp, fisicaPowerUp, renderPowerUp, powerUpComp, soundPowerUp, bombaPowerUp, pwuptieneBT, buttonPowerUp);
 
         // Actualizar la matriz del mapa con el tipo de power-up
         mapSystem.setTile(tileX, tileZ, powerUpType);

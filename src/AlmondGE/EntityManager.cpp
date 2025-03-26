@@ -46,7 +46,7 @@ Entity &EntityManager::createEntity(EntityType type)
  * @param bomba Componente de bomba.
  * @param bt Componente de IA.
  */
-void EntityManager::createEntityComponents(Entity &entity, const fisicaComponent &fisica, const renderComponent &render, const powerUpComponent &powerUp, const soundComponent &sound, const bombaComponent &bomba, const iaComponent &bt)
+void EntityManager::createEntityComponents(Entity &entity, const fisicaComponent &fisica, const renderComponent &render, const powerUpComponent &powerUp, const soundComponent &sound, const bombaComponent &bomba, const iaComponent &bt, const buttonComponent &button)
 {
     entity.fisica_key = fisicas.push_back(fisica);
     entity.render_key = renders.push_back(render);
@@ -54,6 +54,7 @@ void EntityManager::createEntityComponents(Entity &entity, const fisicaComponent
     entity.sound_key = sounds.push_back(sound);
     entity.bomb_key = bombs.push_back(bomba);
     entity.ia_key = ia.push_back(bt);
+    entity.button_key = buttons.push_back(button);
 }
 
 /**
@@ -113,6 +114,10 @@ void EntityManager::eraseEntity(int entityId)
         if (ia.is_valid(it->ia_key))
         {
             ia.erase(it->ia_key);
+        }
+        if (buttons.is_valid(it->button_key))
+        {
+            buttons.erase(it->button_key);
         }
 
         // Elimina la entidad del vector

@@ -1,6 +1,5 @@
 #pragma once 
 
-#include "raylib.h"
 #include "../utils/miColor.h"
 
 /**
@@ -13,4 +12,11 @@ struct renderComponent
 {
     float size{2.0f};         ///< Tamaño del cubo o esfera que representa la entidad.
     MiColor color{255, 255, 255, 255}; ///< Color del objeto, definido en formato RGBA.
+
+
+    //BOTONES
+    int x{}, y{}, ancho{}, largo{};
+    std::string pathSprite;
+    bool isHovered{false};
+
 };

@@ -31,6 +31,7 @@ private:
     MapSystem mapSystem;
     EventSystem eventSystem;
     Scheduler scheduler;
+
     //Enemy enemy;
 
     bool jugando;

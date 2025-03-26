@@ -1,10 +1,9 @@
 #include "intro.h"
 
-#include "../../ENGINES/GraphicEngine/GUISprite.h"
 #include "../../ENGINES/AlmondSE/FmodSoundEngine.h"
 
 Intro::Intro()
-    : alpha(0.0f), fadingIn(true), logoVisible(true), guiManager(), em()
+    : alpha(0.0f), fadingIn(true), logoVisible(true)
 {
     // Se crea la implementación concreta del motor de sonido (FmodSoundEngine) usando el EntityManager de esta escena.
     // soundSystem = std::make_unique<SoundSystem>(
@@ -45,8 +44,9 @@ void Intro::iniciarIntro()
     powerUpComponent powerBloqueMusica{};
     bombaComponent bombaMusica{};
     iaComponent musicatieneBT{false};
+    buttonComponent buttonMusica{};
 
-    em.createEntityComponents(musicaPartida, fisicaMusica, renderMusica, powerBloqueMusica, soundMusica, bombaMusica, musicatieneBT);
+    em.createEntityComponents(musicaPartida, fisicaMusica, renderMusica, powerBloqueMusica, soundMusica, bombaMusica, musicatieneBT, buttonMusica);
 }
 
 void Intro::bucleIntroUpdate()
@@ -81,18 +81,6 @@ void Intro::bucleIntroUpdate()
                 float logoRotation = 0.0f;            // Sin rotación
                 MiColor logoTint(255, 255, 255, 255); // Blanco (sin cambios de color)
 
-                guiManager.AgregarSprite(
-                    "assets/sprites/logoMenu.png",   // ID único
-                    "assets/sprites/logoMenu.png",   // Nombre de la textura cargada
-                    logoX,        // Posición X
-                    logoY,        // Posición Y
-                    logoWidth,    // Ancho
-                    logoHeight,   // Alto
-                    motorRaylib,  // Motor gráfico
-                    logoScale,    // Escala
-                    logoRotation, // Rotación
-                    logoTint      // Color
-                );
             }
         }
     }
@@ -127,8 +115,7 @@ void Intro::bucleIntroRender()
         MiColor colorFondo(217, 181, 137, 255);
         //ClearBackground({colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a}); // Fondo personalizado
         motorRaylib.getMotorDeJuego().limpiarPantalla(colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a);
-        // Dibujar el sprite del juego a través del GUIManager
-        guiManager.Draw();
+    
 
         // Mostrar un mensaje para continuar
         //MiColor mensajeColor(0, 0, 0, 255); // Blanco

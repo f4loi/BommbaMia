@@ -46,9 +46,9 @@ public:
      * @param powerUp Componente de power-up.
      * @param sound Componente de sonido.
      * @param bomba Componente de bomba.
-     * @param [in] ia Componente de IA.
+     * @param ia Componente de IA.
      */
-    void createEntityComponents(Entity &entity, const fisicaComponent &fisica, const renderComponent &render, const powerUpComponent &powerUp, const soundComponent &sound, const bombaComponent &bomba, const iaComponent &);
+    void createEntityComponents(Entity &entity, const fisicaComponent &fisica, const renderComponent &render, const powerUpComponent &powerUp, const soundComponent &sound, const bombaComponent &bomba, const iaComponent &, const buttonComponent &button);
 
     /**
      * @brief Dibuja todas las entidades.
@@ -141,6 +141,7 @@ public:
     Slotmap<soundComponent, 100> sounds;     ///< Gestor de componentes de sonido.
     Slotmap<bombaComponent, 100> bombs;      ///< Gestor de componentes de bombas.
     Slotmap<iaComponent, 100> ia;            ///< Gestor de componentes de IA.
+    Slotmap<buttonComponent, 100> buttons;   ///< Gestor de componentes de botones.
 
 private:
     /**

@@ -8,6 +8,7 @@
 #include "SoundComponent.h"            // Incluye la definición de soundComponent
 #include "RenderComponent.h"           // Incluye la definición de renderComponent
 #include "IAcomponent.h"               // Incluye la definición de iaComponent
+#include "ButtonComponent.h"           // Incluye la definición de buttonComponent
 
 /**
  * @brief Enumeración de tipos de entidad.
@@ -22,7 +23,8 @@ enum class EntityType
     BOMBA,        ///< Bomba colocada por un jugador o NPC.
     POWERUP,      ///< Objeto recolectable que otorga beneficios.
     DESTRUIBLE,   ///< Objeto que puede ser destruido, como bloques o muros.
-    SOUND         ///< Entidad utilizada para gestionar sonidos.
+    SOUND,         ///< Entidad utilizada para gestionar sonidos.
+    BUTTON       ///< Entidad utilizada para gestionar botones.
 };
 
 /**
@@ -56,6 +58,7 @@ struct Entity
     typename Slotmap<soundComponent, 100>::key_type sound_key;       ///< Clave para el componente de sonido.
     typename Slotmap<bombaComponent, 100>::key_type bomb_key;        ///< Clave para el componente de bomba.
     typename Slotmap<iaComponent, 100>::key_type ia_key;             ///< Clave para el componente de IA.
+    typename Slotmap<buttonComponent, 100>::key_type button_key;     ///< Clave para el componente de botón.
 };
 
 #endif // ENTITY_H
