@@ -178,6 +178,13 @@ void BellotaEngine::dibujarRectanguloConColor(float x, float y, float width, flo
 }
 
 
+MiVector2 BellotaEngine::getWH(const std::string &nombre){
+    AlmondTextura* textu = gestor.getRecurso<AlmondTextura>(nombre);
+    int width = textu->getWidth();
+    int height = textu->getHeight();
+    return {width, height};
+}
+
 
 void BellotaEngine::PintarSpriteTextura(const std::string &nombre, float x, float y, float escala, float rotacion, float r, float g, float b, float a){
     // Guardar todo el estado de OpenGL

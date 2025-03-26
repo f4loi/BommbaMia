@@ -10,6 +10,7 @@
 #include "AlmondEntidadCamara.h"
 #include "AlmondEntidadModelo.h"
 #include "AlmondGestorRecursos.h"
+#include "../../../utils/miVector2.h"
 
 //LIBRERIAS DE OPENGL
 #include <GL/glew.h>
@@ -42,6 +43,7 @@ public:
     void ModificarCamara(glm::vec3 targetn, glm::vec3 upn, float fov, bool pers, glm::vec3 campos);
     void DibujarCubos(float x, float y, float z, double width, double height, double length, float r, float g, float b, float a);
     void CargarDecoraciones(float x, float y, float z, const std::string &nombre, float rota);
+    MiVector2 getWH(const std::string &nombre);
 
     //variables
     GLFWwindow* window; //puntero a la ventana que sera la que muestre el juego

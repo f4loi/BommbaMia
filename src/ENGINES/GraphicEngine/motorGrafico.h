@@ -290,7 +290,7 @@ public:
 
     BellotaEngine& getMotorDeJuego();
     void pintarDecoraciones();
-    void IsMouseOver(Entity& e);
+    bool IsMouseOver(float x, float y, float width, float height, const std::string &nombre);
 
 private:
 
