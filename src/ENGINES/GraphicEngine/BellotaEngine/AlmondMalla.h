@@ -116,7 +116,7 @@ struct SubMalla {
             glUniformMatrix4fv(modelLoc, 1, GL_FALSE, &transformacion[0][0]);
             glUniformMatrix4fv(viewLoc, 1, GL_FALSE, &view[0][0]);
             glUniformMatrix4fv(projLoc, 1, GL_FALSE, &projection[0][0]);
-            glUniform3fv(lightPosLoc, 1, glm::value_ptr(campos));
+            glUniform3fv(viewPosLoc, 1, glm::value_ptr(campos));
 
              // --- NUEVO: Pasar los uniformes de la luz ---    ESTO HAY QUE PASARSELO LUEGO DESDE LA LUZ COMO SEA(PENSARLO)
             glm::vec3 lightPos(12.0f, 8.0f, 25.0f);  // Posición de la luz
