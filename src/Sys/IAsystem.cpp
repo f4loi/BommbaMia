@@ -711,12 +711,15 @@ float IASystem::pwObtenidos(EntityManager& em, Entity& entidad) const
 }
 
 //METODOs ENCONTRAR OBJETIVO
-std::vector<Conexion*> IASystem::valorarCasillas(int x, int y, std::vector<std::vector<int>>& mapa, EntityManager& em, int id) {
+std::vector<Conexion*> IASystem::valorarCasillas(int x, int y, std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& entidad, int id) {
+    auto &fisica = em.fisicas.get(entidad.fisica_key);
     std::vector<std::tuple<int,int,float>> puntuacionPorCasilla;
     for(int i=0;i<mapa.size();i++){
         for(int j=0;j<mapa[0].size();j++){
             if(casillaEsSalva(mapa, em, j,i)){
-                puntuacionPorCasilla.push_back({i, j, destruccionCruz(i,j,mapa)});
+                double distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
+                
+                puntuacionPorCasilla.push_back({i, j, destruccionCruz(i,j,mapa) + 5.0f / (1 + distancia)});
             }
         }
     }
@@ -778,87 +781,24 @@ float IASystem::destruccionCruz(int x, int y, std::vector<std::vector<int>>& map
                     break;
             }
             if (Up_Right_Down_Left[j] != 1 && (xx >= 0 && xx < filas && yy >= 0 && yy < columnas)) {
-                if(grafo.getNodoByPos(xx,yy) != nullptr){
-                    if (mapa[xx][yy] == 1) {
-                        Up_Right_Down_Left[j] = 1;
-                    } else if (Up_Right_Down_Left[j] == 2 && mapa[xx][yy] == 0) {
-                        Up_Right_Down_Left[j] = 3;
-                        auto nAUX = grafo.getNodoByPos(xx, yy);
-                        auto nAUX2 = grafo.buscarIdNidoPorNodo(nAUX);
-                        auto nAUX3 = grafo.getNido(nAUX2);
-                        freeSpaceCounter += nAUX3.size();
-                    } else if (Up_Right_Down_Left[j] != 3 && mapa[xx][yy] == 2) {
-                        Up_Right_Down_Left[j] = 2;
-                    }
+                if (mapa[xx][yy] == 1) {
+                    Up_Right_Down_Left[j] = 1;
+                } else if (Up_Right_Down_Left[j] == 2 && (mapa[xx][yy] == 0 || mapa[xx][yy] == 9 || (mapa[xx][yy] > 9 && mapa[xx][yy] < 18 ))) {
+                    Up_Right_Down_Left[j] = 3;
+                    auto nAUX = grafo.getNodoByPos(xx, yy);
+                    auto nAUX2 = grafo.buscarIdNidoPorNodo(nAUX);
+                    auto nAUX3 = grafo.getNido(nAUX2);
+                    freeSpaceCounter += nAUX3.size();
+                } else if (Up_Right_Down_Left[j] != 3 && (mapa[xx][yy] == 2 || (mapa[xx][yy] > 109 && mapa[xx][yy] < 118 ))) {
+                    Up_Right_Down_Left[j] = 2;
                 }
 
             }
         }
-        
-        // // ARRIBA
-
-        // if (Up_Right_Down_Left[0] != 1 && x - i >= 0) {
-        //     if (mapa[x - i][y] == 1) {
-        //         Up_Right_Down_Left[0] = 1;
-        //     } else if (Up_Right_Down_Left[0] == 2 && mapa[x - i][y] == 0) {
-        //         Up_Right_Down_Left[0] = 3;
-        //         auto nAUX = grafo.getNodoByPos(x - i, y);
-        //         auto nAUX2 = grafo.buscarIdNidoPorNodo(nAUX);
-        //         auto nAUX3 = grafo.getNidos()[nAUX2];
-        //         freeSpaceCounter += nAUX3.size();
-        //     } else if (Up_Right_Down_Left[0] != 3 && mapa[x - i][y] == 2) {
-        //         Up_Right_Down_Left[0] = 2;
-        //     }
-        // }
-
-        // // DERECHA
-        // if (Up_Right_Down_Left[1] != 1 && y + i < columnas) {
-        //     if (mapa[x][y + i] == 1) {
-        //         Up_Right_Down_Left[1] = 1;
-        //     } else if (Up_Right_Down_Left[1] == 2 && mapa[x][y + i] == 0) {
-        //         Up_Right_Down_Left[1] = 3;
-        //         auto nAUX = grafo.getNodoByPos(x, y + i);                
-        //         auto nAUX2 = grafo.buscarIdNidoPorNodo(nAUX);
-        //         auto nAUX3 = grafo.getNidos()[nAUX2];
-        //         freeSpaceCounter += nAUX3.size();
-        //     } else if (Up_Right_Down_Left[1] != 3 && mapa[x][y + i] == 2) {
-        //         Up_Right_Down_Left[1] = 2;
-        //     }
-        // }
-
-        // // ABAJO
-        // if (Up_Right_Down_Left[2] != 1 && x + i < filas) {
-        //     if (mapa[x + i][y] == 1) {
-        //         Up_Right_Down_Left[2] = 1;
-        //     } else if (Up_Right_Down_Left[2] == 2 && mapa[x + i][y] == 0) {
-        //         Up_Right_Down_Left[2] = 3;
-        //         auto nAUX = grafo.getNodoByPos(x +i, y);                
-        //         auto nAUX2 = grafo.buscarIdNidoPorNodo(nAUX);
-        //         auto nAUX3 = grafo.getNidos()[nAUX2];
-        //         freeSpaceCounter += nAUX3.size();
-        //     } else if (Up_Right_Down_Left[2] != 3 && mapa[x + i][y] == 2) {
-        //         Up_Right_Down_Left[2] = 2;
-        //     }
-        // }
-
-        // // IZQUIERDA
-        // if (Up_Right_Down_Left[3] != 1 && y - i >= 0) {
-        //     if (mapa[x][y - i] == 1) {
-        //         Up_Right_Down_Left[3] = 1;
-        //     } else if (Up_Right_Down_Left[3] == 2 && mapa[x][y - i] == 0) {
-        //         Up_Right_Down_Left[3] = 3;
-        //         auto nAUX = grafo.getNodoByPos(x, y-i);                
-        //         auto nAUX2 = grafo.buscarIdNidoPorNodo(nAUX);
-        //         auto nAUX3 = grafo.getNidos()[nAUX2];
-        //         freeSpaceCounter += nAUX3.size();
-        //     } else if (Up_Right_Down_Left[3] != 3 && mapa[x][y - i] == 2) {
-        //         Up_Right_Down_Left[3] = 2;
-        //     }
-        // }
     }
 
     float destruccionCruz = 0.0f;
-    int maxSpaceForNido = 50;
+    int maxSpaceForNido = 30;
     //Comprobar que no exceda el limite puesto
     if(freeSpaceCounter > maxSpaceForNido) {
         freeSpaceCounter = maxSpaceForNido;
@@ -866,11 +806,12 @@ float IASystem::destruccionCruz(int x, int y, std::vector<std::vector<int>>& map
 
     //Sumamos por cada direccion 
     for(int i=0;i<Up_Right_Down_Left.size(); i++) {
-        if(Up_Right_Down_Left[i] == 2){
+        if(Up_Right_Down_Left[i] == 2 || Up_Right_Down_Left[i] == 3){
             destruccionCruz += 0.25f;
         }
     }
-    return (destruccionCruz * 0.5) + ((freeSpaceCounter / maxSpaceForNido) * 0.5);
+    // float hola = static_cast<float>(freeSpaceCounter) / static_cast<float>(maxSpaceForNido) * 0.8f;
+    return (destruccionCruz * 0.3) + ((static_cast<float>(freeSpaceCounter) / static_cast<float>(maxSpaceForNido)) * 0.7);
 }
 
 
