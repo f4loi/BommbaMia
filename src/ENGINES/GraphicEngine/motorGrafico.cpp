@@ -371,7 +371,8 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
         this->dibujaEntidad(em, e, physics); 
         if(fisica.estuneo == true){
             auto &render = em.renders.get(e.render_key);
-            fisica.tiempoCarga += MotorDeJuegoPropio.getTiempoAcumulado();  // Acumular tiempo
+            // fisica.tiempoCarga += MotorDeJuegoPropio.getTiempoAcumulado();  // Acumular tiempo
+            fisica.tiempoCarga += 0.016f;
              // Calcular opacidad basada en el tiempo (0.0 -> 127, 1.0 -> 255)
             float progreso = std::clamp(fisica.tiempoCarga / 1.0f, 0.0f, 1.0f);
             render.color.a = 127 + (progreso * (255 - 127));  // Aumentar opacidad progresivamente
