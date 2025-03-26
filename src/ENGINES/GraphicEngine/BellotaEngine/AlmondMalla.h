@@ -100,13 +100,14 @@ struct SubMalla {
 
     }
 
-    void draw(const glm::mat4& transformacion, const std::vector<AlmondTextura*>& texturas, const glm::mat4& view, const glm::mat4& projection, const std::vector<AlmondMaterial*>& materiales, const std::vector<int>& materialesIndex) const{
+    void draw(const glm::mat4& transformacion, const glm::mat4& view, const glm::mat4& projection, const std::vector<AlmondMaterial*>& materiales, const std::vector<int>& materialesIndex, const glm::vec3& campos) const{
         //std::cout << "Material Index: " << materialIndex << std::endl; // Esto funciona
             glUseProgram(shaderProgram);//aqui ira la funcion de usar del shader
              
             GLint modelLoc = glGetUniformLocation(shaderProgram, "model");
             GLint viewLoc  = glGetUniformLocation(shaderProgram, "view");
             GLint projLoc  = glGetUniformLocation(shaderProgram, "projection");
+            GLint viewPosLoc  = glGetUniformLocation(shaderProgram, "viewPos");
             GLint texLoc   = glGetUniformLocation(shaderProgram, "texture1");  // Ubicación de la textura en el shader
 
             // glUniformMatrix4fv(modelLoc, 1, GL_FALSE, &model[0][0]);
@@ -115,6 +116,7 @@ struct SubMalla {
             glUniformMatrix4fv(modelLoc, 1, GL_FALSE, &transformacion[0][0]);
             glUniformMatrix4fv(viewLoc, 1, GL_FALSE, &view[0][0]);
             glUniformMatrix4fv(projLoc, 1, GL_FALSE, &projection[0][0]);
+            glUniform3fv(lightPosLoc, 1, glm::value_ptr(campos));
 
              // --- NUEVO: Pasar los uniformes de la luz ---    ESTO HAY QUE PASARSELO LUEGO DESDE LA LUZ COMO SEA(PENSARLO)
             glm::vec3 lightPos(12.0f, 8.0f, 25.0f);  // Posición de la luz
@@ -194,7 +196,7 @@ public:
     //constructor predefinido
     AlmondMalla(const std::string& nombre);
     AlmondMalla(const std::string& nombre,AlmondGestorRecursos* gestor);
-    void dibujar(const glm::mat4&, const glm::mat4&, const glm::mat4&);
+    void dibujar(const glm::mat4&, const glm::mat4&, const glm::mat4&, const glm::vec3& );
     void cargarFichero (const std::string& nombre) override; 
     void cargarTexturaALaMalla(AlmondTextura* tex);
 

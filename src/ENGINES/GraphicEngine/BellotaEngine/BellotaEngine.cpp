@@ -311,6 +311,7 @@ void BellotaEngine::CargarMapa(float x, float y, float z, unsigned char r, unsig
 void BellotaEngine::RecorrerArbolDeJuego() {
     glm::mat4 view;
     glm::mat4 projection;
+    glm::vec3 camaraposition;
 
     // Necesito pasar la matriz vista y proyección, por lo que las cojo del vector de cámaras
     auto entidad = camaras[0]->getEntidad();
@@ -325,6 +326,7 @@ void BellotaEngine::RecorrerArbolDeJuego() {
         // Calculamos la matriz de vista usando lookAt y las variables de la cámara
         view = entidadCamara->getMatrizDeVista();
         projection = entidadCamara->getMatrizDeProjection();
+        camaraposition = entidadCamara->getPosicion();
     } else {
         std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadCamara." << std::endl;
     }
@@ -344,7 +346,7 @@ void BellotaEngine::RecorrerArbolDeJuego() {
     glLoadIdentity();  // Limpiar la matriz de modelo-vista
 
     // Le paso la matriz de vista y la de proyección para que las usen los nodos de los modelos
-    nodosJuego[0]->recorrer(glm::mat4(1.0f), view, projection);
+    nodosJuego[0]->recorrer(glm::mat4(1.0f), view, projection,camaraposition);
 
     // Aquí podrías realizar otras operaciones o transformaciones necesarias
 

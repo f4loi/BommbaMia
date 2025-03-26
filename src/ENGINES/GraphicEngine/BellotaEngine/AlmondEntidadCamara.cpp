@@ -8,7 +8,7 @@
     AlmondEntidadCamara::~AlmondEntidadCamara(){
 
     }
-    void AlmondEntidadCamara::dibujar(const glm::mat4& tranf, const glm::mat4& view, const glm::mat4& projection){
+    void AlmondEntidadCamara::dibujar(const glm::mat4& tranf, const glm::mat4& view, const glm::mat4& projection, const glm::vec3& campos){
         
     }
 

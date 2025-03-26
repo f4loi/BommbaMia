@@ -14,7 +14,7 @@ public:
     ~AlmondEntidadCamara();
 
     // Métodos virtuales de Escena sobrescritos
-    void dibujar(const glm::mat4&, const glm::mat4& , const glm::mat4&  ) override;
+    void dibujar(const glm::mat4&, const glm::mat4& , const glm::mat4& , const glm::vec3& ) override;
     
     //bool esPerspectiva;
     //float izquierda, derecha, inferior, superior, cercano, lejano; //cercano, lejano ....

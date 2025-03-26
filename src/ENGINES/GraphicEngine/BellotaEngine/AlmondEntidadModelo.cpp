@@ -8,10 +8,10 @@
     AlmondEntidadModelo::~AlmondEntidadModelo(){
         mallas.clear();
     }
-    void AlmondEntidadModelo::dibujar(const glm::mat4& transformacion, const glm::mat4& view, const glm::mat4& projection){
+    void AlmondEntidadModelo::dibujar(const glm::mat4& transformacion, const glm::mat4& view, const glm::mat4& projection, const glm::vec3& campos){
         //de momento no uso la matriz pasada
         for (auto& malla : mallas) {
-            malla->dibujar(transformacion, view, projection);
+            malla->dibujar(transformacion, view, projection,campos);
         } 
     }
 

@@ -12,7 +12,7 @@ public:
     
     virtual ~AlmondEntidad() = default;
     
-    virtual void dibujar(const glm::mat4&, const glm::mat4&, const glm::mat4& ) = 0;   // Se ejecuta al cargar la escena
+    virtual void dibujar(const glm::mat4&, const glm::mat4&, const glm::mat4&, const glm::vec3& ) = 0;   // Se ejecuta al cargar la escena
 
     //funciones
     

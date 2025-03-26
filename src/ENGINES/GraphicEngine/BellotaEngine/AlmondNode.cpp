@@ -136,7 +136,7 @@
     }
 
     //en la primera llamada a esta funcion se le pasara la matriz identidad glm::mat4(1.0f) ya que con esta no se acumulan transformaciones que no queremos al principio
-    void AlmondNode::recorrer(glm::mat4 matrizAcum, glm::mat4 view, glm::mat4 projection) {
+    void AlmondNode::recorrer(glm::mat4 matrizAcum, glm::mat4 view, glm::mat4 projection, const glm::vec3& campos) {
         //std::cout << "¡Hola, mundo! La compilación y ejecución fueron exitosas." << std::endl;
         //std::cout << "ID: " << id  << std::endl;
         // Imprimir el ID del padre, si existe
@@ -171,11 +171,11 @@
         if (auto* entidadModelo = dynamic_cast<AlmondEntidadModelo*>(entidad.get())) {
         // Si el cast es exitoso
              if(entidadModelo->getCargado()== true){
-                entidad->dibujar(matrixTranf,view,projection);  //dibujo la entidad
+                entidad->dibujar(matrixTranf,view,projection,campos);  //dibujo la entidad
             }
         }
         else if(auto* entidadLuz = dynamic_cast<AlmondEntidadLuz*>(entidad.get())){
-            entidad->dibujar(matrixTranf,view,projection);
+            entidad->dibujar(matrixTranf,view,projection,campos);
         }
         
     }
@@ -183,7 +183,7 @@
     // Recorrer recursivamente los hijos, pasandole la matriz con las transformaciones del padre
     for (AlmondNode* hijo : hijos) {
         if (hijo) {
-            hijo->recorrer(matrixTranf,view,projection);
+            hijo->recorrer(matrixTranf,view,projection,campos);
         }
     }
 }
