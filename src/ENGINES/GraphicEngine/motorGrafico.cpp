@@ -1854,21 +1854,20 @@ void ElMotorRaylib::pintarDecoraciones(){
     MotorDeJuegoPropio.CargarDecoraciones(-12.0f, 0.0f, 0.0f, nombre, 60.0f);
 }
 
-void ElMotorRaylib::IsMouseOver(Entity& e){
-    auto& botonCMP = em.buttons.get(e.button_key);
-    auto x = botonCMP.x;
-    auto y = botonCMP.y;
-    auto w = botonCMP.ancho;
-    auto h = botonCMP.largo;
 
+bool ElMotorRaylib::IsMouseOver(float x, float y, float w, float h, const std::string& nombre){
+    bool isHovered = false;
+
+    auto wh=MotorDeJuegoPropio.getWH(nombre);
     auto posMouse = ObtenerPosicionMouse();
 
-    if(posMouse.x >= x && posMouse.x <=x+w && posMouse.y >=y && posMouse.y <= y + h)
+    if(posMouse.x >= x && posMouse.x <=x+wh.x && posMouse.y >=y && posMouse.y <= y + wh.y)
     {
-        botonCMP.isHovered = true;
+        isHovered = true;
     }
     else{
-        botonCMP.isHovered = false;
+        isHovered = false;
     }
+    return isHovered;
     
 }

@@ -58,25 +58,47 @@ void Menu::iniciarMenu()
 void Menu::bucleMenuUpdate()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-    if(glfwGetKey(motorRaylib.getMotorDeJuego().getWindow(), GLFW_KEY_P) == GLFW_PRESS)
+
+    // Cambiar de estado al presionar la tecla 'P'
+    if (glfwGetKey(motorRaylib.getMotorDeJuego().getWindow(), GLFW_KEY_P) == GLFW_PRESS)
     {
         this->getESM()->SetAnterior(1);
         this->getESM()->cambiarEstado("Pintura");
     }
 
+    // Obtener todos los botones
     auto botones = em.getEntitiesByType(EntityType::BUTTON);
-
 
     for (auto &boton : botones)
     {
-        motorRaylib.IsMouseOver(boton);
         auto &botonCMP = em.buttons.get(boton.button_key);
+
+        // Verificar si el ratón está sobre el botón
+        botonCMP.isHovered = motorRaylib.IsMouseOver(botonCMP.x, botonCMP.y, botonCMP.ancho, botonCMP.largo, botonCMP.pathSprite);
+
+        static bool isButtonPressed = false;  // Solo se establece una vez por clic
+
         if (botonCMP.isHovered)
         {
-            std::cout << "JORGE EL SALVAJE\n";
+            // Si el botón es presionado y aún no se ha registrado como presionado
+            if (motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT) && !isButtonPressed)
+            {
+                isButtonPressed = true;  // Marcar que el botón ha sido presionado
+                std::cout << "Botón clicado\n";
+
+                // Ejecutar la acción del botón, por ejemplo, cambiar el estado
+                // Agregar lógica específica para cada botón, si es necesario.
+            }
+
+            // Si el botón no está siendo presionado, restablecer el estado
+            if (!motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT))
+            {
+                isButtonPressed = false;
+            }
         }
     }
-    // Actualizar sonido
+
+    // Actualizar sonido (si lo tienes)
     // soundEngine->update();
 }
 
