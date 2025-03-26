@@ -134,7 +134,7 @@ public:
         -------------------
         Renderiza el menú del juego.
     */
-    void menuRender(int);
+    void menuRender(EntityManager &em, const FisicaSystem &physics);
 
     /*
         Método: iniciarMotor

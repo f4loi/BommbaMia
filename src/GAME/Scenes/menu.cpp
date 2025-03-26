@@ -5,7 +5,7 @@
 
 // Constructor y destructor
 Menu::Menu()
-    : clickMenuEntity(nullptr)
+    : clickMenuEntity(nullptr), physics()
 {
     // Se crea la implementación concreta del motor de sonido (FmodSoundEngine) usando el EntityManager de esta escena.
     soundSystem = std::make_unique<SoundSystem>(
@@ -57,6 +57,12 @@ void Menu::iniciarMenu()
 // Se encarga de actualizar la lógica del menú (eventos de los botones, etc.)
 void Menu::bucleMenuUpdate()
 {
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
+    if(glfwGetKey(motorRaylib.getMotorDeJuego().getWindow(), GLFW_KEY_P) == GLFW_PRESS)
+    {
+        this->getESM()->SetAnterior(1);
+        this->getESM()->cambiarEstado("Pintura");
+    }
 
     // Manejar clics en los botones
     manejarClicBoton();
@@ -75,19 +81,15 @@ void Menu::bucleMenuRender()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     // Comenzar renderizado
     motorRaylib.empezarEscena();
+    
     // Fondo del menú
     MiColor colorFondo(242, 205, 136, 255); // #F2CD88
+    motorRaylib.getMotorDeJuego().limpiarPantalla(colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a);
 
-    em.forEach(EntityType::BUTTON, [this, &motorRaylib](const Entity &e)
-               {
-                   auto &render = em.renders.get(e.render_key);
-                   auto &button = em.buttons.get(e.button_key);
-
-                   motorRaylib.DibujarTextura(em.buttons.get(e.button_key).pathSprite, button.x, button.y, 1.0f, 0.0f, render.color);
-               });
+    motorRaylib.menuRender(em, physics);
 
     // motorRaylib.DibujarRectangulo(0, 0, 1280, 720, colorFondo);
-    motorRaylib.getMotorDeJuego().limpiarPantalla(colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a);
+    
 
     // Finalizar renderizado
     motorRaylib.acabarEscena();

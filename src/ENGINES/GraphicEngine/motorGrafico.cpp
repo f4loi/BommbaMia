@@ -260,7 +260,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
         // DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
         // DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_BLACK);
         
-        MotorDeJuegoPropio.CargarPersonajes(button.x, button.y, 0, button.pathSprite);
+        MotorDeJuegoPropio.PintarSpriteTextura(button.pathSprite, button.x, button.y, 1.0f, 0.0f, 255,255,255,255);
     }
 }
 /*
@@ -419,6 +419,7 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
 
     em.forEach(EntityType::POWERUP, [this, &em, &physics](const Entity &e)
                { this->dibujaEntidad(em, e, physics); });
+    
 
     if (pintura)
     {
@@ -532,93 +533,10 @@ void ElMotorRaylib::iniciarMotor()
     INPUTS  -> El numero de la opcion seleccionada en el menu
     OUPUTS  -> NO
     */
-void ElMotorRaylib::menuRender(int OpcionSeleccionada)
+void ElMotorRaylib::menuRender(EntityManager &em, const FisicaSystem &physics)
 {
-    // MiColor miColorLogo(217, 181, 137, 255);
-    // Color colorLogo = {miColorLogo.r, miColorLogo.g, miColorLogo.b, miColorLogo.a}; // Color personalizado con opacidad completa
-
-    // float fondoX = 0;
-    // float fondoY = 0; // Posicionar en el primer cuarto de la pantalla
-    //     // DibujarTextos("3", GetAnchuraPantalla() / 2, GetAlturaPantalla() / 2, 50, RED);
-    //     DrawTexturePro(
-    //         fondoJuegoTexture,
-    //         {0, 0, (float)fondoJuegoTexture.width, (float)fondoJuegoTexture.height},
-    //         {fondoX, fondoY, (float)fondoJuegoTexture.width, (float)fondoJuegoTexture.height},
-    //         {0, 0},
-    //         0.0f,
-    //         colorLogo);
-
-    // float logoX = (float)(GetScreenWidth() - logoJuegoTexture.width) / 2.0f + 20;
-    // float logoY = (float)(GetScreenHeight() / 4) - (logoJuegoTexture.height / 2.0f) + 30; // Posicionar en el primer cuarto de la pantalla
-    //     // DibujarTextos("3", GetAnchuraPantalla() / 2, GetAlturaPantalla() / 2, 50, RED);
-    //     DrawTexturePro(
-    //         logoJuegoTexture,
-    //         {0, 0, (float)logoJuegoTexture.width, (float)logoJuegoTexture.height},
-    //         {logoX, logoY, (float)logoJuegoTexture.width, (float)logoJuegoTexture.height},
-    //         {0, 0},
-    //         0.0f,
-    //         colorLogo);
-
-    // // Fondo del menú
-    // MiColor colorPersonalizado(217, 181, 137, 255);
-    // Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
-    // ClearBackground(customColor);                                                                                 // Fondo azul oscuro
-
-    // // Título del menú
-    // const char *titulo = "BOMMBAMIA!";
-    // int tituloSize = 40;
-    // int tituloX = (width_ / 2) - (MeasureText(titulo, tituloSize) / 2) + 20;
-    // int tituloY = logoY + logoJuegoTexture.height - 60;
-    // MiColor colorPersonalizado2(44, 21, 22, 255);
-    // DibujarTextos(titulo, tituloX, tituloY, tituloSize, colorPersonalizado2);
-
-    // // Opciones del menú
-    // const char *opcionJugar = "1. JUGAR";
-    // const char *opcionAjustes = "2. AJUSTES";
-    // const char *opcionSalir = "3. SALIR";
-
-    // int opcionSize = 50;
-    // int espacioOpciones = 70;
-
-    // // Coordenadas para las opciones
-    // int opcionJugarX = (width_ / 2) - (MeasureText(opcionJugar, opcionSize) / 2) - 35;
-    // int opcionAjustesX = opcionJugarX;
-    // int opcionSalirX = opcionJugarX;
-
-    // int opcionJugarY = tituloY + 60;
-    // int opcionAjustesY = opcionJugarY + espacioOpciones;
-    // int opcionSalirY = opcionAjustesY + espacioOpciones;
-
-    // // Dibujar las opciones
-    // MiColor colorPersonalizado3(166, 121, 81, 255);
-
-    // // Dibujar las opciones
-    // if (OpcionSeleccionada == 0)
-    // {
-    //     DibujarTextos("1. JUGAR", opcionJugarX, opcionJugarY, opcionSize + 10, colorPersonalizado2);
-    // }
-    // else
-    // {
-    //     DibujarTextos("1. JUGAR", opcionJugarX, opcionJugarY, opcionSize, colorPersonalizado3);
-    // }
-
-    // if (OpcionSeleccionada == 1)
-    // {
-    //     DibujarTextos("3. SALIR", opcionSalirX, opcionSalirY, opcionSize + 10, colorPersonalizado2);
-    // }
-    // else
-    // {
-    //     DibujarTextos("3. SALIR", opcionSalirX, opcionSalirY, opcionSize, colorPersonalizado3);
-    // }
-
-    // if (OpcionSeleccionada == 2)
-    // {
-    //     DibujarTextos("2. AJUSTES", opcionAjustesX, opcionAjustesY, opcionSize + 10, colorPersonalizado2);
-    // }
-    // else
-    // {
-    //     DibujarTextos("2. AJUSTES", opcionAjustesX, opcionAjustesY, opcionSize, colorPersonalizado3);
-    // }
+    em.forEach(EntityType::BUTTON, [this, &em, &physics](const Entity &e)
+               { this->dibujaEntidad(em, e, physics); });
 }
 
 /*

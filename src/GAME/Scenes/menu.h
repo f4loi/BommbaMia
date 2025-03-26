@@ -4,6 +4,7 @@
 #include "escena.h"
 #include "sceneManager.h"
 #include "../../ENGINES/GraphicEngine/motorGrafico.h"
+#include "../../Sys/FisicaSystem.h"
 #include "../../ENGINES/AlmondSE/AlmondSE.h"
 #include "../../Sys/SoundSystem.h"
 #include <memory>
@@ -38,6 +39,7 @@ private:
     Entity *clickMenuEntity;               // Puntero a la entidad de sonido del menú
     std::unique_ptr<AlmondSE> almondSound; // Motor de sonido
     std::unique_ptr<SoundSystem> soundSystem; // Motor de sonido
+    FisicaSystem physics;
 
     void manejarClicBoton(); // Manejar acciones de clics
 };
