@@ -536,7 +536,9 @@ void ElMotorRaylib::iniciarMotor()
 void ElMotorRaylib::menuRender(EntityManager &em, const FisicaSystem &physics)
 {
     em.forEach(EntityType::BUTTON, [this, &em, &physics](const Entity &e)
-               { this->dibujaEntidad(em, e, physics); });
+               { this->dibujaEntidad(em, e, physics);});
+    
+    
 }
 
 /*
@@ -1850,4 +1852,23 @@ BellotaEngine& ElMotorRaylib::getMotorDeJuego(){
 void ElMotorRaylib::pintarDecoraciones(){
     const std::string& nombre = "assets/modelos/poker.obj";
     MotorDeJuegoPropio.CargarDecoraciones(-12.0f, 0.0f, 0.0f, nombre, 60.0f);
+}
+
+void ElMotorRaylib::IsMouseOver(Entity& e){
+    auto& botonCMP = em.buttons.get(e.button_key);
+    auto x = botonCMP.x;
+    auto y = botonCMP.y;
+    auto w = botonCMP.ancho;
+    auto h = botonCMP.largo;
+
+    auto posMouse = ObtenerPosicionMouse();
+
+    if(posMouse.x >= x && posMouse.x <=x+w && posMouse.y >=y && posMouse.y <= y + h)
+    {
+        botonCMP.isHovered = true;
+    }
+    else{
+        botonCMP.isHovered = false;
+    }
+    
 }

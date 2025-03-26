@@ -290,6 +290,7 @@ public:
 
     BellotaEngine& getMotorDeJuego();
     void pintarDecoraciones();
+    void IsMouseOver(Entity& e);
 
 private:
 
@@ -348,6 +349,7 @@ private:
     void ImGuiRendeUI(EntityManager &em, MapSystem &mapMatrix,  FisicaSystem  const &fisicasys);
 
     bool teclaQ_presionada = false;
+    EntityManager em;
 };
 
 #endif // MOTORRAYLIB_H

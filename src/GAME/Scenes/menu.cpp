@@ -64,9 +64,18 @@ void Menu::bucleMenuUpdate()
         this->getESM()->cambiarEstado("Pintura");
     }
 
-    // Manejar clics en los botones
-    manejarClicBoton();
+    auto botones = em.getEntitiesByType(EntityType::BUTTON);
 
+
+    for (auto &boton : botones)
+    {
+        motorRaylib.IsMouseOver(boton);
+        auto &botonCMP = em.buttons.get(boton.button_key);
+        if (botonCMP.isHovered)
+        {
+            std::cout << "JORGE EL SALVAJE\n";
+        }
+    }
     // Actualizar sonido
     // soundEngine->update();
 }
@@ -101,4 +110,5 @@ void Menu::bucleMenuRender()
 // Aquí defines la acción que ocurre cuando se hace clic en cada botón.
 void Menu::manejarClicBoton()
 {
+    
 }

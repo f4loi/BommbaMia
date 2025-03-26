@@ -10,7 +10,7 @@
 struct buttonComponent
 {
     //BOTONES
-    int x{}, y{}, ancho{}, largo{};
+    int x{200}, y{200}, ancho{200}, largo{200};
     std::string pathSprite;
     bool isHovered{false};
 
