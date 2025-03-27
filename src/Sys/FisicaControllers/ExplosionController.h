@@ -23,7 +23,7 @@ public:
     void saveIaSystem(IASystem& iaSystem);
 
 private:
-    IASystem& iaSystem;
+    IASystem* iaSystem;
 };
 
 

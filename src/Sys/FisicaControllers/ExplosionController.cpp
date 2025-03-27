@@ -47,7 +47,7 @@ void ExplosionController::bombaBloqueRompible(EntityManager &em, const std::vect
 
         // Eliminar el bloque de la entidad manager
         em.eraseEntity(bloque.id);
-        iaSystem.agregarNodo(tileZ, tileX);
+        iaSystem->agregarNodo(tileZ, tileX);
     }
 }
 
@@ -297,7 +297,7 @@ bool ExplosionController::calcularExplosionConPersonajes(int checkX, int checkZ,
 }
 
 
-void ExplosionController::saveIaSystem(IASystem &iaSystem)
+void ExplosionController::saveIaSystem(IASystem &ia)
 {
-    this->iaSystem = iaSystem;
+    this->iaSystem = &ia;
 }
