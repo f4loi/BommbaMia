@@ -48,7 +48,7 @@ void Menu::iniciarMenu()
     bombaComponent bombaBoton{};
     iaComponent botontieneBT{false};
     buttonComponent buttonBoton{
-        1, 100, 100, 200, 100, "assets/sprites/clasico.png", "assets/sprites/clasicoHover.png", "assets/sprites/clasico.png", false};
+        1, 256, 108, 200, 100, "assets/sprites/clasico.png", "assets/sprites/clasicoHover.png", "assets/sprites/clasico.png", false};
     em.createEntityComponents(clasico, fisicaBoton, renderBoton, powerBloqueBoton, soundBoton, bombaBoton, botontieneBT, buttonBoton);
 
     Entity &pintura = em.createEntity(EntityType::BUTTON);
@@ -67,8 +67,68 @@ void Menu::iniciarMenu()
     bombaComponent bombaBoton2{};
     iaComponent botontieneBT2{false};
     buttonComponent buttonBoton2{
-        2, 100, 300, 200, 100, "assets/sprites/pintura.png", "assets/sprites/pinturaHover.png", "assets/sprites/pintura.png", false};
+        2, 768, 108, 200, 100, "assets/sprites/pintura.png", "assets/sprites/pinturaHover.png", "assets/sprites/pintura.png", false};
     em.createEntityComponents(pintura, fisicaBoton2, renderBoton2, powerBloqueBoton2, soundBoton2, bombaBoton2, botontieneBT2, buttonBoton2);
+
+    Entity &salir = em.createEntity(EntityType::BUTTON);
+    fisicaComponent fisicaBoton3{};
+    MiColor colorPersonalizado4(0, 0, 0, 0);
+    renderComponent renderBoton3{0, colorPersonalizado4};
+    soundComponent soundBoton3;
+    SoundEvent se4;
+    se4.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
+    se4.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
+    se4.looping = false;                           // No en bucle
+    se4.isPlaying = false;                         // No está reproduciéndose inicialmente
+    se4.volume = 1.0f;
+    soundBoton3.addSoundEvent(se4);
+    powerUpComponent powerBloqueBoton3{};
+    bombaComponent bombaBoton3{};
+    iaComponent botontieneBT3{false};
+    buttonComponent buttonBoton3{
+        3, 1024, 576, 200, 100, "assets/sprites/salir.png", "assets/sprites/opcionesHover.png", "assets/sprites/salir.png", false};
+    em.createEntityComponents(salir, fisicaBoton3, renderBoton3, powerBloqueBoton3, soundBoton3, bombaBoton3, botontieneBT3, buttonBoton3);
+
+    Entity &opciones = em.createEntity(EntityType::BUTTON);
+    fisicaComponent fisicaBoton4{};
+    MiColor colorPersonalizado5(0, 0, 0, 0);
+    renderComponent renderBoton4{0, colorPersonalizado5};
+    soundComponent soundBoton4;
+    SoundEvent se5;
+    se5.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
+    se5.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
+    se5.looping = false;                           // No en bucle
+    se5.isPlaying = false;                         // No está reproduciéndose inicialmente
+    se5.volume = 1.0f;
+    soundBoton4.addSoundEvent(se5);
+    powerUpComponent powerBloqueBoton4{};
+    bombaComponent bombaBoton4{};
+    iaComponent botontieneBT4{false};
+    buttonComponent buttonBoton4{
+        4, 256, 576, 200, 100, "assets/sprites/opciones.png", "assets/sprites/opcionesHover.png", "assets/sprites/opciones.png", false};
+    em.createEntityComponents(opciones, fisicaBoton4, renderBoton4, powerBloqueBoton4, soundBoton4, bombaBoton4, botontieneBT4, buttonBoton4);
+
+    Entity &controles = em.createEntity(EntityType::BUTTON);
+    fisicaComponent fisicaBoton5{};
+    MiColor colorPersonalizado6(0, 0, 0, 0);
+    renderComponent renderBoton5{0, colorPersonalizado6};
+    soundComponent soundBoton5;
+    SoundEvent se6;
+    se6.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
+    se6.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
+    se6.looping = false;                           // No en bucle
+    se6.isPlaying = false;                         // No está reproduciéndose inicialmente
+    se6.volume = 1.0f;
+    soundBoton5.addSoundEvent(se6);
+    powerUpComponent powerBloqueBoton5{};
+    bombaComponent bombaBoton5{};
+    iaComponent botontieneBT5{false};
+    buttonComponent buttonBoton5{
+        5, 768, 576, 200, 100, "assets/sprites/controles.png", "assets/sprites/controlesHover.png", "assets/sprites/controles.png", false};
+    em.createEntityComponents(controles, fisicaBoton5, renderBoton5, powerBloqueBoton5, soundBoton5, bombaBoton5, botontieneBT5, buttonBoton5); 
+
+
+
 }
 // -----------------------------------------------------------------------------
 //                               bucleMenuUpdate()
