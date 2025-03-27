@@ -260,7 +260,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
         // DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
         // DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_BLACK);
         
-        MotorDeJuegoPropio.PintarSpriteTextura(button.pathSprite, button.x, button.y, 0.2f, 0.0f, 255,255,255,255);
+        MotorDeJuegoPropio.PintarSpriteTextura(button.pathSprite, button.x, button.y, 1.0f, 0.0f, 255,255,255,255);
     }
 }
 /*
@@ -1022,10 +1022,10 @@ void ElMotorRaylib::animacionInicio(bool &animacion)
             // camera_.position = (Vector3){12.0f, 50.0f, 25.0f}; // Posición de la cámara
             // camera_.target = (Vector3){12.0f, 0.0f, 11.0f};
 
-            glm::vec3 camPosition = glm::vec3(12.0f, 50.0f, 25.0f);
-            glm::vec3 camtarget = glm::vec3(12.0f, 0.0f, 11.0f);
+            glm::vec3 camPosition = glm::vec3(12.0f, 25.0f, 26.0f);
+            glm::vec3 camtarget = glm::vec3(12.0f, 0.0f, 13.4f);
             glm::vec3 camup = glm::vec3(0.0f, 1.0f, 0.0f);
-            MotorDeJuegoPropio.ModificarCamara(camtarget, camup, 45.0f, true, camPosition);
+            MotorDeJuegoPropio.ModificarCamara(camtarget, camup, 55.0f, true, camPosition);
         }
     }
 }
