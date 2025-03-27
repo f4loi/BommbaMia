@@ -20,6 +20,8 @@ void IASystem::init(const std::vector<std::vector<int>>& mapSystem) {
 Nodo *IASystem::agregarNodo(int x, int y) {
     auto nodo = grafo.crearNodo(grafo.getLastNodoId() + 1, x, y);
     grafo.instalarNodo(x,y);
+    agregarNodoANido(x, y);
+
     return nodo;
 }
 
@@ -784,11 +786,14 @@ float IASystem::destruccionCruz(int x, int y, std::vector<std::vector<int>>& map
                 if (mapa[xx][yy] == 1) {
                     Up_Right_Down_Left[j] = 1;
                 } else if (Up_Right_Down_Left[j] == 2 && (mapa[xx][yy] == 0 || mapa[xx][yy] == 9 || (mapa[xx][yy] > 9 && mapa[xx][yy] < 18 ))) {
-                    Up_Right_Down_Left[j] = 3;
                     auto nAUX = grafo.getNodoByPos(xx, yy);
-                    auto nAUX2 = grafo.buscarIdNidoPorNodo(nAUX);
-                    auto nAUX3 = grafo.getNido(nAUX2);
-                    freeSpaceCounter += nAUX3.size();
+                    if(nAUX != nullptr) {
+                        auto nAUX2 = grafo.buscarIdNidoPorNodo(nAUX);
+                        auto nAUX3 = grafo.getNido(nAUX2);
+                        freeSpaceCounter += nAUX3.size();
+                        Up_Right_Down_Left[j] = 3;
+                    }
+                    
                 } else if (Up_Right_Down_Left[j] != 3 && (mapa[xx][yy] == 2 || (mapa[xx][yy] > 109 && mapa[xx][yy] < 118 ))) {
                     Up_Right_Down_Left[j] = 2;
                 }

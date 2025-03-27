@@ -293,6 +293,10 @@ void Grafo::limpiarNodos() {
     }
     matrizIdNodos.clear(); // Limpia el vector principal
 
+    for (auto& nido : nidos) {
+        nido.clear(); // Limpia cada nido
+    }
+
     std::cout << "Tamaño de nodos: " << nodos.size() << std::endl;
     std::cout << "Tamaño de matrizIdNodos: " << matrizIdNodos.size() << std::endl;
 

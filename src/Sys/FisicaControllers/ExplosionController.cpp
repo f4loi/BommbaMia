@@ -48,7 +48,6 @@ void ExplosionController::bombaBloqueRompible(EntityManager &em, const std::vect
         // Eliminar el bloque de la entidad manager
         em.eraseEntity(bloque.id);
         iaSystem.agregarNodo(tileZ, tileX);
-        iaSystem.agregarNodoANido(tileZ, tileX);
     }
 }
 
