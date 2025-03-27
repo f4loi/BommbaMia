@@ -431,11 +431,12 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
 
     //DrawFPS(10, 10);
 
-    ImGuiRendeUI(em, mapMatrix, physics);
+    
 
     //recorre el arbol y pinta las cosas
     MotorDeJuegoPropio.RecorrerArbolDeJuego();
 
+    ImGuiRendeUI(em, mapMatrix, physics);
 
     //dibujaHud(r);
     dibujaBarraMoveOrDie(em);
@@ -1852,6 +1853,8 @@ BellotaEngine& ElMotorRaylib::getMotorDeJuego(){
 void ElMotorRaylib::pintarDecoraciones(){
     const std::string& nombre = "assets/modelos/poker.obj";
     MotorDeJuegoPropio.CargarDecoraciones(-10.0f, 0.0f, 0.0f, nombre, 60.0f);
+    const std::string& nombre2 = "assets/modelos/suelo.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(15.0f, -2.0f, 10.0f, nombre2, 0.0f);
 }
 
 
