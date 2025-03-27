@@ -86,16 +86,8 @@ void Intro::bucleIntroUpdate()
     }
     else
     {
-        // Esperar a que el usuario presione Enter para continuar
-        if (glfwGetKey(motorRaylib.getMotorDeJuego().getWindow(), GLFW_KEY_ENTER) == GLFW_PRESS)
-        {
-
-            // soundSystem->playSound(em.getEntityOfType(EntityType::SOUND));
-
-            // motorRaylib.LiberarTexturas();
-            this->getESM()->SetAnterior(2);
-            this->getESM()->cambiarEstado("Menu");
-        }
+        this->getESM()->SetAnterior(2);
+        this->getESM()->cambiarEstado("Menu");
     }
     // soundSystem->update(GetFrameTime());
 }
