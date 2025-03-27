@@ -986,9 +986,9 @@ void ElMotorRaylib::animacionInicio(bool &animacion)
     {
         // Posiciones iniciales y finales de la cámara
         Vector3 posicionInicial = {2.0f, 20.0f, 16.0f};
-        Vector3 posicionFinal = {12.0f, 50.0f, 25.0f};
+        Vector3 posicionFinal = {12.0f, 25.0f, 26.0f};
         Vector3 objetivoInicial = {2.0f, 0.0f, 2.0f};
-        Vector3 objetivoFinal = {12.0f, 0.0f, 11.0f};
+        Vector3 objetivoFinal = {12.0f, 0.0f, 13.4f};
 
         // Incrementar el tiempo transcurrido
         tiempoTranscurrido += MotorDeJuegoPropio.getTiempoAcumulado();
@@ -1013,7 +1013,7 @@ void ElMotorRaylib::animacionInicio(bool &animacion)
         glm::vec3 camPosition = glm::vec3(xc, yc, zc);
         glm::vec3 camtarget = glm::vec3(txc, tyc, tzc);
         glm::vec3 camup = glm::vec3(0.0f, 1.0f, 0.0f);
-        MotorDeJuegoPropio.ModificarCamara(camtarget, camup, 45.0f, true, camPosition);
+        MotorDeJuegoPropio.ModificarCamara(camtarget, camup, 55.0f, true, camPosition);
 
         // Si la animación ha terminado
         if (tiempoTranscurrido >= duracionAnimacion)
