@@ -50,6 +50,25 @@ void Menu::iniciarMenu()
     buttonComponent buttonBoton{
         300, 300, 200, 100, "assets/sprites/prueba.png", false};
     em.createEntityComponents(boton, fisicaBoton, renderBoton, powerBloqueBoton, soundBoton, bombaBoton, botontieneBT, buttonBoton);
+
+    Entity &boton2 = em.createEntity(EntityType::BUTTON);
+    fisicaComponent fisicaBoton2{};
+    MiColor colorPersonalizado3(0, 0, 0, 0);
+    renderComponent renderBoton2{0, colorPersonalizado3};
+    soundComponent soundBoton2;
+    SoundEvent se3;
+    se3.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
+    se3.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
+    se3.looping = false;                           // No en bucle
+    se3.isPlaying = false;                         // No está reproduciéndose inicialmente
+    se3.volume = 1.0f;                             // Volumen predeterminado
+    soundBoton2.addSoundEvent(se3);
+    powerUpComponent powerBloqueBoton2{};
+    bombaComponent bombaBoton2{};
+    iaComponent botontieneBT2{false};
+    buttonComponent buttonBoton2{
+        300, 500, 200, 100, "assets/sprites/prueba.png", false};
+    em.createEntityComponents(boton2, fisicaBoton2, renderBoton2, powerBloqueBoton2, soundBoton2, bombaBoton2, botontieneBT2, buttonBoton2);
 }
 // -----------------------------------------------------------------------------
 //                               bucleMenuUpdate()
@@ -76,14 +95,14 @@ void Menu::bucleMenuUpdate()
         // Verificar si el ratón está sobre el botón
         botonCMP.isHovered = motorRaylib.IsMouseOver(botonCMP.x, botonCMP.y, botonCMP.ancho, botonCMP.largo, botonCMP.pathSprite);
 
-        static bool isButtonPressed = false;  // Solo se establece una vez por clic
+        static bool isButtonPressed = false; // Solo se establece una vez por clic
 
         if (botonCMP.isHovered)
         {
             // Si el botón es presionado y aún no se ha registrado como presionado
             if (motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT) && !isButtonPressed)
             {
-                isButtonPressed = true;  // Marcar que el botón ha sido presionado
+                isButtonPressed = true; // Marcar que el botón ha sido presionado
                 std::cout << "Botón clicado\n";
 
                 // Ejecutar la acción del botón, por ejemplo, cambiar el estado
@@ -112,7 +131,7 @@ void Menu::bucleMenuRender()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     // Comenzar renderizado
     motorRaylib.empezarEscena();
-    
+
     // Fondo del menú
     MiColor colorFondo(242, 205, 136, 255); // #F2CD88
     motorRaylib.getMotorDeJuego().limpiarPantalla(colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a);
@@ -120,7 +139,6 @@ void Menu::bucleMenuRender()
     motorRaylib.menuRender(em, physics);
 
     // motorRaylib.DibujarRectangulo(0, 0, 1280, 720, colorFondo);
-    
 
     // Finalizar renderizado
     motorRaylib.acabarEscena();
@@ -132,5 +150,4 @@ void Menu::bucleMenuRender()
 // Aquí defines la acción que ocurre cuando se hace clic en cada botón.
 void Menu::manejarClicBoton()
 {
-    
 }
