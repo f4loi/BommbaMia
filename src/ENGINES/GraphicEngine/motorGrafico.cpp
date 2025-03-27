@@ -260,7 +260,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
         // DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
         // DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_BLACK);
         
-        MotorDeJuegoPropio.PintarSpriteTextura(button.pathSprite, button.x, button.y, 1.0f, 0.0f, 255,255,255,255);
+        MotorDeJuegoPropio.PintarSpriteTextura(button.pathSprite, button.x, button.y, 0.2f, 0.0f, 255,255,255,255);
     }
 }
 /*

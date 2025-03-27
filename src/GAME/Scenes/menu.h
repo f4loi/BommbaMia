@@ -36,7 +36,6 @@ public:
 
 private:
     EntityManager em;                      // Administrador de entidades
-    Entity *clickMenuEntity;               // Puntero a la entidad de sonido del menú
     std::unique_ptr<AlmondSE> almondSound; // Motor de sonido
     std::unique_ptr<SoundSystem> soundSystem; // Motor de sonido
     FisicaSystem physics;
