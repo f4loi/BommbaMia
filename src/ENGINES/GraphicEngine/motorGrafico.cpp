@@ -1855,6 +1855,10 @@ void ElMotorRaylib::pintarDecoraciones(){
     MotorDeJuegoPropio.CargarDecoraciones(-10.0f, 0.0f, 0.0f, nombre, 60.0f);
     const std::string& nombre2 = "assets/modelos/suelo.obj";
     MotorDeJuegoPropio.CargarDecoraciones(15.0f, -2.0f, 10.0f, nombre2, 0.0f);
+    const std::string& nombre3 = "assets/modelos/perchero.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(-10.0f, 0.0f, 10.0f, nombre3, 0.0f);
+    const std::string& nombre4 = "assets/modelos/pianola.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(-5.0f, 0.0f, 0.0f, nombre4, -90.0f);
 }
 
 
