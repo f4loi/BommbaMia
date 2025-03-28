@@ -715,13 +715,24 @@ float IASystem::pwObtenidos(EntityManager& em, Entity& entidad) const
 //METODOs ENCONTRAR OBJETIVO
 std::vector<Conexion*> IASystem::valorarCasillas(int x, int y, std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& entidad, int id) {
     auto &fisica = em.fisicas.get(entidad.fisica_key);
+    float distancia = 0.0f;
     std::vector<std::tuple<int,int,float>> puntuacionPorCasilla;
     for(int i=0;i<mapa.size();i++){
         for(int j=0;j<mapa[0].size();j++){
             if(casillaEsSalva(mapa, em, j,i)){
-                double distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
+                switch (id) {
+                    case 0:
+                        distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
+                        puntuacionPorCasilla.push_back({i, j, destruccionCruz(i,j,mapa) + 5.0f / (1 + distancia)});
+                        break;
+                    
+                    default:
+                        distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
+                        puntuacionPorCasilla.push_back({i, j, destruccionCruz(i,j,mapa) + 5.0f / (1 + distancia)});
+                        
+                        break;
+                }
                 
-                puntuacionPorCasilla.push_back({i, j, destruccionCruz(i,j,mapa) + 5.0f / (1 + distancia)});
             }
         }
     }
@@ -787,17 +798,15 @@ float IASystem::destruccionCruz(int x, int y, std::vector<std::vector<int>>& map
                     Up_Right_Down_Left[j] = 1;
                 } else if (Up_Right_Down_Left[j] == 2 && (mapa[xx][yy] == 0 || mapa[xx][yy] == 9 || (mapa[xx][yy] > 9 && mapa[xx][yy] < 18 ))) {
                     auto nAUX = grafo.getNodoByPos(xx, yy);
-                    // if(nAUX != nullptr) {
+                    if(nAUX != nullptr) {
                         auto nAUX2 = grafo.buscarIdNidoPorNodo(nAUX);
                         auto nAUX3 = grafo.getNido(nAUX2);
                         freeSpaceCounter += nAUX3.size();
                         Up_Right_Down_Left[j] = 3;
-                    // }
-                    
+                    }
                 } else if (Up_Right_Down_Left[j] != 3 && (mapa[xx][yy] == 2 || (mapa[xx][yy] > 109 && mapa[xx][yy] < 118 ))) {
                     Up_Right_Down_Left[j] = 2;
                 }
-
             }
         }
     }
@@ -819,7 +828,18 @@ float IASystem::destruccionCruz(int x, int y, std::vector<std::vector<int>>& map
     return (destruccionCruz * 0.3) + ((static_cast<float>(freeSpaceCounter) / static_cast<float>(maxSpaceForNido)) * 0.7);
 }
 
+float IASystem::puntuacionAlineamiento(std::pair<int, int> actual, std::pair<int, int> vecino, std::pair<int, int> velocidad) {
+    int dx = vecino.first - actual.first;
+    int dy = vecino.second - actual.second;
 
+    // Producto punto: mide la similitud entre los vectores (dx, dy) y (dirX, dirY)
+    double dotProduct = dx * velocidad.first + dy * velocidad.second;
+
+    // Normalizamos dividiendo entre la magnitud del movimiento del enemigo
+    double magnitude = sqrt(dx * dx + dy * dy) * sqrt(velocidad.first * velocidad.first + velocidad.second * velocidad.second);
+    
+    return magnitude == 0 ? 0 : dotProduct / magnitude; // Coseno del ángulo entre ambos vectores   
+}
 /*
     Nodo recogerPW
     - U = CH * (1-P)^a * Dpw^b * (1-pwObtenidos)^c

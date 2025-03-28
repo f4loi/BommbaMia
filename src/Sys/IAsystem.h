@@ -98,6 +98,7 @@ public:
 
     //METODOS CALCULO OBJETIVO CAMINO
     float destruccionCruz(int x, int y, std::vector<std::vector<int>>& mapa);
+    float puntuacionAlineamiento(std::pair<int, int> actual, std::pair<int, int> vecino, std::pair<int, int> velocidad);
     std::vector<Conexion*> valorarCasillas(int x, int y, std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& entidad, int id);
 
 };
