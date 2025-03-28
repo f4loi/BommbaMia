@@ -536,6 +536,9 @@ void ElMotorRaylib::iniciarMotor()
     */
 void ElMotorRaylib::menuRender(EntityManager &em, const FisicaSystem &physics)
 {
+    const std::string& nombre = "assets/sprites/fondo.png"; // Nombre de la textura de fondo
+    MiColor fondo(255, 255, 255, 255);
+    DibujarTextura(nombre, 0, 0, 1.0f, 0.0f, fondo); // Dibuja la textura de fondo
     em.forEach(EntityType::BUTTON, [this, &em, &physics](const Entity &e)
                { this->dibujaEntidad(em, e, physics);});
     

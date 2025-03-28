@@ -39,6 +39,7 @@ private:
     std::unique_ptr<AlmondSE> almondSound; // Motor de sonido
     std::unique_ptr<SoundSystem> soundSystem; // Motor de sonido
     FisicaSystem physics;
+    
 
     void manejarClicBoton(); // Manejar acciones de clics
 };
