@@ -1,0 +1,208 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bommba Mia!: Archivo de código fuente src/AlmondGE/EntityManager.h</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../resize.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v0.9.0</span>
+   </div>
+  </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="../../search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(1); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('da/d37/EntityManager_8h_source.html','../../'); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">EntityManager.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;../CMP/Entity.h&quot;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;../utils/slotmap.hpp&quot;</span> <span class="comment">// Incluye la estructura de Slotmap para gestionar componentes</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;functional&gt;</span> <span class="comment">// Permite usar std::function para aplicar funciones a entidades</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;../utils/miVector2.h&quot;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;../utils/miVector3.h&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span></div>
+<div class="foldopen" id="foldopen00016" data-start="{" data-end="};">
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="../../dd/d5f/classEntityManager.html">   16</a></span><span class="keyword">class </span><a class="code hl_function" href="../../dd/d5f/classEntityManager.html#af388badd637708c1a3e0e05b3b8ac674">EntityManager</a></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>{</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <a class="code hl_function" href="../../dd/d5f/classEntityManager.html#af388badd637708c1a3e0e05b3b8ac674">EntityManager</a>(std::size_t defaultSize = 100);</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <a class="code hl_struct" href="../../d3/db3/structEntity.html">Entity</a> &amp;<a class="code hl_function" href="../../dd/d5f/classEntityManager.html#a959581d07ed086abc2d9547f443b5a3b">createEntity</a>(EntityType type);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dd/d5f/classEntityManager.html#a960984a2dad638a8745a24328ebb7c56">createEntityComponents</a>(<a class="code hl_struct" href="../../d3/db3/structEntity.html">Entity</a> &amp;entity, <span class="keyword">const</span> <a class="code hl_struct" href="../../da/d45/structfisicaComponent.html">fisicaComponent</a> &amp;fisica, <span class="keyword">const</span> <a class="code hl_struct" href="../../dd/d0f/structrenderComponent.html">renderComponent</a> &amp;render, <span class="keyword">const</span> <a class="code hl_struct" href="../../d6/d54/structpowerUpComponent.html">powerUpComponent</a> &amp;powerUp, <span class="keyword">const</span> <a class="code hl_struct" href="../../d4/dc4/structsoundComponent.html">soundComponent</a> &amp;sound, <span class="keyword">const</span> <a class="code hl_struct" href="../../d3/da8/structbombaComponent.html">bombaComponent</a> &amp;bomba, <span class="keyword">const</span> <a class="code hl_struct" href="../../d9/d44/structiaComponent.html">iaComponent</a> &amp;, <span class="keyword">const</span> <a class="code hl_struct" href="../../df/d5c/structbuttonComponent.html">buttonComponent</a> &amp;button);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="../../dd/d5f/classEntityManager.html#af669d9a650f69eb90787c1ef9833ba6f">   58</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dd/d5f/classEntityManager.html#af669d9a650f69eb90787c1ef9833ba6f">drawAll</a>();</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dd/d5f/classEntityManager.html#ada57b887837164077d05e667ba8d5b3f">eraseEntity</a>(<span class="keywordtype">int</span> entityId);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    std::vector&lt;Entity&gt; <a class="code hl_function" href="../../dd/d5f/classEntityManager.html#a6106ec86c3c703f8885e53d0cde23688">getEntities</a>();</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dd/d5f/classEntityManager.html#abcfb5781f75779387f35bac80d78af32">forEach</a>(EntityType tipo, std::function&lt;<span class="keywordtype">void</span>(<a class="code hl_struct" href="../../d3/db3/structEntity.html">Entity</a> &amp;)&gt; func);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <a class="code hl_struct" href="../../d3/db3/structEntity.html">Entity</a> &amp;<a class="code hl_function" href="../../dd/d5f/classEntityManager.html#ab30f05366d105789d1a516d26e9cdb2d">getEntityOfType</a>(EntityType tipo);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    std::vector&lt;Entity&gt; <a class="code hl_function" href="../../dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129">getEntitiesByType</a>(EntityType tipo);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <a class="code hl_struct" href="../../d3/db3/structEntity.html">Entity</a> &amp;<a class="code hl_function" href="../../dd/d5f/classEntityManager.html#ac4bdee989902b17996ab53b9db680805">getEntity</a>(<span class="keywordtype">int</span> entityId);</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <a class="code hl_class" href="../../d5/de0/classMiVector2.html">MiVector2</a> <a class="code hl_function" href="../../dd/d5f/classEntityManager.html#add5a66b2d559bfdac511058f6f4a7d10">getTilePosition</a>(<a class="code hl_class" href="../../dd/dd4/classMiVector3.html">MiVector3</a> position);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dd/d5f/classEntityManager.html#a322d6323d3d2b22581ca50efd1e253f5">clear</a>();</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <span class="comment">// Slotmaps para la gestión de componentes:</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="comment">// - fisicas: Componentes de física (posición, movimiento, etc.).</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="comment">// - renders: Componentes de renderizado.</span></div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="comment">// - powerUps: Componentes de power-up.</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <span class="comment">// - sounds: Componentes de sonido.</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="comment">// - bombs: Componentes de bomba.</span></div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <span class="comment">// - ia: Componentes de IA.</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="../../dd/d5f/classEntityManager.html#a4d5e5ac6f35f7cb3c67f72237fcc07de">  138</a></span>    <a class="code hl_struct" href="../../d3/d09/structSlotmap.html">Slotmap&lt;fisicaComponent, 100&gt;</a> <a class="code hl_variable" href="../../dd/d5f/classEntityManager.html#a4d5e5ac6f35f7cb3c67f72237fcc07de">fisicas</a>;   </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="../../dd/d5f/classEntityManager.html#ab37d6a638c094ed80494035cb5789677">  139</a></span>    <a class="code hl_struct" href="../../d3/d09/structSlotmap.html">Slotmap&lt;renderComponent, 100&gt;</a> <a class="code hl_variable" href="../../dd/d5f/classEntityManager.html#ab37d6a638c094ed80494035cb5789677">renders</a>;   </div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno"><a class="line" href="../../dd/d5f/classEntityManager.html#a0d984e44d1854426b74b07690a80a849">  140</a></span>    <a class="code hl_struct" href="../../d3/d09/structSlotmap.html">Slotmap&lt;powerUpComponent, 100&gt;</a> <a class="code hl_variable" href="../../dd/d5f/classEntityManager.html#a0d984e44d1854426b74b07690a80a849">powerUps</a>; </div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno"><a class="line" href="../../dd/d5f/classEntityManager.html#ac3c60ba4e7eff945fa5e98d21caff2a6">  141</a></span>    <a class="code hl_struct" href="../../d3/d09/structSlotmap.html">Slotmap&lt;soundComponent, 100&gt;</a> <a class="code hl_variable" href="../../dd/d5f/classEntityManager.html#ac3c60ba4e7eff945fa5e98d21caff2a6">sounds</a>;     </div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="../../dd/d5f/classEntityManager.html#ac9e125e9568104d6e233790c8d3f1d1b">  142</a></span>    <a class="code hl_struct" href="../../d3/d09/structSlotmap.html">Slotmap&lt;bombaComponent, 100&gt;</a> <a class="code hl_variable" href="../../dd/d5f/classEntityManager.html#ac9e125e9568104d6e233790c8d3f1d1b">bombs</a>;      </div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno"><a class="line" href="../../dd/d5f/classEntityManager.html#ad4c16819b15801f47c7ac65a11ade0f1">  143</a></span>    <a class="code hl_struct" href="../../d3/d09/structSlotmap.html">Slotmap&lt;iaComponent, 100&gt;</a> <a class="code hl_variable" href="../../dd/d5f/classEntityManager.html#ad4c16819b15801f47c7ac65a11ade0f1">ia</a>;            </div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno"><a class="line" href="../../dd/d5f/classEntityManager.html#a210992d57b909fc54f386b77e1ca8bd3">  144</a></span>    <a class="code hl_struct" href="../../d3/d09/structSlotmap.html">Slotmap&lt;buttonComponent, 100&gt;</a> <a class="code hl_variable" href="../../dd/d5f/classEntityManager.html#a210992d57b909fc54f386b77e1ca8bd3">buttons</a>;   </div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span> </div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    std::vector&lt;Entity&gt; entities_;</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span> </div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <span class="keywordtype">int</span> TILE_SIZE = 2.0f; </div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span></div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    <span class="keywordtype">int</span> nextId;</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>};</div>
+</div>
+<div class="ttc" id="aclassEntityManager_html_a0d984e44d1854426b74b07690a80a849"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html#a0d984e44d1854426b74b07690a80a849">EntityManager::powerUps</a></div><div class="ttdeci">Slotmap&lt; powerUpComponent, 100 &gt; powerUps</div><div class="ttdoc">Gestor de componentes de power-ups.</div><div class="ttdef"><b>Definition</b> EntityManager.h:140</div></div>
+<div class="ttc" id="aclassEntityManager_html_a0ff6a4d59d9c6e7bf8d08e1ef1cc2129"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129">EntityManager::getEntitiesByType</a></div><div class="ttdeci">std::vector&lt; Entity &gt; getEntitiesByType(EntityType tipo)</div><div class="ttdoc">Devuelve todas las entidades de un tipo específico.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:212</div></div>
+<div class="ttc" id="aclassEntityManager_html_a210992d57b909fc54f386b77e1ca8bd3"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html#a210992d57b909fc54f386b77e1ca8bd3">EntityManager::buttons</a></div><div class="ttdeci">Slotmap&lt; buttonComponent, 100 &gt; buttons</div><div class="ttdoc">Gestor de componentes de botones.</div><div class="ttdef"><b>Definition</b> EntityManager.h:144</div></div>
+<div class="ttc" id="aclassEntityManager_html_a322d6323d3d2b22581ca50efd1e253f5"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html#a322d6323d3d2b22581ca50efd1e253f5">EntityManager::clear</a></div><div class="ttdeci">void clear()</div><div class="ttdoc">Elimina todas las entidades y componentes.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:246</div></div>
+<div class="ttc" id="aclassEntityManager_html_a4d5e5ac6f35f7cb3c67f72237fcc07de"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html#a4d5e5ac6f35f7cb3c67f72237fcc07de">EntityManager::fisicas</a></div><div class="ttdeci">Slotmap&lt; fisicaComponent, 100 &gt; fisicas</div><div class="ttdoc">Gestor de componentes físicos.</div><div class="ttdef"><b>Definition</b> EntityManager.h:138</div></div>
+<div class="ttc" id="aclassEntityManager_html_a6106ec86c3c703f8885e53d0cde23688"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html#a6106ec86c3c703f8885e53d0cde23688">EntityManager::getEntities</a></div><div class="ttdeci">std::vector&lt; Entity &gt; getEntities()</div><div class="ttdoc">Devuelve todas las entidades.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:133</div></div>
+<div class="ttc" id="aclassEntityManager_html_a959581d07ed086abc2d9547f443b5a3b"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html#a959581d07ed086abc2d9547f443b5a3b">EntityManager::createEntity</a></div><div class="ttdeci">Entity &amp; createEntity(EntityType type)</div><div class="ttdoc">Crea una nueva entidad.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:27</div></div>
+<div class="ttc" id="aclassEntityManager_html_a960984a2dad638a8745a24328ebb7c56"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html#a960984a2dad638a8745a24328ebb7c56">EntityManager::createEntityComponents</a></div><div class="ttdeci">void createEntityComponents(Entity &amp;entity, const fisicaComponent &amp;fisica, const renderComponent &amp;render, const powerUpComponent &amp;powerUp, const soundComponent &amp;sound, const bombaComponent &amp;bomba, const iaComponent &amp;, const buttonComponent &amp;button)</div><div class="ttdoc">Asocia componentes a una entidad.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:49</div></div>
+<div class="ttc" id="aclassEntityManager_html_ab30f05366d105789d1a516d26e9cdb2d"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html#ab30f05366d105789d1a516d26e9cdb2d">EntityManager::getEntityOfType</a></div><div class="ttdeci">Entity &amp; getEntityOfType(EntityType tipo)</div><div class="ttdoc">Obtiene la primera entidad de un tipo específico.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:164</div></div>
+<div class="ttc" id="aclassEntityManager_html_ab37d6a638c094ed80494035cb5789677"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html#ab37d6a638c094ed80494035cb5789677">EntityManager::renders</a></div><div class="ttdeci">Slotmap&lt; renderComponent, 100 &gt; renders</div><div class="ttdoc">Gestor de componentes de renderizado.</div><div class="ttdef"><b>Definition</b> EntityManager.h:139</div></div>
+<div class="ttc" id="aclassEntityManager_html_abcfb5781f75779387f35bac80d78af32"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html#abcfb5781f75779387f35bac80d78af32">EntityManager::forEach</a></div><div class="ttdeci">void forEach(EntityType tipo, std::function&lt; void(Entity &amp;)&gt; func)</div><div class="ttdoc">Aplica una función a cada entidad de un tipo específico.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:146</div></div>
+<div class="ttc" id="aclassEntityManager_html_ac3c60ba4e7eff945fa5e98d21caff2a6"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html#ac3c60ba4e7eff945fa5e98d21caff2a6">EntityManager::sounds</a></div><div class="ttdeci">Slotmap&lt; soundComponent, 100 &gt; sounds</div><div class="ttdoc">Gestor de componentes de sonido.</div><div class="ttdef"><b>Definition</b> EntityManager.h:141</div></div>
+<div class="ttc" id="aclassEntityManager_html_ac4bdee989902b17996ab53b9db680805"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html#ac4bdee989902b17996ab53b9db680805">EntityManager::getEntity</a></div><div class="ttdeci">Entity &amp; getEntity(int entityId)</div><div class="ttdoc">Obtiene una entidad por su ID.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:189</div></div>
+<div class="ttc" id="aclassEntityManager_html_ac9e125e9568104d6e233790c8d3f1d1b"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html#ac9e125e9568104d6e233790c8d3f1d1b">EntityManager::bombs</a></div><div class="ttdeci">Slotmap&lt; bombaComponent, 100 &gt; bombs</div><div class="ttdoc">Gestor de componentes de bombas.</div><div class="ttdef"><b>Definition</b> EntityManager.h:142</div></div>
+<div class="ttc" id="aclassEntityManager_html_ad4c16819b15801f47c7ac65a11ade0f1"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html#ad4c16819b15801f47c7ac65a11ade0f1">EntityManager::ia</a></div><div class="ttdeci">Slotmap&lt; iaComponent, 100 &gt; ia</div><div class="ttdoc">Gestor de componentes de IA.</div><div class="ttdef"><b>Definition</b> EntityManager.h:143</div></div>
+<div class="ttc" id="aclassEntityManager_html_ada57b887837164077d05e667ba8d5b3f"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html#ada57b887837164077d05e667ba8d5b3f">EntityManager::eraseEntity</a></div><div class="ttdeci">void eraseEntity(int entityId)</div><div class="ttdoc">Elimina una entidad.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:68</div></div>
+<div class="ttc" id="aclassEntityManager_html_add5a66b2d559bfdac511058f6f4a7d10"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html#add5a66b2d559bfdac511058f6f4a7d10">EntityManager::getTilePosition</a></div><div class="ttdeci">MiVector2 getTilePosition(MiVector3 position)</div><div class="ttdoc">Calcula la posición en el mapa.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:233</div></div>
+<div class="ttc" id="aclassEntityManager_html_af388badd637708c1a3e0e05b3b8ac674"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html#af388badd637708c1a3e0e05b3b8ac674">EntityManager::EntityManager</a></div><div class="ttdeci">EntityManager(std::size_t defaultSize=100)</div><div class="ttdoc">Constructor de EntityManager.</div><div class="ttdef"><b>Definition</b> EntityManager.cpp:14</div></div>
+<div class="ttc" id="aclassEntityManager_html_af669d9a650f69eb90787c1ef9833ba6f"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html#af669d9a650f69eb90787c1ef9833ba6f">EntityManager::drawAll</a></div><div class="ttdeci">void drawAll()</div><div class="ttdoc">Dibuja todas las entidades.</div></div>
+<div class="ttc" id="aclassMiVector2_html"><div class="ttname"><a href="../../d5/de0/classMiVector2.html">MiVector2</a></div><div class="ttdef"><b>Definition</b> miVector2.h:7</div></div>
+<div class="ttc" id="aclassMiVector3_html"><div class="ttname"><a href="../../dd/dd4/classMiVector3.html">MiVector3</a></div><div class="ttdef"><b>Definition</b> miVector3.h:7</div></div>
+<div class="ttc" id="astructEntity_html"><div class="ttname"><a href="../../d3/db3/structEntity.html">Entity</a></div><div class="ttdoc">Estructura que representa una entidad en el juego.</div><div class="ttdef"><b>Definition</b> Entity.h:37</div></div>
+<div class="ttc" id="astructSlotmap_html"><div class="ttname"><a href="../../d3/d09/structSlotmap.html">Slotmap</a></div><div class="ttdef"><b>Definition</b> slotmap.hpp:20</div></div>
+<div class="ttc" id="astructbombaComponent_html"><div class="ttname"><a href="../../d3/da8/structbombaComponent.html">bombaComponent</a></div><div class="ttdoc">Componente de bomba.</div><div class="ttdef"><b>Definition</b> BombaComponent.h:24</div></div>
+<div class="ttc" id="astructbuttonComponent_html"><div class="ttname"><a href="../../df/d5c/structbuttonComponent.html">buttonComponent</a></div><div class="ttdoc">Componente para botones.</div><div class="ttdef"><b>Definition</b> ButtonComponent.h:11</div></div>
+<div class="ttc" id="astructfisicaComponent_html"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html">fisicaComponent</a></div><div class="ttdoc">Componente de física.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:34</div></div>
+<div class="ttc" id="astructiaComponent_html"><div class="ttname"><a href="../../d9/d44/structiaComponent.html">iaComponent</a></div><div class="ttdoc">Componente de IA.</div><div class="ttdef"><b>Definition</b> IAcomponent.h:13</div></div>
+<div class="ttc" id="astructpowerUpComponent_html"><div class="ttname"><a href="../../d6/d54/structpowerUpComponent.html">powerUpComponent</a></div><div class="ttdoc">Componente de power-up.</div><div class="ttdef"><b>Definition</b> PowerupComponent.h:30</div></div>
+<div class="ttc" id="astructrenderComponent_html"><div class="ttname"><a href="../../dd/d0f/structrenderComponent.html">renderComponent</a></div><div class="ttdoc">Componente de renderizado.</div><div class="ttdef"><b>Definition</b> RenderComponent.h:12</div></div>
+<div class="ttc" id="astructsoundComponent_html"><div class="ttname"><a href="../../d4/dc4/structsoundComponent.html">soundComponent</a></div><div class="ttdoc">Componente de sonido.</div><div class="ttdef"><b>Definition</b> SoundComponent.h:52</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="../../dir_118fe3ed9f83853132a61b70aa4337fa.html">AlmondGE</a></li><li class="navelem"><b>EntityManager.h</b></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

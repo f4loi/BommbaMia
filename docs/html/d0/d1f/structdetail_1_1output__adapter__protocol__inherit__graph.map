@@ -1,0 +1,9 @@
+<map id="detail::output_adapter_protocol&lt; CharType &gt;" name="detail::output_adapter_protocol&lt; CharType &gt;">
+<area shape="rect" id="Node000001" title="abstract output adapter interface" alt="" coords="5,75,177,119"/>
+<area shape="rect" id="Node000002" href="$d2/de7/classdetail_1_1output__stream__adapter.html" title="output adapter for output streams" alt="" coords="263,5,431,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,67,262,48,263,53,191,73"/>
+<area shape="rect" id="Node000003" href="$dd/de3/classdetail_1_1output__string__adapter.html" title="output adapter for basic_string" alt="" coords="225,75,469,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="192,94,224,94,224,100,192,100"/>
+<area shape="rect" id="Node000004" href="$d6/d4e/classdetail_1_1output__vector__adapter.html" title="output adapter for byte vectors" alt="" coords="237,144,456,205"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="183,122,243,140,242,145,181,127"/>
+</map>

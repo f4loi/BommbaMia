@@ -1,0 +1,6 @@
+<map id="SceneManager" name="SceneManager">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,123,33"/>
+<area shape="rect" id="Node000002" href="$df/db9/classEscena.html" title=" " alt="" coords="30,98,98,126"/>
+<area shape="poly" id="edge2_Node000002_Node000001" title=" " alt="" coords="39,46,32,58,31,68,34,78,49,96,45,99,29,80,25,68,27,56,34,43"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="64,82,64,74,64,57,63,34,68,33,69,57,69,74,69,82"/>
+</map>

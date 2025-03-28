@@ -1,0 +1,19 @@
+<map id="Escena" name="Escena">
+<area shape="rect" id="Node000001" title=" " alt="" coords="325,5,392,33"/>
+<area shape="rect" id="Node000002" href="$d6/d29/classAjustes.html" title=" " alt="" coords="5,81,75,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="311,33,87,84,76,87,74,81,86,78,309,28"/>
+<area shape="rect" id="Node000003" href="$dc/d53/classGameOver.html" title=" " alt="" coords="98,81,190,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="311,40,183,83,182,78,309,34"/>
+<area shape="rect" id="Node000004" href="$d9/dd0/classIntro.html" title=" " alt="" coords="214,81,266,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="326,44,262,83,260,78,323,39"/>
+<area shape="rect" id="Node000005" href="$db/d46/classJuego.html" title=" " alt="" coords="290,81,347,109"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="347,48,328,82,323,79,342,46"/>
+<area shape="rect" id="Node000006" href="$d8/ddb/classMenu.html" title=" " alt="" coords="371,81,429,109"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="376,46,395,79,390,82,371,48"/>
+<area shape="rect" id="Node000007" href="$dc/d18/classPintura.html" title=" " alt="" coords="453,81,520,109"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="396,39,465,78,463,83,393,43"/>
+<area shape="rect" id="Node000008" href="$d8/d51/classSeleccion.html" title=" " alt="" coords="545,81,628,109"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="408,33,547,78,545,83,406,39"/>
+<area shape="rect" id="Node000009" href="$df/d80/classWin.html" title=" " alt="" coords="653,81,699,109"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="408,27,515,48,641,78,653,82,652,87,639,84,514,53,407,32"/>
+</map>
