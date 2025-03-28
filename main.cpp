@@ -9,6 +9,7 @@
 #include "src/GAME/Scenes/seleccionJuego.h"
 #include "src/GAME/Scenes/gameOver.h"
 #include "src/GAME/Scenes/win.h"
+#include "src/GAME/Scenes/controles.h"
 
 #include "src/utils/Const.h"
 
@@ -31,6 +32,7 @@ int main() {
     Seleccion seleccion;
     GameOver gameOver;  
     Win win;
+    Controles controles;
     //inicializa las escenas
     juego.init();
     menu.init();
@@ -40,6 +42,7 @@ int main() {
     seleccion.init();
     gameOver.init();
     win.init();
+    controles.init();
 
     //les pasa el esm para despues poder usarlo y cambiar de escena
     juego.inicializarEscena(&ESM);
@@ -50,6 +53,7 @@ int main() {
     pintura.inicializarEscena(&ESM);
     gameOver.inicializarEscena(&ESM);
     win.inicializarEscena(&ESM);
+    controles.inicializarEscena(&ESM);
 
     
 
@@ -85,6 +89,9 @@ int main() {
         }
         else if(ESM.estado == 7){
             ESM.ActualmenteUsada = &win;
+        }
+        else if(ESM.estado == 8){
+            ESM.ActualmenteUsada = &controles;
         }
 
 

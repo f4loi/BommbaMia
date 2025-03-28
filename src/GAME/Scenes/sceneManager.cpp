@@ -69,6 +69,11 @@
             est="Win";
             estado=7;
         }
+        if(estadoRecibido=="Controles")
+        {
+            est="Controles";
+            estado=8;
+        }
     }
 
     void SceneManager::actualizar() {

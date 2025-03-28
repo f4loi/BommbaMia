@@ -210,6 +210,17 @@ void Menu::manejarClicBoton()
                     this->getESM()->SetAnterior(1);
                     this->getESM()->cambiarEstado("Pintura");
                 }
+                // if(botonCMP.id == 4)
+                // {
+                //     this->getESM()->SetAnterior(1);
+                //     this->getESM()->cambiarEstado("Ajustes");
+                // }
+                if (botonCMP.id == 5)
+                {
+                    this->getESM()->SetAnterior(1);
+                    this->getESM()->cambiarEstado("Controles");
+                }
+                
 
                 // Ejecutar la acción del botón, por ejemplo, cambiar el estado
                 // Agregar lógica específica para cada botón, si es necesario.

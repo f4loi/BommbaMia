@@ -293,6 +293,7 @@ public:
     bool IsMouseOver(float x, float y, float width, float height, const std::string &nombre);
     void winRender(EntityManager &em, const FisicaSystem &physics);
     void gameOverRender(EntityManager &em, const FisicaSystem &physics);
+    void controlesRender(EntityManager &em, const FisicaSystem &physics);
 private:
 
     BellotaEngine MotorDeJuegoPropio;
