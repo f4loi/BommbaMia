@@ -4,12 +4,13 @@
 #include "sceneManager.h"
 #include <iostream>
 #include "../../ENGINES/GraphicEngine/motorGrafico.h" // Motor gráfico
+#include "../../Sys/FisicaSystem.h"
 
 class Win : public Escena
 {
 public:
-    Win(); // Constructor para inicializar el estado del juego
-    ~Win();                                     // Destructor para limpiar los recursos
+    Win();  // Constructor para inicializar el estado del juego
+    ~Win(); // Destructor para limpiar los recursos
 
     /*
         Método: iniciarWin
@@ -50,4 +51,7 @@ public:
     void manejarClicBoton();
 
 private:
+    EntityManager em;
+    FisicaSystem physics;
+
 };

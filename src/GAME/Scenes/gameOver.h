@@ -8,8 +8,8 @@
 class GameOver : public Escena
 {
 public:
-    GameOver(); // Constructor para inicializar el estado del juego
-    ~GameOver();                                     // Destructor para limpiar los recursos
+    GameOver();  // Constructor para inicializar el estado del juego
+    ~GameOver(); // Destructor para limpiar los recursos
 
     /*
         Método: iniciarGameOver
@@ -50,4 +50,6 @@ public:
     void manejarClicBoton();
 
 private:
+    EntityManager em;
+    FisicaSystem physics;
 };
