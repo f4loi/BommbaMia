@@ -716,26 +716,48 @@ float IASystem::pwObtenidos(EntityManager& em, Entity& entidad) const
 std::vector<Conexion*> IASystem::valorarCasillas(int x, int y, std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& entidad, int id) {
     auto &fisica = em.fisicas.get(entidad.fisica_key);
     float distancia = 0.0f;
+    float auxPuntuacion = 0.0f;
     std::vector<std::tuple<int,int,float>> puntuacionPorCasilla;
     for(int i=0;i<mapa.size();i++){
         for(int j=0;j<mapa[0].size();j++){
             if(casillaEsSalva(mapa, em, j,i)){
                 switch (id) {
-                    case 0:
+                    case 0: //CAMINO
                         distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
-                        puntuacionPorCasilla.push_back({i, j, destruccionCruz(i,j,mapa) + 5.0f / (1 + distancia)});
+                        puntuacionPorCasilla.push_back({i, j, puntosDestruccionCruz(i,j,mapa) + 5.0f / (1 + distancia)});
                         break;
-                    
+
+                    case 1: //HUIR
+                    //ANOTACION PARA ESCUTIA
+                    //SEGURAMENTE HAYA QUE CAMBIAR EL VALOR DE SEGURIDAD DE CASILLA PORQUE CREO QUE DA EL VALOR INVERSO
+                        distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
+                        auxPuntuacion = -puntosSeguridadCasilla(i, j, mapa) + puntosAlineamientoEscape( std::pair<int,int>{fisica.tileX, fisica.tileZ}, std::pair<int,int>{i, j}, std::pair<int,int>{fisica.vx, fisica.vz});
+                        puntuacionPorCasilla.push_back({i, j, auxPuntuacion + 5.0f / (1 + distancia)});
+                        break;
+
+                    case 2: //POWER UP
+                        if(puntosPowerUp(i, j, mapa)) {
+                            distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
+                            puntuacionPorCasilla.push_back({i, j, 1 + 5.0f / (1 + distancia)});
+                        }
+                        break;
+
+                    case 3: //ATACAR
+                        distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
+                        puntuacionPorCasilla.push_back({i, j, puntosDestruccionCruz(i,j,mapa) + 5.0f / (1 + distancia)});
+                        break;
+
                     default:
                         distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
-                        puntuacionPorCasilla.push_back({i, j, destruccionCruz(i,j,mapa) + 5.0f / (1 + distancia)});
-                        
+                        puntuacionPorCasilla.push_back({i, j, puntosDestruccionCruz(i,j,mapa) + 5.0f / (1 + distancia)});
                         break;
                 }
                 
             }
         }
     }
+
+    //Ordena las puntuaciones de los boques validos de mayor a menor.
     std::sort(puntuacionPorCasilla.begin(), puntuacionPorCasilla.end(), 
         [](const std::tuple<int, int, float>& a, const std::tuple<int, int, float>& b) {
             return std::get<2>(a) > std::get<2>(b);
@@ -746,6 +768,7 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y, std::vector<std::
     auto nodoStart = grafo.getNodoByPos(x,y);
     SimpleHeuristic heuristic;
     
+    //Prueba en cada una de las puntuaciones hasta que encuentra una buena y la utiliza
     for(int i=puntuacionPorCasilla.size()-1; i>=0; i--){
         auto nodoFinish = grafo.getNodoByPos(std::get<0>(puntuacionPorCasilla[i]),std::get<1>(puntuacionPorCasilla[i]));
         elVeldaeroCamino = AStar::pathfindAStar(grafo, nodoStart, nodoFinish, heuristic);
@@ -756,7 +779,7 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y, std::vector<std::
     return elVeldaeroCamino;
 }
 
-float IASystem::destruccionCruz(int x, int y, std::vector<std::vector<int>>& mapa) {
+float IASystem::puntosDestruccionCruz(int x, int y, std::vector<std::vector<int>>& mapa) {
     int rango = 3;
     int filas = mapa.size();
     int columnas = mapa[0].size();
@@ -828,7 +851,7 @@ float IASystem::destruccionCruz(int x, int y, std::vector<std::vector<int>>& map
     return (destruccionCruz * 0.3) + ((static_cast<float>(freeSpaceCounter) / static_cast<float>(maxSpaceForNido)) * 0.7);
 }
 
-float IASystem::puntuacionAlineamiento(std::pair<int, int> actual, std::pair<int, int> vecino, std::pair<int, int> velocidad) {
+float IASystem::puntosAlineamientoEscape(std::pair<int, int> actual, std::pair<int, int> vecino, std::pair<int, int> velocidad) {
     int dx = vecino.first - actual.first;
     int dy = vecino.second - actual.second;
 
@@ -839,6 +862,39 @@ float IASystem::puntuacionAlineamiento(std::pair<int, int> actual, std::pair<int
     double magnitude = sqrt(dx * dx + dy * dy) * sqrt(velocidad.first * velocidad.first + velocidad.second * velocidad.second);
     
     return magnitude == 0 ? 0 : dotProduct / magnitude; // Coseno del ángulo entre ambos vectores   
+}
+
+float IASystem::puntosSeguridadCasilla(int x, int y, std::vector<std::vector<int>>& mapa){
+    int radio = 4;
+    float sumaBombas = 0.0f;
+    float sumaFuegos = 0.0f;
+    float alpha = 2.0f;
+    float beta = 10.0f;
+
+    for(int w=0;w<radio;w++) {
+        for(int i=y-w;i<=y+w;i++) {
+            for(int j=x-w;j<=x+w;j++) {
+                if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0 ){
+                    if(i==y-w || i==y+w || j==x-w || j==x+w){
+                        if(mapa[i][j] == 7) {//BOMBA
+                            sumaBombas += 1.0 / (1 + w);
+                        } else if (mapa[i][j] == 30) {//FUEGO
+                            sumaFuegos += 1.0 / pow(1 + w, 2);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 1 - exp(-(alpha * sumaBombas + beta * sumaFuegos));
+}
+
+bool puntosPowerUp(int x, int y, std::vector<std::vector<int>>& mapa) {
+    if(mapa[x][y] > 9 && mapa[x][y] < 18) {
+        return true;
+    } else {
+        return false;
+    }
 }
 /*
     Nodo recogerPW
