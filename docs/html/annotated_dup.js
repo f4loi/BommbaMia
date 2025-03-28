@@ -24,6 +24,7 @@ var annotated_dup =
     [ "CollisionController", "db/d60/classCollisionController.html", null ],
     [ "ColocarBomba", "d2/da5/classColocarBomba.html", null ],
     [ "Conexion", "d5/db0/classConexion.html", null ],
+    [ "Controles", "de/d73/classControles.html", null ],
     [ "CrearCaminoHuida", "d9/d0c/classCrearCaminoHuida.html", null ],
     [ "CrearCaminoIda", "dd/d20/classCrearCaminoIda.html", null ],
     [ "ElMotorRaylib", "d0/d4c/classElMotorRaylib.html", null ],

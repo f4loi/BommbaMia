@@ -37,6 +37,7 @@ var hierarchy =
     [ "EntityManager", "dd/d5f/classEntityManager.html", null ],
     [ "Escena", "df/db9/classEscena.html", [
       [ "Ajustes", "d6/d29/classAjustes.html", null ],
+      [ "Controles", "de/d73/classControles.html", null ],
       [ "GameOver", "dc/d53/classGameOver.html", null ],
       [ "Intro", "d9/dd0/classIntro.html", null ],
       [ "Juego", "db/d46/classJuego.html", null ],

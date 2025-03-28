@@ -1,6 +1,7 @@
 var dir_2a13adecbe118e6aa31c9852b51520e0 =
 [
     [ "ajustes.h", "de/db2/ajustes_8h_source.html", null ],
+    [ "controles.h", "dd/dc5/controles_8h_source.html", null ],
     [ "escena.h", "db/d81/escena_8h_source.html", null ],
     [ "gameOver.h", "d9/d78/gameOver_8h_source.html", null ],
     [ "intro.h", "da/d2f/intro_8h_source.html", null ],
