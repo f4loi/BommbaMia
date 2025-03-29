@@ -182,7 +182,7 @@ MiVector2 BellotaEngine::getWH(const std::string &nombre){
     AlmondTextura* textu = gestor.getRecurso<AlmondTextura>(nombre);
     int width = textu->getWidth();
     int height = textu->getHeight();
-    return {width, height};
+    return {static_cast<float>(width), static_cast<float>(height)};
 }
 
 
@@ -671,3 +671,9 @@ void BellotaEngine::CargarDecoraciones(float x, float y, float z, const std::str
     }
 
 }
+
+void BellotaEngine::DibujarTextosPropios(std::string texto, int x, int y){
+        
+}
+
+

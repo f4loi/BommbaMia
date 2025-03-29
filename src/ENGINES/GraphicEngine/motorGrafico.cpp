@@ -348,8 +348,8 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em, const std::vecto
 
 void ElMotorRaylib::dibujaHud(float r)
 {
-    DibujarTriangulos(arriba_derecha, abajo_izquierda, abajo_derecha, MY_BLUE);
-    DibujarTriangulos(arriba_derecha, arriba_izquierda, abajo_izquierda, MY_BLUE);
+    //DibujarTriangulos(arriba_derecha, abajo_izquierda, abajo_derecha, MY_BLUE);
+    //DibujarTriangulos(arriba_derecha, arriba_izquierda, abajo_izquierda, MY_BLUE);
 
     DibujarTextos("H", 60, 325, 35, MY_YELLOW);
     DibujarTextos("U", 80, 355, 35, MY_YELLOW);
@@ -526,6 +526,7 @@ void ElMotorRaylib::iniciarMotor()
     configurarCamara();
     // para pintar debugger
     pintaDebugger = true;
+    
 }
 
 /*
@@ -695,8 +696,10 @@ void ElMotorRaylib::DibujarTriangulos(MiVector2 ard, MiVector2 abi, MiVector2 ab
 void ElMotorRaylib::DibujarTextos(std::string texto, int x, int y, int TamanyoFuente, MiColor color)
 {
     //hay que hacerla
-    Color ColorRaylib = {color.r, color.g, color.b, color.a};
-    DrawText(texto.c_str(), x, y, TamanyoFuente, ColorRaylib);
+    //Color ColorRaylib = {color.r, color.g, color.b, color.a};
+    //DrawText(texto.c_str(), x, y, TamanyoFuente, ColorRaylib);
+    MotorDeJuegoPropio.DibujarTextosPropios(texto,x,y);
+
 }
 
 /*

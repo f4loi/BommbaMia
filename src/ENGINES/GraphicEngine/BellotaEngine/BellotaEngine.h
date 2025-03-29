@@ -16,6 +16,7 @@
 #include <GL/glew.h>
 #include <GLFW/glfw3.h> // Will drag system OpenGL headers
 
+
 class BellotaEngine {
 public:
 
@@ -44,6 +45,7 @@ public:
     void DibujarCubos(float x, float y, float z, double width, double height, double length, float r, float g, float b, float a);
     void CargarDecoraciones(float x, float y, float z, const std::string &nombre, float rota);
     MiVector2 getWH(const std::string &nombre);
+    void DibujarTextosPropios(std::string texto, int x, int y);
 
     //variables
     GLFWwindow* window; //puntero a la ventana que sera la que muestre el juego
@@ -60,6 +62,7 @@ public:
 
     // Variables miembro
     double tiempoTranscurrido = 0.0;
+
 
 private:
     
