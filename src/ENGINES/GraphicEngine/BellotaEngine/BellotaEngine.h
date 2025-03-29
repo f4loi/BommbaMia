@@ -39,6 +39,7 @@ public:
     void CrearCamara(glm::vec3 targetn, glm::vec3 upn, float fov, bool pers, glm::vec3 campos);
     double getTiempoAcumulado();
     void CargarPersonajes(float x, float y, float z, const std::string &nombre);
+    void CargarPersonajesRotacion(float x, float y, float z, const std::string &nombre, float rota);
     void SetTargetFPS(int fps); // Función para establecer el FPS objetivo
     int GetFPS();
     void ModificarCamara(glm::vec3 targetn, glm::vec3 upn, float fov, bool pers, glm::vec3 campos);

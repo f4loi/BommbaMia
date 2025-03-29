@@ -193,7 +193,30 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
             MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
         }else{
             const std::string& nombre = "assets/modelos/personajes.obj";
-            MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
+            //MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
+            bool pintado = false;
+
+            if (fisica.vz > 0){
+                MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,0.0f);
+                pintado = true;     
+            }
+            if (fisica.vz< 0){
+                MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,180.0f);
+                pintado = true;    
+            }
+            if (fisica.vx > 0){
+                MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,90.0f);
+                pintado = true;  
+            }
+            if (fisica.vx < 0)
+            {
+                MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,270.0f);
+                pintado = true;      
+            }
+            if(pintado == false){
+                MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
+                pintado = true; 
+            }
         }
 
 
