@@ -673,7 +673,24 @@ void BellotaEngine::CargarDecoraciones(float x, float y, float z, const std::str
 }
 
 void BellotaEngine::DibujarTextosPropios(std::string texto, int x, int y){
-        
+    int espacio = 15;  // Espacio entre caracteres
+    int ancho_digito = 20;  // Asumiendo que cada imagen de número tiene 20px de ancho
+
+    for (size_t i = 0; i < texto.size(); i++) {
+        char caracter = texto[i];
+        std::string nombre_textura;
+
+        if (caracter >= '0' && caracter <= '9') {
+            nombre_textura = "assets/sprites/Tiempo/" + std::to_string(caracter - '0') + "Numeros.png";
+        } else if (caracter == ':') {
+            nombre_textura = "assets/sprites/Tiempo/puntosNumeros.png";  // Imagen especial para ":"
+        }
+
+        int pos_x = x + i * (ancho_digito + espacio);
+
+        // Pintar cada carácter desde su imagen correspondiente
+        PintarSpriteTextura(nombre_textura, pos_x, y, 1.0f, 0.0f, 255.0f, 255.0f, 255.0f, 255.0f);
+    }
 }
 
 

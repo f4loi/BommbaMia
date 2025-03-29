@@ -351,9 +351,9 @@ void ElMotorRaylib::dibujaHud(float r)
     //DibujarTriangulos(arriba_derecha, abajo_izquierda, abajo_derecha, MY_BLUE);
     //DibujarTriangulos(arriba_derecha, arriba_izquierda, abajo_izquierda, MY_BLUE);
 
-    DibujarTextos("H", 60, 325, 35, MY_YELLOW);
-    DibujarTextos("U", 80, 355, 35, MY_YELLOW);
-    DibujarTextos("D", 100, 385, 35, MY_YELLOW);
+    // DibujarTextos("H", 60, 325, 35, MY_YELLOW);
+    // DibujarTextos("U", 80, 355, 35, MY_YELLOW);
+    // DibujarTextos("D", 100, 385, 35, MY_YELLOW);
 
     PintaTiempoJuego(r);
 }
@@ -438,7 +438,7 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
 
     ImGuiRendeUI(em, mapMatrix, physics);
 
-    //dibujaHud(r);
+    dibujaHud(r);
     dibujaBarraMoveOrDie(em);
     dibujaTiempoInicial(contadorCuadrosSegundosIniciales, animacion);
     //dibujaGameover(perdido);
@@ -612,10 +612,11 @@ void ElMotorRaylib::PintaTiempoJuego(float r)
 
     // Formatea el texto del tiempo
     char textoTiempo[64];
-    snprintf(textoTiempo, sizeof(textoTiempo), "Tiempo de JUEGO: %02d:%02d", minutosRestantes, segundosRestantes);
+    //snprintf(textoTiempo, sizeof(textoTiempo), "Tiempo de JUEGO: %02d:%02d", minutosRestantes, segundosRestantes);
+    snprintf(textoTiempo, sizeof(textoTiempo), "%02d:%02d", minutosRestantes, segundosRestantes);
 
     // Dibuja el texto en pantalla
-    DibujarTextos(textoTiempo, 100, 10, 20, MY_RED);
+    DibujarTextos(textoTiempo, 10, 10, 20, MY_RED);
 }
 
 /*
@@ -859,8 +860,8 @@ void ElMotorRaylib::dibujaBarraMoveOrDie(EntityManager &em)
     em.forEach(EntityType::PLAYER, [this, &em](const Entity &e)
                {
                    auto &fisica = em.fisicas.get(e.fisica_key); 
-                   DibujarRectangulo(10, 40, 200, 22, MY_LIGHTGRAY);
-                   DibujarRectangulo(10, 40, static_cast<int>(fisica.vida), 22, MY_MAROON); });
+                   DibujarRectangulo(10, 60, 200, 22, MY_LIGHTGRAY);
+                   DibujarRectangulo(10, 60, static_cast<int>(fisica.vida), 22, MY_MAROON); });
 }
 
 void ElMotorRaylib::ActivaPintadoDebbuger()
