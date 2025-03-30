@@ -551,10 +551,10 @@ void ElMotorRaylib::configurarCamara()
     // camera_.up = (Vector3){0.0f, 1.0f, 0.0f};         // Dirección hacia arriba
     // camera_.fovy = 45.0f;                             // Campo de visión
     // camera_.projection = CAMERA_PERSPECTIVE;          // Proyección en perspectiva
-    glm::vec3 camPosition = glm::vec3(2.0f, 20.0f, 16.0f);
+    glm::vec3 camPosition = glm::vec3(2.0f, 10.0f, 10.0f);
     glm::vec3 camtarget = glm::vec3(2.0f, 0.0f, 2.0f);
     glm::vec3 camup = glm::vec3(0.0f, 1.0f, 0.0f);
-    MotorDeJuegoPropio.CrearCamara(camtarget, camup, 45.0f, true, camPosition);
+    MotorDeJuegoPropio.CrearCamara(camtarget, camup, 65.0f, true, camPosition);
 
 }
 
@@ -1067,10 +1067,10 @@ void ElMotorRaylib::animacionInicio(bool &animacion)
     if (animacion)
     {
         // Posiciones iniciales y finales de la cámara
-        Vector3 posicionInicial = {2.0f, 20.0f, 16.0f};
-        Vector3 posicionFinal = {12.0f, 25.0f, 26.0f};
+        Vector3 posicionInicial = {2.0f, 10.0f, 10.0f};
+        Vector3 posicionFinal = {12.0f, 30.0f, 15.0f};
         Vector3 objetivoInicial = {2.0f, 0.0f, 2.0f};
-        Vector3 objetivoFinal = {12.0f, 0.0f, 13.4f};
+        Vector3 objetivoFinal = {12.0f, 0.0f, 8.5f};
 
         // Incrementar el tiempo transcurrido
         tiempoTranscurrido += MotorDeJuegoPropio.getTiempoAcumulado();
@@ -1095,7 +1095,7 @@ void ElMotorRaylib::animacionInicio(bool &animacion)
         glm::vec3 camPosition = glm::vec3(xc, yc, zc);
         glm::vec3 camtarget = glm::vec3(txc, tyc, tzc);
         glm::vec3 camup = glm::vec3(0.0f, 1.0f, 0.0f);
-        MotorDeJuegoPropio.ModificarCamara(camtarget, camup, 55.0f, true, camPosition);
+        MotorDeJuegoPropio.ModificarCamara(camtarget, camup, 65.0f, true, camPosition);
 
         // Si la animación ha terminado
         if (tiempoTranscurrido >= duracionAnimacion)
@@ -1105,10 +1105,11 @@ void ElMotorRaylib::animacionInicio(bool &animacion)
             // camera_.position = (Vector3){12.0f, 50.0f, 25.0f}; // Posición de la cámara
             // camera_.target = (Vector3){12.0f, 0.0f, 11.0f};
 
-            glm::vec3 camPosition = glm::vec3(12.0f, 25.0f, 26.0f);
-            glm::vec3 camtarget = glm::vec3(12.0f, 0.0f, 13.4f);
+            glm::vec3 camPosition = glm::vec3(12.0f, 30.0f, 15.0f); // Más alto y un poco más lejos
+            glm::vec3 camtarget = glm::vec3(12.0f, 0.0f, 8.5f); // Mantener el foco en el escenario
             glm::vec3 camup = glm::vec3(0.0f, 1.0f, 0.0f);
-            MotorDeJuegoPropio.ModificarCamara(camtarget, camup, 55.0f, true, camPosition);
+
+            MotorDeJuegoPropio.ModificarCamara(camtarget, camup, 65.0f, true, camPosition);
         }
     }
 }
