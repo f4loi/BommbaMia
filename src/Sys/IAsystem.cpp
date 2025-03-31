@@ -13,6 +13,8 @@ void IASystem::init(const std::vector<std::vector<int>>& mapSystem) {
     //limpio los nodos siempre antes de inicializar, para que no haya nada en el reser etc...
     grafo.limpiarNodos(); // Limpia el grafo, incluso si ya está vacío
     grafo.inicializar(mapSystem); // Llama al método `inicializar` del grafo para crear nodos y conexiones
+    filas = mapSystem.size();
+    columnas = mapSystem[0].size();
 
 }
 
@@ -713,14 +715,28 @@ float IASystem::pwObtenidos(EntityManager& em, Entity& entidad) const
 }
 
 //METODOs ENCONTRAR OBJETIVO
-std::vector<Conexion*> IASystem::valorarCasillas(int x, int y, std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& entidad, int id) {
+std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& entidad, int id) {
     auto &fisica = em.fisicas.get(entidad.fisica_key);
     float distancia = 0.0f;
     float auxPuntuacion = 0.0f;
     std::vector<std::tuple<int,int,float>> puntuacionPorCasilla;
+
+    //METEMOS EL RESTO DE ENEMIGOS PARA CALCULAR CON ELLOS
+    std::array<std::pair<int,int>,3> enemigosPos;
+    int counter = 0;
+    for(auto e : em.getEntitiesByType(EntityType::NPC)){
+        if(e.getId() != entidad.getId()){
+            enemigosPos[counter] = {em.fisicas.get(e.fisica_key).tileX, em.fisicas.get(e.fisica_key).tileZ};
+            counter++;
+        }
+    }
+    enemigosPos[counter] = {em.fisicas.get(em.getEntitiesByType(EntityType::PLAYER)[0].fisica_key).tileX, em.fisicas.get(em.getEntitiesByType(EntityType::PLAYER)[0].fisica_key).tileZ};
+
+
+
     for(int i=0;i<mapa.size();i++){
         for(int j=0;j<mapa[0].size();j++){
-            if(casillaEsSalva(mapa, em, j,i)){
+            if(casillaAtravesable(i,j,mapa)){
                 switch (id) {
                     case 0: //CAMINO
                         distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
@@ -744,7 +760,7 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y, std::vector<std::
 
                     case 3: //ATACAR
                         distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
-                        puntuacionPorCasilla.push_back({i, j, puntosDestruccionCruz(i,j,mapa) + 5.0f / (1 + distancia)});
+                        puntuacionPorCasilla.push_back({i, j, puntosAtacarCelda(std::make_pair(i,j), std::make_pair(x,y),mapa,enemigosPos) + 5.0f / (1 + distancia)});
                         break;
 
                     default:
@@ -779,10 +795,8 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y, std::vector<std::
     return elVeldaeroCamino;
 }
 
-float IASystem::puntosDestruccionCruz(int x, int y, std::vector<std::vector<int>>& mapa) {
+float IASystem::puntosDestruccionCruz(int x, int y, const std::vector<std::vector<int>>& mapa) {
     int rango = 3;
-    int filas = mapa.size();
-    int columnas = mapa[0].size();
 
     std::array<int,4> Up_Right_Down_Left {0,0,0,0};
     int freeSpaceCounter = 0;
@@ -816,7 +830,7 @@ float IASystem::puntosDestruccionCruz(int x, int y, std::vector<std::vector<int>
                 default:
                     break;
             }
-            if (Up_Right_Down_Left[j] != 1 && (xx >= 0 && xx < filas && yy >= 0 && yy < columnas)) {
+            if (Up_Right_Down_Left[j] != 1 && (enRangoMapa(xx,yy))) {
                 if (mapa[xx][yy] == 1) {
                     Up_Right_Down_Left[j] = 1;
                 } else if (Up_Right_Down_Left[j] == 2 && (mapa[xx][yy] == 0 || mapa[xx][yy] == 9 || (mapa[xx][yy] > 9 && mapa[xx][yy] < 18 ))) {
@@ -864,7 +878,7 @@ float IASystem::puntosAlineamientoEscape(std::pair<int, int> actual, std::pair<i
     return magnitude == 0 ? 0 : dotProduct / magnitude; // Coseno del ángulo entre ambos vectores   
 }
 
-float IASystem::puntosSeguridadCasilla(int x, int y, std::vector<std::vector<int>>& mapa){
+float IASystem::puntosSeguridadCasilla(int x, int y, const std::vector<std::vector<int>>& mapa){
     int radio = 4;
     float sumaBombas = 0.0f;
     float sumaFuegos = 0.0f;
@@ -874,7 +888,7 @@ float IASystem::puntosSeguridadCasilla(int x, int y, std::vector<std::vector<int
     for(int w=0;w<radio;w++) {
         for(int i=y-w;i<=y+w;i++) {
             for(int j=x-w;j<=x+w;j++) {
-                if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0 ){
+                if(enRangoMapa(i,j)){
                     if(i==y-w || i==y+w || j==x-w || j==x+w){
                         if(mapa[i][j] == 7) {//BOMBA
                             sumaBombas += 1.0 / (1 + w);
@@ -889,12 +903,76 @@ float IASystem::puntosSeguridadCasilla(int x, int y, std::vector<std::vector<int
     return 1 - exp(-(alpha * sumaBombas + beta * sumaFuegos));
 }
 
-bool puntosPowerUp(int x, int y, std::vector<std::vector<int>>& mapa) {
+bool IASystem::puntosPowerUp(int x, int y, const std::vector<std::vector<int>>& mapa) {
     if(mapa[x][y] > 9 && mapa[x][y] < 18) {
         return true;
     } else {
         return false;
     }
+}
+
+float IASystem::puntosAtacarCelda(const std::pair<int,int>& objetivo,const std::pair<int,int>& player, const std::vector<std::vector<int>>& mapa, const std::array<std::pair<int,int>,3> enemigos) {
+    float score = 0.0;
+    int radioBomba = 3;
+
+    // Revisar todas las direcciones de explosión (arriba, abajo, izquierda, derecha)
+    std::array<std::pair<int, int>, 4> direcciones = {std::make_pair(1, 0), std::make_pair(-1, 0), std::make_pair(0, 1), std::make_pair(0, -1)};
+
+    for (auto dir : direcciones) {
+        for (int i = 1; i <= radioBomba; i++) {
+            int nx = objetivo.first + dir.first * i;
+            int ny = objetivo.second + dir.second * i;
+
+            if (!enRangoMapa(nx, ny)) break; // Si sale del mapa, detener búsqueda
+
+            // Si hay un bloque indestructible, la explosión no continúa
+            if (mapa[nx][ny] == SOLIDO) break;
+
+            // Si hay un bloque destructible, darle puntuación y detener explosión
+            if (mapa[nx][ny] == DESTRUIBLE) {
+                score += 50;
+                break;
+            }
+
+            // Verificar si hay un enemigo en la zona de explosión
+            for (const auto &enemigo : enemigos) {
+                if (enemigo.first== nx && enemigo.second == ny) {
+                    score += 100; // Golpear a un enemigo es prioritario
+                }
+            }
+        }
+    }
+
+    // Penalización si el jugador se pone en peligro con la bomba
+    for (auto dir : direcciones) {
+        for (int i = 1; i <= radioBomba; i++) {
+            int nx = objetivo.first + dir.first * i;
+            int ny = objetivo.second + dir.second * i;
+
+            if (!enRangoMapa(nx, ny)) break;
+            if (mapa[nx][ny] == SOLIDO) break;
+
+            if (nx == player.first && ny == player.second) {
+                score -= 150; // Penalizar fuerte si el jugador se pone en peligro
+            }
+        }
+    }
+
+    return score;
+}
+
+bool IASystem::casillaAtravesable(int x, int y, const std::vector<std::vector<int>>& mapa){
+    if(mapa[x][y] == 0 || mapa[x][y] == 9 || (mapa[x][y] > 9 && mapa[x][y] < 18)) {
+        return true;
+    }
+    return false;
+}
+
+bool IASystem::enRangoMapa(int x, int y){
+    if( x >= 0 && x < filas && y >= 0 & y < columnas){
+        return true;
+    } 
+    return false;
 }
 /*
     Nodo recogerPW

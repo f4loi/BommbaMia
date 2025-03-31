@@ -24,8 +24,8 @@ class IASystem
 {
 private:
     Grafo grafo; // Instancia del grafo usado por el sistema de IA
-    // SimpleHeuristic heuristic;
-
+    int filas = 0;
+    int columnas = 0;
 public:
     // Inicialización del sistema
     void init(const std::vector<std::vector<int>>& mapSystem); // Configura los nodos y conexiones del grafo
@@ -51,6 +51,9 @@ public:
 
     // Funciones Utility
     bool casillaEsSalva(std::vector<std::vector<int>> mapa, EntityManager &em, int miposx, int miposz) const;
+    bool casillaAtravesable(int x, int y, const std::vector<std::vector<int>>& mapa);
+    bool enRangoMapa(int x, int y);
+
 
     bool calcularDanger(EntityManager &, Entity &, std::vector<std::vector<int>>) const;
     float calcularBombaCercana(EntityManager &em, Entity &entidad) const;
@@ -97,11 +100,14 @@ public:
 
 
     //METODOS CALCULO OBJETIVO CAMINO
-    float puntosDestruccionCruz(int x, int y, std::vector<std::vector<int>>& mapa);
+    float puntosDestruccionCruz(int x, int y, const std::vector<std::vector<int>>& mapa);
     float puntosAlineamientoEscape(std::pair<int, int> actual, std::pair<int, int> vecino, std::pair<int, int> velocidad);
-    float puntosSeguridadCasilla(int x, int y, std::vector<std::vector<int>>& mapa);
+    float puntosSeguridadCasilla(int x, int y, const std::vector<std::vector<int>>& mapa);
+    bool puntosPowerUp(int x, int y, const std::vector<std::vector<int>>& mapa);
+    float puntosAtacarCelda(const std::pair<int,int>& objetivo,const std::pair<int,int>& player, const std::vector<std::vector<int>>& mapa, const std::array<std::pair<int,int>,3> enemigos);
 
-    std::vector<Conexion*> valorarCasillas(int x, int y, std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& entidad, int id);
+
+    std::vector<Conexion*> valorarCasillas(int x, int y, const std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& entidad, int id);
 
 };
 
