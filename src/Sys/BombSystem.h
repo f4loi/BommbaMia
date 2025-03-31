@@ -5,8 +5,11 @@
 #include "../ENGINES/AlmondSE/FmodSoundEngine.h"
 #include "../utils/Const.h"
 #include "../Sys/MapSystem.h"
+#include "IAsystem.h"
 
 class BombSystem {
+private:
+    IASystem* iaSystemPtr;
 public:
     // Creación de bomba
     void crearBomba(const Entity &jugador, EntityManager &em, MapSystem &mapSystem);
@@ -19,6 +22,11 @@ public:
 
     //Buscar la celda libre
     void buscarTileLibre(fisicaComponent &fisica, MapSystem &mapSystem);
+
+    //Guarda IASystem como referencia
+    void saveIaSystem(IASystem& iaSystem) {
+        iaSystemPtr = &iaSystem;
+    }
 };
 
 #endif

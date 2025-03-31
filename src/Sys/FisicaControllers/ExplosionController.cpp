@@ -75,11 +75,12 @@ void ExplosionController::procesarPowerUp(int tileValue, int tileX, int tileZ, c
 
         // Actualizar la matriz del mapa con el tipo de power-up
         mapSystem.setTile(tileX, tileZ, powerUpType);
+        iaSystem->getGrafo().actualizarZonaInfluencia(tileZ, tileX, mapSystem.getMap());
     }
     else
     {
         // Actualizar la matriz del mapa como bloque vacío
-        mapSystem.setTile(tileX, tileZ, 0);
+        mapSystem.setTile(tileX, tileZ, 0);        
     }
 }
 
@@ -142,10 +143,11 @@ void ExplosionController::actualizarExplosionRastro(float deltaTime, EntityManag
             std::remove_if(
                 bombaComp.explosionRastros.begin(),
                 bombaComp.explosionRastros.end(),
-                [&mapSystem, deltaTime](ExplosionRastro &rastro) {
+                [this, &mapSystem, deltaTime](ExplosionRastro &rastro) {
                     rastro.remainingTime -= deltaTime;
                     if (rastro.remainingTime <= 0) {
                         mapSystem.setTile(rastro.tileX, rastro.tileZ, 0); // Restaurar casilla a 0
+                        iaSystem->getGrafo().actualizarZonaInfluencia(rastro.tileZ, rastro.tileX, mapSystem.getMap());
                         return true;
                     }
                     return false;
@@ -245,6 +247,8 @@ std::vector<Entity> ExplosionController::calcularExplosion(EntityManager &em, fi
             mapSystem.setTile(checkX, checkZ, BOMBA);
             
             mapSystem.setTileColor(checkX, checkZ, bombaComp.ownerId+1);
+
+            iaSystem->getGrafo().actualizarZonaInfluencia(checkZ,checkX, mapSystem.getMap());
             
         }
     }
