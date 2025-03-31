@@ -217,6 +217,17 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
                 MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
                 pintado = true; 
             }
+
+            int bombita = bomb.maxBombs - bomb.bombsPlaced;
+            // Ruta de la imagen con el número de bombas restantes
+            std::string nombreNumero = "assets/sprites/Tiempo/" + std::to_string(bombita) + "Numeros.png";
+            int logoX = 50;             // Centrado horizontalmente
+            int logoY = 90;                       // Posición vertical
+            float logoScale = 1.0f;                // Escala predeterminada
+            float logoRotation = 0.0f;             // Sin rotación
+            MiColor fondo(255, 255, 255, 255);
+
+            DibujarTextura(nombreNumero,  logoX, logoY, logoScale, logoRotation, fondo);
         }
 
 
@@ -433,6 +444,14 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em, const std::vecto
 
 void ElMotorRaylib::dibujaHud(float r)
 {
+    const std::string& nombre = "assets/sprites/bombaHUD.png";
+            int logoX = 10;             // Centrado horizontalmente
+            int logoY = 82;                       // Posición vertical
+            float logoScale = 1.0f;                // Escala predeterminada
+            float logoRotation = 0.0f;             // Sin rotación
+            MiColor fondo(255, 255, 255, 255);
+
+            DibujarTextura(nombre,  logoX, logoY, logoScale, logoRotation, fondo);
     //DibujarTriangulos(arriba_derecha, abajo_izquierda, abajo_derecha, MY_BLUE);
     //DibujarTriangulos(arriba_derecha, arriba_izquierda, abajo_izquierda, MY_BLUE);
 
