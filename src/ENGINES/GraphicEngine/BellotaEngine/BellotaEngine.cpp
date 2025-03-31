@@ -483,6 +483,40 @@ void BellotaEngine::CargarPersonajes(float x, float y, float z, const std::strin
 
 }
 
+
+
+void BellotaEngine::CargarPW(float x, float y, float z,float rota, const std::string &nombre){
+    //creo el nodo que contendra el modelo
+    nodosJuego.push_back(std::make_unique<AlmondNode>());
+    //lo añado al padre que es personajes
+    //lo obtengo porque es el ultimo que he metido
+    AlmondNode* nodoPersonaje = nodosJuego.back().get();
+    nodosJuego[3]->addHijo(nodoPersonaje);  // nEscena -> personajes
+    nodoPersonaje->trasladar(glm::vec3(x, y, z));
+    nodoPersonaje->setRotacion(glm::vec3(0.0f, rota, 0.0f));
+
+    nodoPersonaje->setEntidad(std::make_unique<AlmondEntidadModelo>());
+
+    auto entidad = nodoPersonaje->getEntidad();
+    if (entidad) {
+        // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
+        //         << ", Dirección de la entidad: " << entidad << std::endl;
+    } else {
+        std::cerr << "Entidad es nula." << std::endl;
+    }
+
+    if (auto* entidadModelo = dynamic_cast<AlmondEntidadModelo*>(entidad)) {
+        //std::cout << "Entidad modelo correctamente asignada." << std::endl;
+        entidadModelo->guardarGestor(&gestor);
+        entidadModelo->cargarModelo(nombre, &gestor);
+    } else {
+        std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadModelo." << std::endl;
+    }
+
+}
+
+
+
 void BellotaEngine::CargarPersonajesRotacion(float x, float y, float z, const std::string &nombre, float rota){
     //creo el nodo que contendra el modelo
     nodosJuego.push_back(std::make_unique<AlmondNode>());
