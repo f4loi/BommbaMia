@@ -74,8 +74,8 @@ void ExplosionController::procesarPowerUp(int tileValue, int tileX, int tileZ, c
         em.createEntityComponents(powerUp, fisicaPowerUp, renderPowerUp, powerUpComp, soundPowerUp, bombaPowerUp, pwuptieneBT);
 
         // Actualizar la matriz del mapa con el tipo de power-up
+        iaSystem->getGrafo().actualizarZonaInfluencia(tileZ, tileX, mapSystem.getMap(), true);
         mapSystem.setTile(tileX, tileZ, powerUpType);
-        iaSystem->getGrafo().actualizarZonaInfluencia(tileZ, tileX, mapSystem.getMap());
     }
     else
     {
@@ -146,9 +146,11 @@ void ExplosionController::actualizarExplosionRastro(float deltaTime, EntityManag
                 [this, &mapSystem, deltaTime](ExplosionRastro &rastro) {
                     rastro.remainingTime -= deltaTime;
                     if (rastro.remainingTime <= 0) {
-                        mapSystem.setTile(rastro.tileX, rastro.tileZ, 0); // Restaurar casilla a 0
-                        iaSystem->getGrafo().actualizarZonaInfluencia(rastro.tileZ, rastro.tileX, mapSystem.getMap());
-                        return true;
+                        if(mapSystem.getTile(rastro.tileX, rastro.tileZ) < 10){
+                            iaSystem->getGrafo().actualizarZonaInfluencia(rastro.tileZ, rastro.tileX, mapSystem.getMap(), false);
+                            mapSystem.setTile(rastro.tileX, rastro.tileZ, 0); // Restaurar casilla a 0
+                            return true;
+                        }
                     }
                     return false;
                 }),
@@ -244,11 +246,11 @@ std::vector<Entity> ExplosionController::calcularExplosion(EntityManager &em, fi
 
             // Si no hay colisión, añadir rastro a la bomba actual
             bombaComp.explosionRastros.push_back({bombaComp.explosionDuration, checkX, checkZ});
-            mapSystem.setTile(checkX, checkZ, BOMBA);
-            
-            mapSystem.setTileColor(checkX, checkZ, bombaComp.ownerId+1);
-
-            iaSystem->getGrafo().actualizarZonaInfluencia(checkZ,checkX, mapSystem.getMap());
+            if(mapSystem.getTile(checkX, checkZ) < 10){
+                iaSystem->getGrafo().actualizarZonaInfluencia(checkZ,checkX, mapSystem.getMap(), true);
+                mapSystem.setTile(checkX, checkZ, BOMBA);                
+                mapSystem.setTileColor(checkX, checkZ, bombaComp.ownerId+1);
+            }
             
         }
     }

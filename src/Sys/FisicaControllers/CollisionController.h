@@ -4,6 +4,7 @@
 #include "../../AlmondGE/EntityManager.h"
 #include "../../utils/miVector3.h"
 
+
 class GameplaySystem;
 
 class CollisionController{
@@ -14,8 +15,8 @@ public:
     bool collisionConBloques(BoundingBOX bb, EntityManager &em, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem);
     bool irrompibleCollision(BoundingBOX &playerBB, const std::vector<std::vector<int>> &mapMatrix);
     bool destruibleCollision(BoundingBOX &playerBB, EntityManager &em);
-    void recogerPowerUp (EntityManager &em, GameplaySystem &gameplaySystem);
-    void collisionPersonajePowerUp(EntityManager &em, Entity &e, GameplaySystem &gameplaySystem);
+    void recogerPowerUp (EntityManager &em, GameplaySystem &gameplaySystem, MapSystem &mapSystem);
+    void collisionPersonajePowerUp(EntityManager &em, Entity &e, GameplaySystem &gameplaySystem, MapSystem &mapSystem);
     void collisionPersonajeBomba(EntityManager &em, Entity &e, MapSystem &mapSystem);
     void empujarBomba(EntityManager &em, Entity &bomba, MiVector3 &direccionEnLaQueChoca, MapSystem &mapSystem);
 

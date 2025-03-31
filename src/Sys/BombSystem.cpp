@@ -44,8 +44,8 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em, MapSystem 
 
         bombComp.bombsPlaced++;
         // Actualizar el mapa con las coordenadas de la celda donde se coloca la bomba
+        iaSystemPtr->getGrafo().actualizarZonaInfluencia(gridZ,gridX,mapSystem.getMap(), true);
         mapSystem.setTile(gridX, gridZ, BOMBA);
-        iaSystemPtr->getGrafo().actualizarZonaInfluencia(gridZ,gridX,mapSystem.getMap());
     }
 }
 
@@ -77,10 +77,9 @@ void BombSystem::updateBombs(EntityManager &em, AlmondSE *soundEngine, float del
             bombComp.explosionDuration -= deltaTime;
             if (bombComp.explosionDuration <= 0.0f){
                 bombsToRemove.push_back(b.id);
+                iaSystemPtr->getGrafo().actualizarZonaInfluencia(fisica.z/2,fisica.x/2,mapSystem.getMap(), false);
                 mapSystem.setTile(fisica.x/2, fisica.z/2, 0); // Bloque vacío
                 mapSystem.setTileColor(fisica.x/2, fisica.z/2, bombComp.ownerId+1);
-                iaSystemPtr->getGrafo().actualizarZonaInfluencia(fisica.z/2,fisica.x/2,mapSystem.getMap());
-
             }
         }
     }

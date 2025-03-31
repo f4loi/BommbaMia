@@ -3,8 +3,9 @@
 #include <iostream>
 #include <algorithm>
 #include <cmath>
-#include "MapSystem.h"
 #include "GameplaySystem.h"
+#include "MapSystem.h"
+
 
 
 
@@ -162,14 +163,14 @@ std::vector<MiVector3> CollisionController::getPosicionesCubos(const std::vector
     return posiciones;
 }
 
-void CollisionController::recogerPowerUp(EntityManager &em, GameplaySystem &gameplaySystem){
+void CollisionController::recogerPowerUp(EntityManager &em, GameplaySystem &gameplaySystem, MapSystem &mapSystem){
     //Recoger el PLAYER el powerup
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
-    collisionPersonajePowerUp(em, player, gameplaySystem);
+    collisionPersonajePowerUp(em, player, gameplaySystem, mapSystem);
 
     //Recoger los NPCs el powerup
     for(auto& npc : em.getEntitiesByType(EntityType::NPC)){
-    collisionPersonajePowerUp(em, npc, gameplaySystem);
+    collisionPersonajePowerUp(em, npc, gameplaySystem, mapSystem);
     }
 }
 
@@ -179,7 +180,7 @@ void CollisionController::recogerPowerUp(EntityManager &em, GameplaySystem &game
     INPUT: EntityManager, Entity, GameplaySystem
     OUTPUT: Nada
 */
-void CollisionController::collisionPersonajePowerUp(EntityManager &em, Entity &e, GameplaySystem &gameplay)
+void CollisionController::collisionPersonajePowerUp(EntityManager &em, Entity &e, GameplaySystem &gameplay, MapSystem &mapSystem)
 {
     auto &jugador = em.fisicas.get(e.fisica_key);
     auto &jugadorPW = em.powerUps.get(e.powerUp_key);
@@ -195,10 +196,16 @@ void CollisionController::collisionPersonajePowerUp(EntityManager &em, Entity &e
 
             if (checkBoxesCollision(jugador.boundingBox, powerupFisicas.boundingBox))
             {
+                int tileX = static_cast<int>(round(powerupFisicas.x / 2.0f));
+                int tileZ = static_cast<int>(round(powerupFisicas.z / 2.0f));
                 // Se le añade el powerUp al jugador, se le aplica y se borra
                 jugadorPW.collectedPowerUps.push_back(powerup.type);
                 gameplay.aplicarPowerUp(e, powerup.type);
                 em.eraseEntity(entidad.id);
+                
+                iaSystem->getGrafo().actualizarZonaInfluencia(checkZ,checkX, mapSystem.getMap(), true);
+                
+                mapSystem.setTile(tileX, tileZ, 0);
             }
         }
     }

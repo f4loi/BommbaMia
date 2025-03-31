@@ -24,7 +24,7 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
     movementController.moverNPC(em);
    
     //Maneja las colisiones del personaje
-    collisionController.recogerPowerUp(em, gameplaySystem);
+    collisionController.recogerPowerUp(em, gameplaySystem, mapSystem);
     //collisionController.collisionPersonajePowerUp(em, player, gameplaySystem);
     collisionController.collisionPersonajeBomba(em, player, mapSystem);
 
