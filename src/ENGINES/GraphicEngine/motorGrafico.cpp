@@ -455,6 +455,7 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
     pintarDecoraciones();   //para pintar las decoraciones del mapa
     auto player = em.getEntityOfType(EntityType::PLAYER);
     auto &fisicaPLAYER = em.fisicas.get(player.fisica_key);
+    auto npcs = em.getEntitiesByType(EntityType::NPC);
 
     if (fisicaPLAYER.estaMuerto == false)
     {
@@ -500,7 +501,13 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
                { this->dibujaEntidad(em, e, physics); });
 
     em.forEach(EntityType::NPC, [this, &em, &physics](const Entity &e)
-               { this->dibujaEntidad(em, e, physics); });
+    {
+        auto &fisicaNPC = em.fisicas.get(e.fisica_key);
+        if (!fisicaNPC.estaMuerto) {
+            this->dibujaEntidad(em, e, physics);
+        }
+    });
+
 
     em.forEach(EntityType::POWERUP, [this, &em, &physics](const Entity &e)
                { this->dibujaEntidad(em, e, physics); });
