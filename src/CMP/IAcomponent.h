@@ -87,6 +87,27 @@ struct iaComponent {
 
     //Variable para el scheduler
     int sliceStep{0};
+
+    //debugger nuevo
+    int caminoi{0};
+    int caminoj{0};
+    float caminolargo{0.0f};
+
+    int huiri{0};
+    int huirj{0};
+    float huirlargo{0.0f};
+
+    int poweri{0};
+    int powerj{0};
+    float powerlargo{0.0f};
+
+    int atacari{0};
+    int atacarj{0};
+    float atacarlargo{0.0f};
+
+    int defaulti{0};
+    int defaultj{0};
+    float defaultlargo{0.0f};
 };
 
 
