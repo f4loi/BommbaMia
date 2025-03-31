@@ -36,6 +36,8 @@ public:
     virtual void addAction(std::shared_ptr<Action> action) = 0;
     TaskStatus getStatus() const { return status; }
     void setStatusRunning() { status = TaskStatus::RUNNING; }
+    void setStatusSuccess() { status = TaskStatus::SUCCESS; }
+    void setStatusWaiting() { status = TaskStatus::WAITING; }
 
 
     // Método para ejecutar la acción del nodo
