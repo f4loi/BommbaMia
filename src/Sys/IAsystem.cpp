@@ -167,7 +167,7 @@ bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vecto
     auto &iaComponent = em.ia.get(entidad.ia_key);
 
     auto start = std::chrono::high_resolution_clock::now();
-    auto end = start + std::chrono::milliseconds(50000);
+    auto end = start + std::chrono::milliseconds(5);
 
     if (iaComponent.sliceStep == 0) {
         // Paso 0: Actualizar variables de utilidad.
