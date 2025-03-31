@@ -12,7 +12,7 @@ void Win::iniciarWin()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
 
-    //ENTIDADES
+    // ENTIDADES
     Entity &win = em.createEntity(EntityType::BUTTON);
     fisicaComponent fisicaBoton{};
     MiColor colorPersonalizado(0, 0, 0, 0);
@@ -22,16 +22,15 @@ void Win::iniciarWin()
     se.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
     se.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
     se.looping = false;                           // No en bucle
-    se.isPlaying = false;                         // No está reproduciéndose inicialmente   
+    se.isPlaying = false;                         // No está reproduciéndose inicialmente
     se.volume = 1.0f;                             // Volumen predeterminado
     soundBoton.addSoundEvent(se);
     powerUpComponent powerBloqueBoton{};
     bombaComponent bombaBoton{};
     iaComponent botontieneBT{false};
     buttonComponent buttonBoton{
-        1, motorRaylib.GetAnchuraPantalla()/2, motorRaylib.GetAlturaPantalla()/2, 1280, 720, "assets/sprites/salir.png", "assets/sprites/salirHover.png", "assets/sprites/salir.png", false};
+        1, 600, 360, 1280, 720, "assets/sprites/win.png", "assets/sprites/winHover.png", "assets/sprites/win.png", false};
     em.createEntityComponents(win, fisicaBoton, renderBoton, powerBloqueBoton, soundBoton, bombaBoton, botontieneBT, buttonBoton);
-
 
 }
 

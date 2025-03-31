@@ -30,7 +30,7 @@ void GameOver::iniciarGameOver()
     bombaComponent bombaBoton{};
     iaComponent botontieneBT{false};
     buttonComponent buttonBoton{
-        1, motorRaylib.GetAnchuraPantalla() / 2, motorRaylib.GetAlturaPantalla() / 2, 1280, 720, "assets/sprites/salir.png", "assets/sprites/salirHover.png", "assets/sprites/salir.png", false};
+        1, 600, 360, 1280, 720, "assets/sprites/gameOver.png", "assets/sprites/gameOverHover.png", "assets/sprites/gameOver.png", false};
     em.createEntityComponents(win, fisicaBoton, renderBoton, powerBloqueBoton, soundBoton, bombaBoton, botontieneBT, buttonBoton);
 }
 
