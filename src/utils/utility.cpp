@@ -538,6 +538,7 @@ float CrearCamino::calculateUtility(EntityManager& em, Entity& e) const {
 void UtilitySelector::evaluateAndExecute(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
     float maxUtility = -std::numeric_limits<float>::infinity();
     std::shared_ptr<Action> bestAction = nullptr;
+    auto &iacomponentVariables = em.ia.get(e.ia_key);
 
     int contador = 0;
 
@@ -552,18 +553,23 @@ void UtilitySelector::evaluateAndExecute(std::vector<std::vector<int>> mapa, Ent
         {
         case 0:
             std::cout<<"HUIDA ::  |"<<utility<<"|\n";
+            iacomponentVariables.caminolargo = utility;
             break;
         case 1:
             std::cout<<"CAMINO :: |"<<utility<<"|\n";
+            iacomponentVariables.huirlargo = utility;
             break;
         case 2:
             std::cout<<"WAIT ::   |"<<utility<<"|\n";
+            iacomponentVariables.powerlargo = utility;
             break;
         case 3:
             std::cout<<"ATACAR :: |"<<utility<<"|\n";
+            iacomponentVariables.atacarlargo = utility;
             break;
         case 4:
             std::cout<<"TAKEPW :: |"<<utility<<"|\n";
+            iacomponentVariables.defaultlargo = utility;
             break;
         
         default:
