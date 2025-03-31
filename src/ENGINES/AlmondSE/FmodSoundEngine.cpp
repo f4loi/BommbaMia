@@ -69,7 +69,7 @@ void FmodSoundEngine::shutdown()
         system = nullptr;
     }
 
-    std::cout << "FMOD system shut down." << std::endl;
+    // std::cout << "FMOD system shut down." << std::endl;
 }
 
 void FmodSoundEngine::update()
@@ -186,7 +186,7 @@ void FmodSoundEngine::loadBank(const std::string &bankPath)
     }
 
     banks[bankPath] = bank;
-    std::cout << "Bank loaded: " << bankPath << std::endl;
+    // std::cout << "Bank loaded: " << bankPath << std::endl;
 }
 
 

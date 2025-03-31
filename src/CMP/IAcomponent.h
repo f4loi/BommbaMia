@@ -4,6 +4,14 @@
 #include "../utils/utility.h"
 #include "../utils/graph.h"
 
+enum struct NodoClass {
+    WAIT,
+    ATACAR,
+    HUIR,
+    CAMINO,
+    POWERUP
+};
+
 struct iaComponent {
     bool tieneBT{};
 
@@ -57,7 +65,7 @@ struct iaComponent {
     std::shared_ptr<Action> colocarBomba;
     std::shared_ptr<Action> crearCamino;
 
-    std::shared_ptr<Action> nodoActual;
+    NodoClass nodoActual;
 
     std::vector<Conexion*>  camino;
     std::vector<Conexion*>  caminoHuida;

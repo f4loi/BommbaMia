@@ -23,7 +23,7 @@ Juego::Juego(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine)
       inputSystem(&eventSystem),
       seleccionActual(0),
       tiempoRestante(0.0f),
-      minutosDeJuego(1),
+      minutosDeJuego(3),
       contadorCuadrosJuego(0),
       compruebaJuego(true),
       mapSystem(15, 13),
@@ -269,7 +269,7 @@ void Juego::bucleJuegoUpdate()
         if (!segundosIniciales && !perdido && !animacion)
         {
             Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
-            soundEngine->playSound(em, musicaPartida);
+            // soundEngine->playSound(em, musicaPartida);
             if (this->getESM()->estado == 3)
             {
                 soundEngine->pauseSound(em, musicaPartida, true);

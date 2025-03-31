@@ -159,6 +159,8 @@ bool Wait::invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entity&
    
     auto start = std::chrono::high_resolution_clock::now();
     if(start<end){
+        auto& iaComponent = em.ia.get(e.ia_key);
+        iaComponent.nodoActual = NodoClass::WAIT;
         return run(mapa, em, e, iaSystem, BombSystem, mapsystem, end);
     }else{
         return false;
@@ -168,6 +170,8 @@ bool Wait::invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entity&
 bool Huir::invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
     auto start = std::chrono::high_resolution_clock::now();
     if(start<end){
+        auto& iaComponent = em.ia.get(e.ia_key);
+        iaComponent.nodoActual = NodoClass::HUIR;
         return run(mapa, em, e, iaSystem, BombSystem, mapsystem, end);
     }else{
         return false;
@@ -177,6 +181,8 @@ bool Huir::invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entity&
 bool Camino::invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
     auto start = std::chrono::high_resolution_clock::now();
     if(start<end){
+        auto& iaComponent = em.ia.get(e.ia_key);
+        iaComponent.nodoActual = NodoClass::CAMINO;
         return run(mapa, em, e, iaSystem, BombSystem, mapsystem, end);
     }else{
         return false;
@@ -186,6 +192,8 @@ bool Camino::invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entit
 bool Atacar::invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
     auto start = std::chrono::high_resolution_clock::now();
     if(start<end){
+        auto& iaComponent = em.ia.get(e.ia_key);
+        iaComponent.nodoActual = NodoClass::ATACAR;
         return run(mapa, em, e, iaSystem, BombSystem, mapsystem, end);
     }else{
         return false;
@@ -195,6 +203,8 @@ bool Atacar::invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entit
 bool RecogerPowerup::invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
     auto start = std::chrono::high_resolution_clock::now();
     if(start<end){
+        auto& iaComponent = em.ia.get(e.ia_key);
+        iaComponent.nodoActual = NodoClass::POWERUP;
         return run(mapa, em, e, iaSystem, BombSystem, mapsystem, end);
     }else{
         return false;
@@ -244,9 +254,8 @@ bool CrearCamino::invoke(std::vector<std::vector<int>> mapa, EntityManager& em, 
     OUTPUT -> NO
 */
 bool Wait::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const{
-    std::cout<<"Ejecuto nodo Wait\n";
+    // std::cout<<"Ejecuto nodo Wait\n";
     auto &iaComponent = em.ia.get(e.ia_key);
-    iaComponent.nodoActual = iaComponent.Wait;
 }
 
 /*
@@ -255,9 +264,8 @@ bool Wait::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e,
     HAce el while raro
 */
 bool Huir::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const{
-    std::cout<<"Ejecuto nodo Huir\n";
+    // std::cout<<"Ejecuto nodo Huir\n";
     auto &iaComponent = em.ia.get(e.ia_key);
-    iaComponent.nodoActual = iaComponent.Huir;
 
     int i = 0;
     bool r = true;
@@ -293,9 +301,8 @@ bool Huir::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e,
     OUTPUT -> NO -> Guarda el camino en caminoNPC
 */
 bool Camino::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const{
-    std::cout<<"Ejecuto nodo Camino\n";
+    // std::cout<<"Ejecuto nodo Camino\n";
     auto &iaComponent = em.ia.get(e.ia_key);
-    iaComponent.nodoActual = iaComponent.Camino;
 
     int i = 0;
     bool r = true;
@@ -326,9 +333,8 @@ bool Camino::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& 
 }
 
 bool Atacar::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const{
-    std::cout<<"Ejecuto nodo Atacar\n";
+    // std::cout<<"Ejecuto nodo Atacar\n";
     auto &iaComponent = em.ia.get(e.ia_key);
-    iaComponent.nodoActual = iaComponent.Atacar;
 
     int i = 0;
     bool r = true;
@@ -359,9 +365,8 @@ bool Atacar::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& 
 }
 
 bool RecogerPowerup::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const{
-    std::cout<<"Ejecuto nodo RPW\n";
+    // std::cout<<"Ejecuto nodo RPW\n";
     auto &iaComponent = em.ia.get(e.ia_key);
-    iaComponent.nodoActual = iaComponent.RecogerPowerup;
     
     int i = 0;
     bool r = true;
@@ -397,7 +402,7 @@ bool RecogerPowerup::run(std::vector<std::vector<int>> mapa, EntityManager& em, 
     OUTPUT -> NO -> El resultado es el movimiento mediante las fisics
 */
 bool MoverNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const{
-    std::cout<<"MOVIENDOME\n";
+    // std::cout<<"MOVIENDOME\n";
     
     iaSystem.actualizarCamino(em, e);
 
@@ -415,8 +420,8 @@ bool MoverNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity
 bool ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const{
 
     auto &iaComponent = em.ia.get(e.ia_key);
-    std::cout<<"BOMBA\n";
-    // bombsystem.crearBomba(e, em, mapsystem);
+    // std::cout<<"BOMBA\n";
+    bombsystem.crearBomba(e, em, mapsystem);
     iaComponent.inPositionToPlaceBomb = false;
 
     iaComponent.estadoDebugger = 4;
@@ -433,8 +438,27 @@ bool ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& em, En
 bool CrearCamino::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const{
     auto &iaComponent = em.ia.get(e.ia_key);
     auto &fisicaComponent = em.fisicas.get(e.fisica_key);
-    iaComponent.camino = iaSystem.valorarCasillas(fisicaComponent.tileZ, fisicaComponent.tileX, mapa, em, e, 3);
-    std::cout<<"CreoCamino\n";
+    switch (iaComponent.nodoActual){
+        case NodoClass::CAMINO:
+            iaComponent.camino = iaSystem.valorarCasillas(fisicaComponent.tileZ, fisicaComponent.tileX, mapa, em, e, 0);
+            break;
+
+        case NodoClass::HUIR:
+            iaComponent.camino = iaSystem.valorarCasillas(fisicaComponent.tileZ, fisicaComponent.tileX, mapa, em, e, 1);
+            break;
+
+        case NodoClass::POWERUP:
+            iaComponent.camino = iaSystem.valorarCasillas(fisicaComponent.tileZ, fisicaComponent.tileX, mapa, em, e, 2);
+            break;
+
+        case NodoClass::ATACAR:
+            iaComponent.camino = iaSystem.valorarCasillas(fisicaComponent.tileZ, fisicaComponent.tileX, mapa, em, e, 3);
+            break;
+
+        default:
+            break;
+    }
+    // std::cout<<"CreoCamino\n";
         
     return true;
 }
