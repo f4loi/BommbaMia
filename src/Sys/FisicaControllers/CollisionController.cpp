@@ -203,7 +203,7 @@ void CollisionController::collisionPersonajePowerUp(EntityManager &em, Entity &e
                 gameplay.aplicarPowerUp(e, powerup.type);
                 em.eraseEntity(entidad.id);
                 
-                iaSystem->getGrafo().actualizarZonaInfluencia(checkZ,checkX, mapSystem.getMap(), true);
+                iaComponent->getGrafo().actualizarZonaInfluencia(tileZ,tileX, mapSystem.getMap(), false);
                 
                 mapSystem.setTile(tileX, tileZ, 0);
             }

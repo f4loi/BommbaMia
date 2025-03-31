@@ -724,6 +724,7 @@ std::vector<ExplosionRastro> FisicaSystem::getExplosionRastros(EntityManager &em
 void FisicaSystem::saveIaSystem(IASystem &iaSystem)
 {
     explosionController.saveIaSystem(iaSystem);
+    collisionController.saveIaSystem(iaSystem);
 }
 
 /*
