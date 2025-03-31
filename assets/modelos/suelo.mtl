@@ -1,12 +1,13 @@
-# Blender 4.3.2 MTL File: 'suelo.blend'
+# Blender 4.3.2 MTL File: 'blocking de dentro.blend'
 # www.blender.org
 
-newmtl Asfalto-color
-Ns 250.000000
+newmtl sueloTaberna
 Ka 1.000000 1.000000 1.000000
 Ks 0.500000 0.500000 0.500000
 Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 2
-map_Kd C:/Users/jorge/OneDrive/Escritorio/universidad/abp/modelosJuego/Asphalt025A_1K-JPG_Color.jpg
+map_Kd /home/daniel/Descargas/brown_planks_03_4k.blend/textures/brown_planks_03_diff_4k.jpg
+map_Ns /home/daniel/Descargas/brown_planks_03_4k.blend/textures/brown_planks_03_rough_4k.jpg
+map_Bump -bm 1.000000 /home/daniel/Descargas/brown_planks_03_4k.blend/textures/brown_planks_03_nor_gl_4k.exr

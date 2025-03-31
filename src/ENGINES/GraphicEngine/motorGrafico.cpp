@@ -578,28 +578,28 @@ void ElMotorRaylib::pintarCuadrados(MapSystem &mapMatrix)
                 // DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_RED);
                 // DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
                 const std::string& nombre = "assets/modelos/pinturaProvisional.obj";
-                MotorDeJuegoPropio.CargarPersonajes(aux2.x + (2.0f * j), aux2.y -2, aux2.z + (2.0f * i), nombre);
+                MotorDeJuegoPropio.CargarPersonajes(aux2.x + (2.0f * j), aux2.y -1, aux2.z + (2.0f * i), nombre);
             }
             else if (mapaPintar[i][j] == 2)
             {
                 // DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_GREEN);
                 // DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
                 const std::string& nombre = "assets/modelos/pinturaProvisional2.obj";
-                MotorDeJuegoPropio.CargarPersonajes(aux2.x + (2.0f * j), aux2.y -2, aux2.z + (2.0f * i), nombre);
+                MotorDeJuegoPropio.CargarPersonajes(aux2.x + (2.0f * j), aux2.y -1, aux2.z + (2.0f * i), nombre);
             }
             else if (mapaPintar[i][j] == 3)
             {
                 // DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_PINK);
                 // DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
                 const std::string& nombre = "assets/modelos/pinturaProvisional3.obj";
-                MotorDeJuegoPropio.CargarPersonajes(aux2.x + (2.0f * j), aux2.y -2, aux2.z + (2.0f * i), nombre);
+                MotorDeJuegoPropio.CargarPersonajes(aux2.x + (2.0f * j), aux2.y -1, aux2.z + (2.0f * i), nombre);
             }
             else if (mapaPintar[i][j] == 4)
             {
                 // DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_YELLOW);
                 // DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
                 const std::string& nombre = "assets/modelos/pinturaProvisional4.obj";
-                MotorDeJuegoPropio.CargarPersonajes(aux2.x + (2.0f * j), aux2.y -2, aux2.z + (2.0f * i), nombre);
+                MotorDeJuegoPropio.CargarPersonajes(aux2.x + (2.0f * j), aux2.y -1, aux2.z + (2.0f * i), nombre);
             }
         }
     }
@@ -659,6 +659,33 @@ void ElMotorRaylib::iniciarMotor()
     MotorDeJuegoPropio.PrecargarRecursosMalla(nombre9);
     const std::string& nombre10 = "assets/modelos/explosionProvisional.obj";
     MotorDeJuegoPropio.PrecargarRecursosMalla(nombre10);
+
+    const std::string& nombred = "assets/modelos/taburetes.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombre);
+    const std::string& nombred2 = "assets/modelos/sillasPoker.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred2);
+    const std::string& nombred3 = "assets/modelos/sillasNormales.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred3);
+    const std::string& nombred4 = "assets/modelos/mesas.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred4);
+    const std::string& nombred5 = "assets/modelos/poker.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred5);
+    const std::string& nombred6 = "assets/modelos/estanterias.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred6);
+    const std::string& nombred7 = "assets/modelos/perchero.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred7);
+    const std::string& nombred8 = "assets/modelos/pianola.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred8);
+    const std::string& nombred9 = "assets/modelos/alfombra.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred9);
+    const std::string& nombred10 = "assets/modelos/barra.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred10);
+    const std::string& nombred11 = "assets/modelos/musica.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred11);
+    const std::string& nombred12 = "assets/modelos/paredes.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred12);
+    const std::string& nombred13 = "assets/modelos/suelo.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred13);
 }
 
 /*
@@ -2018,17 +2045,34 @@ BellotaEngine& ElMotorRaylib::getMotorDeJuego(){
     return MotorDeJuegoPropio;
 }
 
-void ElMotorRaylib::pintarDecoraciones(){
-    const std::string& nombre = "assets/modelos/poker.obj";
-    MotorDeJuegoPropio.CargarDecoraciones(-10.0f, 0.0f, 0.0f, nombre, 60.0f);
-    const std::string& nombre2 = "assets/modelos/suelo.obj";
-    MotorDeJuegoPropio.CargarDecoraciones(15.0f, -2.0f, 10.0f, nombre2, 0.0f);
-    const std::string& nombre3 = "assets/modelos/perchero.obj";
-    MotorDeJuegoPropio.CargarDecoraciones(-10.0f, 0.0f, 10.0f, nombre3, 0.0f);
-    const std::string& nombre4 = "assets/modelos/pianola.obj";
-    MotorDeJuegoPropio.CargarDecoraciones(-5.0f, 0.0f, 0.0f, nombre4, -90.0f);
-    const std::string& nombre5 = "assets/modelos/barra_bar.obj";
-    MotorDeJuegoPropio.CargarDecoraciones(-5.0f, 0.0f, -5.0f, nombre5, -90.0f);
+void ElMotorRaylib::pintarDecoraciones(){ 
+    const std::string& nombred = "assets/modelos/taburetes.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred, 0.0f);
+    const std::string& nombred2 = "assets/modelos/sillasPoker.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(1.0f, 0.0f, 0.0f, nombred2, 0.0f);
+    const std::string& nombred3 = "assets/modelos/sillasNormales.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 2.0f, nombred3, 0.0f);
+    const std::string& nombred4 = "assets/modelos/mesas.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 2.0f, nombred4, 0.0f);
+    const std::string& nombred5 = "assets/modelos/poker.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(1.0f, 0.0f, 0.0f, nombred5, 0.0f);
+    const std::string& nombred6 = "assets/modelos/estanterias.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred6, 0.0f);
+    const std::string& nombred7 = "assets/modelos/perchero.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, -5.0f, nombred7, 0.0f);
+    const std::string& nombred8 = "assets/modelos/pianola.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(1.0f, 0.0f, 0.0f, nombred8, 0.0f);
+    const std::string& nombred9 = "assets/modelos/alfombra.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(1.0f, 0.0f, 0.0f, nombred9, 0.0f);
+    const std::string& nombred10 = "assets/modelos/barra.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred10, 0.0f);
+    const std::string& nombred11 = "assets/modelos/musica.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred11, 0.0f);
+    const std::string& nombred12 = "assets/modelos/paredes.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred12, 0.0f);
+    const std::string& nombred13 = "assets/modelos/suelo.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred13, 0.0f);
+
 }
 
 

@@ -1,7 +1,7 @@
-# Blender 4.3.0 MTL File: 'prop_perchero_diana.blend'
+# Blender 4.3.2 MTL File: 'blocking de dentro.blend'
 # www.blender.org
 
-newmtl dorado_perchero
+newmtl dorado_perchero.001
 Ns 106.072746
 Ka 0.889908 0.889908 0.889908
 Kd 0.672413 0.311528 0.033348
@@ -11,10 +11,10 @@ Ni 1.500000
 d 1.000000
 illum 3
 
-newmtl madera_perchero
+newmtl madera_perchero.001
 Ns 328.781219
 Ka 1.000000 1.000000 1.000000
-Kd 0.066698 0.020160 0.009709
+Kd 0.150349 0.079919 0.033208
 Ks 0.123853 0.123853 0.123853
 Ke 0.000000 0.000000 0.000000
 Ni 1.500000
