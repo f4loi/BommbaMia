@@ -276,6 +276,10 @@ void EntityManager::clear()
         {
             ia.erase(e.ia_key);
         }
+        if (buttons.is_valid(e.button_key))
+        {
+            buttons.erase(e.button_key);
+        }
     }
 
     entities_.clear();
