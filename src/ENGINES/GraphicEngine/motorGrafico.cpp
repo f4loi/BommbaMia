@@ -1643,43 +1643,89 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                         // Tamaño de cada celda en píxeles
                         const float cellSize = 20.0f; 
 
-                        // Obtenemos el tamaño del mapa
-                        int rows = iacomponent.mapaProbabilidades.size();
-                        int cols = rows > 0 ? iacomponent.mapaProbabilidades[0].size() : 0;
+                        static int mapaActual = 0;  // Índice del mapa actual (0 a 4)
 
-                        // Dibujamos el mapa con colores
-                        ImGui::BeginChild("Mapa", ImVec2(cols * cellSize, rows * cellSize), true);
-                        for (int i = 0; i < rows; i++) {
-                            for (int j = 0; j < cols; j++) {
-                                float score = iacomponent.mapaProbabilidades[i][j];
-                                
-                                // Definir el color según el valor de la celda
-                                ImVec4 color;
-                                if (score == -1.0f) { 
-                                    color = ImVec4(0.2f, 0.2f, 0.2f, 1.0f);  // Gris oscuro (inaccesible)
-                                } else if (score < 1.0f) {
-                                    color = ImVec4(1.0f, 0.0f, 0.0f, 1.0f);  // Rojo (baja puntuación)
-                                } else if (score < 3.0f) {
-                                    color = ImVec4(1.0f, 1.0f, 0.0f, 1.0f);  // Amarillo (puntuación media)
-                                } else {
-                                    color = ImVec4(0.0f, 1.0f, 0.0f, 1.0f);  // Verde (alta puntuación)
-                                }
+                        // Botones para cambiar de mapa
+                        ImGui::Text("Seleccionar Mapa:");
+                        if (ImGui::Button("CAMINO")) mapaActual = 0; ImGui::SameLine();
+                        if (ImGui::Button("HUIR")) mapaActual = 1; ImGui::SameLine();
+                        if (ImGui::Button("POWER UP")) mapaActual = 2; ImGui::SameLine();
+                        if (ImGui::Button("ATACAR")) mapaActual = 3; ImGui::SameLine();
+                        if (ImGui::Button("Default")) mapaActual = 4;
 
-                                // Dibujar celda
-                                ImGui::PushStyleColor(ImGuiCol_Button, color);
-                                ImGui::PushStyleColor(ImGuiCol_ButtonHovered, color);
-                                ImGui::PushStyleColor(ImGuiCol_ButtonActive, color);
+                        ImGui::Separator();  // Línea divisoria
 
-                                ImGui::Button(std::to_string((int)score).c_str(), ImVec2(cellSize, cellSize));
-
-                                ImGui::PopStyleColor(3);
-
-                                // Espaciado horizontal
-                                if (j < cols - 1)
-                                    ImGui::SameLine();
-                            }
+                        // Obtener el mapa seleccionado
+                        std::vector<std::vector<float>>* mapaSeleccionado = nullptr;
+                        switch (mapaActual) {
+                            case 0: mapaSeleccionado = &iacomponent.mapaProbabilidades; break;
+                            case 1: mapaSeleccionado = &iacomponent.mapaProbabilidades1; break;
+                            case 2: mapaSeleccionado = &iacomponent.mapaProbabilidades2; break;
+                            case 3: mapaSeleccionado = &iacomponent.mapaProbabilidades3; break;
+                            case 4: mapaSeleccionado = &iacomponent.mapaProbabilidades4; break;
                         }
-                        ImGui::EndChild();
+
+                        // Dibujar el mapa si está seleccionado correctamente
+                        if (mapaSeleccionado && !mapaSeleccionado->empty()) {
+                            int rows = mapaSeleccionado->size();
+                            int cols = rows > 0 ? (*mapaSeleccionado)[0].size() : 0;
+
+                            ImGui::BeginChild("Mapa", ImVec2(cols * cellSize, rows * cellSize), true);
+                            for (int i = 0; i < rows; i++) {
+                                for (int j = 0; j < cols; j++) {
+                                    float score = (*mapaSeleccionado)[i][j];
+
+                                    // Definir el color de la celda
+                                    ImVec4 color;
+                                    bool useBlackText = false;
+                                    if (score == -1.0f) { 
+                                        color = ImVec4(0.2f, 0.2f, 0.2f, 1.0f);  // Gris oscuro (inaccesible)
+                                    } else if (score < 1.0f) {
+                                        color = ImVec4(1.0f, 0.0f, 0.0f, 1.0f);  // Rojo (baja puntuación)
+                                        useBlackText = true;
+                                    } else if (score < 3.0f) {
+                                        color = ImVec4(1.0f, 1.0f, 0.0f, 1.0f);  // Amarillo (puntuación media)
+                                        useBlackText = true;
+                                    } else {
+                                        color = ImVec4(0.0f, 1.0f, 0.0f, 1.0f);  // Verde (alta puntuación)
+                                        useBlackText = true;
+                                    }
+
+                                    // Formatear el float con 2 decimales y agregar ID único
+                                    char label[32];
+                                    std::sprintf(label, "%.2f##%d_%d", score, i, j);
+
+                                    // Aplicar colores al botón
+                                    ImGui::PushStyleColor(ImGuiCol_Button, color);
+                                    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, color);
+                                    ImGui::PushStyleColor(ImGuiCol_ButtonActive, color);
+
+                                    // Si el color es rojo, amarillo o verde, hacer que el texto sea negro
+                                    if (useBlackText) {
+                                        ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0, 0, 0, 1));
+                                    }
+
+                                    ImGui::Button(label, ImVec2(cellSize, cellSize));
+
+                                    // Restaurar el color del texto si se cambió
+                                    if (useBlackText) {
+                                        ImGui::PopStyleColor();
+                                    }
+
+                                    ImGui::PopStyleColor(3);
+
+                                    // Mostrar tooltip con el valor cuando el cursor está encima
+                                    if (ImGui::IsItemHovered()) {
+                                        ImGui::SetTooltip("Valor: %.2f", score);
+                                    }
+
+                                    // Espaciado horizontal
+                                    if (j < cols - 1)
+                                        ImGui::SameLine();
+                                }
+                            }
+                            ImGui::EndChild();
+                        }
                     }
                     // Desplegable Añadir PowerUps
                     if (ImGui::CollapsingHeader("Añadir PowerUps"))

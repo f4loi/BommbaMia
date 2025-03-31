@@ -728,7 +728,21 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
     auto &fisica = em.fisicas.get(entidad.fisica_key);
     auto &iacomponentVariables = em.ia.get(entidad.ia_key);
     // Inicializa el mapa de probabilidades con -1
+    if (iacomponentVariables.mapaProbabilidades.empty()) 
     iacomponentVariables.mapaProbabilidades.assign(mapa.size(), std::vector<float>(mapa[0].size(), -1.0f));
+
+    if (iacomponentVariables.mapaProbabilidades1.empty()) 
+        iacomponentVariables.mapaProbabilidades1.assign(mapa.size(), std::vector<float>(mapa[0].size(), -1.0f));
+
+    if (iacomponentVariables.mapaProbabilidades2.empty()) 
+        iacomponentVariables.mapaProbabilidades2.assign(mapa.size(), std::vector<float>(mapa[0].size(), -1.0f));
+
+    if (iacomponentVariables.mapaProbabilidades3.empty()) 
+        iacomponentVariables.mapaProbabilidades3.assign(mapa.size(), std::vector<float>(mapa[0].size(), -1.0f));
+
+    if (iacomponentVariables.mapaProbabilidades4.empty()) 
+        iacomponentVariables.mapaProbabilidades4.assign(mapa.size(), std::vector<float>(mapa[0].size(), -1.0f));
+    
     float distancia = 0.0f;
     float auxPuntuacion = 0.0f;
     std::vector<std::tuple<int,int,float>> puntuacionPorCasilla;
@@ -762,27 +776,27 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
                         distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
                         auxPuntuacion = -puntosSeguridadCasilla(i, j, mapa) + puntosAlineamientoEscape( std::pair<int,int>{fisica.tileX, fisica.tileZ}, std::pair<int,int>{i, j}, std::pair<int,int>{fisica.vx, fisica.vz});
                         puntuacionPorCasilla.push_back({i, j, auxPuntuacion + 5.0f / (1 + distancia)});
-                        iacomponentVariables.mapaProbabilidades[i][j] = auxPuntuacion + 5.0f / (1 + distancia);
+                        iacomponentVariables.mapaProbabilidades1[i][j] = auxPuntuacion + 5.0f / (1 + distancia);
                         break;
 
                     case 2: //POWER UP
                         if(puntosPowerUp(i, j, mapa)) {
                             distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
                             puntuacionPorCasilla.push_back({i, j, 1 + 5.0f / (1 + distancia)});
-                            iacomponentVariables.mapaProbabilidades[i][j] = 1 + 5.0f / (1 + distancia);
+                            iacomponentVariables.mapaProbabilidades2[i][j] = 1 + 5.0f / (1 + distancia);
                         }
                         break;
 
                     case 3: //ATACAR
                         distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
                         puntuacionPorCasilla.push_back({i, j, puntosAtacarCelda(std::make_pair(i,j), std::make_pair(x,y),mapa,enemigosPos) + 5.0f / (1 + distancia)});   
-                        iacomponentVariables.mapaProbabilidades[i][j] = puntosAtacarCelda(std::make_pair(i,j), std::make_pair(x,y),mapa,enemigosPos) + 5.0f / (1 + distancia);                   
+                        iacomponentVariables.mapaProbabilidades3[i][j] = puntosAtacarCelda(std::make_pair(i,j), std::make_pair(x,y),mapa,enemigosPos) + 5.0f / (1 + distancia);                   
                         break;
 
                     default:
                         distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
                         puntuacionPorCasilla.push_back({i, j, puntosDestruccionCruz(i,j,mapa) + 5.0f / (1 + distancia)});
-                        iacomponentVariables.mapaProbabilidades[i][j] = puntosDestruccionCruz(i,j,mapa) + 5.0f / (1 + distancia);
+                        iacomponentVariables.mapaProbabilidades4[i][j] = puntosDestruccionCruz(i,j,mapa) + 5.0f / (1 + distancia);
                         break;
                 }
                 

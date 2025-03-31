@@ -109,6 +109,10 @@ struct iaComponent {
     int defaultj{0};
     float defaultlargo{0.0f};
     std::vector<std::vector<float>> mapaProbabilidades;
+    std::vector<std::vector<float>> mapaProbabilidades1;
+    std::vector<std::vector<float>> mapaProbabilidades2;
+    std::vector<std::vector<float>> mapaProbabilidades3;
+    std::vector<std::vector<float>> mapaProbabilidades4;
 };
 
 
