@@ -303,7 +303,7 @@ void Grafo::limpiarNodos() {
     std::cout << "Todos los nodos y conexiones han sido limpiados." << std::endl;
 }
 
-void Grafo::actualizarZonaInfluencia(int x, int y, const std::vector<std::vector<int>>& mapa) {
+void Grafo::actualizarZonaInfluencia(int x, int y, const std::vector<std::vector<int>>& mapa, bool poner_quitar) {
     Nodo* nodo = getNodoByPos(x, y);
     if (nodo == nullptr) {
         std::cerr << "Error: No se encontró un nodo en la posición (" << x << ", " << y << ").\n";
@@ -331,6 +331,10 @@ void Grafo::actualizarZonaInfluencia(int x, int y, const std::vector<std::vector
         multiplicador = K_multiplicador_Fuego;
     }else { //No es un tile especial
         return;
+    }
+
+    if(poner_quitar == false){ //Si esta puesto en quitar
+        suma_o_resta * -1;
     }
 
     std::unordered_set<int> idsNodosVisitados;

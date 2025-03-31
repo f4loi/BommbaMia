@@ -246,7 +246,7 @@ class Grafo{
         */
         void limpiarNodos();
 
-        void actualizarZonaInfluencia(int x, int y, const std::vector<std::vector<int>>& mapa);
+        void actualizarZonaInfluencia(int x, int y, const std::vector<std::vector<int>>& mapa, bool poner_quitar);
 
         void inicializarNidos();
 
