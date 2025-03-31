@@ -715,6 +715,24 @@ float IASystem::bloquesTotales(EntityManager& em, std::vector<std::vector<int>>&
 
 }
 
+bool IASystem::alcanzaUnPW(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const {
+    auto &fisicaPersonaje = em.fisicas.get(entidad.fisica_key);
+    auto nodoStart = grafo.getNodoByPos(fisicaPersonaje.tileZ, fisicaPersonaje.tileX);
+    SimpleHeuristic heuristic;
+    std::vector<Conexion*> elVeldaeroCamino;
+    for(int i=0;i<mapa.size(); i++){
+        for(int j=0;j<mapa[0].size(); j++){
+            if(mapa[i][j] > 9 && mapa[i][j] < 18) {
+                const auto nodoFinish = grafo.getNodoByPos(i,j);
+                elVeldaeroCamino = AStar::pathfindAStar(const_cast<Grafo&>(grafo), nodoStart, nodoFinish, heuristic);
+                if(elVeldaeroCamino.size()>0) 
+                    return true;
+                }
+        }
+    }
+    return false;
+}
+
 float IASystem::pwObtenidos(EntityManager& em, Entity& entidad) const
 {
     auto &pwComponent = em.powerUps.get(entidad.powerUp_key);
@@ -744,6 +762,7 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
         iacomponentVariables.mapaProbabilidades4.assign(mapa.size(), std::vector<float>(mapa[0].size(), -1.0f));
     
     float distancia = 0.0f;
+    float calculo = 0.0f;
     float auxPuntuacion = 0.0f;
     std::vector<std::tuple<int,int,float>> puntuacionPorCasilla;
 
@@ -766,8 +785,9 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
                 switch (id) {
                     case 0: //CAMINO
                         distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
-                        puntuacionPorCasilla.push_back({i, j, puntosDestruccionCruz(i,j,mapa) + 5.0f / (1 + distancia)});
-                        iacomponentVariables.mapaProbabilidades[i][j] = puntosDestruccionCruz(i,j,mapa) + 5.0f / (1 + distancia);
+                        calculo = puntosDestruccionCruz(i,j,mapa) + 5.0f / (1 + distancia);
+                        puntuacionPorCasilla.push_back({i, j, calculo});
+                        iacomponentVariables.mapaProbabilidades[i][j] = calculo;
                         break;
 
                     case 1: //HUIR
@@ -775,31 +795,37 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
                     //SEGURAMENTE HAYA QUE CAMBIAR EL VALOR DE SEGURIDAD DE CASILLA PORQUE CREO QUE DA EL VALOR INVERSO
                         distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
                         auxPuntuacion = -puntosSeguridadCasilla(i, j, mapa) + puntosAlineamientoEscape( std::pair<int,int>{fisica.tileX, fisica.tileZ}, std::pair<int,int>{i, j}, std::pair<int,int>{fisica.vx, fisica.vz});
-                        puntuacionPorCasilla.push_back({i, j, auxPuntuacion + 5.0f / (1 + distancia)});
-                        iacomponentVariables.mapaProbabilidades1[i][j] = auxPuntuacion + 5.0f / (1 + distancia);
+                        calculo = auxPuntuacion + 5.0f / (1 + distancia);
+                        puntuacionPorCasilla.push_back({i, j, calculo});
+
+                        iacomponentVariables.mapaProbabilidades1[i][j] = calculo;
                         break;
 
                     case 2: //POWER UP
                         if(puntosPowerUp(i, j, mapa)) {
                             distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
-                            puntuacionPorCasilla.push_back({i, j, 1 + 5.0f / (1 + distancia)});
-                            iacomponentVariables.mapaProbabilidades2[i][j] = 1 + 5.0f / (1 + distancia);
+                            calculo = 1 + 5.0f / (1 + distancia);
+                            puntuacionPorCasilla.push_back({i, j, calculo});
+                            
+                            iacomponentVariables.mapaProbabilidades2[i][j] = calculo;
                         }
                         break;
 
                     case 3: //ATACAR
                         distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
-                        puntuacionPorCasilla.push_back({i, j, puntosAtacarCelda(std::make_pair(i,j), std::make_pair(x,y),mapa,enemigosPos) + 5.0f / (1 + distancia)});   
-                        iacomponentVariables.mapaProbabilidades3[i][j] = puntosAtacarCelda(std::make_pair(i,j), std::make_pair(x,y),mapa,enemigosPos) + 5.0f / (1 + distancia);                   
+                        calculo =  puntosAtacarCelda(std::make_pair(i,j), std::make_pair(x,y),mapa,enemigosPos) + 5.0f / (1 + distancia);
+                        puntuacionPorCasilla.push_back({i, j, calculo});  
+
+                        iacomponentVariables.mapaProbabilidades3[i][j] = calculo;                   
                         break;
 
                     default:
                         distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
-                        puntuacionPorCasilla.push_back({i, j, puntosDestruccionCruz(i,j,mapa) + 5.0f / (1 + distancia)});
-                        iacomponentVariables.mapaProbabilidades4[i][j] = puntosDestruccionCruz(i,j,mapa) + 5.0f / (1 + distancia);
+                        calculo = puntosDestruccionCruz(i,j,mapa) + 5.0f / (1 + distancia);
+                        puntuacionPorCasilla.push_back({i, j, calculo});
+                        iacomponentVariables.mapaProbabilidades[i][j] = calculo;
                         break;
                 }
-                
             }
         }
     }
@@ -816,14 +842,14 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
     SimpleHeuristic heuristic;
     
     //Prueba en cada una de las puntuaciones hasta que encuentra una buena y la utiliza
-    for(int i=puntuacionPorCasilla.size()-1; i>=0; i--){
+    for(int i=0; i<puntuacionPorCasilla.size(); i++){
         auto nodoFinish = grafo.getNodoByPos(std::get<0>(puntuacionPorCasilla[i]),std::get<1>(puntuacionPorCasilla[i]));
         elVeldaeroCamino = AStar::pathfindAStar(grafo, nodoStart, nodoFinish, heuristic);
         if(elVeldaeroCamino.size()>0) 
             break;
     }
 
-    return elVeldaeroCamino;
+    return elVeldaeroCamino;    
 }
 
 float IASystem::puntosDestruccionCruz(int x, int y, const std::vector<std::vector<int>>& mapa) {
@@ -941,6 +967,8 @@ bool IASystem::puntosPowerUp(int x, int y, const std::vector<std::vector<int>>& 
         return false;
     }
 }
+
+
 
 float IASystem::puntosAtacarCelda(const std::pair<int,int>& objetivo,const std::pair<int,int>& player, const std::vector<std::vector<int>>& mapa, const std::array<std::pair<int,int>,3> enemigos) {
     float score = 0.0;

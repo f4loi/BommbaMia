@@ -553,11 +553,11 @@ void UtilitySelector::evaluateAndExecute(std::vector<std::vector<int>> mapa, Ent
         {
         case 0:
             std::cout<<"HUIDA ::  |"<<utility<<"|\n";
-            iacomponentVariables.caminolargo = utility;
+            iacomponentVariables.huirlargo = utility;
             break;
         case 1:
             std::cout<<"CAMINO :: |"<<utility<<"|\n";
-            iacomponentVariables.huirlargo = utility;
+            iacomponentVariables.caminolargo = utility;
             break;
         case 2:
             std::cout<<"WAIT ::   |"<<utility<<"|\n";
