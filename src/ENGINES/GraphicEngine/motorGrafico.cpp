@@ -1625,19 +1625,61 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                     {
                         auto &iacomponent = em.ia.get(entities[current_entity_index].ia_key);
                         ImGui::Text("CAMINO");
-                        ImGui::BulletText("I: %d, J: %d, Calculo: %.2f", iacomponent.caminoi, iacomponent.caminoj, iacomponent.caminolargo);
+                        ImGui::BulletText("Calculo: %.2f",  iacomponent.caminolargo);
                         ImGui::Separator(); // Línea divisoria para mayor claridad
                         ImGui::Text("HUIR");
-                        ImGui::BulletText("I: %d, J: %d, Calculo: %.2f", iacomponent.huiri, iacomponent.huirj, iacomponent.huirlargo);
+                        ImGui::BulletText("Calculo: %.2f", iacomponent.huirlargo);
                         ImGui::Separator(); // Línea divisoria para mayor claridad
                         ImGui::Text("POWER UP");
-                        ImGui::BulletText("I: %d, J: %d, Calculo: %.2f", iacomponent.poweri, iacomponent.powerj, iacomponent.powerlargo);
+                        ImGui::BulletText("Calculo: %.2f", iacomponent.powerlargo);
                         ImGui::Separator(); // Línea divisoria para mayor claridad
                         ImGui::Text("ATACAR");
-                        ImGui::BulletText("I: %d, J: %d, Calculo: %.2f", iacomponent.atacari, iacomponent.atacarj, iacomponent.atacarlargo);
+                        ImGui::BulletText("Calculo: %.2f", iacomponent.atacarlargo);
                         ImGui::Separator(); // Línea divisoria para mayor claridad
                         ImGui::Text("POR DEFECTO");
-                        ImGui::BulletText("I: %d, J: %d, Calculo: %.2f", iacomponent.defaulti, iacomponent.defaultj, iacomponent.defaultlargo);
+                        ImGui::BulletText("Calculo: %.2f", iacomponent.defaultlargo);
+                        ImGui::Separator(); // Línea divisoria para mayor claridad
+                        ImGui::Text("MAPA");
+                        // Tamaño de cada celda en píxeles
+                        const float cellSize = 20.0f; 
+
+                        // Obtenemos el tamaño del mapa
+                        int rows = iacomponent.mapaProbabilidades.size();
+                        int cols = rows > 0 ? iacomponent.mapaProbabilidades[0].size() : 0;
+
+                        // Dibujamos el mapa con colores
+                        ImGui::BeginChild("Mapa", ImVec2(cols * cellSize, rows * cellSize), true);
+                        for (int i = 0; i < rows; i++) {
+                            for (int j = 0; j < cols; j++) {
+                                float score = iacomponent.mapaProbabilidades[i][j];
+                                
+                                // Definir el color según el valor de la celda
+                                ImVec4 color;
+                                if (score == -1.0f) { 
+                                    color = ImVec4(0.2f, 0.2f, 0.2f, 1.0f);  // Gris oscuro (inaccesible)
+                                } else if (score < 1.0f) {
+                                    color = ImVec4(1.0f, 0.0f, 0.0f, 1.0f);  // Rojo (baja puntuación)
+                                } else if (score < 3.0f) {
+                                    color = ImVec4(1.0f, 1.0f, 0.0f, 1.0f);  // Amarillo (puntuación media)
+                                } else {
+                                    color = ImVec4(0.0f, 1.0f, 0.0f, 1.0f);  // Verde (alta puntuación)
+                                }
+
+                                // Dibujar celda
+                                ImGui::PushStyleColor(ImGuiCol_Button, color);
+                                ImGui::PushStyleColor(ImGuiCol_ButtonHovered, color);
+                                ImGui::PushStyleColor(ImGuiCol_ButtonActive, color);
+
+                                ImGui::Button(std::to_string((int)score).c_str(), ImVec2(cellSize, cellSize));
+
+                                ImGui::PopStyleColor(3);
+
+                                // Espaciado horizontal
+                                if (j < cols - 1)
+                                    ImGui::SameLine();
+                            }
+                        }
+                        ImGui::EndChild();
                     }
                     // Desplegable Añadir PowerUps
                     if (ImGui::CollapsingHeader("Añadir PowerUps"))
