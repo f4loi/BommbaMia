@@ -218,16 +218,16 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
                 pintado = true; 
             }
 
-            int bombita = bomb.maxBombs - bomb.bombsPlaced;
-            // Ruta de la imagen con el número de bombas restantes
-            std::string nombreNumero = "assets/sprites/Tiempo/" + std::to_string(bombita) + "Numeros.png";
-            int logoX = 50;             // Centrado horizontalmente
-            int logoY = 90;                       // Posición vertical
-            float logoScale = 1.0f;                // Escala predeterminada
-            float logoRotation = 0.0f;             // Sin rotación
-            MiColor fondo(255, 255, 255, 255);
+            // int bombita = bomb.maxBombs - bomb.bombsPlaced;
+            // // Ruta de la imagen con el número de bombas restantes
+            // std::string nombreNumero = "assets/sprites/Tiempo/" + std::to_string(bombita) + "Numeros.png";
+            // int logoX = 50;             // Centrado horizontalmente
+            // int logoY = 90;                       // Posición vertical
+            // float logoScale = 1.0f;                // Escala predeterminada
+            // float logoRotation = 0.0f;             // Sin rotación
+            // MiColor fondo(255, 255, 255, 255);
 
-            DibujarTextura(nombreNumero,  logoX, logoY, logoScale, logoRotation, fondo);
+            // DibujarTextura(nombreNumero,  logoX, logoY, logoScale, logoRotation, fondo);
         }
 
 
@@ -1018,9 +1018,22 @@ void ElMotorRaylib::dibujaBarraMoveOrDie(EntityManager &em)
 {
     em.forEach(EntityType::PLAYER, [this, &em](const Entity &e)
                {
-                   auto &fisica = em.fisicas.get(e.fisica_key); 
+                   auto &fisica = em.fisicas.get(e.fisica_key);
+                   auto &bomb = em.bombs.get(e.bomb_key); 
                    DibujarRectangulo(10, 60, 200, 22, MY_LIGHTGRAY);
-                   DibujarRectangulo(10, 60, static_cast<int>(fisica.vida), 22, MY_MAROON); });
+                   DibujarRectangulo(10, 60, static_cast<int>(fisica.vida), 22, MY_MAROON); 
+
+                   int bombita = bomb.maxBombs - bomb.bombsPlaced;
+                   // Ruta de la imagen con el número de bombas restantes
+                   std::string nombreNumero = "assets/sprites/Tiempo/" + std::to_string(bombita) + "Numeros.png";
+                   int logoX = 50;             // Centrado horizontalmente
+                   int logoY = 90;                       // Posición vertical
+                   float logoScale = 1.0f;                // Escala predeterminada
+                   float logoRotation = 0.0f;             // Sin rotación
+                   MiColor fondo(255, 255, 255, 255);
+       
+                   DibujarTextura(nombreNumero,  logoX, logoY, logoScale, logoRotation, fondo);
+                });
 }
 
 void ElMotorRaylib::ActivaPintadoDebbuger()
