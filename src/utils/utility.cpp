@@ -421,7 +421,7 @@ bool ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& em, En
 
     auto &iaComponent = em.ia.get(e.ia_key);
     // std::cout<<"BOMBA\n";
-    bombsystem.crearBomba(e, em, mapsystem);
+    // bombsystem.crearBomba(e, em, mapsystem);
     iaComponent.inPositionToPlaceBomb = false;
 
     iaComponent.estadoDebugger = 4;
@@ -539,13 +539,41 @@ void UtilitySelector::evaluateAndExecute(std::vector<std::vector<int>> mapa, Ent
     float maxUtility = -std::numeric_limits<float>::infinity();
     std::shared_ptr<Action> bestAction = nullptr;
 
+    int contador = 0;
+
     for (auto& action : childs) {
         float utility = action->calculateUtility(em, e);
         if (utility > maxUtility) {
             maxUtility = utility;
             bestAction = action;
         }
+        
+        switch (contador)
+        {
+        case 0:
+            std::cout<<"HUIDA ::  |"<<utility<<"|\n";
+            break;
+        case 1:
+            std::cout<<"CAMINO :: |"<<utility<<"|\n";
+            break;
+        case 2:
+            std::cout<<"WAIT ::   |"<<utility<<"|\n";
+            break;
+        case 3:
+            std::cout<<"ATACAR :: |"<<utility<<"|\n";
+            break;
+        case 4:
+            std::cout<<"TAKEPW :: |"<<utility<<"|\n";
+            break;
+        
+        default:
+            break;
+        }
+
+        contador++;
+
     }
+    std::cout<<"|||||||||||||||||||||||||||||||\n";
 
     if (bestAction) {
         bestAction->invoke(mapa, em, e, iaSystem, bombsystem, mapsystem, end);

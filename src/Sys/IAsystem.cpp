@@ -546,6 +546,9 @@ float IASystem::bombasCercanas(EntityManager& em, Entity& entidad, std::vector<s
         }
     }
     // Aplicamos la fórmula final
+    if(sumaBombas+sumaFuegos <= 0){
+        return 0.0f;
+    }
     return 1 - exp(-(alpha * sumaBombas + beta * sumaFuegos));
 }
 
