@@ -757,4 +757,6 @@ void BellotaEngine::DibujarTextosPropios(std::string texto, int x, int y){
     }
 }
 
-
+void BellotaEngine::PrecargarRecursosMalla(const std::string &nombre){
+    AlmondMalla* textu = gestor.getRecurso<AlmondMalla>(nombre);
+}
