@@ -184,6 +184,7 @@ bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vecto
         iaComponent.bloquesTotales          = bloquesTotales(em,mapa);          // Bloques totales
         iaComponent.distanciaNPC            = enemigosCercanos(em,entidad);          // Distancia a los enemigos
         iaComponent.bombaCercana            = bombasCercanas(em,entidad,mapa);          // Distancia a las bomba
+        iaComponent.puedePW                 = alcanzaUnPW(em, entidad, mapa); // Indica si el NPC puede recoger un powerup
         iaComponent.sliceStep = 1;
         return false;
     }
@@ -802,11 +803,12 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
                         break;
 
                     case 2: //POWER UP
-                        if(puntosPowerUp(i, j, mapa)) {
-                            distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
-                            calculo = 1 + 5.0f / (1 + distancia);
+                        if (puntosPowerUp(i, j, mapa)) {
+                            // Calcular la distancia entre la casilla (i, j) y la posición del power-up (x, y)
+                            distancia = std::sqrt(std::pow(i - x, 2) + std::pow(j - y, 2));
+                            // Cuanto menor sea la distancia, mayor será la puntuación
+                            calculo = 5.0f / (1.0f + distancia);
                             puntuacionPorCasilla.push_back({i, j, calculo});
-                            
                             iacomponentVariables.mapaProbabilidades2[i][j] = calculo;
                         }
                         break;

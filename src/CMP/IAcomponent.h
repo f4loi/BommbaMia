@@ -51,6 +51,7 @@ struct iaComponent {
     float bloquesTotales{0.0f};
     float distanciaNPC{0.0f};
     float bombaCercana{0.0f};
+    bool  puedePW{false}; // Indica si el NPC puede recoger un powerup
 
     // Crear hijos del nodo primero
     std::shared_ptr<Action> Huir; 

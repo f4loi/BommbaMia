@@ -513,7 +513,7 @@ float Atacar::calculateUtility(EntityManager& em, Entity& e) const{
 float RecogerPowerup::calculateUtility(EntityManager& em, Entity& e) const{
     auto &iaComponent = em.ia.get(e.ia_key);
     float a=0.3f, b=0.5f, c=0.8f;
-    float utilidad = iaComponent.hasPath * pow(1 - iaComponent.peligrosidad, a) * pow(iaComponent.distanciaPW, b) * pow(1 - iaComponent.pwObtenidos, c);
+    float utilidad = iaComponent.puedePW * (pow(1 - iaComponent.peligrosidad, a) * pow(iaComponent.distanciaPW, b) * pow(1 - iaComponent.pwObtenidos, c));
     return utilidad;
 
 }
