@@ -117,6 +117,9 @@ void IASystem::ejecutarUtility(EntityManager& em, Entity& entidad, std::vector<s
 
     auto &iaComponent = em.ia.get(entidad.ia_key);
 
+    auto start = std::chrono::high_resolution_clock::now();
+    auto end = start + std::chrono::milliseconds(50);
+
     // Recalcular las variables para las funciones de utilidad
     iaComponent.dangerLevel             = calcularDanger(em, entidad, mapa);  // Nivel de peligro actual (0.0 a 1.0)
     iaComponent.distanceToBomb          = calcularBombaCercana(em, entidad);  // Distancia a la bomba más cercana
@@ -131,8 +134,9 @@ void IASystem::ejecutarUtility(EntityManager& em, Entity& entidad, std::vector<s
     iaComponent.bloquesTotales          = bloquesTotales(em,mapa);          // Bloques totales
     iaComponent.distanciaNPC            = enemigosCercanos(em,entidad);          // Distancia a los enemigos
     iaComponent.bombaCercana            = bombasCercanas(em,entidad,mapa);          // Distancia a las bomb
+    
     // Ejecutar el UB
-    iaComponent.root->evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem);
+    iaComponent.root->evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem, end);
 }
 
 
@@ -162,6 +166,9 @@ bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vecto
                       BombSystem &bombsystem, MapSystem &mapsystem) {
     auto &iaComponent = em.ia.get(entidad.ia_key);
 
+    auto start = std::chrono::high_resolution_clock::now();
+    auto end = start + std::chrono::milliseconds(50000);
+
     if (iaComponent.sliceStep == 0) {
         // Paso 0: Actualizar variables de utilidad.
         iaComponent.dangerLevel        = calcularDanger(em, entidad, mapa);
@@ -182,13 +189,13 @@ bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vecto
     }
     else if (iaComponent.sliceStep == 1) {
         // Paso 1: Evaluar y ejecutar el selector A* o Utility Behavior.
-        iaComponent.root->evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem);
+        iaComponent.root->evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem, end);
         iaComponent.sliceStep = 2;
         return false;
     }
     else if (iaComponent.sliceStep == 2) {
         // Paso 2: Evaluar y ejecutar el selector de acciones.
-        iaComponent.root->evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem);
+        iaComponent.root->evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem, end);
         iaComponent.sliceStep = 0; // Reiniciar para la siguiente actualización.
         return true;
     }

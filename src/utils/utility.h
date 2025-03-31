@@ -10,23 +10,39 @@
 #include <memory>
 #include <limits>
 #include "astar.h"
+#include <chrono>
 class EntityManager;
 class Entity;
 class IASystem;
 class BombSystem;
 class MapSystem;
 
+enum class TaskStatus{
+    RUNNING,
+    SUCCESS,
+    FAILURE,
+    WAITING
+};
+
 // Clase base para los nodos del sistema de utilidad
 class Action {
+private:
+    TaskStatus status;
 public:
     virtual ~Action() = default;
 
     // Método para calcular la utilidad del nodo
     virtual float calculateUtility(EntityManager& em, Entity& e) const = 0;
     virtual void addAction(std::shared_ptr<Action> action) = 0;
+    TaskStatus getStatus() const { return status; }
+    void setStatusRunning() { status = TaskStatus::RUNNING; }
+    void setStatusSuccess() { status = TaskStatus::SUCCESS; }
+    void setStatusWaiting() { status = TaskStatus::WAITING; }
+
 
     // Método para ejecutar la acción del nodo
-    virtual void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const = 0;
+    virtual bool run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const = 0;
+    virtual bool invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) = 0;
 };
 
 // Funciones adicionales
@@ -42,14 +58,14 @@ public:
     void addAction(std::shared_ptr<Action> action) {
         childs.push_back(action);
     }
-
     // Evaluar y ejecutar la acción con la utilidad más alta
-    void evaluateAndExecute(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem);
+    void evaluateAndExecute(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end);
 };
 
 // Nodo: Crear Camino de Huida
 class Huir : public Action {
 private:
+    TaskStatus status;
     std::vector<std::shared_ptr<Action>> childs;
 public:
     // Constructor por defecto
@@ -59,14 +75,17 @@ public:
         childs.push_back(action);
     }
 
+
+    bool invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) override;
     // Ejecuta la formula
     float calculateUtility(EntityManager& em, Entity& e) const override;
-    void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
+    bool run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const override;
 };
 
 // Nodo: Crear Camino de Ida
 class Camino : public Action {
 private:
+    TaskStatus status;
     std::vector<std::shared_ptr<Action>> childs;
 public:
     Camino() = default;
@@ -75,13 +94,15 @@ public:
         childs.push_back(action);
     }
 
+    bool invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) override;
     float calculateUtility(EntityManager& em, Entity& e) const override;
-    void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
+    bool run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const override;
 };
 
 // Nodo: Atacar
 class Atacar : public Action {
 private:
+    TaskStatus status;
     std::vector<std::shared_ptr<Action>> childs;
 public:
     // Constructor por defecto
@@ -91,14 +112,16 @@ public:
         childs.push_back(action);
     }
 
+    bool invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) override;
     // Ejecuta la formula
     float calculateUtility(EntityManager& em, Entity& e) const override;
-    void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
+    bool run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const override;
 };
 
 // Nodo: Crear Camino de Huida
 class RecogerPowerup : public Action {
 private:
+    TaskStatus status;
     std::vector<std::shared_ptr<Action>> childs;
 public:
     // Constructor por defecto
@@ -108,14 +131,16 @@ public:
         childs.push_back(action);
     }
 
+    bool invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) override;
     // Ejecuta la formula
     float calculateUtility(EntityManager& em, Entity& e) const override;
-    void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
+    bool run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const override;
 };
 
 // Nodo: Wait
 class Wait : public Action {
 private:
+    TaskStatus status;
     std::vector<std::shared_ptr<Action>> childs;
 public:
     Wait() = default;
@@ -124,46 +149,53 @@ public:
         childs.push_back(action);
     }
 
+    bool invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) override;
     float calculateUtility(EntityManager& em, Entity& e) const override;
-    void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
+    bool run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const override;
 };
 
 // NODO BASICO MOVERNPC
 class MoverNPC : public Action {
-    private:
-        std::vector<std::shared_ptr<Action>> childs;
-    public:
-        MoverNPC() = default;
-        void addAction(std::shared_ptr<Action> action) override {
-            childs.push_back(action);
-        }
-        float calculateUtility(EntityManager& em, Entity& e) const override;
-        void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
-    };
+private:
+    TaskStatus status;
+    std::vector<std::shared_ptr<Action>> childs;
+public:
+    MoverNPC() = default;
+    void addAction(std::shared_ptr<Action> action) override {
+        childs.push_back(action);
+    }
+    bool invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) override;
+    float calculateUtility(EntityManager& em, Entity& e) const override;
+    bool run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const override;
+};
     
 // NODO BASICO COLOCAR BOMBA
 class ColocarBomba : public Action {
 private:
+    TaskStatus status;
     std::vector<std::shared_ptr<Action>> childs;
 public:
     ColocarBomba() = default;
     void addAction(std::shared_ptr<Action> action) override {
         childs.push_back(action);
     }
+    bool invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) override;
     float calculateUtility(EntityManager& em, Entity& e) const override;
-    void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
+    bool run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const override;
 };
 
 class CrearCamino : public Action {
 private:
+    TaskStatus status;
     std::vector<std::shared_ptr<Action>> childs;
 public:
     CrearCamino() = default;
     void addAction(std::shared_ptr<Action> action) override {
         childs.push_back(action);
     }
+    bool invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) override;
     float calculateUtility(EntityManager& em, Entity& e) const override;
-    void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
+    bool run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const override;
 };
 
 
