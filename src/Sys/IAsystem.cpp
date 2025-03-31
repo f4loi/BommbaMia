@@ -723,6 +723,7 @@ float IASystem::pwObtenidos(EntityManager& em, Entity& entidad) const
 //METODOs ENCONTRAR OBJETIVO
 std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& entidad, int id) {
     auto &fisica = em.fisicas.get(entidad.fisica_key);
+    auto &iacomponentVariables = em.ia.get(entidad.ia_key);
     float distancia = 0.0f;
     float auxPuntuacion = 0.0f;
     std::vector<std::tuple<int,int,float>> puntuacionPorCasilla;
@@ -747,6 +748,9 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
                     case 0: //CAMINO
                         distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
                         puntuacionPorCasilla.push_back({i, j, puntosDestruccionCruz(i,j,mapa) + 5.0f / (1 + distancia)});
+                        iacomponentVariables.caminoi = i;
+                        iacomponentVariables.caminoj = j;
+                        iacomponentVariables.caminolargo = puntosDestruccionCruz(i,j,mapa) + 5.0f / (1 + distancia);
                         break;
 
                     case 1: //HUIR
@@ -755,23 +759,35 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
                         distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
                         auxPuntuacion = -puntosSeguridadCasilla(i, j, mapa) + puntosAlineamientoEscape( std::pair<int,int>{fisica.tileX, fisica.tileZ}, std::pair<int,int>{i, j}, std::pair<int,int>{fisica.vx, fisica.vz});
                         puntuacionPorCasilla.push_back({i, j, auxPuntuacion + 5.0f / (1 + distancia)});
+                        iacomponentVariables.huiri = i;
+                        iacomponentVariables.huirj = j;
+                        iacomponentVariables.huirlargo = auxPuntuacion + 5.0f / (1 + distancia);
                         break;
 
                     case 2: //POWER UP
                         if(puntosPowerUp(i, j, mapa)) {
                             distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
                             puntuacionPorCasilla.push_back({i, j, 1 + 5.0f / (1 + distancia)});
+                            iacomponentVariables.poweri = i;
+                            iacomponentVariables.powerj = j;
+                            iacomponentVariables.powerlargo = 1 + 5.0f / (1 + distancia);
                         }
                         break;
 
                     case 3: //ATACAR
                         distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
                         puntuacionPorCasilla.push_back({i, j, puntosAtacarCelda(std::make_pair(i,j), std::make_pair(x,y),mapa,enemigosPos) + 5.0f / (1 + distancia)});
+                        iacomponentVariables.atacari = i;
+                        iacomponentVariables.atacarj = j;
+                        iacomponentVariables.atacarlargo = puntosAtacarCelda(std::make_pair(i,j), std::make_pair(x,y),mapa,enemigosPos) + 5.0f / (1 + distancia);
                         break;
 
                     default:
                         distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
                         puntuacionPorCasilla.push_back({i, j, puntosDestruccionCruz(i,j,mapa) + 5.0f / (1 + distancia)});
+                        iacomponentVariables.defaulti = i;
+                        iacomponentVariables.defaultj = j;
+                        iacomponentVariables.defaultlargo = puntosDestruccionCruz(i,j,mapa) + 5.0f / (1 + distancia);
                         break;
                 }
                 

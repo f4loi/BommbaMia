@@ -1621,6 +1621,24 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                             AcabarModo3D();
                         }
                     }
+                    if (ImGui::CollapsingHeader("Nueva IA"))
+                    {
+                        auto &iacomponent = em.ia.get(entities[current_entity_index].ia_key);
+                        ImGui::Text("CAMINO");
+                        ImGui::BulletText("I: %d, J: %d, Calculo: %.2f", iacomponent.caminoi, iacomponent.caminoj, iacomponent.caminolargo);
+                        ImGui::Separator(); // Línea divisoria para mayor claridad
+                        ImGui::Text("HUIR");
+                        ImGui::BulletText("I: %d, J: %d, Calculo: %.2f", iacomponent.huiri, iacomponent.huirj, iacomponent.huirlargo);
+                        ImGui::Separator(); // Línea divisoria para mayor claridad
+                        ImGui::Text("POWER UP");
+                        ImGui::BulletText("I: %d, J: %d, Calculo: %.2f", iacomponent.poweri, iacomponent.powerj, iacomponent.powerlargo);
+                        ImGui::Separator(); // Línea divisoria para mayor claridad
+                        ImGui::Text("ATACAR");
+                        ImGui::BulletText("I: %d, J: %d, Calculo: %.2f", iacomponent.atacari, iacomponent.atacarj, iacomponent.atacarlargo);
+                        ImGui::Separator(); // Línea divisoria para mayor claridad
+                        ImGui::Text("POR DEFECTO");
+                        ImGui::BulletText("I: %d, J: %d, Calculo: %.2f", iacomponent.defaulti, iacomponent.defaultj, iacomponent.defaultlargo);
+                    }
                     // Desplegable Añadir PowerUps
                     if (ImGui::CollapsingHeader("Añadir PowerUps"))
                     {
