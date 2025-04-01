@@ -295,6 +295,7 @@ public:
     void gameOverRender(EntityManager &em, const FisicaSystem &physics);
     void controlesRender(EntityManager &em, const FisicaSystem &physics);
     void mostrarInstrucciones(bool& ani);
+    void resetAnimacion();
 private:
 
     BellotaEngine MotorDeJuegoPropio;

@@ -204,6 +204,7 @@ void Pintura::reset()
     iniciarMap();
     iniciarIA();
     motorRaylib.iniciarMotor();
+    motorRaylib.resetAnimacion();
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);

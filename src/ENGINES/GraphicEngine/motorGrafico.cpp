@@ -1199,6 +1199,10 @@ void ElMotorRaylib::mostrarInstrucciones(bool &ani){
     
 }
 
+void ElMotorRaylib::resetAnimacion(){
+    animacion2=false;
+}
+
 void ElMotorRaylib::animacionInicio(bool &animacion)
 {
     static float tiempoTranscurrido = 0.0f;      // Tiempo acumulado para la animación
