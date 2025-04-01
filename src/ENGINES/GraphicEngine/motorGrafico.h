@@ -294,6 +294,7 @@ public:
     void winRender(EntityManager &em, const FisicaSystem &physics);
     void gameOverRender(EntityManager &em, const FisicaSystem &physics);
     void controlesRender(EntityManager &em, const FisicaSystem &physics);
+    void mostrarInstrucciones(bool& ani);
 private:
 
     BellotaEngine MotorDeJuegoPropio;
@@ -352,6 +353,7 @@ private:
 
     bool teclaQ_presionada = false;
     EntityManager em;
+    bool animacion2 = false;
 };
 
 #endif // MOTORRAYLIB_H

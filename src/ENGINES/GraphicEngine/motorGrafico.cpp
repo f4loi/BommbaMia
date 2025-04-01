@@ -553,7 +553,7 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
     dibujaBarraMoveOrDie(em);
     dibujaTiempoInicial(contadorCuadrosSegundosIniciales, animacion);
     //dibujaGameover(perdido);
-    animacionInicio(animacion);
+    mostrarInstrucciones(animacion);
 
      
 }
@@ -1183,11 +1183,27 @@ void ElMotorRaylib::dibujaGameover(bool perdido)
         DibujarTextos(salir, screenWidth, screenHeight - 100, 50, MY_BLACK);
     }
 }
+void ElMotorRaylib::mostrarInstrucciones(bool &ani){
+
+    if(animacion2==false){
+        DibujarTextura("assets/sprites/instrucciones.png", -1, -1, 1.0f, 0.0f, MY_WHITE);
+    }
+
+    if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_ENTER) == GLFW_PRESS)
+    {
+        animacion2=true;
+    }
+    if(animacion2==true){
+        animacionInicio(ani);
+    }
+    
+}
 
 void ElMotorRaylib::animacionInicio(bool &animacion)
 {
     static float tiempoTranscurrido = 0.0f;      // Tiempo acumulado para la animación
     static const float duracionAnimacion = 2.0f; // Duración total de la animación en segundos
+
 
     if (animacion)
     {
