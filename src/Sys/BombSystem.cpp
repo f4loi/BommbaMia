@@ -7,51 +7,54 @@
 void BombSystem::crearBomba(const Entity &jugador, EntityManager &em, MapSystem &mapSystem)
 {
     auto &fisica = em.fisicas.get(jugador.fisica_key);
-    auto &bombComp = em.bombs.get(jugador.bomb_key);
+    if(!fisica.estaMuerto){
+        auto &fisica = em.fisicas.get(jugador.fisica_key);
+        auto &bombComp = em.bombs.get(jugador.bomb_key);
 
-    if (bombComp.bombsPlaced < bombComp.maxBombs)
-    {
-        // pasar la posicion a coordendadas del grid
-        int gridX = static_cast<int>(round(fisica.x / tileSize));
-        int gridZ = static_cast<int>(round(fisica.z / tileSize));
-
-        // si la celda esta ocupada
-        if (mapSystem.getTile(gridX, gridZ) == 1)
+        if (bombComp.bombsPlaced < bombComp.maxBombs)
         {
-            buscarTileLibre(fisica, mapSystem);
+            // pasar la posicion a coordendadas del grid
+            int gridX = static_cast<int>(round(fisica.x / tileSize));
+            int gridZ = static_cast<int>(round(fisica.z / tileSize));
+
+            // si la celda esta ocupada
+            if (mapSystem.getTile(gridX, gridZ) == 1)
+            {
+                buscarTileLibre(fisica, mapSystem);
+            }
+
+            // recalcular las coordenadas del grid con la posición actualizada
+            gridX = static_cast<int>(round(fisica.x / tileSize));
+            gridZ = static_cast<int>(round(fisica.z / tileSize));
+            float bombaX = gridX * tileSize;
+            float bombaZ = gridZ * tileSize;
+
+            Entity &bomba = em.createEntity(EntityType::BOMBA);
+            fisicaComponent fisicaBomba{bombaX, TileY, bombaZ};
+            MiColor colorPersonalizado(230, 41, 55, 255);
+            renderComponent renderBomba{sizeBomba, colorPersonalizado};
+            powerUpComponent powerBloque{};
+            soundComponent soundMusica;
+            SoundEvent se;
+            se.eventPath = "event:/Efectos/Explosion"; // Ruta del evento
+            se.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
+            se.looping = false;                           // No en bucle
+            se.isPlaying = false;                         // No está reproduciéndose inicialmente
+            se.volume = 1.0f;                             // Volumen predeterminado
+
+            // Agrega el evento al componente
+            soundMusica.addSoundEvent(se);
+
+            bombaComponent bombaCMP{false, explosionDuration, bombComp.expRange, fisica.maxBombs, bombComp.bombsPlaced, jugador.id, lifetime, false};
+            iaComponent bombatieneBT{false};
+            buttonComponent bombaButton{};
+
+            em.createEntityComponents(bomba, fisicaBomba, renderBomba, powerBloque, soundMusica, bombaCMP, bombatieneBT, bombaButton);
+
+            bombComp.bombsPlaced++;
+            // Actualizar el mapa con las coordenadas de la celda donde se coloca la bomba
+            mapSystem.setTile(gridX, gridZ, BOMBA);
         }
-
-        // recalcular las coordenadas del grid con la posición actualizada
-        gridX = static_cast<int>(round(fisica.x / tileSize));
-        gridZ = static_cast<int>(round(fisica.z / tileSize));
-        float bombaX = gridX * tileSize;
-        float bombaZ = gridZ * tileSize;
-
-        Entity &bomba = em.createEntity(EntityType::BOMBA);
-        fisicaComponent fisicaBomba{bombaX, TileY, bombaZ};
-        MiColor colorPersonalizado(230, 41, 55, 255);
-        renderComponent renderBomba{sizeBomba, colorPersonalizado};
-        powerUpComponent powerBloque{};
-        soundComponent soundMusica;
-        SoundEvent se;
-        se.eventPath = "event:/Efectos/Explosion"; // Ruta del evento
-        se.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
-        se.looping = false;                           // No en bucle
-        se.isPlaying = false;                         // No está reproduciéndose inicialmente
-        se.volume = 1.0f;                             // Volumen predeterminado
-
-        // Agrega el evento al componente
-        soundMusica.addSoundEvent(se);
-
-        bombaComponent bombaCMP{false, explosionDuration, bombComp.expRange, fisica.maxBombs, bombComp.bombsPlaced, jugador.id, lifetime, false};
-        iaComponent bombatieneBT{false};
-        buttonComponent bombaButton{};
-
-        em.createEntityComponents(bomba, fisicaBomba, renderBomba, powerBloque, soundMusica, bombaCMP, bombatieneBT, bombaButton);
-
-        bombComp.bombsPlaced++;
-        // Actualizar el mapa con las coordenadas de la celda donde se coloca la bomba
-        mapSystem.setTile(gridX, gridZ, BOMBA);
     }
 }
 
