@@ -15,6 +15,12 @@
     AlmondMalla::AlmondMalla(const std::string& nombre){
         this->nombre = nombre;  // Asignar el nombre al atributo protegido
         gestorGuardado = nullptr; // de momento pongo el gestor a nullptr
+        minVertex.x = 999999.0f;//por defecto altos, para poder usarlos de referencia al comparar luego el primero
+        maxVertex.x = -999999.0f;
+        minVertex.y = 999999.0f;
+        maxVertex.y = -999999.0f;
+        minVertex.z = 999999.0f;
+        maxVertex.z = -999999.0f;
         cargarFichero(nombre);
         // std::cerr << "Creando AlmondMalla con " << vertices.size() << " vértices y " << indices.size() << " índices." << std::endl;
     }
@@ -22,6 +28,12 @@
     AlmondMalla::AlmondMalla(const std::string& nombre,AlmondGestorRecursos* gestor){
         this->nombre = nombre;  // Asignar el nombre al atributo protegido
         gestorGuardado = gestor; // de momento pongo el gestor a nullptr
+        minVertex.x = 999999.0f;//por defecto altos, para poder usarlos de referencia al comparar luego el primero
+        maxVertex.x = -999999.0f;
+        minVertex.y = 999999.0f;
+        maxVertex.y = -999999.0f;
+        minVertex.z = 999999.0f;
+        maxVertex.z = -999999.0f;
         cargarAlmondVertexShader();
         cargarAlmondFragmentShader();
         cargarFichero(nombre);
@@ -71,6 +83,13 @@ void AlmondMalla::procesarNodo(aiNode* nodo, const aiScene* scene){
         for (unsigned int i = 0; i < nodo->mNumChildren; i++) {
             procesarNodo(nodo->mChildren[i], scene);
         }
+
+        // Calcula centro y tamaño del cubo
+        centroBoundingBox = (minVertex + maxVertex) * 0.5f; // se multiplica por 0.5f porque sino nos da la diagonal total, no el centro.
+
+        glm::vec3 dimensiones = maxVertex - minVertex;
+        //coge el tamaño de la cara mas grande, para que no quede nada fuera del bounding box
+        tamanyoBoundingBox = std::max(std::max(dimensiones.x, dimensiones.y), dimensiones.z);
 }
 
 void AlmondMalla::procesarMalla(aiMesh* mesh, const aiScene* scene) {
@@ -142,6 +161,15 @@ void AlmondMalla::procesarMalla(aiMesh* mesh, const aiScene* scene) {
     for (unsigned int i = 0; i < mesh->mNumVertices; i++) {
         AlmondVertex vertex;
         vertex.Position = glm::vec3(mesh->mVertices[i].x, mesh->mVertices[i].y, mesh->mVertices[i].z);
+
+        // Actualiza min y max globales, y voy guardando los que sean mayores o menores
+        minVertex.x = std::min(minVertex.x, vertex.Position.x);
+        minVertex.y = std::min(minVertex.y, vertex.Position.y);
+        minVertex.z = std::min(minVertex.z, vertex.Position.z);
+
+        maxVertex.x = std::max(maxVertex.x, vertex.Position.x);
+        maxVertex.y = std::max(maxVertex.y, vertex.Position.y);
+        maxVertex.z = std::max(maxVertex.z, vertex.Position.z);
         
         if (mesh->HasNormals()) {
             vertex.Normal = glm::vec3(mesh->mNormals[i].x, mesh->mNormals[i].y, mesh->mNormals[i].z);
@@ -195,4 +223,24 @@ void AlmondMalla::PasarShadersASubmallas(){
     for (auto& subMalla : subMallas) {
             subMalla.cargarShaders(shaderVertex, shaderFragment);
         }
+}
+
+// Getter para el centro del bounding box
+glm::vec3 AlmondMalla::getCentroBoundingBox() const {
+    return centroBoundingBox;
+}
+
+// Getter para el tamaño del bounding box (lado del cubo)
+float AlmondMalla::getTamanyoBoundingBox() const {
+    return tamanyoBoundingBox;
+}
+
+// Getter para el vértice mínimo
+glm::vec3 AlmondMalla::getMinVertex() const {
+    return minVertex;
+}
+
+// Getter para el vértice máximo
+glm::vec3 AlmondMalla::getMaxVertex() const {
+    return maxVertex;
 }

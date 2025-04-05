@@ -464,7 +464,7 @@ void BellotaEngine::CargarPersonajes(float x, float y, float z, const std::strin
     nodoPersonaje->trasladar(glm::vec3(x, y, z));
 
     nodoPersonaje->setEntidad(std::make_unique<AlmondEntidadModelo>());
-
+   
     auto entidad = nodoPersonaje->getEntidad();
     if (entidad) {
         // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
@@ -480,6 +480,8 @@ void BellotaEngine::CargarPersonajes(float x, float y, float z, const std::strin
     } else {
         std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadModelo." << std::endl;
     }
+
+    //float prueba =  nodoPersonaje->getTamanyoBoundingBox();
 
 }
 

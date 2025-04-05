@@ -33,6 +33,12 @@ public:
 
     AlmondGestorRecursos* gestorGuardado;
 
+     //getters bounding box
+     glm::vec3 getCentroBoundingBox() const;
+     float getTamanyoBoundingBox() const;
+     glm::vec3 getMinVertex() const;
+     glm::vec3 getMaxVertex() const;
+
 
 private:
 

@@ -210,3 +210,82 @@ void AlmondNode::printMatrix(const glm::mat4& matrix) {
         std::cout << std::endl;
     }
 }
+
+glm::vec3 AlmondNode::getCentroBoundingBox() const {
+    if (entidad) {
+        if (auto* entidadModelo = dynamic_cast<AlmondEntidadModelo*>(entidad.get())) {
+        // Si el cast es exitoso
+             if(entidadModelo->getCargado()== true){
+                return entidadModelo->getCentroBoundingBox();
+            }else{
+                return glm::vec3(0.0f);
+            }
+        }
+        else{
+            return glm::vec3(0.0f);
+        }
+        
+    }else{
+        return glm::vec3(0.0f);
+    }
+}
+
+// Getter para el tamaño del bounding box (lado del cubo)
+float AlmondNode::getTamanyoBoundingBox() const {
+    if (entidad) {
+        if (auto* entidadModelo = dynamic_cast<AlmondEntidadModelo*>(entidad.get())) {
+        // Si el cast es exitoso
+             if(entidadModelo->getCargado()== true){
+                return entidadModelo->getTamanyoBoundingBox();
+            }else{
+                return 0.0f;
+            }
+        }
+        else{
+            return 0.0f;
+        }
+        
+    }else{
+        return 0.0f;
+    }
+}
+
+// Getter para el vértice mínimo
+glm::vec3 AlmondNode::getMinVertex() const {
+    if (entidad) {
+        if (auto* entidadModelo = dynamic_cast<AlmondEntidadModelo*>(entidad.get())) {
+        // Si el cast es exitoso
+             if(entidadModelo->getCargado()== true){
+                return entidadModelo->getMinVertex();
+            }else{
+                return glm::vec3(0.0f);
+            }
+        }
+        else{
+            return glm::vec3(0.0f);
+        }
+        
+    }else{
+        return glm::vec3(0.0f);
+    }
+}
+
+// Getter para el vértice máximo
+glm::vec3 AlmondNode::getMaxVertex() const {
+    if (entidad) {
+        if (auto* entidadModelo = dynamic_cast<AlmondEntidadModelo*>(entidad.get())) {
+        // Si el cast es exitoso
+             if(entidadModelo->getCargado()== true){
+                return entidadModelo->getMaxVertex();
+            }else{
+                return glm::vec3(0.0f);
+            }
+        }
+        else{
+            return glm::vec3(0.0f);
+        }
+        
+    }else{
+        return glm::vec3(0.0f);
+    }
+}

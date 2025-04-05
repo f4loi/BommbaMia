@@ -55,3 +55,23 @@ bool AlmondEntidadModelo::getCargado(){
 void AlmondEntidadModelo::guardarGestor(AlmondGestorRecursos* gestor){
     gestorGuardado = gestor;
 }
+
+// Getter para el centro del bounding box
+glm::vec3 AlmondEntidadModelo::getCentroBoundingBox() const {
+    return mallas[0]->getCentroBoundingBox();
+}
+
+// Getter para el tamaño del bounding box (lado del cubo)
+float AlmondEntidadModelo::getTamanyoBoundingBox() const {
+    return mallas[0]->getTamanyoBoundingBox();
+}
+
+// Getter para el vértice mínimo
+glm::vec3 AlmondEntidadModelo::getMinVertex() const {
+    return mallas[0]->getMinVertex();
+}
+
+// Getter para el vértice máximo
+glm::vec3 AlmondEntidadModelo::getMaxVertex() const {
+    return mallas[0]->getMaxVertex();
+}

@@ -233,10 +233,22 @@ public:
     //shaders
     AlmondShader* shaderVertex; 
     AlmondShader* shaderFragment;
+
+    //getters bounding box
+    glm::vec3 getCentroBoundingBox() const;
+    float getTamanyoBoundingBox() const;
+    glm::vec3 getMinVertex() const;
+    glm::vec3 getMaxVertex() const;
+    
 private:
     
     void procesarNodo(aiNode* nodo, const aiScene* scene);
     void procesarMalla(aiMesh* mesh, const aiScene* scene);
+
+    glm::vec3 centroBoundingBox;
+    float tamanyoBoundingBox;  // Lado del cubo, //coge el tamaño de la cara mas grande, para que no quede nada fuera del bounding box
+    glm::vec3 minVertex;
+    glm::vec3 maxVertex;
     
     
 };
