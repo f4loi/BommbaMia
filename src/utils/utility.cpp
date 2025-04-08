@@ -253,7 +253,7 @@ TrueFalse CrearCamino::invoke(std::vector<std::vector<int>> mapa, EntityManager&
     INPUTS -> NO
     OUTPUT -> NO
 */
-TrueFalse Wait::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const{
+TrueFalse Wait::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
     // std::cout<<"Ejecuto nodo Wait\n";
     auto &iaComponent = em.ia.get(e.ia_key);
 }
@@ -263,7 +263,7 @@ TrueFalse Wait::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entit
     Pone como nodo en ejecucion Huir
     HAce el while raro
 */
-TrueFalse Huir::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const{
+TrueFalse Huir::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
     // std::cout<<"Ejecuto nodo Huir\n";
     auto &iaComponent = em.ia.get(e.ia_key);
 
@@ -278,6 +278,9 @@ TrueFalse Huir::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entit
             r = action->invoke(mapa, em, e, iaSystem, bombsystem, mapsystem, end);  // Miras si te queda tiempo y ejecutas
             if(r == TrueFalse::TRUE){
                 action->setStatusSuccess();
+            }
+            if(r == TrueFalse::FALSE){
+                action->setStatusFailure();
             }
         } else if(action->getStatus() == TaskStatus::SUCCESS){                    // Si ya es success sumo uno a i y paso al siguiente hijo (las condiciones ya seran del siguiente hijo) 
             i++;
@@ -300,7 +303,7 @@ TrueFalse Huir::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entit
     INPUTS -> Casilla en la que esta el npc
     OUTPUT -> NO -> Guarda el camino en caminoNPC
 */
-TrueFalse Camino::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const{
+TrueFalse Camino::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
     // std::cout<<"Ejecuto nodo Camino\n";
     auto &iaComponent = em.ia.get(e.ia_key);
 
@@ -316,6 +319,9 @@ TrueFalse Camino::run(std::vector<std::vector<int>> mapa, EntityManager& em, Ent
             if(r == TrueFalse::TRUE){
                 action->setStatusSuccess();
             }
+            if(r == TrueFalse::FALSE){
+                action->setStatusFailure();
+            }
         } else if(action->getStatus() == TaskStatus::SUCCESS){                    // Si ya es success sumo uno a i y paso al siguiente hijo (las condiciones ya seran del siguiente hijo) 
             i++;
         } else if(action->getStatus() == TaskStatus::FAILURE){         // Si es failure return false y se para la ejecucion de la accion padre pq no puede continuar
@@ -325,14 +331,14 @@ TrueFalse Camino::run(std::vector<std::vector<int>> mapa, EntityManager& em, Ent
         }
     }
 
-    for(auto& action : childs){
-        action->setStatusWaiting();
-    }
+    //for(auto& action : childs){
+    //    action->setStatusWaiting();
+    //}
 
     return TrueFalse::TRUE;
 }
 
-TrueFalse Atacar::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const{
+TrueFalse Atacar::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
     // std::cout<<"Ejecuto nodo Atacar\n";
     auto &iaComponent = em.ia.get(e.ia_key);
 
@@ -348,6 +354,9 @@ TrueFalse Atacar::run(std::vector<std::vector<int>> mapa, EntityManager& em, Ent
             if(r == TrueFalse::TRUE){
                 action->setStatusSuccess();
             }
+            if(r == TrueFalse::FALSE){
+                action->setStatusFailure();
+            }
         } else if(action->getStatus() == TaskStatus::SUCCESS){                    // Si ya es success sumo uno a i y paso al siguiente hijo (las condiciones ya seran del siguiente hijo) 
             i++;
         } else if(action->getStatus() == TaskStatus::FAILURE){         // Si es failure return false y se para la ejecucion de la accion padre pq no puede continuar
@@ -357,14 +366,14 @@ TrueFalse Atacar::run(std::vector<std::vector<int>> mapa, EntityManager& em, Ent
         }
     }
 
-    for(auto& action : childs){
-        action->setStatusWaiting();
-    }
+    //for(auto& action : childs){
+    //    action->setStatusWaiting();
+    //}
 
     return TrueFalse::TRUE;
 }
 
-TrueFalse RecogerPowerup::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const{
+TrueFalse RecogerPowerup::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
     // std::cout<<"Ejecuto nodo RPW\n";
     auto &iaComponent = em.ia.get(e.ia_key);
 
@@ -379,6 +388,9 @@ TrueFalse RecogerPowerup::run(std::vector<std::vector<int>> mapa, EntityManager&
             r = action->invoke(mapa, em, e, iaSystem, bombsystem, mapsystem, end);  // Miras si te queda tiempo y ejecutas
             if(r == TrueFalse::TRUE){
                 action->setStatusSuccess();
+            }
+            if(r == TrueFalse::FALSE){
+                action->setStatusFailure();
             }
         } else if(action->getStatus() == TaskStatus::SUCCESS){                    // Si ya es success sumo uno a i y paso al siguiente hijo (las condiciones ya seran del siguiente hijo) 
             i++;
@@ -401,7 +413,7 @@ TrueFalse RecogerPowerup::run(std::vector<std::vector<int>> mapa, EntityManager&
     INPUTS -> NO
     OUTPUT -> NO -> El resultado es el movimiento mediante las fisics
 */
-TrueFalse MoverNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const{
+TrueFalse MoverNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
     // std::cout<<"MOVIENDOME\n";
     
     iaSystem.actualizarCamino(em, e);
@@ -421,7 +433,7 @@ TrueFalse MoverNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, E
     INPUTS -> NO
     OUTPUT -> NO
 */
-TrueFalse ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const{
+TrueFalse ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
 
     auto &iaComponent = em.ia.get(e.ia_key);
     // std::cout<<"BOMBA\n";
@@ -439,7 +451,7 @@ TrueFalse ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& e
     Camino camino romper
     Camino PW
 */
-TrueFalse CrearCamino::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) const{
+TrueFalse CrearCamino::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
     auto &iaComponent = em.ia.get(e.ia_key);
     auto &fisicaComponent = em.fisicas.get(e.fisica_key);
     switch (iaComponent.nodoActual){
@@ -553,8 +565,7 @@ void UtilitySelector::evaluateAndExecute(std::vector<std::vector<int>> mapa, Ent
             bestAction = action;
         }
         
-        switch (contador)
-        {
+        switch (contador){
         case 0:
             std::cout<<"HUIDA ::  |"<<utility<<"|\n";
             iacomponentVariables.huirlargo = utility;
