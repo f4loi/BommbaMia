@@ -1024,6 +1024,9 @@ void ElMotorRaylib::dibujaBarraMoveOrDie(EntityManager &em)
                    DibujarRectangulo(10, 60, static_cast<int>(fisica.vida), 22, MY_MAROON); 
 
                    int bombita = bomb.maxBombs - bomb.bombsPlaced;
+                   if(bombita < 0){
+                    bombita = 0;
+                   }
                    // Ruta de la imagen con el número de bombas restantes
                    std::string nombreNumero = "assets/sprites/Tiempo/" + std::to_string(bombita) + "Numeros.png";
                    int logoX = 50;             // Centrado horizontalmente
