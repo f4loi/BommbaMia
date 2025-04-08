@@ -1356,22 +1356,33 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
     if (show_debugger_window)
     {
         // Ventana principal
-        ImGui::SetNextWindowPos(ImVec2(GetScreenWidth() + 940, 10), ImGuiCond_Once); // Esquina superior derecha
-        ImGui::SetNextWindowSize(ImVec2(340, 200), ImGuiCond_Once);                  // Tamaño inicial de la ventana
+    ImGui::SetNextWindowPos(ImVec2(GetScreenWidth() + 940, 10), ImGuiCond_Once);
+    // Aumentamos el tamaño de la ventana para incluir la información del gamepad
+    ImGui::SetNextWindowSize(ImVec2(340, 250), ImGuiCond_Once);
 
-        // Pasamos el puntero a `show_debugger_window` para habilitar el botón de cerrar
-        if (ImGui::Begin("Debugger", &show_debugger_window))
-        {
-            // Mostrar opciones para activar/desactivar ventanas adicionales
-            ImGui::Checkbox("Mostrar FPS", &show_fps_window);
-            ImGui::Checkbox("Mostrar Entidades", &show_entities_window);
-            ImGui::Checkbox("Mostrar Mapa", &show_map_window);
-            ImGui::Checkbox("Mostrar Mapa de Pintura", &show_paint_map_window);
-            ImGui::Checkbox("Mostrar Fisicas", &show_fisicas);
-            ImGui::Checkbox("Activar MoveOrDie", &enableMoveOrDie);
-            ImGui::Checkbox("Pausar juego", &PausarJuego);
+    if (ImGui::Begin("Debugger", &show_debugger_window))
+    {
+        // --- Sección de depuración del gamepad ---
+        if (glfwJoystickPresent(GLFW_JOYSTICK_1)) {
+            const char* joyName = glfwGetJoystickName(GLFW_JOYSTICK_1);
+            if (glfwJoystickIsGamepad(GLFW_JOYSTICK_1))
+                ImGui::Text("Gamepad detectado: %s", joyName);
+            else
+                ImGui::Text("Joystick detectado: %s (No es gamepad)", joyName);
+        } else {
+            ImGui::Text("No se detecta ningún joystick.");
         }
-        ImGui::End();
+
+        // Opciones para activar/desactivar ventanas adicionales
+        ImGui::Checkbox("Mostrar FPS", &show_fps_window);
+        ImGui::Checkbox("Mostrar Entidades", &show_entities_window);
+        ImGui::Checkbox("Mostrar Mapa", &show_map_window);
+        ImGui::Checkbox("Mostrar Mapa de Pintura", &show_paint_map_window);
+        ImGui::Checkbox("Mostrar Fisicas", &show_fisicas);
+        ImGui::Checkbox("Activar MoveOrDie", &enableMoveOrDie);
+        ImGui::Checkbox("Pausar juego", &PausarJuego);
+    }
+    ImGui::End();
 
         // Si la ventana del mapa está activada, dibujar la matriz
         if (show_map_window)
