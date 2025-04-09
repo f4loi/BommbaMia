@@ -53,6 +53,8 @@ public:
     bool IsVSyncActivo() const;
     void GuardarInicioDeFrame();
     AlmondNode* CargarPersonajesYDevuelve(float x, float y, float z, const std::string &nombre);
+    void EliminarPersonaje(AlmondNode* aborrar);
+    void Reset();
 
     //variables
     GLFWwindow* window; //puntero a la ventana que sera la que muestre el juego

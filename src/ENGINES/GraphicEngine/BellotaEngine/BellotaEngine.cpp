@@ -821,3 +821,47 @@ AlmondNode* BellotaEngine::CargarPersonajesYDevuelve(float x, float y, float z, 
     //Devuelvo la direccion de memoria al nodo,para poder usar este nodo, pero el control de su destruccion lo mantiene el vector de esta clase
     return nodoPersonaje;
 }
+
+void BellotaEngine::EliminarPersonaje(AlmondNode* aborrar){
+    if (!aborrar) return;
+
+    // Quitar del padre
+    AlmondNode* padre = aborrar->getPadre();
+    if (padre) {
+        padre->quitarHijo(aborrar);
+    }
+
+    // Recolectar nodos a eliminar
+    std::vector<AlmondNode*> aEliminar;
+
+    auto recolectar = [&](AlmondNode* nodo, auto&& self) -> void {
+        aEliminar.push_back(nodo);
+        for (AlmondNode* hijo : nodo->hijos) {
+            self(hijo, self);  // Recursión explícita
+        }
+    };
+
+    recolectar(aborrar, recolectar);
+
+    // Eliminar del vector nodosJuego
+    for (AlmondNode* nodo : aEliminar) {
+        auto it = std::find_if(nodosJuego.begin(), nodosJuego.end(),
+            [nodo](const std::unique_ptr<AlmondNode>& ptr) {
+                return ptr.get() == nodo;
+            });
+        if (it != nodosJuego.end()) {
+            it->reset(); // Libera la memoria
+        }
+    }
+}
+
+void BellotaEngine::Reset(){
+    for (auto& nodo : nodosJuego) {
+        nodo.reset();
+    }
+    nodosJuego.clear();
+
+    camaras.clear();
+    //restauro los de por defecto
+    CrearArbolDeJuego();
+}

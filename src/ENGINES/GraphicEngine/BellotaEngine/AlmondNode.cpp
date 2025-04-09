@@ -50,6 +50,7 @@
     void AlmondNode::quitarHijo(AlmondNode* retaco) {
         // Solo lo removemos de la lista, sin hacer `delete` (lo maneja `nodosJuego`)
         hijos.erase(std::remove(hijos.begin(), hijos.end(), retaco), hijos.end());
+        retaco->padre = nullptr;
     }
     
     bool AlmondNode::setEntidad (std::unique_ptr<AlmondEntidad> laEntidad){

@@ -226,6 +226,7 @@ void Juego::reset()
     iniciarEntidades();
     iniciarMap();
     iniciarIA();
+    motorRaylib.getMotorDeJuego().Reset();
     motorRaylib.iniciarMotor();
     motorRaylib.resetAnimacion();
 
