@@ -52,6 +52,7 @@ public:
     void SetVSync(bool enabled);
     bool IsVSyncActivo() const;
     void GuardarInicioDeFrame();
+    AlmondNode* CargarPersonajesYDevuelve(float x, float y, float z, const std::string &nombre);
 
     //variables
     GLFWwindow* window; //puntero a la ventana que sera la que muestre el juego

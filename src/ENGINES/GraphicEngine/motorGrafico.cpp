@@ -187,37 +187,45 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
 
     if (e.type == EntityType::PLAYER)
     {
-        //Paso la posicion que de momento la cambio directamente y creo el personaje
-        
-        if(fisica.esFantasma){
-            const std::string& nombre = "assets/modelos/barril.obj";
-            MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
-        }else{
+        //sino esta cargado en el arbol, lo cargo
+        if(render.cargadoEnElArbol == false){
             const std::string& nombre = "assets/modelos/personajes.obj";
-            //MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
-            bool pintado = false;
+            render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+            render.cargadoEnElArbol = true;
+        }else{
+        //aplico cambios deposiciono de lo que quiera   PROVISIONAL
+        render.SusDatosEnElArbol->setTraslacion(glm::vec3(fisica.x, fisica.y, fisica.z));
+        }
+        
+        // if(fisica.esFantasma){
+        //     const std::string& nombre = "assets/modelos/barril.obj";
+        //     MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
+        // }else{
+        //     const std::string& nombre = "assets/modelos/personajes.obj";
+        //     //MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
+        //     bool pintado = false;
 
-            if (fisica.vz > 0){
-                MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,0.0f);
-                pintado = true;     
-            }
-            if (fisica.vz< 0){
-                MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,180.0f);
-                pintado = true;    
-            }
-            if (fisica.vx > 0){
-                MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,90.0f);
-                pintado = true;  
-            }
-            if (fisica.vx < 0)
-            {
-                MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,270.0f);
-                pintado = true;      
-            }
-            if(pintado == false){
-                MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
-                pintado = true; 
-            }
+        //     if (fisica.vz > 0){
+        //         MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,0.0f);
+        //         pintado = true;     
+        //     }
+        //     if (fisica.vz< 0){
+        //         MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,180.0f);
+        //         pintado = true;    
+        //     }
+        //     if (fisica.vx > 0){
+        //         MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,90.0f);
+        //         pintado = true;  
+        //     }
+        //     if (fisica.vx < 0)
+        //     {
+        //         MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,270.0f);
+        //         pintado = true;      
+        //     }
+        //     if(pintado == false){
+        //         MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
+        //         pintado = true; 
+        //     }
 
             // int bombita = bomb.maxBombs - bomb.bombsPlaced;
             // // Ruta de la imagen con el número de bombas restantes
@@ -229,7 +237,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
             // MiColor fondo(255, 255, 255, 255);
 
             // DibujarTextura(nombreNumero,  logoX, logoY, logoScale, logoRotation, fondo);
-        }
+        //}
 
 
         //MiColor colorPersonalizado(0, 82, 172, 255);
@@ -242,7 +250,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
         {
             //DibujarEsfera({fisica.x, fisica.y, fisica.z}, render.size, render.color);
             const std::string& nombre = "assets/modelos/bomba.obj";
-            MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y - 2, fisica.z, nombre);
+            //MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y - 2, fisica.z, nombre);
         }
         else
         {
@@ -251,7 +259,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
             //DibujarCubo(centro, size, size, size, MY_RED);
             //DibujarAlambresCubo(centro, size, size, size, MY_YELLOW);
             const std::string& nombre = "assets/modelos/explosionProvisional.obj";
-            MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
+           // MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
             // Dibujar cruz de explosión
             auto &nonConstPhysics = const_cast<FisicaSystem &>(physics);
             const auto &explosionRastros = nonConstPhysics.getExplosionRastros(em);
@@ -262,7 +270,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
                 // DibujarCubo(cruz, size, size, size, MY_RED);
                 // DibujarAlambresCubo(cruz, size, size, size, MY_YELLOW);
                 const std::string& nombre = "assets/modelos/explosionProvisional.obj";
-                MotorDeJuegoPropio.CargarPersonajes(static_cast<float>(rastro.tileX) * 2, TileY, static_cast<float>(rastro.tileZ) * 2, nombre);
+               // MotorDeJuegoPropio.CargarPersonajes(static_cast<float>(rastro.tileX) * 2, TileY, static_cast<float>(rastro.tileZ) * 2, nombre);
             }
         }
     }
@@ -271,86 +279,86 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
         // DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
         // DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_BLACK);
         const std::string& nombre = "assets/modelos/barril.obj";
-        MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
+       // MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
     }
     else if (e.type == EntityType::NPC)
     {
-        auto &npc = em.fisicas.get(e.fisica_key);
-        if (npc.vida != 0)
-        {
-            // DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
-            // DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_RED);
-            const std::string& nombre = "assets/modelos/npc.obj";
-            //MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
+        // auto &npc = em.fisicas.get(e.fisica_key);
+        // if (npc.vida != 0)
+        // {
+        //     // DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
+        //     // DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_RED);
+        //     const std::string& nombre = "assets/modelos/npc.obj";
+        //     //MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
 
-            bool pintado = false;
+        //     bool pintado = false;
 
-            if (fisica.vz > 0){
-                MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,90.0f);
-                pintado = true;     
-            }
-            if (fisica.vz< 0){
-                MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,270.0f);
-                pintado = true;    
-            }
-            if (fisica.vx > 0){
-                MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,0.0f);
-                pintado = true;  
-            }
-            if (fisica.vx < 0)
-            {
-                MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,180.0f);
-                pintado = true;      
-            }
-            if(pintado == false){
-                MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
-                pintado = true; 
-            }
-        }
+        //     if (fisica.vz > 0){
+        //         MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,90.0f);
+        //         pintado = true;     
+        //     }
+        //     if (fisica.vz< 0){
+        //         MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,270.0f);
+        //         pintado = true;    
+        //     }
+        //     if (fisica.vx > 0){
+        //         MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,0.0f);
+        //         pintado = true;  
+        //     }
+        //     if (fisica.vx < 0)
+        //     {
+        //         MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,180.0f);
+        //         pintado = true;      
+        //     }
+        //     if(pintado == false){
+        //         MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
+        //         pintado = true; 
+        //     }
+        // }
     }
     else if (e.type == EntityType::POWERUP)
     {
-        auto pw = em.powerUps.get(e.powerUp_key);
-        if(pw.type == PowerUpType::BOMB_DOWN)
-        {
-            const std::string& nombre = "assets/modelos/bombDOWN.obj";
-            MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
-        }
-        else if(pw.type == PowerUpType::BOMB_UP)
-        {
-            const std::string& nombre = "assets/modelos/bombUP.obj";
-            MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
-        }
-        else if(pw.type == PowerUpType::EXP_RANGE_UP)
-        {
-            const std::string& nombre = "assets/modelos/rangeUP.obj";
-            MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
-        }
-        else if(pw.type == PowerUpType::EXP_RANGE_DOWN)
-        {
-            const std::string& nombre = "assets/modelos/rangeDOWN.obj";
-            MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
-        }
-        else if(pw.type == PowerUpType::EXP_RANGE_MAX)
-        {
-            const std::string& nombre = "assets/modelos/rangeMAX.obj";
-            MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
-        }
-        else if(pw.type == PowerUpType::SPEED_UP)
-        {
-            const std::string& nombre = "assets/modelos/speedUP.obj";
-            MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
-        }
-        else if(pw.type == PowerUpType::SPEED_DOWN)
-        {
-            const std::string& nombre = "assets/modelos/speedDOWN.obj";
-            MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
-        }
-        else if(pw.type == PowerUpType::PUSH_BOMB)
-        {
-            const std::string& nombre = "assets/modelos/pushBOMBS.obj";
-            MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
-        }
+        // auto pw = em.powerUps.get(e.powerUp_key);
+        // if(pw.type == PowerUpType::BOMB_DOWN)
+        // {
+        //     const std::string& nombre = "assets/modelos/bombDOWN.obj";
+        //     MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
+        // }
+        // else if(pw.type == PowerUpType::BOMB_UP)
+        // {
+        //     const std::string& nombre = "assets/modelos/bombUP.obj";
+        //     MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
+        // }
+        // else if(pw.type == PowerUpType::EXP_RANGE_UP)
+        // {
+        //     const std::string& nombre = "assets/modelos/rangeUP.obj";
+        //     MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
+        // }
+        // else if(pw.type == PowerUpType::EXP_RANGE_DOWN)
+        // {
+        //     const std::string& nombre = "assets/modelos/rangeDOWN.obj";
+        //     MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
+        // }
+        // else if(pw.type == PowerUpType::EXP_RANGE_MAX)
+        // {
+        //     const std::string& nombre = "assets/modelos/rangeMAX.obj";
+        //     MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
+        // }
+        // else if(pw.type == PowerUpType::SPEED_UP)
+        // {
+        //     const std::string& nombre = "assets/modelos/speedUP.obj";
+        //     MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
+        // }
+        // else if(pw.type == PowerUpType::SPEED_DOWN)
+        // {
+        //     const std::string& nombre = "assets/modelos/speedDOWN.obj";
+        //     MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
+        // }
+        // else if(pw.type == PowerUpType::PUSH_BOMB)
+        // {
+        //     const std::string& nombre = "assets/modelos/pushBOMBS.obj";
+        //     MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
+        // }
        
     }
     else if(e.type == EntityType::BUTTON){
@@ -502,7 +510,7 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
             // Dibujar un cubo amarillo encima de la entidad
             //DibujarCubo({fisica.x, fisica.y, fisica.z}, 2.0f, 4.0f, 2.0f, MY_ORANGE);
             const std::string& nombre = "assets/modelos/personajes.obj";
-            MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y+2.0f, fisica.z, nombre);
+            //MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y+2.0f, fisica.z, nombre);
             if(fisica.tiempoCarga >= 1.5f){
             fisica.tiempoCarga = 0.0f;
             fisica.cargaCompletada = false;
@@ -579,28 +587,28 @@ void ElMotorRaylib::pintarCuadrados(MapSystem &mapMatrix)
                 // DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_RED);
                 // DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
                 const std::string& nombre = "assets/modelos/pinturaProvisional.obj";
-                MotorDeJuegoPropio.CargarPersonajes(aux2.x + (2.0f * j), aux2.y -1, aux2.z + (2.0f * i), nombre);
+                //MotorDeJuegoPropio.CargarPersonajes(aux2.x + (2.0f * j), aux2.y -1, aux2.z + (2.0f * i), nombre);
             }
             else if (mapaPintar[i][j] == 2)
             {
                 // DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_GREEN);
                 // DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
                 const std::string& nombre = "assets/modelos/pinturaProvisional2.obj";
-                MotorDeJuegoPropio.CargarPersonajes(aux2.x + (2.0f * j), aux2.y -1, aux2.z + (2.0f * i), nombre);
+                //MotorDeJuegoPropio.CargarPersonajes(aux2.x + (2.0f * j), aux2.y -1, aux2.z + (2.0f * i), nombre);
             }
             else if (mapaPintar[i][j] == 3)
             {
                 // DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_PINK);
                 // DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
                 const std::string& nombre = "assets/modelos/pinturaProvisional3.obj";
-                MotorDeJuegoPropio.CargarPersonajes(aux2.x + (2.0f * j), aux2.y -1, aux2.z + (2.0f * i), nombre);
+                //MotorDeJuegoPropio.CargarPersonajes(aux2.x + (2.0f * j), aux2.y -1, aux2.z + (2.0f * i), nombre);
             }
             else if (mapaPintar[i][j] == 4)
             {
                 // DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_YELLOW);
                 // DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
                 const std::string& nombre = "assets/modelos/pinturaProvisional4.obj";
-                MotorDeJuegoPropio.CargarPersonajes(aux2.x + (2.0f * j), aux2.y -1, aux2.z + (2.0f * i), nombre);
+                //MotorDeJuegoPropio.CargarPersonajes(aux2.x + (2.0f * j), aux2.y -1, aux2.z + (2.0f * i), nombre);
             }
         }
     }

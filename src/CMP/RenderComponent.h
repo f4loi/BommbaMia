@@ -1,6 +1,7 @@
 #pragma once 
 
 #include "../utils/miColor.h"
+#include "../ENGINES/GraphicEngine/BellotaEngine/AlmondNode.h"
 
 /**
  * @brief Componente de renderizado.
@@ -12,11 +13,14 @@ struct renderComponent
 {
     float size{2.0f};         ///< Tamaño del cubo o esfera que representa la entidad.
     MiColor color{255, 255, 255, 255}; ///< Color del objeto, definido en formato RGBA.
-
+    AlmondNode* SusDatosEnElArbol{nullptr}; //contiene la direccion al nodo del arbol que representa esta entidad
 
     //BOTONES
     int x{}, y{}, ancho{}, largo{};
     std::string pathSprite;
     bool isHovered{false};
+
+    bool cargadoEnElArbol{false}; //guardo un bool para saber si el nodo ya esta guardado en el arbol
+    
 
 };

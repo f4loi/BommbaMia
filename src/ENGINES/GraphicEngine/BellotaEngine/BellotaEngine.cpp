@@ -367,17 +367,19 @@ void BellotaEngine::RecorrerArbolDeJuego() {
     // Ahora eliminamos los nodos hijos de nodosJuego[0] (que son nodos 3 y 4)
     if (nodosJuego.size() <= 5) return; // Asegurar que nodos 3 y 4 existen
 
+    //----------------------------------------------NO limpio los personajes para probar que van bien solo teniendo uno y sin borrar arbol--------------------------
     // Limpiar hijos de nodosJuego[3]
-    for (AlmondNode* hijo : nodosJuego[3]->hijos) {
-        auto it = std::find_if(nodosJuego.begin(), nodosJuego.end(),
-            [hijo](const std::unique_ptr<AlmondNode>& nodo) { return nodo.get() == hijo; });
+    // for (AlmondNode* hijo : nodosJuego[3]->hijos) {
+    //     auto it = std::find_if(nodosJuego.begin(), nodosJuego.end(),
+    //         [hijo](const std::unique_ptr<AlmondNode>& nodo) { return nodo.get() == hijo; });
 
-        if (it != nodosJuego.end()) {
-            it->reset();  // Libera la memoria del nodo
-        }
-    }
-    nodosJuego[3]->hijos.clear(); // Limpia la referencia de los hijos
-
+    //     if (it != nodosJuego.end()) {
+    //         it->reset();  // Libera la memoria del nodo
+    //     }
+    // }
+    // nodosJuego[3]->hijos.clear(); // Limpia la referencia de los hijos
+    //----------------------------------------------------------------------------------------------------
+    
     // Limpiar hijos de nodosJuego[4]
     for (AlmondNode* hijo : nodosJuego[4]->hijos) {
         auto it = std::find_if(nodosJuego.begin(), nodosJuego.end(),
@@ -786,4 +788,36 @@ bool BellotaEngine::IsVSyncActivo() const {
 
 void BellotaEngine::GuardarInicioDeFrame(){
     tiempoDeInicio = glfwGetTime();
+}
+
+
+AlmondNode* BellotaEngine::CargarPersonajesYDevuelve(float x, float y, float z, const std::string &nombre){
+    //creo el nodo que contendra el modelo
+    nodosJuego.push_back(std::make_unique<AlmondNode>());
+    //lo añado al padre que es personajes
+    //lo obtengo porque es el ultimo que he metido
+    AlmondNode* nodoPersonaje = nodosJuego.back().get();
+    nodosJuego[3]->addHijo(nodoPersonaje);  // nEscena -> personajes
+    nodoPersonaje->trasladar(glm::vec3(x, y, z));
+
+    nodoPersonaje->setEntidad(std::make_unique<AlmondEntidadModelo>());
+
+    auto entidad = nodoPersonaje->getEntidad();
+    if (entidad) {
+        // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
+        //         << ", Dirección de la entidad: " << entidad << std::endl;
+    } else {
+        std::cerr << "Entidad es nula." << std::endl;
+    }
+
+    if (auto* entidadModelo = dynamic_cast<AlmondEntidadModelo*>(entidad)) {
+        //std::cout << "Entidad modelo correctamente asignada." << std::endl;
+        entidadModelo->guardarGestor(&gestor);
+        entidadModelo->cargarModelo(nombre, &gestor);
+    } else {
+        std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadModelo." << std::endl;
+    }
+
+    //Devuelvo la direccion de memoria al nodo,para poder usar este nodo, pero el control de su destruccion lo mantiene el vector de esta clase
+    return nodoPersonaje;
 }
