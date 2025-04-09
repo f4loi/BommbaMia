@@ -65,6 +65,7 @@
 
     void AlmondNode::setTraslacion (glm::vec3 laTraslacion){
         traslacion = laTraslacion;
+        actualizarMatriz = true;
     }
     void AlmondNode::setRotacion (glm::vec3 laRotacion){
         rotacion = laRotacion;

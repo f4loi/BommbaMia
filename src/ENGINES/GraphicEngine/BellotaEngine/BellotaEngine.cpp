@@ -799,7 +799,7 @@ AlmondNode* BellotaEngine::CargarPersonajesYDevuelve(float x, float y, float z, 
     AlmondNode* nodoPersonaje = nodosJuego.back().get();
     nodosJuego[3]->addHijo(nodoPersonaje);  // nEscena -> personajes
     nodoPersonaje->trasladar(glm::vec3(x, y, z));
-
+    
     nodoPersonaje->setEntidad(std::make_unique<AlmondEntidadModelo>());
 
     auto entidad = nodoPersonaje->getEntidad();
