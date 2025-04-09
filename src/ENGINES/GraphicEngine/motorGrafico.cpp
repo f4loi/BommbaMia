@@ -157,6 +157,7 @@ void ElMotorRaylib::empezarEscena()
 {
     MiColor colorPersonalizado(MY_RAYWHITE);
     MotorDeJuegoPropio.limpiarPantalla(colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a);
+    MotorDeJuegoPropio.GuardarInicioDeFrame();
 }
 
 /*

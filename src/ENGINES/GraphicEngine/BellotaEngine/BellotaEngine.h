@@ -51,6 +51,7 @@ public:
     void PrecargarRecursosMalla(const std::string &nombre);
     void SetVSync(bool enabled);
     bool IsVSyncActivo() const;
+    void GuardarInicioDeFrame();
 
     //variables
     GLFWwindow* window; //puntero a la ventana que sera la que muestre el juego

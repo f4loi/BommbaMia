@@ -102,7 +102,7 @@ void BellotaEngine::actualizarPantalla(){
     glfwSwapBuffers(window);
     glfwPollEvents();
 
-    tiempoDeInicio = glfwGetTime();
+    //tiempoDeInicio = glfwGetTime();
 }
 
 void BellotaEngine::configurarOpenGL(){
@@ -782,4 +782,8 @@ void BellotaEngine::SetVSync(bool enabled) {
 
 bool BellotaEngine::IsVSyncActivo() const {
     return vsyncActivo;
+}
+
+void BellotaEngine::GuardarInicioDeFrame(){
+    tiempoDeInicio = glfwGetTime();
 }
