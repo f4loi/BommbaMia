@@ -58,13 +58,10 @@ public:
     std::vector<AlmondNode*> camaras;
 
     //para los fotogramas
-    double lastFrameTime;  // Tiempo del último frame
-    int fpsTarget;      // FPS objetivo
-    float tiempoPorFrame; // Tiempo por frame (en segundos)
-    double tiempoDeInicio; // Tiempo de inicio del frame
-
-    // Variables miembro
-    double tiempoTranscurrido = 0.0;
+    double tiempoPorFrame = 1.0 / 60.0; // se actualiza con SetTargetFPS
+    double tiempoDeInicio = 0.0;        // marca el inicio del frame
+    double deltaTime = 0.0;             // duración del frame actual
+    double fpsActual = 0.0;             // FPS calculado real
 
 
 private:

@@ -271,6 +271,8 @@ void Juego::bucleJuegoUpdate()
 
             // 2) Actualizar físicas
             // float deltaTime = GetFrameTime();
+            ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
+            //float deltaTime = motorRaylib.getMotorDeJuego().getTiempoAcumulado();
             float deltaTime = 0.016f;
             //physics.update(em, inputMap, mapSystem, gameplay);
             scheduler.updateFisica();

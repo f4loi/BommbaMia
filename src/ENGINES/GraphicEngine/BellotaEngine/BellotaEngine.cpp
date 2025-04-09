@@ -4,6 +4,8 @@
 #include "../../../../imgui/src/imgui_impl_glfw.h"
 #include "../../../../imgui/src/imgui_impl_opengl3.h"
 
+#include <thread>
+#include <chrono>
 
 BellotaEngine::BellotaEngine(){
     window = nullptr;
@@ -11,7 +13,7 @@ BellotaEngine::BellotaEngine(){
     int h = 600;
     std::string n = "Ventana del juego";
     inicializarMotor(w, h, n); //inicializamos glew opengl etc...
-    lastFrameTime = glfwGetTime();;
+    //lastFrameTime = glfwGetTime();;
 }
 
 BellotaEngine::~BellotaEngine(){
@@ -21,7 +23,7 @@ BellotaEngine::~BellotaEngine(){
 BellotaEngine::BellotaEngine(int const w, int const h, const std::string &n){
     window = nullptr;
     inicializarMotor(w,h,n); //inicializamos glew opengl etc...
-    lastFrameTime = glfwGetTime();;
+    //lastFrameTime = glfwGetTime();;
     CrearArbolDeJuego();
 }
 
@@ -59,6 +61,7 @@ void BellotaEngine::inicializarMotor(int const w, int const h, const std::string
     //configuramos opengl con lo que nos interesa
     configurarOpenGL();
 
+    glfwSwapInterval(0);  // Desactiva V-Sync para que el control de FPS sea tuyo
     //inicializamos los fps a 60
     SetTargetFPS(60);
 }
@@ -81,20 +84,24 @@ bool BellotaEngine::motorEnFuncionamiento(){
 }
 
 void BellotaEngine::actualizarPantalla(){
-    double tiempoDeFinal = glfwGetTime();             // Tiempo al final del frame
-    double deltaTime = tiempoDeFinal - tiempoDeInicio; // Calcular el deltaTime (tiempo transcurrido)
+    double tiempoDeFinal = glfwGetTime();
+    deltaTime = tiempoDeFinal - tiempoDeInicio;
 
-    // Si el tiempo transcurrido es menor que el tiempo por frame, esperar
-    if (deltaTime < tiempoPorFrame) {
-        // Esperar el tiempo necesario para mantener el FPS objetivo
-        glfwWaitEventsTimeout(tiempoPorFrame - deltaTime);
+    // Guardamos el FPS actual para usarlo en ImGui
+    if (deltaTime > 0.0) {
+        fpsActual = 1.0 / deltaTime;
+    } else {
+        fpsActual = 0.0;
     }
 
+    double tiempoRestante = tiempoPorFrame - deltaTime;
+    if (tiempoRestante > 0.0) {
+        std::this_thread::sleep_for(std::chrono::duration<double>(tiempoRestante));
+    }
 
-    glfwSwapBuffers(window); // Intercambia los buffers de la ventana para actualizar la imagen
-    glfwPollEvents();        // Procesa eventos de entrada (teclado, mouse, etc.)
+    glfwSwapBuffers(window);
+    glfwPollEvents();
 
-    // Actualizar el tiempo de inicio para el siguiente frame
     tiempoDeInicio = glfwGetTime();
 }
 
@@ -447,10 +454,11 @@ void BellotaEngine::CrearCamara(glm::vec3 targetn, glm::vec3 upn, float fov, boo
 }
 
 double BellotaEngine::getTiempoAcumulado() {
-    static double lastFrameTime = glfwGetTime();  // Inicialización estática para la primera llamada
-    double currentTime = glfwGetTime();
-    double deltaTime = currentTime - lastFrameTime;
-    lastFrameTime = currentTime;
+    // static double lastFrameTime = glfwGetTime();  // Inicialización estática para la primera llamada
+    // double currentTime = glfwGetTime();
+    // double deltaTime = currentTime - lastFrameTime;
+    // lastFrameTime = currentTime;
+    // return deltaTime;
     return deltaTime;
 }
 
@@ -550,26 +558,29 @@ void BellotaEngine::CargarPersonajesRotacion(float x, float y, float z, const st
 }
 
 void BellotaEngine::SetTargetFPS(int fps) {
-    fpsTarget = fps;                            // Establecer FPS objetivo
-    tiempoPorFrame = 1.0f / fpsTarget;          // Calcular el tiempo por frame
-    tiempoDeInicio = glfwGetTime();              // Inicializar el tiempo de inicio para el primer frame
+    // fpsTarget = fps;                            // Establecer FPS objetivo
+    // tiempoPorFrame = 1.0f / fpsTarget;          // Calcular el tiempo por frame
+    // tiempoDeInicio = glfwGetTime();              // Inicializar el tiempo de inicio para el primer frame
+    if (fps < 1) fps = 1;
+    tiempoPorFrame = 1.0 / static_cast<double>(fps);
 }
 
 int BellotaEngine::GetFPS() {   //esto no va bien
      // Obtener el tiempo actual
-    double tiempoActual = glfwGetTime();
+    // double tiempoActual = glfwGetTime();
 
-    // Calcular el tiempo transcurrido desde el último frame
-    tiempoTranscurrido = tiempoActual - tiempoDeInicio;
+    // // Calcular el tiempo transcurrido desde el último frame
+    // tiempoTranscurrido = tiempoActual - tiempoDeInicio;
 
-    // Actualizar el tiempo de inicio para el próximo frame
-    tiempoDeInicio = tiempoActual;
+    // // Actualizar el tiempo de inicio para el próximo frame
+    // tiempoDeInicio = tiempoActual;
 
-    // Calcular los FPS actuales (1 / tiempo transcurrido)
-    int fps = static_cast<int>(1.0 / tiempoTranscurrido);
+    // // Calcular los FPS actuales (1 / tiempo transcurrido)
+    // int fps = static_cast<int>(1.0 / tiempoTranscurrido);
 
-    // Retornar el valor de FPS (puedes redondearlo para hacerlo más estable)
-    return fps;
+    // // Retornar el valor de FPS (puedes redondearlo para hacerlo más estable)
+    // return fps;
+    return 1.0 / (glfwGetTime() - tiempoDeInicio);
 }
 
 void BellotaEngine::ModificarCamara(glm::vec3 targetn, glm::vec3 upn, float fov, bool pers, glm::vec3 campos){

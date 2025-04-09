@@ -1536,7 +1536,8 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
             ImGui::SetNextWindowPos(ImVec2(GetScreenWidth() + 940, 220), ImGuiCond_Once); // Debajo de la ventana principal
             ImGui::SetNextWindowSize(ImVec2(340, 100), ImGuiCond_Once);
             ImGui::Begin("Ventana de FPS", &show_fps_window); // Pasamos el puntero para que cierre la ventana con el botón de cerrar
-            //ImGui::Text("FPS Actual: %d", MotorDeJuegoPropio.GetFPS()); //esto no va muy bien
+            ImGui::Text("FPS Actual: %d", MotorDeJuegoPropio.GetFPS()); //esto no va muy bien
+            ImGui::Text("DeltaTime: %.4f s", MotorDeJuegoPropio.getTiempoAcumulado());
             ImGui::Text("Objetivo FPS: %d", fps_i);
             // Control del target FPS
             ImGui::SliderInt("FPS", &fps_i, 1, 100);
@@ -1637,9 +1638,11 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                         ImGui::BulletText("Rango: %d", bomb.expRange);
                         ImGui::BulletText("Propietario: %d", bomb.ownerId);
                         ImGui::Separator();
-                        float deltaTime = GetFrameTime();
+                        float deltaTime = MotorDeJuegoPropio.getTiempoAcumulado();
                         float aux = bomb.lifetime - deltaTime;
                         ImGui::BulletText("Tiempo para que explote: %.2f", aux);
+                        float aux2 = bomb.explosionDuration - deltaTime;
+                        ImGui::BulletText("Tiempo de explosion: %.2f", aux2);
                         // Mostrar las posiciones X y Z
                         ImGui::BulletText("PosX: %.2f, PosZ: %.2f", fisica.x, fisica.z);
                     }
