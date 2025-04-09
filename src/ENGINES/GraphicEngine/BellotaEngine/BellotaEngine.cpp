@@ -773,3 +773,13 @@ void BellotaEngine::DibujarTextosPropios(std::string texto, int x, int y){
 void BellotaEngine::PrecargarRecursosMalla(const std::string &nombre){
     AlmondMalla* textu = gestor.getRecurso<AlmondMalla>(nombre);
 }
+
+
+void BellotaEngine::SetVSync(bool enabled) {
+    vsyncActivo = enabled;
+    glfwSwapInterval(vsyncActivo ? 1 : 0);
+}
+
+bool BellotaEngine::IsVSyncActivo() const {
+    return vsyncActivo;
+}

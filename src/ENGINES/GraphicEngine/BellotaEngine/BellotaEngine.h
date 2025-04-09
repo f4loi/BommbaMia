@@ -49,6 +49,8 @@ public:
     void DibujarTextosPropios(std::string texto, int x, int y);
     void CargarPW(float x, float y, float z,float rota, const std::string &nombre);
     void PrecargarRecursosMalla(const std::string &nombre);
+    void SetVSync(bool enabled);
+    bool IsVSyncActivo() const;
 
     //variables
     GLFWwindow* window; //puntero a la ventana que sera la que muestre el juego
@@ -65,6 +67,8 @@ public:
 
 
 private:
+
+bool vsyncActivo = false;
     
 };
 

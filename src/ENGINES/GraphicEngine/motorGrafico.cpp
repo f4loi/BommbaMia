@@ -1534,7 +1534,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
         if (show_fps_window)
         {
             ImGui::SetNextWindowPos(ImVec2(GetScreenWidth() + 940, 220), ImGuiCond_Once); // Debajo de la ventana principal
-            ImGui::SetNextWindowSize(ImVec2(340, 100), ImGuiCond_Once);
+            ImGui::SetNextWindowSize(ImVec2(340, 150), ImGuiCond_Once);
             ImGui::Begin("Ventana de FPS", &show_fps_window); // Pasamos el puntero para que cierre la ventana con el botón de cerrar
             ImGui::Text("FPS Actual: %d", MotorDeJuegoPropio.GetFPS()); //esto no va muy bien
             ImGui::Text("DeltaTime: %.4f s", MotorDeJuegoPropio.getTiempoAcumulado());
@@ -1543,6 +1543,11 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
             ImGui::SliderInt("FPS", &fps_i, 1, 100);
             //SetTargetFPS(fps_i);
             MotorDeJuegoPropio.SetTargetFPS(fps_i);
+            ImGui::Separator();
+            bool vsync = MotorDeJuegoPropio.IsVSyncActivo();
+            if (ImGui::Checkbox("V-Sync Activado", &vsync)) {
+                MotorDeJuegoPropio.SetVSync(vsync);
+            }
             ImGui::End();
         }
 
