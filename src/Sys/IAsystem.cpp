@@ -71,7 +71,7 @@ Nodo *IASystem::obtenerNodoPorId(int id) const {
 void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     auto &iaComponent = em.ia.get(entidad.ia_key);
 
-    iaComponent.root            = std::make_shared<UtilitySelector>();
+    iaComponent.root            = std::make_shared<Root>();
 
     iaComponent.Huir            = std::make_shared<Huir>();
     iaComponent.Camino          = std::make_shared<Camino>();
@@ -83,25 +83,25 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     iaComponent.colocarBomba    = std::make_shared<ColocarBomba>();
     iaComponent.crearCamino    = std::make_shared<CrearCamino>();
 
-    iaComponent.root->addAction(iaComponent.Huir);
-    iaComponent.root->addAction(iaComponent.Camino);
-    iaComponent.root->addAction(iaComponent.Wait);
-    iaComponent.root->addAction(iaComponent.Atacar);
-    iaComponent.root->addAction(iaComponent.RecogerPowerup);
+    iaComponent.root->addChild(iaComponent.Huir);
+    iaComponent.root->addChild(iaComponent.Camino);
+    iaComponent.root->addChild(iaComponent.Wait);
+    iaComponent.root->addChild(iaComponent.Atacar);
+    iaComponent.root->addChild(iaComponent.RecogerPowerup);
 
-    iaComponent.Huir->addAction(iaComponent.crearCamino);
-    iaComponent.Huir->addAction(iaComponent.moverNPC);
+    iaComponent.Huir->addChild(iaComponent.crearCamino);
+    iaComponent.Huir->addChild(iaComponent.moverNPC);
 
-    iaComponent.Camino->addAction(iaComponent.crearCamino);
-    iaComponent.Camino->addAction(iaComponent.moverNPC);
-    iaComponent.Camino->addAction(iaComponent.colocarBomba);
+    iaComponent.Camino->addChild(iaComponent.crearCamino);
+    iaComponent.Camino->addChild(iaComponent.moverNPC);
+    iaComponent.Camino->addChild(iaComponent.colocarBomba);
 
-    iaComponent.Atacar->addAction(iaComponent.crearCamino);
-    iaComponent.Atacar->addAction(iaComponent.moverNPC);
-    iaComponent.Atacar->addAction(iaComponent.colocarBomba);
+    iaComponent.Atacar->addChild(iaComponent.crearCamino);
+    iaComponent.Atacar->addChild(iaComponent.moverNPC);
+    iaComponent.Atacar->addChild(iaComponent.colocarBomba);
 
-    iaComponent.RecogerPowerup->addAction(iaComponent.crearCamino);
-    iaComponent.RecogerPowerup->addAction(iaComponent.moverNPC);
+    iaComponent.RecogerPowerup->addChild(iaComponent.crearCamino);
+    iaComponent.RecogerPowerup->addChild(iaComponent.moverNPC);
 
 
 }
@@ -167,7 +167,7 @@ bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vecto
     auto &iaComponent = em.ia.get(entidad.ia_key);
 
     auto start = std::chrono::high_resolution_clock::now();
-    auto end = start + std::chrono::milliseconds(5);
+    auto end = start + std::chrono::milliseconds(500000);
 
     if (iaComponent.sliceStep == 0) {
         // Paso 0: Actualizar variables de utilidad.

@@ -54,17 +54,17 @@ struct iaComponent {
     bool  puedePW{false}; // Indica si el NPC puede recoger un powerup
 
     // Crear hijos del nodo primero
-    std::shared_ptr<Action> Huir; 
-    std::shared_ptr<Action> Camino;     
-    std::shared_ptr<Action> Wait;    
-    std::shared_ptr<Action> Atacar;
-    std::shared_ptr<Action> RecogerPowerup;           
-    std::shared_ptr<UtilitySelector> root;
+    std::shared_ptr<NodoPrimerNivel> Huir; 
+    std::shared_ptr<NodoPrimerNivel> Camino;     
+    std::shared_ptr<NodoPrimerNivel> Wait;    
+    std::shared_ptr<NodoPrimerNivel> Atacar;
+    std::shared_ptr<NodoPrimerNivel> RecogerPowerup;           
+    std::shared_ptr<Root> root;
     
     // Crear hijos nodo basico tal y cual
-    std::shared_ptr<Action> moverNPC;
-    std::shared_ptr<Action> colocarBomba;
-    std::shared_ptr<Action> crearCamino;
+    std::shared_ptr<NodoUB> moverNPC;
+    std::shared_ptr<NodoUB> colocarBomba;
+    std::shared_ptr<NodoUB> crearCamino;
 
     NodoClass nodoActual;
 
