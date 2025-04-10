@@ -195,6 +195,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
         }else{
         //aplico cambios deposiciono de lo que quiera   PROVISIONAL
         render.SusDatosEnElArbol->setTraslacion(glm::vec3(fisica.x, fisica.y, fisica.z));
+        render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, render.rotacion, 0.0f));
         }
         
         // if(fisica.esFantasma){

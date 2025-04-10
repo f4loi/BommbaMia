@@ -16,6 +16,7 @@ void MovementController::moverEntityPorTeclado(const std::unordered_map<std::str
     
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
     auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
+    auto &render = em.renders.get(player.render_key);
 
     fisicaPlayer.nextX = fisicaPlayer.x;
     fisicaPlayer.nextZ = fisicaPlayer.z;
@@ -36,12 +37,14 @@ void MovementController::moverEntityPorTeclado(const std::unordered_map<std::str
                 fisicaPlayer.vx = std::min(fisicaPlayer.maxSpeed, -fisicaPlayer.vx);
             }
             fisicaPlayer.vx = std::min(fisicaPlayer.vx + fisicaPlayer.ax, fisicaPlayer.maxSpeed);
+            render.rotacion = 90.0f;
         } 
         else if (moveLeft) {
             if (fisicaPlayer.vx > 0){
                 fisicaPlayer.vx = std::max(-fisicaPlayer.maxSpeed, -fisicaPlayer.vx);
             }
             fisicaPlayer.vx = std::max(fisicaPlayer.vx - fisicaPlayer.ax, -fisicaPlayer.maxSpeed);
+            render.rotacion = 270.0f;
         }
     } 
     else {
@@ -55,12 +58,14 @@ void MovementController::moverEntityPorTeclado(const std::unordered_map<std::str
                 fisicaPlayer.vz = std::min(fisicaPlayer.maxSpeed, -fisicaPlayer.vz);
             }
             fisicaPlayer.vz = std::min(fisicaPlayer.vz + fisicaPlayer.az, fisicaPlayer.maxSpeed);
+            render.rotacion = 0.0f;
         } 
         else if (moveUp) {
             if (fisicaPlayer.vz > 0){
                 fisicaPlayer.vz = std::max(-fisicaPlayer.maxSpeed, -fisicaPlayer.vz);
             }
             fisicaPlayer.vz = std::max(fisicaPlayer.vz - fisicaPlayer.az, -fisicaPlayer.maxSpeed);
+            render.rotacion = 180.0f;
         }
     } 
     else {
