@@ -381,15 +381,15 @@ void BellotaEngine::RecorrerArbolDeJuego() {
     //----------------------------------------------------------------------------------------------------
     
     // Limpiar hijos de nodosJuego[4]
-    for (AlmondNode* hijo : nodosJuego[4]->hijos) {
-        auto it = std::find_if(nodosJuego.begin(), nodosJuego.end(),
-            [hijo](const std::unique_ptr<AlmondNode>& nodo) { return nodo.get() == hijo; });
+    // for (AlmondNode* hijo : nodosJuego[4]->hijos) {
+    //     auto it = std::find_if(nodosJuego.begin(), nodosJuego.end(),
+    //         [hijo](const std::unique_ptr<AlmondNode>& nodo) { return nodo.get() == hijo; });
 
-        if (it != nodosJuego.end()) {
-            it->reset();  // Libera la memoria del nodo
-        }
-    }
-    nodosJuego[4]->hijos.clear(); // Limpia la referencia de los hijos
+    //     if (it != nodosJuego.end()) {
+    //         it->reset();  // Libera la memoria del nodo
+    //     }
+    // }
+    // nodosJuego[4]->hijos.clear(); // Limpia la referencia de los hijos
 
     // Limpiar hijos de nodosJuego[5]
     for (AlmondNode* hijo : nodosJuego[5]->hijos) {

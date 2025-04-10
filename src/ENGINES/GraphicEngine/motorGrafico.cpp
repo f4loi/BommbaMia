@@ -442,13 +442,6 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
 
 void ElMotorRaylib::dibujaMapa(const std::vector<std::vector<int>> &mapMatrix)
 {
-    /*=============================================
-      =          Dibuja plano y cuadricula        =
-      =============================================
-    */
-    // DibujarPlanos(SUELO_CENTER, SUELO_SIZE2, MY_DARKGRAY); // Suelo
-    // dibujarCuadricula(tileSize, gridWidth, gridHeight);
-
     MiVector3 aux{size, size, size};
     MiVector3 aux2{0.0f, 0.0f, 0.0f};
 
@@ -471,6 +464,7 @@ void ElMotorRaylib::dibujaMapa(const std::vector<std::vector<int>> &mapMatrix)
             }
         }
     }
+    mapaPintado = true; // lo pongo a true para que no lo vuelva a pintar
 }
 
 /*
@@ -542,7 +536,9 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
 
     // Renderizar el contenido del juego con Raylib
     ActivaPintadoDebbuger();
-    dibujaMapa(mapMatrix.getMap());
+    if(mapaPintado == false){
+        dibujaMapa(mapMatrix.getMap());
+    }
     pintarDecoraciones();   //para pintar las decoraciones del mapa
     auto player = em.getEntityOfType(EntityType::PLAYER);
     auto &fisicaPLAYER = em.fisicas.get(player.fisica_key);
@@ -2218,4 +2214,8 @@ bool ElMotorRaylib::IsMouseOver(float x, float y, float w, float h, const std::s
     }
     return isHovered;
     
+}
+
+void ElMotorRaylib::ResetDibujadoDeMapa(){
+    mapaPintado = false;
 }

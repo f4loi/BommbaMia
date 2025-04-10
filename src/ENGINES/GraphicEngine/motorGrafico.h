@@ -296,6 +296,7 @@ public:
     void controlesRender(EntityManager &em, const FisicaSystem &physics);
     void mostrarInstrucciones(bool& ani);
     void resetAnimacion();
+    void ResetDibujadoDeMapa();
 private:
 
     BellotaEngine MotorDeJuegoPropio;
@@ -355,6 +356,9 @@ private:
     bool teclaQ_presionada = false;
     EntityManager em;
     bool animacion2 = false;
+
+    //variable para cargar el mapa al arbol una unica vez
+    bool mapaPintado = false;
 };
 
 #endif // MOTORRAYLIB_H
