@@ -18,6 +18,14 @@ class IASystem;
 class BombSystem;
 class MapSystem;
 
+enum struct NodoClass {
+    WAIT,
+    ATACAR,
+    HUIR,
+    CAMINO,
+    POWERUP
+};
+
 enum class TaskStatus{
     RUNNING,
     SUCCESS,
@@ -50,10 +58,12 @@ class NodoUB{
     SOLO TIENEN HIJOS Nodo
 */
 class NodoPrimerNivel : public NodoUB {
-    private:
+    protected:
+        NodoClass nodoClass; 
         std::vector<std::shared_ptr<NodoUB>> childs;
     public:
         ~NodoPrimerNivel() = default;
+        NodoPrimerNivel(NodoClass type) : nodoClass(type) {}
 
         // Método para calcular la utilidad del nodo
         void addChild(std::shared_ptr<NodoUB> child){
@@ -86,7 +96,7 @@ class Root {
 class Huir : public NodoPrimerNivel {
     public:
         // Constructor por defecto
-        Huir() = default;
+        Huir() : NodoPrimerNivel(NodoClass::HUIR){}
 
         // Ejecuta la formula
         float calculateUtility(EntityManager& em, Entity& e) override;
@@ -95,7 +105,7 @@ class Huir : public NodoPrimerNivel {
 // Nodo: Crear Camino de Ida
 class Camino : public NodoPrimerNivel {
     public:
-        Camino() = default;
+        Camino() : NodoPrimerNivel(NodoClass::CAMINO){}
         float calculateUtility(EntityManager& em, Entity& e) override;
 };
 
@@ -103,7 +113,7 @@ class Camino : public NodoPrimerNivel {
 class Atacar : public NodoPrimerNivel {
     public:
         // Constructor por defecto
-        Atacar() = default;
+        Atacar() : NodoPrimerNivel(NodoClass::ATACAR){}
 
         // Ejecuta la formula
         float calculateUtility(EntityManager& em, Entity& e) override;
@@ -113,7 +123,7 @@ class Atacar : public NodoPrimerNivel {
 class RecogerPowerup : public NodoPrimerNivel {
     public:
         // Constructor por defecto
-        RecogerPowerup() = default;
+        RecogerPowerup() : NodoPrimerNivel(NodoClass::POWERUP){}
 
         // Ejecuta la formula
         float calculateUtility(EntityManager& em, Entity& e) override;
@@ -122,7 +132,7 @@ class RecogerPowerup : public NodoPrimerNivel {
 // Nodo: Wait
 class Wait : public NodoPrimerNivel {
     public:
-        Wait() = default;
+        Wait() : NodoPrimerNivel(NodoClass::WAIT) {}
         float calculateUtility(EntityManager& em, Entity& e) override;
 };
 

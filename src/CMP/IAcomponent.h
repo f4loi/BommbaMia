@@ -4,14 +4,6 @@
 #include "../utils/utility.h"
 #include "../utils/graph.h"
 
-enum struct NodoClass {
-    WAIT,
-    ATACAR,
-    HUIR,
-    CAMINO,
-    POWERUP
-};
-
 struct iaComponent {
     bool tieneBT{};
 
