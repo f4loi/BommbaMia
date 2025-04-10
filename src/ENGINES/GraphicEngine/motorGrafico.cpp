@@ -249,8 +249,16 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
         if (!bomb.isExploding)
         {
             //DibujarEsfera({fisica.x, fisica.y, fisica.z}, render.size, render.color);
-            const std::string& nombre = "assets/modelos/bomba.obj";
+            //const std::string& nombre = "assets/modelos/bomba.obj";
             //MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y - 2, fisica.z, nombre);
+
+                //FUNCIONA FALTA BORRAR LAS BOMBAS CUANDO S ELIMINAN-----------------------
+            //sino esta cargado en el arbol, lo cargo
+            // if(render.cargadoEnElArbol == false){
+            //     const std::string& nombre = "assets/modelos/bomba.obj";
+            //     render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y - 2, fisica.z, nombre);
+            //     render.cargadoEnElArbol = true;
+            // }
         }
         else
         {
@@ -278,8 +286,15 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
     {
         // DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
         // DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_BLACK);
-        const std::string& nombre = "assets/modelos/barril.obj";
+        //const std::string& nombre = "assets/modelos/barril.obj";
        // MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
+
+       //sino esta cargado en el arbol, lo cargo
+            if(render.cargadoEnElArbol == false){
+                const std::string& nombre = "assets/modelos/barril.obj";
+                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+                render.cargadoEnElArbol = true;
+            }
     }
     else if (e.type == EntityType::NPC)
     {

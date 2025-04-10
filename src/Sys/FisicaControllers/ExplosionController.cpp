@@ -5,6 +5,7 @@
 #include <iostream>
 #include <algorithm>
 #include <cmath>
+#include "../../ENGINES/GraphicEngine/motorGrafico.h"
 
 
 /*
@@ -33,6 +34,7 @@ void ExplosionController::bombaBloqueRompible(EntityManager &em, const std::vect
     // Procesar bloques eliminados
     for (Entity &bloque : bloquesAEliminar){
         auto &fisicaBloque = em.fisicas.get(bloque.fisica_key);
+        auto &render = em.renders.get(bloque.render_key);
 
         // Convertir coordenadas del bloque en índices de la matriz
         int tileX = static_cast<int>(fisicaBloque.x / 2.0f);
@@ -45,6 +47,9 @@ void ExplosionController::bombaBloqueRompible(EntityManager &em, const std::vect
             procesarPowerUp(tileValue, tileX, tileZ, fisicaBloque, em, mapSystem);
         }
 
+        //Lo borro del arbol del motor grafico
+        ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
+        motorRaylib.getMotorDeJuego().EliminarPersonaje(render.SusDatosEnElArbol);
         // Eliminar el bloque de la entidad manager
         em.eraseEntity(bloque.id);
         iaSystem.agregarNodo(tileZ, tileX);
