@@ -333,47 +333,95 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
     }
     else if (e.type == EntityType::POWERUP)
     {
-        // auto pw = em.powerUps.get(e.powerUp_key);
-        // if(pw.type == PowerUpType::BOMB_DOWN)
-        // {
-        //     const std::string& nombre = "assets/modelos/bombDOWN.obj";
-        //     MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
-        // }
-        // else if(pw.type == PowerUpType::BOMB_UP)
-        // {
-        //     const std::string& nombre = "assets/modelos/bombUP.obj";
-        //     MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
-        // }
-        // else if(pw.type == PowerUpType::EXP_RANGE_UP)
-        // {
-        //     const std::string& nombre = "assets/modelos/rangeUP.obj";
-        //     MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
-        // }
-        // else if(pw.type == PowerUpType::EXP_RANGE_DOWN)
-        // {
-        //     const std::string& nombre = "assets/modelos/rangeDOWN.obj";
-        //     MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
-        // }
-        // else if(pw.type == PowerUpType::EXP_RANGE_MAX)
-        // {
-        //     const std::string& nombre = "assets/modelos/rangeMAX.obj";
-        //     MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
-        // }
-        // else if(pw.type == PowerUpType::SPEED_UP)
-        // {
-        //     const std::string& nombre = "assets/modelos/speedUP.obj";
-        //     MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
-        // }
-        // else if(pw.type == PowerUpType::SPEED_DOWN)
-        // {
-        //     const std::string& nombre = "assets/modelos/speedDOWN.obj";
-        //     MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
-        // }
-        // else if(pw.type == PowerUpType::PUSH_BOMB)
-        // {
-        //     const std::string& nombre = "assets/modelos/pushBOMBS.obj";
-        //     MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
-        // }
+        auto pw = em.powerUps.get(e.powerUp_key);
+        if(pw.type == PowerUpType::BOMB_DOWN)
+        {
+            // const std::string& nombre = "assets/modelos/bombDOWN.obj";
+            // MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
+            if(render.cargadoEnElArbol == false){
+                const std::string& nombre = "assets/modelos/bombDOWN.obj";
+                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+                render.cargadoEnElArbol = true;
+                render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, 180.0f, 0.0f));
+            }
+        }
+        else if(pw.type == PowerUpType::BOMB_UP)
+        {
+            // const std::string& nombre = "assets/modelos/bombUP.obj";
+            // MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
+            if(render.cargadoEnElArbol == false){
+                const std::string& nombre = "assets/modelos/bombUP.obj";
+                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+                render.cargadoEnElArbol = true;
+                render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, 180.0f, 0.0f));
+            }
+        }
+        else if(pw.type == PowerUpType::EXP_RANGE_UP)
+        {
+            // const std::string& nombre = "assets/modelos/rangeUP.obj";
+            // MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
+            if(render.cargadoEnElArbol == false){
+                const std::string& nombre = "assets/modelos/rangeUP.obj";
+                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+                render.cargadoEnElArbol = true;
+                render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, 180.0f, 0.0f));
+            }
+        }
+        else if(pw.type == PowerUpType::EXP_RANGE_DOWN)
+        {
+            // const std::string& nombre = "assets/modelos/rangeDOWN.obj";
+            // MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
+            if(render.cargadoEnElArbol == false){
+                const std::string& nombre = "assets/modelos/rangeDOWN.obj";
+                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+                render.cargadoEnElArbol = true;
+                render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, 180.0f, 0.0f));
+            }
+        }
+        else if(pw.type == PowerUpType::EXP_RANGE_MAX)
+        {
+            // const std::string& nombre = "assets/modelos/rangeMAX.obj";
+            // MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
+            if(render.cargadoEnElArbol == false){
+                const std::string& nombre = "assets/modelos/rangeMAX.obj";
+                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+                render.cargadoEnElArbol = true;
+                render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, 180.0f, 0.0f));
+            }
+        }
+        else if(pw.type == PowerUpType::SPEED_UP)
+        {
+            // const std::string& nombre = "assets/modelos/speedUP.obj";
+            // MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
+            if(render.cargadoEnElArbol == false){
+                const std::string& nombre = "assets/modelos/speedUP.obj";
+                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+                render.cargadoEnElArbol = true;
+                render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, 180.0f, 0.0f));
+            }
+        }
+        else if(pw.type == PowerUpType::SPEED_DOWN)
+        {
+            // const std::string& nombre = "assets/modelos/speedDOWN.obj";
+            // MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
+            if(render.cargadoEnElArbol == false){
+                const std::string& nombre = "assets/modelos/speedDOWN.obj";
+                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+                render.cargadoEnElArbol = true;
+                render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, 180.0f, 0.0f));
+            }
+        }
+        else if(pw.type == PowerUpType::PUSH_BOMB)
+        {
+            // const std::string& nombre = "assets/modelos/pushBOMBS.obj";
+            // MotorDeJuegoPropio.CargarPW(fisica.x, fisica.y, fisica.z,180.0f, nombre);
+            if(render.cargadoEnElArbol == false){
+                const std::string& nombre = "assets/modelos/pushBOMBS.obj";
+                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+                render.cargadoEnElArbol = true;
+                render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, 180.0f, 0.0f));
+            }
+        }
        
     }
     else if(e.type == EntityType::BUTTON){

@@ -5,7 +5,7 @@
 #include <cmath>
 #include "MapSystem.h"
 #include "GameplaySystem.h"
-
+#include "../../ENGINES/GraphicEngine/motorGrafico.h"
 
 
 /*
@@ -236,6 +236,7 @@ void CollisionController::collisionPersonajePowerUp(EntityManager &em, Entity &e
         {
             auto &powerupFisicas = em.fisicas.get(entidad.fisica_key);
             auto &powerup = em.powerUps.get(entidad.powerUp_key);
+            auto &render = em.renders.get(entidad.render_key);
             powerupFisicas.updateBoundingBox();
 
             if (checkBoxesCollision(jugador.boundingBox, powerupFisicas.boundingBox))
@@ -243,6 +244,10 @@ void CollisionController::collisionPersonajePowerUp(EntityManager &em, Entity &e
                 // Se le añade el powerUp al jugador, se le aplica y se borra
                 jugadorPW.collectedPowerUps.push_back(powerup.type);
                 gameplay.aplicarPowerUp(e, powerup.type);
+
+                //Lo borro del arbol del motor grafico
+                ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
+                motorRaylib.getMotorDeJuego().EliminarPersonaje(render.SusDatosEnElArbol);
                 em.eraseEntity(entidad.id);
             }
         }
