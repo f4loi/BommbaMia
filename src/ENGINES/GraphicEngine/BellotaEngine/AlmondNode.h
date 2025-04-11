@@ -63,9 +63,13 @@ public:
     glm::vec3 getMinVertex() const;
     glm::vec3 getMaxVertex() const;
 
+    void setSepinta(bool ajuste);
+    bool getSepinta();
+
 
 private:
-    
+    //variable para pintar o no uno si no queremos
+    bool Sepinta;
 };
 
 #endif

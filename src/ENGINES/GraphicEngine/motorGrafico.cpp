@@ -263,24 +263,31 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
         }
         else
         {
-            // Dibujar centro de explosión
-           // MiVector3 centro = {fisica.x, fisica.y, fisica.z};
-            //DibujarCubo(centro, size, size, size, MY_RED);
-            //DibujarAlambresCubo(centro, size, size, size, MY_YELLOW);
-            const std::string& nombre = "assets/modelos/explosionProvisional.obj";
-           // MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
-            // Dibujar cruz de explosión
-            auto &nonConstPhysics = const_cast<FisicaSystem &>(physics);
-            const auto &explosionRastros = nonConstPhysics.getExplosionRastros(em);
-
-            for (const auto &rastro : explosionRastros)
-            {
-                MiVector3 cruz = {static_cast<float>(rastro.tileX) * 2, TileY, static_cast<float>(rastro.tileZ) * 2};
-                // DibujarCubo(cruz, size, size, size, MY_RED);
-                // DibujarAlambresCubo(cruz, size, size, size, MY_YELLOW);
+            if(render.explosionaelrender == false){
+                render.SusDatosEnElArbol->setSepinta(false);
+                // Dibujar centro de explosión
+                // MiVector3 centro = {fisica.x, fisica.y, fisica.z};
+                //DibujarCubo(centro, size, size, size, MY_RED);
+                //DibujarAlambresCubo(centro, size, size, size, MY_YELLOW);
                 const std::string& nombre = "assets/modelos/explosionProvisional.obj";
-               // MotorDeJuegoPropio.CargarPersonajes(static_cast<float>(rastro.tileX) * 2, TileY, static_cast<float>(rastro.tileZ) * 2, nombre);
+                MotorDeJuegoPropio.AnyadirBombaRastro(render.SusDatosEnElArbol, 0, fisica.y +2, 0, nombre);
+                // MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
+                // Dibujar cruz de explosión
+                auto &nonConstPhysics = const_cast<FisicaSystem &>(physics);
+                const auto &explosionRastros = nonConstPhysics.getExplosionRastros(em);
+
+                for (const auto &rastro : explosionRastros)
+                {
+                    MiVector3 cruz = {static_cast<float>(rastro.tileX) * 2, TileY, static_cast<float>(rastro.tileZ) * 2};
+                    // DibujarCubo(cruz, size, size, size, MY_RED);
+                    // DibujarAlambresCubo(cruz, size, size, size, MY_YELLOW);
+                    const std::string& nombre = "assets/modelos/explosionProvisional.obj";
+                    MotorDeJuegoPropio.AnyadirBombaRastro(render.SusDatosEnElArbol, (static_cast<float>(rastro.tileX) * 2) - fisica.x, fisica.y + 2, (static_cast<float>(rastro.tileZ) * 2)- fisica.z, nombre);
+                // MotorDeJuegoPropio.CargarPersonajes(static_cast<float>(rastro.tileX) * 2, TileY, static_cast<float>(rastro.tileZ) * 2, nombre);
+                }
+                render.explosionaelrender = true;
             }
+            
         }
     }
     else if (e.type == EntityType::DESTRUIBLE)

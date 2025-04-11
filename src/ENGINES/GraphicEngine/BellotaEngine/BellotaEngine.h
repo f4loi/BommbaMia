@@ -57,6 +57,7 @@ public:
     void Reset();
     void CargarPintura(float x, float y, float z, const std::string &nombre);
     AlmondNode* CargarBombasYDevuelve(float x, float y, float z, const std::string &nombre);
+    void AnyadirBombaRastro(AlmondNode* padreBomba, float x, float y, float z, const std::string &nombre);
 
     //variables
     GLFWwindow* window; //puntero a la ventana que sera la que muestre el juego

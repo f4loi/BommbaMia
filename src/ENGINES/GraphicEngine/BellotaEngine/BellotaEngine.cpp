@@ -939,3 +939,36 @@ AlmondNode* BellotaEngine::CargarBombasYDevuelve(float x, float y, float z, cons
     //Devuelvo la direccion de memoria al nodo,para poder usar este nodo, pero el control de su destruccion lo mantiene el vector de esta clase
     return nodoPersonaje;
 }
+
+void BellotaEngine::AnyadirBombaRastro(AlmondNode* padreBomba, float x, float y, float z, const std::string &nombre){
+    if (!padreBomba) return;
+
+    // 1. Crear el nodo del rastro y añadirlo al vector (ownership)
+    nodosJuego.push_back(std::make_unique<AlmondNode>());
+
+    // 2. Obtener el puntero "crudo" del nodo recién creado
+    AlmondNode* nodoRastro = nodosJuego.back().get();
+
+    // 3. Añadir como hijo al nodo que recibió la bomba
+    padreBomba->addHijo(nodoRastro);
+
+    nodoRastro->trasladar(glm::vec3(x, y, z));
+    
+    nodoRastro->setEntidad(std::make_unique<AlmondEntidadModelo>());
+
+    auto entidad = nodoRastro->getEntidad();
+    if (entidad) {
+        // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
+        //         << ", Dirección de la entidad: " << entidad << std::endl;
+    } else {
+        std::cerr << "Entidad es nula." << std::endl;
+    }
+
+    if (auto* entidadModelo = dynamic_cast<AlmondEntidadModelo*>(entidad)) {
+        //std::cout << "Entidad modelo correctamente asignada." << std::endl;
+        entidadModelo->guardarGestor(&gestor);
+        entidadModelo->cargarModelo(nombre, &gestor);
+    } else {
+        std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadModelo." << std::endl;
+    }
+}

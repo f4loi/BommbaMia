@@ -15,6 +15,7 @@
         actualizarMatriz = false;
         padre = nullptr;
         entidad = nullptr;
+        Sepinta = true;
     }
 
     AlmondNode::AlmondNode(int idnu){
@@ -28,7 +29,7 @@
         actualizarMatriz = false;
         padre = nullptr;
         entidad = nullptr;
-
+        Sepinta = true;
     }
 
     AlmondNode::~AlmondNode() {
@@ -173,7 +174,9 @@
         if (auto* entidadModelo = dynamic_cast<AlmondEntidadModelo*>(entidad.get())) {
         // Si el cast es exitoso
              if(entidadModelo->getCargado()== true){
-                entidad->dibujar(matrixTranf,view,projection,campos);  //dibujo la entidad
+                if(Sepinta == true){
+                    entidad->dibujar(matrixTranf,view,projection,campos);  //dibujo la entidad
+                }
             }
         }
         else if(auto* entidadLuz = dynamic_cast<AlmondEntidadLuz*>(entidad.get())){
@@ -290,4 +293,11 @@ glm::vec3 AlmondNode::getMaxVertex() const {
     }else{
         return glm::vec3(0.0f);
     }
+}
+
+void AlmondNode::setSepinta(bool ajuste){
+    Sepinta = ajuste;
+}
+bool AlmondNode::getSepinta(){
+    return Sepinta;
 }

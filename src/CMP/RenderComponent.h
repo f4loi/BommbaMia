@@ -23,6 +23,7 @@ struct renderComponent
     bool isHovered{false};
 
     bool cargadoEnElArbol{false}; //guardo un bool para saber si el nodo ya esta guardado en el arbol
+    bool explosionaelrender{false};
     
 
 };
