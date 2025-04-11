@@ -299,38 +299,18 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
     }
     else if (e.type == EntityType::NPC)
     {
-        // auto &npc = em.fisicas.get(e.fisica_key);
-        // if (npc.vida != 0)
-        // {
-        //     // DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
-        //     // DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_RED);
-        //     const std::string& nombre = "assets/modelos/npc.obj";
-        //     //MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
-
-        //     bool pintado = false;
-
-        //     if (fisica.vz > 0){
-        //         MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,90.0f);
-        //         pintado = true;     
-        //     }
-        //     if (fisica.vz< 0){
-        //         MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,270.0f);
-        //         pintado = true;    
-        //     }
-        //     if (fisica.vx > 0){
-        //         MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,0.0f);
-        //         pintado = true;  
-        //     }
-        //     if (fisica.vx < 0)
-        //     {
-        //         MotorDeJuegoPropio.CargarPersonajesRotacion(fisica.x, fisica.y, fisica.z, nombre,180.0f);
-        //         pintado = true;      
-        //     }
-        //     if(pintado == false){
-        //         MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
-        //         pintado = true; 
-        //     }
-        // }
+        auto &npc = em.fisicas.get(e.fisica_key);
+        if (npc.vida != 0)
+        {
+            if(render.cargadoEnElArbol == false){
+                const std::string& nombre = "assets/modelos/npc.obj";
+                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+                render.cargadoEnElArbol = true;
+            }else{
+                render.SusDatosEnElArbol->setTraslacion(glm::vec3(fisica.x, fisica.y, fisica.z));
+            }
+            
+        }
     }
     else if (e.type == EntityType::POWERUP)
     {
@@ -607,8 +587,14 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
     em.forEach(EntityType::NPC, [this, &em, &physics](const Entity &e)
     {
         auto &fisicaNPC = em.fisicas.get(e.fisica_key);
+        auto &render = em.renders.get(e.render_key);
         if (!fisicaNPC.estaMuerto) {
             this->dibujaEntidad(em, e, physics);
+        }else{
+            render.rotacion = 0.0f;
+            render.cargadoEnElArbol = false;
+            MotorDeJuegoPropio.EliminarPersonaje(render.SusDatosEnElArbol);
+            render.SusDatosEnElArbol = nullptr;
         }
     });
 
