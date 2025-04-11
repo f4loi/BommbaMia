@@ -580,6 +580,21 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
 
         }
         } });
+    }else{
+        
+
+        em.forEach(EntityType::PLAYER, [this, &em, &physics](const Entity &e)
+                   {
+            auto &fisica = em.fisicas.get(e.fisica_key); 
+            auto &render = em.renders.get(e.render_key);
+            
+            //quito al personaje del arbol, ya que esta muerto y no se pintara
+            render.rotacion = 0.0f;
+            render.cargadoEnElArbol = false;
+            MotorDeJuegoPropio.EliminarPersonaje(render.SusDatosEnElArbol);
+            render.SusDatosEnElArbol = nullptr;
+
+            });
     }
 
     em.forEach(EntityType::BOMBA, [this, &em, &physics](const Entity &e)
