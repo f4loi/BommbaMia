@@ -284,6 +284,7 @@ void BellotaEngine::CrearArbolDeJuego(){
     nodosJuego.push_back(std::make_unique<AlmondNode>());  // nPersonajes del juego
     nodosJuego.push_back(std::make_unique<AlmondNode>());  // nMapa del juego
     nodosJuego.push_back(std::make_unique<AlmondNode>());  // nDecoracionesMapa del juego
+    nodosJuego.push_back(std::make_unique<AlmondNode>());  // para la pintura, ya que no es una entidad
 
     //añado hijos
     nodosJuego[0]->addHijo(nodosJuego[1].get());  // nEscena -> luces
@@ -291,6 +292,7 @@ void BellotaEngine::CrearArbolDeJuego(){
     nodosJuego[0]->addHijo(nodosJuego[3].get());  // nEscena -> personajes
     nodosJuego[0]->addHijo(nodosJuego[4].get());  // nEscena -> mapa
     nodosJuego[0]->addHijo(nodosJuego[5].get());  // nEscena -> decoraciones
+    nodosJuego[0]->addHijo(nodosJuego[6].get());  // nEscena -> pintura
 }
 
 void BellotaEngine::CargarMapa(float x, float y, float z, unsigned char r, unsigned char g, unsigned char b, unsigned char a){
@@ -401,6 +403,17 @@ void BellotaEngine::RecorrerArbolDeJuego() {
     //     }
     // }
     // nodosJuego[5]->hijos.clear(); // Limpia la referencia de los hijos
+
+    // Limpiar hijos de nodosJuego[6], limpio la pintura
+    for (AlmondNode* hijo : nodosJuego[6]->hijos) {
+        auto it = std::find_if(nodosJuego.begin(), nodosJuego.end(),
+            [hijo](const std::unique_ptr<AlmondNode>& nodo) { return nodo.get() == hijo; });
+
+        if (it != nodosJuego.end()) {
+            it->reset();  // Libera la memoria del nodo
+        }
+    }
+    nodosJuego[6]->hijos.clear(); // Limpia la referencia de los hijos
 
     // Eliminar nodos NULL de `nodosJuego`
     nodosJuego.erase(
@@ -864,4 +877,32 @@ void BellotaEngine::Reset(){
     camaras.clear();
     //restauro los de por defecto
     CrearArbolDeJuego();
+}
+
+void BellotaEngine::CargarPintura(float x, float y, float z, const std::string &nombre){
+    //creo el nodo que contendra el modelo
+    nodosJuego.push_back(std::make_unique<AlmondNode>());
+    //lo añado al padre que es personajes
+    //lo obtengo porque es el ultimo que he metido
+    AlmondNode* nodoPersonaje = nodosJuego.back().get();
+    nodosJuego[6]->addHijo(nodoPersonaje);  // nEscena -> personajes
+    nodoPersonaje->trasladar(glm::vec3(x, y, z));
+
+    nodoPersonaje->setEntidad(std::make_unique<AlmondEntidadModelo>());
+   
+    auto entidad = nodoPersonaje->getEntidad();
+    if (entidad) {
+        // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
+        //         << ", Dirección de la entidad: " << entidad << std::endl;
+    } else {
+        std::cerr << "Entidad es nula." << std::endl;
+    }
+
+    if (auto* entidadModelo = dynamic_cast<AlmondEntidadModelo*>(entidad)) {
+        //std::cout << "Entidad modelo correctamente asignada." << std::endl;
+        entidadModelo->guardarGestor(&gestor);
+        entidadModelo->cargarModelo(nombre, &gestor);
+    } else {
+        std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadModelo." << std::endl;
+    }
 }

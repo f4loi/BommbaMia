@@ -55,6 +55,7 @@ public:
     AlmondNode* CargarPersonajesYDevuelve(float x, float y, float z, const std::string &nombre);
     void EliminarPersonaje(AlmondNode* aborrar);
     void Reset();
+    void CargarPintura(float x, float y, float z, const std::string &nombre);
 
     //variables
     GLFWwindow* window; //puntero a la ventana que sera la que muestre el juego
