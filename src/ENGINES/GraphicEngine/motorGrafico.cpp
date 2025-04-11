@@ -539,8 +539,9 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
     ActivaPintadoDebbuger();
     if(mapaPintado == false){
         dibujaMapa(mapMatrix.getMap());
+        pintarDecoraciones();   //para pintar las decoraciones del mapa
     }
-    pintarDecoraciones();   //para pintar las decoraciones del mapa
+    
     auto player = em.getEntityOfType(EntityType::PLAYER);
     auto &fisicaPLAYER = em.fisicas.get(player.fisica_key);
     auto npcs = em.getEntitiesByType(EntityType::NPC);
