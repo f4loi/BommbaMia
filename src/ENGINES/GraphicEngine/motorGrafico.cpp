@@ -263,29 +263,33 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
         }
         else
         {
-            if(render.explosionaelrender == false){
+            if (!render.explosionaelrender) {
+                // Apagamos el modelo original de la bomba
                 render.SusDatosEnElArbol->setSepinta(false);
-                // Dibujar centro de explosión
-                // MiVector3 centro = {fisica.x, fisica.y, fisica.z};
-                //DibujarCubo(centro, size, size, size, MY_RED);
-                //DibujarAlambresCubo(centro, size, size, size, MY_YELLOW);
-                const std::string& nombre = "assets/modelos/explosionProvisional.obj";
-                MotorDeJuegoPropio.AnyadirBombaRastro(render.SusDatosEnElArbol, 0, fisica.y +2, 0, nombre);
-                // MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
-                // Dibujar cruz de explosión
-                auto &nonConstPhysics = const_cast<FisicaSystem &>(physics);
-                const auto &explosionRastros = nonConstPhysics.getExplosionRastros(em);
-
-                for (const auto &rastro : explosionRastros)
-                {
-                    MiVector3 cruz = {static_cast<float>(rastro.tileX) * 2, TileY, static_cast<float>(rastro.tileZ) * 2};
-                    // DibujarCubo(cruz, size, size, size, MY_RED);
-                    // DibujarAlambresCubo(cruz, size, size, size, MY_YELLOW);
-                    const std::string& nombre = "assets/modelos/explosionProvisional.obj";
-                    MotorDeJuegoPropio.AnyadirBombaRastro(render.SusDatosEnElArbol, (static_cast<float>(rastro.tileX) * 2) - fisica.x, fisica.y + 2, (static_cast<float>(rastro.tileZ) * 2)- fisica.z, nombre);
-                // MotorDeJuegoPropio.CargarPersonajes(static_cast<float>(rastro.tileX) * 2, TileY, static_cast<float>(rastro.tileZ) * 2, nombre);
+            
+                // Modelo de explosión
+                const std::string& nombreExplosion = "assets/modelos/explosionProvisional.obj";
+            
+                // Añadir el centro de la explosión (justo encima)
+                MotorDeJuegoPropio.AnyadirBombaRastro(render.SusDatosEnElArbol, fisica.x, fisica.y, fisica.z, nombreExplosion);
+            
+                // Obtener rastros de explosión en cruz desde el sistema de física
+                auto& nonConstPhysics = const_cast<FisicaSystem&>(physics);
+                const auto& explosionRastros = nonConstPhysics.getExplosionRastros(em);
+            
+                // Calcular el desplazamiento relativo y añadir cada rastro
+                for (const auto& rastro : explosionRastros) {
+                    //float dx = static_cast<float>(rastro.tileX) * 2.0f - fisica.x;
+                    float dx = static_cast<float>(rastro.tileX) * 2.0f;
+                    float dy = fisica.y;  // misma altura que el centro
+                    //float dz = static_cast<float>(rastro.tileZ) * 2.0f - fisica.z;
+                    float dz = static_cast<float>(rastro.tileZ) * 2.0f;
+            
+                    MotorDeJuegoPropio.AnyadirBombaRastro(render.SusDatosEnElArbol, dx, dy, dz, nombreExplosion);
                 }
-                render.explosionaelrender = true;
+            
+                // Marcar que ya explotó
+                //render.explosionaelrender = true;
             }
             
         }

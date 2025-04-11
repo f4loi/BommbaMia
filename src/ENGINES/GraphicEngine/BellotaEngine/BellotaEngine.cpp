@@ -286,6 +286,7 @@ void BellotaEngine::CrearArbolDeJuego(){
     nodosJuego.push_back(std::make_unique<AlmondNode>());  // nDecoracionesMapa del juego
     nodosJuego.push_back(std::make_unique<AlmondNode>());  // para la pintura, ya que no es una entidad
     nodosJuego.push_back(std::make_unique<AlmondNode>());  // bombas
+    nodosJuego.push_back(std::make_unique<AlmondNode>());   //rastro bombas
 
     //añado hijos
     nodosJuego[0]->addHijo(nodosJuego[1].get());  // nEscena -> luces
@@ -295,6 +296,7 @@ void BellotaEngine::CrearArbolDeJuego(){
     nodosJuego[0]->addHijo(nodosJuego[5].get());  // nEscena -> decoraciones
     nodosJuego[0]->addHijo(nodosJuego[6].get());  // nEscena -> pintura
     nodosJuego[0]->addHijo(nodosJuego[7].get());  // nEscena -> bombas
+    nodosJuego[0]->addHijo(nodosJuego[8].get());  // nEscena -> rastro bombas
 }
 
 void BellotaEngine::CargarMapa(float x, float y, float z, unsigned char r, unsigned char g, unsigned char b, unsigned char a){
@@ -416,6 +418,16 @@ void BellotaEngine::RecorrerArbolDeJuego() {
         }
     }
     nodosJuego[6]->hijos.clear(); // Limpia la referencia de los hijos
+
+    for (AlmondNode* hijo : nodosJuego[8]->hijos) {
+        auto it = std::find_if(nodosJuego.begin(), nodosJuego.end(),
+            [hijo](const std::unique_ptr<AlmondNode>& nodo) { return nodo.get() == hijo; });
+
+        if (it != nodosJuego.end()) {
+            it->reset();  // Libera la memoria del nodo
+        }
+    }
+    nodosJuego[8]->hijos.clear(); // Limpia la referencia de los hijos
 
     // Eliminar nodos NULL de `nodosJuego`
     nodosJuego.erase(
@@ -941,34 +953,61 @@ AlmondNode* BellotaEngine::CargarBombasYDevuelve(float x, float y, float z, cons
 }
 
 void BellotaEngine::AnyadirBombaRastro(AlmondNode* padreBomba, float x, float y, float z, const std::string &nombre){
-    if (!padreBomba) return;
+    // if (!padreBomba) return;
 
-    // 1. Crear el nodo del rastro y añadirlo al vector (ownership)
-    nodosJuego.push_back(std::make_unique<AlmondNode>());
+    // // 1. Crear el nodo del rastro y añadirlo al vector (ownership)
+    // nodosJuego.push_back(std::make_unique<AlmondNode>());
 
-    // 2. Obtener el puntero "crudo" del nodo recién creado
-    AlmondNode* nodoRastro = nodosJuego.back().get();
+    // // 2. Obtener el puntero "crudo" del nodo recién creado
+    // AlmondNode* nodoRastro = nodosJuego.back().get();
 
-    // 3. Añadir como hijo al nodo que recibió la bomba
-    padreBomba->addHijo(nodoRastro);
+    // // 3. Añadir como hijo al nodo que recibió la bomba
+    // padreBomba->addHijo(nodoRastro);
 
-    nodoRastro->trasladar(glm::vec3(x, y, z));
+    // nodoRastro->trasladar(glm::vec3(x, y, z));
     
-    nodoRastro->setEntidad(std::make_unique<AlmondEntidadModelo>());
+    // nodoRastro->setEntidad(std::make_unique<AlmondEntidadModelo>());
 
-    auto entidad = nodoRastro->getEntidad();
-    if (entidad) {
-        // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
-        //         << ", Dirección de la entidad: " << entidad << std::endl;
-    } else {
-        std::cerr << "Entidad es nula." << std::endl;
-    }
+    // auto entidad = nodoRastro->getEntidad();
+    // if (entidad) {
+    //     // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
+    //     //         << ", Dirección de la entidad: " << entidad << std::endl;
+    // } else {
+    //     std::cerr << "Entidad es nula." << std::endl;
+    // }
 
-    if (auto* entidadModelo = dynamic_cast<AlmondEntidadModelo*>(entidad)) {
-        //std::cout << "Entidad modelo correctamente asignada." << std::endl;
-        entidadModelo->guardarGestor(&gestor);
-        entidadModelo->cargarModelo(nombre, &gestor);
-    } else {
-        std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadModelo." << std::endl;
-    }
+    // if (auto* entidadModelo = dynamic_cast<AlmondEntidadModelo*>(entidad)) {
+    //     //std::cout << "Entidad modelo correctamente asignada." << std::endl;
+    //     entidadModelo->guardarGestor(&gestor);
+    //     entidadModelo->cargarModelo(nombre, &gestor);
+    // } else {
+    //     std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadModelo." << std::endl;
+    // }
+
+     //creo el nodo que contendra el modelo
+     nodosJuego.push_back(std::make_unique<AlmondNode>());
+     //lo añado al padre que es personajes
+     //lo obtengo porque es el ultimo que he metido
+     AlmondNode* nodoPersonaje = nodosJuego.back().get();
+     nodosJuego[8]->addHijo(nodoPersonaje);  // nEscena -> personajes
+     nodoPersonaje->trasladar(glm::vec3(x, y, z));
+ 
+     nodoPersonaje->setEntidad(std::make_unique<AlmondEntidadModelo>());
+    
+     auto entidad = nodoPersonaje->getEntidad();
+     if (entidad) {
+         // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
+         //         << ", Dirección de la entidad: " << entidad << std::endl;
+     } else {
+         std::cerr << "Entidad es nula." << std::endl;
+     }
+ 
+     if (auto* entidadModelo = dynamic_cast<AlmondEntidadModelo*>(entidad)) {
+         //std::cout << "Entidad modelo correctamente asignada." << std::endl;
+         entidadModelo->guardarGestor(&gestor);
+         entidadModelo->cargarModelo(nombre, &gestor);
+     } else {
+         std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadModelo." << std::endl;
+     }
+
 }

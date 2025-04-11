@@ -3,6 +3,7 @@
 #include <iostream>
 #include "../utils/miColor.h"
 #include "../utils/Const.h"
+#include "../ENGINES/GraphicEngine/motorGrafico.h"
 
 void BombSystem::crearBomba(const Entity &jugador, EntityManager &em, MapSystem &mapSystem)
 {
@@ -98,8 +99,13 @@ void BombSystem::updateBombs(EntityManager &em, float deltaTime, MapSystem &mapS
 
 void BombSystem::removeBombs(EntityManager &em, const std::vector<int> &ids)
 {
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
+        
     for (int id : ids)
     {
+        Entity &entidad = em.getEntity(id);  // Obtener la entidad a partir del ID
+        auto &render = em.renders.get(entidad.render_key);
+        motorRaylib.getMotorDeJuego().EliminarPersonaje(render.SusDatosEnElArbol);
         em.eraseEntity(id);
     }
 }
