@@ -285,6 +285,7 @@ void BellotaEngine::CrearArbolDeJuego(){
     nodosJuego.push_back(std::make_unique<AlmondNode>());  // nMapa del juego
     nodosJuego.push_back(std::make_unique<AlmondNode>());  // nDecoracionesMapa del juego
     nodosJuego.push_back(std::make_unique<AlmondNode>());  // para la pintura, ya que no es una entidad
+    nodosJuego.push_back(std::make_unique<AlmondNode>());  // bombas
 
     //añado hijos
     nodosJuego[0]->addHijo(nodosJuego[1].get());  // nEscena -> luces
@@ -293,6 +294,7 @@ void BellotaEngine::CrearArbolDeJuego(){
     nodosJuego[0]->addHijo(nodosJuego[4].get());  // nEscena -> mapa
     nodosJuego[0]->addHijo(nodosJuego[5].get());  // nEscena -> decoraciones
     nodosJuego[0]->addHijo(nodosJuego[6].get());  // nEscena -> pintura
+    nodosJuego[0]->addHijo(nodosJuego[7].get());  // nEscena -> bombas
 }
 
 void BellotaEngine::CargarMapa(float x, float y, float z, unsigned char r, unsigned char g, unsigned char b, unsigned char a){
@@ -905,4 +907,35 @@ void BellotaEngine::CargarPintura(float x, float y, float z, const std::string &
     } else {
         std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadModelo." << std::endl;
     }
+}
+
+AlmondNode* BellotaEngine::CargarBombasYDevuelve(float x, float y, float z, const std::string &nombre){
+    //creo el nodo que contendra el modelo
+    nodosJuego.push_back(std::make_unique<AlmondNode>());
+    //lo añado al padre que es personajes
+    //lo obtengo porque es el ultimo que he metido
+    AlmondNode* nodoPersonaje = nodosJuego.back().get();
+    nodosJuego[7]->addHijo(nodoPersonaje);  // nEscena -> personajes
+    nodoPersonaje->trasladar(glm::vec3(x, y, z));
+    
+    nodoPersonaje->setEntidad(std::make_unique<AlmondEntidadModelo>());
+
+    auto entidad = nodoPersonaje->getEntidad();
+    if (entidad) {
+        // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
+        //         << ", Dirección de la entidad: " << entidad << std::endl;
+    } else {
+        std::cerr << "Entidad es nula." << std::endl;
+    }
+
+    if (auto* entidadModelo = dynamic_cast<AlmondEntidadModelo*>(entidad)) {
+        //std::cout << "Entidad modelo correctamente asignada." << std::endl;
+        entidadModelo->guardarGestor(&gestor);
+        entidadModelo->cargarModelo(nombre, &gestor);
+    } else {
+        std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadModelo." << std::endl;
+    }
+
+    //Devuelvo la direccion de memoria al nodo,para poder usar este nodo, pero el control de su destruccion lo mantiene el vector de esta clase
+    return nodoPersonaje;
 }

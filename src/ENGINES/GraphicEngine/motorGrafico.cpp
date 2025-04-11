@@ -255,11 +255,11 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
 
                 //FUNCIONA FALTA BORRAR LAS BOMBAS CUANDO S ELIMINAN-----------------------
             //sino esta cargado en el arbol, lo cargo
-            // if(render.cargadoEnElArbol == false){
-            //     const std::string& nombre = "assets/modelos/bomba.obj";
-            //     render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y - 2, fisica.z, nombre);
-            //     render.cargadoEnElArbol = true;
-            // }
+            if(render.cargadoEnElArbol == false){
+                const std::string& nombre = "assets/modelos/bomba.obj";
+                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarBombasYDevuelve(fisica.x, fisica.y - 2, fisica.z, nombre);
+                render.cargadoEnElArbol = true;
+            }
         }
         else
         {
