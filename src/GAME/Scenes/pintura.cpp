@@ -233,7 +233,10 @@ void Pintura::buclePinturaUpdate()
     auto &fisicaNPC2 = em.fisicas.get(NPCs[1].fisica_key);
     auto &fisicaNPC3 = em.fisicas.get(NPCs[2].fisica_key);
 
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
+    //float deltaTime = motorRaylib.getMotorDeJuego().getTiempoAcumulado();
     float deltaTime = 0.016f;
+
 
     // Función lambda para actualizar el respawn de una entidad
     auto actualizarRespawn = [&](fisicaComponent &fisica, float respawnInicial, float posX, float posY, float posZ)

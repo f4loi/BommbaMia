@@ -58,8 +58,13 @@ int main() {
     
 
     while(motorRaylib.run()){
+        motorRaylib.getMotorDeJuego().GuardarInicioDeFrame(); // ← Calcula delta y suma al acumulador
         
+        // Update en pasos fijos
+    while (motorRaylib.getMotorDeJuego().acumulador >= motorRaylib.getMotorDeJuego().tiempoPorFrame) {
         ESM.actualizar();   // Actualiza la escena actual
+        motorRaylib.getMotorDeJuego().acumulador -= motorRaylib.getMotorDeJuego().tiempoPorFrame;
+    }
         if(motorRaylib.run()){
             ESM.renderizar();   // Renderiza la escena actual
         }

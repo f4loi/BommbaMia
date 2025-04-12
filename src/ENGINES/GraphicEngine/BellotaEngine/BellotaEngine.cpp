@@ -64,6 +64,7 @@ void BellotaEngine::inicializarMotor(int const w, int const h, const std::string
     glfwSwapInterval(0);  // Desactiva V-Sync para que el control de FPS sea tuyo
     //inicializamos los fps a 60
     SetTargetFPS(60);
+    tiempoAnterior = glfwGetTime();
 }
 
 void BellotaEngine::finalizarMotor(){
@@ -595,21 +596,7 @@ void BellotaEngine::SetTargetFPS(int fps) {
 }
 
 int BellotaEngine::GetFPS() {   //esto no va bien
-     // Obtener el tiempo actual
-    // double tiempoActual = glfwGetTime();
-
-    // // Calcular el tiempo transcurrido desde el último frame
-    // tiempoTranscurrido = tiempoActual - tiempoDeInicio;
-
-    // // Actualizar el tiempo de inicio para el próximo frame
-    // tiempoDeInicio = tiempoActual;
-
-    // // Calcular los FPS actuales (1 / tiempo transcurrido)
-    // int fps = static_cast<int>(1.0 / tiempoTranscurrido);
-
-    // // Retornar el valor de FPS (puedes redondearlo para hacerlo más estable)
-    // return fps;
-    return 1.0 / (glfwGetTime() - tiempoDeInicio);
+    return static_cast<int>(fpsActual + 0.5); // Redondeado
 }
 
 void BellotaEngine::ModificarCamara(glm::vec3 targetn, glm::vec3 upn, float fov, bool pers, glm::vec3 campos){
@@ -813,9 +800,9 @@ bool BellotaEngine::IsVSyncActivo() const {
     return vsyncActivo;
 }
 
-void BellotaEngine::GuardarInicioDeFrame(){
-    tiempoDeInicio = glfwGetTime();
-}
+// void BellotaEngine::GuardarInicioDeFrame(){
+//     tiempoDeInicio = glfwGetTime();
+// }
 
 
 AlmondNode* BellotaEngine::CargarPersonajesYDevuelve(float x, float y, float z, const std::string &nombre){
@@ -1010,4 +997,17 @@ void BellotaEngine::AnyadirBombaRastro(AlmondNode* padreBomba, float x, float y,
          std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadModelo." << std::endl;
      }
 
+}
+
+void BellotaEngine::GuardarInicioDeFrame() {
+    tiempoDeInicio = glfwGetTime(); // Marca el comienzo del frame
+    deltaTime = tiempoDeInicio - tiempoAnterior;
+    tiempoAnterior = tiempoDeInicio;
+
+    // Limita deltaTime para evitar saltos enormes si el PC va muy mal (por ejemplo al alt-tabear)
+    if (deltaTime > 0.25) {
+        deltaTime = 0.25;
+    }
+
+    acumulador += deltaTime;
 }

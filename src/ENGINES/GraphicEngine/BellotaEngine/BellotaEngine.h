@@ -51,13 +51,15 @@ public:
     void PrecargarRecursosMalla(const std::string &nombre);
     void SetVSync(bool enabled);
     bool IsVSyncActivo() const;
-    void GuardarInicioDeFrame();
+    //void GuardarInicioDeFrame();
     AlmondNode* CargarPersonajesYDevuelve(float x, float y, float z, const std::string &nombre);
     void EliminarPersonaje(AlmondNode* aborrar);
     void Reset();
     void CargarPintura(float x, float y, float z, const std::string &nombre);
     AlmondNode* CargarBombasYDevuelve(float x, float y, float z, const std::string &nombre);
     void AnyadirBombaRastro(AlmondNode* padreBomba, float x, float y, float z, const std::string &nombre);
+    //funciones para frames
+    void GuardarInicioDeFrame();
 
     //variables
     GLFWwindow* window; //puntero a la ventana que sera la que muestre el juego
@@ -71,6 +73,8 @@ public:
     double tiempoDeInicio = 0.0;        // marca el inicio del frame
     double deltaTime = 0.0;             // duración del frame actual
     double fpsActual = 0.0;             // FPS calculado real
+    double acumulador = 0.0;      // tiempo acumulado desde el último update
+    double tiempoAnterior = 0.0;  // tiempo del frame anterior
 
 
 private:
