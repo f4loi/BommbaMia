@@ -63,6 +63,9 @@ bool CollisionController::collisionConBloques(Entity &e, EntityManager &em, cons
     if (destruibleCollision(player.siguienteBB, em))
         return true;
 
+    if (bombPlayerCollision(player.siguienteBB, em))
+        return true;
+
     return false; // Si pasa todos los chequeos, no colisiona
 }
 
@@ -78,6 +81,9 @@ bool CollisionController::collisionConBloques(BoundingBOX bb, EntityManager &em,
         return true;
 
     if (destruibleCollision(bb, em))
+        return true;
+
+    if (bombPlayerCollision(bb, em))
         return true;
         
     return false; // Si pasa todos los chequeos, no colisiona
@@ -132,7 +138,12 @@ bool CollisionController::destruibleCollision(BoundingBOX &playerBB, EntityManag
     return false; // sin colisión => false
 }
 
-
+/*
+    Este metodo maneja la colisión entre el jugador y los límites del mapa.
+    INPUT: EntityManager, Entity, MapSystem
+    OUTPUT: true  -> si colisiona
+            false -> si no colisiona
+*/
 bool CollisionController::collisionConBordes(EntityManager& em, Entity &e, MapSystem &mapSystem){
     
     const auto &mapMatrix = mapSystem.getMap();
@@ -151,9 +162,34 @@ bool CollisionController::collisionConBordes(EntityManager& em, Entity &e, MapSy
             return true;
         }
     }
-    // Si no se colisiona con ninguno, devolvemos false
+    //Si no se colisiona con ninguno, devolvemos false
     return false;
 
+}
+
+
+/*
+    Este metodo maneja la colisión entre el jugador y las bombas.
+    INPUT: BoudingBOX, EntityManager
+    OUTPUT: nada
+*/
+bool CollisionController::bombPlayerCollision(BoundingBOX &playerBB, EntityManager &em){
+    std::vector<Entity> bombas = em.getEntitiesByType(EntityType::BOMBA);
+
+    for (auto &bomba : bombas)
+    {
+        auto &bombaFisica = em.fisicas.get(bomba.fisica_key);
+        bombaFisica.updateBoundingBox();
+
+        if (bombaFisica.encimaBomba){
+            if (checkBoxesCollision(playerBB, bombaFisica.boundingBox)) {
+                //Si colisiona con una bomba, devuelvo true
+                return true;
+            }
+        }
+    }
+    //Si no, devuevlo false
+    return false;
 }
 
 
@@ -263,33 +299,24 @@ void CollisionController::collisionPersonajeBomba(EntityManager &em, Entity &e, 
             auto &bombaFisica = em.fisicas.get(entidad.fisica_key);
             bombaFisica.updateBoundingBox();
 
-            // Comprobar si el jugador colisiona con la bomba
+            //comprobar si el jugador colisiona con la bomba
             bool colisiona = checkBoxesCollision(bombaFisica.boundingBox, jugadorFisicas.siguienteBB);
 
             if (!bombaFisica.encimaBomba){
-                // Activar la bomba solo si el jugador ya no está colisionando
+                //activa la bomba si el jugador no está encima de la bomba
                 if (!colisiona)
                 {
                     bombaFisica.encimaBomba = true;
                 }
-                continue; // Ignorar colisiones mientras no esté activa
+                continue; //hasta que no salga de la bomba no se activa
             }
 
-            // Si el personaje colisona con la boma y tiene el powerUp de empujar bombas
+            //si el personaje colisiona con la bomba y el jugador tiene el power-up de empujar bombas
             if (colisiona && jugadorFisicas.canPushBombs){
-                // Detectar la dirección de la colisión
+                //detectar la dirección de la colisión
                 MiVector3 direccionEnLaQueChoca = checkCollisionDirection(bombaFisica.boundingBox, jugadorFisicas.siguienteBB);
                 empujarBomba(em, entidad, direccionEnLaQueChoca, mapSystem);
-                //return true;
             }
-            /*
-            else if(colisiona && !jugadorFisicas.canPushBombs){
-                return true;
-            }
-            else{
-                return false;
-            }
-            */
         }
     }
 }

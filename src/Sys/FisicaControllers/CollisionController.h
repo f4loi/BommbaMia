@@ -15,6 +15,7 @@ class CollisionController{
         bool irrompibleCollision(BoundingBOX &playerBB, const std::vector<std::vector<int>> &mapMatrix);
         bool destruibleCollision(BoundingBOX &playerBB, EntityManager &em);
         bool collisionConBordes(EntityManager& em, Entity &e, MapSystem &mapSystem);
+        bool bombPlayerCollision(BoundingBOX &playerBB, EntityManager &em);
         void recogerPowerUp (EntityManager &em, GameplaySystem &gameplaySystem);
         void collisionPersonajePowerUp(EntityManager &em, Entity &e, GameplaySystem &gameplaySystem);
         void collisionPersonajeBomba(EntityManager &em, Entity &e, MapSystem &mapSystem);

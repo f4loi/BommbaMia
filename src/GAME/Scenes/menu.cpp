@@ -200,11 +200,11 @@ void Menu::manejarClicBoton()
             if (motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT) && !isButtonPressed)
             {
                 isButtonPressed = true; // Marcar que el botón ha sido presionado
-                // if (botonCMP.id == 1)
-                // {
-                //     this->getESM()->SetAnterior(1);
-                //     this->getESM()->cambiarEstado("Juego");
-                // }
+                if (botonCMP.id == 1)
+                {
+                    this->getESM()->SetAnterior(1);
+                    this->getESM()->cambiarEstado("Juego");
+                }
                 if (botonCMP.id == 2)
                 {
                     this->getESM()->SetAnterior(1);

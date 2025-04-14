@@ -74,7 +74,7 @@ void MovementController::moverEntityPorTeclado(const std::unordered_map<std::str
 
     bool colisionX = collisionController.collisionConBloques(player, em, mapMatrix, mapSystem);
     //si colisiona en el eje x
-    if (colisionX) {
+    if (colisionX){
         fisicaPlayer.nextX = oldNextX;
         fisicaPlayer.chocaX = true; //para el debugger visual de las fisicas
         if (!hayInput){
