@@ -16,15 +16,53 @@ public:
 
     // Métodos virtuales de Escena sobrescritos
     void dibujar(const glm::mat4&, const glm::mat4& , const glm::mat4&, const glm::vec3&  ) override;
-    void setIntensidad (glm::vec4);
-    glm::vec4 getIntensidad ();
+    void setIntensidad (glm::vec3);
+    glm::vec3 getIntensidad ();
     void cargarShadersLuz(AlmondShader* SFV, AlmondShader* SLYF, AlmondShader* SF);
     void inicializarCuboLuz();
     void crearPrograma();   //crea el programa usando los shaders
 
-    glm::vec4 intensidad; // es un vec4 porue tiene RGBA
-    float apertura, atenAngular, atenCte, atenLineal, atenCuadrat;
-    glm::vec3 posicion; //posicion donde se encuentra la luz
+    // Configuración rápida
+     // Configuradores específicos por tipo
+     void ConfigurarLuzDireccional(glm::vec3 direccion, glm::vec3 color, float ambStrength, float diffStrength, float specStrength);
+     void ConfigurarLuzPuntual(glm::vec3 posicion, glm::vec3 color, float ambStrength, float diffStrength, float specStrength,
+                                float atenCte, float atenLineal, float atenCuadrat);
+     void ConfigurarLuzSpot(glm::vec3 posicion, glm::vec3 direccion, glm::vec3 color, float ambStrength, float diffStrength, float specStrength,
+                            float atenCte, float atenLineal, float atenCuadrat, float apertura, float penumbra); 
+
+    // Setters
+    void setPosicion(glm::vec3 luzPos);
+    void setDireccion(glm::vec3 dir);
+    void setAmbientStrength(float ambStrength);
+    void setDiffuseStrength(float diffStrength);
+    void setSpecularStrength(float specStrength);
+
+    void setAtenCte(float value);
+    void setAtenLineal(float value);
+    void setAtenCuadrat(float value);
+
+    void setApertura(float angle);
+    void setPenumbra(float angle);
+
+    void setTipoLuz(int tipo);
+
+    // Getters
+    glm::vec3 getPosicion();
+    glm::vec3 getDireccion();
+    float getAmbientStrength();
+    float getDiffuseStrength();
+    float getSpecularStrength();
+
+    float getAtenCte();
+    float getAtenLineal();
+    float getAtenCuadrat();
+
+    float getApertura();
+    float getPenumbra();
+
+    int getTipoLuz();
+
+    
 
     //shaders que tendra la luz
     AlmondShader* shaderFiguraVertex; //este es un VERTEX SHADER para poder pintar el cubo
@@ -38,7 +76,23 @@ public:
     
 
 private:
-    
+    glm::vec3 intensidad; // es un vec4 porue tiene RGBA
+    glm::vec3 posicion; //posicion donde se encuentra la luz
+    float ambientStrength;
+    float diffuseStrength;
+    float specularStrength;
+    glm::vec3 direccion;
+
+    // Atenuación (para punto y foco)
+    float atenCte;
+    float atenLineal;
+    float atenCuadrat;
+
+    // Spotlight
+    float apertura;      // cos(inner angle)
+    float penumbra;      // cos(outer angle)
+
+    int tipoLuz; // 0 = direccional, 1 = punto, 2 = spot
     
 };
 
