@@ -41,7 +41,7 @@
     }
 
 
-   void AlmondMalla::dibujar(const glm::mat4& transformacion, const glm::mat4& view, const glm::mat4& projection, const glm::vec3& campos) {
+   void AlmondMalla::dibujar(const glm::mat4& transformacion, const glm::mat4& view, const glm::mat4& projection, const glm::vec3& campos,std::vector<AlmondNode*> luces) {
     // Obtener el número de submallas
     // size_t numSubmallas = subMallas.size();
     // std::cout << "Número de submallas: " << numSubmallas << std::endl;
@@ -49,7 +49,7 @@
             // Aquí podrías seleccionar el material según `subMalla.materialIndex`
             // y asignarle su textura antes de renderizar.
 
-            subMalla.draw(transformacion, view, projection, materiales, materialesIndex, campos); //Pasar las texturas a la submalla
+            subMalla.draw(transformacion, view, projection, materiales, materialesIndex, campos, luces); //Pasar las texturas a la submalla
         }
     }
 

@@ -20,6 +20,7 @@
 
 #include <unordered_map>
 class AlmondGestorRecursos;
+class AlmondNode;
 
 
 //estructura de los vertices 
@@ -100,7 +101,7 @@ struct SubMalla {
 
     }
 
-    void draw(const glm::mat4& transformacion, const glm::mat4& view, const glm::mat4& projection, const std::vector<AlmondMaterial*>& materiales, const std::vector<int>& materialesIndex, const glm::vec3& campos) const{
+    void draw(const glm::mat4& transformacion, const glm::mat4& view, const glm::mat4& projection, const std::vector<AlmondMaterial*>& materiales, const std::vector<int>& materialesIndex, const glm::vec3& campos, std::vector<AlmondNode*> luces) const{
         //std::cout << "Material Index: " << materialIndex << std::endl; // Esto funciona
             glUseProgram(shaderProgram);//aqui ira la funcion de usar del shader
              
@@ -214,7 +215,7 @@ public:
     //constructor predefinido
     AlmondMalla(const std::string& nombre);
     AlmondMalla(const std::string& nombre,AlmondGestorRecursos* gestor);
-    void dibujar(const glm::mat4&, const glm::mat4&, const glm::mat4&, const glm::vec3& );
+    void dibujar(const glm::mat4&, const glm::mat4&, const glm::mat4&, const glm::vec3&, std::vector<AlmondNode*> );
     void cargarFichero (const std::string& nombre) override; 
     void cargarTexturaALaMalla(AlmondTextura* tex);
 

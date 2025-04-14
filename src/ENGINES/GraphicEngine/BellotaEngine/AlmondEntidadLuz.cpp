@@ -10,7 +10,7 @@
     AlmondEntidadLuz::~AlmondEntidadLuz(){
 
     }
-    void AlmondEntidadLuz::dibujar(const glm::mat4& transformacion, const glm::mat4& view, const glm::mat4& projection, const glm::vec3& campos){
+    void AlmondEntidadLuz::dibujar(const glm::mat4& transformacion, const glm::mat4& view, const glm::mat4& projection, const glm::vec3& campos, std::vector<AlmondNode*> luces){
         //dibujara el cubo
         // Usar el programa de shaders del cubo de luz
     glUseProgram(shaderProgramCUBO);

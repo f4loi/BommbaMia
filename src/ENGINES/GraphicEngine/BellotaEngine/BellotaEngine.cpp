@@ -367,7 +367,7 @@ void BellotaEngine::RecorrerArbolDeJuego() {
     glLoadIdentity();  // Limpiar la matriz de modelo-vista
 
     // Le paso la matriz de vista y la de proyección para que las usen los nodos de los modelos
-    nodosJuego[0]->recorrer(glm::mat4(1.0f), view, projection,camaraposition);
+    nodosJuego[0]->recorrer(glm::mat4(1.0f), view, projection,camaraposition,luces);
 
     // Aquí podrías realizar otras operaciones o transformaciones necesarias
 

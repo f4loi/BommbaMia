@@ -15,7 +15,7 @@ public:
     ~AlmondEntidadLuz();
 
     // Métodos virtuales de Escena sobrescritos
-    void dibujar(const glm::mat4&, const glm::mat4& , const glm::mat4&, const glm::vec3&  ) override;
+    void dibujar(const glm::mat4&, const glm::mat4& , const glm::mat4&, const glm::vec3&,std::vector<AlmondNode*>  ) override;
     void setIntensidad (glm::vec3);
     glm::vec3 getIntensidad ();
     void cargarShadersLuz(AlmondShader* SFV, AlmondShader* SLYF, AlmondShader* SF);

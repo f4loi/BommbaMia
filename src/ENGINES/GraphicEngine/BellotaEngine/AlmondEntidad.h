@@ -7,12 +7,14 @@
 #include <glm/gtc/matrix_transform.hpp>  
 #include <glm/gtc/type_ptr.hpp>
 
+class AlmondNode;
+
 class AlmondEntidad {
 public:
     
     virtual ~AlmondEntidad() = default;
     
-    virtual void dibujar(const glm::mat4&, const glm::mat4&, const glm::mat4&, const glm::vec3& ) = 0;   // Se ejecuta al cargar la escena
+    virtual void dibujar(const glm::mat4&, const glm::mat4&, const glm::mat4&, const glm::vec3&, std::vector<AlmondNode*> ) = 0;   // Se ejecuta al cargar la escena
 
     //funciones
     
