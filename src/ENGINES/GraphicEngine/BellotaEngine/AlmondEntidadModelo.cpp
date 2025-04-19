@@ -1,4 +1,5 @@
 #include "AlmondEntidadModelo.h"
+#include "AlmondMalla.h"
 
 
     AlmondEntidadModelo::AlmondEntidadModelo(){

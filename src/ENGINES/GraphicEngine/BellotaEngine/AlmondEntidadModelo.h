@@ -1,7 +1,7 @@
 #ifndef ALMONDENTIDADMODELO_H
 #define ALMONDENTIDADMODELO_H
 #include "AlmondEntidad.h"
-#include "AlmondMalla.h"
+//#include "AlmondMalla.h"
 #include "AlmondTextura.h"
 #include "AlmondGestorRecursos.h"
 #include <vector>
@@ -14,6 +14,10 @@
 #include <assimp/Importer.hpp>
 #include <assimp/scene.h>
 #include <assimp/postprocess.h>
+
+//#include "AlmondNode.h"
+class AlmondNode;
+class AlmondMalla;
 
 class AlmondEntidadModelo : public AlmondEntidad
 {

@@ -11,7 +11,8 @@
 #include "AlmondEntidad.h"
 #include "AlmondEntidadLuz.h"
 #include "AlmondEntidadCamara.h"
-#include "AlmondEntidadModelo.h"
+//#include "AlmondEntidadModelo.h"
+class AlmondEntidadModelo;
 
 class AlmondNode {
 public:

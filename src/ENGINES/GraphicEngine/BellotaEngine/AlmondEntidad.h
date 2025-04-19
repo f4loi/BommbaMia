@@ -8,6 +8,7 @@
 #include <glm/gtc/type_ptr.hpp>
 
 class AlmondNode;
+//#include "AlmondNode.h"
 
 class AlmondEntidad {
 public:

@@ -8,6 +8,9 @@
 #include <glm/gtc/matrix_transform.hpp>  
 #include <glm/gtc/type_ptr.hpp>
 
+//#include "AlmondNode.h"
+class AlmondNode;
+
 class AlmondEntidadLuz : public AlmondEntidad
 {
 public:
@@ -76,7 +79,7 @@ public:
     
 
 private:
-    glm::vec3 intensidad; // es un vec4 porue tiene RGBA
+    glm::vec3 intensidad; // es un vec3 porue tiene RGB
     glm::vec3 posicion; //posicion donde se encuentra la luz
     float ambientStrength;
     float diffuseStrength;

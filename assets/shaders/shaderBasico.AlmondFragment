@@ -1,11 +1,34 @@
 [FRAGMENT]
 #version 330 core
+
+#define MAX_LIGHTS 16
+
+struct Light {
+    vec3 intensidad;
+    vec3 posicion;
+    vec3 direccion;
+
+    float ambientStrength;
+    float diffuseStrength;
+    float specularStrength;
+
+    float atenCte;
+    float atenLineal;
+    float atenCuadrat;
+
+    float apertura;
+    float penumbra;
+
+    int tipoLuz; // 0 = direccional, 1 = punto, 2 = spotlight
+};
+
+uniform int numLights;
+uniform Light lights[MAX_LIGHTS];
+
 out vec4 FragColor;
 
 in vec3 Normal;
 in vec3 FragPos;
-uniform vec3 lightPos;
-uniform vec3 lightColor;
 uniform vec3 objectColor;
 uniform vec3 amb;
 uniform vec3 dif;
@@ -49,4 +72,54 @@ void main()
     FragColor = vec4(result, 1.0);
     }
 
+}
+
+void main() {
+    vec3 norm = normalize(Normal);
+    vec3 result = vec3(0.0);
+
+    for (int i = 0; i < numLights; ++i) {
+        Light light = lights[i];
+        vec3 lightDir;
+
+        float attenuation = 1.0;
+        float intensityFactor = 1.0;
+
+        if (light.tipoLuz == 0) {
+            // Direccional
+            lightDir = normalize(-light.direccion);
+        } else {
+            lightDir = normalize(light.posicion - FragPos);
+
+            float distance = length(light.posicion - FragPos);
+            attenuation = 1.0 / (light.atenCte + light.atenLineal * distance + light.atenCuadrat * distance * distance);
+
+            if (light.tipoLuz == 2) {
+                // Spotlight
+                float theta = dot(lightDir, normalize(-light.direccion));
+                float epsilon = light.apertura - light.penumbra;
+                intensityFactor = clamp((theta - light.penumbra) / epsilon, 0.0, 1.0);
+            }
+        }
+
+        vec3 ambient = light.ambientStrength * light.intensidad * amb;
+        float diff = max(dot(norm, lightDir), 0.0);
+        vec3 diffuse = light.diffuseStrength * diff * light.intensidad * dif;
+
+        vec3 reflectDir = reflect(-lightDir, norm);
+        float spec = pow(max(dot(normalize(viewDir), reflectDir), 0.0), shi);
+        vec3 specular = light.specularStrength * spec * light.intensidad * spe;
+
+        vec3 lightEffect = (ambient + diffuse + specular) * attenuation * intensityFactor;
+        result += lightEffect;
+    }
+
+    result *= objectColor;
+
+    if (hasTexture) {
+        vec4 texColor = texture(texture1, TexCoords);
+        FragColor = vec4(result, 1.0) * texColor;
+    } else {
+        FragColor = vec4(result, 1.0);
+    }
 }

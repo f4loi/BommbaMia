@@ -7,6 +7,9 @@
 #include <glm/gtc/matrix_transform.hpp>  
 #include <glm/gtc/type_ptr.hpp>
 
+//#include "AlmondNode.h"
+class AlmondNode;
+
 class AlmondEntidadCamara : public AlmondEntidad
 {
 public:
