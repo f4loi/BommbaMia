@@ -257,16 +257,6 @@ void Juego::bucleJuegoUpdate()
     {
         if (!segundosIniciales && !perdido && !animacion)
         {
-            //Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
-            //soundEngine->playSound(em, musicaPartida);
-            // if (this->getESM()->estado == 3)
-            // {
-            //     soundEngine->pauseSound(em, musicaPartida, true);
-            // }
-            // else
-            // {
-            //     soundEngine->pauseSound(em, musicaPartida, false);
-            // }
             // 1) Actualizar input del jugador
             inputSystem.actualizarInputMap(player);
             const auto &inputMap = inputSystem.getInputMap();
