@@ -12,7 +12,7 @@
 // ================================================================
 Juego::Juego(ElMotorRaylib &motorRaylib)
     : motorRaylib(motorRaylib),
-      
+
       renderSys(motorRaylib, em),
       jugando(true),
       physics(),
@@ -112,7 +112,7 @@ void Juego::iniciarEntidades()
     bombaComponent bombaNpc2{};
     iaComponent npctieneBT2{true};
 
-    em.createEntityComponents(npc2, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2,buttonJugador);
+    em.createEntityComponents(npc2, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2, buttonJugador);
 
     Entity &npc3 = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
@@ -123,8 +123,7 @@ void Juego::iniciarEntidades()
     bombaComponent bombaNpc3{};
     iaComponent npctieneBT3{true};
 
-    em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3,buttonJugador);
-
+    em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
 }
 
 void Juego::iniciarMap()
@@ -161,15 +160,16 @@ void Juego::iniciarIA()
             }
             int id = entidad.getId();
             scheduler.addTaskIA(Task([this, id]()
-                                   {
+                                     {
             // Buscar la entidad en el EntityManager usando su id
             Entity &ent = em.getEntity(id);
             iaSystem.ejecutarIASlice(em, ent, mapSystem.getMap(), bombSystem, mapSystem, 0.032f); }, 2, 0));
         }
-        if(entidad.type == EntityType::PLAYER){
+        if (entidad.type == EntityType::PLAYER)
+        {
             int id = entidad.getId();
             scheduler.addTaskFisica(Task([this, id]()
-                                   {
+                                         {
             // Buscar la entidad en el EntityManager usando su id
             Entity &ent = em.getEntity(id);
             physics.update(em, inputSystem.getInputMap(), mapSystem, gameplay); }, 1, 0));
@@ -190,7 +190,7 @@ void Juego::iniciarTodo()
 
     motorRaylib.iniciarMotor();
 
-    //soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
+    // soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
@@ -200,8 +200,6 @@ void Juego::iniciarTodo()
 void Juego::reset()
 {
     // Detener la música de la partida.
-
-    
 
     eventSystem.clear();
     // Eliminar todas las entidades existentes.
@@ -221,7 +219,6 @@ void Juego::reset()
     perdido = false;
     compruebaJuego = true;
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
-
 
     iniciarEntidades();
     iniciarMap();
@@ -264,9 +261,9 @@ void Juego::bucleJuegoUpdate()
             // 2) Actualizar físicas
             // float deltaTime = GetFrameTime();
             ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
-            //float deltaTime = motorRaylib.getMotorDeJuego().getTiempoAcumulado();
+            // float deltaTime = motorRaylib.getMotorDeJuego().getTiempoAcumulado();
             float deltaTime = 0.016f;
-            //physics.update(em, inputMap, mapSystem, gameplay);
+            // physics.update(em, inputMap, mapSystem, gameplay);
             scheduler.updateFisica();
 
             if (fisicaPlayer.vida <= 0)
@@ -305,7 +302,7 @@ void Juego::bucleJuegoUpdate()
     }
 
     // 5) Actualizar sistema de audio
-    //soundEngine->update();
+    // soundEngine->update();
 
     // 6) Comprobar condiciones del juego
     comprobarJugadores();

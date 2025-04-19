@@ -74,6 +74,11 @@
             est="Controles";
             estado=8;
         }
+        if(estadoRecibido=="SelecPersonajes")
+        {
+            est="SelecPersonajes";
+            estado=9;
+        }
     }
 
     void SceneManager::actualizar() {
