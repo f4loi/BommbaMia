@@ -192,22 +192,22 @@ struct SubMalla {
 
                 std::string base = "lights[" + std::to_string(i) + "].";
 
-                glUniform3fv(glGetUniformLocation(shaderProgram, (base + "intensidad").c_str()), 1, glm::value_ptr(luz->getIntensidad));
-                glUniform3fv(glGetUniformLocation(shaderProgram, (base + "posicion").c_str()), 1, glm::value_ptr(luz->getPosicion));
-                glUniform3fv(glGetUniformLocation(shaderProgram, (base + "direccion").c_str()), 1, glm::value_ptr(luz->getDireccion));
+                glUniform3fv(glGetUniformLocation(shaderProgram, (base + "intensidad").c_str()), 1, glm::value_ptr(luz->getIntensidad()));
+                glUniform3fv(glGetUniformLocation(shaderProgram, (base + "posicion").c_str()), 1, glm::value_ptr(luz->getPosicion()));
+                glUniform3fv(glGetUniformLocation(shaderProgram, (base + "direccion").c_str()), 1, glm::value_ptr(luz->getDireccion()));
 
-                glUniform1f(glGetUniformLocation(shaderProgram, (base + "ambientStrength").c_str()), luz->getAmbientStrength);
-                glUniform1f(glGetUniformLocation(shaderProgram, (base + "diffuseStrength").c_str()), luz->getDiffuseStrength);
-                glUniform1f(glGetUniformLocation(shaderProgram, (base + "specularStrength").c_str()), luz->getSpecularStrength);
+                glUniform1f(glGetUniformLocation(shaderProgram, (base + "ambientStrength").c_str()), luz->getAmbientStrength());
+                glUniform1f(glGetUniformLocation(shaderProgram, (base + "diffuseStrength").c_str()), luz->getDiffuseStrength());
+                glUniform1f(glGetUniformLocation(shaderProgram, (base + "specularStrength").c_str()), luz->getSpecularStrength());
 
-                glUniform1f(glGetUniformLocation(shaderProgram, (base + "atenCte").c_str()), luz->getAtenCte);
-                glUniform1f(glGetUniformLocation(shaderProgram, (base + "atenLineal").c_str()), luz->getAtenLineal);
-                glUniform1f(glGetUniformLocation(shaderProgram, (base + "atenCuadrat").c_str()), luz->getAtenCuadrat);
+                glUniform1f(glGetUniformLocation(shaderProgram, (base + "atenCte").c_str()), luz->getAtenCte());
+                glUniform1f(glGetUniformLocation(shaderProgram, (base + "atenLineal").c_str()), luz->getAtenLineal());
+                glUniform1f(glGetUniformLocation(shaderProgram, (base + "atenCuadrat").c_str()), luz->getAtenCuadrat());
 
-                glUniform1f(glGetUniformLocation(shaderProgram, (base + "apertura").c_str()), luz->getApertura);
-                glUniform1f(glGetUniformLocation(shaderProgram, (base + "penumbra").c_str()), luz->getPenumbra);
+                glUniform1f(glGetUniformLocation(shaderProgram, (base + "apertura").c_str()), luz->getApertura());
+                glUniform1f(glGetUniformLocation(shaderProgram, (base + "penumbra").c_str()), luz->getPenumbra());
 
-                glUniform1i(glGetUniformLocation(shaderProgram, (base + "tipoLuz").c_str()), luz->getTipoLuz);
+                glUniform1i(glGetUniformLocation(shaderProgram, (base + "tipoLuz").c_str()), luz->getTipoLuz());
             }
             // --- AHORA ENLAZAMOS LA TEXTURA ---
             if (textureIndex != 0) {  // Verifica que la textura es válida
