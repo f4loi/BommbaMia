@@ -16,6 +16,9 @@
         padre = nullptr;
         entidad = nullptr;
         Sepinta = true;
+        EsunTile = false;
+        posTileX = -1;
+        posTileY = -1;
     }
 
     AlmondNode::AlmondNode(int idnu){
@@ -30,6 +33,9 @@
         padre = nullptr;
         entidad = nullptr;
         Sepinta = true;
+        EsunTile = false;
+        posTileX = -1;
+        posTileY = -1;
     }
 
     AlmondNode::~AlmondNode() {
@@ -140,19 +146,11 @@
 
     //en la primera llamada a esta funcion se le pasara la matriz identidad glm::mat4(1.0f) ya que con esta no se acumulan transformaciones que no queremos al principio
     void AlmondNode::recorrer(glm::mat4 matrizAcum, glm::mat4 view, glm::mat4 projection, const glm::vec3& campos, std::vector<AlmondNode*> luces) {
-        //std::cout << "¡Hola, mundo! La compilación y ejecución fueron exitosas." << std::endl;
-        //std::cout << "ID: " << id  << std::endl;
-        // Imprimir el ID del padre, si existe
-        // if (padre) {
-        //     std::cout << "ID del Padre: " << padre->id << std::endl;
-        // } else {
-        //     std::cout << "Este nodo es la raíz, no tiene padre." << std::endl;
-        // }
-        // if(entidad){
-        //     std::cout << "EntidadLuz: " << static_cast<AlmondEntidadLuz*>(entidad)->id << std::endl;
-        // } else {
-        //     std::cout << "Este nodo no tiene intensidad" << std::endl;
-        // }
+    // Si es un tile y NO se pinta → corta aquí y no pinta nada
+    if (EsunTile && !Sepinta) {
+        return; // ni este nodo ni sus hijos se procesan
+    }
+
     if (actualizarMatriz) {
         matrixTranf = matrizAcum * calcularMatriz();
 
@@ -300,4 +298,13 @@ void AlmondNode::setSepinta(bool ajuste){
 }
 bool AlmondNode::getSepinta(){
     return Sepinta;
+}
+
+void AlmondNode::setTile(int x, int y){
+    EsunTile = true;
+    posTileX = x;
+    posTileY = y;
+}
+bool AlmondNode::getTile(){
+    return EsunTile;
 }
