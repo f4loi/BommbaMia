@@ -2236,32 +2236,32 @@ void ElMotorRaylib::ResetDibujadoDeMapa(){
 
 void ElMotorRaylib::ConfigurarLuces(){
     // Luz direccional (tipo 0)
-    // glm::vec3 posicion = glm::vec3(12.0f, 20.0f, 25.0f);
-    // glm::vec3 direccion = glm::vec3(0.0f, -1.0f, 0.0f); // No se usa en luz puntual
-    // glm::vec3 color = glm::vec3(1.0f, 1.0f, 1.0f); // Luz blanca
+    glm::vec3 posicion = glm::vec3(12.0f, 20.0f, 25.0f);
+    glm::vec3 direccion = glm::vec3(0.0f, -1.0f, 0.0f); // No se usa en luz puntual
+    glm::vec3 color = glm::vec3(1.0f, 1.0f, 1.0f); // Luz blanca
 
-    // float ambientStrength = 0.8f;
-    // float diffuseStrength = 1.8f;
-    // float specularStrength = 0.5f;
+    float ambientStrength = 0.8f;
+    float diffuseStrength = 1.8f;
+    float specularStrength = 0.5f;
 
-    // float atenuacionConstante = 1.0f;
-    // float atenuacionLineal = 0.09f;
-    // float atenuacionCuadratica = 0.032f;
+    float atenuacionConstante = 1.0f;
+    float atenuacionLineal = 0.09f;
+    float atenuacionCuadratica = 0.032f;
 
-    // float apertura = 12.5f;  // Solo se usa en spotlight
-    // float penumbra = 17.5f;  // Solo se usa en spotlight
-    // MotorDeJuegoPropio.CrearLuz(0,                  // tipoLuz: 1 = puntual
-    //     posicion,
-    //     direccion,
-    //     color,
-    //     ambientStrength,
-    //     diffuseStrength,
-    //     specularStrength,
-    //     atenuacionConstante,
-    //     atenuacionLineal,
-    //     atenuacionCuadratica,
-    //     apertura,
-    //     penumbra);
+    float apertura = 12.5f;  // Solo se usa en spotlight
+    float penumbra = 17.5f;  // Solo se usa en spotlight
+    MotorDeJuegoPropio.CrearLuz(0,                  // tipoLuz: 1 = puntual
+        posicion,
+        direccion,
+        color,
+        ambientStrength,
+        diffuseStrength,
+        specularStrength,
+        atenuacionConstante,
+        atenuacionLineal,
+        atenuacionCuadratica,
+        apertura,
+        penumbra);
     // Luz foco (tipo 2)
     glm::vec3 posicion2 = glm::vec3(5.0f, 10.0f, 5.0f);   // Posición del foco
     glm::vec3 direccion2 = glm::vec3(0.0f, -1.0f, 0.0f);  // Dirección hacia donde apunta
