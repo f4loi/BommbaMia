@@ -60,6 +60,8 @@ public:
     void AnyadirBombaRastro(AlmondNode* padreBomba, float x, float y, float z, const std::string &nombre);
     //funciones para frames
     void GuardarInicioDeFrame();
+    void CrearLuz(int tipoLuz,glm::vec3 posicion,glm::vec3 direccion,glm::vec3 color,float ambStrength,float diffStrength,float specStrength,
+        float atenCte,float atenLineal,float atenCuadrat,float apertura,float penumbra);
 
     //variables
     GLFWwindow* window; //puntero a la ventana que sera la que muestre el juego
@@ -67,6 +69,7 @@ public:
     AlmondGestorRecursos gestor;  // Crear el gestor de recursos
     std::vector<std::unique_ptr<AlmondNode>> nodosJuego;    //arbol del juego
     std::vector<AlmondNode*> camaras;
+    std::vector<AlmondNode*> luces;
 
     //para los fotogramas
     double tiempoPorFrame = 1.0 / 60.0; // se actualiza con SetTargetFPS

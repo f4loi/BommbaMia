@@ -227,9 +227,10 @@ void Juego::reset()
     iniciarMap();
     iniciarIA();
     motorRaylib.getMotorDeJuego().Reset();
+    motorRaylib.ResetDibujadoDeMapa();
     motorRaylib.iniciarMotor();
     motorRaylib.resetAnimacion();
-    motorRaylib.ResetDibujadoDeMapa();
+    
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);

@@ -367,7 +367,7 @@ void BellotaEngine::RecorrerArbolDeJuego() {
     glLoadIdentity();  // Limpiar la matriz de modelo-vista
 
     // Le paso la matriz de vista y la de proyección para que las usen los nodos de los modelos
-    nodosJuego[0]->recorrer(glm::mat4(1.0f), view, projection,camaraposition);
+    nodosJuego[0]->recorrer(glm::mat4(1.0f), view, projection,camaraposition,luces);
 
     // Aquí podrías realizar otras operaciones o transformaciones necesarias
 
@@ -876,6 +876,7 @@ void BellotaEngine::Reset(){
     nodosJuego.clear();
 
     camaras.clear();
+    luces.clear();
     //restauro los de por defecto
     CrearArbolDeJuego();
 }
@@ -1010,4 +1011,61 @@ void BellotaEngine::GuardarInicioDeFrame() {
     }
 
     acumulador += deltaTime;
+}
+
+void BellotaEngine::CrearLuz(
+    int tipoLuz,                      // 0 = direccional, 1 = puntual, 2 = spot
+    glm::vec3 posicion,
+    glm::vec3 direccion,
+    glm::vec3 color,
+    float ambStrength,
+    float diffStrength,
+    float specStrength,
+    float atenCte,
+    float atenLineal,
+    float atenCuadrat,
+    float apertura,     // solo para spot
+    float penumbra      // solo para spot
+) {
+    // creo el nodo que contendrá la entidad luz
+    nodosJuego.push_back(std::make_unique<AlmondNode>());
+    AlmondNode* nodoLuz = nodosJuego.back().get();
+    nodosJuego[1]->addHijo(nodoLuz);  // nEscena -> luces
+
+    nodoLuz->setEntidad(std::make_unique<AlmondEntidadLuz>());
+    auto entidad = nodoLuz->getEntidad();
+
+    if (auto* entidadLuz = dynamic_cast<AlmondEntidadLuz*>(entidad)) {
+        switch (tipoLuz) {
+            case 0: // Direccional
+                entidadLuz->ConfigurarLuzDireccional(
+                    direccion, color, ambStrength, diffStrength, specStrength
+                );
+                break;
+
+            case 1: // Puntual
+                entidadLuz->ConfigurarLuzPuntual(
+                    posicion, color, ambStrength, diffStrength, specStrength,
+                    atenCte, atenLineal, atenCuadrat
+                );
+                break;
+
+            case 2: // Spot
+                entidadLuz->ConfigurarLuzSpot(
+                    posicion, direccion, color, ambStrength, diffStrength, specStrength,
+                    atenCte, atenLineal, atenCuadrat, apertura, penumbra
+                );
+                break;
+
+            default:
+                std::cerr << "Error: Tipo de luz no válido." << std::endl;
+                return;
+        }
+    } else {
+        std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadLuz." << std::endl;
+        return;
+    }
+
+    // agrego al vector de luces
+    luces.push_back(nodosJuego.back().get());
 }

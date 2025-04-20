@@ -11,7 +11,8 @@
 #include "AlmondEntidad.h"
 #include "AlmondEntidadLuz.h"
 #include "AlmondEntidadCamara.h"
-#include "AlmondEntidadModelo.h"
+//#include "AlmondEntidadModelo.h"
+class AlmondEntidadModelo;
 
 class AlmondNode {
 public:
@@ -40,7 +41,7 @@ public:
     AlmondEntidad *getEntidad ();
     AlmondNode *getPadre ();
     glm::mat4 calcularMatriz();  // Calcular la matriz de transformación
-    void recorrer(glm::mat4 matrizAcum, glm::mat4 view, glm::mat4 projection, const glm::vec3& campos);  // Recorrer y aplicar transformaciones
+    void recorrer(glm::mat4 matrizAcum, glm::mat4 view, glm::mat4 projection, const glm::vec3& campos, std::vector<AlmondNode*> luces);  // Recorrer y aplicar transformaciones
     void setTraslacion (glm::vec3);
     void setRotacion (glm::vec3);
     void setEscalado (glm::vec3);
@@ -70,6 +71,8 @@ public:
 private:
     //variable para pintar o no uno si no queremos
     bool Sepinta;
+    bool EsunTile;
+    int posTileX, posTileY;
 };
 
 #endif

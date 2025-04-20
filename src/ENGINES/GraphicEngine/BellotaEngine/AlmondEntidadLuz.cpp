@@ -10,7 +10,7 @@
     AlmondEntidadLuz::~AlmondEntidadLuz(){
 
     }
-    void AlmondEntidadLuz::dibujar(const glm::mat4& transformacion, const glm::mat4& view, const glm::mat4& projection, const glm::vec3& campos){
+    void AlmondEntidadLuz::dibujar(const glm::mat4& transformacion, const glm::mat4& view, const glm::mat4& projection, const glm::vec3& campos, std::vector<AlmondNode*> luces){
         //dibujara el cubo
         // Usar el programa de shaders del cubo de luz
     glUseProgram(shaderProgramCUBO);
@@ -29,10 +29,10 @@
         glBindVertexArray(0);
 
     }
-    void AlmondEntidadLuz::setIntensidad (glm::vec4 inten){
+    void AlmondEntidadLuz::setIntensidad (glm::vec3 inten){
         intensidad = inten;
     }
-    glm::vec4 AlmondEntidadLuz::getIntensidad (){
+    glm::vec3 AlmondEntidadLuz::getIntensidad (){
         return intensidad;
     }
     void AlmondEntidadLuz::cargarShadersLuz(AlmondShader* SFV, AlmondShader* SLYF, AlmondShader* SF){
@@ -123,4 +123,142 @@
                 std::cerr << "Error linkeando el Shader Program: " << infoLog << std::endl;
             }
         }
+    }
+
+    void AlmondEntidadLuz::ConfigurarLuzDireccional(glm::vec3 dir, glm::vec3 col, float ambStrength, float diffStrength, float specStrength) {
+        tipoLuz = 0;
+        direccion = dir;
+        intensidad = col;
+        ambientStrength = ambStrength;
+        diffuseStrength = diffStrength;
+        specularStrength = specStrength;
+    
+        // Valores por defecto para lo que no aplica
+        posicion = glm::vec3(0.0f); // No usada en direccional
+        atenCte = atenLineal = atenCuadrat = 1.0f;
+        apertura = penumbra = 0.0f;
+    }
+    
+    void AlmondEntidadLuz::ConfigurarLuzPuntual(glm::vec3 pos, glm::vec3 col, float ambStrength, float diffStrength, float specStrength,
+                                                float cte, float lineal, float cuadrat) {
+        tipoLuz = 1;
+        posicion = pos;
+        intensidad = col;
+        ambientStrength = ambStrength;
+        diffuseStrength = diffStrength;
+        specularStrength = specStrength;
+    
+        atenCte = cte;
+        atenLineal = lineal;
+        atenCuadrat = cuadrat;
+    
+        // No usadas en punto
+        direccion = glm::vec3(0.0f);
+        apertura = penumbra = 0.0f;
+    }
+    
+    void AlmondEntidadLuz::ConfigurarLuzSpot(glm::vec3 pos, glm::vec3 dir, glm::vec3 col, float ambStrength, float diffStrength, float specStrength,
+                                             float cte, float lineal, float cuadrat, float aperturaVal, float penumbraVal) {
+        tipoLuz = 2;
+        posicion = pos;
+        direccion = dir;
+        intensidad = col;
+        ambientStrength = ambStrength;
+        diffuseStrength = diffStrength;
+        specularStrength = specStrength;
+    
+        atenCte = cte;
+        atenLineal = lineal;
+        atenCuadrat = cuadrat;
+    
+        apertura = aperturaVal;
+        penumbra = penumbraVal;
+    }
+
+    void AlmondEntidadLuz::setPosicion(glm::vec3 luzpos){
+        posicion = luzpos;
+    }
+   
+    glm::vec3 AlmondEntidadLuz::getPosicion(){
+        return posicion;
+    }
+
+    void AlmondEntidadLuz::setDireccion(glm::vec3 dir){
+        direccion = dir;
+    }
+   
+    glm::vec3 AlmondEntidadLuz::getDireccion(){
+        return direccion;
+    }
+
+    void AlmondEntidadLuz::setAmbientStrength(float ambStrength){
+        ambientStrength = ambStrength;
+    }
+   
+    float AlmondEntidadLuz::getAmbientStrength(){
+        return ambientStrength;
+    }
+
+    void AlmondEntidadLuz::setDiffuseStrength(float diffStrength){
+        diffuseStrength = diffStrength;
+    }
+   
+    float AlmondEntidadLuz::getDiffuseStrength(){
+        return diffuseStrength;
+    }
+
+    void AlmondEntidadLuz::setSpecularStrength(float specStrength){
+        specularStrength = specStrength;
+    }
+   
+    float AlmondEntidadLuz::getSpecularStrength(){
+        return specularStrength;
+    }
+
+    // Atenuación Constante
+    void AlmondEntidadLuz::setAtenCte(float value) {
+        atenCte = value;
+    }
+    float AlmondEntidadLuz::getAtenCte() {
+        return atenCte;
+    }
+
+    // Atenuación Lineal
+    void AlmondEntidadLuz::setAtenLineal(float value) {
+        atenLineal = value;
+    }
+    float AlmondEntidadLuz::getAtenLineal() {
+        return atenLineal;
+    }
+
+    // Atenuación Cuadrática
+    void AlmondEntidadLuz::setAtenCuadrat(float value) {
+        atenCuadrat = value;
+    }
+    float AlmondEntidadLuz::getAtenCuadrat() {
+        return atenCuadrat;
+    }
+
+    // Apertura (ángulo del spot)
+    void AlmondEntidadLuz::setApertura(float angle) {
+        apertura = angle;
+    }
+    float AlmondEntidadLuz::getApertura() {
+        return apertura;
+    }
+
+    // Penumbra (ángulo externo para suavizado)
+    void AlmondEntidadLuz::setPenumbra(float angle) {
+        penumbra = angle;
+    }
+    float AlmondEntidadLuz::getPenumbra() {
+        return penumbra;
+    }
+
+    // Tipo de luz
+    void AlmondEntidadLuz::setTipoLuz(int tipo) {
+        tipoLuz = tipo;
+    }
+    int AlmondEntidadLuz::getTipoLuz() {
+        return tipoLuz;
     }

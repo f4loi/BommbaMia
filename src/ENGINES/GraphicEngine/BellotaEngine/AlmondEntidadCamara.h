@@ -7,6 +7,9 @@
 #include <glm/gtc/matrix_transform.hpp>  
 #include <glm/gtc/type_ptr.hpp>
 
+//#include "AlmondNode.h"
+class AlmondNode;
+
 class AlmondEntidadCamara : public AlmondEntidad
 {
 public:
@@ -14,7 +17,7 @@ public:
     ~AlmondEntidadCamara();
 
     // Métodos virtuales de Escena sobrescritos
-    void dibujar(const glm::mat4&, const glm::mat4& , const glm::mat4& , const glm::vec3& ) override;
+    void dibujar(const glm::mat4&, const glm::mat4& , const glm::mat4& , const glm::vec3&, std::vector<AlmondNode*> ) override;
     
     //bool esPerspectiva;
     //float izquierda, derecha, inferior, superior, cercano, lejano; //cercano, lejano ....

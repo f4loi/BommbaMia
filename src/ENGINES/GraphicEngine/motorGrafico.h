@@ -297,6 +297,7 @@ public:
     void mostrarInstrucciones(bool& ani);
     void resetAnimacion();
     void ResetDibujadoDeMapa();
+    void ConfigurarLuces();
 private:
 
     BellotaEngine MotorDeJuegoPropio;
@@ -359,6 +360,7 @@ private:
 
     //variable para cargar el mapa al arbol una unica vez
     bool mapaPintado = false;
+    bool iniciadoYa = false;
 };
 
 #endif // MOTORRAYLIB_H

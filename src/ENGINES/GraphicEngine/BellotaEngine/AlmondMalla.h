@@ -20,6 +20,10 @@
 
 #include <unordered_map>
 class AlmondGestorRecursos;
+//class AlmondNode;
+#include "AlmondNode.h"
+// #include "AlmondEntidad.h"
+// #include "AlmondEntidadLuz.h"
 
 
 //estructura de los vertices 
@@ -100,7 +104,7 @@ struct SubMalla {
 
     }
 
-    void draw(const glm::mat4& transformacion, const glm::mat4& view, const glm::mat4& projection, const std::vector<AlmondMaterial*>& materiales, const std::vector<int>& materialesIndex, const glm::vec3& campos) const{
+    void draw(const glm::mat4& transformacion, const glm::mat4& view, const glm::mat4& projection, const std::vector<AlmondMaterial*>& materiales, const std::vector<int>& materialesIndex, const glm::vec3& campos, std::vector<AlmondNode*> luces) const{
         //std::cout << "Material Index: " << materialIndex << std::endl; // Esto funciona
             glUseProgram(shaderProgram);//aqui ira la funcion de usar del shader
              
@@ -119,8 +123,8 @@ struct SubMalla {
             glUniform3fv(viewPosLoc, 1, glm::value_ptr(campos));
 
              // --- NUEVO: Pasar los uniformes de la luz ---    ESTO HAY QUE PASARSELO LUEGO DESDE LA LUZ COMO SEA(PENSARLO)
-            glm::vec3 lightPos(12.0f, 20.0f, 25.0f);  // Posición de la luz
-            glm::vec3 lightColor(1.0f, 1.0f, 1.0f); // Luz blanca
+            // glm::vec3 lightPos(12.0f, 20.0f, 25.0f);  // Posición de la luz
+            // glm::vec3 lightColor(1.0f, 1.0f, 1.0f); // Luz blanca
             glm::vec3 objectColor(1.0f, 0.0f, 0.0f); // Objeto rojo
             glm::vec3 amb(0.0f, 0.0f, 0.0f); // ambiente
             glm::vec3 dif(0.0f, 0.0f, 0.0f); // Objeto rojo
@@ -156,34 +160,55 @@ struct SubMalla {
                 std::cerr << "MaterialIndex no encontrado en materialesIndex: " << materialIndex << std::endl;
             }
 
-            GLint lightPosLoc  = glGetUniformLocation(shaderProgram, "lightPos");
-            GLint lightColorLoc = glGetUniformLocation(shaderProgram, "lightColor");
+            // GLint lightPosLoc  = glGetUniformLocation(shaderProgram, "lightPos");
+            // GLint lightColorLoc = glGetUniformLocation(shaderProgram, "lightColor");
             GLint objectColorLoc = glGetUniformLocation(shaderProgram, "objectColor");
             GLint ambLoc = glGetUniformLocation(shaderProgram, "amb");
             GLint difLoc = glGetUniformLocation(shaderProgram, "dif");
             GLint speLoc = glGetUniformLocation(shaderProgram, "spe");
             GLint shiLoc = glGetUniformLocation(shaderProgram, "shi");
 
-            glUniform3fv(lightPosLoc, 1, glm::value_ptr(lightPos));
-            glUniform3fv(lightColorLoc, 1, glm::value_ptr(lightColor));
+            // glUniform3fv(lightPosLoc, 1, glm::value_ptr(lightPos));
+            // glUniform3fv(lightColorLoc, 1, glm::value_ptr(lightColor));
             glUniform3fv(objectColorLoc, 1, glm::value_ptr(objectColor));
             glUniform3fv(ambLoc, 1, glm::value_ptr(amb));
             glUniform3fv(difLoc, 1, glm::value_ptr(dif));
             glUniform3fv(speLoc, 1, glm::value_ptr(spe));
             glUniform1f(shiLoc, shi);  // Correcto para un float
-            //--------------------------------------------------------------------------------------------
+            //---------------------------------------LUCES-----------------------------------------------------
+            const int MAX_LIGHTS = 16;
+            int numLights = std::min(static_cast<int>(luces.size()), MAX_LIGHTS);
+            glUniform1i(glGetUniformLocation(shaderProgram, "numLights"), numLights);
 
-            // Aplicar la textura correcta según el materialIndex de la submalla
-            //unsigned int textureIndex = materialIndex < texturas.size() ? materialIndex : texturas.size() - 1;
-            // if (materialIndex -1 < texturas.size() && texturas[materialIndex -1] != nullptr) {
-            //     glActiveTexture(GL_TEXTURE0);  // Activa la textura en la unidad 0
-            //     glBindTexture(GL_TEXTURE_2D, texturas[materialIndex -1]->getId());  // Vincula la textura correcta
-            // } else {
-            //     glBindTexture(GL_TEXTURE_2D, 0);  // Usa una textura vacía si no hay una válida
-            // }
-            // glActiveTexture(GL_TEXTURE0);  // Activa la textura en la unidad 0
-            // glBindTexture(GL_TEXTURE_2D, texturas[textureIndex]->getId());  // Vincula la textura correcta
+            for (int i = 0; i < numLights; ++i) {
+                AlmondNode* nodoLuz = luces[i];
+                auto entidad = nodoLuz->getEntidad();
 
+                auto* luz = dynamic_cast<AlmondEntidadLuz*>(entidad); // aseguramos que es luz
+                if (luz == nullptr) {
+                    std::cerr << "Advertencia: Nodo no contiene una luz válida\n";
+                    continue;
+                }
+
+                std::string base = "lights[" + std::to_string(i) + "].";
+
+                glUniform3fv(glGetUniformLocation(shaderProgram, (base + "intensidad").c_str()), 1, glm::value_ptr(luz->getIntensidad()));
+                glUniform3fv(glGetUniformLocation(shaderProgram, (base + "posicion").c_str()), 1, glm::value_ptr(luz->getPosicion()));
+                glUniform3fv(glGetUniformLocation(shaderProgram, (base + "direccion").c_str()), 1, glm::value_ptr(luz->getDireccion()));
+
+                glUniform1f(glGetUniformLocation(shaderProgram, (base + "ambientStrength").c_str()), luz->getAmbientStrength());
+                glUniform1f(glGetUniformLocation(shaderProgram, (base + "diffuseStrength").c_str()), luz->getDiffuseStrength());
+                glUniform1f(glGetUniformLocation(shaderProgram, (base + "specularStrength").c_str()), luz->getSpecularStrength());
+
+                glUniform1f(glGetUniformLocation(shaderProgram, (base + "atenCte").c_str()), luz->getAtenCte());
+                glUniform1f(glGetUniformLocation(shaderProgram, (base + "atenLineal").c_str()), luz->getAtenLineal());
+                glUniform1f(glGetUniformLocation(shaderProgram, (base + "atenCuadrat").c_str()), luz->getAtenCuadrat());
+
+                glUniform1f(glGetUniformLocation(shaderProgram, (base + "apertura").c_str()), luz->getApertura());
+                glUniform1f(glGetUniformLocation(shaderProgram, (base + "penumbra").c_str()), luz->getPenumbra());
+
+                glUniform1i(glGetUniformLocation(shaderProgram, (base + "tipoLuz").c_str()), luz->getTipoLuz());
+            }
             // --- AHORA ENLAZAMOS LA TEXTURA ---
             if (textureIndex != 0) {  // Verifica que la textura es válida
                 glUniform1i(glGetUniformLocation(shaderProgram, "hasTexture"), 1);
@@ -214,7 +239,7 @@ public:
     //constructor predefinido
     AlmondMalla(const std::string& nombre);
     AlmondMalla(const std::string& nombre,AlmondGestorRecursos* gestor);
-    void dibujar(const glm::mat4&, const glm::mat4&, const glm::mat4&, const glm::vec3& );
+    void dibujar(const glm::mat4&, const glm::mat4&, const glm::mat4&, const glm::vec3&, std::vector<AlmondNode*> );
     void cargarFichero (const std::string& nombre) override; 
     void cargarTexturaALaMalla(AlmondTextura* tex);
 
