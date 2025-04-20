@@ -71,6 +71,8 @@ public:
 private:
     //variable para pintar o no uno si no queremos
     bool Sepinta;
+    bool EsunTile;
+    int posTileX, posTileY;
 };
 
 #endif
