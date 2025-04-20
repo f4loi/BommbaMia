@@ -1,44 +1,39 @@
 [FRAGMENT]
 #version 330 core
-
 #define MAX_LIGHTS 16
 
 struct Light {
     vec3 intensidad;
     vec3 posicion;
     vec3 direccion;
-
     float ambientStrength;
     float diffuseStrength;
     float specularStrength;
-
     float atenCte;
     float atenLineal;
     float atenCuadrat;
-
     float apertura;
     float penumbra;
-
-    int tipoLuz; // 0 = direccional, 1 = punto, 2 = spotlight
+    int tipoLuz;
 };
 
 uniform int numLights;
 uniform Light lights[MAX_LIGHTS];
 
-out vec4 FragColor;
-
 in vec3 Normal;
 in vec3 FragPos;
+in vec2 TexCoords;
+in vec3 viewDir;
+
 uniform vec3 objectColor;
 uniform vec3 amb;
 uniform vec3 dif;
 uniform vec3 spe;
 uniform float shi;
-
-in vec2 TexCoords;
-in vec3 viewDir;
 uniform sampler2D texture1;
-uniform bool hasTexture;  // Nuevo: Indica si hay una textura
+uniform bool hasTexture;
+
+out vec4 FragColor;
 
 void main() {
     vec3 norm = normalize(Normal);
@@ -47,21 +42,17 @@ void main() {
     for (int i = 0; i < numLights; ++i) {
         Light light = lights[i];
         vec3 lightDir;
-
         float attenuation = 1.0;
         float intensityFactor = 1.0;
 
         if (light.tipoLuz == 0) {
-            // Direccional
             lightDir = normalize(-light.direccion);
         } else {
             lightDir = normalize(light.posicion - FragPos);
-
             float distance = length(light.posicion - FragPos);
             attenuation = 1.0 / (light.atenCte + light.atenLineal * distance + light.atenCuadrat * distance * distance);
 
             if (light.tipoLuz == 2) {
-                // Spotlight
                 float theta = dot(lightDir, normalize(-light.direccion));
                 float epsilon = light.apertura - light.penumbra;
                 intensityFactor = clamp((theta - light.penumbra) / epsilon, 0.0, 1.0);
@@ -77,6 +68,7 @@ void main() {
         vec3 specular = light.specularStrength * spec * light.intensidad * spe;
 
         vec3 lightEffect = (ambient + diffuse + specular) * attenuation * intensityFactor;
+
         result += lightEffect;
     }
 
@@ -88,6 +80,9 @@ void main() {
     } else {
         FragColor = vec4(result, 1.0);
     }
-}
 
+    // DEBUG: mostrar visibilidad de spotlight (sobrescribe color con blanco si está en haz)
+    // Descomenta para testear:
+    // FragColor = vec4(intensityFactor); // gris = parcialmente iluminado por spotlight
+}
 

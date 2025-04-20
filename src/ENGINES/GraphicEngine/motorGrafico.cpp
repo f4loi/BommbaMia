@@ -2235,32 +2235,90 @@ void ElMotorRaylib::ResetDibujadoDeMapa(){
 }
 
 void ElMotorRaylib::ConfigurarLuces(){
+    // Luz direccional (tipo 0)
+    // glm::vec3 posicion = glm::vec3(12.0f, 20.0f, 25.0f);
+    // glm::vec3 direccion = glm::vec3(0.0f, -1.0f, 0.0f); // No se usa en luz puntual
+    // glm::vec3 color = glm::vec3(1.0f, 1.0f, 1.0f); // Luz blanca
+
+    // float ambientStrength = 0.8f;
+    // float diffuseStrength = 1.8f;
+    // float specularStrength = 0.5f;
+
+    // float atenuacionConstante = 1.0f;
+    // float atenuacionLineal = 0.09f;
+    // float atenuacionCuadratica = 0.032f;
+
+    // float apertura = 12.5f;  // Solo se usa en spotlight
+    // float penumbra = 17.5f;  // Solo se usa en spotlight
+    // MotorDeJuegoPropio.CrearLuz(0,                  // tipoLuz: 1 = puntual
+    //     posicion,
+    //     direccion,
+    //     color,
+    //     ambientStrength,
+    //     diffuseStrength,
+    //     specularStrength,
+    //     atenuacionConstante,
+    //     atenuacionLineal,
+    //     atenuacionCuadratica,
+    //     apertura,
+    //     penumbra);
+    // Luz foco (tipo 2)
+    glm::vec3 posicion2 = glm::vec3(5.0f, 10.0f, 5.0f);   // Posición del foco
+    glm::vec3 direccion2 = glm::vec3(0.0f, -1.0f, 0.0f);  // Dirección hacia donde apunta
+    glm::vec3 color2 = glm::vec3(1.0f, 1.0f, 0.3f);        // Amarillo cálido potente
+
+    float ambientStrength2 = 1.2f;     // Más fuerte que lo normal
+    float diffuseStrength2 = 2.5f;     // Mucho más brillo directo
+    float specularStrength2 = 1.2f;    // Reflejos más intensos
+
+    float atenuacionConstante2 = 1.0f;
+    float atenuacionLineal2 = 0.045f;     // Menor caída con la distancia
+    float atenuacionCuadratica2 = 0.0075f; // Luz alcanza más lejos
+
+    float apertura2 = cos(glm::radians(12.5f));   // Borde interior (coseno del ángulo)
+    float penumbra2 = cos(glm::radians(17.5f));   // Suavizado de borde exterior (penumbra)
+
+    MotorDeJuegoPropio.CrearLuz(
+        2,                  // tipoLuz: 2 = spotlight
+        posicion2,
+        direccion2,
+        color2,
+        ambientStrength2,
+        diffuseStrength2,
+        specularStrength2,
+        atenuacionConstante2,
+        atenuacionLineal2,
+        atenuacionCuadratica2,
+        apertura2,
+        penumbra2
+    );
+
     // Luz puntual (tipo 1)
-    glm::vec3 posicion = glm::vec3(12.0f, 20.0f, 25.0f);
-    glm::vec3 direccion = glm::vec3(0.0f, -1.0f, 0.0f); // No se usa en luz puntual
-    glm::vec3 color = glm::vec3(1.0f, 1.0f, 1.0f); // Luz blanca
+    glm::vec3 posicion1 = glm::vec3(12.0f, 10.0f, 12.0f);   // Bajamos un poco, como colgando sobre una mesa
+    glm::vec3 direccion1 = glm::vec3(0.0f, -1.0f, 0.0f);   // No usada en puntual
+    glm::vec3 color1 = glm::vec3(1.0f, 1.0f, 1.0f);       // Amarillo anaranjado cálido
 
-    float ambientStrength = 0.8f;
-    float diffuseStrength = 1.8f;
-    float specularStrength = 0.5f;
+    float ambientStrength1 = 2.6f;
+    float diffuseStrength1 = 2.5f;
+    float specularStrength1 = 2.3f;
 
-    float atenuacionConstante = 1.0f;
-    float atenuacionLineal = 0.09f;
-    float atenuacionCuadratica = 0.032f;
+    float atenuacionConstante1 = 1.0f;
+    float atenuacionLineal1 = 0.09f;       // Atenuación media
+    float atenuacionCuadratica1 = 0.032f;   // No tan agresiva, da más visibilidad cercana
 
-    float apertura = 12.5f;  // Solo se usa en spotlight
-    float penumbra = 17.5f;  // Solo se usa en spotlight
-    MotorDeJuegoPropio.CrearLuz(0,                  // tipoLuz: 1 = puntual
-        posicion,
-        direccion,
-        color,
-        ambientStrength,
-        diffuseStrength,
-        specularStrength,
-        atenuacionConstante,
-        atenuacionLineal,
-        atenuacionCuadratica,
-        apertura,
-        penumbra);
+    float apertura1 = 12.5f;    // Ignorado
+    float penumbra1 = 17.5f;    // Ignorado
+    MotorDeJuegoPropio.CrearLuz(1,                  // tipoLuz: 1 = puntual
+        posicion1,
+        direccion1,
+        color1,
+        ambientStrength1,
+        diffuseStrength1,
+        specularStrength1,
+        atenuacionConstante1,
+        atenuacionLineal1,
+        atenuacionCuadratica1,
+        apertura1,
+        penumbra1);
 }
 
