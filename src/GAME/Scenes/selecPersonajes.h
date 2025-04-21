@@ -42,5 +42,6 @@ private:
     EntityManager em;                      // Administrador de entidades
     std::unique_ptr<SoundSystem> soundSystem; // Motor de sonido
     int numPlayers = 0;                   // Número de jugadores
+    bool setReset = false;                // Bandera para reiniciar el juego
 };
 

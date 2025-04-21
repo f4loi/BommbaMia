@@ -2262,6 +2262,7 @@ void ElMotorRaylib::SeleccionRender(EntityManager &em, const FisicaSystem &physi
 
     if(seleccionBool == false)
     {
+        ConfigurarLuces();
         em.forEach(EntityType::PLAYER, [this, &em, &physics](const Entity &e)
                { this->noDibujaEntidad(em, e, physics);});
         em.forEach(EntityType::NPC, [this, &em, &physics](const Entity &e)

@@ -17,8 +17,8 @@ SelecPersonajes::~SelecPersonajes() {}
 void SelecPersonajes::iniciarSelecPersonajes()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-    motorRaylib.getMotorDeJuego().Reset();
-    motorRaylib.initCamara();
+    
+    
     // cargarBancosSonido();
     initPersonajes();
     iniciarBotones();
@@ -79,7 +79,6 @@ void SelecPersonajes::initPersonajes()
 void SelecPersonajes::iniciarBotones()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-
     Entity &jugador1 = em.createEntity(EntityType::BUTTON);
     fisicaComponent fisicaBoton{};
     MiColor colorPersonalizado2(0, 0, 0, 0);
@@ -134,6 +133,13 @@ void SelecPersonajes::bucleSelecPersonajesRender()
 void SelecPersonajes::bucleSelecPersonajesUpdate()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
+    if(setReset == false)
+    {
+        motorRaylib.getMotorDeJuego().Reset();
+        motorRaylib.initCamara();
+        setReset = true;
+    }
+    
     manejarClicBoton();
 }
 

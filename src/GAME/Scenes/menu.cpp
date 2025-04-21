@@ -208,7 +208,7 @@ void Menu::manejarClicBoton()
                 if (botonCMP.id == 2)
                 {
                     this->getESM()->SetAnterior(1);
-                    this->getESM()->cambiarEstado("Pintura");
+                    this->getESM()->cambiarEstado("SelecPersonajes");
                 }
                 // if(botonCMP.id == 4)
                 // {
