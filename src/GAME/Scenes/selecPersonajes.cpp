@@ -2,6 +2,7 @@
 #include "selecPersonajes.h"
 #include "../AlmondGE/EntityManager.h"
 #include "../../ENGINES/AlmondSE/FmodSoundEngine.h"
+#include "../../utils/Const.h"
 
 SelecPersonajes::SelecPersonajes()
 {
@@ -11,14 +12,68 @@ SelecPersonajes::SelecPersonajes()
         &em);
 }
 
-
 SelecPersonajes::~SelecPersonajes() {}
-
 
 void SelecPersonajes::iniciarSelecPersonajes()
 {
-    cargarBancosSonido();
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
+    motorRaylib.getMotorDeJuego().Reset();
+    motorRaylib.initCamara();
+    // cargarBancosSonido();
+    initPersonajes();
     iniciarBotones();
+}
+
+void SelecPersonajes::initPersonajes()
+{
+    Entity &player = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaJugador{
+        2.0f,
+        0,
+        2.0f,
+    };
+    MiColor colorPersonalizado(0, 121, 241, 255);
+    renderComponent renderJugador{size, colorPersonalizado};
+    powerUpComponent powerBloque{};
+    soundComponent soundJugador{};
+    bombaComponent bombaJugador{};
+    iaComponent playertieneBT{false};
+    buttonComponent buttonJugador{};
+
+    em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador, playertieneBT, buttonJugador);
+
+    Entity &player2 = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaNpc{26.0f, 0, 22.0f};
+    MiColor colorPersonalizado2(230, 41, 55, 255);
+    renderComponent renderNpc{size, colorPersonalizado2};
+    soundComponent soundNpc{};
+    powerUpComponent powerBloqueNpc{};
+    bombaComponent bombaNpc{};
+    iaComponent npctieneBT{true};
+
+    em.createEntityComponents(player2, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT, buttonJugador);
+
+    Entity &npc2 = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaNpc2{2.0f, 0, 22.0f};
+    MiColor colorPersonalizadoNPC(230, 41, 55, 255);
+    renderComponent renderNpc2{size, colorPersonalizado2};
+    soundComponent soundNpc2{};
+    powerUpComponent powerBloqueNpc2{};
+    bombaComponent bombaNpc2{};
+    iaComponent npctieneBT2{true};
+
+    em.createEntityComponents(npc2, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2, buttonJugador);
+
+    Entity &npc3 = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
+    MiColor colorPersonalizadoNPC2(230, 41, 55, 255);
+    renderComponent renderNpc3{size, colorPersonalizado2};
+    soundComponent soundNpc3{};
+    powerUpComponent powerBloqueNpc3{};
+    bombaComponent bombaNpc3{};
+    iaComponent npctieneBT3{true};
+
+    em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
 }
 
 void SelecPersonajes::iniciarBotones()
@@ -70,7 +125,10 @@ void SelecPersonajes::iniciarBotones()
 
 void SelecPersonajes::bucleSelecPersonajesRender()
 {
-
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
+    motorRaylib.empezarEscena();
+    motorRaylib.SeleccionRender(em, physics);
+    motorRaylib.acabarEscena();
 }
 
 void SelecPersonajes::bucleSelecPersonajesUpdate()
@@ -78,7 +136,6 @@ void SelecPersonajes::bucleSelecPersonajesUpdate()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     manejarClicBoton();
 }
-
 
 void SelecPersonajes::manejarClicBoton()
 {
@@ -97,6 +154,7 @@ void SelecPersonajes::manejarClicBoton()
 
         if (botonCMP.isHovered)
         {
+
             botonCMP.pathSprite = botonCMP.pathHovered;
             // Si el botón es presionado y aún no se ha registrado como presionado
             if (motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT) && !isButtonPressed)
@@ -104,13 +162,25 @@ void SelecPersonajes::manejarClicBoton()
                 isButtonPressed = true; // Marcar que el botón ha sido presionado
                 if (botonCMP.id == 1)
                 {
+                    auto players = em.getEntitiesByType(EntityType::PLAYER);
+                    auto &jugador2 = players[1];
+                    auto &jugador2Render = em.renders.get(jugador2.render_key);
+
+                    jugador2Render.SusDatosEnElArbol->setSepinta(true);
+
                     numPlayers = 2;
                 }
+            }
+
+            // Si el botón no está siendo presionado, restablecer el estado
+            if (!motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT))
+            {
+                isButtonPressed = false;
             }
         }
         else
         {
-            isButtonPressed = false; // Reiniciar la variable si no está presionado
+            botonCMP.pathSprite = botonCMP.auxiliarArenderear;
         }
     }
 }

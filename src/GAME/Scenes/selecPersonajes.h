@@ -4,6 +4,7 @@
 #include "../../ENGINES/GraphicEngine/motorGrafico.h" // Motor gráfico
 #include "../../ENGINES/AlmondSE/AlmondSE.h"          // Interfaz AlmondSE
 #include "../../Sys/SoundSystem.h"
+#include "../../Sys/FisicaSystem.h"
 
 class SelecPersonajes : public Escena
 {
@@ -33,9 +34,11 @@ class SelecPersonajes : public Escena
     void iniciarBotones();
     void manejarClicBoton();
     int getNumPlayers();
+    void initPersonajes();
 
 
 private:
+    FisicaSystem physics;
     EntityManager em;                      // Administrador de entidades
     std::unique_ptr<SoundSystem> soundSystem; // Motor de sonido
     int numPlayers = 0;                   // Número de jugadores

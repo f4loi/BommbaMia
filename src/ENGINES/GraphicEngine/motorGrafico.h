@@ -129,12 +129,7 @@ public:
     */
     void gameRender(EntityManager &em, int seleccionActual, float, MapSystem &mapMatrix, int, const FisicaSystem &physics, bool perdido, bool &animacion, bool pintura);
 
-    /*
-        Método: menuRender
-        -------------------
-        Renderiza el menú del juego.
-    */
-    void menuRender(EntityManager &em, const FisicaSystem &physics);
+    void menuRender(EntityManager &em,  const FisicaSystem &physics);
 
     /*
         Método: iniciarMotor
@@ -297,6 +292,30 @@ public:
     void mostrarInstrucciones(bool& ani);
     void resetAnimacion();
     void ResetDibujadoDeMapa();
+
+//------------------------METODOS SELECCION--------------------------
+
+ /*
+        Metodo : SeleccionRender
+        -------------------
+        Renderiza la seleccion de personajes
+    */
+   void SeleccionRender(EntityManager &em, const FisicaSystem &physics);
+
+    /*
+    Metodo : initCamara
+    -------------------
+    Inicializa la camara
+    */
+    void initCamara();
+
+    void noDibujaEntidad(EntityManager &em, Entity const &e, const FisicaSystem &physics);
+
+
+
+//-------------------------------------------------------------------
+
+
 private:
 
     BellotaEngine MotorDeJuegoPropio;
@@ -339,6 +358,7 @@ private:
     std::unordered_map<std::string, Texture2D> texturasCargadas; // Almacena las texturas cargadas por nombre
 
     bool cargado = false;
+    bool seleccionBool = false;
     // para pintar o no el debugger
     bool pintaDebugger;
     bool show_debugger_window = true;

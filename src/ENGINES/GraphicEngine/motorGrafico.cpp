@@ -783,9 +783,11 @@ void ElMotorRaylib::menuRender(EntityManager &em, const FisicaSystem &physics)
     DibujarTextura(nombre, 0, 0, 1.0f, 0.0f, fondo); // Dibuja la textura de fondo
     em.forEach(EntityType::BUTTON, [this, &em, &physics](const Entity &e)
                { this->dibujaEntidad(em, e, physics);});
-    
-    
+
 }
+
+
+
 
 void ElMotorRaylib::winRender(EntityManager &em, const FisicaSystem &physics)
 {
@@ -2234,3 +2236,70 @@ bool ElMotorRaylib::IsMouseOver(float x, float y, float w, float h, const std::s
 void ElMotorRaylib::ResetDibujadoDeMapa(){
     mapaPintado = false;
 }
+
+
+
+//---------------------------FUNCIONES SELECCION---------------------------//
+
+
+void ElMotorRaylib::initCamara()
+{
+    glm::vec3 camPosition = glm::vec3(2.0f, 10.0f, 10.0f);
+    glm::vec3 camtarget = glm::vec3(2.0f, 0.0f, 2.0f);
+    glm::vec3 camup = glm::vec3(0.0f, 1.0f, 0.0f);
+    MotorDeJuegoPropio.CrearCamara(camtarget, camup, 65.0f, true, camPosition);
+}
+
+void ElMotorRaylib::SeleccionRender(EntityManager &em, const FisicaSystem &physics)
+{
+    const std::string& nombre = "assets/sprites/fondo.png"; // Nombre de la textura de fondo
+    MiColor fondo(255, 255, 255, 255);
+   
+    em.forEach(EntityType::PLAYER, [this, &em, &physics](const Entity &e)
+               { this->dibujaEntidad(em, e, physics);});
+    em.forEach(EntityType::NPC, [this, &em, &physics](const Entity &e)
+               { this->dibujaEntidad(em, e, physics);});
+    //DibujarTextura(nombre, 0, 0, 1.0f, 0.0f, fondo); // Dibuja la textura de fondo
+    em.forEach(EntityType::BUTTON, [this, &em, &physics](const Entity &e)
+               { this->dibujaEntidad(em, e, physics);});
+
+    if(seleccionBool == false)
+    {
+        em.forEach(EntityType::PLAYER, [this, &em, &physics](const Entity &e)
+               { this->noDibujaEntidad(em, e, physics);});
+        em.forEach(EntityType::NPC, [this, &em, &physics](const Entity &e)
+               { this->noDibujaEntidad(em, e, physics);});
+
+        seleccionBool = true;
+    }
+
+    MotorDeJuegoPropio.RecorrerArbolDeJuego();
+
+    
+    
+    
+    
+}
+
+
+
+void ElMotorRaylib::noDibujaEntidad(EntityManager &em, Entity const &e, const FisicaSystem &physics)
+{
+    auto &render = em.renders.get(e.render_key);
+    
+
+    if (e.type == EntityType::PLAYER)
+    {
+        
+        render.SusDatosEnElArbol->setSepinta(false);
+        
+        
+    }
+    else if (e.type == EntityType::NPC)
+    {
+        render.SusDatosEnElArbol->setSepinta(false);
+    }
+}
+
+
+//-------------------------------------------------------------------------//
