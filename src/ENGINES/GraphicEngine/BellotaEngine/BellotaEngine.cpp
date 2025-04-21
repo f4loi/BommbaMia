@@ -305,6 +305,9 @@ void BellotaEngine::CrearArbolDeJuego(){
         int columna = i % 2;
         tile->setTile(fila, columna);
         tile->setSepinta(true); // o false si los desactivas de inicio
+        if(i == 1){
+            tile->setSepinta(false); 
+        }
 
         auto mapa = std::make_unique<AlmondNode>();
         auto decoracion = std::make_unique<AlmondNode>();
@@ -327,7 +330,20 @@ void BellotaEngine::CargarMapa(float x, float y, float z, unsigned char r, unsig
     //lo añado al padre que es mapa
     //lo obtengo porque es el ultimo que he metido
     AlmondNode* nodoMapa = nodosJuego.back().get();
-    nodosJuego[4]->addHijo(nodoMapa);  // nEscena -> mapa
+    if(x <= 12.0f && z > 10.5f){
+        //va a la zona 1
+        nodosJuego[8]->addHijo(nodoMapa);  // Tile1 -> mapa
+    }else if(x > 12.0f && z > 10.5f){
+        //va a la zona 2
+        nodosJuego[11]->addHijo(nodoMapa);  // Tile2 -> mapa
+    }else if(x <= 12.0f && z <= 10.5f){
+        //va a la zona 3
+        nodosJuego[14]->addHijo(nodoMapa);  // Tile3 -> mapa
+    }else if(x > 12.0f && z <= 10.5f){
+        //va a la zona 4
+        nodosJuego[17]->addHijo(nodoMapa);  // Tile4 -> mapa
+    }
+    //nodosJuego[4]->addHijo(nodoMapa);  // nEscena -> mapa
     nodoMapa->trasladar(glm::vec3(x, y, z));
 
     nodoMapa->setEntidad(std::make_unique<AlmondEntidadModelo>());
@@ -718,14 +734,30 @@ void BellotaEngine::DibujarCubos(float x, float y, float z, double width, double
     // Pintado del cubo----------------
 }
 
-void BellotaEngine::CargarDecoraciones(float x, float y, float z, const std::string &nombre, float rota){
+void BellotaEngine::CargarDecoraciones(float x, float y, float z, const std::string &nombre, float rota, int zona){
     //creo el nodo que contendra el modelo
     nodosJuego.push_back(std::make_unique<AlmondNode>());
     //lo añado al padre que es personajes
     //lo obtengo porque es el ultimo que he metido
     AlmondNode* nodoDecoracion = nodosJuego.back().get();
-    nodosJuego[5]->addHijo(nodoDecoracion);  // nEscena -> personajes
-    nodoDecoracion->trasladar(glm::vec3(x, y, z));
+    //obtengo el centro original del objeto
+    if(zona == 0){
+        //va a la zona 1
+        nodosJuego[8]->addHijo(nodoDecoracion);  // Tile1 -> mapa
+    }else if(zona == 1){
+        //va a la zona 2
+        nodosJuego[11]->addHijo(nodoDecoracion);  // Tile2 -> mapa
+    }else if(zona == 2){
+        //va a la zona 3
+        nodosJuego[14]->addHijo(nodoDecoracion);  // Tile3 -> mapa
+    }else if(zona == 3){
+        //va a la zona 4
+        nodosJuego[17]->addHijo(nodoDecoracion);  // Tile4 -> mapa
+    }else{
+        nodosJuego[8]->addHijo(nodoDecoracion);  // Tile1 -> mapa
+    }
+    //nodosJuego[5]->addHijo(nodoDecoracion);  // nEscena -> personajes
+    nodoDecoracion->trasladar(glm::vec3(x,y,z));
     //nodoDecoracion->escalar(glm::vec3(2.0f, 2.0f, 2.0f));
     if(rota != 0.0f){
     nodoDecoracion->setRotacion(glm::vec3(0.0f, rota, 0.0f));
