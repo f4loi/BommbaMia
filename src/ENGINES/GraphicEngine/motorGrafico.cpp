@@ -2256,7 +2256,7 @@ void ElMotorRaylib::SeleccionRender(EntityManager &em, const FisicaSystem &physi
                { this->dibujaEntidad(em, e, physics);});
     em.forEach(EntityType::NPC, [this, &em, &physics](const Entity &e)
                { this->dibujaEntidad(em, e, physics);});
-    //DibujarTextura(nombre, 0, 0, 1.0f, 0.0f, fondo); // Dibuja la textura de fondo
+    DibujarTextura(nombre, 0, 0, 1.0f, 0.0f, fondo); // Dibuja la textura de fondo
     em.forEach(EntityType::BUTTON, [this, &em, &physics](const Entity &e)
                { this->dibujaEntidad(em, e, physics);});
 
@@ -2296,6 +2296,29 @@ void ElMotorRaylib::noDibujaEntidad(EntityManager &em, Entity const &e, const Fi
     else if (e.type == EntityType::NPC)
     {
         render.SusDatosEnElArbol->setSepinta(false);
+    }
+}
+
+void ElMotorRaylib::pintaALosPersonajes(EntityManager &em, const FisicaSystem &physics,int nu){
+    em.forEach(EntityType::PLAYER, [this, &em, &physics](const Entity &e)
+               { this->activaDibujado(em, e, physics);});
+}
+
+void ElMotorRaylib::activaDibujado(EntityManager &em, Entity const &e, const FisicaSystem &physics)
+{
+    auto &render = em.renders.get(e.render_key);
+    
+
+    if (e.type == EntityType::PLAYER)
+    {
+        
+        render.SusDatosEnElArbol->setSepinta(true);
+        
+        
+    }
+    else if (e.type == EntityType::NPC)
+    {
+        render.SusDatosEnElArbol->setSepinta(true);
     }
 }
 

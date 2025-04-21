@@ -43,7 +43,7 @@ void SelecPersonajes::initPersonajes()
     em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador, playertieneBT, buttonJugador);
 
     Entity &player2 = em.createEntity(EntityType::PLAYER);
-    fisicaComponent fisicaNpc{26.0f, 0, 22.0f};
+    fisicaComponent fisicaNpc{8.0f, 0, 2.0f};
     MiColor colorPersonalizado2(230, 41, 55, 255);
     renderComponent renderNpc{size, colorPersonalizado2};
     soundComponent soundNpc{};
@@ -168,11 +168,12 @@ void SelecPersonajes::manejarClicBoton()
                 isButtonPressed = true; // Marcar que el botón ha sido presionado
                 if (botonCMP.id == 1)
                 {
-                    auto players = em.getEntitiesByType(EntityType::PLAYER);
-                    auto &jugador2 = players[1];
-                    auto &jugador2Render = em.renders.get(jugador2.render_key);
+                    // auto players = em.getEntitiesByType(EntityType::PLAYER);
+                    // auto &jugador2 = players[1];
+                    // auto &jugador2Render = em.renders.get(jugador2.render_key);
 
-                    jugador2Render.SusDatosEnElArbol->setSepinta(true);
+                    //jugador2Render.SusDatosEnElArbol->setSepinta(true);
+                    motorRaylib.pintaALosPersonajes(em, physics,1);
 
                     numPlayers = 2;
                 }
