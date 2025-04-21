@@ -701,7 +701,7 @@ void ElMotorRaylib::configurarCamara()
     glm::vec3 camtarget = glm::vec3(2.0f, 0.0f, 2.0f);
     glm::vec3 camup = glm::vec3(0.0f, 1.0f, 0.0f);
     MotorDeJuegoPropio.CrearCamara(camtarget, camup, 65.0f, true, camPosition);
-
+    
 }
 
 /*

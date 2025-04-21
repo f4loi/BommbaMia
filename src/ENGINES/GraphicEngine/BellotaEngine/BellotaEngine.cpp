@@ -305,9 +305,9 @@ void BellotaEngine::CrearArbolDeJuego(){
         int columna = i % 2;
         tile->setTile(fila, columna);
         tile->setSepinta(true); // o false si los desactivas de inicio
-        if(i == 1){
-            tile->setSepinta(false); 
-        }
+        // if(i == 1){
+        //     tile->setSepinta(false); 
+        // }
 
         auto mapa = std::make_unique<AlmondNode>();
         auto decoracion = std::make_unique<AlmondNode>();
@@ -370,6 +370,8 @@ void BellotaEngine::RecorrerArbolDeJuego() {
     glm::mat4 view;
     glm::mat4 projection;
     glm::vec3 camaraposition;
+    glm::vec3 camTarget; 
+    float fov;
 
     // Necesito pasar la matriz vista y proyección, por lo que las cojo del vector de cámaras
     auto entidad = camaras[0]->getEntidad();
@@ -385,8 +387,44 @@ void BellotaEngine::RecorrerArbolDeJuego() {
         view = entidadCamara->getMatrizDeVista();
         projection = entidadCamara->getMatrizDeProjection();
         camaraposition = entidadCamara->getPosicion();
+        camTarget = entidadCamara->getTarget();
+        fov = entidadCamara->getFov();
     } else {
         std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadCamara." << std::endl;
+    }
+
+   // Definimos tamaño aproximado de cada tile
+    float tileSizeX = 12.0f;
+    float tileSizeZ = 10.5f;
+
+    // Posición central (aproximada) de cada tile en el plano XZ
+    std::vector<int> tileIndices = {8, 11, 14, 17};  // [0]=Arriba izq, [1]=Arriba der, etc.
+    std::vector<glm::vec2> tileCenters = {
+        {6.0f, 7.75f}, // nodosJuego[8] - abajo izquierda
+        {7.0f, 5.75f}, // nodosJuego[11] - abajo derecha
+        {5.0f, 5.25f}, // nodosJuego[14] - arriba izquierda
+        {6.0f, 5.25f}  // nodosJuego[17] - arriba derecha
+    };
+    // Usa un dot menos exigente para permitir un poco más de margen visual
+    float cosFOV = std::cos(glm::radians((fov / 2.0f) + 10.0f));  // Margen de visión
+
+    glm::vec2 dirCam = glm::normalize(glm::vec2(
+        camTarget.x - camaraposition.x,
+        camTarget.z - camaraposition.z
+    ));
+
+    for (int i = 0; i < tileIndices.size(); ++i) {
+        int index = tileIndices[i];
+        glm::vec2 tileCenter = tileCenters[i];
+
+        glm::vec2 toTile = glm::normalize(tileCenter - glm::vec2(camaraposition.x, camaraposition.z));
+        float dot = glm::dot(dirCam, toTile);
+
+        bool sePinta = (dot > cosFOV);
+
+        for (auto* hijo : nodosJuego[index]->hijos) {
+            hijo->setSepinta(sePinta);
+        }
     }
 
     // Guardar el estado actual de OpenGL (todas las configuraciones)
