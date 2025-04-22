@@ -66,7 +66,8 @@ public:
 
     void setSepinta(bool ajuste);
     bool getSepinta();
-
+    void setTile(int x, int y);
+    bool getTile();
 
 private:
     //variable para pintar o no uno si no queremos

@@ -44,7 +44,7 @@ public:
     int GetFPS();
     void ModificarCamara(glm::vec3 targetn, glm::vec3 upn, float fov, bool pers, glm::vec3 campos);
     void DibujarCubos(float x, float y, float z, double width, double height, double length, float r, float g, float b, float a);
-    void CargarDecoraciones(float x, float y, float z, const std::string &nombre, float rota);
+    void CargarDecoraciones(float x, float y, float z, const std::string &nombre, float rota, int zona);
     MiVector2 getWH(const std::string &nombre);
     void DibujarTextosPropios(std::string texto, int x, int y);
     void CargarPW(float x, float y, float z,float rota, const std::string &nombre);
@@ -63,6 +63,7 @@ public:
     void CrearLuz(int tipoLuz,glm::vec3 posicion,glm::vec3 direccion,glm::vec3 color,float ambStrength,float diffStrength,float specStrength,
         float atenCte,float atenLineal,float atenCuadrat,float apertura,float penumbra);
 
+    void setTilesActivos(bool);
     //variables
     GLFWwindow* window; //puntero a la ventana que sera la que muestre el juego
     //creo el gestor de recursos
@@ -83,6 +84,7 @@ public:
 private:
 
 bool vsyncActivo = false;
+bool tilesActivos = false;
     
 };
 

@@ -60,6 +60,10 @@
         return posicion;
     }
 
+    float AlmondEntidadCamara::getFov(){
+        return fovy;
+    }
+
     glm::mat4 AlmondEntidadCamara::getMatrizDeVista(){
         glm::mat4 view = glm::lookAt(posicion, target, up);
         return view;

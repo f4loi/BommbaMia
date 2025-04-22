@@ -37,6 +37,7 @@ public:
     glm::vec3 getTarget();
     glm::vec3 getUp();
     glm::vec3 getPosicion();
+    float getFov();
     glm::mat4 getMatrizDeVista();
     glm::mat4 getMatrizDeProjection();
     // Obtener matriz de vista
