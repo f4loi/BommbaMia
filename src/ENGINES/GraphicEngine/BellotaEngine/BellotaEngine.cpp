@@ -429,6 +429,10 @@ void BellotaEngine::RecorrerArbolDeJuego() {
         }
     }
    
+    // Activar backface culling
+    glEnable(GL_CULL_FACE);
+    glCullFace(GL_BACK);       // Elimina caras traseras
+    glFrontFace(GL_CCW);       // Caras delanteras en sentido antihorario
 
     // Guardar el estado actual de OpenGL (todas las configuraciones)
     glPushAttrib(GL_ALL_ATTRIB_BITS);  // Guarda todos los estados de OpenGL
@@ -488,6 +492,8 @@ void BellotaEngine::RecorrerArbolDeJuego() {
     glPopMatrix();  // Restaurar proyección
     glMatrixMode(GL_MODELVIEW);
 
+    //Desactivar Backface Culling
+    glDisable(GL_CULL_FACE);
     // Restaurar el estado de OpenGL a lo que estaba antes del renderizado de los sprites
     glPopAttrib();  // Restaurar todos los estados de OpenGL (como blending, depth test, etc.)
 
