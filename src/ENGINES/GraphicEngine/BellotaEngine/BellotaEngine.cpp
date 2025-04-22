@@ -393,39 +393,42 @@ void BellotaEngine::RecorrerArbolDeJuego() {
         std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadCamara." << std::endl;
     }
 
-   // Definimos tamaño aproximado de cada tile
-    float tileSizeX = 12.0f;
-    float tileSizeZ = 10.5f;
+    if(tilesActivos == false){ //solo lo hace cuando la camara no es fija
+        // Definimos tamaño aproximado de cada tile
+        float tileSizeX = 12.0f;
+        float tileSizeZ = 10.5f;
 
-    // Posición central (aproximada) de cada tile en el plano XZ
-    std::vector<int> tileIndices = {8, 11, 14, 17};  // [0]=Arriba izq, [1]=Arriba der, etc.
-    std::vector<glm::vec2> tileCenters = {
-        {6.0f, 7.75f}, // nodosJuego[8] - abajo izquierda
-        {7.0f, 5.75f}, // nodosJuego[11] - abajo derecha
-        {5.0f, 5.25f}, // nodosJuego[14] - arriba izquierda
-        {6.0f, 5.25f}  // nodosJuego[17] - arriba derecha
-    };
-    // Usa un dot menos exigente para permitir un poco más de margen visual
-    float cosFOV = std::cos(glm::radians((fov / 2.0f) + 10.0f));  // Margen de visión
+        // Posición central (aproximada) de cada tile en el plano XZ
+        std::vector<int> tileIndices = {8, 11, 14, 17};  // [0]=Arriba izq, [1]=Arriba der, etc.
+        std::vector<glm::vec2> tileCenters = {
+            {6.0f, 7.75f}, // nodosJuego[8] - abajo izquierda
+            {7.0f, 5.75f}, // nodosJuego[11] - abajo derecha
+            {5.0f, 5.25f}, // nodosJuego[14] - arriba izquierda
+            {6.0f, 5.25f}  // nodosJuego[17] - arriba derecha
+        };
+        // Usa un dot menos exigente para permitir un poco más de margen visual
+        float cosFOV = std::cos(glm::radians((fov / 2.0f) + 10.0f));  // Margen de visión
 
-    glm::vec2 dirCam = glm::normalize(glm::vec2(
-        camTarget.x - camaraposition.x,
-        camTarget.z - camaraposition.z
-    ));
+        glm::vec2 dirCam = glm::normalize(glm::vec2(
+            camTarget.x - camaraposition.x,
+            camTarget.z - camaraposition.z
+        ));
 
-    for (int i = 0; i < tileIndices.size(); ++i) {
-        int index = tileIndices[i];
-        glm::vec2 tileCenter = tileCenters[i];
+        for (int i = 0; i < tileIndices.size(); ++i) {
+            int index = tileIndices[i];
+            glm::vec2 tileCenter = tileCenters[i];
 
-        glm::vec2 toTile = glm::normalize(tileCenter - glm::vec2(camaraposition.x, camaraposition.z));
-        float dot = glm::dot(dirCam, toTile);
+            glm::vec2 toTile = glm::normalize(tileCenter - glm::vec2(camaraposition.x, camaraposition.z));
+            float dot = glm::dot(dirCam, toTile);
 
-        bool sePinta = (dot > cosFOV);
+            bool sePinta = (dot > cosFOV);
 
-        for (auto* hijo : nodosJuego[index]->hijos) {
-            hijo->setSepinta(sePinta);
+            for (auto* hijo : nodosJuego[index]->hijos) {
+                hijo->setSepinta(sePinta);
+            }
         }
     }
+   
 
     // Guardar el estado actual de OpenGL (todas las configuraciones)
     glPushAttrib(GL_ALL_ATTRIB_BITS);  // Guarda todos los estados de OpenGL
@@ -935,6 +938,7 @@ void BellotaEngine::Reset(){
     luces.clear();
     //restauro los de por defecto
     CrearArbolDeJuego();
+    tilesActivos = false;
 }
 
 void BellotaEngine::CargarPintura(float x, float y, float z, const std::string &nombre){
@@ -1093,4 +1097,8 @@ void BellotaEngine::CrearLuz(
 
     // agrego al vector de luces
     luces.push_back(nodosJuego.back().get());
+}
+
+void BellotaEngine::setTilesActivos(bool var){
+    tilesActivos = var;
 }

@@ -1284,6 +1284,7 @@ void ElMotorRaylib::mostrarInstrucciones(bool &ani){
 
 void ElMotorRaylib::resetAnimacion(){
     animacion2=false;
+    MotorDeJuegoPropio.setTilesActivos(false);
 }
 
 void ElMotorRaylib::animacionInicio(bool &animacion)
@@ -1339,6 +1340,8 @@ void ElMotorRaylib::animacionInicio(bool &animacion)
             glm::vec3 camup = glm::vec3(0.0f, 1.0f, 0.0f);
 
             MotorDeJuegoPropio.ModificarCamara(camtarget, camup, 65.0f, true, camPosition);
+            //hago que los tiles ya no se calculen, porque se ve todo el mapa
+            MotorDeJuegoPropio.setTilesActivos(true);
         }
     }
 }
