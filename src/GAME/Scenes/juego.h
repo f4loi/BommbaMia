@@ -1,6 +1,7 @@
 #ifndef JUEGO_H
 #define JUEGO_H
 
+#include "../../utils/iaManager.cpp"
 #include "../../Sys/GameplaySystem.h"
 #include "../../Sys/RenderSystem.h"
 #include "../../Sys/IAsystem.h"

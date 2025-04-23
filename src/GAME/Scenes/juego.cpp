@@ -6,7 +6,6 @@
 #include <cmath>
 #include "../../utils/Const.h"
 #include "../../utils/levelLoader.h"
-#include "../../utils/iaManager.cpp"
 
 // ================================================================
 //                CONSTRUCTOR Y DESTRUCTOR
