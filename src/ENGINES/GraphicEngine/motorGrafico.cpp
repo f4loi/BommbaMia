@@ -1150,6 +1150,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
     static bool show_map_window = false;
     static bool show_fisicas = false;
     static bool show_paint_map_window = false;
+    static bool show_ia = false;
 
     const std::vector<std::vector<int>> &mapMatrix = map.getMap();
     const std::vector<std::vector<int>> &paintMatrix = map.getColorMap();
