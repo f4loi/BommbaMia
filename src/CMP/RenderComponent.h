@@ -26,4 +26,8 @@ struct renderComponent
     bool explosionaelrender{false};
     bool isRendering{false};
 
+    //modo foco
+    AlmondNode* TieneFoco{nullptr};
+    bool cargadoEnElArbolFoco{false};
+
 };

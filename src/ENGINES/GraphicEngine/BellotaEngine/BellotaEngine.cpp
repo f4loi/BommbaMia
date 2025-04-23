@@ -1108,3 +1108,55 @@ void BellotaEngine::CrearLuz(
 void BellotaEngine::setTilesActivos(bool var){
     tilesActivos = var;
 }
+
+AlmondNode*  BellotaEngine::CrearLuzFocoPlayer(
+    int tipoLuz,                      // 0 = direccional, 1 = puntual, 2 = spot
+    glm::vec3 posicion,
+    glm::vec3 direccion,
+    glm::vec3 color,
+    float ambStrength,
+    float diffStrength,
+    float specStrength,
+    float atenCte,
+    float atenLineal,
+    float atenCuadrat,
+    float apertura,     // solo para spot
+    float penumbra      // solo para spot
+) {
+    // creo el nodo que contendrá la entidad luz
+    nodosJuego.push_back(std::make_unique<AlmondNode>());
+    AlmondNode* nodoLuz = nodosJuego.back().get();
+    nodosJuego[1]->addHijo(nodoLuz);  // nEscena -> luces
+
+    nodoLuz->setEntidad(std::make_unique<AlmondEntidadLuz>());
+    auto entidad = nodoLuz->getEntidad();
+
+    if (auto* entidadLuz = dynamic_cast<AlmondEntidadLuz*>(entidad)) {
+        switch (tipoLuz) {
+            case 0: // Direccional
+                entidadLuz->ConfigurarLuzDireccional(
+                    direccion, color, ambStrength, diffStrength, specStrength
+                );
+                break;
+
+            case 1: // Puntual
+                entidadLuz->ConfigurarLuzPuntual(
+                    posicion, color, ambStrength, diffStrength, specStrength,
+                    atenCte, atenLineal, atenCuadrat
+                );
+                break;
+
+            case 2: // Spot
+                entidadLuz->ConfigurarLuzSpot(
+                    posicion, direccion, color, ambStrength, diffStrength, specStrength,
+                    atenCte, atenLineal, atenCuadrat, apertura, penumbra
+                );
+                break;
+        }
+    }
+
+    // agrego al vector de luces
+    luces.push_back(nodosJuego.back().get());
+    //devuelvo el puntero a la luz
+    return nodosJuego.back().get();
+}

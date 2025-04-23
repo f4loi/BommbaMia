@@ -198,10 +198,52 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
         render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, render.rotacion, 0.0f));
         }
         
-        // if(fisica.esFantasma){
-        //     const std::string& nombre = "assets/modelos/barril.obj";
-        //     MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
-        // }else{
+        if(fisica.esFantasma){
+            if(render.cargadoEnElArbolFoco == false){
+                glm::vec3 posicion2 = glm::vec3(fisica.x, 10.0f, fisica.z);   // Posición del foco
+                glm::vec3 direccion2 = glm::vec3(0.0f, -1.0f, 0.0f);  // Dirección hacia donde apunta
+                glm::vec3 color2 = glm::vec3(1.0f, 1.0f, 0.3f);        // Amarillo cálido potente
+
+                float ambientStrength2 = 1.2f;     // Más fuerte que lo normal
+                float diffuseStrength2 = 2.5f;     // Mucho más brillo directo
+                float specularStrength2 = 1.2f;    // Reflejos más intensos
+
+                float atenuacionConstante2 = 1.0f;
+                float atenuacionLineal2 = 0.045f;     // Menor caída con la distancia
+                float atenuacionCuadratica2 = 0.0075f; // Luz alcanza más lejos
+
+                float apertura2 = cos(glm::radians(12.5f));   // Borde interior (coseno del ángulo)
+                float penumbra2 = cos(glm::radians(17.5f));   // Suavizado de borde exterior (penumbra)
+
+                render.TieneFoco = MotorDeJuegoPropio.CrearLuzFocoPlayer(
+                    2,                  // tipoLuz: 2 = spotlight
+                    posicion2,
+                    direccion2,
+                    color2,
+                    ambientStrength2,
+                    diffuseStrength2,
+                    specularStrength2,
+                    atenuacionConstante2,
+                    atenuacionLineal2,
+                    atenuacionCuadratica2,
+                    apertura2,
+                    penumbra2
+                );
+                render.cargadoEnElArbolFoco = true;
+            }else{
+                
+                auto entidad = render.TieneFoco->getEntidad();
+
+                if (auto* entidadLuz = dynamic_cast<AlmondEntidadLuz*>(entidad)) {
+                    // Calculamos la matriz de vista usando lookAt y las variables de la cámara
+                    glm::vec3 posicionAlMoverse = glm::vec3(fisica.x, 10.0f, fisica.z);   // Posición del foco
+                    entidadLuz->setPosicion(posicionAlMoverse);
+                    
+                } 
+            }
+            // const std::string& nombre = "assets/modelos/barril.obj";
+            // MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
+        }//else{
         //     const std::string& nombre = "assets/modelos/personajes.obj";
         //     //MotorDeJuegoPropio.CargarPersonajes(fisica.x, fisica.y, fisica.z, nombre);
         //     bool pintado = false;
@@ -2363,7 +2405,7 @@ void ElMotorRaylib::ConfigurarLuces(){
 
     float apertura = 12.5f;  // Solo se usa en spotlight
     float penumbra = 17.5f;  // Solo se usa en spotlight
-    MotorDeJuegoPropio.CrearLuz(0,                  // tipoLuz: 1 = puntual
+    MotorDeJuegoPropio.CrearLuz(0,                  // tipoLuz: 0 = direccional
         posicion,
         direccion,
         color,
@@ -2376,61 +2418,61 @@ void ElMotorRaylib::ConfigurarLuces(){
         apertura,
         penumbra);
     // Luz foco (tipo 2)
-    glm::vec3 posicion2 = glm::vec3(5.0f, 10.0f, 5.0f);   // Posición del foco
-    glm::vec3 direccion2 = glm::vec3(0.0f, -1.0f, 0.0f);  // Dirección hacia donde apunta
-    glm::vec3 color2 = glm::vec3(1.0f, 1.0f, 0.3f);        // Amarillo cálido potente
+    // glm::vec3 posicion2 = glm::vec3(5.0f, 10.0f, 5.0f);   // Posición del foco
+    // glm::vec3 direccion2 = glm::vec3(0.0f, -1.0f, 0.0f);  // Dirección hacia donde apunta
+    // glm::vec3 color2 = glm::vec3(1.0f, 1.0f, 0.3f);        // Amarillo cálido potente
 
-    float ambientStrength2 = 1.2f;     // Más fuerte que lo normal
-    float diffuseStrength2 = 2.5f;     // Mucho más brillo directo
-    float specularStrength2 = 1.2f;    // Reflejos más intensos
+    // float ambientStrength2 = 1.2f;     // Más fuerte que lo normal
+    // float diffuseStrength2 = 2.5f;     // Mucho más brillo directo
+    // float specularStrength2 = 1.2f;    // Reflejos más intensos
 
-    float atenuacionConstante2 = 1.0f;
-    float atenuacionLineal2 = 0.045f;     // Menor caída con la distancia
-    float atenuacionCuadratica2 = 0.0075f; // Luz alcanza más lejos
+    // float atenuacionConstante2 = 1.0f;
+    // float atenuacionLineal2 = 0.045f;     // Menor caída con la distancia
+    // float atenuacionCuadratica2 = 0.0075f; // Luz alcanza más lejos
 
-    float apertura2 = cos(glm::radians(12.5f));   // Borde interior (coseno del ángulo)
-    float penumbra2 = cos(glm::radians(17.5f));   // Suavizado de borde exterior (penumbra)
+    // float apertura2 = cos(glm::radians(12.5f));   // Borde interior (coseno del ángulo)
+    // float penumbra2 = cos(glm::radians(17.5f));   // Suavizado de borde exterior (penumbra)
 
-    MotorDeJuegoPropio.CrearLuz(
-        2,                  // tipoLuz: 2 = spotlight
-        posicion2,
-        direccion2,
-        color2,
-        ambientStrength2,
-        diffuseStrength2,
-        specularStrength2,
-        atenuacionConstante2,
-        atenuacionLineal2,
-        atenuacionCuadratica2,
-        apertura2,
-        penumbra2
-    );
+    // MotorDeJuegoPropio.CrearLuz(
+    //     2,                  // tipoLuz: 2 = spotlight
+    //     posicion2,
+    //     direccion2,
+    //     color2,
+    //     ambientStrength2,
+    //     diffuseStrength2,
+    //     specularStrength2,
+    //     atenuacionConstante2,
+    //     atenuacionLineal2,
+    //     atenuacionCuadratica2,
+    //     apertura2,
+    //     penumbra2
+    // );
 
-    // Luz puntual (tipo 1)
-    glm::vec3 posicion1 = glm::vec3(12.0f, 10.0f, 12.0f);   // Bajamos un poco, como colgando sobre una mesa
-    glm::vec3 direccion1 = glm::vec3(0.0f, -1.0f, 0.0f);   // No usada en puntual
-    glm::vec3 color1 = glm::vec3(1.0f, 1.0f, 1.0f);       // Amarillo anaranjado cálido
+    // // Luz puntual (tipo 1)
+    // glm::vec3 posicion1 = glm::vec3(12.0f, 10.0f, 12.0f);   // Bajamos un poco, como colgando sobre una mesa
+    // glm::vec3 direccion1 = glm::vec3(0.0f, -1.0f, 0.0f);   // No usada en puntual
+    // glm::vec3 color1 = glm::vec3(1.0f, 1.0f, 1.0f);       // Amarillo anaranjado cálido
 
-    float ambientStrength1 = 2.6f;
-    float diffuseStrength1 = 2.5f;
-    float specularStrength1 = 2.3f;
+    // float ambientStrength1 = 2.6f;
+    // float diffuseStrength1 = 2.5f;
+    // float specularStrength1 = 2.3f;
 
-    float atenuacionConstante1 = 1.0f;
-    float atenuacionLineal1 = 0.09f;       // Atenuación media
-    float atenuacionCuadratica1 = 0.032f;   // No tan agresiva, da más visibilidad cercana
+    // float atenuacionConstante1 = 1.0f;
+    // float atenuacionLineal1 = 0.09f;       // Atenuación media
+    // float atenuacionCuadratica1 = 0.032f;   // No tan agresiva, da más visibilidad cercana
 
-    float apertura1 = 12.5f;    // Ignorado
-    float penumbra1 = 17.5f;    // Ignorado
-    MotorDeJuegoPropio.CrearLuz(1,                  // tipoLuz: 1 = puntual
-        posicion1,
-        direccion1,
-        color1,
-        ambientStrength1,
-        diffuseStrength1,
-        specularStrength1,
-        atenuacionConstante1,
-        atenuacionLineal1,
-        atenuacionCuadratica1,
-        apertura1,
-        penumbra1);
+    // float apertura1 = 12.5f;    // Ignorado
+    // float penumbra1 = 17.5f;    // Ignorado
+    // MotorDeJuegoPropio.CrearLuz(1,                  // tipoLuz: 1 = puntual
+    //     posicion1,
+    //     direccion1,
+    //     color1,
+    //     ambientStrength1,
+    //     diffuseStrength1,
+    //     specularStrength1,
+    //     atenuacionConstante1,
+    //     atenuacionLineal1,
+    //     atenuacionCuadratica1,
+    //     apertura1,
+    //     penumbra1);
 }
