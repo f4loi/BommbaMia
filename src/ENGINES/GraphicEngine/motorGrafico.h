@@ -312,8 +312,8 @@ public:
     void noDibujaEntidad(EntityManager &em, Entity const &e, const FisicaSystem &physics);
     void pintaALosPersonajes(EntityManager &em, const FisicaSystem &physics,int nu);
     void activaDibujado(EntityManager &em, Entity const &e, const FisicaSystem &physics);
-
-
+    void desactivaDibujado(EntityManager &em, Entity const &e, const FisicaSystem &physics);
+    void despintaALosPersonajes(EntityManager &em, const FisicaSystem &physics, int nu);
 
 //-------------------------------------------------------------------
 

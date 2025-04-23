@@ -17,8 +17,7 @@ SelecPersonajes::~SelecPersonajes() {}
 void SelecPersonajes::iniciarSelecPersonajes()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-    
-    
+
     // cargarBancosSonido();
     initPersonajes();
     iniciarBotones();
@@ -28,9 +27,9 @@ void SelecPersonajes::initPersonajes()
 {
     Entity &player = em.createEntity(EntityType::PLAYER);
     fisicaComponent fisicaJugador{
-        2.0f,
+        -10.0f,
         0,
-        2.0f,
+        -10.0f,
     };
     MiColor colorPersonalizado(0, 121, 241, 255);
     renderComponent renderJugador{size, colorPersonalizado};
@@ -43,7 +42,7 @@ void SelecPersonajes::initPersonajes()
     em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador, playertieneBT, buttonJugador);
 
     Entity &player2 = em.createEntity(EntityType::PLAYER);
-    fisicaComponent fisicaNpc{8.0f, 0, 2.0f};
+    fisicaComponent fisicaNpc{-2.0f, 0, -10.0f};
     MiColor colorPersonalizado2(230, 41, 55, 255);
     renderComponent renderNpc{size, colorPersonalizado2};
     soundComponent soundNpc{};
@@ -133,13 +132,13 @@ void SelecPersonajes::bucleSelecPersonajesRender()
 void SelecPersonajes::bucleSelecPersonajesUpdate()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-    if(setReset == false)
+    if (setReset == false)
     {
         motorRaylib.getMotorDeJuego().Reset();
         motorRaylib.initCamara();
         setReset = true;
     }
-    
+
     manejarClicBoton();
 }
 
@@ -168,14 +167,41 @@ void SelecPersonajes::manejarClicBoton()
                 isButtonPressed = true; // Marcar que el botón ha sido presionado
                 if (botonCMP.id == 1)
                 {
-                    // auto players = em.getEntitiesByType(EntityType::PLAYER);
-                    // auto &jugador2 = players[1];
-                    // auto &jugador2Render = em.renders.get(jugador2.render_key);
+                    auto players = em.getEntitiesByType(EntityType::PLAYER);
+                    auto &jugador2 = players[0];
+                    auto &jugador2Render = em.renders.get(jugador2.render_key);
 
-                    //jugador2Render.SusDatosEnElArbol->setSepinta(true);
-                    motorRaylib.pintaALosPersonajes(em, physics,1);
+                    if (jugador2Render.isRendering == false)
+                    {
+                        motorRaylib.pintaALosPersonajes(em, physics, jugador2.id);
+                        jugador2Render.isRendering = true;
+                    }
+                    else if (jugador2Render.isRendering == true)
+                    {
+                        motorRaylib.despintaALosPersonajes(em, physics, jugador2.id);
+                        jugador2Render.isRendering = false;
+                    }
 
                     numPlayers = 2;
+                }
+                else if(botonCMP.id == 2)
+                {
+                    auto players = em.getEntitiesByType(EntityType::PLAYER);
+                    auto &jugador3 = players[1];
+                    auto &jugador3Render = em.renders.get(jugador3.render_key);
+
+                    if (jugador3Render.isRendering == false)
+                    {
+                        motorRaylib.pintaALosPersonajes(em, physics, jugador3.id);
+                        jugador3Render.isRendering = true;
+                    }
+                    else if (jugador3Render.isRendering == true)
+                    {
+                        motorRaylib.despintaALosPersonajes(em, physics, jugador3.id);
+                        jugador3Render.isRendering = false;
+                    }
+
+                    numPlayers = 3;
                 }
             }
 

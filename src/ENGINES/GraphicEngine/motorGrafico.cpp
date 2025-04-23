@@ -2303,8 +2303,25 @@ void ElMotorRaylib::noDibujaEntidad(EntityManager &em, Entity const &e, const Fi
 }
 
 void ElMotorRaylib::pintaALosPersonajes(EntityManager &em, const FisicaSystem &physics,int nu){
-    em.forEach(EntityType::PLAYER, [this, &em, &physics](const Entity &e)
-               { this->activaDibujado(em, e, physics);});
+    em.forEach(EntityType::PLAYER,
+        [this, &em, &physics, nu](const Entity &e)
+        {
+            if (e.id == nu)
+            {
+                this->activaDibujado(em, e, physics);
+            }
+        });
+}
+
+void ElMotorRaylib::despintaALosPersonajes(EntityManager &em, const FisicaSystem &physics,int nu){
+    em.forEach(EntityType::PLAYER,
+        [this, &em, &physics, nu](const Entity &e)
+        {
+            if (e.id == nu)
+            {
+                this->desactivaDibujado(em, e, physics);
+            }
+        });
 }
 
 void ElMotorRaylib::activaDibujado(EntityManager &em, Entity const &e, const FisicaSystem &physics)
@@ -2312,16 +2329,20 @@ void ElMotorRaylib::activaDibujado(EntityManager &em, Entity const &e, const Fis
     auto &render = em.renders.get(e.render_key);
     
 
-    if (e.type == EntityType::PLAYER)
+    if (e.type == EntityType::PLAYER || e.type == EntityType::NPC)
     {
-        
         render.SusDatosEnElArbol->setSepinta(true);
-        
-        
     }
-    else if (e.type == EntityType::NPC)
+}
+
+void ElMotorRaylib::desactivaDibujado(EntityManager &em, Entity const &e, const FisicaSystem &physics)
+{
+    auto &render = em.renders.get(e.render_key);
+    
+
+    if (e.type == EntityType::PLAYER || e.type == EntityType::NPC)
     {
-        render.SusDatosEnElArbol->setSepinta(true);
+        render.SusDatosEnElArbol->setSepinta(false);
     }
 }
 
