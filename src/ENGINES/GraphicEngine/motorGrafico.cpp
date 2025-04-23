@@ -9,6 +9,7 @@
 #include "../../utils/miColor.h"
 #include "../../utils/miVector2.h"
 #include "../../utils/Const.h"
+#include "../../utils/iaManager.h"
 
 #include "../../../imgui/src/imgui.h"
 #include "../../../imgui/src/imgui_impl_glfw.h"
