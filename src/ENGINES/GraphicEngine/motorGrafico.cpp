@@ -1173,9 +1173,108 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
             ImGui::Checkbox("Mostrar Fisicas", &show_fisicas);
             ImGui::Checkbox("Activar MoveOrDie", &enableMoveOrDie);
             ImGui::Checkbox("Pausar juego", &PausarJuego);
+            ImGui::Checkbox("Mostrar IA", &show_ia);
+
         }
         ImGui::End();
 
+        std::ifstream archivo("/home/stamiz/almond_studio_abp24/src/utils/ia.json");
+        nlohmann::json datos;
+        archivo >> datos;
+        archivo.close();
+
+        if (show_ia)
+        {
+            iaManager managerdeia;
+
+            static int current_entity_index = 0;
+            auto entities = em.getEntitiesByType(EntityType::NPC); // Obtener las entidades desde el EntityManager.
+
+            // Validar que el índice actual esté dentro del rango de las entidades disponibles.
+            if (current_entity_index >= static_cast<int>(entities.size()))
+            {
+                current_entity_index = static_cast<int>(entities.size()) - 1;
+            }
+
+            if (!entities.empty() && current_entity_index >= 0)
+            {
+                ImGui::SetNextWindowPos(ImVec2(GetScreenWidth() - 350, 330), ImGuiCond_Once); // Posición de la ventana.
+                ImGui::SetNextWindowSize(ImVec2(340, 350), ImGuiCond_Once);                   // Tamaño de la ventana.
+
+                if (ImGui::Begin("Ventana de Editor IA", &show_ia))
+                {
+                    // Navegación entre entidades
+                    if (ImGui::Button("Anterior"))
+                    {
+                        if (current_entity_index > 0)
+                        {
+                            current_entity_index--; // Ir a la entidad anterior.
+                        }
+                        else
+                        {
+                            current_entity_index = static_cast<int>(entities.size()) - 1; // Ir al último.
+                        }
+                    }
+
+                    ImGui::SameLine();
+
+                    if (ImGui::Button("Siguiente"))
+                    {
+                        if (current_entity_index < static_cast<int>(entities.size()) - 1)
+                        {
+                            current_entity_index++; // Ir a la siguiente entidad.
+                        }
+                        else
+                        {
+                            current_entity_index = 0; // Ir al primero.
+                        }
+                    }
+
+                    ImGui::Separator();
+                    // Obtener la entidad actual
+                    const auto &entity = entities[current_entity_index];
+                    ImGui::Text("Mostrando entidad %d de %d", current_entity_index + 1, static_cast<int>(entities.size()));
+                    ImGui::Separator();
+
+                    // Mostrar detalles basados en el tipo
+                    ImGui::BulletText("ID: %d", entity.id);
+
+                    static bool new_tieneBT = false;          
+                    ImGui::Checkbox("Tiene BT", &new_tieneBT);
+                    ImGui::Text("Tiene BT vale %d", new_tieneBT);
+
+                    if (ImGui::Button("Guardar json y reiniciar"))
+                    {
+                        auto &iaComponent = em.ia.get(entities[current_entity_index].ia_key);
+                        iaComponent.tieneBT = new_tieneBT;
+                        std::cout << "Estructura antes de modificar:\n" << datos.dump(4) << std::endl;
+                        if (datos.contains("npcs") && datos["npcs"].is_array() && !datos["npcs"].empty())
+                        {
+                            datos["npcs"][current_entity_index]["tieneBT"] = iaComponent.tieneBT;
+                        }
+                        std::cout << "Estructura después de modificar:\n" << datos.dump(4) << std::endl;
+
+                        std::cout<<"EL ID NUEVO ES "<<datos["npcs"][0]["tieneBT"]<<"\n";
+                        managerdeia.GuardarJSON(datos, "/home/stamiz/almond_studio_abp24/src/utils/ia.json");
+                        managerdeia.cargarNPC("/home/stamiz/almond_studio_abp24/src/utils/ia.json", em, entities[0], entities[1], entities[2]);
+                    }
+
+                }
+                ImGui::End();
+            }
+            else
+            {
+                // Si no hay entidades o el índice es inválido, mostrar un mensaje.
+                ImGui::SetNextWindowPos(ImVec2(GetScreenWidth() - 350, 330), ImGuiCond_Once); // Posición de la ventana.
+                ImGui::SetNextWindowSize(ImVec2(340, 100), ImGuiCond_Once);                   // Tamaño de la ventana.
+
+                if (ImGui::Begin("Ventana de Entidades", &show_entities_window))
+                {
+                    ImGui::Text("No hay entidades disponibles.");
+                }
+                ImGui::End();
+            }  
+        }
         // Si la ventana del mapa está activada, dibujar la matriz
         if (show_map_window)
         {
