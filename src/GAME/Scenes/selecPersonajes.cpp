@@ -4,6 +4,8 @@
 #include "../../ENGINES/AlmondSE/FmodSoundEngine.h"
 #include "../../utils/Const.h"
 
+int numPlayers = 0;
+
 SelecPersonajes::SelecPersonajes()
 {
     // Se crea la implementación concreta del motor de sonido (FmodSoundEngine) usando el EntityManager de esta escena.
@@ -27,7 +29,7 @@ void SelecPersonajes::initPersonajes()
 {
     Entity &player = em.createEntity(EntityType::PLAYER);
     fisicaComponent fisicaJugador{
-        -10.0f,
+        -12.0f,
         0,
         -10.0f,
     };
@@ -48,31 +50,31 @@ void SelecPersonajes::initPersonajes()
     soundComponent soundNpc{};
     powerUpComponent powerBloqueNpc{};
     bombaComponent bombaNpc{};
-    iaComponent npctieneBT{true};
+    iaComponent npctieneBT{false};
 
     em.createEntityComponents(player2, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT, buttonJugador);
 
-    Entity &npc2 = em.createEntity(EntityType::NPC);
-    fisicaComponent fisicaNpc2{2.0f, 0, 22.0f};
+    Entity &player3 = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaNpc2{8.0f, 0, -10.0f};
     MiColor colorPersonalizadoNPC(230, 41, 55, 255);
     renderComponent renderNpc2{size, colorPersonalizado2};
     soundComponent soundNpc2{};
     powerUpComponent powerBloqueNpc2{};
     bombaComponent bombaNpc2{};
-    iaComponent npctieneBT2{true};
+    iaComponent npctieneBT2{false};
 
-    em.createEntityComponents(npc2, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2, buttonJugador);
+    em.createEntityComponents(player3, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2, buttonJugador);
 
-    Entity &npc3 = em.createEntity(EntityType::NPC);
-    fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
+    Entity &player4 = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaNpc3{18.0f, 0, -10.0f};
     MiColor colorPersonalizadoNPC2(230, 41, 55, 255);
     renderComponent renderNpc3{size, colorPersonalizado2};
     soundComponent soundNpc3{};
     powerUpComponent powerBloqueNpc3{};
     bombaComponent bombaNpc3{};
-    iaComponent npctieneBT3{true};
+    iaComponent npctieneBT3{false};
 
-    em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
+    em.createEntityComponents(player4, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
 }
 
 void SelecPersonajes::iniciarBotones()
@@ -97,7 +99,7 @@ void SelecPersonajes::iniciarBotones()
     bombaComponent bombaBoton{};
     iaComponent botontieneBT{false};
     buttonComponent buttonBoton{
-        1, 136, 108, 200, 100, "assets/sprites/opciones.png", "assets/sprites/opcionesHover.png", "assets/sprites/opciones.png", false};
+        1, 100, 108, 200, 100, "assets/sprites/opciones.png", "assets/sprites/opcionesHover.png", "assets/sprites/opciones.png", false};
     em.createEntityComponents(jugador1, fisicaBoton, renderBoton, powerBloqueBoton, soundBoton, bombaBoton, botontieneBT, buttonBoton);
 
     Entity &jugador2 = em.createEntity(EntityType::BUTTON);
@@ -117,8 +119,48 @@ void SelecPersonajes::iniciarBotones()
     bombaComponent bombaBoton2{};
     iaComponent botontieneBT2{false};
     buttonComponent buttonBoton2{
-        2, 548, 108, 200, 100, "assets/sprites/opciones.png", "assets/sprites/opcionesHover.png", "assets/sprites/opciones.png", false};
+        2, 370, 108, 200, 100, "assets/sprites/opciones.png", "assets/sprites/opcionesHover.png", "assets/sprites/opciones.png", false};
     em.createEntityComponents(jugador2, fisicaBoton2, renderBoton2, powerBloqueBoton2, soundBoton2, bombaBoton2, botontieneBT2, buttonBoton2);
+
+    Entity &jugador3 = em.createEntity(EntityType::BUTTON);
+    fisicaComponent fisicaBoton3{};
+    MiColor colorPersonalizado4(0, 0, 0, 0);
+    renderComponent renderBoton3{0, colorPersonalizado4};
+    soundComponent soundBoton3;
+    SoundEvent se4;
+    se4.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
+    se4.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
+    se4.looping = false;                           // No en bucle
+    se4.isPlaying = false;                         // No está reproduciéndose inicialmente
+    se4.volume = 1.0f;                             // Volumen predeterminado
+    // Agrega el evento al componente
+    soundBoton3.addSoundEvent(se4);
+    powerUpComponent powerBloqueBoton3{};
+    bombaComponent bombaBoton3{};
+    iaComponent botontieneBT3{false};
+    buttonComponent buttonBoton3{
+        3, 640, 108, 200, 100, "assets/sprites/opciones.png", "assets/sprites/opcionesHover.png", "assets/sprites/opciones.png", false};
+    em.createEntityComponents(jugador3, fisicaBoton3, renderBoton3, powerBloqueBoton3, soundBoton3, bombaBoton3, botontieneBT3, buttonBoton3);
+
+    Entity &jugador4 = em.createEntity(EntityType::BUTTON);
+    fisicaComponent fisicaBoton4{};
+    MiColor colorPersonalizado5(0, 0, 0, 0);
+    renderComponent renderBoton4{0, colorPersonalizado5};
+    soundComponent soundBoton4;
+    SoundEvent se5;
+    se5.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
+    se5.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
+    se5.looping = false;                           // No en bucle
+    se5.isPlaying = false;                         // No está reproduciéndose inicialmente
+    se5.volume = 1.0f;                             // Volumen predeterminado
+    // Agrega el evento al componente
+    soundBoton4.addSoundEvent(se5);
+    powerUpComponent powerBloqueBoton4{};
+    bombaComponent bombaBoton4{};
+    iaComponent botontieneBT4{false};
+    buttonComponent buttonBoton4{
+        4, 910, 108, 200, 100, "assets/sprites/opciones.png", "assets/sprites/opcionesHover.png", "assets/sprites/opciones.png", false};
+    em.createEntityComponents(jugador4, fisicaBoton4, renderBoton4, powerBloqueBoton4, soundBoton4, bombaBoton4, botontieneBT4, buttonBoton4);
 }
 
 void SelecPersonajes::bucleSelecPersonajesRender()
@@ -153,55 +195,97 @@ void SelecPersonajes::manejarClicBoton()
         auto &botonCMP = em.buttons.get(boton.button_key);
 
         // Verificar si el ratón está sobre el botón
-        botonCMP.isHovered = motorRaylib.IsMouseOver(botonCMP.x, botonCMP.y, botonCMP.ancho, botonCMP.largo, botonCMP.pathSprite);
+        botonCMP.isHovered = motorRaylib.IsMouseOver(
+            botonCMP.x, botonCMP.y, botonCMP.ancho, botonCMP.largo, botonCMP.pathSprite
+        );
 
         static bool isButtonPressed = false; // Solo se establece una vez por clic
 
         if (botonCMP.isHovered)
         {
-
             botonCMP.pathSprite = botonCMP.pathHovered;
-            // Si el botón es presionado y aún no se ha registrado como presionado
+
+            // Detectar el momento del clic
             if (motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT) && !isButtonPressed)
             {
                 isButtonPressed = true; // Marcar que el botón ha sido presionado
+
+                // Cada rama mantiene su lógica de toggle, pero ajustamos numPlayers
                 if (botonCMP.id == 1)
                 {
                     auto players = em.getEntitiesByType(EntityType::PLAYER);
-                    auto &jugador2 = players[0];
+                    auto &jugador2       = players[0];
                     auto &jugador2Render = em.renders.get(jugador2.render_key);
 
-                    if (jugador2Render.isRendering == false)
+                    if (!jugador2Render.isRendering)
                     {
                         motorRaylib.pintaALosPersonajes(em, physics, jugador2.id);
                         jugador2Render.isRendering = true;
+                        ++numPlayers;   // sumamos uno al mostrar
                     }
-                    else if (jugador2Render.isRendering == true)
+                    else
                     {
                         motorRaylib.despintaALosPersonajes(em, physics, jugador2.id);
                         jugador2Render.isRendering = false;
+                        --numPlayers;   // restamos uno al ocultar
                     }
-
-                    numPlayers = 2;
                 }
-                else if(botonCMP.id == 2)
+                else if (botonCMP.id == 2)
                 {
                     auto players = em.getEntitiesByType(EntityType::PLAYER);
-                    auto &jugador3 = players[1];
+                    auto &jugador3       = players[1];
                     auto &jugador3Render = em.renders.get(jugador3.render_key);
 
-                    if (jugador3Render.isRendering == false)
+                    if (!jugador3Render.isRendering)
                     {
                         motorRaylib.pintaALosPersonajes(em, physics, jugador3.id);
                         jugador3Render.isRendering = true;
+                        ++numPlayers;
                     }
-                    else if (jugador3Render.isRendering == true)
+                    else
                     {
                         motorRaylib.despintaALosPersonajes(em, physics, jugador3.id);
                         jugador3Render.isRendering = false;
+                        --numPlayers;
                     }
+                }
+                else if (botonCMP.id == 3)
+                {
+                    auto players = em.getEntitiesByType(EntityType::PLAYER);
+                    auto &jugador4       = players[2];
+                    auto &jugador4Render = em.renders.get(jugador4.render_key);
 
-                    numPlayers = 3;
+                    if (!jugador4Render.isRendering)
+                    {
+                        motorRaylib.pintaALosPersonajes(em, physics, jugador4.id);
+                        jugador4Render.isRendering = true;
+                        ++numPlayers;
+                    }
+                    else
+                    {
+                        motorRaylib.despintaALosPersonajes(em, physics, jugador4.id);
+                        jugador4Render.isRendering = false;
+                        --numPlayers;
+                    }
+                }
+                else if (botonCMP.id == 4)
+                {
+                    auto players = em.getEntitiesByType(EntityType::PLAYER);
+                    auto &jugador5       = players[3];
+                    auto &jugador5Render = em.renders.get(jugador5.render_key);
+
+                    if (!jugador5Render.isRendering)
+                    {
+                        motorRaylib.pintaALosPersonajes(em, physics, jugador5.id);
+                        jugador5Render.isRendering = true;
+                        ++numPlayers;
+                    }
+                    else
+                    {
+                        motorRaylib.despintaALosPersonajes(em, physics, jugador5.id);
+                        jugador5Render.isRendering = false;
+                        --numPlayers;
+                    }
                 }
             }
 
@@ -215,5 +299,7 @@ void SelecPersonajes::manejarClicBoton()
         {
             botonCMP.pathSprite = botonCMP.auxiliarArenderear;
         }
+        //std::cout << "NumPlayers: " << numPlayers << std::endl;
     }
 }
+

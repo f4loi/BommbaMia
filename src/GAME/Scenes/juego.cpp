@@ -6,6 +6,8 @@
 #include <cmath>
 #include "../../utils/Const.h"
 #include "../../utils/levelLoader.h"
+#include "selecPersonajes.h"
+
 
 // ================================================================
 //                CONSTRUCTOR Y DESTRUCTOR
@@ -74,7 +76,7 @@ void Juego::configurarEventos()
 //                 MÉTODOS DE INICIALIZACIÓN
 // ================================================================
 
-void Juego::iniciarEntidades()
+void Juego::init1player()
 {
     Entity &player = em.createEntity(EntityType::PLAYER);
     fisicaComponent fisicaJugador{
@@ -124,6 +126,238 @@ void Juego::iniciarEntidades()
     iaComponent npctieneBT3{true};
 
     em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
+}
+
+void Juego::init2players()
+{
+    Entity &player = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaJugador{
+        2.0f,
+        0,
+        2.0f,
+    };
+    MiColor colorPersonalizado(0, 121, 241, 255);
+    renderComponent renderJugador{size, colorPersonalizado};
+    powerUpComponent powerBloque{};
+    soundComponent soundJugador{};
+    bombaComponent bombaJugador{};
+    iaComponent playertieneBT{false};
+    buttonComponent buttonJugador{};
+
+    em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador, playertieneBT, buttonJugador);
+
+    Entity &player2 = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaNpc{26.0f, 0, 22.0f};
+    MiColor colorPersonalizado2(230, 41, 55, 255);
+    renderComponent renderNpc{size, colorPersonalizado2};
+    soundComponent soundNpc{};
+    powerUpComponent powerBloqueNpc{};
+    bombaComponent bombaNpc{};
+    iaComponent npctieneBT{false};
+
+    em.createEntityComponents(player2, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT, buttonJugador);
+
+    Entity &npc2 = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaNpc2{2.0f, 0, 22.0f};
+    MiColor colorPersonalizadoNPC(230, 41, 55, 255);
+    renderComponent renderNpc2{size, colorPersonalizado2};
+    soundComponent soundNpc2{};
+    powerUpComponent powerBloqueNpc2{};
+    bombaComponent bombaNpc2{};
+    iaComponent npctieneBT2{true};
+
+    em.createEntityComponents(npc2, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2, buttonJugador);
+
+    Entity &npc3 = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
+    MiColor colorPersonalizadoNPC2(230, 41, 55, 255);
+    renderComponent renderNpc3{size, colorPersonalizado2};
+    soundComponent soundNpc3{};
+    powerUpComponent powerBloqueNpc3{};
+    bombaComponent bombaNpc3{};
+    iaComponent npctieneBT3{true};
+
+    em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
+}
+
+void Juego::init3players()
+{
+    Entity &player = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaJugador{
+        2.0f,
+        0,
+        2.0f,
+    };
+    MiColor colorPersonalizado(0, 121, 241, 255);
+    renderComponent renderJugador{size, colorPersonalizado};
+    powerUpComponent powerBloque{};
+    soundComponent soundJugador{};
+    bombaComponent bombaJugador{};
+    iaComponent playertieneBT{false};
+    buttonComponent buttonJugador{};
+
+    em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador, playertieneBT, buttonJugador);
+
+    Entity &player2 = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaNpc{26.0f, 0, 22.0f};
+    MiColor colorPersonalizado2(230, 41, 55, 255);
+    renderComponent renderNpc{size, colorPersonalizado2};
+    soundComponent soundNpc{};
+    powerUpComponent powerBloqueNpc{};
+    bombaComponent bombaNpc{};
+    iaComponent npctieneBT{false};
+
+    em.createEntityComponents(player2, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT, buttonJugador);
+
+    Entity &player3 = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaNpc2{2.0f, 0, 22.0f};
+    MiColor colorPersonalizadoNPC(230, 41, 55, 255);
+    renderComponent renderNpc2{size, colorPersonalizado2};
+    soundComponent soundNpc2{};
+    powerUpComponent powerBloqueNpc2{};
+    bombaComponent bombaNpc2{};
+    iaComponent npctieneBT2{false};
+
+    em.createEntityComponents(player3, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2, buttonJugador);
+
+    Entity &npc3 = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
+    MiColor colorPersonalizadoNPC2(230, 41, 55, 255);
+    renderComponent renderNpc3{size, colorPersonalizado2};
+    soundComponent soundNpc3{};
+    powerUpComponent powerBloqueNpc3{};
+    bombaComponent bombaNpc3{};
+    iaComponent npctieneBT3{true};
+
+    em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
+}
+
+void Juego::init4players()
+{
+    Entity &player = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaJugador{
+        2.0f,
+        0,
+        2.0f,
+    };
+    MiColor colorPersonalizado(0, 121, 241, 255);
+    renderComponent renderJugador{size, colorPersonalizado};
+    powerUpComponent powerBloque{};
+    soundComponent soundJugador{};
+    bombaComponent bombaJugador{};
+    iaComponent playertieneBT{false};
+    buttonComponent buttonJugador{};
+
+    em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador, playertieneBT, buttonJugador);
+
+    Entity &player2 = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaNpc{26.0f, 0, 22.0f};
+    MiColor colorPersonalizado2(230, 41, 55, 255);
+    renderComponent renderNpc{size, colorPersonalizado2};
+    soundComponent soundNpc{};
+    powerUpComponent powerBloqueNpc{};
+    bombaComponent bombaNpc{};
+    iaComponent npctieneBT{false};
+
+    em.createEntityComponents(player2, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT, buttonJugador);
+
+    Entity &player3 = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaNpc2{2.0f, 0, 22.0f};
+    MiColor colorPersonalizadoNPC(230, 41, 55, 255);
+    renderComponent renderNpc2{size, colorPersonalizado2};
+    soundComponent soundNpc2{};
+    powerUpComponent powerBloqueNpc2{};
+    bombaComponent bombaNpc2{};
+    iaComponent npctieneBT2{false};
+
+    em.createEntityComponents(player3, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2, buttonJugador);
+
+    Entity &player4 = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
+    MiColor colorPersonalizadoNPC2(230, 41, 55, 255);
+    renderComponent renderNpc3{size, colorPersonalizado2};
+    soundComponent soundNpc3{};
+    powerUpComponent powerBloqueNpc3{};
+    bombaComponent bombaNpc3{};
+    iaComponent npctieneBT3{false};
+
+    em.createEntityComponents(player4, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
+}
+
+void Juego::initNPCs()
+{
+    Entity &npc0 = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaJugador{
+        2.0f,
+        0,
+        2.0f,
+    };
+    MiColor colorPersonalizado(0, 121, 241, 255);
+    renderComponent renderJugador{size, colorPersonalizado};
+    powerUpComponent powerBloque{};
+    soundComponent soundJugador{};
+    bombaComponent bombaJugador{};
+    iaComponent playertieneBT{true};
+    buttonComponent buttonJugador{};
+
+    em.createEntityComponents(npc0, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador, playertieneBT, buttonJugador);
+
+    Entity &npc = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaNpc{26.0f, 0, 22.0f};
+    MiColor colorPersonalizado2(230, 41, 55, 255);
+    renderComponent renderNpc{size, colorPersonalizado2};
+    soundComponent soundNpc{};
+    powerUpComponent powerBloqueNpc{};
+    bombaComponent bombaNpc{};
+    iaComponent npctieneBT{true};
+
+    em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT, buttonJugador);
+
+    Entity &npc2 = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaNpc2{2.0f, 0, 22.0f};
+    MiColor colorPersonalizadoNPC(230, 41, 55, 255);
+    renderComponent renderNpc2{size, colorPersonalizado2};
+    soundComponent soundNpc2{};
+    powerUpComponent powerBloqueNpc2{};
+    bombaComponent bombaNpc2{};
+    iaComponent npctieneBT2{true};
+
+    em.createEntityComponents(npc2, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2, buttonJugador);
+
+    Entity &npc3 = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
+    MiColor colorPersonalizadoNPC2(230, 41, 55, 255);
+    renderComponent renderNpc3{size, colorPersonalizado2};
+    soundComponent soundNpc3{};
+    powerUpComponent powerBloqueNpc3{};
+    bombaComponent bombaNpc3{};
+    iaComponent npctieneBT3{true};
+
+    em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
+}
+
+void Juego::iniciarEntidades()
+{
+
+    switch (numPlayers)
+    {
+    case 1:
+        init1player();
+        break;
+    case 2:
+        init2players();
+        break;
+    case 3:
+        init3players();
+        break;
+    case 4:
+        init4players();
+        break;
+    default:
+        initNPCs();
+        break;
+    }
+    
 }
 
 void Juego::iniciarMap()
@@ -183,9 +417,8 @@ void Juego::iniciarTodo()
     compruebaJuego = true;
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
 
-    iniciarEntidades();
     iniciarMap();
-    iniciarIA();
+    //iniciarIA();
     physics.init(em);
 
     motorRaylib.iniciarMotor();
@@ -227,7 +460,6 @@ void Juego::reset()
     motorRaylib.ResetDibujadoDeMapa();
     motorRaylib.iniciarMotor();
     motorRaylib.resetAnimacion();
-    
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
@@ -244,6 +476,12 @@ void Juego::bucleJuegoUpdate()
     {
         this->getESM()->SetAnterior(1);
         this->getESM()->cambiarEstado("Ajustes");
+    }
+    if (boolEntidades == false)
+    {
+        iniciarEntidades();
+        iniciarIA();
+        boolEntidades = true;
     }
 
     // Obtenemos la entidad del jugador

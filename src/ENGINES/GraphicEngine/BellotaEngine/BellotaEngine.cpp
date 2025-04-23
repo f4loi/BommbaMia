@@ -484,7 +484,7 @@ void BellotaEngine::RecorrerArbolDeJuego() {
         nodosJuego.end()
     );
 
-    std::cout << "Tamaño del vector después del borrado: " << nodosJuego.size() << std::endl;
+    //std::cout << "Tamaño del vector después del borrado: " << nodosJuego.size() << std::endl;
 
     // Restaurar las matrices de OpenGL a su estado anterior
     glPopMatrix();  // Restaurar modelo
