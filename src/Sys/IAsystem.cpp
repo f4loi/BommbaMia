@@ -190,9 +190,11 @@ bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vecto
     }
     else if (iaComponent.sliceStep == 1) {
         // Paso 1: Evaluar y ejecutar el selector A* o Utility Behavior.
-        iaComponent.root->evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem, end);
-        iaComponent.sliceStep = 2;
-        return false;
+        if(iaComponent.root != nullptr){
+            iaComponent.root->evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem, end);
+            iaComponent.sliceStep = 2;
+            return false;
+        }
     }
     else if (iaComponent.sliceStep == 2) {
         // Paso 2: Evaluar y ejecutar el selector de acciones.
