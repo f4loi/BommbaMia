@@ -30,7 +30,7 @@ void SelecPersonajes::initPersonajes()
     Entity &player = em.createEntity(EntityType::PLAYER);
     fisicaComponent fisicaJugador{
         -12.0f,
-        0,
+        8,
         -10.0f,
     };
     MiColor colorPersonalizado(0, 121, 241, 255);
@@ -44,7 +44,7 @@ void SelecPersonajes::initPersonajes()
     em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador, playertieneBT, buttonJugador);
 
     Entity &player2 = em.createEntity(EntityType::PLAYER);
-    fisicaComponent fisicaNpc{-2.0f, 0, -10.0f};
+    fisicaComponent fisicaNpc{-2.0f, 8, -10.0f};
     MiColor colorPersonalizado2(230, 41, 55, 255);
     renderComponent renderNpc{size, colorPersonalizado2};
     soundComponent soundNpc{};
@@ -55,7 +55,7 @@ void SelecPersonajes::initPersonajes()
     em.createEntityComponents(player2, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT, buttonJugador);
 
     Entity &player3 = em.createEntity(EntityType::PLAYER);
-    fisicaComponent fisicaNpc2{8.0f, 0, -10.0f};
+    fisicaComponent fisicaNpc2{8.0f, 8, -10.0f};
     MiColor colorPersonalizadoNPC(230, 41, 55, 255);
     renderComponent renderNpc2{size, colorPersonalizado2};
     soundComponent soundNpc2{};
@@ -66,7 +66,7 @@ void SelecPersonajes::initPersonajes()
     em.createEntityComponents(player3, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2, buttonJugador);
 
     Entity &player4 = em.createEntity(EntityType::PLAYER);
-    fisicaComponent fisicaNpc3{18.0f, 0, -10.0f};
+    fisicaComponent fisicaNpc3{18.0f, 8, -10.0f};
     MiColor colorPersonalizadoNPC2(230, 41, 55, 255);
     renderComponent renderNpc3{size, colorPersonalizado2};
     soundComponent soundNpc3{};

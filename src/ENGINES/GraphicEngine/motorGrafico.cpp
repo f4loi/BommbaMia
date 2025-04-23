@@ -2244,8 +2244,8 @@ void ElMotorRaylib::ResetDibujadoDeMapa(){
 
 void ElMotorRaylib::initCamara()
 {
-    glm::vec3 camPosition = glm::vec3(2.0f, 10.0f, 10.0f);
-    glm::vec3 camtarget = glm::vec3(2.0f, 0.0f, 2.0f);
+    glm::vec3 camPosition = glm::vec3(2.0f, 6.0f, 10.0f);
+    glm::vec3 camtarget = glm::vec3(2.0f, 4.0f, 2.0f);
     glm::vec3 camup = glm::vec3(0.0f, 1.0f, 0.0f);
     MotorDeJuegoPropio.CrearCamara(camtarget, camup, 65.0f, true, camPosition);
 }
