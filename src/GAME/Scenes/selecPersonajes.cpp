@@ -161,6 +161,26 @@ void SelecPersonajes::iniciarBotones()
     buttonComponent buttonBoton4{
         4, 910, 108, 200, 100, "assets/sprites/opciones.png", "assets/sprites/opcionesHover.png", "assets/sprites/opciones.png", false};
     em.createEntityComponents(jugador4, fisicaBoton4, renderBoton4, powerBloqueBoton4, soundBoton4, bombaBoton4, botontieneBT4, buttonBoton4);
+
+    Entity &jugar = em.createEntity(EntityType::BUTTON);
+    fisicaComponent fisicaBoton5{};
+    MiColor colorPersonalizado6(0, 0, 0, 0);
+    renderComponent renderBoton5{0, colorPersonalizado6};
+    soundComponent soundBoton5;
+    SoundEvent se6;
+    se6.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
+    se6.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
+    se6.looping = false;                           // No en bucle
+    se6.isPlaying = false;                         // No está reproduciéndose inicialmente
+    se6.volume = 1.0f;                             // Volumen predeterminado
+    // Agrega el evento al componente
+    soundBoton5.addSoundEvent(se6);
+    powerUpComponent powerBloqueBoton5{};
+    bombaComponent bombaBoton5{};
+    iaComponent botontieneBT5{false};
+    buttonComponent buttonBoton5{
+        5, 910, 608, 200, 100, "assets/sprites/opciones.png", "assets/sprites/opcionesHover.png", "assets/sprites/opciones.png", false};
+    em.createEntityComponents(jugar, fisicaBoton5, renderBoton5, powerBloqueBoton5, soundBoton5, bombaBoton5, botontieneBT5, buttonBoton5);
 }
 
 void SelecPersonajes::bucleSelecPersonajesRender()
@@ -286,6 +306,12 @@ void SelecPersonajes::manejarClicBoton()
                         jugador5Render.isRendering = false;
                         --numPlayers;
                     }
+                }
+                else if (botonCMP.id == 5)
+                {
+                    // Cambiar a la escena de juego
+                    this->getESM()->SetAnterior(0);
+                    this->getESM()->cambiarEstado("Juego");
                 }
             }
 
