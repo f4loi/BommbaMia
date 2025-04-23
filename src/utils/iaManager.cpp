@@ -1,6 +1,6 @@
 #include "iaManager.h"
 
-void iaManager::cargarNPC(const std::string& ruta, EntityManager& em, Entity& e1, Entity& e2, Entity& e3){    
+void iaManager::cargarNPC(const std::string& ruta, EntityManager& em, Entity& e1){    
     
     std::ifstream archivo(ruta);
 
@@ -23,6 +23,7 @@ void iaManager::cargarNPC(const std::string& ruta, EntityManager& em, Entity& e1
         iaComponent.dangerLevel       = datosNPCs["npcs"][0]["dangerLevel"];
         iaComponent.distanceToBomb    = datosNPCs["npcs"][0]["distanceToBomb"];
     }
+    /*
     if(datosNPCs["npcs"][1]["id"] == 2){
         std::cout<<"AQUI INICIALIZO NPC CON ID "<<datosNPCs["npcs"][0]["id"]<<"\n";
         auto &iaComponent             = em.ia.get(e2.ia_key);
@@ -44,7 +45,7 @@ void iaManager::cargarNPC(const std::string& ruta, EntityManager& em, Entity& e1
         iaComponent.tiempoEsperando   = datosNPCs["npcs"][2]["tiempoEsperando"];
         iaComponent.dangerLevel       = datosNPCs["npcs"][2]["dangerLevel"];
         iaComponent.distanceToBomb    = datosNPCs["npcs"][2]["distanceToBomb"];
-    }
+    }*/
 }
 
 void iaManager::GuardarJSON(const nlohmann::json &datos, const std::string &filename)

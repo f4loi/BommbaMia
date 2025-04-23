@@ -6,6 +6,7 @@
 #include <cmath>
 #include "../../utils/Const.h"
 #include "../../utils/levelLoader.h"
+#include "../../utils/iaManager.cpp"
 
 // ================================================================
 //                CONSTRUCTOR Y DESTRUCTOR
@@ -140,6 +141,9 @@ void Juego::iniciarEntidades()
     iaComponent musicatieneBT{false};
 
     em.createEntityComponents(musicaPartida, fisicaMusica, renderMusica, powerBloqueMusica, soundMusica, bombaMusica, musicatieneBT);
+
+    iaManager managerdeia;
+    managerdeia.cargarNPC("/home/stamiz/almond_studio_abp24/src/utils/ia.json", em, npc /*, npc2, npc3*/);
 }
 
 void Juego::iniciarMap()
