@@ -133,10 +133,10 @@ void Pintura::iniciarIA()
     physics.saveIaSystem(iaSystem);
 
     // Calcula una sola vez la ruta A* (ejemplo: de nodo ID=112 a ID=0)
-    auto npc = em.getEntityOfType(EntityType::NPC);
-    auto &fisica = em.fisicas.get(npc.fisica_key);
-    fisica.vx = 0.0f;
-    fisica.vz = 0.0f;
+    // auto npc = em.getEntityOfType(EntityType::NPC);
+    // auto &fisica = em.fisicas.get(npc.fisica_key);
+    // fisica.vx = 0.0f;
+    // fisica.vz = 0.0f;
 
     // Asignamos el camino a Enemy (sólo una vez)
     // enemy.actualizarCamino(npcPath, em);

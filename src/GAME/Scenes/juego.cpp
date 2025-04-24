@@ -375,10 +375,10 @@ void Juego::iniciarIA()
     physics.saveIaSystem(iaSystem);
 
     // Calcula una sola vez la ruta A* (ejemplo: de nodo ID=112 a ID=0)
-    auto &npc = em.getEntityOfType(EntityType::NPC);
-    auto &fisica = em.fisicas.get(npc.fisica_key);
-    fisica.vx = 0.0f;
-    fisica.vz = 0.0f;
+    // auto &npc = em.getEntityOfType(EntityType::NPC);
+    // auto &fisica = em.fisicas.get(npc.fisica_key);
+    // fisica.vx = 0.0f;
+    // fisica.vz = 0.0f;
 
     // Asignamos el camino a Enemy (sólo una vez)
     // enemy.actualizarCamino(npcPath, em);
@@ -477,76 +477,77 @@ void Juego::bucleJuegoUpdate()
         this->getESM()->SetAnterior(1);
         this->getESM()->cambiarEstado("Ajustes");
     }
-    if (boolEntidades == false)
+
+    if (!boolEntidades)
     {
         iniciarEntidades();
         iniciarIA();
         boolEntidades = true;
     }
 
-    // Obtenemos la entidad del jugador
-    Entity &player = em.getEntityOfType(EntityType::PLAYER);
-    auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
-    // Entity &npc = em.getEntityOfType(EntityType::NPC);
-    // auto &fisica = em.fisicas.get(npc.fisica_key);
+    // 1) Obtenemos el vector de todos los players
+    auto players = em.getEntitiesByType(EntityType::PLAYER);
+
     if (!PausarJuego)
     {
         if (!segundosIniciales && !perdido && !animacion)
         {
-            // 1) Actualizar input del jugador
-            inputSystem.actualizarInputMap(player);
-            const auto &inputMap = inputSystem.getInputMap();
-
-            // 2) Actualizar físicas
-            // float deltaTime = GetFrameTime();
-            ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
-            // float deltaTime = motorRaylib.getMotorDeJuego().getTiempoAcumulado();
-            float deltaTime = 0.016f;
-            // physics.update(em, inputMap, mapSystem, gameplay);
-            scheduler.updateFisica();
-
-            if (fisicaPlayer.vida <= 0)
+            // Para cada jugador: actualizar input, marcar fantasma y colocar bomba
+            for (auto &player : players)
             {
-                fisicaPlayer.esFantasma = true;
-            }
-            auto NPCs = em.getEntitiesByType(EntityType::NPC);
-            for (auto &npc : NPCs)
-            {
-                auto &fisica = em.fisicas.get(npc.fisica_key);
-                if (fisica.vida <= 0)
+                auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
+
+                // actualizar input
+                inputSystem.actualizarInputMap(player);
+                const auto &inputMap = inputSystem.getInputMap();
+
+                // si se agotó la vida, convertimos en fantasma
+                if (fisicaPlayer.vida <= 0)
+                    fisicaPlayer.esFantasma = true;
+
+                // colocar bomba o stun
+                if (inputMap.at("placeBomb"))
                 {
-                    fisica.esFantasma = true;
+                    if (!fisicaPlayer.esFantasma)
+                        bombSystem.crearBomba(player, em, mapSystem);
+                    else
+                        fisicaPlayer.estuneo = true;
                 }
             }
 
-            if (inputMap.at("placeBomb") && fisicaPlayer.esFantasma == false)
-            {
-                bombSystem.crearBomba(player, em, mapSystem);
-            }
-            else if (inputMap.at("placeBomb") && fisicaPlayer.esFantasma == true)
-            {
-                fisicaPlayer.estuneo = true;
-            }
-            // 3 Actualizar bombas
+            // 2) Actualizar físicas globales
+            ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
+            float deltaTime = 0.016f; // o motorRaylib.getMotorDeJuego().getTiempoAcumulado();
+            scheduler.updateFisica();
+
+            // 3) Actualizar bombas
             bombSystem.updateBombs(em, deltaTime, mapSystem);
 
-            // 4) Actualizar IA:
+            // 4) Actualizar IA
             scheduler.updateIA();
 
             if (enableMoveOrDie)
-            {
                 gameplay.moveOrDie();
-            }
         }
     }
 
-    // 5) Actualizar sistema de audio
-    // soundEngine->update();
+    // 5) Marcar NPCs muertos como fantasmas
+    for (auto &npc : em.getEntitiesByType(EntityType::NPC))
+    {
+        auto &fisica = em.fisicas.get(npc.fisica_key);
+        if (fisica.vida <= 0)
+            fisica.esFantasma = true;
+    }
 
-    // 6) Comprobar condiciones del juego
+    // 6) Comprobar condiciones de juego
     comprobarJugadores();
-    comprobarEscena(em, player);
+    for (auto &player : players)
+        comprobarEscena(em, player);
+
+    // 7) (Opcional) actualizar audio
+    // soundEngine->update();
 }
+
 
 void Juego::bucleJuegoRender()
 {
@@ -620,16 +621,19 @@ bool Juego::getTiempo()
 
 void Juego::comprobarJugadores()
 {
-    auto &player = em.getEntityOfType(EntityType::PLAYER);
-    auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
-
-    auto NPCs = em.getEntitiesByType(EntityType::NPC);
-
-    if (fisicaPlayer.vida <= 0)
+    // Procesar todos los players
+    auto players = em.getEntitiesByType(EntityType::PLAYER);
+    for (auto &player : players)
     {
-        gameplay.aplicarModoFantasma(em, player);
+        auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
+        if (fisicaPlayer.vida <= 0)
+        {
+            gameplay.aplicarModoFantasma(em, player);
+        }
     }
 
+    // Procesar todos los NPCs
+    auto NPCs = em.getEntitiesByType(EntityType::NPC);
     for (auto &npc : NPCs)
     {
         auto &fisica = em.fisicas.get(npc.fisica_key);
@@ -639,6 +643,7 @@ void Juego::comprobarJugadores()
         }
     }
 }
+
 
 void Juego::comprobarEscena(EntityManager &em, Entity &p)
 {
@@ -740,10 +745,4 @@ void Juego::init()
     iniciarTodo();
 }
 
-void Juego::probarPowerUp()
-{
-    if (IsKeyPressed(KEY_P))
-    {
-        gameplay.aplicarPowerUp(em.getEntityOfType(EntityType::PLAYER), PowerUpType::BOMB_UP);
-    }
-}
+
