@@ -5,24 +5,24 @@
 Intro::Intro()
     : alpha(0.0f), fadingIn(true), logoVisible(true)
 {
-    // Se crea la implementación concreta del motor de sonido (FmodSoundEngine) usando el EntityManager de esta escena.
-    // soundSystem = std::make_unique<SoundSystem>(
-    //     std::make_unique<FmodSoundEngine>(em),
-    //     &em);
+    //Se crea la implementación concreta del motor de sonido (FmodSoundEngine) usando el EntityManager de esta escena.
+    soundSystem = std::make_unique<SoundSystem>(
+        std::make_unique<FmodSoundEngine>(em),
+        &em);
 }
 
 Intro::~Intro()
 {
-    // soundSystem->unloadBanksForScene("global", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
-    // soundSystem->unloadBanksForScene("EscenaGameplay", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    soundSystem->unloadBanksForScene("global", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    soundSystem->unloadBanksForScene("EscenaGameplay", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
 }
 
 void Intro::iniciarIntro()
 {
-    // soundSystem->unloadAllBanks();
-    // soundSystem->init("/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
-    // soundSystem->loadBanksForScene("global", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
-    // soundSystem->loadBanksForScene("EscenaGameplay", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    soundSystem->unloadAllBanks();
+    soundSystem->init("/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    soundSystem->loadBanksForScene("global", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    soundSystem->loadBanksForScene("EscenaGameplay", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
 
     Entity &musicaPartida = em.createEntity(EntityType::SOUND);
     fisicaComponent fisicaMusica{};

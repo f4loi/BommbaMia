@@ -12,7 +12,7 @@
 // ================================================================
 Pintura::Pintura(ElMotorRaylib &motorRaylib)
     : motorRaylib(motorRaylib),
-      // soundEngine(), // Asignar el shared_ptr
+      
       renderSys(motorRaylib, em),
       jugando(true),
       physics(),
@@ -29,6 +29,9 @@ Pintura::Pintura(ElMotorRaylib &motorRaylib)
       perdido(false),
       animacion(true)
 {
+    soundSystem = std::make_unique<SoundSystem>(
+        std::make_unique<FmodSoundEngine>(em),
+        &em);
     configurarEventos();
 }
 

@@ -3,7 +3,7 @@
 #include "escena.h"
 #include "sceneManager.h"
 #include "../../ENGINES/GraphicEngine/motorGrafico.h" // Motor gráfico
-#include "../../ENGINES/AlmondSE/AlmondSE.h"          // Interfaz AlmondSE
+#include "../../Sys/SoundSystem.h"
 
 class Seleccion : public Escena
 {
@@ -32,8 +32,7 @@ public:
     void manejarClicBoton();
 
 private:
-    
-    
+    std::unique_ptr<SoundSystem> soundSystem;
 };
 
-#endif 
+#endif

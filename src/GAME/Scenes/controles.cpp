@@ -1,8 +1,12 @@
 #include "controles.h"
+#include "../../ENGINES/AlmondSE/FmodSoundEngine.h"
 
 Controles::Controles()
     : physics()
 {
+    soundSystem = std::make_unique<SoundSystem>(
+        std::make_unique<FmodSoundEngine>(em),
+        &em);
 }
 Controles::~Controles()
 {
@@ -47,7 +51,6 @@ void Controles::bucleControlesRender()
     motorRaylib.controlesRender(em, physics);
     motorRaylib.acabarEscena();
 }
-
 
 void Controles::manejarClicBoton()
 {
