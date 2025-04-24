@@ -272,7 +272,7 @@ void Juego::init4players()
 
     em.createEntityComponents(player3, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2, buttonJugador);
 
-    Entity &player4 = em.createEntity(EntityType::NPC);
+    Entity &player4 = em.createEntity(EntityType::PLAYER);
     fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
     MiColor colorPersonalizadoNPC2(230, 41, 55, 255);
     renderComponent renderNpc3{size, colorPersonalizado2};
@@ -286,7 +286,7 @@ void Juego::init4players()
 
 void Juego::initNPCs()
 {
-    Entity &npc0 = em.createEntity(EntityType::PLAYER);
+    Entity &npc0 = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaJugador{
         2.0f,
         0,
@@ -541,8 +541,7 @@ void Juego::bucleJuegoUpdate()
 
     // 6) Comprobar condiciones de juego
     comprobarJugadores();
-    for (auto &player : players)
-        comprobarEscena(em, player);
+    comprobarEscena(em);
 
     // 7) (Opcional) actualizar audio
     // soundEngine->update();
@@ -645,100 +644,130 @@ void Juego::comprobarJugadores()
 }
 
 
-void Juego::comprobarEscena(EntityManager &em, Entity &p)
+void Juego::comprobarEscena(EntityManager &em)
 {
     int rondasTotales = gameplay.getRondasTotales();
-    auto &fisica = em.fisicas.get(p.fisica_key);
-    auto NPCs = em.getEntitiesByType(EntityType::NPC);
 
-    //--------caso 3: Jugador muere------------
-    if (fisica.vida <= 0.0f)
+    // 1) Recuperar todos los players y NPCs
+    auto players      = em.getEntitiesByType(EntityType::PLAYER);
+    auto npcs         = em.getEntitiesByType(EntityType::NPC);
+    size_t totalNPCs  = npcs.size();  // número al inicio de la ronda
+
+    // 2) Contar cuántos quedan vivos de cada tipo y guardar el último vivo
+    size_t vivosPlayers = 0;
+    Entity ultimoPlayerVivo;
+    for (auto &pl : players)
     {
-        if (NPCs.size() == 1)
+        auto &f = em.fisicas.get(pl.fisica_key);
+        if (f.vida > 0.0f)
         {
-            finalizarRonda(false, NPCs[0].getId());
+            vivosPlayers++;
+            ultimoPlayerVivo = pl;
         }
     }
 
+    size_t vivosNPCs = 0;
+    Entity ultimoNPCVivo;
+    for (auto &nc : npcs)
+    {
+        auto &f = em.fisicas.get(nc.fisica_key);
+        if (f.vida > 0.0f)
+        {
+            vivosNPCs++;
+            ultimoNPCVivo = nc;
+        }
+    }
+
+    // 3) Si sólo queda UNA entidad viva en total → fin de ronda inmediato
+    if (vivosPlayers + vivosNPCs == 1)
+    {
+        bool ganoPlayer = (vivosPlayers == 1);
+        Entity &ganador = ganoPlayer ? ultimoPlayerVivo : ultimoNPCVivo;
+        finalizarRonda(ganoPlayer, ganador.getId());
+        reset();
+        return;
+    }
+
+    // 4) Win/GameOver por rondas completas
     if (contPlayer == rondasTotales)
     {
-        contPlayer = 0;
-        contNPC = 0;
-        contNPC2 = 0;
-        contNPC3 = 0;
-        this->getESM()->SetAnterior(1);
-        this->getESM()->cambiarEstado("Win");
+        contPlayer = contNPC = contNPC2 = contNPC3 = 0;
+        getESM()->SetAnterior(1);
+        getESM()->cambiarEstado("Win");
+        return;
+    }
+    std::array<int*,3> conts = { &contNPC, &contNPC2, &contNPC3 };
+    for (size_t i = 0; i < npcs.size() && i < conts.size(); ++i)
+    {
+        if (*conts[i] == rondasTotales)
+        {
+            gameplay.determinarGanadorNPC(npcs[i].getId());
+            contPlayer = contNPC = contNPC2 = contNPC3 = 0;
+            getESM()->SetAnterior(1);
+            getESM()->cambiarEstado("GameOver");
+            return;
+        }
     }
 
-    for (auto &npc : NPCs)
+    // 5) Sólo si había NPCs al inicio Y ahora no queda ninguno → gana el último player vivo
+    if (totalNPCs > 0 && vivosNPCs == 0 && vivosPlayers > 0)
     {
-        auto &fisicaNPC = em.fisicas.get(npc.fisica_key);
-        if (contNPC == rondasTotales)
-        {
-            auto ganador = gameplay.determinarGanadorNPC(npc.getId());
-            contPlayer = 0;
-            contNPC = 0;
-            contNPC2 = 0;
-            contNPC3 = 0;
-            this->getESM()->SetAnterior(1);
-            this->getESM()->cambiarEstado("GameOver");
-            break;
-        }
-        if (contNPC2 == rondasTotales)
-        {
-            auto ganador = gameplay.determinarGanadorNPC(npc.getId());
-            contPlayer = 0;
-            contNPC = 0;
-            contNPC2 = 0;
-            contNPC3 = 0;
-            this->getESM()->SetAnterior(1);
-            this->getESM()->cambiarEstado("GameOver");
-            break;
-        }
-        if (contNPC3 == rondasTotales)
-        {
-            auto ganador = gameplay.determinarGanadorNPC(npc.getId());
-            contPlayer = 0;
-            contNPC = 0;
-            contNPC2 = 0;
-            contNPC3 = 0;
-            this->getESM()->SetAnterior(1);
-            this->getESM()->cambiarEstado("GameOver");
-            break;
-        }
-    }
-    //--------caso 2: Jugador mata NPCS------------
-    auto &fisicaNPC1 = em.fisicas.get(NPCs[0].fisica_key);
-    auto &fisicaNPC2 = em.fisicas.get(NPCs[1].fisica_key);
-    auto &fisicaNPC3 = em.fisicas.get(NPCs[2].fisica_key);
-    if (fisicaNPC1.vida <= 0.0f && fisicaNPC2.vida <= 0.0f && fisicaNPC3.vida <= 0.0f)
-    {
-        finalizarRonda(true, p.getId());
+        finalizarRonda(true, ultimoPlayerVivo.getId());
         reset();
+        return;
     }
-    //--------caso 1: Finaliza tiempo------------
-    if (getTiempo() == false)
+
+    // 6) Si se acaba el tiempo → sumar 1 punto de ronda a cada superviviente
+    if (!getTiempo())
     {
+        // Players
+        for (auto &pl : players)
+        {
+            auto &f = em.fisicas.get(pl.fisica_key);
+            if (f.vida > 0.0f)
+                contPlayer++;
+        }
+        // Hasta tres NPCs
+        for (size_t i = 0; i < npcs.size() && i < conts.size(); ++i)
+        {
+            auto &f = em.fisicas.get(npcs[i].fisica_key);
+            if (f.vida > 0.0f)
+                (*conts[i])++;
+        }
         reset();
+        return;
     }
 
-    // this->getESM()->SetAnterior(1);
-    // this->getESM()->cambiarEstado("Menu");
-
-    if (segundosIniciales == true && animacion == false && PausarJuego == false)
+    // 7) Gestión de segundos iniciales y animación previa
+    if (segundosIniciales && !animacion && !PausarJuego)
     {
         contadorCuadrosSegundosIniciales++;
         if (contadorCuadrosSegundosIniciales >= cuadrosSegundosIniciales)
-        {
             segundosIniciales = false;
-        }
     }
+
+    // 8) Forzar fin de ronda con ENTER → victoria al player con más vida
     if (IsKeyPressed(KEY_ENTER))
     {
-        finalizarRonda(true, p.getId());
+        Entity ganador;
+        float maxVida = -1.0f;
+        for (auto &pl : players)
+        {
+            auto &f = em.fisicas.get(pl.fisica_key);
+            if (f.vida > maxVida)
+            {
+                maxVida = f.vida;
+                ganador = pl;
+            }
+        }
+        finalizarRonda(true, ganador.getId());
         reset();
     }
 }
+
+
+
+
 
 void Juego::init()
 {

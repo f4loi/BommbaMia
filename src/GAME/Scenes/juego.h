@@ -72,7 +72,7 @@ public:
     void bucleJuegoUpdate();
     void bucleJuegoRender();
     bool getTiempo();
-    void comprobarEscena(EntityManager &em, Entity &p);
+    void comprobarEscena(EntityManager &em);
     void iniciarMap();
     void configurarEventos();
     void iniciarRonda();
