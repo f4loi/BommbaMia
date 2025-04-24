@@ -20,9 +20,12 @@
             "hasPath": false,
             "id": 1,
             "inPositionToPlaceBomb": false,
+            "rasgo1": 0.3,
+            "rasgo2": 0.5,
+            "rasgo3": 0.8,
             "tiempoEntreBombas": 0.3,
             "tiempoEsperando": 5.0,
-            "tieneBT": true,
+            "tieneBT": false,
             "totalPathDistance": 0.0,
             "utilityBehavior": {
                 "derecha": {

@@ -1245,22 +1245,26 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                     ImGui::Checkbox("Tiene BT", &new_tieneBT);
                     ImGui::Text("Tiene BT vale %d", new_tieneBT);
 
-                    static bool new_tieneBT = false;          
-                    ImGui::Checkbox("Tiene BT", &new_tieneBT);
-                    ImGui::Text("Tiene BT vale %d", new_tieneBT);
+                    static float new_rasgo1 = 0.0f;         
+                    ImGui::InputFloat("Rasgo1", &new_rasgo1, 0.1f, 1000.0f, "%.2f"); 
+                    ImGui::Text("Rasgo1 %d", new_rasgo1);
+
 
                     if (ImGui::Button("Guardar json y reiniciar"))
                     {
                         auto &iaComponent = em.ia.get(entities[current_entity_index].ia_key);
                         iaComponent.tieneBT = new_tieneBT;
-                        std::cout << "Estructura antes de modificar:\n" << datos.dump(4) << std::endl;
+                        iaComponent.rasgo1 = new_rasgo1;
+
+                        //std::cout << "Estructura antes de modificar:\n" << datos.dump(4) << std::endl;
                         if (datos.contains("npcs") && datos["npcs"].is_array() && !datos["npcs"].empty())
                         {
                             datos["npcs"][current_entity_index]["tieneBT"] = iaComponent.tieneBT;
+                            datos["npcs"][current_entity_index]["rasgo1"] = iaComponent.rasgo1;
                         }
-                        std::cout << "Estructura después de modificar:\n" << datos.dump(4) << std::endl;
+                        //std::cout << "Estructura después de modificar:\n" << datos.dump(4) << std::endl;
 
-                        std::cout<<"EL ID NUEVO ES "<<datos["npcs"][current_entity_index]["tieneBT"]<<"\n";
+                        //std::cout<<"EL ID NUEVO ES "<<datos["npcs"][current_entity_index]["tieneBT"]<<"\n";
                         managerdeia.GuardarJSON(datos, "/home/stamiz/almond_studio_abp24/src/utils/ia.json");
                         managerdeia.cargarNPC("/home/stamiz/almond_studio_abp24/src/utils/ia.json", em, entities[0] /*, entities[1], entities[2]*/);
                     }

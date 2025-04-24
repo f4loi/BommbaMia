@@ -323,9 +323,9 @@ float Huir::calculateUtility(EntityManager& em, Entity& e) {
 }
 
 float Camino::calculateUtility(EntityManager& em, Entity& e) {
+    //Previamente rasgo1 ,2 y 3 eran a b y c respectivamente. Ahora son un iacomponent para poder cambiarlo desde el json
     auto &iaComponent = em.ia.get(e.ia_key);
-    float a=0.3f, b=0.5f, c=0.8f;
-    float utilidad = pow(iaComponent.areaNidos,c) * pow(1-iaComponent.bloquesTotales,a) * pow(1-iaComponent.peligrosidad,b);
+    float utilidad = pow(iaComponent.areaNidos,iaComponent.rasgo3) * pow(1-iaComponent.bloquesTotales, iaComponent.rasgo1) * pow(1-iaComponent.peligrosidad, iaComponent.rasgo2);
     return utilidad;
     //de aqui falta ver el areaNido ya que devuleve un tipo conexion y deberia devolver un float
 }

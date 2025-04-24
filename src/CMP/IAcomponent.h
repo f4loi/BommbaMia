@@ -45,6 +45,10 @@ struct iaComponent {
     float bombaCercana{0.0f};
     bool  puedePW{false}; // Indica si el NPC puede recoger un powerup
 
+    float rasgo1{0.0f};
+    float rasgo2{0.0f};
+    float rasgo3{0.0f};
+
     // Crear hijos del nodo primero
     std::shared_ptr<NodoPrimerNivel> Huir; 
     std::shared_ptr<NodoPrimerNivel> Camino;     
