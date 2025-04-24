@@ -7,7 +7,7 @@
 #include "../../utils/Const.h"
 #include "../../utils/levelLoader.h"
 #include "selecPersonajes.h"
-
+#include "../../ENGINES/AlmondSE/FmodSoundEngine.h"
 
 // ================================================================
 //                CONSTRUCTOR Y DESTRUCTOR
@@ -32,6 +32,9 @@ Juego::Juego(ElMotorRaylib &motorRaylib)
       perdido(false),
       animacion(true)
 {
+    soundSystem = std::make_unique<SoundSystem>(
+        std::make_unique<FmodSoundEngine>(em),
+        &em);
     configurarEventos();
 }
 
@@ -357,7 +360,6 @@ void Juego::iniciarEntidades()
         initNPCs();
         break;
     }
-    
 }
 
 void Juego::iniciarMap()
@@ -418,7 +420,7 @@ void Juego::iniciarTodo()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
 
     iniciarMap();
-    //iniciarIA();
+    // iniciarIA();
     physics.init(em);
 
     motorRaylib.iniciarMotor();
@@ -547,7 +549,6 @@ void Juego::bucleJuegoUpdate()
     // soundEngine->update();
 }
 
-
 void Juego::bucleJuegoRender()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
@@ -643,15 +644,14 @@ void Juego::comprobarJugadores()
     }
 }
 
-
 void Juego::comprobarEscena(EntityManager &em)
 {
     int rondasTotales = gameplay.getRondasTotales();
 
     // 1) Recuperar todos los players y NPCs
-    auto players      = em.getEntitiesByType(EntityType::PLAYER);
-    auto npcs         = em.getEntitiesByType(EntityType::NPC);
-    size_t totalNPCs  = npcs.size();  // número al inicio de la ronda
+    auto players = em.getEntitiesByType(EntityType::PLAYER);
+    auto npcs = em.getEntitiesByType(EntityType::NPC);
+    size_t totalNPCs = npcs.size(); // número al inicio de la ronda
 
     // 2) Contar cuántos quedan vivos de cada tipo y guardar el último vivo
     size_t vivosPlayers = 0;
@@ -696,7 +696,7 @@ void Juego::comprobarEscena(EntityManager &em)
         getESM()->cambiarEstado("Win");
         return;
     }
-    std::array<int*,3> conts = { &contNPC, &contNPC2, &contNPC3 };
+    std::array<int *, 3> conts = {&contNPC, &contNPC2, &contNPC3};
     for (size_t i = 0; i < npcs.size() && i < conts.size(); ++i)
     {
         if (*conts[i] == rondasTotales)
@@ -765,13 +765,7 @@ void Juego::comprobarEscena(EntityManager &em)
     }
 }
 
-
-
-
-
 void Juego::init()
 {
     iniciarTodo();
 }
-
-

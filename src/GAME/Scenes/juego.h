@@ -8,14 +8,14 @@
 #include "../../Sys/BombSystem.h"
 #include "../../Sys/InputSystem.h"
 #include "../../Sys/EventSystem.h"
-#include "../../ENGINES/AlmondSE/FmodSoundEngine.h"
 #include "../../GAME/Scenes/escena.h"
 #include "../../GAME/Scenes/sceneManager.h"
 #include "../../Sys/MapSystem.h"
 #include "../../utils/Scheduler/Scheduler.h"
+#include "../../Sys/SoundSystem.h"
 // #include "../../Sys/Enemy.h"
 #include <vector>
-#include <memory> // Para std::unique_ptr
+#include <memory>
 
 class Juego : public Escena
 {
@@ -31,6 +31,7 @@ private:
     MapSystem mapSystem;
     EventSystem eventSystem;
     Scheduler scheduler;
+    std::unique_ptr<SoundSystem> soundSystem;
 
     //Enemy enemy;
 

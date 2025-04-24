@@ -3,7 +3,7 @@
 #include "escena.h"
 #include "sceneManager.h"
 #include "../../ENGINES/GraphicEngine/motorGrafico.h" // Motor gráfico
-#include "../../ENGINES/AlmondSE/AlmondSE.h"          // Interfaz AlmondSE
+#include "../../Sys/SoundSystem.h"
 
 class Ajustes : public Escena
 {
@@ -32,13 +32,14 @@ public:
     void volumenMusica(); // Ajusta el volumen de la música
     void volumenSFX();    // Ajusta el volumen de los efectos de sonido
 
-    //variables
+    // variables
     float valor_musica = 0.78;
-    float valor_sfx = 0.78; 
+    float valor_sfx = 0.78;
 
 private:
-    
-    
+    std::unique_ptr<SoundSystem> soundSystem;
+    EntityManager em;
+
 };
 
-#endif 
+#endif

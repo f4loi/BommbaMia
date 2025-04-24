@@ -8,7 +8,7 @@
 #include "../../Sys/BombSystem.h"
 #include "../../Sys/InputSystem.h"
 #include "../../Sys/EventSystem.h"
-#include "../../ENGINES/AlmondSE/FmodSoundEngine.h"
+#include "../../Sys/SoundSystem.h"
 #include "../../GAME/Scenes/escena.h"
 #include "../../GAME/Scenes/sceneManager.h"
 #include "../../Sys/MapSystem.h"
@@ -29,6 +29,7 @@ private:
     InputSystem inputSystem;
     MapSystem mapSystem;
     EventSystem eventSystem;
+    std::unique_ptr<SoundSystem> soundSystem;
     // Enemy enemy;
 
     bool jugando;
