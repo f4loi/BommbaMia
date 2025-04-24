@@ -69,6 +69,8 @@ class NodoPrimerNivel : public NodoUB {
         void addChild(std::shared_ptr<NodoUB> child){
             childs.push_back(child);
         }
+        
+        NodoClass getNodoClass(){return nodoClass;};
 
         virtual float calculateUtility(EntityManager& em, Entity& e) = 0;
 

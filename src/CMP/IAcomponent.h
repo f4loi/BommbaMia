@@ -63,6 +63,9 @@ struct iaComponent {
     std::shared_ptr<NodoUB> crearCamino;
 
     NodoClass nodoActual;
+    float utilidadNodoActual{0.0f};
+
+    float tozudez{0.0f};
 
     std::vector<Conexion*>  camino;
     std::vector<Conexion*>  caminoHuida;

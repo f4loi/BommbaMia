@@ -1250,12 +1250,16 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                     ImGui::Text("Rasgo1 %d", new_rasgo1);
 
                     static float new_rasgo2 = 0.0f;         
-                    ImGui::InputFloat("Rasgo1", &new_rasgo2, 0.1f, 1000.0f, "%.2f"); 
+                    ImGui::InputFloat("Rasgo2", &new_rasgo2, 0.1f, 1000.0f, "%.2f"); 
                     ImGui::Text("Rasgo2 %d", new_rasgo2);
 
                     static float new_rasgo3 = 0.0f;         
-                    ImGui::InputFloat("Rasgo1", &new_rasgo3, 0.1f, 1000.0f, "%.2f"); 
+                    ImGui::InputFloat("Rasgo3", &new_rasgo3, 0.1f, 1000.0f, "%.2f"); 
                     ImGui::Text("Rasgo3 %d", new_rasgo3);
+
+                    static float new_tozudez = 0.0f;         
+                    ImGui::InputFloat("Tozudez", &new_tozudez, 0.1f, 1.0f, "%.2f"); 
+                    ImGui::Text("Todzudez %d", new_tozudez);
 
 
                     if (ImGui::Button("Guardar json y reiniciar"))
@@ -1265,6 +1269,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                         iaComponent.rasgo1 = new_rasgo1;
                         iaComponent.rasgo2 = new_rasgo2;
                         iaComponent.rasgo3 = new_rasgo3;
+                        iaComponent.tozudez = new_tozudez;
 
                         //std::cout << "Estructura antes de modificar:\n" << datos.dump(4) << std::endl;
                         if (datos.contains("npcs") && datos["npcs"].is_array() && !datos["npcs"].empty())
@@ -1273,6 +1278,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                             datos["npcs"][current_entity_index]["rasgo1"] = iaComponent.rasgo1;
                             datos["npcs"][current_entity_index]["rasgo2"] = iaComponent.rasgo2;
                             datos["npcs"][current_entity_index]["rasgo3"] = iaComponent.rasgo3;
+                            datos["npcs"][current_entity_index]["tozudez"] = iaComponent.tozudez;
                         }
                         //std::cout << "Estructura después de modificar:\n" << datos.dump(4) << std::endl;
 

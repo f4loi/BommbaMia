@@ -22,9 +22,10 @@ void iaManager::cargarNPC(const std::string& ruta, EntityManager& em, Entity& e1
         iaComponent.tiempoEsperando   = datosNPCs["npcs"][0]["tiempoEsperando"];
         iaComponent.dangerLevel       = datosNPCs["npcs"][0]["dangerLevel"];
         iaComponent.distanceToBomb    = datosNPCs["npcs"][0]["distanceToBomb"];
-        iaComponent.rasgo1                 = datosNPCs["npcs"][0]["rasgo1"];
-        iaComponent.rasgo2                 = datosNPCs["npcs"][0]["rasgo2"];
-        iaComponent.rasgo3                 = datosNPCs["npcs"][0]["rasgo3"];
+        iaComponent.rasgo1            = datosNPCs["npcs"][0]["rasgo1"];
+        iaComponent.rasgo2            = datosNPCs["npcs"][0]["rasgo2"];
+        iaComponent.rasgo3            = datosNPCs["npcs"][0]["rasgo3"];
+        iaComponent.tozudez           = datosNPCs["npcs"][0]["tozudez"];
     }
     /*
     if(datosNPCs["npcs"][1]["id"] == 2){

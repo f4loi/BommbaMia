@@ -20,13 +20,14 @@
             "hasPath": false,
             "id": 1,
             "inPositionToPlaceBomb": false,
-            "rasgo1": 0.3,
+            "rasgo1": 0.30000001192092896,
             "rasgo2": 0.5,
-            "rasgo3": 0.8,
+            "rasgo3": 0.699999988079071,
             "tiempoEntreBombas": 0.3,
             "tiempoEsperando": 5.0,
             "tieneBT": true,
             "totalPathDistance": 0.0,
+            "tozudez": 0.0,
             "utilityBehavior": {
                 "derecha": {
                     "hijo1": "moverNPC",

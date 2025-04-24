@@ -182,7 +182,6 @@ TaskStatus NodoUB::invoke(std::vector<std::vector<int>> mapa, EntityManager& em,
 TaskStatus NodoPrimerNivel::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
     // std::cout<<"Ejecuto nodo Huir\n";
     auto &iaComponent = em.ia.get(e.ia_key);
-    iaComponent.nodoActual = nodoClass;
 
     int i = 0;
     TaskStatus r = TaskStatus::WAITING;
@@ -404,6 +403,34 @@ void Root::evaluateAndExecute(std::vector<std::vector<int>> mapa, EntityManager&
 
     }
     std::cout<<"|||||||||||||||||||||||||||||||\n";
+
+    /*
+        Si la accion no era la misma que la anterior (si lo era la va a ejecutar pase lo que pase)
+        pero estaba dentro del rango de tozudez (es lo suficientemente tozudo como para no querer cambiar)
+        entonces ejecuto la misma que estaba ejecutado 
+
+        TOZUDEZ: maxUtility = 0.19, utilidadNodoActual = 0.7
+        0.19-0.7 = 0.5
+        Si mi tozudez es de 0.2 esto difiere mucho, entonces no va a cambiar. Entonces no entra en el if. 0.5 es < que 0.2 y no entra. 
+        De este modo 1 es MUY TOZUDO porque siempre hara la misma accion y 0 es poco tozudo porque siempre que pueda cambiara a la mas optima
+    */
+    if(iacomponentVariables.nodoActual != bestAction->getNodoClass() && abs(maxUtility-iacomponentVariables.utilidadNodoActual) < iacomponentVariables.tozudez){
+        switch(iacomponentVariables.nodoActual){
+            case NodoClass::ATACAR:
+                bestAction = iacomponentVariables.Atacar;
+            case NodoClass::CAMINO:
+                bestAction = iacomponentVariables.Camino;
+            case NodoClass::HUIR:
+                bestAction = iacomponentVariables.Huir;
+            case NodoClass::POWERUP:
+                bestAction = iacomponentVariables.RecogerPowerup;
+            case NodoClass::WAIT:
+                bestAction = iacomponentVariables.Wait;
+        }
+    }
+
+    iacomponentVariables.nodoActual = bestAction->getNodoClass();
+    iacomponentVariables.utilidadNodoActual = maxUtility;
 
     if (bestAction) {
         bestAction->invoke(mapa, em, e, iaSystem, bombsystem, mapsystem, end);
