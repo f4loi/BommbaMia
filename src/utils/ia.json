@@ -22,7 +22,7 @@
             "inPositionToPlaceBomb": false,
             "tiempoEntreBombas": 0.3,
             "tiempoEsperando": 5.0,
-            "tieneBT": false,
+            "tieneBT": true,
             "totalPathDistance": 0.0,
             "utilityBehavior": {
                 "derecha": {

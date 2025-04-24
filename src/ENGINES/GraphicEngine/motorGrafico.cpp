@@ -1245,6 +1245,10 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                     ImGui::Checkbox("Tiene BT", &new_tieneBT);
                     ImGui::Text("Tiene BT vale %d", new_tieneBT);
 
+                    static bool new_tieneBT = false;          
+                    ImGui::Checkbox("Tiene BT", &new_tieneBT);
+                    ImGui::Text("Tiene BT vale %d", new_tieneBT);
+
                     if (ImGui::Button("Guardar json y reiniciar"))
                     {
                         auto &iaComponent = em.ia.get(entities[current_entity_index].ia_key);
