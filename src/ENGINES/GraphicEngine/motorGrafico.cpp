@@ -234,6 +234,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
                     apertura2,
                     penumbra2);
                 render.cargadoEnElArbolFoco = true;
+                render.SusDatosEnElArbol->setSepinta(false);
             }
             else
             {
@@ -614,8 +615,21 @@ void ElMotorRaylib::gameRender(EntityManager &em,
             if (fisicaPlayer.estuneo)
             {
                 fisicaPlayer.tiempoCarga += MotorDeJuegoPropio.getTiempoAcumulado();
+                //fisicaPlayer.tiempoCarga += 0.016f
                 float progreso = std::clamp(fisicaPlayer.tiempoCarga / 1.0f, 0.0f, 1.0f);
-                renderPlayer.color.a = 127 + (progreso * (255 - 127));
+                //renderPlayer.color.a = 127 + (progreso * (255 - 127));
+                auto entidad2 = renderPlayer.TieneFoco->getEntidad();
+
+                        if (auto *entidadLuz2 = dynamic_cast<AlmondEntidadLuz *>(entidad2))
+                        {
+                            glm::vec3 colorInicio = glm::vec3(1.0f, 1.0f, 0.3f); // amarillo suave
+                            glm::vec3 colorFinal  = glm::vec3(1.0f, 0.3f, 0.0f); // rojo-anaranjado
+
+                            // Interpolación entre colorInicio y colorFinal según progreso
+                            glm::vec3 colorInterpolado = glm::mix(colorInicio, colorFinal, progreso);
+
+                            entidadLuz2->setIntensidad(colorInterpolado);
+                        }
 
                 if (fisicaPlayer.tiempoCarga >= 1.0f)
                     fisicaPlayer.cargaCompletada = true;
@@ -627,7 +641,16 @@ void ElMotorRaylib::gameRender(EntityManager &em,
                         fisicaPlayer.tiempoCarga = 0.0f;
                         fisicaPlayer.cargaCompletada = false;
                         fisicaPlayer.estuneo = false;
-                        renderPlayer.color.a = 127;
+                        //renderPlayer.color.a = 127;
+                        auto entidad = renderPlayer.TieneFoco->getEntidad();
+
+                        if (auto *entidadLuz = dynamic_cast<AlmondEntidadLuz *>(entidad))
+                        {
+                            // Calculamos la matriz de vista usando lookAt y las variables de la cámara
+                            glm::vec3 colorEstuneo = glm::vec3(1.0f, 1.0f, 0.3f); // Posición del foco
+                            entidadLuz->setIntensidad(colorEstuneo);
+                        }
+
                     }
                 }
             }
