@@ -300,6 +300,20 @@ TaskStatus CrearCamino::run(std::vector<std::vector<int>> mapa, EntityManager& e
     return TaskStatus::SUCCESS;
 }
 
+TaskStatus EscogerFoco::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
+    std::cout<<"Escojo enemigo\n";
+    return TaskStatus::SUCCESS;
+}
+
+TaskStatus MoverFoco::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
+    std::cout<<"Muevo a enemigo\n";
+    return TaskStatus::SUCCESS;
+}
+TaskStatus AtacarFoco::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
+    std::cout<<"Ataco a enemigo\n";
+    return TaskStatus::SUCCESS;
+}
+
 /*
     ==============================================================
                         EVALUATE DE CADA NODO
@@ -351,6 +365,16 @@ float RecogerPowerup::calculateUtility(EntityManager& em, Entity& e) {
     float utilidad = iaComponent.puedePW * (pow(1 - iaComponent.peligrosidad, a) * pow(iaComponent.distanciaPW, b) * pow(1 - iaComponent.pwObtenidos, c));
     return utilidad;
 
+}
+
+float Foco::calculateUtility(EntityManager& em, Entity& e) {
+    return 0;
+    // if(mode == Mode::LEFT){
+    //     return hasPath*(1-dangerLevel);
+    // }else{
+    //     return (1-hasPath) + (1-canEscapeAfterBomb);
+    // }
+        
 }
 
 /*

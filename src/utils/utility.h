@@ -23,7 +23,8 @@ enum struct NodoClass {
     ATACAR,
     HUIR,
     CAMINO,
-    POWERUP
+    POWERUP,
+    FOCO
 };
 
 enum class TaskStatus{
@@ -92,8 +93,6 @@ class Root {
 };
 
 
-
-
 // Nodo: Crear Camino de Huida
 class Huir : public NodoPrimerNivel {
     public:
@@ -138,6 +137,13 @@ class Wait : public NodoPrimerNivel {
         float calculateUtility(EntityManager& em, Entity& e) override;
 };
 
+class Foco : public NodoPrimerNivel {
+    public:
+        Foco() : NodoPrimerNivel(NodoClass::FOCO) {}
+        float calculateUtility(EntityManager& em, Entity& e) override;
+
+};
+
 
 //-----------------------------------------------------------------------------------
 //-----------------------------------------------------------------------------------
@@ -161,6 +167,26 @@ class CrearCamino : public NodoUB{
         CrearCamino() = default;
         TaskStatus run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) override;
 };
+
+//Nodos modo Foco
+class EscogerFoco : public NodoUB{
+    public:
+        EscogerFoco() = default;
+        TaskStatus run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) override;
+};
+
+class MoverFoco : public NodoUB{
+    public:
+        MoverFoco() = default;
+        TaskStatus run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) override;
+};
+
+class AtacarFoco : public NodoUB{
+    public:
+        AtacarFoco() = default;
+        TaskStatus run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) override;
+};
+
 
 
 

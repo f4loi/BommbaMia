@@ -1180,7 +1180,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
         }
         ImGui::End();
 
-        std::ifstream archivo("/home/stamiz/almond_studio_abp24/src/utils/ia.json");
+        std::ifstream archivo("/home/yuri/Escritorio/almond_studio_abp24/src/utils/ia.json");
         nlohmann::json datos;
         archivo >> datos;
         archivo.close();
@@ -1283,8 +1283,8 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                         //std::cout << "Estructura después de modificar:\n" << datos.dump(4) << std::endl;
 
                         //std::cout<<"EL ID NUEVO ES "<<datos["npcs"][current_entity_index]["tieneBT"]<<"\n";
-                        managerdeia.GuardarJSON(datos, "/home/stamiz/almond_studio_abp24/src/utils/ia.json");
-                        managerdeia.cargarNPC("/home/stamiz/almond_studio_abp24/src/utils/ia.json", em, entities[0] /*, entities[1], entities[2]*/);
+                        managerdeia.GuardarJSON(datos, "/home/yuri/Escritorio/almond_studio_abp24/src/utils/ia.json");
+                        managerdeia.cargarNPC("/home/yuri/Escritorio/almond_studio_abp24/src/utils/ia.json", em, entities[0] /*, entities[1], entities[2]*/);
                     }
 
                 }

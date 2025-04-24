@@ -81,7 +81,7 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
 
     iaComponent.moverNPC        = std::make_shared<MoverNPC>();
     iaComponent.colocarBomba    = std::make_shared<ColocarBomba>();
-    iaComponent.crearCamino    = std::make_shared<CrearCamino>();
+    iaComponent.crearCamino     = std::make_shared<CrearCamino>();
 
     iaComponent.root->addChild(iaComponent.Huir);
     iaComponent.root->addChild(iaComponent.Camino);
@@ -102,8 +102,15 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
 
     iaComponent.RecogerPowerup->addChild(iaComponent.crearCamino);
     iaComponent.RecogerPowerup->addChild(iaComponent.moverNPC);
+    
+    iaComponent.rootModoFoco    = std::make_shared<Foco>();
+    iaComponent.escogerFoco     = std::make_shared<EscogerFoco>();
+    iaComponent.moverFoco       = std::make_shared<MoverFoco>();
+    iaComponent.atacarFoco      = std::make_shared<AtacarFoco>();
 
-
+    iaComponent.rootModoFoco->addChild(iaComponent.escogerFoco);
+    iaComponent.rootModoFoco->addChild(iaComponent.moverFoco);
+    iaComponent.rootModoFoco->addChild(iaComponent.atacarFoco);
 }
 
 // ============================================================================================================0
@@ -116,33 +123,38 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
 void IASystem::ejecutarUtility(EntityManager& em, Entity& entidad, std::vector<std::vector<int>> mapa, BombSystem& bombsystem, MapSystem& mapsystem) {
 
     auto &iaComponent = em.ia.get(entidad.ia_key);
+    auto &fisicaComponent = em.fisicas.get(entidad.fisica_key);
 
     auto start = std::chrono::high_resolution_clock::now();
     auto end = start + std::chrono::milliseconds(50);
 
     // Recalcular las variables para las funciones de utilidad
-    iaComponent.dangerLevel             = calcularDanger(em, entidad, mapa);  // Nivel de peligro actual (0.0 a 1.0)
-    iaComponent.distanceToBomb          = calcularBombaCercana(em, entidad);  // Distancia a la bomba más cercana
-    iaComponent.distanceToTarget        = calcularDistanciaToTarget(em, entidad);  // Distancia al objetivo
-    iaComponent.distanceTraveled        = calcularDistanceTraveled(em, entidad);
-    iaComponent.hasPath                 = !iaComponent.camino.empty();                      // Indica si ya hay un camino calculado                 (TRUE = 1 | FALSE = 0)
-    iaComponent.canEscapeAfterBomb      = calcularCanEscapeAfterBomb(em, entidad, mapa);    // Si puede escapar después de poner una bomba                                (TRUE = 1 | FALSE = 0)
-    iaComponent.peligrosidad            = peligrosidadEnUnPunto(em,entidad,mapa);           // Peligrosidad de la casilla actual
-    iaComponent.distanciaPW             = distanciaPowerUp(em,entidad);              // Distancia al powerup
-    iaComponent.pwObtenidos             = pwObtenidos(em,entidad);             // Powerups obtenidos
-    //iaComponent.areaNidos               = valorarCasillas();             // Area de nidos
-    iaComponent.bloquesTotales          = bloquesTotales(em,mapa);          // Bloques totales
-    iaComponent.distanciaNPC            = enemigosCercanos(em,entidad);          // Distancia a los enemigos
-    iaComponent.bombaCercana            = bombasCercanas(em,entidad,mapa);          // Distancia a las bomb
-    
-    // Ejecutar el UB
-    iaComponent.root->evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem, end);
+    if(!fisicaComponent.esFantasma){
+        iaComponent.dangerLevel             = calcularDanger(em, entidad, mapa);  // Nivel de peligro actual (0.0 a 1.0)
+        iaComponent.distanceToBomb          = calcularBombaCercana(em, entidad);  // Distancia a la bomba más cercana
+        iaComponent.distanceToTarget        = calcularDistanciaToTarget(em, entidad);  // Distancia al objetivo
+        iaComponent.distanceTraveled        = calcularDistanceTraveled(em, entidad);
+        iaComponent.hasPath                 = !iaComponent.camino.empty();                      // Indica si ya hay un camino calculado                 (TRUE = 1 | FALSE = 0)
+        iaComponent.canEscapeAfterBomb      = calcularCanEscapeAfterBomb(em, entidad, mapa);    // Si puede escapar después de poner una bomba                                (TRUE = 1 | FALSE = 0)
+        iaComponent.peligrosidad            = peligrosidadEnUnPunto(em,entidad,mapa);           // Peligrosidad de la casilla actual
+        iaComponent.distanciaPW             = distanciaPowerUp(em,entidad);              // Distancia al powerup
+        iaComponent.pwObtenidos             = pwObtenidos(em,entidad);             // Powerups obtenidos
+        //iaComponent.areaNidos               = valorarCasillas();             // Area de nidos
+        iaComponent.bloquesTotales          = bloquesTotales(em,mapa);          // Bloques totales
+        iaComponent.distanciaNPC            = enemigosCercanos(em,entidad);          // Distancia a los enemigos
+        iaComponent.bombaCercana            = bombasCercanas(em,entidad,mapa);          // Distancia a las bomb
+        
+        // Ejecutar el UB
+        iaComponent.root->evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem, end);
+    } else{
+        iaComponent.rootModoFoco->run(mapa, em, entidad, *this, bombsystem, mapsystem, end);
+    }
+
 }
 
 
 
-void IASystem::ejecutarIASlice(EntityManager &em, Entity &entidad,  std::vector<std::vector<int>> &mapa,
-                                BombSystem &bombsystem, MapSystem &mapsystem, float tiempoMaximo) {
+void IASystem::ejecutarIASlice(EntityManager &em, Entity &entidad,  std::vector<std::vector<int>> &mapa, BombSystem &bombsystem, MapSystem &mapsystem, float tiempoMaximo) {
     auto start = std::chrono::high_resolution_clock::now();
     bool completado = false;
     while (!completado) {
@@ -162,43 +174,57 @@ void IASystem::ejecutarIASlice(EntityManager &em, Entity &entidad,  std::vector<
 //   - sliceStep == 1: Evalúa y ejecuta el selector A* (o Utility Behavior).
 //   - sliceStep == 2: Evalúa y ejecuta el selector de acciones (mover, colocar bomba, etc.).
 // Retorna true cuando la actualización completa se ha realizado.
-bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vector<int>> &mapa,
-                      BombSystem &bombsystem, MapSystem &mapsystem) {
+bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vector<int>> &mapa, BombSystem &bombsystem, MapSystem &mapsystem) {
     auto &iaComponent = em.ia.get(entidad.ia_key);
+    auto &fisicaComponent = em.fisicas.get(entidad.fisica_key);
+
 
     auto start = std::chrono::high_resolution_clock::now();
     auto end = start + std::chrono::milliseconds(500000);
 
     if (iaComponent.sliceStep == 0) {
         // Paso 0: Actualizar variables de utilidad.
-        iaComponent.dangerLevel        = calcularDanger(em, entidad, mapa);
-        iaComponent.distanceToBomb     = calcularBombaCercana(em, entidad);
-        iaComponent.distanceToTarget   = calcularDistanciaToTarget(em, entidad);
-        iaComponent.distanceTraveled   = calcularDistanceTraveled(em, entidad);
-        iaComponent.hasPath            = !iaComponent.camino.empty();
-        iaComponent.canEscapeAfterBomb = calcularCanEscapeAfterBomb(em, entidad, mapa);
-        iaComponent.peligrosidad            = peligrosidadEnUnPunto(em,entidad,mapa);           // Peligrosidad de la casilla actual
-        iaComponent.distanciaPW             = distanciaPowerUp(em,entidad);              // Distancia al powerup
-        iaComponent.pwObtenidos             = pwObtenidos(em,entidad);
-        iaComponent.areaNidos               = calcularEspacioLibre(em,entidad,mapa);             // Area de nidos
-        iaComponent.bloquesTotales          = bloquesTotales(em,mapa);          // Bloques totales
-        iaComponent.distanciaNPC            = enemigosCercanos(em,entidad);          // Distancia a los enemigos
-        iaComponent.bombaCercana            = bombasCercanas(em,entidad,mapa);          // Distancia a las bomba
-        iaComponent.puedePW                 = alcanzaUnPW(em, entidad, mapa); // Indica si el NPC puede recoger un powerup
+        if(!fisicaComponent.esFantasma){
+            iaComponent.dangerLevel        = calcularDanger(em, entidad, mapa);
+            iaComponent.distanceToBomb     = calcularBombaCercana(em, entidad);
+            iaComponent.distanceToTarget   = calcularDistanciaToTarget(em, entidad);
+            iaComponent.distanceTraveled   = calcularDistanceTraveled(em, entidad);
+            iaComponent.hasPath            = !iaComponent.camino.empty();
+            iaComponent.canEscapeAfterBomb = calcularCanEscapeAfterBomb(em, entidad, mapa);
+            iaComponent.peligrosidad            = peligrosidadEnUnPunto(em,entidad,mapa);           // Peligrosidad de la casilla actual
+            iaComponent.distanciaPW             = distanciaPowerUp(em,entidad);              // Distancia al powerup
+            iaComponent.pwObtenidos             = pwObtenidos(em,entidad);
+            iaComponent.areaNidos               = calcularEspacioLibre(em,entidad,mapa);             // Area de nidos
+            iaComponent.bloquesTotales          = bloquesTotales(em,mapa);          // Bloques totales
+            iaComponent.distanciaNPC            = enemigosCercanos(em,entidad);          // Distancia a los enemigos
+            iaComponent.bombaCercana            = bombasCercanas(em,entidad,mapa);          // Distancia a las bomba
+            iaComponent.puedePW                 = alcanzaUnPW(em, entidad, mapa); // Indica si el NPC puede recoger un powerup
+        }else{
+            iaComponent.rootModoFoco->run(mapa, em, entidad, *this, bombsystem, mapsystem, end);
+        }
         iaComponent.sliceStep = 1;
         return false;
     }
     else if (iaComponent.sliceStep == 1) {
         // Paso 1: Evaluar y ejecutar el selector A* o Utility Behavior.
         if(iaComponent.root != nullptr){
-            iaComponent.root->evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem, end);
+            if(!fisicaComponent.esFantasma){
+                iaComponent.root->evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem, end);
+            }else{
+                iaComponent.rootModoFoco->run(mapa, em, entidad, *this, bombsystem, mapsystem, end);
+            }
             iaComponent.sliceStep = 2;
+
             return false;
         }
     }
     else if (iaComponent.sliceStep == 2) {
         // Paso 2: Evaluar y ejecutar el selector de acciones.
-        iaComponent.root->evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem, end);
+        if(!fisicaComponent.esFantasma){
+            iaComponent.root->evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem, end);
+        }else{
+            iaComponent.rootModoFoco->run(mapa, em, entidad, *this, bombsystem, mapsystem, end);
+        }
         iaComponent.sliceStep = 0; // Reiniciar para la siguiente actualización.
         return true;
     }
@@ -1037,6 +1063,15 @@ bool IASystem::enRangoMapa(int x, int y){
     } 
     return false;
 }
+
+
+// void AIFoco(){
+//     float dx = dxPlayer - dxEnemy;
+//     float dy = dyPlayer - dyEnemy;
+// }
+
+
+
 /*
     Nodo recogerPW
     - U = CH * (1-P)^a * Dpw^b * (1-pwObtenidos)^c

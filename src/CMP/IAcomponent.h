@@ -62,6 +62,13 @@ struct iaComponent {
     std::shared_ptr<NodoUB> colocarBomba;
     std::shared_ptr<NodoUB> crearCamino;
 
+    //Foco
+    std::shared_ptr<NodoPrimerNivel> rootModoFoco;
+
+    std::shared_ptr<NodoUB> escogerFoco;
+    std::shared_ptr<NodoUB> moverFoco;
+    std::shared_ptr<NodoUB> atacarFoco;
+
     NodoClass nodoActual;
     float utilidadNodoActual{0.0f};
 
