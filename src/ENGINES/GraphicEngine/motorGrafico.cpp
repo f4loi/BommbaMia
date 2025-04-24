@@ -1249,18 +1249,30 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                     ImGui::InputFloat("Rasgo1", &new_rasgo1, 0.1f, 1000.0f, "%.2f"); 
                     ImGui::Text("Rasgo1 %d", new_rasgo1);
 
+                    static float new_rasgo2 = 0.0f;         
+                    ImGui::InputFloat("Rasgo1", &new_rasgo2, 0.1f, 1000.0f, "%.2f"); 
+                    ImGui::Text("Rasgo2 %d", new_rasgo2);
+
+                    static float new_rasgo3 = 0.0f;         
+                    ImGui::InputFloat("Rasgo1", &new_rasgo3, 0.1f, 1000.0f, "%.2f"); 
+                    ImGui::Text("Rasgo3 %d", new_rasgo3);
+
 
                     if (ImGui::Button("Guardar json y reiniciar"))
                     {
                         auto &iaComponent = em.ia.get(entities[current_entity_index].ia_key);
                         iaComponent.tieneBT = new_tieneBT;
                         iaComponent.rasgo1 = new_rasgo1;
+                        iaComponent.rasgo2 = new_rasgo2;
+                        iaComponent.rasgo3 = new_rasgo3;
 
                         //std::cout << "Estructura antes de modificar:\n" << datos.dump(4) << std::endl;
                         if (datos.contains("npcs") && datos["npcs"].is_array() && !datos["npcs"].empty())
                         {
                             datos["npcs"][current_entity_index]["tieneBT"] = iaComponent.tieneBT;
                             datos["npcs"][current_entity_index]["rasgo1"] = iaComponent.rasgo1;
+                            datos["npcs"][current_entity_index]["rasgo2"] = iaComponent.rasgo2;
+                            datos["npcs"][current_entity_index]["rasgo3"] = iaComponent.rasgo3;
                         }
                         //std::cout << "Estructura después de modificar:\n" << datos.dump(4) << std::endl;
 
