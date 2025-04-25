@@ -19,23 +19,23 @@
     INPUTS  -> NO
     OUTPUTS -> un int pero ns pa q
     */
-int main() {
-    ElMotorRaylib& motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
-    SceneManager ESM;  
+int main()
+{
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
+    SceneManager ESM;
     EntityManager entityManager;
 
-    
     Juego juego(motorRaylib);
     Pintura pintura(motorRaylib);
     Menu menu;
     Intro intro;
     Ajustes ajustes;
     Seleccion seleccion;
-    GameOver gameOver;  
+    GameOver gameOver;
     Win win;
     Controles controles;
     SelecPersonajes seleccionPersonajes;
-    //inicializa las escenas
+    // inicializa las escenas
     juego.init();
     menu.init();
     pintura.init();
@@ -47,7 +47,7 @@ int main() {
     controles.init();
     seleccionPersonajes.init();
 
-    //les pasa el esm para despues poder usarlo y cambiar de escena
+    // les pasa el esm para despues poder usarlo y cambiar de escena
     juego.inicializarEscena(&ESM);
     menu.inicializarEscena(&ESM);
     intro.inicializarEscena(&ESM);
@@ -59,54 +59,62 @@ int main() {
     controles.inicializarEscena(&ESM);
     seleccionPersonajes.inicializarEscena(&ESM);
 
-    
-
-    while(motorRaylib.run()){
+    while (motorRaylib.run())
+    {
         motorRaylib.getMotorDeJuego().GuardarInicioDeFrame(); // ← Calcula delta y suma al acumulador
-        
+
         // Update en pasos fijos
-    while (motorRaylib.getMotorDeJuego().acumulador >= motorRaylib.getMotorDeJuego().tiempoPorFrame) {
-        ESM.actualizar();   // Actualiza la escena actual
-        motorRaylib.getMotorDeJuego().acumulador -= motorRaylib.getMotorDeJuego().tiempoPorFrame;
-    }
-        if(motorRaylib.run()){
-            ESM.renderizar();   // Renderiza la escena actual
+        if (motorRaylib.getMotorDeJuego().acumulador >= motorRaylib.getMotorDeJuego().tiempoPorFrame)
+        {
+            ESM.actualizar(); // Actualiza la escena actual
+            motorRaylib.getMotorDeJuego().acumulador = 0;
         }
+       
+        
+        ESM.renderizar(); // Renderiza la escena actual
         
 
-        //parte que recibe si hay que cambiar de escena
-        if(ESM.estado == 0){
+        // parte que recibe si hay que cambiar de escena
+        if (ESM.estado == 0)
+        {
             ESM.ActualmenteUsada = &menu;
         }
-        else if(ESM.estado == 1){
+        else if (ESM.estado == 1)
+        {
             ESM.ActualmenteUsada = &juego;
         }
-        else if(ESM.estado == 2){
+        else if (ESM.estado == 2)
+        {
             ESM.ActualmenteUsada = &intro;
         }
-        else if(ESM.estado == 3){
+        else if (ESM.estado == 3)
+        {
             ESM.ActualmenteUsada = &ajustes;
         }
-        else if(ESM.estado == 4){
+        else if (ESM.estado == 4)
+        {
             ESM.ActualmenteUsada = &seleccion;
         }
-        else if(ESM.estado == 5){
+        else if (ESM.estado == 5)
+        {
             ESM.ActualmenteUsada = &pintura;
         }
-        else if(ESM.estado == 6){
+        else if (ESM.estado == 6)
+        {
             ESM.ActualmenteUsada = &gameOver;
         }
-        else if(ESM.estado == 7){
+        else if (ESM.estado == 7)
+        {
             ESM.ActualmenteUsada = &win;
         }
-        else if(ESM.estado == 8){
+        else if (ESM.estado == 8)
+        {
             ESM.ActualmenteUsada = &controles;
         }
-        else if(ESM.estado == 9){
+        else if (ESM.estado == 9)
+        {
             ESM.ActualmenteUsada = &seleccionPersonajes;
         }
-
-
     }
 
     return 0;
