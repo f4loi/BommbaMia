@@ -1064,6 +1064,52 @@ bool IASystem::enRangoMapa(int x, int y){
     return false;
 }
 
+int IASystem::takeFocoTarget(int id, int x, int y, EntityManager& em, Entity& entidad, int foco, float pesado){
+    std::vector<std::pair<int,float>> distancia;
+    int contador = 0;
+    for(auto& e : em.getEntitiesByType(EntityType::NPC)){
+        //Por cada entidad NPC si no es fantasma y no soy yo mismo...
+        auto &fisicaComponent = em.fisicas.get(e.fisica_key);
+        if(!fisicaComponent.esFantasma && e.getId() != id){
+            distancia.push_back({contador,distanciaNormalizada(x,y,fisicaComponent.tileX,fisicaComponent.tileZ)});
+            contador++;
+            if(e.getId() == foco){
+                distancia.back().second *= pesado;
+            }
+        }
+    }
+
+    for(auto& e : em.getEntitiesByType(EntityType::PLAYER)){
+        //Por cada entidad PLAYER si no es fantasma...
+        auto &fisicaComponent = em.fisicas.get(e.fisica_key);
+        if(!fisicaComponent.esFantasma){
+            distancia.push_back({contador,distanciaNormalizada(x,y,fisicaComponent.tileX,fisicaComponent.tileZ)});
+            contador++;
+            if(e.getId() == foco){
+                distancia.back().second *= pesado;
+            }
+        }
+    }
+    
+    float auxPuntos = 0.0f;
+    int pos = 0;
+    for(auto& d : distancia){
+        if(d.second > auxPuntos){
+            auxPuntos = d.second;
+            pos = d.first;
+        }
+    }
+
+    return pos;
+}
+
+float distanciaNormalizada(float x1, float y1, float x2, float y2) {
+    float d_max = 17.0;
+    float distancia = std::sqrt(std::pow(x2 - x1, 2) + std::pow(y2 - y1, 2));
+    float res = distancia / d_max;
+    if(res>1) {res = 1;}
+    return res;
+}
 
 // void AIFoco(){
 //     float dx = dxPlayer - dxEnemy;
