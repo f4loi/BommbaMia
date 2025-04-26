@@ -68,6 +68,8 @@ public:
     AlmondNode* CrearLuzFocoPlayer(int tipoLuz,glm::vec3 posicion,glm::vec3 direccion,glm::vec3 color,float ambStrength,float diffStrength,float specStrength,
         float atenCte,float atenLineal,float atenCuadrat,float apertura,float penumbra);
 
+    void pintarParticula(AlmondParticula& pasada);
+
     //variables
     GLFWwindow* window; //puntero a la ventana que sera la que muestre el juego
     //creo el gestor de recursos

@@ -698,6 +698,9 @@ void ElMotorRaylib::gameRender(EntityManager &em,
 
     // 5) Recorrer y renderizar el árbol de juego
     MotorDeJuegoPropio.RecorrerArbolDeJuego();
+    for(auto &parti : particulas ){
+        MotorDeJuegoPropio.pintarParticula(parti);
+    }
 
     // 6) UI y HUD
     ImGuiRendeUI(em, mapMatrix, physics);
@@ -833,6 +836,9 @@ void ElMotorRaylib::iniciarMotor()
         MotorDeJuegoPropio.PrecargarRecursosMalla(nombred12);
         const std::string &nombred13 = "assets/modelos/suelo.obj";
         MotorDeJuegoPropio.PrecargarRecursosMalla(nombred13);
+
+        //particulas
+        crearParticulasGame();
     }
 }
 
@@ -2515,3 +2521,43 @@ int    ElMotorRaylib::getCurrentFPS(){ return cronoManager.getCurrentFPS(); }
 void  ElMotorRaylib::tick(){cronoManager.tick();}
 void ElMotorRaylib::iniciarCrono() {cronoManager.init();}
 double ElMotorRaylib::getFixedDeltaTime() const {return cronoManager.getFixedDeltaTime();}
+
+void ElMotorRaylib::crearParticulasGame(){
+    glm::vec3 quadVertices[4] = {
+        glm::vec3(-0.5f, -0.5f, 0.0f),
+        glm::vec3( 0.5f, -0.5f, 0.0f),
+        glm::vec3( 0.5f,  0.5f, 0.0f),
+        glm::vec3(-0.5f,  0.5f, 0.0f)
+        };
+        
+        // Suponiendo que ya tienes cargados tus shaders:
+        const std::string &nombre = "assets/shaders/particulaShader.AlmondVertex";
+        AlmondShader* shaderVertexParticulas = MotorDeJuegoPropio.gestor.getRecurso<AlmondShader>(nombre);
+        const std::string &nombre2 = "assets/shaders/particulaShader.AlmondFragment";
+        AlmondShader* shaderFragmentParticulas = MotorDeJuegoPropio.gestor.getRecurso<AlmondShader>(nombre2);
+        
+        // Crear algunas partículas:
+        for (int i = 0; i < 20; ++i) { // 20 partículas de ejemplo
+        glm::vec3 pos(
+            static_cast<float>(rand() % 10 - 5), 
+            static_cast<float>(rand() % 10 - 5), 
+            static_cast<float>(rand() % 10 - 5)
+        );
+        
+        glm::vec3 color(
+            static_cast<float>(rand() % 100) / 100.0f,
+            static_cast<float>(rand() % 100) / 100.0f,
+            static_cast<float>(rand() % 100) / 100.0f
+        );
+        
+        float tam = 0.5f + static_cast<float>(rand() % 50) / 100.0f; // Tamaño entre 0.5 y 1
+        float vida = 5.0f; // 5 segundos de vida
+        glm::vec3 vel(
+            static_cast<float>(rand() % 10 - 5) / 10.0f,
+            static_cast<float>(rand() % 10) / 10.0f,
+            static_cast<float>(rand() % 10 - 5) / 10.0f
+        );
+        
+        particulas.emplace_back(pos, color, tam, vida,vel, quadVertices, shaderVertexParticulas, shaderFragmentParticulas);
+        }
+}

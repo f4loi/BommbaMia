@@ -332,6 +332,8 @@ public:
 //-----------------------------------------------------//
 
     void ConfigurarLuces();
+
+    void crearParticulasGame();
 private:
 
     BellotaEngine MotorDeJuegoPropio;
@@ -397,6 +399,8 @@ private:
     //variable para cargar el mapa al arbol una unica vez
     bool mapaPintado = false;
     bool iniciadoYa = false;
+
+    std::vector<AlmondParticula> particulas;
 };
 
 #endif // MOTORRAYLIB_H
