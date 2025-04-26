@@ -13,16 +13,16 @@ Intro::Intro()
 
 Intro::~Intro()
 {
-    soundSystem->unloadBanksForScene("global", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
-    soundSystem->unloadBanksForScene("EscenaGameplay", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    soundSystem->unloadBanksForScene("global", "src/utils/audioConfig.json");
+    soundSystem->unloadBanksForScene("EscenaGameplay", "src/utils/audioConfig.json");
 }
 
 void Intro::iniciarIntro()
 {
     soundSystem->unloadAllBanks();
-    soundSystem->init("/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
-    soundSystem->loadBanksForScene("global", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
-    soundSystem->loadBanksForScene("EscenaGameplay", "/home/f4loi/Escritorio/ABP/almond_studio_abp24/src/utils/audioConfig.json");
+    soundSystem->init("src/utils/audioConfig.json");
+    soundSystem->loadBanksForScene("global", "src/utils/audioConfig.json");
+    soundSystem->loadBanksForScene("EscenaGameplay", "src/utils/audioConfig.json");
 
     Entity &musicaPartida = em.createEntity(EntityType::SOUND);
     fisicaComponent fisicaMusica{};
