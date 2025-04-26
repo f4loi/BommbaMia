@@ -24,7 +24,8 @@ enum class EntityType
     POWERUP,      ///< Objeto recolectable que otorga beneficios.
     DESTRUIBLE,   ///< Objeto que puede ser destruido, como bloques o muros.
     SOUND,         ///< Entidad utilizada para gestionar sonidos.
-    BUTTON       ///< Entidad utilizada para gestionar botones.
+    BUTTON,       ///< Entidad utilizada para gestionar botones.
+    PARTICULA   ///< Entidad utilizada para gestionar partículas.
 };
 
 /**
