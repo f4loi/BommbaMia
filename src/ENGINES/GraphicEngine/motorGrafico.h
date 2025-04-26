@@ -14,6 +14,8 @@
 
 #include <GLFW/glfw3.h> // Will drag system OpenGL headers
 
+#include "AlmondParticula.h"
+
 extern bool enableMoveOrDie;
 extern bool PausarJuego;
 

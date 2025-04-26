@@ -1,0 +1,51 @@
+#ifndef ALMONDPARTICULA_H
+#define ALMONDPARTICULA_H
+
+#include "AlmondShader.h"
+
+#include <glm/glm.hpp>  
+#include <glm/gtc/matrix_transform.hpp>  
+#include <glm/gtc/type_ptr.hpp>
+
+//para cargar materiales podemos hacer un archivo .json, guardar los valores y el nombre para el material(cargariamos todo al inicio) y luego asignar esos materiales a los modelos que queramos
+class AlmondParticula
+{
+public:
+    AlmondParticula();
+    //constructor propio
+    AlmondParticula(glm::vec3 posi,glm::vec3 col,float tam, float vida, glm::vec3 velo, glm::vec3 verti[4],AlmondShader* shaderVertexPAS,AlmondShader* shaderFragmentPAS);
+    ~AlmondParticula();
+    //---------------------------GETTERS----------------------
+    glm::vec3 getPosicion();
+    glm::vec3 getColor();
+    float getTamanyo();
+    float getVida();
+    glm::vec3 getVelocidad();
+    const glm::vec3* getVertices() const; // Getter para vertices
+    //---------------------------SETTERS----------------------
+    void setPosicion(glm::vec3 posi);
+    void setColor(glm::vec3 col);
+    void setTamanyo(float tam);
+    void setVida(float vid);
+    void setVelocidad(glm::vec3 vel);
+    void setVertices(const glm::vec3 verts[4]); // Setter para vertices
+    //----------------------FUNCIONES PROPIAS----------------
+    void configurar();
+    void dibujar(const glm::mat4& view, const glm::mat4& projection,const glm::vec3& campos);
+
+private:
+    glm::vec3 posicion;
+    glm::vec3 color;
+    float tamanyo;
+    float vida; // <= 0: muerta
+    glm::vec3 velocidad;
+    glm::vec3 vertices[4]; // usando GLM //tendra 4
+
+    unsigned int VAO, VBO, EBO;
+    GLuint shaderProgram; // Programa de shaders
+    AlmondShader* shaderVertex; 
+    AlmondShader* shaderFragment;
+    
+};
+
+#endif 

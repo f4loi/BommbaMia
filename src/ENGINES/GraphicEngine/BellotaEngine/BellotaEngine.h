@@ -11,6 +11,7 @@
 #include "AlmondEntidadModelo.h"
 #include "AlmondGestorRecursos.h"
 #include "../../../utils/miVector2.h"
+#include "AlmondParticula.h"
 
 //LIBRERIAS DE OPENGL
 #include <GL/glew.h>
