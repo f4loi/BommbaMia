@@ -11,6 +11,7 @@
 #include "src/GAME/Scenes/win.h"
 #include "src/GAME/Scenes/controles.h"
 #include "src/GAME/Scenes/selecPersonajes.h"
+#include "src/utils/CronoManager.h"
 
 #include "src/utils/Const.h"
 
@@ -25,6 +26,8 @@ int main()
     SceneManager ESM;
     EntityManager entityManager;
 
+    
+    
     Juego juego(motorRaylib);
     Pintura pintura(motorRaylib);
     Menu menu;
@@ -46,6 +49,7 @@ int main()
     win.init();
     controles.init();
     seleccionPersonajes.init();
+    
 
     // les pasa el esm para despues poder usarlo y cambiar de escena
     juego.inicializarEscena(&ESM);
@@ -58,22 +62,21 @@ int main()
     win.inicializarEscena(&ESM);
     controles.inicializarEscena(&ESM);
     seleccionPersonajes.inicializarEscena(&ESM);
+    motorRaylib.iniciarCrono();
 
     while (motorRaylib.run())
     {
-        motorRaylib.getMotorDeJuego().GuardarInicioDeFrame(); // ← Calcula delta y suma al acumulador
-
-        // Update en pasos fijos
-        if (motorRaylib.getMotorDeJuego().acumulador >= motorRaylib.getMotorDeJuego().tiempoPorFrame)
-        {
-            ESM.actualizar(); // Actualiza la escena actual
-            motorRaylib.getMotorDeJuego().acumulador = 0;
+        motorRaylib.tick();
+        
+        while (motorRaylib.canUpdate()) {
+            ESM.actualizar();
         }
-       
-        
-        ESM.renderizar(); // Renderiza la escena actual
-        
 
+        if (motorRaylib.canRender())
+        {
+            ESM.renderizar(); // Renderiza la escena actual}
+        }
+        motorRaylib.getMotorDeJuego().actualizarPantalla();
         // parte que recibe si hay que cambiar de escena
         if (ESM.estado == 0)
         {

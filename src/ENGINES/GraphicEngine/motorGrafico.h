@@ -6,6 +6,7 @@
 #include <string>                         // Uso de cadenas de texto
 #include "../../AlmondGE/EntityManager.h" // Gestión de entidades del juego
 #include "../../utils/miVector3.h"
+#include "../../utils/CronoManager.h"
 #include "../../Sys/MapSystem.h"
 #include "../../Sys/FisicaSystem.h"
 #include <vector>
@@ -318,6 +319,16 @@ public:
 //-------------------------------------------------------------------
 
 
+//----------------------CRONOMANAGER-------------------//
+    void iniciarCrono();
+    bool canUpdate();
+    bool canRender();
+    double getDeltaTime();
+    int getCurrentFPS();
+    void tick();
+    double getFixedDeltaTime() const;
+//-----------------------------------------------------//
+
     void ConfigurarLuces();
 private:
 
@@ -357,6 +368,7 @@ private:
     Texture2D uno;
     Texture2D logoTexture;
     Texture2D GameOver;
+    CronoManager cronoManager;
 
     std::unordered_map<std::string, Texture2D> texturasCargadas; // Almacena las texturas cargadas por nombre
 

@@ -13,6 +13,7 @@
 #include "../../Sys/MapSystem.h"
 #include "../../utils/Scheduler/Scheduler.h"
 #include "../../Sys/SoundSystem.h"
+#include "../../utils/CronoManager.h"
 // #include "../../Sys/Enemy.h"
 #include <vector>
 #include <memory>

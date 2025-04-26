@@ -14,7 +14,6 @@
 // ================================================================
 Juego::Juego(ElMotorRaylib &motorRaylib)
     : motorRaylib(motorRaylib),
-
       renderSys(motorRaylib, em),
       jugando(true),
       physics(),
@@ -474,12 +473,14 @@ void Juego::reset()
 
 void Juego::bucleJuegoUpdate()
 {
+    // (1) Cambio de escena
     if (IsKeyPressed(KEY_O))
     {
-        this->getESM()->SetAnterior(1);
-        this->getESM()->cambiarEstado("Ajustes");
+        getESM()->SetAnterior(1);
+        getESM()->cambiarEstado("Ajustes");
     }
 
+    // (2) Inicialización de entidades
     if (!boolEntidades)
     {
         iniciarEntidades();
@@ -487,53 +488,45 @@ void Juego::bucleJuegoUpdate()
         boolEntidades = true;
     }
 
-    // 1) Obtenemos el vector de todos los players
-    auto players = em.getEntitiesByType(EntityType::PLAYER);
+    // Obtenemos el deltaTime desde tu TimeManager
+    auto deltaTime = motorRaylib.getFixedDeltaTime();  // en segundos
 
-    if (!PausarJuego)
+    // (3) Lógica a 15 UPS
+    if (!PausarJuego && !segundosIniciales && !perdido && !animacion )
     {
-        if (!segundosIniciales && !perdido && !animacion)
+        // 3.1) Inputs, fantasmas y bombas de jugadores
+        auto players = em.getEntitiesByType(EntityType::PLAYER);
+        for (auto &player : players)
         {
-            // Para cada jugador: actualizar input, marcar fantasma y colocar bomba
-            for (auto &player : players)
+            auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
+            inputSystem.actualizarInputMap(player);
+            const auto &inputMap = inputSystem.getInputMap();
+
+            if (fisicaPlayer.vida <= 0)
+                fisicaPlayer.esFantasma = true;
+
+            if (inputMap.at("placeBomb"))
             {
-                auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
-
-                // actualizar input
-                inputSystem.actualizarInputMap(player);
-                const auto &inputMap = inputSystem.getInputMap();
-
-                // si se agotó la vida, convertimos en fantasma
-                if (fisicaPlayer.vida <= 0)
-                    fisicaPlayer.esFantasma = true;
-
-                // colocar bomba o stun
-                if (inputMap.at("placeBomb"))
-                {
-                    if (!fisicaPlayer.esFantasma)
-                        bombSystem.crearBomba(player, em, mapSystem);
-                    else
-                        fisicaPlayer.estuneo = true;
-                }
+                if (!fisicaPlayer.esFantasma)
+                    bombSystem.crearBomba(player, em, mapSystem);
+                else
+                    fisicaPlayer.estuneo = true;
             }
-
-            // 2) Actualizar físicas globales
-            ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
-            float deltaTime = 0.016f; // o motorRaylib.getMotorDeJuego().getTiempoAcumulado();
-            scheduler.updateFisica();
-
-            // 3) Actualizar bombas
-            bombSystem.updateBombs(em, deltaTime, mapSystem);
-
-            // 4) Actualizar IA
-            scheduler.updateIA();
-
-            if (enableMoveOrDie)
-                gameplay.moveOrDie();
         }
+
+        // 3.2) Físicas globales
+        physics.update(em, inputSystem.getInputMap(), mapSystem, gameplay);
+
+        bombSystem.updateBombs(em, deltaTime, mapSystem);
+
+        // 3.4) IA
+        scheduler.updateIA();
+
+        if (enableMoveOrDie)
+            gameplay.moveOrDie();
     }
 
-    // 5) Marcar NPCs muertos como fantasmas
+    // (4) Marcar NPCs muertos como fantasmas
     for (auto &npc : em.getEntitiesByType(EntityType::NPC))
     {
         auto &fisica = em.fisicas.get(npc.fisica_key);
@@ -541,13 +534,14 @@ void Juego::bucleJuegoUpdate()
             fisica.esFantasma = true;
     }
 
-    // 6) Comprobar condiciones de juego
+    // (5) Comprobaciones de fin de nivel / jugadores
     comprobarJugadores();
     comprobarEscena(em);
 
-    // 7) (Opcional) actualizar audio
+    // (6) (Opcional) actualizar audio
     // soundEngine->update();
 }
+
 
 void Juego::bucleJuegoRender()
 {

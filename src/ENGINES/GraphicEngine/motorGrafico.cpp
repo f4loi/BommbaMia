@@ -100,13 +100,13 @@ ElMotorRaylib &ElMotorRaylib::CrearMotor(int const w, int const h, const std::st
                n: nombre
     OUTPUTS -> Solo lanza un error si algo falla.
     */
-ElMotorRaylib::ElMotorRaylib(int const w, int const h, const std::string &n) : width_(w), height_(h), nombre_(n), MotorDeJuegoPropio(w, h, n)
+ElMotorRaylib::ElMotorRaylib(int const w, int const h, const std::string &n) : width_(w), height_(h), nombre_(n), MotorDeJuegoPropio(w, h, n), cronoManager(60,60)
 {
     if (!MotorDeJuegoPropio.motorEnFuncionamiento())
     {
         throw std::runtime_error("No se pudo iniciar el motor Raylib");
     }
-
+    
     // Configurar ImGui
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
@@ -777,6 +777,7 @@ void ElMotorRaylib::iniciarMotor()
 {
     if (iniciadoYa == false)
     {
+        iniciarCrono();
         iniciadoYa = true;
         MotorDeJuegoPropio.SetTargetFPS(60);
         configurarCamara();
@@ -1690,8 +1691,8 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
             ImGui::SetNextWindowPos(ImVec2(GetScreenWidth() + 940, 220), ImGuiCond_Once); // Debajo de la ventana principal
             ImGui::SetNextWindowSize(ImVec2(340, 150), ImGuiCond_Once);
             ImGui::Begin("Ventana de FPS", &show_fps_window);           // Pasamos el puntero para que cierre la ventana con el botón de cerrar
-            ImGui::Text("FPS Actual: %d", MotorDeJuegoPropio.GetFPS()); // esto no va muy bien
-            ImGui::Text("DeltaTime: %.4f s", MotorDeJuegoPropio.getTiempoAcumulado());
+            ImGui::Text("FPS Actual: %i", getCurrentFPS()); 
+            ImGui::Text("DeltaTime: %.4f s", getDeltaTime());
             ImGui::Text("Objetivo FPS: %d", fps_i);
             // Control del target FPS
             ImGui::SliderInt("FPS", &fps_i, 1, 100);
@@ -2505,3 +2506,12 @@ void ElMotorRaylib::ConfigurarLuces()
     //     apertura1,
     //     penumbra1);
 }
+//--------------------nuevo cronometro--------------------//
+
+bool ElMotorRaylib::canUpdate()  { return cronoManager.canUpdate(); }
+bool   ElMotorRaylib::canRender()  { return cronoManager.canRender(); }
+double ElMotorRaylib::getDeltaTime(){ return cronoManager.getDeltaTime(); }
+int    ElMotorRaylib::getCurrentFPS(){ return cronoManager.getCurrentFPS(); }
+void  ElMotorRaylib::tick(){cronoManager.tick();}
+void ElMotorRaylib::iniciarCrono() {cronoManager.init();}
+double ElMotorRaylib::getFixedDeltaTime() const {return cronoManager.getFixedDeltaTime();}
