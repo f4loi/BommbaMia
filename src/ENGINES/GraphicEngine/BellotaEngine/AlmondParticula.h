@@ -41,7 +41,7 @@ private:
     glm::vec3 velocidad;
     glm::vec3 vertices[4]; // usando GLM //tendra 4
 
-    unsigned int VAO, VBO, EBO;
+    unsigned int VAO, VBO, EBO, VBOinstancia;
     GLuint shaderProgram; // Programa de shaders
     AlmondShader* shaderVertex; 
     AlmondShader* shaderFragment;
