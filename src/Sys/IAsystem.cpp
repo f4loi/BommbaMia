@@ -1103,12 +1103,58 @@ int IASystem::takeFocoTarget(int id, int x, int y, EntityManager& em, Entity& en
     return pos;
 }
 
-float distanciaNormalizada(float x1, float y1, float x2, float y2) {
+float IASystem::distanciaNormalizada(float x1, float y1, float x2, float y2) {
     float d_max = 17.0;
     float distancia = std::sqrt(std::pow(x2 - x1, 2) + std::pow(y2 - y1, 2));
     float res = distancia / d_max;
     if(res>1) {res = 1;}
     return res;
+}
+
+void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
+    auto &iaComponent = em.ia.get(entidad.ia_key);
+    bool encontrado = false;
+    Entity enemigo;
+
+    for(auto& e : em.getEntitiesByType(EntityType::PLAYER)){
+        if(e.getId() == iaComponent.idFocoTarget){
+            encontrado = true;
+            enemigo = e;
+        }else if(encontrado){
+            break;
+        }
+    }
+
+    for(auto& e : em.getEntitiesByType(EntityType::NPC)){
+        if(e.getId() == iaComponent.idFocoTarget){
+            encontrado = true;
+            enemigo = e;
+        }else if(encontrado){
+            break;
+        }
+    }
+
+    auto &fisicaComponentEnemigo = em.fisicas.get(enemigo.fisica_key);
+    auto &fisicaComponent = em.fisicas.get(entidad.fisica_key);
+
+    float distanciaX = fisicaComponent.x - fisicaComponentEnemigo.x;
+    float distanciaZ = fisicaComponent.z - fisicaComponentEnemigo.z;
+
+    fisicaComponentEnemigo.ax = sign(distanciaX);
+    fisicaComponentEnemigo.az = sign(distanciaZ);
+
+    if(distanciaX + distanciaZ < 10){
+        iaComponent.inPositionToFlash = true;
+    }else{
+        iaComponent.inPositionToFlash = false;
+    }
+
+}
+
+int IASystem::sign(int h){
+    if(h > 0) return 1;
+    if(h < 0) return -1;
+    return 0;
 }
 
 // void AIFoco(){

@@ -45,6 +45,7 @@ struct iaComponent {
     float bombaCercana{0.0f};
     bool  puedePW{false}; // Indica si el NPC puede recoger un powerup
     int idFocoTarget{999};
+    bool inPositionToFlash{false};
 
     float rasgo1{0.0f};
     float rasgo2{0.0f};

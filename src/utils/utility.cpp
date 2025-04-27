@@ -258,7 +258,7 @@ TaskStatus ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& 
 
     auto &iaComponent = em.ia.get(e.ia_key);
     // std::cout<<"BOMBA\n";
-    bombsystem.crearBomba(e, em, mapsystem);
+    // bombsystem.crearBomba(e, em, mapsystem);
     iaComponent.inPositionToPlaceBomb = false;
 
     iaComponent.estadoDebugger = 4;
@@ -304,14 +304,22 @@ TaskStatus EscogerFoco::run(std::vector<std::vector<int>> mapa, EntityManager& e
     std::cout<<"Escojo enemigo\n";
     auto &iaComponent = em.ia.get(e.ia_key);
     auto &fisicaComponent = em.fisicas.get(e.fisica_key);
-    iaComponent.idFocoTarget = iaSystem.takeFocoTarget(e.getId(), fisicaComponent.tileZ, fisicaComponent.tileX, em, iaComponent.idFocoTarget, 0.8);
+    iaComponent.idFocoTarget = iaSystem.takeFocoTarget(e.getId(), fisicaComponent.tileZ, fisicaComponent.tileX, em, e, iaComponent.idFocoTarget, 0.8);
     return TaskStatus::SUCCESS;
 }
 
 TaskStatus MoverFoco::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
     std::cout<<"Muevo a enemigo\n";
 
-    return TaskStatus::SUCCESS;
+    iaSystem.moverFocoNpc(em, e);
+
+    auto &iaComponent = em.ia.get(e.ia_key);
+
+    if (iaComponent.inPositionToFlash){
+        return TaskStatus::SUCCESS;
+    } else {
+        return TaskStatus::WAITING;
+    }
 }
 TaskStatus AtacarFoco::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
     std::cout<<"Ataco a enemigo\n";

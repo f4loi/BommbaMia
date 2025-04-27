@@ -102,27 +102,27 @@ void Juego::iniciarEntidades()
 
     em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT);
 
-    // Entity &npc2 = em.createEntity(EntityType::NPC);
-    // fisicaComponent fisicaNpc2{2.0f, 0, 22.0f};
-    // MiColor colorPersonalizadoNPC(230, 41, 55, 255);
-    // renderComponent renderNpc2{size, colorPersonalizado2};
-    // soundComponent soundNpc2{};
-    // powerUpComponent powerBloqueNpc2{};
-    // bombaComponent bombaNpc2{};
-    // iaComponent npctieneBT2{true};
+    Entity &npc2 = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaNpc2{2.0f, 0, 22.0f};
+    MiColor colorPersonalizadoNPC(230, 41, 55, 255);
+    renderComponent renderNpc2{size, colorPersonalizado2};
+    soundComponent soundNpc2{};
+    powerUpComponent powerBloqueNpc2{};
+    bombaComponent bombaNpc2{};
+    iaComponent npctieneBT2{true};
 
-    // em.createEntityComponents(npc2, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2);
+    em.createEntityComponents(npc2, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2);
 
-    // Entity &npc3 = em.createEntity(EntityType::NPC);
-    // fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
-    // MiColor colorPersonalizadoNPC2(230, 41, 55, 255);
-    // renderComponent renderNpc3{size, colorPersonalizado2};
-    // soundComponent soundNpc3{};
-    // powerUpComponent powerBloqueNpc3{};
-    // bombaComponent bombaNpc3{};
-    // iaComponent npctieneBT3{true};
+    Entity &npc3 = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
+    MiColor colorPersonalizadoNPC2(230, 41, 55, 255);
+    renderComponent renderNpc3{size, colorPersonalizado2};
+    soundComponent soundNpc3{};
+    powerUpComponent powerBloqueNpc3{};
+    bombaComponent bombaNpc3{};
+    iaComponent npctieneBT3{true};
 
-    // em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3);
+    em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3);
 
     Entity &musicaPartida = em.createEntity(EntityType::SOUND);
     fisicaComponent fisicaMusica{};
