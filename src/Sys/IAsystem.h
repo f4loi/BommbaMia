@@ -53,6 +53,8 @@ public:
     bool casillaEsSalva(std::vector<std::vector<int>> mapa, EntityManager &em, int miposx, int miposz) const;
     bool casillaAtravesable(int x, int y, const std::vector<std::vector<int>>& mapa);
     bool enRangoMapa(int x, int y);
+    bool bloqueRRompible(int x, int y, const std::vector<std::vector<int>>& mapa);  
+
 
 
     bool calcularDanger(EntityManager &, Entity &, std::vector<std::vector<int>>) const;

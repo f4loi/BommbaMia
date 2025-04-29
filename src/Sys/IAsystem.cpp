@@ -1096,12 +1096,12 @@ float IASystem::puntosColorear(int x, int y, const std::vector<std::vector<int>>
                 if (mapa[xx][yy] == 1) {
                     //Me he topado con un irrompible
                     Up_Right_Down_Left[j] = 1;
-                } else if (mapa[xx][yy] == 2 || (mapa[xx][yy] > 109 && mapa[xx][yy] < 118 )) {
+                } else if (bloqueRRompible(xx,yy,mapa)) {
                     //Me he topado con un rompible
                     Up_Right_Down_Left[j] = 2;
                     puntuacionPorPintar += 0.5f;
 
-                } else if (mapa[xx][yy] == 0 || mapa[xx][yy] == 9 || (mapa[xx][yy] > 9 && mapa[xx][yy] < 18 )) {
+                } else if (casillaAtravesable(xx,yy,mapa)) {
                     //Me he topado con un espacio de color
                     //Si esta sin pintar +1.0
                     //Si esta pintador por otro +1.5
@@ -1126,6 +1126,12 @@ bool IASystem::enRangoMapa(int x, int y){
     if( x >= 0 && x < filas && y >= 0 & y < columnas){
         return true;
     } 
+    return false;
+}
+bool IASystem::bloqueRRompible(int x, int y, const std::vector<std::vector<int>>& mapa){
+    if( mapa[x][y] == 2 || (mapa[x][y] > 109 && mapa[x][y] < 118 )){
+        return true;
+    }
     return false;
 }
 
