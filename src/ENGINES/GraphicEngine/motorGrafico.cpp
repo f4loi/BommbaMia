@@ -2371,12 +2371,15 @@ void ElMotorRaylib::noDibujaEntidad(EntityManager &em, Entity const &e, const Fi
 
     if (e.type == EntityType::PLAYER)
     {
-
+        if(render.SusDatosEnElArbol != nullptr){
         render.SusDatosEnElArbol->setSepinta(false);
+        }
     }
     else if (e.type == EntityType::NPC)
     {
+        if(render.SusDatosEnElArbol != nullptr){
         render.SusDatosEnElArbol->setSepinta(false);
+        }
     }
 }
 
@@ -2410,7 +2413,9 @@ void ElMotorRaylib::activaDibujado(EntityManager &em, Entity const &e, const Fis
 
     if (e.type == EntityType::PLAYER || e.type == EntityType::NPC)
     {
+        if(render.SusDatosEnElArbol != nullptr){
         render.SusDatosEnElArbol->setSepinta(true);
+        }
     }
 }
 
@@ -2420,7 +2425,9 @@ void ElMotorRaylib::desactivaDibujado(EntityManager &em, Entity const &e, const 
 
     if (e.type == EntityType::PLAYER || e.type == EntityType::NPC)
     {
+        if(render.SusDatosEnElArbol != nullptr){
         render.SusDatosEnElArbol->setSepinta(false);
+        }
     }
 }
 
@@ -2545,9 +2552,9 @@ void ElMotorRaylib::crearParticulasGame(){
         );
         
         glm::vec3 color(
-            static_cast<float>(rand() % 100) / 100.0f,
-            static_cast<float>(rand() % 100) / 100.0f,
-            static_cast<float>(rand() % 100) / 100.0f
+            1.0f, // Rojo fijo al máximo
+            static_cast<float>(rand() % 40 + 20) / 100.0f, // Verde entre 0.20 y 0.59
+            static_cast<float>(rand() % 10) / 100.0f // Azul entre 0.00 y 0.09
         );
         
         float tam = 0.5f + static_cast<float>(rand() % 50) / 100.0f; // Tamaño entre 0.5 y 1
