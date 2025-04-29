@@ -323,6 +323,7 @@ TaskStatus MoverFoco::run(std::vector<std::vector<int>> mapa, EntityManager& em,
 }
 TaskStatus AtacarFoco::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
     std::cout<<"Ataco a enemigo\n";
+    //Atacar FOCO
     return TaskStatus::SUCCESS;
 }
 
@@ -382,13 +383,7 @@ float RecogerPowerup::calculateUtility(EntityManager& em, Entity& e) {
 }
 
 float Foco::calculateUtility(EntityManager& em, Entity& e) {
-    return 0;
-    // if(mode == Mode::LEFT){
-    //     return hasPath*(1-dangerLevel);
-    // }else{
-    //     return (1-hasPath) + (1-canEscapeAfterBomb);
-    // }
-        
+    return 0;    
 }
 
 /*

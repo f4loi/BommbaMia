@@ -804,9 +804,8 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
             counter++;
         }
     }
+
     enemigosPos[counter] = {em.fisicas.get(em.getEntitiesByType(EntityType::PLAYER)[0].fisica_key).tileX, em.fisicas.get(em.getEntitiesByType(EntityType::PLAYER)[0].fisica_key).tileZ};
-
-
 
     for(int i=0;i<mapa.size();i++){
         for(int j=0;j<mapa[0].size();j++){
@@ -847,6 +846,15 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
                         puntuacionPorCasilla.push_back({i, j, calculo});  
 
                         iacomponentVariables.mapaProbabilidades3[i][j] = calculo;                   
+                        break;
+
+                    case 4: //PINTAR
+                        distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
+                        calculo =  puntosColorear(i,j,mapa) + 5.0f / (1 + distancia);
+                        puntuacionPorCasilla.push_back({i, j, calculo});  
+
+                        //Falta debugger de pintura
+                        // iacomponentVariables.mapaProbabilidades3[i][j] = calculo;                   
                         break;
 
                     default:
@@ -998,8 +1006,6 @@ bool IASystem::puntosPowerUp(int x, int y, const std::vector<std::vector<int>>& 
     }
 }
 
-
-
 float IASystem::puntosAtacarCelda(const std::pair<int,int>& objetivo,const std::pair<int,int>& player, const std::vector<std::vector<int>>& mapa, const std::array<std::pair<int,int>,3> enemigos) {
     float score = 0.0;
     int radioBomba = 3;
@@ -1048,6 +1054,65 @@ float IASystem::puntosAtacarCelda(const std::pair<int,int>& objetivo,const std::
     }
 
     return score;
+}
+
+float IASystem::puntosColorear(int x, int y, const std::vector<std::vector<int>>& mapa){
+    int rango = 3;
+
+    std::array<int,4> Up_Right_Down_Left {0,0,0,0};
+    float puntuacionPorPintar = 0.0f;
+
+    int xx = x;
+    int yy = y;
+
+    for (int i = 1; i <= rango; i++) {
+        for (int j = 0; j < 4; j++) {
+            switch (j) {
+                case 0:
+                    xx = x-i;
+                    yy = y;
+                    break;
+
+                case 1:
+                    xx = x;
+                    yy = y+i;
+                    break;
+
+                case 2:
+                    xx = x+i;
+                    yy = y;
+                    break;
+
+                case 3:
+                    xx = x;
+                    yy = y-i;
+                    break;
+                
+                default:
+                    break;
+            }
+
+            if (Up_Right_Down_Left[j] != 1 && Up_Right_Down_Left[j] != 2 && (enRangoMapa(xx,yy))) {
+                if (mapa[xx][yy] == 1) {
+                    //Me he topado con un irrompible
+                    Up_Right_Down_Left[j] = 1;
+                } else if (mapa[xx][yy] == 2 || (mapa[xx][yy] > 109 && mapa[xx][yy] < 118 )) {
+                    //Me he topado con un rompible
+                    Up_Right_Down_Left[j] = 2;
+                    puntuacionPorPintar += 0.5f;
+
+                } else if (mapa[xx][yy] == 0 || mapa[xx][yy] == 9 || (mapa[xx][yy] > 9 && mapa[xx][yy] < 18 )) {
+                    //Me he topado con un espacio de color
+                    //Si esta sin pintar +1.0
+                    //Si esta pintador por otro +1.5
+
+                    Up_Right_Down_Left[j] = 0;
+                }
+            }
+        }
+    }
+
+    return puntuacionPorPintar;
 }
 
 bool IASystem::casillaAtravesable(int x, int y, const std::vector<std::vector<int>>& mapa){
@@ -1148,7 +1213,6 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
     }else{
         iaComponent.inPositionToFlash = false;
     }
-
 }
 
 int IASystem::sign(int h){
@@ -1156,11 +1220,6 @@ int IASystem::sign(int h){
     if(h < 0) return -1;
     return 0;
 }
-
-// void AIFoco(){
-//     float dx = dxPlayer - dxEnemy;
-//     float dy = dyPlayer - dyEnemy;
-// }
 
 
 
