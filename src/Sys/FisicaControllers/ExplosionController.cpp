@@ -9,11 +9,11 @@
 
 /*
     Maneja la explosión de una bomba y su efecto en bloques destructibles.
-    INPUT: EntityManager, const std::vector<std::vector<int>> &mapMatrix (matriz del mapa), MapSystem (sistema para manejar el mapa)
+    INPUT: EntityManager, MapSystem (sistema para manejar el mapa)
     OUTPUT: nada
 */
-void ExplosionController::bombaBloqueRompible(EntityManager &em, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem)
-{
+void ExplosionController::bombaBloqueRompible(EntityManager &em,  MapSystem &mapSystem){
+    const auto &mapMatrix = mapSystem.getMap();
     std::vector<Entity> bombas = em.getEntitiesByType(EntityType::BOMBA);
     std::vector<Entity> bloquesAEliminar;
 
@@ -25,7 +25,7 @@ void ExplosionController::bombaBloqueRompible(EntityManager &em, const std::vect
             bombBomba.explosionPropagated = true;
 
             // Obtener bloques afectados por la explosión
-            std::vector<Entity> bloques = calcularExplosion(em, fisicaBomba, bombBomba, mapMatrix, mapSystem);
+            std::vector<Entity> bloques = calcularExplosion(em, fisicaBomba, bombBomba, mapSystem);
             bloquesAEliminar.insert(bloquesAEliminar.end(), bloques.begin(), bloques.end());
         }
     }
@@ -54,7 +54,7 @@ void ExplosionController::bombaBloqueRompible(EntityManager &em, const std::vect
 
 /*
     Crea el power-up en la posicion correspondiente.
-    INPUT: EntityManager, const std::vector<std::vector<int>> &mapMatrix (matriz del mapa), MapSystem (sistema para manejar el mapa)
+    INPUT: EntityManager, MapSystem (sistema para manejar el mapa)
     OUTPUT: nada
 */
 void ExplosionController::procesarPowerUp(int tileValue, int tileX, int tileZ, const fisicaComponent &fisicaBloque, EntityManager &em, MapSystem &mapSystem)
@@ -188,11 +188,11 @@ void ExplosionController::collisionPersonajeRastroExplosion(EntityManager &em, M
 
 /*
     Obtiene las posiciones de los cubos irrompibles según la matriz (en la matriz estos bloques son el '1')
-    INPUT: std::vector<std::vector<int>> mapMatrix (matriz que representa el mapa)
+    INPUT: MapSystem &mapSystem
     OUTPUT: std::vector<MiVector3> (vector con las posiciones de los cubos)
 */
-std::vector<MiVector3> ExplosionController::getPosicionesCubos(const std::vector<std::vector<int>> &mapMatrix)
-{
+std::vector<MiVector3> ExplosionController::getPosicionesCubos(MapSystem &mapSystem){
+    const auto &mapMatrix = mapSystem.getMap();
     std::vector<MiVector3> posiciones;
 
     // Parámetros de la cuadrícula
@@ -217,13 +217,13 @@ std::vector<MiVector3> ExplosionController::getPosicionesCubos(const std::vector
 
 /*
     Calcula la explosión de las bombas y encuentra los bloques afectados para parar la propagacioón (rompibles e irrompibles).
-    INPUT: EntityManager, fisicaComponent &bomba, bombaComponent &bombaPOS, const std::vector<std::vector<int>> &mapMatrix
+    INPUT: EntityManager, fisicaComponent &bomba, bombaComponent &bombaPOS, MapSystem &mapSystem
     OUTPUT: std::vector<Entity> (bloques afectados por la explosión)
 */
-std::vector<Entity> ExplosionController::calcularExplosion(EntityManager &em, fisicaComponent &bomba, bombaComponent &bombaComp, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem) {
+std::vector<Entity> ExplosionController::calcularExplosion(EntityManager &em, fisicaComponent &bomba, bombaComponent &bombaComp, MapSystem &mapSystem) {
     
     std::vector<Entity> bloquesAEliminar;
-    std::vector<MiVector3> posicionesIrrompibles = getPosicionesCubos(mapMatrix);
+    std::vector<MiVector3> posicionesIrrompibles = getPosicionesCubos(mapSystem);
     std::vector<Entity> bloquesDestruibles = em.getEntitiesByType(EntityType::DESTRUIBLE);
 
     float tileSize = 2.0f;

@@ -8,8 +8,8 @@
 
 class ExplosionController{
 public:
-    std::vector<Entity> calcularExplosion(EntityManager &em, fisicaComponent &bomba, bombaComponent &bombaPOS, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem);
-    void bombaBloqueRompible(EntityManager &em, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem);
+    std::vector<Entity> calcularExplosion(EntityManager &em, fisicaComponent &bomba, bombaComponent &bombaPOS, MapSystem &mapSystem);
+    void bombaBloqueRompible(EntityManager &em, MapSystem &mapSystem);
     void procesarPowerUp(int tileValue, int tileX, int tileZ, const fisicaComponent &fisicaBloque, EntityManager &em, MapSystem &mapSystem);
     bool calcularExplosionConIrrompible(int checkX, int checkZ, const std::vector<MiVector3> &posicionesIrrompibles, float tileSize);
     bool calcularExplosionConDestruible(int checkX, int checkZ, std::vector<Entity> &bloquesDestruibles, std::vector<Entity> &bloquesAEliminar, EntityManager &em, float tileSize, bombaComponent &bombaPOS);
@@ -19,7 +19,7 @@ public:
     void actualizarExplosionRastro(float deltaTime, EntityManager &em, MapSystem &mapSystem);
     void collisionPersonajeRastroExplosion(EntityManager &em, MapSystem &mapSystem);
     
-    std::vector<MiVector3> getPosicionesCubos(const std::vector<std::vector<int>> &mapMatrix);
+    std::vector<MiVector3> getPosicionesCubos(MapSystem &mapSystem);
     void saveIaSystem(IASystem& iaSystem);
 
 private:

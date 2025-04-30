@@ -101,6 +101,14 @@ public:
     std::vector<Entity> getEntitiesByType(EntityType tipo);
 
     /**
+     * @brief Obtiene punteros a todas las entidades de un tipo específico.
+     *
+     * @param tipo Tipo de entidad a buscar.
+     * @return Vector con punteros a las entidades del tipo especificado.
+     */
+    std::vector<Entity*> getEntitiesByTypePunteros(EntityType tipo);
+
+    /**
      * @brief Obtiene una entidad por su ID.
      *
      * Devuelve la entidad que coincide con el identificador único dado.
@@ -121,12 +129,15 @@ public:
      */
     MiVector2 getTilePosition(MiVector3 position);
 
+
     /**
      * @brief Elimina todas las entidades y componentes.
      *
      * Borra todas las entidades y sus componentes asociados, y reinicia el contador de IDs.
      */
     void clear();
+
+
 
     // Slotmaps para la gestión de componentes:
     // - fisicas: Componentes de física (posición, movimiento, etc.).

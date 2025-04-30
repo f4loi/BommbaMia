@@ -164,6 +164,8 @@ void Pintura::iniciarTodo()
     iniciarEntidades();
     iniciarMap();
     iniciarIA();
+    physics.init(em, mapSystem);
+
     motorRaylib.iniciarMotor();
 
     // soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
@@ -272,7 +274,7 @@ void Pintura::buclePinturaUpdate()
             const auto &inputMap = inputSystem.getInputMap();
 
             // 2) Actualizar físicas
-            physics.update(em, inputMap, mapSystem, gameplay);
+            physics.update(em, inputMap, gameplay);
 
             // 3) Actualizar bombas
             bombSystem.updateBombs(em, deltaTime, mapSystem);

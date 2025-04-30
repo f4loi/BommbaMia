@@ -222,6 +222,27 @@ std::vector<Entity> EntityManager::getEntitiesByType(EntityType tipo)
     return result;
 }
 
+
+/**
+ * @brief Obtiene punteros a todas las entidades de un tipo específico.
+ *
+ * @param tipo Tipo de entidad a buscar.
+ * @return Vector con punteros a las entidades del tipo especificado.
+ */
+std::vector<Entity*> EntityManager::getEntitiesByTypePunteros(EntityType tipo)
+{
+    std::vector<Entity*> result;
+    for (auto& entity : entities_)
+    {
+        if (entity.type == tipo)
+        {
+            result.push_back(&entity); // guardas punteros reales
+        }
+    }
+    return result;
+}
+
+
 /**
  * @brief Calcula la posición en el mapa a partir de una posición 3D.
  *
@@ -237,6 +258,8 @@ MiVector2 EntityManager::getTilePosition(MiVector3 position)
     tilePos.y = (position.z / TILE_SIZE);
     return tilePos;
 }
+
+
 
 /**
  * @brief Elimina todas las entidades y sus componentes asociados.

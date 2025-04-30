@@ -172,7 +172,7 @@ void Juego::iniciarIA()
                                    {
             // Buscar la entidad en el EntityManager usando su id
             Entity &ent = em.getEntity(id);
-            physics.update(em, inputSystem.getInputMap(), mapSystem, gameplay); }, 1, 0));
+            physics.update(em, inputSystem.getInputMap(), gameplay); }, 1, 0));
         }
     }
 }
@@ -186,7 +186,7 @@ void Juego::iniciarTodo()
     iniciarEntidades();
     iniciarMap();
     iniciarIA();
-    physics.init(em);
+    physics.init(em, mapSystem);
 
     motorRaylib.iniciarMotor();
 

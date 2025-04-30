@@ -8,14 +8,17 @@ class CollisionController;
 
 class MovementController{
 public:
-    void moverEntityPorTeclado(const std::unordered_map<std::string, bool> &inputMap, EntityManager &em, CollisionController &collisionController, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem);
+    void init();
+
+    void moverEntityPorTeclado(Entity& player, const std::unordered_map<std::string, bool> &inputMap, EntityManager &em, CollisionController &collisionController, MapSystem &mapSystem);
     void moverEntity(EntityManager& em, Entity& e);
-    void desplazarMovimientoVertical(EntityManager& em, Entity& e, bool moveLeft, bool moveRight, bool moveUp, bool moveDown, CollisionController &collisionController, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem);
-    void desplazarMovimientoLateral(EntityManager& em, Entity& e, bool moveLeft, bool moveRight, bool moveUp, bool moveDown, CollisionController &collisionController, const std::vector<std::vector<int>> &mapMatrix,  MapSystem &mapSystem);
+    void desplazarMovimientoVertical(EntityManager& em, Entity& e, bool moveLeft, bool moveRight, bool moveUp, bool moveDown, CollisionController &collisionController, MapSystem &mapSystem);
+    void desplazarMovimientoLateral(EntityManager& em, Entity& e, bool moveLeft, bool moveRight, bool moveUp, bool moveDown, CollisionController &collisionController,  MapSystem &mapSystem);
 
     void moverNPC(EntityManager& em);
 
-    void moverFoco(const std::unordered_map<std::string, bool> &inputMap, EntityManager &em, CollisionController &collisionController, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem);
+    void moverFoco(const std::unordered_map<std::string, bool> &inputMap, EntityManager &em, CollisionController &collisionController, MapSystem &mapSystem);
+    void moverFocoNPC(EntityManager &em, Entity &e, int direccion);
 
 private:
     bool isOnTileEnemy(float position, float tileSize, float velocity);
