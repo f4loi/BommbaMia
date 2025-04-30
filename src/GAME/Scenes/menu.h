@@ -25,6 +25,8 @@ public:
     {
         iniciarMenu();
     };
+    void initSonidos();
+    Entity buscarSonido(int idSonido);
     void update() override
     {
         bucleMenuUpdate();
@@ -33,6 +35,7 @@ public:
     {
         bucleMenuRender();
     };
+
 
 private:
     EntityManager em;                      // Administrador de entidades

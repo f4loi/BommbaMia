@@ -17,6 +17,7 @@ struct SoundEvent {
     bool isPlaying{false};  ///< Estado de reproducción del sonido.
     float volume{1.0f};     ///< Volumen del sonido (rango de 0.0f a 1.0f).
     std::unordered_map<std::string, float> parameters; ///< Parámetros personalizados (ej.: posición, intensidad, etc.).
+    int soundId{0};         ///< Identificador del sonido en el sistema de audio.
 
     /**
      * @brief Establece un parámetro para el evento.
@@ -60,6 +61,9 @@ struct soundComponent {
     void addSoundEvent(const SoundEvent &event) {
         events.push_back(event);
     }
+    
+
+
 
     /**
      * @brief Busca un evento de sonido por su ruta.

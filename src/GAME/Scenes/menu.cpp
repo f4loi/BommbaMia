@@ -26,7 +26,7 @@ void Menu::iniciarMenu()
     soundSystem->init("src/utils/audioConfig.json");
     soundSystem->loadBanksForScene("global", "src/utils/audioConfig.json");
     soundSystem->loadBanksForScene("EscenaGameplay", "src/utils/audioConfig.json");
-
+    initSonidos();
     
 
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
@@ -127,10 +127,32 @@ void Menu::iniciarMenu()
     iaComponent botontieneBT5{false};
     buttonComponent buttonBoton5{
         5, 548, 576, 200, 100, "assets/sprites/controles.png", "assets/sprites/controlesHover.png", "assets/sprites/controles.png", false};
-    em.createEntityComponents(controles, fisicaBoton5, renderBoton5, powerBloqueBoton5, soundBoton5, bombaBoton5, botontieneBT5, buttonBoton5); 
+    em.createEntityComponents(controles, fisicaBoton5, renderBoton5, powerBloqueBoton5, soundBoton5, bombaBoton5, botontieneBT5, buttonBoton5);
 
 
+}
 
+void Menu::initSonidos()
+{
+    Entity &clic = em.createEntity(EntityType::SOUND);
+    fisicaComponent fisicaMusica{};
+    MiColor colorPersonalizado7(0, 0, 0, 0);
+    renderComponent renderMusica{};
+    soundComponent soundMusica;
+    SoundEvent se7;
+    se7.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
+    se7.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
+    se7.looping = false;                           // No en bucle
+    se7.isPlaying = false;                         // No está reproduciéndose inicialmente
+    se7.volume = 1.0f;                             // Volumen predeterminado
+    se7.soundId = 1;
+    soundMusica.addSoundEvent(se7);
+    powerUpComponent powerBloqueMusica{};
+    bombaComponent bombaMusica{};
+    iaComponent musicatieneBT{false};
+    buttonComponent buttonMusica{};
+    em.createEntityComponents(clic, fisicaMusica, renderMusica, powerBloqueMusica, soundMusica, bombaMusica, musicatieneBT, buttonMusica);
+    
 }
 // -----------------------------------------------------------------------------
 //                               bucleMenuUpdate()
@@ -148,8 +170,7 @@ void Menu::bucleMenuUpdate()
     }
     manejarClicBoton();
 
-    // Actualizar sonido (si lo tienes)
-    // soundEngine->update();
+    soundSystem->update(motorRaylib.getFixedDeltaTime());
 }
 
 // -----------------------------------------------------------------------------
@@ -182,6 +203,7 @@ void Menu::manejarClicBoton()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     // Obtener todos los botones
     auto botones = em.getEntitiesByType(EntityType::BUTTON);
+    auto sonidos = em.getEntitiesByType(EntityType::SOUND);
 
     for (auto &boton : botones)
     {
@@ -200,23 +222,29 @@ void Menu::manejarClicBoton()
             if (motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT) && !isButtonPressed)
             {
                 isButtonPressed = true; // Marcar que el botón ha sido presionado
-                if (botonCMP.id == 1)
+                if (botonCMP.id == 1)   //modo clasico
                 {
+                    Entity sonido = buscarSonido(1);
+                    soundSystem->playSound(sonido);
                     this->getESM()->SetAnterior(1);
                     this->getESM()->cambiarEstado("Juego");
                 }
-                if (botonCMP.id == 2)
+                if (botonCMP.id == 2)   
                 {
+                    Entity sonido = buscarSonido(1);
+                    soundSystem->playSound(sonido);
                     this->getESM()->SetAnterior(1);
                     this->getESM()->cambiarEstado("SelecPersonajes");
                 }
-                // if(botonCMP.id == 4)
-                // {
-                //     this->getESM()->SetAnterior(1);
-                //     this->getESM()->cambiarEstado("Ajustes");
+                // if(botonCMP.id == 4){
+                //  Entity sonido = buscarSonido(1);
+                //  soundSystem->playSound(sonido);
+                //  this->getESM()->SetAnterior(1);
+                //  this->getESM()->cambiarEstado("Ajustes");
                 // }
-                if (botonCMP.id == 5)
-                {
+                if (botonCMP.id == 5){
+                    Entity sonido = buscarSonido(1);
+                    soundSystem->playSound(sonido);
                     this->getESM()->SetAnterior(1);
                     this->getESM()->cambiarEstado("Controles");
                 }
@@ -237,4 +265,22 @@ void Menu::manejarClicBoton()
             botonCMP.pathSprite = botonCMP.auxiliarArenderear;
         }
     }
+}
+
+
+Entity Menu::buscarSonido(int idSonido)
+{
+    auto sonidos = em.getEntitiesByType(EntityType::SOUND);
+    for (auto &sonido : sonidos)
+    {
+        const auto &sonidoCMP = em.sounds.get(sonido.sound_key);
+        for (auto &evento : sonidoCMP.events)
+        {
+            if (evento.soundId == idSonido)
+            {
+                return sonido;
+            }
+        }
+    }
+    return Entity();
 }
