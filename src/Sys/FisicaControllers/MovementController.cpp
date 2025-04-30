@@ -1,5 +1,6 @@
 #include "MovementController.h"
 #include "CollisionController.h"
+#include "MapSystem.h"
 #include <string>
 #include <iostream>
 #include <algorithm>
@@ -12,9 +13,8 @@
     INPUT: &InputMap, Entity (el que se quiera manejar por teclado), EntityManager, mapMaptrix
     OUTPUT: nada
 */
-void MovementController::moverEntityPorTeclado(const std::unordered_map<std::string, bool>& inputMap, EntityManager &em, CollisionController &collisionController, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem){
-    
-    Entity &player = em.getEntityOfType(EntityType::PLAYER);
+void MovementController::moverEntityPorTeclado(Entity& player, const std::unordered_map<std::string, bool>& inputMap, EntityManager &em, CollisionController &collisionController, MapSystem &mapSystem){
+
     auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
     auto &render = em.renders.get(player.render_key);
 
@@ -77,9 +77,9 @@ void MovementController::moverEntityPorTeclado(const std::unordered_map<std::str
     fisicaPlayer.nextX += fisicaPlayer.vx;
     fisicaPlayer.updateSiguienteBB();
 
-    bool colisionX = collisionController.collisionConBloques(player, em, mapMatrix, mapSystem);
+    bool colisionX = collisionController.collisionConBloques(player, em, mapSystem);
     //si colisiona en el eje x
-    if (colisionX) {
+    if (colisionX){
         fisicaPlayer.nextX = oldNextX;
         fisicaPlayer.chocaX = true; //para el debugger visual de las fisicas
         if (!hayInput){
@@ -91,14 +91,14 @@ void MovementController::moverEntityPorTeclado(const std::unordered_map<std::str
     }
     fisicaPlayer.updateBoundingBox();
     if(fisicaPlayer.chocaX){
-        desplazarMovimientoVertical(em, player, moveLeft, moveRight, moveUp, moveDown, collisionController, mapMatrix, mapSystem);
+        desplazarMovimientoVertical(em, player, moveLeft, moveRight, moveUp, moveDown, collisionController, mapSystem);
     }
 
     float oldNextZ = fisicaPlayer.nextZ;
     fisicaPlayer.nextZ += fisicaPlayer.vz;
     fisicaPlayer.updateSiguienteBB();
 
-    bool colisionZ = collisionController.collisionConBloques(player, em, mapMatrix, mapSystem);
+    bool colisionZ = collisionController.collisionConBloques(player, em, mapSystem);
     //si colisiona en el eje x
     if (colisionZ) {
         fisicaPlayer.nextZ = oldNextZ;
@@ -112,7 +112,7 @@ void MovementController::moverEntityPorTeclado(const std::unordered_map<std::str
 
     fisicaPlayer.updateBoundingBox();
     if(fisicaPlayer.chocaZ){
-        desplazarMovimientoLateral(em, player, moveLeft, moveRight, moveUp, moveDown, collisionController, mapMatrix, mapSystem);
+        desplazarMovimientoLateral(em, player, moveLeft, moveRight, moveUp, moveDown, collisionController, mapSystem);
     }
 
 
@@ -137,10 +137,10 @@ void MovementController::moverEntity(EntityManager &em, Entity &e) {
 
 /*
     Ajusta el movimiento vertical del Player cuando choca (divide la siguienteBB en mitades arriba/abajo).
-    INPUT: Entity, EntityManager, booleans (dirección), CollisionController, mapMatrix, MapSystem.
+    INPUT: Entity, EntityManager, booleans (dirección), CollisionController, MapSystem.
     OUTPUT: nada.
 */
-void MovementController::desplazarMovimientoVertical(EntityManager& em, Entity& e, bool moveLeft, bool moveRight, bool moveUp, bool moveDown, CollisionController &collisionController, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem){
+void MovementController::desplazarMovimientoVertical(EntityManager& em, Entity& e, bool moveLeft, bool moveRight, bool moveUp, bool moveDown, CollisionController &collisionController, MapSystem &mapSystem){
     auto &fisica = em.fisicas.get(e.fisica_key);
 
     //calcular el punto medio de z
@@ -155,8 +155,8 @@ void MovementController::desplazarMovimientoVertical(EntityManager& em, Entity& 
     mitadAbajo.min.z = midZ;
 
     //comprobar las colisiones en cada mitad
-    bool colisionArriba = collisionController.collisionConBloques(mitadArriba, em, mapMatrix, mapSystem);
-    bool colisionAbajo  = collisionController.collisionConBloques(mitadAbajo, em, mapMatrix, mapSystem);
+    bool colisionArriba = collisionController.collisionConBloques(mitadArriba, em, mapSystem);
+    bool colisionAbajo  = collisionController.collisionConBloques(mitadAbajo, em, mapSystem);
 
     //solo choca la mitad de arriba
     if (colisionArriba && !colisionAbajo) {
@@ -190,10 +190,10 @@ void MovementController::desplazarMovimientoVertical(EntityManager& em, Entity& 
 
 /*
     Ajusta el movimiento lateral del Player cuando choca (divide la siguienteBB en mitades izquierda/derecha).
-    INPUT: Entity, EntityManager, booleans (dirección), CollisionController, mapMatrix, MapSystem.
+    INPUT: Entity, EntityManager, booleans (dirección), CollisionController, MapSystem.
     OUTPUT: nada.
 */
-void MovementController::desplazarMovimientoLateral(EntityManager& em, Entity& e, bool moveLeft, bool moveRight, bool moveUp, bool moveDown, CollisionController &collisionController, const std::vector<std::vector<int>> &mapMatrix,  MapSystem &mapSystem){
+void MovementController::desplazarMovimientoLateral(EntityManager& em, Entity& e, bool moveLeft, bool moveRight, bool moveUp, bool moveDown, CollisionController &collisionController,  MapSystem &mapSystem){
     auto &fisica = em.fisicas.get(e.fisica_key);
 
     //calcular el punto medio en x
@@ -208,8 +208,8 @@ void MovementController::desplazarMovimientoLateral(EntityManager& em, Entity& e
     mitadDerecha.min.x = midX;
 
     //comprobar las colisiones en cada mitad
-    bool colisionIzquierda = collisionController.collisionConBloques(mitadIzquierda, em, mapMatrix, mapSystem);
-    bool colisionDerecha   = collisionController.collisionConBloques(mitadDerecha,  em, mapMatrix, mapSystem);
+    bool colisionIzquierda = collisionController.collisionConBloques(mitadIzquierda, em, mapSystem);
+    bool colisionDerecha   = collisionController.collisionConBloques(mitadDerecha,  em, mapSystem);
 
     //solo choca la mitad de la izquierda
     if (colisionIzquierda && !colisionDerecha) {
@@ -237,7 +237,7 @@ void MovementController::desplazarMovimientoLateral(EntityManager& em, Entity& e
     }
 }
 
-void MovementController::moverFoco(const std::unordered_map<std::string, bool> &inputMap, EntityManager &em, CollisionController &collisionController, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem){
+void MovementController::moverFoco(const std::unordered_map<std::string, bool> &inputMap, EntityManager &em, CollisionController &collisionController, MapSystem &mapSystem){
     
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
     auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
@@ -251,8 +251,8 @@ void MovementController::moverFoco(const std::unordered_map<std::string, bool> &
     bool moveUp = inputMap.at("moveUp");
 
     bool moviendoX = moveRight || moveLeft;
-    bool moviendoZ = moveDown || moveUp;
-    bool hayInput = moviendoX || moviendoZ;
+    bool moviendoZ = moveDown  || moveUp;
+    bool hayInput = moviendoX  || moviendoZ;
 
 
     if(moveRight){
@@ -347,4 +347,21 @@ void MovementController::moverNPC(EntityManager &em)
         
         }        
     }
+}
+
+void MovementController::moverFocoNPC(EntityManager &em, Entity &e, int direccion){
+    auto &foco = em.fisicas.get(e.fisica_key);
+    if(direccion==1){
+        foco.vx = std::clamp(foco.vx + foco.ax, -foco.maxSpeed, foco.maxSpeed);
+    }
+    else if(direccion==2){
+        foco.vx = std::clamp(foco.vx - foco.ax, -foco.maxSpeed, foco.maxSpeed);
+    }
+    else if(direccion==3){
+        foco.vz = std::clamp(foco.vz + foco.az, -foco.maxSpeed, foco.maxSpeed);
+    }
+    else if(direccion==4){
+        foco.vz = std::clamp(foco.vz - foco.az, -foco.maxSpeed, foco.maxSpeed);
+    }
+    moverEntity(em, e);
 }

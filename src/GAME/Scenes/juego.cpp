@@ -407,7 +407,7 @@ void Juego::iniciarIA()
                                          {
             // Buscar la entidad en el EntityManager usando su id
             Entity &ent = em.getEntity(id);
-            physics.update(em, inputSystem.getInputMap(), mapSystem, gameplay); }, 1, 0));
+            physics.update(em, inputSystem.getInputMap(), gameplay); }, 1, 0));
         }
     }
 }
@@ -419,8 +419,8 @@ void Juego::iniciarTodo()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
 
     iniciarMap();
-    // iniciarIA();
-    physics.init(em);
+    iniciarIA();
+    physics.init(em, mapSystem);
 
     motorRaylib.iniciarMotor();
 

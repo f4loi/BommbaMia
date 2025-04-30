@@ -20,16 +20,16 @@ public:
 
     FisicaSystem();
 
-    void init(EntityManager& em);
+    void init(EntityManager& em, MapSystem &mapSystem);
 
-    void update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, MapSystem &mapSystem, GameplaySystem &gameplaySystem);
+    void update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, GameplaySystem &gameplaySystem);
 
-    void bombaBloqueRompible(EntityManager &em, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem);
+    void bombaBloqueRompible(EntityManager &em, MapSystem &mapSystem);
    
     bool calcularExplosionConBomba(int checkX, int checkZ, std::vector<Entity> &bombas, EntityManager &em, float tileSize);
     bool calcularExplosionConPersonajes(int checkX, int checkZ, EntityManager &em, float tileSize);
 
-    std::vector<MiVector3> getPosicionesCubos(const std::vector<std::vector<int>> &mapMatrix);
+    std::vector<MiVector3> getPosicionesCubos(MapSystem &mapSystem);
     std::vector<MiVector3> getGridCoordinates();
     std::vector<ExplosionRastro> getExplosionRastros(EntityManager &em);
 
@@ -45,8 +45,9 @@ private:
 
     IASystem iaSystem;
 
-    //Entity player;
-    fisicaComponent fisicaPlayer;
+    std::vector<Entity*> players;
+    MapSystem *mapSystem;
+
 
 };
 

@@ -45,6 +45,7 @@ struct fisicaComponent
     int range{3};                  ///< Rango de explosión de las bombas colocadas por la entidad.
     int maxBombs{3};               ///< Máximo de bombas que la entidad puede colocar simultáneamente.
     bool encimaBomba{false};       ///< Indica si la entidad se encuentra sobre una bomba.
+    bool chocadoConBomba{false};    ///< Indica si la entidad está chocando con una bomba.
 
 
 

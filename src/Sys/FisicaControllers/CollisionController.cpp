@@ -49,18 +49,21 @@ MiVector3 CollisionController::checkCollisionDirection(BoundingBOX &box1, Boundi
 
 /*
     Este metodo llama a las funciones que comprueban si hay colisión con los bloques irrompibles y destruibles.
-    INPUT: Entity, EntityManager, mapMatrix, mapsystem
+    INPUT: Entity, EntityManager, mapsystem
     OUTPUT: true  -> si colisiona
             false -> si no colisiona
 */
-bool CollisionController::collisionConBloques(Entity &e, EntityManager &em, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem){
+bool CollisionController::collisionConBloques(Entity &e, EntityManager &em, MapSystem &mapSystem){
     
     auto &player = em.fisicas.get(e.fisica_key);
 
-    if (irrompibleCollision(player.siguienteBB, mapMatrix))
+    if (irrompibleCollision(player.siguienteBB, mapSystem))
         return true;
 
     if (destruibleCollision(player.siguienteBB, em))
+        return true;
+
+    if (bombPlayerCollision(e, em, mapSystem))
         return true;
 
     return false; // Si pasa todos los chequeos, no colisiona
@@ -68,17 +71,20 @@ bool CollisionController::collisionConBloques(Entity &e, EntityManager &em, cons
 
 /*
     Este metodo llama a las funciones que comprueban si hay colisión con los bloques irrompibles y destruibles.
-    INPUT: BoudingBOX, EntityManager, mapMatrix, mapsystem
+    INPUT: BoudingBOX, EntityManager, mapsystem
     OUTPUT: true  -> si colisiona
             false -> si no colisiona
 */
-bool CollisionController::collisionConBloques(BoundingBOX bb, EntityManager &em, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem){
-    
-    if (irrompibleCollision(bb, mapMatrix))
+bool CollisionController::collisionConBloques(BoundingBOX bb, EntityManager &em, MapSystem &mapSystem){
+
+    if (irrompibleCollision(bb, mapSystem))
         return true;
 
     if (destruibleCollision(bb, em))
         return true;
+
+    // if (bombPlayerCollision(bb, em))
+    //     return true;
         
     return false; // Si pasa todos los chequeos, no colisiona
 }
@@ -87,13 +93,13 @@ bool CollisionController::collisionConBloques(BoundingBOX bb, EntityManager &em,
 
 /*
     Maneja las colisiones entre una boundingBOX y los bloques irrompibles.
-    INPUT: BoundingBOX, std::vector<std::vector<int>> &mapMatrix (matriz del mapa)
+    INPUT: BoundingBOX, MapSystem &mapSystem
     OUTPUT: true -> si colisiona
             false -> si no colisiona
 */
-bool CollisionController::irrompibleCollision(BoundingBOX &playerBB, const std::vector<std::vector<int>> &mapMatrix)
+bool CollisionController::irrompibleCollision(BoundingBOX &playerBB, MapSystem &mapSystem)
 {
-    std::vector<MiVector3> posiciones = getPosicionesCubos(mapMatrix);
+    std::vector<MiVector3> posiciones = getPosicionesCubos(mapSystem);
 
     for (const auto &pos : posiciones)
     {
@@ -132,13 +138,17 @@ bool CollisionController::destruibleCollision(BoundingBOX &playerBB, EntityManag
     return false; // sin colisión => false
 }
 
-
+/*
+    Este metodo maneja la colisión entre el jugador y los límites del mapa.
+    INPUT: EntityManager, Entity, MapSystem
+    OUTPUT: true  -> si colisiona
+            false -> si no colisiona
+*/
 bool CollisionController::collisionConBordes(EntityManager& em, Entity &e, MapSystem &mapSystem){
     
-    const auto &mapMatrix = mapSystem.getMap();
     auto &player = em.fisicas.get(e.fisica_key);
 
-    std::vector<MiVector3> bordes = getPosicionesCubosBordes(mapMatrix);
+    std::vector<MiVector3> bordes = getPosicionesCubosBordes(mapSystem);
 
     for (const auto &pos : bordes)
     {
@@ -151,19 +161,55 @@ bool CollisionController::collisionConBordes(EntityManager& em, Entity &e, MapSy
             return true;
         }
     }
-    // Si no se colisiona con ninguno, devolvemos false
+    //Si no se colisiona con ninguno, devolvemos false
     return false;
 
 }
 
 
 /*
+    Este metodo maneja la colisión entre el jugador y las bombas.
+    INPUT: BoudingBOX, EntityManager
+    OUTPUT: nada
+*/
+bool CollisionController::bombPlayerCollision(Entity &player, EntityManager &em, MapSystem &mapSystem){
+    auto &playerFisica = em.fisicas.get(player.fisica_key);
+
+    for (Entity &entidad : em.getEntities()) {
+        if (entidad.type != EntityType::BOMBA) continue;
+        auto &bombaFisica = em.fisicas.get(entidad.fisica_key);
+        bombaFisica.updateBoundingBox();
+
+        if (!bombaFisica.encimaBomba) {
+            if (!checkBoxesCollision(playerFisica.siguienteBB, bombaFisica.boundingBox)) {
+                bombaFisica.encimaBomba = true;
+            }
+            continue;
+        }
+
+        if (checkBoxesCollision(playerFisica.siguienteBB, bombaFisica.boundingBox)) {
+            playerFisica.chocadoConBomba = true;
+            if (playerFisica.canPushBombs) {
+                MiVector3 dir = checkCollisionDirection(bombaFisica.boundingBox, playerFisica.siguienteBB);
+                empujarBomba(em, entidad, dir, mapSystem);
+            }
+            return true;
+        }
+    }
+
+    playerFisica.chocadoConBomba = false;
+    return false;
+}
+
+
+
+/*
     Obtiene las posiciones de los cubos irrompibles según la matriz (en la matriz estos bloques son el '1')
-    INPUT: std::vector<std::vector<int>> mapMatrix (matriz que representa el mapa)
+    INPUT: MapSystem &mapSystem
     OUTPUT: std::vector<MiVector3> (vector con las posiciones de los cubos)
 */
-std::vector<MiVector3> CollisionController::getPosicionesCubos(const std::vector<std::vector<int>> &mapMatrix)
-{
+std::vector<MiVector3> CollisionController::getPosicionesCubos(MapSystem &mapSystem){
+    const auto &mapMatrix = mapSystem.getMap();
     std::vector<MiVector3> posiciones;
 
     //cuadrícula
@@ -185,7 +231,8 @@ std::vector<MiVector3> CollisionController::getPosicionesCubos(const std::vector
 
 
 
-std::vector<MiVector3> CollisionController::getPosicionesCubosBordes(const std::vector<std::vector<int>> &mapMatrix){
+std::vector<MiVector3> CollisionController::getPosicionesCubosBordes(MapSystem &mapSystem){
+    const auto &mapMatrix = mapSystem.getMap();
     
     std::vector<MiVector3> bordes;
     float tileSize = 2.0f;
@@ -255,51 +302,6 @@ void CollisionController::collisionPersonajePowerUp(EntityManager &em, Entity &e
 }
 
 
-/*
-    Maneja la colisión del personaje con bombas, si tiene el power-up de PushBombs, llamará al metodo empujarBomba
-    INPUT: EntityManager, Entity, MapSystem
-    OUTPUT: Nada
-*/
-void CollisionController::collisionPersonajeBomba(EntityManager &em, Entity &e, MapSystem &mapSystem){
-    auto &jugadorFisicas = em.fisicas.get(e.fisica_key);
-
-    for (Entity &entidad : em.getEntities()){
-        if (entidad.type == EntityType::BOMBA){
-            auto &bombaFisica = em.fisicas.get(entidad.fisica_key);
-            bombaFisica.updateBoundingBox();
-
-            // Comprobar si el jugador colisiona con la bomba
-            bool colisiona = checkBoxesCollision(bombaFisica.boundingBox, jugadorFisicas.siguienteBB);
-
-            if (!bombaFisica.encimaBomba){
-                // Activar la bomba solo si el jugador ya no está colisionando
-                if (!colisiona)
-                {
-                    bombaFisica.encimaBomba = true;
-                }
-                continue; // Ignorar colisiones mientras no esté activa
-            }
-
-            // Si el personaje colisona con la boma y tiene el powerUp de empujar bombas
-            if (colisiona && jugadorFisicas.canPushBombs){
-                // Detectar la dirección de la colisión
-                MiVector3 direccionEnLaQueChoca = checkCollisionDirection(bombaFisica.boundingBox, jugadorFisicas.siguienteBB);
-                empujarBomba(em, entidad, direccionEnLaQueChoca, mapSystem);
-                //return true;
-            }
-            /*
-            else if(colisiona && !jugadorFisicas.canPushBombs){
-                return true;
-            }
-            else{
-                return false;
-            }
-            */
-        }
-    }
-}
-
-
 
 /*
     Empuja una bomba en una dirección hasta que se detecta una colisión o se alcanza un límite de pasos.
@@ -311,16 +313,15 @@ void CollisionController::empujarBomba(EntityManager &em, Entity &bomba, MiVecto
     auto &bombaFisica = em.fisicas.get(bomba.fisica_key);
     auto &bombComp = em.bombs.get(bomba.bomb_key);
 
-    // Obtener todos los elementos que podrían colisionar
-    std::vector<MiVector3> posicionesIrrompibles = getPosicionesCubos(mapSystem.getMap());
+    std::vector<MiVector3> posicionesIrrompibles = getPosicionesCubos(mapSystem);
     std::vector<Entity> bloquesDestruibles = em.getEntitiesByType(EntityType::DESTRUIBLE);
     std::vector<Entity> otrasBombas = em.getEntitiesByType(EntityType::BOMBA);
 
     float tileSize = 2.0f;
-    int maxSteps = 100; // Límite de pasos para evitar bucles infinitos
+    int maxSteps = 100; //Límite de pasos para evitar bucles infinitos
     int stepCount = 0;
 
-    // Variables para almacenar la última posición válida antes de colisionar
+    //almacenar la última posición
     int ultimoTileX = (int)(round(bombaFisica.x / tileSize));
     int ultimoTileZ = (int)(round(bombaFisica.z / tileSize));
 
@@ -328,11 +329,11 @@ void CollisionController::empujarBomba(EntityManager &em, Entity &bomba, MiVecto
     {
         stepCount++;
 
-        // Calcular la nueva posición tentativa de la bomba
+        //Calcular la nueva posición de la bomba
         int nuevoTileX = ultimoTileX + (int)direccionEnLaQueChoca.x;
         int nuevoTileZ = ultimoTileZ + (int)direccionEnLaQueChoca.z;
 
-        // Verificar colisión con bloques irrompibles
+        //Comprobar las colisiones con los bloques irrmpibles
         bool colisiona = false;
         for (const auto &pos : posicionesIrrompibles)
         {
@@ -345,7 +346,7 @@ void CollisionController::empujarBomba(EntityManager &em, Entity &bomba, MiVecto
             }
         }
 
-        // Verificar colisión con bloques destruibles
+        //Comprobar las colisiones con los bloques destruibles
         for (const auto &bloque : bloquesDestruibles)
         {
             auto &bloqueFisica = em.fisicas.get(bloque.fisica_key);
@@ -358,11 +359,10 @@ void CollisionController::empujarBomba(EntityManager &em, Entity &bomba, MiVecto
             }
         }
 
-        // Verificar colisión con otras bombas
         for (const auto &otraBomba : otrasBombas)
         {
             if (otraBomba.id == bomba.id)
-                continue; // Ignorar la misma bomba
+                continue;
             auto &otraBombaFisica = em.fisicas.get(otraBomba.fisica_key);
             int otraBombaTileX = (int)(round(otraBombaFisica.x / tileSize));
             int otraBombaTileZ = (int)(round(otraBombaFisica.z / tileSize));
@@ -373,18 +373,15 @@ void CollisionController::empujarBomba(EntityManager &em, Entity &bomba, MiVecto
             }
         }
 
-        // Si hay colisión, romper el bucle
         if (colisiona)
         {
             break;
         }
 
-        // Actualizar la última posición válida antes de la colisión
         ultimoTileX = nuevoTileX;
         ultimoTileZ = nuevoTileZ;
     }
 
-    // Guardar la última posición antes de la colisión
     bombComp.TX = ultimoTileX;
     bombComp.TZ = ultimoTileZ;
     bombComp.empujada = true;
