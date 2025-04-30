@@ -515,7 +515,7 @@ void Juego::bucleJuegoUpdate()
         }
 
         // 3.2) Físicas globales
-        physics.update(em, inputSystem.getInputMap(), mapSystem, gameplay);
+        physics.update(em, inputSystem.getInputMap(), gameplay);
 
         bombSystem.updateBombs(em, deltaTime, mapSystem);
 
