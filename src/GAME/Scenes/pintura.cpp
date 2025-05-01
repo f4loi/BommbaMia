@@ -10,9 +10,9 @@
 // ================================================================
 //                CONSTRUCTOR Y DESTRUCTOR
 // ================================================================
-Pintura::Pintura(ElMotorRaylib &motorRaylib)
+Pintura::Pintura(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine)
     : motorRaylib(motorRaylib),
-      
+      soundEngine(std::move(soundEngine)), // Asignar el shared_ptr
       renderSys(motorRaylib, em),
       jugando(true),
       physics(),
@@ -29,15 +29,12 @@ Pintura::Pintura(ElMotorRaylib &motorRaylib)
       perdido(false),
       animacion(true)
 {
-    soundSystem = std::make_unique<SoundSystem>(
-        std::make_unique<FmodSoundEngine>(em),
-        &em);
     configurarEventos();
 }
 
 Pintura::~Pintura()
 {
-    // soundEngine->shutdown();
+    soundEngine->shutdown();
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     motorRaylib.closeMotor();
 }
@@ -83,9 +80,8 @@ void Pintura::iniciarEntidades()
     soundComponent soundJugador{};
     bombaComponent bombaJugador{};
     iaComponent playertieneBT{false};
-    buttonComponent buttonJugador{};
 
-    em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador, playertieneBT, buttonJugador);
+    em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador, playertieneBT);
 
     Entity &npc = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaNpc{26.0f, 0, 22.0f};
@@ -96,7 +92,7 @@ void Pintura::iniciarEntidades()
     bombaComponent bombaNpc{};
     iaComponent npctieneBT{true};
 
-    em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT, buttonJugador);
+    em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT);
 
     Entity &npc2 = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaNpc2{2.0f, 0, 22.0f};
@@ -107,7 +103,7 @@ void Pintura::iniciarEntidades()
     bombaComponent bombaNpc2{};
     iaComponent npctieneBT2{true};
 
-    em.createEntityComponents(npc2, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2, buttonJugador);
+    em.createEntityComponents(npc2, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2);
 
     Entity &npc3 = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
@@ -118,7 +114,24 @@ void Pintura::iniciarEntidades()
     bombaComponent bombaNpc3{};
     iaComponent npctieneBT3{true};
 
-    em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
+    em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3);
+
+    Entity &musicaPartida = em.createEntity(EntityType::SOUND);
+    fisicaComponent fisicaMusica{};
+    MiColor colorPersonalizado3(0, 0, 0, 0);
+    renderComponent renderMusica{0, colorPersonalizado3};
+    soundComponent soundMusica{
+        "event:/Musica/TemaPropio", // Ruta del evento
+        false,                      // Reproducir inmediatamente
+        false,                      // En bucle
+        false,                      // Está reproduciendo
+        1.0f                        // Volumen predeterminado
+    };
+    powerUpComponent powerBloqueMusica{};
+    bombaComponent bombaMusica{};
+    iaComponent musicatieneBT{false};
+
+    em.createEntityComponents(musicaPartida, fisicaMusica, renderMusica, powerBloqueMusica, soundMusica, bombaMusica, musicatieneBT);
 }
 
 void Pintura::iniciarMap()
@@ -134,12 +147,14 @@ void Pintura::iniciarIA()
     // Inicializa IA (esto crea el grafo)
     iaSystem.init(mapSystem.getMap());
     physics.saveIaSystem(iaSystem);
+    bombSystem.saveIaSystem(iaSystem);
+
 
     // Calcula una sola vez la ruta A* (ejemplo: de nodo ID=112 a ID=0)
-    // auto npc = em.getEntityOfType(EntityType::NPC);
-    // auto &fisica = em.fisicas.get(npc.fisica_key);
-    // fisica.vx = 0.0f;
-    // fisica.vz = 0.0f;
+    auto npc = em.getEntityOfType(EntityType::NPC);
+    auto &fisica = em.fisicas.get(npc.fisica_key);
+    fisica.vx = 0.0f;
+    fisica.vz = 0.0f;
 
     // Asignamos el camino a Enemy (sólo una vez)
     // enemy.actualizarCamino(npcPath, em);
@@ -167,11 +182,9 @@ void Pintura::iniciarTodo()
     iniciarEntidades();
     iniciarMap();
     iniciarIA();
-    physics.init(em, mapSystem);
-
     motorRaylib.iniciarMotor();
 
-    // soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
+    soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
@@ -182,8 +195,8 @@ void Pintura::reset()
 {
     // Detener la música de la partida.
 
-    // Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
-    // soundEngine->stopSound(em, musicaPartida);
+    Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
+    soundEngine->stopSound(em, musicaPartida);
 
     eventSystem.clear();
     // Eliminar todas las entidades existentes.
@@ -208,11 +221,7 @@ void Pintura::reset()
     iniciarEntidades();
     iniciarMap();
     iniciarIA();
-    motorRaylib.getMotorDeJuego().Reset();
-    motorRaylib.ResetDibujadoDeMapa();
     motorRaylib.iniciarMotor();
-    motorRaylib.resetAnimacion();
-    
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
@@ -239,56 +248,103 @@ void Pintura::buclePinturaUpdate()
     auto &fisicaNPC2 = em.fisicas.get(NPCs[1].fisica_key);
     auto &fisicaNPC3 = em.fisicas.get(NPCs[2].fisica_key);
 
-    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
-    float deltaTime = motorRaylib.getMotorDeJuego().getTiempoAcumulado();
-    //float deltaTime = 0.016f;
-
-
-    // Función lambda para actualizar el respawn de una entidad
-    auto actualizarRespawn = [&](fisicaComponent &fisica, float respawnInicial, float posX, float posY, float posZ)
-    {
-        if (fisica.vida <= 0 && !fisica.estaMuerto)
-        {
-            fisica.estaMuerto = true;
-            fisica.respawn = respawnInicial;
-        }
-        if (fisica.estaMuerto)
-        {
-            fisica.respawn -= deltaTime;
-            if (fisica.respawn <= 0.0f)
-            {
-                fisica.estaMuerto = false;
-                fisica.vida = 200;
-                fisica.x = posX;
-                fisica.y = posY;
-                fisica.z = posZ;
-            }
-        }
-    };
-
     if (!PausarJuego)
     {
         if (!segundosIniciales && !perdido && !animacion)
         {
-            // Actualizamos el respawn del jugador
-            actualizarRespawn(fisicaPLAYER, 3.0f, 2.0f, 0.0f, 2.0f);
+            float deltaTime = 0.016f;
+            if (fisicaPLAYER.vida <= 0)
+            {
+                fisicaPLAYER.estaMuerto = true;
+            }
+            if (fisicaPLAYER.estaMuerto)
+            {
+                fisicaPLAYER.respawn -= deltaTime;
+                if (fisicaPLAYER.respawn <= 0.0f)
+                {
+                    fisicaPLAYER.estaMuerto = false;
+                    fisicaPLAYER.vida = 200;
+                    fisicaPLAYER.x = 2.0f;
+                    fisicaPLAYER.y = 0.0f;
+                    fisicaPLAYER.z = 2.0f;
+                    fisicaPLAYER.respawn = 3.0f;
+                }
+            }
+            if (fisicaNPC1.vida <= 0)
+            {
+                fisicaNPC1.estaMuerto = true;
+            }
+            if (fisicaNPC1.estaMuerto)
+            {
+                fisicaNPC1.respawn -= deltaTime;
+                if (fisicaNPC1.respawn <= 0.0f)
+                {
+                    fisicaNPC1.estaMuerto = false;
+                    fisicaNPC1.vida = 200;
+                    fisicaNPC1.x = 26.0f;
+                    fisicaNPC1.y = 0.0f;
+                    fisicaNPC1.z = 22.0f;
+                    fisicaNPC1.respawn = 3.0f;
+                }
+            }
+            if (fisicaNPC2.vida <= 0)
+            {
+                fisicaNPC2.estaMuerto = true;
+            }
+            if (fisicaNPC2.estaMuerto)
+            {
+                fisicaNPC2.respawn -= deltaTime;
+                if (fisicaNPC2.respawn <= 0.0f)
+                {
+                    fisicaNPC2.estaMuerto = false;
+                    fisicaNPC2.vida = 200;
+                    fisicaNPC2.x = 2.0f;
+                    fisicaNPC2.y = 0.0f;
+                    fisicaNPC2.z = 22.0f;
+                    fisicaNPC2.respawn = 3.0f;
+                }
+            }
+            if (fisicaNPC3.vida <= 0)
+            {
+                fisicaNPC3.estaMuerto = true;
+            }
+            if (fisicaNPC3.estaMuerto)
+            {
+                fisicaNPC3.respawn -= deltaTime;
+                if (fisicaNPC3.respawn <= 0.0f)
+                {
+                    fisicaNPC3.estaMuerto = false;
+                    fisicaNPC3.vida = 200;
+                    fisicaNPC3.x = 26.0f;
+                    fisicaNPC3.y = 0.0f;
+                    fisicaNPC3.z = 2.0f;
+                    fisicaNPC3.respawn = 3.0f;
+                }
+            }
 
-            // Actualizamos el respawn de los NPCs
-            actualizarRespawn(fisicaNPC1, 3.0f, 26.0f, 0.0f, 22.0f);
-            actualizarRespawn(fisicaNPC2, 3.0f, 2.0f, 0.0f, 22.0f);
-            actualizarRespawn(fisicaNPC3, 3.0f, 26.0f, 0.0f, 2.0f);
-
+            Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
+            soundEngine->playSound(em, musicaPartida);
+            if (this->getESM()->estado == 3)
+            {
+                soundEngine->pauseSound(em, musicaPartida, true);
+            }
+            else
+            {
+                soundEngine->pauseSound(em, musicaPartida, false);
+            }
             // 1) Actualizar input del jugador
             inputSystem.actualizarInputMap(player);
             const auto &inputMap = inputSystem.getInputMap();
 
             // 2) Actualizar físicas
-            physics.update(em, inputMap, gameplay);
+            // float deltaTime = GetFrameTime();
 
-            // 3) Actualizar bombas
-            bombSystem.updateBombs(em, deltaTime, mapSystem);
+            physics.update(em, inputMap, mapSystem, gameplay);
 
-            // 4) Actualizar IA
+            // 3 Actualizar bombas
+            bombSystem.updateBombs(em, soundEngine.get(), deltaTime, mapSystem);
+
+            // 4) Actualizar IA:
             for (Entity &npc : em.getEntities())
             {
                 if (npc.type == EntityType::NPC)
@@ -304,7 +360,10 @@ void Pintura::buclePinturaUpdate()
         }
     }
 
-    // 5) Comprobar condiciones del Pintura
+    // 5) Actualizar sistema de audio
+    soundEngine->update();
+
+    // 6) Comprobar condiciones del Pintura
     comprobarEscena(em, player);
 }
 

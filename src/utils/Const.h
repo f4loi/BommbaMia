@@ -46,6 +46,11 @@ constexpr int DESTRUIBLE = 2;
 constexpr int ESQUINAS = 9;
 constexpr int POWERUP = 100;
 constexpr int BOMBA = 7;
+constexpr int FUEGO = 30;
 
+//================================================================ IA ================================================================
 
-
+constexpr int D_MAX = 10;
+constexpr int V_MAX = 200;
+constexpr int B_MAX = 70;
+constexpr int P_MAX = 20;

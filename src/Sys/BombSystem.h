@@ -5,20 +5,28 @@
 #include "../ENGINES/AlmondSE/FmodSoundEngine.h"
 #include "../utils/Const.h"
 #include "../Sys/MapSystem.h"
+#include "IAsystem.h"
 
 class BombSystem {
+private:
+    IASystem* iaSystemPtr;
 public:
     // Creación de bomba
     void crearBomba(const Entity &jugador, EntityManager &em, MapSystem &mapSystem);
 
     // Actualización general de bombas: reduce lifetime, explota, etc.
-    void updateBombs(EntityManager &em,  float deltaTime, MapSystem &mapSystem);
+    void updateBombs(EntityManager &em, AlmondSE *soundEngine, float deltaTime, MapSystem &mapSystem);
 
     // Eliminación de bombas explotadas
     void removeBombs(EntityManager &em, const std::vector<int> &ids);
 
     //Buscar la celda libre
     void buscarTileLibre(fisicaComponent &fisica, MapSystem &mapSystem);
+
+    //Guarda IASystem como referencia
+    void saveIaSystem(IASystem& iaSystem) {
+        iaSystemPtr = &iaSystem;
+    }
 };
 
 #endif

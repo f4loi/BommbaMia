@@ -3,28 +3,33 @@
 
 #include "../../AlmondGE/EntityManager.h"
 #include "../../utils/miVector3.h"
+#include "IAsystem.h" 
+
 
 class GameplaySystem;
 
 class CollisionController{
-    public:
-        bool checkBoxesCollision(BoundingBOX &box1, BoundingBOX &box2);
-        MiVector3 checkCollisionDirection(BoundingBOX &box1, BoundingBOX &box2);
-        bool collisionConBloques(Entity &e, EntityManager &em, MapSystem &mapSystem);
-        bool collisionConBloques(BoundingBOX bb, EntityManager &em, MapSystem &mapSystem);
-        bool irrompibleCollision(BoundingBOX &playerBB, MapSystem &mapSystem);
-        bool destruibleCollision(BoundingBOX &playerBB, EntityManager &em);
-        bool collisionConBordes(EntityManager& em, Entity &e, MapSystem &mapSystem);
-        bool bombPlayerCollision(Entity &player, EntityManager &em, MapSystem &mapSystem);
-        void collisionPersonajePowerUp(EntityManager &em, Entity &e, GameplaySystem &gameplaySystem);
-        void empujarBomba(EntityManager &em, Entity &bomba, MiVector3 &direccionEnLaQueChoca, MapSystem &mapSystem);
+private:
+    IASystem* iaComponent;
 
-        void recogerPowerUp (EntityManager &em, GameplaySystem &gameplaySystem);
+public:
+    bool checkBoxesCollision(BoundingBOX &box1, BoundingBOX &box2);
+    MiVector3 checkCollisionDirection(BoundingBOX &box1, BoundingBOX &box2);
+    bool collisionConBloques(Entity &e, EntityManager &em, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem);
+    bool collisionConBloques(BoundingBOX bb, EntityManager &em, const std::vector<std::vector<int>> &mapMatrix, MapSystem &mapSystem);
+    bool irrompibleCollision(BoundingBOX &playerBB, const std::vector<std::vector<int>> &mapMatrix);
+    bool destruibleCollision(BoundingBOX &playerBB, EntityManager &em);
+    void recogerPowerUp (EntityManager &em, GameplaySystem &gameplaySystem, MapSystem &mapSystem);
+    void collisionPersonajePowerUp(EntityManager &em, Entity &e, GameplaySystem &gameplaySystem, MapSystem &mapSystem);
+    void collisionPersonajeBomba(EntityManager &em, Entity &e, MapSystem &mapSystem);
+    void empujarBomba(EntityManager &em, Entity &bomba, MiVector3 &direccionEnLaQueChoca, MapSystem &mapSystem);
 
-        std::vector<MiVector3> getPosicionesCubos(MapSystem &mapSystem);
-        std::vector<MiVector3> getPosicionesCubosBordes(MapSystem &mapSystem);
+    std::vector<MiVector3> getPosicionesCubos(const std::vector<std::vector<int>> &mapMatrix);
 
-    
+    void saveIaSystem(IASystem& iaSystem) {
+        iaComponent = &iaSystem;
+    }
+
 };
 
 #endif
