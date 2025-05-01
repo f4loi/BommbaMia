@@ -1138,22 +1138,11 @@ bool IASystem::bloqueRRompible(int x, int y, const std::vector<std::vector<int>>
 int IASystem::takeFocoTarget(int id, int x, int y, EntityManager& em, Entity& entidad, int foco, float pesado){
     std::vector<std::pair<int,float>> distancia;
     int contador = 0;
-    for(auto& e : em.getEntitiesByType(EntityType::NPC)){
-        //Por cada entidad NPC si no es fantasma y no soy yo mismo...
+
+    auto enemigos = em.getEnemies(entidad);
+    for(auto& e : enemigos) {
         auto &fisicaComponent = em.fisicas.get(e.fisica_key);
         if(!fisicaComponent.esFantasma && e.getId() != id){
-            distancia.push_back({contador,distanciaNormalizada(x,y,fisicaComponent.tileX,fisicaComponent.tileZ)});
-            contador++;
-            if(e.getId() == foco){
-                distancia.back().second *= pesado;
-            }
-        }
-    }
-
-    for(auto& e : em.getEntitiesByType(EntityType::PLAYER)){
-        //Por cada entidad PLAYER si no es fantasma...
-        auto &fisicaComponent = em.fisicas.get(e.fisica_key);
-        if(!fisicaComponent.esFantasma){
             distancia.push_back({contador,distanciaNormalizada(x,y,fisicaComponent.tileX,fisicaComponent.tileZ)});
             contador++;
             if(e.getId() == foco){
@@ -1171,7 +1160,7 @@ int IASystem::takeFocoTarget(int id, int x, int y, EntityManager& em, Entity& en
         }
     }
 
-    return pos;
+    return enemigos[pos].getId();
 }
 
 float IASystem::distanciaNormalizada(float x1, float y1, float x2, float y2) {
@@ -1187,20 +1176,10 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
     bool encontrado = false;
     Entity enemigo;
 
-    for(auto& e : em.getEntitiesByType(EntityType::PLAYER)){
+    auto enemigos = em.getEnemies(entidad);
+    for(auto& e : enemigos) {
         if(e.getId() == iaComponent.idFocoTarget){
-            encontrado = true;
             enemigo = e;
-        }else if(encontrado){
-            break;
-        }
-    }
-
-    for(auto& e : em.getEntitiesByType(EntityType::NPC)){
-        if(e.getId() == iaComponent.idFocoTarget){
-            encontrado = true;
-            enemigo = e;
-        }else if(encontrado){
             break;
         }
     }
@@ -1211,10 +1190,10 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
     float distanciaX = fisicaComponent.x - fisicaComponentEnemigo.x;
     float distanciaZ = fisicaComponent.z - fisicaComponentEnemigo.z;
 
-    fisicaComponentEnemigo.ax = sign(distanciaX);
-    fisicaComponentEnemigo.az = sign(distanciaZ);
+    fisicaComponent.ax = sign(distanciaX);
+    fisicaComponent.az = sign(distanciaZ);
 
-    if(distanciaX + distanciaZ < 10){
+    if(distanciaX + distanciaZ < 5){
         iaComponent.inPositionToFlash = true;
     }else{
         iaComponent.inPositionToFlash = false;

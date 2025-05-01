@@ -308,3 +308,23 @@ void EntityManager::clear()
     entities_.clear();
     nextId = 0;
 }
+
+std::array<Entity,3> EntityManager::getEnemies(Entity& entidad) {
+    std::array<Entity,3> enemigos;
+    int contador = 0;
+    for(auto& e : getEntitiesByType(EntityType::NPC)){
+        if(e.getId() != entidad.getId()){
+            enemigos[contador] = e;
+            contador++;
+        }
+    }
+    
+    for(auto& e : getEntitiesByType(EntityType::PLAYER)){
+        if(e.getId() != entidad.getId()){
+            enemigos[contador] = e;
+            contador++;
+        }
+    }
+
+    return enemigos;
+}
