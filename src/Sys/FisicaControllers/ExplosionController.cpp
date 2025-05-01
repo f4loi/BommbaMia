@@ -52,7 +52,7 @@ void ExplosionController::bombaBloqueRompible(EntityManager &em,  MapSystem &map
         motorRaylib.getMotorDeJuego().EliminarPersonaje(render.SusDatosEnElArbol);
         // Eliminar el bloque de la entidad manager
         em.eraseEntity(bloque.id);
-        iaSystem.agregarNodo(tileZ, tileX);
+        iaSystem->agregarNodo(tileZ, tileX);
     }
 }
 
@@ -80,6 +80,7 @@ void ExplosionController::procesarPowerUp(int tileValue, int tileX, int tileZ, c
         em.createEntityComponents(powerUp, fisicaPowerUp, renderPowerUp, powerUpComp, soundPowerUp, bombaPowerUp, pwuptieneBT, buttonPowerUp);
 
         // Actualizar la matriz del mapa con el tipo de power-up
+        iaSystem->getGrafo().actualizarZonaInfluencia(tileZ, tileX, mapSystem.getMap(), true);
         mapSystem.setTile(tileX, tileZ, powerUpType);
     }
     else
@@ -148,11 +149,14 @@ void ExplosionController::actualizarExplosionRastro(float deltaTime, EntityManag
             std::remove_if(
                 bombaComp.explosionRastros.begin(),
                 bombaComp.explosionRastros.end(),
-                [&mapSystem, deltaTime](ExplosionRastro &rastro) {
+                [this, &mapSystem, deltaTime](ExplosionRastro &rastro) {
                     rastro.remainingTime -= deltaTime;
                     if (rastro.remainingTime <= 0) {
-                        mapSystem.setTile(rastro.tileX, rastro.tileZ, 0); // Restaurar casilla a 0
-                        return true;
+                        if(mapSystem.getTile(rastro.tileX, rastro.tileZ) < 10){
+                            iaSystem->getGrafo().actualizarZonaInfluencia(rastro.tileZ, rastro.tileX, mapSystem.getMap(), false);
+                            mapSystem.setTile(rastro.tileX, rastro.tileZ, 0); // Restaurar casilla a 0
+                            return true;
+                        }
                     }
                     return false;
                 }),
@@ -248,9 +252,12 @@ std::vector<Entity> ExplosionController::calcularExplosion(EntityManager &em, fi
 
             // Si no hay colisión, añadir rastro a la bomba actual
             bombaComp.explosionRastros.push_back({bombaComp.explosionDuration, checkX, checkZ});
-            mapSystem.setTile(checkX, checkZ, BOMBA);
-            
-            mapSystem.setTileColor(checkX, checkZ, bombaComp.ownerId+1);
+
+            if(mapSystem.getTile(checkX, checkZ) < 10){
+                iaSystem->getGrafo().actualizarZonaInfluencia(checkZ,checkX, mapSystem.getMap(), true);
+                mapSystem.setTile(checkX, checkZ, BOMBA);                
+                mapSystem.setTileColor(checkX, checkZ, bombaComp.ownerId+1);
+            }
             
         }
     }
@@ -303,7 +310,7 @@ bool ExplosionController::calcularExplosionConPersonajes(int checkX, int checkZ,
 }
 
 
-void ExplosionController::saveIaSystem(IASystem &iaSystem)
+void ExplosionController::saveIaSystem(IASystem &ia)
 {
-    this->iaSystem = iaSystem;
+    this->iaSystem = &ia;
 }

@@ -15,7 +15,7 @@ public:
     void crearBomba(const Entity &jugador, EntityManager &em, MapSystem &mapSystem);
 
     // Actualización general de bombas: reduce lifetime, explota, etc.
-    void updateBombs(EntityManager &em, AlmondSE *soundEngine, float deltaTime, MapSystem &mapSystem);
+    void updateBombs(EntityManager &em,  float deltaTime, MapSystem &mapSystem);
 
     // Eliminación de bombas explotadas
     void removeBombs(EntityManager &em, const std::vector<int> &ids);

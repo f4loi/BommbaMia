@@ -37,7 +37,7 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
     movementController.moverNPC(em);
 
     //Maneja las colisiones del personaje
-    collisionController.recogerPowerUp(em, gameplaySystem);
+    collisionController.recogerPowerUp(em, gameplaySystem, *mapSystem);
     //Maneja las explosiones de la bomba
     explosionController.bombaBloqueRompible(em, *mapSystem);
     explosionController.collisionPersonajeRastroExplosion(em, *mapSystem);
@@ -163,4 +163,5 @@ std::vector<ExplosionRastro> FisicaSystem::getExplosionRastros(EntityManager &em
 void FisicaSystem::saveIaSystem(IASystem &iaSystem)
 {
     explosionController.saveIaSystem(iaSystem);
+    collisionController.saveIaSystem(iaSystem);
 }

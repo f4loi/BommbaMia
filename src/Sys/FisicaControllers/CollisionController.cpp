@@ -254,14 +254,14 @@ std::vector<MiVector3> CollisionController::getPosicionesCubosBordes(MapSystem &
 
 
 
-void CollisionController::recogerPowerUp(EntityManager &em, GameplaySystem &gameplaySystem){
+void CollisionController::recogerPowerUp(EntityManager &em, GameplaySystem &gameplaySystem, MapSystem &mapsystem){
     //Recoger el PLAYER el powerup
     Entity &player = em.getEntityOfType(EntityType::PLAYER);
-    collisionPersonajePowerUp(em, player, gameplaySystem);
+    collisionPersonajePowerUp(em, player, gameplaySystem, mapsystem);
 
     //Recoger los NPCs el powerup
     for(auto& npc : em.getEntitiesByType(EntityType::NPC)){
-        collisionPersonajePowerUp(em, npc, gameplaySystem);
+        collisionPersonajePowerUp(em, npc, gameplaySystem, mapsystem);
     }
 }
 
@@ -271,7 +271,7 @@ void CollisionController::recogerPowerUp(EntityManager &em, GameplaySystem &game
     INPUT: EntityManager, Entity, GameplaySystem
     OUTPUT: Nada
 */
-void CollisionController::collisionPersonajePowerUp(EntityManager &em, Entity &e, GameplaySystem &gameplay)
+void CollisionController::collisionPersonajePowerUp(EntityManager &em, Entity &e, GameplaySystem &gameplay, MapSystem &mapSystem)
 {
     auto &jugador = em.fisicas.get(e.fisica_key);
     auto &jugadorPW = em.powerUps.get(e.powerUp_key);
@@ -288,6 +288,8 @@ void CollisionController::collisionPersonajePowerUp(EntityManager &em, Entity &e
 
             if (checkBoxesCollision(jugador.boundingBox, powerupFisicas.boundingBox))
             {
+                int tileX = static_cast<int>(round(powerupFisicas.x / 2.0f));
+                int tileZ = static_cast<int>(round(powerupFisicas.z / 2.0f));
                 // Se le añade el powerUp al jugador, se le aplica y se borra
                 jugadorPW.collectedPowerUps.push_back(powerup.type);
                 gameplay.aplicarPowerUp(e, powerup.type);
@@ -296,6 +298,9 @@ void CollisionController::collisionPersonajePowerUp(EntityManager &em, Entity &e
                 ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
                 motorRaylib.getMotorDeJuego().EliminarPersonaje(render.SusDatosEnElArbol);
                 em.eraseEntity(entidad.id);
+
+                iaComponent->getGrafo().actualizarZonaInfluencia(tileZ,tileX, mapSystem.getMap(), false);
+                mapSystem.setTile(tileX, tileZ, 0);
             }
         }
     }

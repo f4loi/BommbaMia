@@ -9,14 +9,15 @@
 #include "../../Sys/BombSystem.h"
 #include "../../Sys/InputSystem.h"
 #include "../../Sys/EventSystem.h"
-#include "../../ENGINES/AlmondSE/FmodSoundEngine.h"
 #include "../../GAME/Scenes/escena.h"
 #include "../../GAME/Scenes/sceneManager.h"
 #include "../../Sys/MapSystem.h"
 #include "../../utils/Scheduler/Scheduler.h"
+#include "../../Sys/SoundSystem.h"
+#include "../../utils/CronoManager.h"
 // #include "../../Sys/Enemy.h"
 #include <vector>
-#include <memory> // Para std::unique_ptr
+#include <memory>
 
 class Juego : public Escena
 {
@@ -26,13 +27,14 @@ private:
     GameplaySystem gameplay;
     RenderSystem renderSys;
     EntityManager em;
-    std::shared_ptr<AlmondSE> soundEngine; // Usar un puntero único para AlmondSE 
     FisicaSystem physics;
     IASystem iaSystem;
     InputSystem inputSystem;
     MapSystem mapSystem;
     EventSystem eventSystem;
     Scheduler scheduler;
+    std::unique_ptr<SoundSystem> soundSystem;
+
     //Enemy enemy;
 
     bool jugando;
@@ -53,6 +55,7 @@ private:
     int contNPC2 = 0;
     int contNPC3 = 0;
     int contPlayer = 0;
+    bool boolEntidades = false;
     
    
     bool ganaJugador = false;
@@ -60,7 +63,7 @@ private:
     void manejarInput();
 
 public:
-    Juego(ElMotorRaylib &motorRaylib, std::shared_ptr<AlmondSE> soundEngine);
+    Juego(ElMotorRaylib &motorRaylib);
     ~Juego();
 
     void init();
@@ -72,12 +75,18 @@ public:
     void bucleJuegoUpdate();
     void bucleJuegoRender();
     bool getTiempo();
-    void comprobarEscena(EntityManager &em, Entity &p);
+    void comprobarEscena(EntityManager &em);
     void iniciarMap();
     void configurarEventos();
     void iniciarRonda();
     void finalizarRonda(bool ganaJugador, int id);
     void comprobarJugadores();
+
+    void init1player();
+    void init2players();
+    void init3players();
+    void init4players();
+    void initNPCs();
 
 
     void probarPowerUp();

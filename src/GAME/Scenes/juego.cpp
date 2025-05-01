@@ -24,7 +24,7 @@ Juego::Juego(ElMotorRaylib &motorRaylib)
       inputSystem(&eventSystem),
       seleccionActual(0),
       tiempoRestante(0.0f),
-      minutosDeJuego(1),
+      minutosDeJuego(3),
       contadorCuadrosJuego(0),
       compruebaJuego(true),
       mapSystem(15, 13),
@@ -340,7 +340,6 @@ void Juego::initNPCs()
 
 void Juego::iniciarEntidades()
 {
-
     switch (numPlayers)
     {
     case 1:
@@ -374,6 +373,7 @@ void Juego::iniciarIA()
     // Inicializa IA (esto crea el grafo)
     iaSystem.init(mapSystem.getMap());
     physics.saveIaSystem(iaSystem);
+    bombSystem.saveIaSystem(iaSystem);
 
     // Calcula una sola vez la ruta A* (ejemplo: de nodo ID=112 a ID=0)
     // auto &npc = em.getEntityOfType(EntityType::NPC);

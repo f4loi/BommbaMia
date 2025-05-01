@@ -17,7 +17,7 @@ public:
     int getTile(int x, int y) const;
 
     // Devuelve una referencia constante a la matriz completa del mapa
-    const std::vector<std::vector<int>> &getMap() const;
+    std::vector<std::vector<int>> &getMap();
 
     void setPowerUp(int x, int y, int powerUp);
 
