@@ -1,3 +1,4 @@
+
 /*
     Estructura de todos los nodos que se utilizan en el utility (basados en el bt)
     Para meter el valor a danerLevel, distanceToBomb y todo eso hay que hacer otros metodos. Seguramente en IaSystem
@@ -9,146 +10,184 @@
 #include <vector>
 #include <memory>
 #include <limits>
-#include "astar.h"
+//#include "astar.h"
+#include <chrono>
 class EntityManager;
 class Entity;
 class IASystem;
 class BombSystem;
 class MapSystem;
 
-// Clase base para los nodos del sistema de utilidad
-class Action {
-public:
-    virtual ~Action() = default;
+enum struct NodoClass {
+    WAIT,
+    ATACAR,
+    HUIR,
+    CAMINO,
+    POWERUP,
+    FOCO
+};
 
-    // Método para calcular la utilidad del nodo
-    virtual float calculateUtility() const = 0;
-
-    // Método para ejecutar la acción del nodo
-    virtual void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const = 0;
+enum class TaskStatus{
+    RUNNING,
+    SUCCESS,
+    FAILURE,
+    WAITING
 };
 
 // Funciones adicionales
 bool crearCamino(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem);
 
-// Clase para gestionar la evaluación de nodos basados en utilidad
-class UtilitySelector {
-private:
-    std::vector<std::shared_ptr<Action>> childs;
+class NodoUB{
+    private:
+        TaskStatus status;
+    public:
+        virtual ~NodoUB() = default;
 
-public:
-    // Agregar una acción al selector
-    void addAction(std::shared_ptr<Action> action) {
-        childs.push_back(action);
-    }
+        // Método para calcular la utilidad del nodo
+        TaskStatus getStatus() const { return status; }
+        void setStatusRunning() { status = TaskStatus::RUNNING; }
+        void setStatusSuccess() { status = TaskStatus::SUCCESS; }
+        void setStatusWaiting() { status = TaskStatus::WAITING; }
+        void setStatusFailure() { status = TaskStatus::FAILURE; }
 
-    // Evaluar y ejecutar la acción con la utilidad más alta
-    void evaluateAndExecute(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem);
+        TaskStatus invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end);
+        virtual TaskStatus run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) = 0;
+
 };
 
-// Nodo: Crear Camino de Huida
-class CrearCaminoHuida : public Action {
-private:
-    const float& dangerLevel;
-    const float& distanceToBomb;
-    const bool& hasPath;
-    const bool& hasHuidaPath;
-   
-public:
-    // Constructor por defecto
-    CrearCaminoHuida(const float& dangerLevel, const float& distanceToBomb, const bool& hasPath, const bool& hasHuidaPath)
-        : dangerLevel(dangerLevel), distanceToBomb(distanceToBomb), hasPath(hasPath) , hasHuidaPath(hasHuidaPath){}
+/*
+    SOLO TIENEN HIJOS Nodo
+*/
+class NodoPrimerNivel : public NodoUB {
+    protected:
+        NodoClass nodoClass; 
+        std::vector<std::shared_ptr<NodoUB>> childs;
+    public:
+        ~NodoPrimerNivel() = default;
+        NodoPrimerNivel(NodoClass type) : nodoClass(type) {}
 
-    // Ejecuta la formula
-    float calculateUtility() const override;
-    void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
+        // Método para calcular la utilidad del nodo
+        void addChild(std::shared_ptr<NodoUB> child){
+            childs.push_back(child);
+        }
+        
+        NodoClass getNodoClass(){return nodoClass;};
+
+        virtual float calculateUtility(EntityManager& em, Entity& e) = 0;
+
+        TaskStatus run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) override;
+
+};
+
+// Clase para gestionar la evaluación de nodos basados en utilidad
+class Root {
+    private:
+        std::vector<std::shared_ptr<NodoPrimerNivel>> childs;
+    public:
+        // Agregar una acción al selector
+        void addChild(std::shared_ptr<NodoPrimerNivel> child) {
+            childs.push_back(child);
+        }
+        // Evaluar y ejecutar la acción con la utilidad más alta
+        void evaluateAndExecute(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end);
+};
+
+
+// Nodo: Crear Camino de Huida
+class Huir : public NodoPrimerNivel {
+    public:
+        // Constructor por defecto
+        Huir() : NodoPrimerNivel(NodoClass::HUIR){}
+
+        // Ejecuta la formula
+        float calculateUtility(EntityManager& em, Entity& e) override;
 };
 
 // Nodo: Crear Camino de Ida
-class CrearCaminoIda : public Action {
-private:
-    const float& dangerLevel;
-    const float& distanceToTarget;
-    const bool& hasPath;
+class Camino : public NodoPrimerNivel {
+    public:
+        Camino() : NodoPrimerNivel(NodoClass::CAMINO){}
+        float calculateUtility(EntityManager& em, Entity& e) override;
+};
 
-public:
-    CrearCaminoIda(const float& dangerLevel, const float& distanceToTarget, const bool& hasPath)
-        : dangerLevel(dangerLevel), distanceToTarget(distanceToTarget), hasPath(hasPath) {}
+// Nodo: Atacar
+class Atacar : public NodoPrimerNivel {
+    public:
+        // Constructor por defecto
+        Atacar() : NodoPrimerNivel(NodoClass::ATACAR){}
 
-    float calculateUtility() const override;
-    void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
+        // Ejecuta la formula
+        float calculateUtility(EntityManager& em, Entity& e) override;
+};
+
+// Nodo: Crear Camino de Huida
+class RecogerPowerup : public NodoPrimerNivel {
+    public:
+        // Constructor por defecto
+        RecogerPowerup() : NodoPrimerNivel(NodoClass::POWERUP){}
+
+        // Ejecuta la formula
+        float calculateUtility(EntityManager& em, Entity& e) override;
 };
 
 // Nodo: Wait
-class Wait : public Action {
-public:
-    enum Mode {LEFT, RIGHT};
-private:
-    Mode mode;
-    const bool& hasPath;
-    const float& dangerLevel;
-    const bool& canEscapeAfterBomb;
-
-public:
-    Wait(Mode mode, const bool& hasPath, const float& dangerLevel, const bool& canEscapeAfterBomb)
-        : mode(mode), hasPath(hasPath), dangerLevel(dangerLevel), canEscapeAfterBomb(canEscapeAfterBomb) {}
-
-    float calculateUtility() const override;
-    void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
+class Wait : public NodoPrimerNivel {
+    public:
+        Wait() : NodoPrimerNivel(NodoClass::WAIT) {}
+        float calculateUtility(EntityManager& em, Entity& e) override;
 };
 
-// Nodo: Mover NPC
-class MoverNPC : public Action {
-private:
-    const bool& hasPath;
-    const float& distanceTraveled;
-    const float& totalPathDistance;
-    const bool& inPositionToPlaceBomb;
+class Foco : public NodoPrimerNivel {
+    public:
+        Foco() : NodoPrimerNivel(NodoClass::FOCO) {}
+        float calculateUtility(EntityManager& em, Entity& e) override;
 
-public:
-    MoverNPC(const bool& hasPath, const float& distanceTraveled, const float& totalPathDistance, const bool& inPositionToPlaceBomb)
-        : hasPath(hasPath), distanceTraveled(distanceTraveled), totalPathDistance(totalPathDistance), inPositionToPlaceBomb(inPositionToPlaceBomb) {}
-
-    float calculateUtility() const override;
-    void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
-};
-
-// Nodo: Colocar Bomba
-class ColocarBomba : public Action {
-private:
-    const bool& inPositionToPlaceBomb;
-    const bool& canEscapeAfterBomb;
-
-public:
-    ColocarBomba(const bool& inPositionToPlaceBomb, const bool& canEscapeAfterBomb)
-        : inPositionToPlaceBomb(inPositionToPlaceBomb), canEscapeAfterBomb(canEscapeAfterBomb) {}
-
-    float calculateUtility() const override;
-    void run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem) const override;
 };
 
 
-
-
-/*
-    NODO ROOT QUE EJECUTA LOS HIJOS
-*/
-class SequenceNode {
-private:
-    std::vector<std::shared_ptr<UtilitySelector>> children;
-
-public:
-    // Agregar un nodo hijo al sequence
-    void addChild(std::shared_ptr<UtilitySelector> child) {
-        children.push_back(child);
-    }
-
-    // Evaluar y ejecutar los nodos en orden
-    void evaluateAndExecute(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) {
-        for (const auto& child : children) {
-            child->evaluateAndExecute(mapa, em, e, iaSystem, bombsystem, mapsystem);
-        }
-    }
+//-----------------------------------------------------------------------------------
+//-----------------------------------------------------------------------------------
+//-----------------------------------------------------------------------------------
+// NODO BASICO MOVERNPC
+class MoverNPC : public NodoUB{
+    public:
+        MoverNPC() = default;
+        TaskStatus run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) override;
 };
+    
+// NODO BASICO COLOCAR BOMBA
+class ColocarBomba : public NodoUB{
+    public:
+        ColocarBomba() = default;
+        TaskStatus run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) override;
+};
+
+class CrearCamino : public NodoUB{
+    public:
+        CrearCamino() = default;
+        TaskStatus run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) override;
+};
+
+//Nodos modo Foco
+class EscogerFoco : public NodoUB{
+    public:
+        EscogerFoco() = default;
+        TaskStatus run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) override;
+};
+
+class MoverFoco : public NodoUB{
+    public:
+        MoverFoco() = default;
+        TaskStatus run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) override;
+};
+
+class AtacarFoco : public NodoUB{
+    public:
+        AtacarFoco() = default;
+        TaskStatus run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) override;
+};
+
+
+
 
 #endif // UTILITY_SYSTEM_H
