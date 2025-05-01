@@ -22,7 +22,7 @@ public:
 
     void init(EntityManager& em, MapSystem &mapSystem);
 
-    void update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, GameplaySystem &gameplaySystem);
+    void update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, GameplaySystem &gameplaySystem,std::vector<Entity>& players);
 
     void bombaBloqueRompible(EntityManager &em, MapSystem &mapSystem);
    
@@ -45,7 +45,7 @@ private:
 
     IASystem iaSystem;
 
-    std::vector<Entity*> players;
+    // std::vector<Entity*> player  s;   
     MapSystem *mapSystem;
 
 
