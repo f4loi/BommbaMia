@@ -400,15 +400,15 @@ void Juego::iniciarIA()
             Entity &ent = em.getEntity(id);
             iaSystem.ejecutarIASlice(em, ent, mapSystem.getMap(), bombSystem, mapSystem, 0.032f); }, 2, 0));
         }
-        if (entidad.type == EntityType::PLAYER)
-        {
-            int id = entidad.getId();
-            scheduler.addTaskFisica(Task([this, id]()
-                                         {
-            // Buscar la entidad en el EntityManager usando su id
-            Entity &ent = em.getEntity(id);
-            physics.update(em, inputSystem.getInputMap(), gameplay); }, 1, 0));
-        }
+        // if (entidad.type == EntityType::PLAYER)
+        // {
+        //     int id = entidad.getId();
+        //     scheduler.addTaskFisica(Task([this, id]()
+        //                                  {
+        //     // Buscar la entidad en el EntityManager usando su id
+        //     Entity &ent = em.getEntity(id);
+        //     physics.update(em, inputSystem.getInputMap(), gameplay); }, 1, 0));
+        // }
     }
 }
 void Juego::iniciarTodo()
@@ -515,7 +515,7 @@ void Juego::bucleJuegoUpdate()
         }
 
         // 3.2) Físicas globales
-        physics.update(em, inputSystem.getInputMap(), gameplay);
+        physics.update(em, inputSystem.getInputMap(), gameplay, players);
 
         bombSystem.updateBombs(em, deltaTime, mapSystem);
 

@@ -283,7 +283,11 @@ void Pintura::buclePinturaUpdate()
             const auto &inputMap = inputSystem.getInputMap();
 
             // 2) Actualizar físicas
-            physics.update(em, inputMap, gameplay);
+            auto players = em.getEntitiesByType(EntityType::PLAYER);
+            for (auto &player : players)
+            {
+                physics.update(em, inputMap, gameplay, players);
+            }
 
             // 3) Actualizar bombas
             bombSystem.updateBombs(em, deltaTime, mapSystem);

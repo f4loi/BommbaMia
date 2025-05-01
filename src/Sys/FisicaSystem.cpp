@@ -13,24 +13,24 @@
 FisicaSystem::FisicaSystem() : collisionController(), movementController(), explosionController() {}
 
 void FisicaSystem::init(EntityManager &em, MapSystem &mapSystem){
-    this->players = em.getEntitiesByTypePunteros(EntityType::PLAYER);
+    //this->players = em.getEntitiesByTypePunteros(EntityType::PLAYER);
 
     this->mapSystem = &mapSystem;
 }
 
 
-void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, GameplaySystem &gameplaySystem){
+void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, GameplaySystem &gameplaySystem, std::vector<Entity> &players){
 
-    for(Entity* player : players){
-        fisicaComponent &fisicaPlayer = em.fisicas.get(player->fisica_key);
+    for(Entity& player : players){
+        fisicaComponent &fisicaPlayer = em.fisicas.get(player.fisica_key);
 
         if(!fisicaPlayer.esFantasma){
             // mover al player
-            movementController.moverEntityPorTeclado(*player, inputMap, em, collisionController, *mapSystem);
+            movementController.moverEntityPorTeclado(player, inputMap, em, collisionController, *mapSystem);
         }
         else{
             movementController.moverFoco(inputMap, em, collisionController, *mapSystem);
-            comprobarColisionEstuneo(em, *player);
+            comprobarColisionEstuneo(em, player);
         }
     }
     //mover el npc
