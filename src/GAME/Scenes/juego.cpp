@@ -142,7 +142,7 @@ void Juego::iniciarEntidades()
     em.createEntityComponents(musicaPartida, fisicaMusica, renderMusica, powerBloqueMusica, soundMusica, bombaMusica, musicatieneBT);
 
     iaManager managerdeia;
-    managerdeia.cargarNPC("/home/yuri/Escritorio/almond_studio_abp24/src/utils/ia.json", em, npc /*, npc2, npc3*/);
+    managerdeia.cargarNPC("src/utils/ia.json", em, npc /*, npc2, npc3*/);
 }
 
 void Juego::iniciarMap()
