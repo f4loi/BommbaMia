@@ -1234,6 +1234,7 @@ AlmondNode*  BellotaEngine::CrearLuzFocoPlayer(
 }
 
 void BellotaEngine::pintarParticula(AlmondParticula& pasada){
+    glDisable(GL_DEPTH_TEST); // Desactiva el test de profundidad
     glEnable(GL_BLEND); 
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glm::mat4 view;
@@ -1255,4 +1256,5 @@ void BellotaEngine::pintarParticula(AlmondParticula& pasada){
             pasada.dibujar(view,projection,camaraposition);
     }
     glDisable(GL_BLEND);  // Si no necesitas transparencias
+    glEnable(GL_DEPTH_TEST); // Vuelve a habilitar el test de profundidad
 }

@@ -116,21 +116,21 @@ void AlmondParticula::setVertices(const glm::vec3 verts[4])
 
     // VBO: datos dinámicos de instancia
     glBindBuffer(GL_ARRAY_BUFFER, VBOinstancia);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(glm::vec3) * 2 + sizeof(float), nullptr, GL_DYNAMIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(glm::vec3) + sizeof(glm::vec4) + sizeof(float), nullptr, GL_DYNAMIC_DRAW);
 
     // Atributo 1: posición
     glEnableVertexAttribArray(1);
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(glm::vec3), (void*)0);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(glm::vec3) + sizeof(glm::vec4) + sizeof(float), (void*)0);
     glVertexAttribDivisor(1, 1);
 
-    // Atributo 2: color
+    // Atributo 2: color (con alpha)
     glEnableVertexAttribArray(2);
-    glVertexAttribPointer(2, 3, GL_FLOAT, GL_FALSE, sizeof(glm::vec3), (void*)(sizeof(glm::vec3)));
+    glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, sizeof(glm::vec3) + sizeof(glm::vec4) + sizeof(float), (void*)sizeof(glm::vec3));
     glVertexAttribDivisor(2, 1);
 
     // Atributo 3: tamaño
     glEnableVertexAttribArray(3);
-    glVertexAttribPointer(3, 1, GL_FLOAT, GL_FALSE, sizeof(float), (void*)(sizeof(glm::vec3) * 2));
+    glVertexAttribPointer(3, 1, GL_FLOAT, GL_FALSE, sizeof(glm::vec3) + sizeof(glm::vec4) + sizeof(float), (void*)(sizeof(glm::vec3) + sizeof(glm::vec4)));
     glVertexAttribDivisor(3, 1);
 
     glBindVertexArray(0);
@@ -236,11 +236,11 @@ void AlmondParticula::dibujar(const glm::mat4& view, const glm::mat4& projection
     glUniformMatrix4fv(glGetUniformLocation(shaderProgram, "projection"), 1, GL_FALSE, &projection[0][0]);
     glUniform3fv(glGetUniformLocation(shaderProgram, "viewPos"), 1, glm::value_ptr(campos));
 
-    // Actualizar solo datos dinámicos de instancia
+   // Actualizar solo datos dinámicos de instancia
     glBindBuffer(GL_ARRAY_BUFFER, VBOinstancia);
-    glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(glm::vec3), glm::value_ptr(posicion));                      // posición
-    glBufferSubData(GL_ARRAY_BUFFER, sizeof(glm::vec3), sizeof(glm::vec4), glm::value_ptr(colorConAlpha)); // color + alpha
-    glBufferSubData(GL_ARRAY_BUFFER, sizeof(glm::vec3) * 2, sizeof(float), &tamanyo);   
+    glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(glm::vec3), glm::value_ptr(posicion));                        // posición
+    glBufferSubData(GL_ARRAY_BUFFER, sizeof(glm::vec3), sizeof(glm::vec4), glm::value_ptr(colorConAlpha));  // color + alpha
+    glBufferSubData(GL_ARRAY_BUFFER, sizeof(glm::vec3) + sizeof(glm::vec4), sizeof(float), &tamanyo);       // tamaño
     glBindBuffer(GL_ARRAY_BUFFER, 0);
 
     // Dibujar
