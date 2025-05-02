@@ -77,6 +77,7 @@ tamanyo = tam;
 }
 void AlmondParticula::setVida(float vid){
     vida = vid;
+    vidaInicial = vid;
 }
 void AlmondParticula::setVelocidad(glm::vec3 vel){
     velocidad = vel;
@@ -225,6 +226,9 @@ void AlmondParticula::dibujar(const glm::mat4& view, const glm::mat4& projection
     // glDrawElementsInstanced(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0, 1); // solo 1 instancia aquí
     // glBindVertexArray(0);
     if(vida > 0.0f){
+    // Calcula el alpha en función de la vida restante
+    float alpha = glm::clamp(vida / vidaInicial, 0.0f, 1.0f);
+    glm::vec4 colorConAlpha = glm::vec4(color, alpha);
     glUseProgram(shaderProgram);
 
     // Uniforms
@@ -234,9 +238,9 @@ void AlmondParticula::dibujar(const glm::mat4& view, const glm::mat4& projection
 
     // Actualizar solo datos dinámicos de instancia
     glBindBuffer(GL_ARRAY_BUFFER, VBOinstancia);
-    glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(glm::vec3), glm::value_ptr(posicion));                // posición
-    glBufferSubData(GL_ARRAY_BUFFER, sizeof(glm::vec3), sizeof(glm::vec3), glm::value_ptr(color));    // color
-    glBufferSubData(GL_ARRAY_BUFFER, sizeof(glm::vec3) * 2, sizeof(float), &tamanyo);                // tamaño
+    glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(glm::vec3), glm::value_ptr(posicion));                      // posición
+    glBufferSubData(GL_ARRAY_BUFFER, sizeof(glm::vec3), sizeof(glm::vec4), glm::value_ptr(colorConAlpha)); // color + alpha
+    glBufferSubData(GL_ARRAY_BUFFER, sizeof(glm::vec3) + sizeof(glm::vec4), sizeof(float), &tamanyo);      // tamaño
     glBindBuffer(GL_ARRAY_BUFFER, 0);
 
     // Dibujar

@@ -2817,7 +2817,7 @@ void ElMotorRaylib::generarHumo(glm::vec3 origen, int cantidad) {
 
         if (it != particulas.end()) {
             // Reutilizar partícula
-            it->setVida(5.0f);
+            it->setVida(2.0f);
 
             // Recolocar en el origen
             it->setPosicion(origen);

@@ -1234,6 +1234,8 @@ AlmondNode*  BellotaEngine::CrearLuzFocoPlayer(
 }
 
 void BellotaEngine::pintarParticula(AlmondParticula& pasada){
+    glEnable(GL_BLEND); 
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glm::mat4 view;
     glm::mat4 projection;
     glm::vec3 camaraposition;
@@ -1251,5 +1253,6 @@ void BellotaEngine::pintarParticula(AlmondParticula& pasada){
             projection = entidadCamara->getMatrizDeProjection();
             camaraposition = entidadCamara->getPosicion();
             pasada.dibujar(view,projection,camaraposition);
-}
+    }
+    glDisable(GL_BLEND);  // Si no necesitas transparencias
 }
