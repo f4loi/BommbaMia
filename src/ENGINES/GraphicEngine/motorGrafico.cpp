@@ -2826,8 +2826,12 @@ void ElMotorRaylib::generarHumo(glm::vec3 origen, int cantidad) {
             // float tam = 0.5f + static_cast<float>(rand() % 50) / 100.0f;
             // it->setTamanyo(tam);
 
+            // Color gris con leve variación aleatoria
+            float gris = 0.4f + static_cast<float>(rand() % 40) / 100.0f; // valor entre 0.4 y 0.8
+            it->setColor(glm::vec3(gris, gris, gris));
+
             // Color opcional (fijo si lo prefieres)
-            it->setColor(glm::vec3(1.0f, 0.3f + static_cast<float>(rand() % 30) / 100.0f, 0.0f));
+            // it->setColor(glm::vec3(1.0f, 0.3f + static_cast<float>(rand() % 30) / 100.0f, 0.0f));
 
             // Velocidad: algo de dispersión + subida
             glm::vec3 vel(
