@@ -240,7 +240,7 @@ void AlmondParticula::dibujar(const glm::mat4& view, const glm::mat4& projection
     glBindBuffer(GL_ARRAY_BUFFER, VBOinstancia);
     glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(glm::vec3), glm::value_ptr(posicion));                      // posición
     glBufferSubData(GL_ARRAY_BUFFER, sizeof(glm::vec3), sizeof(glm::vec4), glm::value_ptr(colorConAlpha)); // color + alpha
-    glBufferSubData(GL_ARRAY_BUFFER, sizeof(glm::vec3) + sizeof(glm::vec4), sizeof(float), &tamanyo);      // tamaño
+    glBufferSubData(GL_ARRAY_BUFFER, sizeof(glm::vec3) * 2, sizeof(float), &tamanyo);   
     glBindBuffer(GL_ARRAY_BUFFER, 0);
 
     // Dibujar

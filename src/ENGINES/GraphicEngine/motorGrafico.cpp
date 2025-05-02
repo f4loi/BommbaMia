@@ -2825,6 +2825,9 @@ void ElMotorRaylib::generarHumo(glm::vec3 origen, int cantidad) {
             // Tamaño aleatorio entre 0.5 y 1.0
             // float tam = 0.5f + static_cast<float>(rand() % 50) / 100.0f;
             // it->setTamanyo(tam);
+            // Tamaño aleatorio más pequeño entre 0.3 y 0.4
+            float tam = 0.3f + static_cast<float>(rand() % 40) / 100.0f;
+            it->setTamanyo(tam);
 
             // Color gris con leve variación aleatoria
             float gris = 0.4f + static_cast<float>(rand() % 40) / 100.0f; // valor entre 0.4 y 0.8
