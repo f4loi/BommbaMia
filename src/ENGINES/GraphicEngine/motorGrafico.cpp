@@ -697,6 +697,15 @@ void ElMotorRaylib::gameRender(EntityManager &em,
     if (pintura)
         pintarCuadrados(mapMatrix);
 
+        if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_V) == GLFW_PRESS)
+        {
+            generarHumo(glm::vec3(0.0f, 4.0f, 0.0f), 10); // emite 10 partículas desde el origen
+        }
+
+    float dt = 0.016f; // tu lógica de tiempo entre frames
+    for (auto& parti : particulas) {
+            parti.actualizarHumo(dt);
+    }
     // 5) Recorrer y renderizar el árbol de juego
     MotorDeJuegoPropio.RecorrerArbolDeJuego();
     for(auto &parti : particulas ){
@@ -2788,7 +2797,7 @@ void ElMotorRaylib::crearParticulasGame(){
         );
         
         float tam = 0.5f + static_cast<float>(rand() % 50) / 100.0f; // Tamaño entre 0.5 y 1
-        float vida = 5.0f; // 5 segundos de vida
+        float vida = 0.0f; // 5 segundos de vida
         glm::vec3 vel(
             static_cast<float>(rand() % 10 - 5) / 10.0f,
             static_cast<float>(rand() % 10) / 10.0f,
@@ -2797,4 +2806,36 @@ void ElMotorRaylib::crearParticulasGame(){
         
         particulas.emplace_back(pos, color, tam, vida,vel, quadVertices, shaderVertexParticulas, shaderFragmentParticulas);
         }
+}
+
+void ElMotorRaylib::generarHumo(glm::vec3 origen, int cantidad) {
+    for (int i = 0; i < cantidad; ++i) {
+        // Buscar partícula muerta
+        auto it = std::find_if(particulas.begin(), particulas.end(), [](const AlmondParticula& p) {
+            return p.getVida() <= 0.0f;
+        });
+
+        if (it != particulas.end()) {
+            // Reutilizar partícula
+            it->setVida(5.0f);
+
+            // Recolocar en el origen
+            it->setPosicion(origen);
+
+            // Tamaño aleatorio entre 0.5 y 1.0
+            // float tam = 0.5f + static_cast<float>(rand() % 50) / 100.0f;
+            // it->setTamanyo(tam);
+
+            // Color opcional (fijo si lo prefieres)
+            it->setColor(glm::vec3(1.0f, 0.3f + static_cast<float>(rand() % 30) / 100.0f, 0.0f));
+
+            // Velocidad: algo de dispersión + subida
+            glm::vec3 vel(
+                static_cast<float>(rand() % 10 - 5) / 10.0f,
+                static_cast<float>(rand() % 5 + 5) / 10.0f, // subida positiva
+                static_cast<float>(rand() % 10 - 5) / 10.0f
+            );
+            it->setVelocidad(vel);
+        }
+    }
 }

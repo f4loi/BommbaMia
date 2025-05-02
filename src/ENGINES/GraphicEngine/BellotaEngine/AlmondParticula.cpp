@@ -20,6 +20,7 @@ AlmondParticula::AlmondParticula(){
     };
     setVertices(verti);
     configurar();
+    vidaInicial = vida;
 }
 
 AlmondParticula::AlmondParticula(glm::vec3 posi,glm::vec3 col,float tam, float vida, glm::vec3 velo, glm::vec3 verti[4], AlmondShader* shaderVertexPAS,AlmondShader* shaderFragmentPAS){
@@ -38,6 +39,7 @@ AlmondParticula::AlmondParticula(glm::vec3 posi,glm::vec3 col,float tam, float v
     setVelocidad(velo);
     setVertices(verti);
     configurar();
+    vidaInicial = vida;
 }
 
 AlmondParticula::~AlmondParticula(){
@@ -45,19 +47,19 @@ AlmondParticula::~AlmondParticula(){
 }
 
 //---------------------------GETTERS----------------------
-glm::vec3 AlmondParticula::getPosicion(){
+glm::vec3 AlmondParticula::getPosicion() const{
     return posicion;
 }
-glm::vec3 AlmondParticula::getColor(){
+glm::vec3 AlmondParticula::getColor() const{
     return color;
 }
-float AlmondParticula::getTamanyo(){
+float AlmondParticula::getTamanyo() const{
     return tamanyo;
 }
-float AlmondParticula::getVida(){
+float AlmondParticula::getVida() const{
     return vida;
 }
-glm::vec3 AlmondParticula::getVelocidad(){
+glm::vec3 AlmondParticula::getVelocidad() const{
     return velocidad;
 }
 const glm::vec3* AlmondParticula::getVertices() const { 
@@ -222,6 +224,7 @@ void AlmondParticula::dibujar(const glm::mat4& view, const glm::mat4& projection
     // glBindVertexArray(VAO);
     // glDrawElementsInstanced(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0, 1); // solo 1 instancia aquí
     // glBindVertexArray(0);
+    if(vida > 0.0f){
     glUseProgram(shaderProgram);
 
     // Uniforms
@@ -240,4 +243,26 @@ void AlmondParticula::dibujar(const glm::mat4& view, const glm::mat4& projection
     glBindVertexArray(VAO);
     glDrawElementsInstanced(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0, 1);
     glBindVertexArray(0);
+    }
+    
+}
+
+void AlmondParticula::actualizarHumo(float dt) {
+    if (vida <= 0.0f) return;
+
+    // Movimiento básico
+    posicion += velocidad * dt;
+
+    // Vida: reducir con el tiempo
+    vida -= dt;
+
+    // Expansión visual
+    tamanyo += 0.1f * dt;
+
+    // Impulso vertical más fuerte al principio (ease-out)
+    float t = glm::clamp((vidaInicial - vida) / vidaInicial, 0.0f, 1.0f);
+    float impulso = (1.0f - pow(t, 2.0f));  // EaseOut cuadrático
+
+    velocidad += glm::vec3(0.0f, 1.0f * impulso, 0.0f) * dt;
+    
 }
