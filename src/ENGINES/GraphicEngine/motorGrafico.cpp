@@ -2601,7 +2601,22 @@ void ElMotorRaylib::SeleccionRender(EntityManager &em, const FisicaSystem &physi
         seleccionBool = true;
     }
 
+    if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_V) == GLFW_PRESS)
+        {
+            generarHumo(glm::vec3(-12.0f, 8.0f, -8.0f), 10); // emite 10 partículas desde el origen
+        }
+
+    float dt = 0.016f; // tu lógica de tiempo entre frames
+    for (auto& parti : particulas) {
+            parti.actualizarHumo(dt);
+    }
+    
+
     MotorDeJuegoPropio.RecorrerArbolDeJuego();
+
+    for(auto &parti : particulas ){
+        MotorDeJuegoPropio.pintarParticula(parti);
+    }
 }
 
 void ElMotorRaylib::noDibujaEntidad(EntityManager &em, Entity const &e, const FisicaSystem &physics)
