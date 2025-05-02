@@ -6,13 +6,14 @@
 #include <cmath>
 #include "../../utils/Const.h"
 #include "../../utils/levelLoader.h"
+#include "selecPersonajes.h"
 
 // ================================================================
 //                CONSTRUCTOR Y DESTRUCTOR
 // ================================================================
 Pintura::Pintura(ElMotorRaylib &motorRaylib)
     : motorRaylib(motorRaylib),
-      
+
       renderSys(motorRaylib, em),
       jugando(true),
       physics(),
@@ -69,7 +70,7 @@ void Pintura::configurarEventos()
 //                 MÉTODOS DE INICIALIZACIÓN
 // ================================================================
 
-void Pintura::iniciarEntidades()
+void Pintura::init1player()
 {
     Entity &player = em.createEntity(EntityType::PLAYER);
     fisicaComponent fisicaJugador{
@@ -121,6 +122,236 @@ void Pintura::iniciarEntidades()
     em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
 }
 
+void Pintura::init2players()
+{
+    Entity &player = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaJugador{
+        2.0f,
+        0,
+        2.0f,
+    };
+    MiColor colorPersonalizado(0, 121, 241, 255);
+    renderComponent renderJugador{size, colorPersonalizado};
+    powerUpComponent powerBloque{};
+    soundComponent soundJugador{};
+    bombaComponent bombaJugador{};
+    iaComponent playertieneBT{false};
+    buttonComponent buttonJugador{};
+
+    em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador, playertieneBT, buttonJugador);
+
+    Entity &player2 = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaNpc{26.0f, 0, 22.0f};
+    MiColor colorPersonalizado2(230, 41, 55, 255);
+    renderComponent renderNpc{size, colorPersonalizado2};
+    soundComponent soundNpc{};
+    powerUpComponent powerBloqueNpc{};
+    bombaComponent bombaNpc{};
+    iaComponent npctieneBT{false};
+
+    em.createEntityComponents(player2, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT, buttonJugador);
+
+    Entity &npc2 = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaNpc2{2.0f, 0, 22.0f};
+    MiColor colorPersonalizadoNPC(230, 41, 55, 255);
+    renderComponent renderNpc2{size, colorPersonalizado2};
+    soundComponent soundNpc2{};
+    powerUpComponent powerBloqueNpc2{};
+    bombaComponent bombaNpc2{};
+    iaComponent npctieneBT2{true};
+
+    em.createEntityComponents(npc2, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2, buttonJugador);
+
+    Entity &npc3 = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
+    MiColor colorPersonalizadoNPC2(230, 41, 55, 255);
+    renderComponent renderNpc3{size, colorPersonalizado2};
+    soundComponent soundNpc3{};
+    powerUpComponent powerBloqueNpc3{};
+    bombaComponent bombaNpc3{};
+    iaComponent npctieneBT3{true};
+
+    em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
+}
+
+void Pintura::init3players()
+{
+    Entity &player = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaJugador{
+        2.0f,
+        0,
+        2.0f,
+    };
+    MiColor colorPersonalizado(0, 121, 241, 255);
+    renderComponent renderJugador{size, colorPersonalizado};
+    powerUpComponent powerBloque{};
+    soundComponent soundJugador{};
+    bombaComponent bombaJugador{};
+    iaComponent playertieneBT{false};
+    buttonComponent buttonJugador{};
+
+    em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador, playertieneBT, buttonJugador);
+
+    Entity &player2 = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaNpc{26.0f, 0, 22.0f};
+    MiColor colorPersonalizado2(230, 41, 55, 255);
+    renderComponent renderNpc{size, colorPersonalizado2};
+    soundComponent soundNpc{};
+    powerUpComponent powerBloqueNpc{};
+    bombaComponent bombaNpc{};
+    iaComponent npctieneBT{false};
+
+    em.createEntityComponents(player2, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT, buttonJugador);
+
+    Entity &player3 = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaNpc2{2.0f, 0, 22.0f};
+    MiColor colorPersonalizadoNPC(230, 41, 55, 255);
+    renderComponent renderNpc2{size, colorPersonalizado2};
+    soundComponent soundNpc2{};
+    powerUpComponent powerBloqueNpc2{};
+    bombaComponent bombaNpc2{};
+    iaComponent npctieneBT2{false};
+
+    em.createEntityComponents(player3, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2, buttonJugador);
+
+    Entity &npc3 = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
+    MiColor colorPersonalizadoNPC2(230, 41, 55, 255);
+    renderComponent renderNpc3{size, colorPersonalizado2};
+    soundComponent soundNpc3{};
+    powerUpComponent powerBloqueNpc3{};
+    bombaComponent bombaNpc3{};
+    iaComponent npctieneBT3{true};
+
+    em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
+}
+
+void Pintura::init4players()
+{
+    Entity &player = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaJugador{
+        2.0f,
+        0,
+        2.0f,
+    };
+    MiColor colorPersonalizado(0, 121, 241, 255);
+    renderComponent renderJugador{size, colorPersonalizado};
+    powerUpComponent powerBloque{};
+    soundComponent soundJugador{};
+    bombaComponent bombaJugador{};
+    iaComponent playertieneBT{false};
+    buttonComponent buttonJugador{};
+
+    em.createEntityComponents(player, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador, playertieneBT, buttonJugador);
+
+    Entity &player2 = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaNpc{26.0f, 0, 22.0f};
+    MiColor colorPersonalizado2(230, 41, 55, 255);
+    renderComponent renderNpc{size, colorPersonalizado2};
+    soundComponent soundNpc{};
+    powerUpComponent powerBloqueNpc{};
+    bombaComponent bombaNpc{};
+    iaComponent npctieneBT{false};
+
+    em.createEntityComponents(player2, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT, buttonJugador);
+
+    Entity &player3 = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaNpc2{2.0f, 0, 22.0f};
+    MiColor colorPersonalizadoNPC(230, 41, 55, 255);
+    renderComponent renderNpc2{size, colorPersonalizado2};
+    soundComponent soundNpc2{};
+    powerUpComponent powerBloqueNpc2{};
+    bombaComponent bombaNpc2{};
+    iaComponent npctieneBT2{false};
+
+    em.createEntityComponents(player3, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2, buttonJugador);
+
+    Entity &player4 = em.createEntity(EntityType::PLAYER);
+    fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
+    MiColor colorPersonalizadoNPC2(230, 41, 55, 255);
+    renderComponent renderNpc3{size, colorPersonalizado2};
+    soundComponent soundNpc3{};
+    powerUpComponent powerBloqueNpc3{};
+    bombaComponent bombaNpc3{};
+    iaComponent npctieneBT3{false};
+
+    em.createEntityComponents(player4, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
+}
+
+void Pintura::initNPCs()
+{
+    Entity &npc0 = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaJugador{
+        2.0f,
+        0,
+        2.0f,
+    };
+    MiColor colorPersonalizado(0, 121, 241, 255);
+    renderComponent renderJugador{size, colorPersonalizado};
+    powerUpComponent powerBloque{};
+    soundComponent soundJugador{};
+    bombaComponent bombaJugador{};
+    iaComponent playertieneBT{true};
+    buttonComponent buttonJugador{};
+
+    em.createEntityComponents(npc0, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador, playertieneBT, buttonJugador);
+
+    Entity &npc = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaNpc{26.0f, 0, 22.0f};
+    MiColor colorPersonalizado2(230, 41, 55, 255);
+    renderComponent renderNpc{size, colorPersonalizado2};
+    soundComponent soundNpc{};
+    powerUpComponent powerBloqueNpc{};
+    bombaComponent bombaNpc{};
+    iaComponent npctieneBT{true};
+
+    em.createEntityComponents(npc, fisicaNpc, renderNpc, powerBloqueNpc, soundNpc, bombaNpc, npctieneBT, buttonJugador);
+
+    Entity &npc2 = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaNpc2{2.0f, 0, 22.0f};
+    MiColor colorPersonalizadoNPC(230, 41, 55, 255);
+    renderComponent renderNpc2{size, colorPersonalizado2};
+    soundComponent soundNpc2{};
+    powerUpComponent powerBloqueNpc2{};
+    bombaComponent bombaNpc2{};
+    iaComponent npctieneBT2{true};
+
+    em.createEntityComponents(npc2, fisicaNpc2, renderNpc2, powerBloqueNpc2, soundNpc2, bombaNpc2, npctieneBT2, buttonJugador);
+
+    Entity &npc3 = em.createEntity(EntityType::NPC);
+    fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
+    MiColor colorPersonalizadoNPC2(230, 41, 55, 255);
+    renderComponent renderNpc3{size, colorPersonalizado2};
+    soundComponent soundNpc3{};
+    powerUpComponent powerBloqueNpc3{};
+    bombaComponent bombaNpc3{};
+    iaComponent npctieneBT3{true};
+
+    em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
+}
+
+void Pintura::iniciarEntidades()
+{
+    switch (numPlayers)
+    {
+    case 1:
+        init1player();
+        break;
+    case 2:
+        init2players();
+        break;
+    case 3:
+        init3players();
+        break;
+    case 4:
+        init4players();
+        break;
+    default:
+        initNPCs();
+        break;
+    }
+}
+
 void Pintura::iniciarMap()
 {
     // Cargar el mapa desde un archivo JSON
@@ -164,9 +395,7 @@ void Pintura::iniciarTodo()
     compruebaPintura = true;
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
 
-    iniciarEntidades();
     iniciarMap();
-    iniciarIA();
     physics.init(em, mapSystem);
 
     bombSystem.saveIaSystem(iaSystem);
@@ -177,7 +406,6 @@ void Pintura::iniciarTodo()
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
-    mapSystem.printColorMap();
 }
 
 void Pintura::reset()
@@ -214,7 +442,6 @@ void Pintura::reset()
     motorRaylib.ResetDibujadoDeMapa();
     motorRaylib.iniciarMotor();
     motorRaylib.resetAnimacion();
-    
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
@@ -233,21 +460,49 @@ void Pintura::buclePinturaUpdate()
         this->getESM()->cambiarEstado("Ajustes");
     }
 
-    // Obtenemos la entidad del jugador
-    Entity &player = em.getEntityOfType(EntityType::PLAYER);
-    auto &fisicaPLAYER = em.fisicas.get(player.fisica_key);
-    auto NPCs = em.getEntitiesByType(EntityType::NPC);
-    auto &fisicaNPC1 = em.fisicas.get(NPCs[0].fisica_key);
-    auto &fisicaNPC2 = em.fisicas.get(NPCs[1].fisica_key);
-    auto &fisicaNPC3 = em.fisicas.get(NPCs[2].fisica_key);
+    if (!boolEntidades)
+    {
+        iniciarEntidades();
+        iniciarIA();
+        auto players = em.getEntitiesByType(EntityType::PLAYER);
+        auto npcs = em.getEntitiesByType(EntityType::NPC);
+        std::vector<Entity> todos;
+        todos.insert(todos.end(), players.begin(), players.end());
+        todos.insert(todos.end(), npcs.begin(), npcs.end());
+
+        for(int i = 0; i < todos.size(); i++)
+        {
+            auto &entidad = todos[i];
+            auto &bombas = em.bombs.get(entidad.bomb_key);
+            
+            bombas.pinturaId = i+1;
+        }
+        
+
+
+        boolEntidades = true;
+    }
 
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
-    float deltaTime = motorRaylib.getMotorDeJuego().getTiempoAcumulado();
-    //float deltaTime = 0.016f;
+    float deltaTime = motorRaylib.getFixedDeltaTime();
 
+    auto players = em.getEntitiesByType(EntityType::PLAYER);
+    auto npcs = em.getEntitiesByType(EntityType::NPC);
+
+    // Posiciones fijas en las esquinas del mapa
+    struct Pos
+    {
+        float x, y, z;
+    };
+    std::vector<Pos> spawnPoints = {
+        {2.0f, 0.0f, 2.0f},  // esquina inferior izquierda
+        {26.0f, 0.0f, 2.0f}, // esquina inferior derecha
+        {2.0f, 0.0f, 22.0f}, // esquina superior izquierda
+        {26.0f, 0.0f, 22.0f} // esquina superior derecha
+    };
 
     // Función lambda para actualizar el respawn de una entidad
-    auto actualizarRespawn = [&](fisicaComponent &fisica, float respawnInicial, float posX, float posY, float posZ)
+    auto actualizarRespawn = [&](fisicaComponent &fisica, float respawnInicial, const Pos &pos)
     {
         if (fisica.vida <= 0 && !fisica.estaMuerto)
         {
@@ -261,9 +516,9 @@ void Pintura::buclePinturaUpdate()
             {
                 fisica.estaMuerto = false;
                 fisica.vida = 200;
-                fisica.x = posX;
-                fisica.y = posY;
-                fisica.z = posZ;
+                fisica.x = pos.x;
+                fisica.y = pos.y;
+                fisica.z = pos.z;
             }
         }
     };
@@ -272,33 +527,32 @@ void Pintura::buclePinturaUpdate()
     {
         if (!segundosIniciales && !perdido && !animacion)
         {
-            // Actualizamos el respawn del jugador
-            actualizarRespawn(fisicaPLAYER, 3.0f, 2.0f, 0.0f, 2.0f);
+            std::vector<Entity> todos;
+            todos.insert(todos.end(), players.begin(), players.end());
+            todos.insert(todos.end(), npcs.begin(), npcs.end());
 
-            // Actualizamos el respawn de los NPCs
-            actualizarRespawn(fisicaNPC1, 3.0f, 26.0f, 0.0f, 22.0f);
-            actualizarRespawn(fisicaNPC2, 3.0f, 2.0f, 0.0f, 22.0f);
-            actualizarRespawn(fisicaNPC3, 3.0f, 26.0f, 0.0f, 2.0f);
+            for (size_t i = 0; i < todos.size() && i < spawnPoints.size(); ++i)
+            {
+                auto &entidad = todos[i];
+                auto &fisica = em.fisicas.get(entidad.fisica_key);
+                actualizarRespawn(fisica, 3.0f, spawnPoints[i]);
+            }
 
-            // 1) Actualizar input del jugador
-            inputSystem.actualizarInputMap(player);
-            const auto &inputMap = inputSystem.getInputMap();
-
-            // 2) Actualizar físicas
-            auto players = em.getEntitiesByType(EntityType::PLAYER);
-            for (auto &player : players) {
+            // Actualizar input y físicas de cada jugador
+            for (auto &player : players)
+            {
+                inputSystem.actualizarInputMap(player);
+                const auto &inputMap = inputSystem.getInputMap();
                 physics.update(em, inputMap, gameplay, players);
             }
-            // 3) Actualizar bombas
+
+            // Actualizar bombas
             bombSystem.updateBombs(em, deltaTime, mapSystem);
 
-            // 4) Actualizar IA
-            for (Entity &npc : em.getEntities())
+            // Actualizar IA
+            for (Entity &npc : npcs)
             {
-                if (npc.type == EntityType::NPC)
-                {
-                    iaSystem.ejecutarUtility(em, npc, mapSystem.getMap(), bombSystem, mapSystem);
-                }
+                iaSystem.ejecutarUtility(em, npc, mapSystem.getMap(), bombSystem, mapSystem);
             }
 
             if (enableMoveOrDie)
@@ -308,8 +562,10 @@ void Pintura::buclePinturaUpdate()
         }
     }
 
-    // 5) Comprobar condiciones del Pintura
-    comprobarEscena(em, player);
+    if (!players.empty())
+    {
+        comprobarEscena();
+    }
 }
 
 void Pintura::buclePinturaRender()
@@ -317,7 +573,7 @@ void Pintura::buclePinturaRender()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.empezarEscena();
-    motorRaylib.gameRender(em, seleccionActual, tiempoRestante, mapSystem, contadorCuadrosSegundosIniciales, physics, perdido, animacion, pintura);
+    motorRaylib.gameRender(em, seleccionActual, tiempoRestante, mapSystem, contadorCuadrosSegundosIniciales, physics, perdido, animacion, true);
     motorRaylib.acabarEscena();
 }
 
@@ -352,76 +608,46 @@ bool Pintura::getTiempo()
     return true;
 }
 
-void Pintura::finalizarRonda(bool ganaJugador, int id)
+void Pintura::comprobarEscena()
 {
-    auto entidad = em.getEntity(id);
-    auto &fisica = em.fisicas.get(entidad.fisica_key);
-    if (ganaJugador)
-    {
-        // fisica.rondasGanadas++;
-    }
-    else
-    {
-        // fisica.rondasGanadasNPC++;
-    }
-}
-
-void Pintura::comprobarEscena(EntityManager &em, Entity &p)
-{
-    int rondasTotales = gameplay.getRondasTotales();
-    auto &fisica = em.fisicas.get(p.fisica_key);
-    auto NPCs = em.getEntitiesByType(EntityType::NPC);
+    auto players = em.getEntitiesByType(EntityType::PLAYER);
+    auto npcs = em.getEntitiesByType(EntityType::NPC);
 
     //--------caso 1: Finaliza tiempo------------
-    if (getTiempo() == false)
+    if (!getTiempo())
     {
-        auto ganador = setGanador();
+        int ganador = setGanador(); // Debes asegurarte de que setGanador() funcione con múltiples jugadores/NPCs
+
+        // Por si quieres contar los vivos
+        int contPlayersVivos = 0;
+        int contNPCsVivos = 0;
+
+        for (const auto &p : players)
+        {
+            const auto &fisica = em.fisicas.get(p.fisica_key);
+            if (!fisica.estaMuerto)
+                contPlayersVivos++;
+        }
+
+        for (const auto &n : npcs)
+        {
+            const auto &fisica = em.fisicas.get(n.fisica_key);
+            if (!fisica.estaMuerto)
+                contNPCsVivos++;
+        }
+
+        // Escoger escena según el resultado
+        std::string siguienteEstado = "GameOver";
         if (ganador == 1)
-        {
-            int contPlayer = 0;
-            int contNpc = 0;
-            int contNpc2 = 0;
-            int contNpc3 = 0;
-            reset();
-            this->getESM()->SetAnterior(1);
-            this->getESM()->cambiarEstado("Win");
-        }
-        if (ganador == 2)
-        {
-            int contPlayer = 0;
-            int contNpc = 0;
-            int contNpc2 = 0;
-            int contNpc3 = 0;
-            reset();
-            this->getESM()->SetAnterior(1);
-            this->getESM()->cambiarEstado("GameOver");
-        }
-        if (ganador == 3)
-        {
-            int contPlayer = 0;
-            int contNpc = 0;
-            int contNpc2 = 0;
-            int contNpc3 = 0;
-            reset();
-            this->getESM()->SetAnterior(1);
-            this->getESM()->cambiarEstado("GameOver");
-        }
-        if (ganador == 4)
-        {
-            int contPlayer = 0;
-            int contNpc = 0;
-            int contNpc2 = 0;
-            int contNpc3 = 0;
-            reset();
-            this->getESM()->SetAnterior(1);
-            this->getESM()->cambiarEstado("GameOver");
-        }
+            siguienteEstado = "Win";
+
+        reset();
+        this->getESM()->SetAnterior(1);
+        this->getESM()->cambiarEstado(siguienteEstado);
     }
 
-    // this->getESM()->SetAnterior(1);
-    // this->getESM()->cambiarEstado("Menu");
-
-    if (segundosIniciales == true && animacion == false && PausarJuego == false)
+    // Control de cuenta atrás inicial
+    if (segundosIniciales && !animacion && !PausarJuego)
     {
         contadorCuadrosSegundosIniciales++;
         if (contadorCuadrosSegundosIniciales >= cuadrosSegundosIniciales)
@@ -436,55 +662,44 @@ void Pintura::init()
     iniciarTodo();
 }
 
-void Pintura::probarPowerUp()
-{
-    if (IsKeyPressed(KEY_P))
-    {
-        gameplay.aplicarPowerUp(em.getEntityOfType(EntityType::PLAYER), PowerUpType::BOMB_UP);
-    }
-}
+
 
 int Pintura::setGanador()
 {
     auto matrizPintura = mapSystem.getColorMap();
+    std::unordered_map<int, int> contadorPintura;
 
-    for (int i = 0; i < matrizPintura.size(); i++)
+    for (const auto &fila : matrizPintura)
     {
-        for (int j = 0; j < matrizPintura[i].size(); j++)
+        for (int celda : fila)
         {
-            if (matrizPintura[i][j] == 1)
+            if (celda > 0)
             {
-                contPlayer++;
-            }
-            if (matrizPintura[i][j] == 2)
-            {
-                contNpc++;
-            }
-            if (matrizPintura[i][j] == 3)
-            {
-                contNpc2++;
-            }
-            if (matrizPintura[i][j] == 4)
-            {
-                contNpc3++;
+                contadorPintura[celda]++;
             }
         }
     }
 
-    if (contPlayer > contNpc && contPlayer > contNpc2 && contPlayer > contNpc3)
+    int maxPintado = -1;
+    for (const auto &par : contadorPintura)
     {
-        return 1;
+        if (par.second > maxPintado)
+        {
+            maxPintado = par.second;
+        }
     }
-    if (contNpc > contPlayer && contNpc > contNpc2 && contNpc > contNpc3)
+
+    std::vector<int> ganadores;
+    for (const auto &par : contadorPintura)
     {
-        return 2;
+        if (par.second == maxPintado)
+        {
+            ganadores.push_back(par.first);
+        }
     }
-    if (contNpc2 > contPlayer && contNpc2 > contNpc && contNpc2 > contNpc3)
-    {
-        return 3;
-    }
-    if (contNpc3 > contPlayer && contNpc3 > contNpc && contNpc3 > contNpc2)
-    {
-        return 4;
-    }
+
+    if (ganadores.size() == 1)
+        return ganadores[0];
+    else
+        return 0;
 }

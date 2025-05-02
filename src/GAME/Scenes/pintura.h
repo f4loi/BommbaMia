@@ -49,6 +49,7 @@ private:
     int contNpc = 0;
     int contNpc2 = 0;
     int contNpc3 = 0;
+    bool boolEntidades = false;
 
     void manejarInput();
 
@@ -65,13 +66,17 @@ public:
     void buclePinturaUpdate();
     void buclePinturaRender();
     bool getTiempo();
-    void comprobarEscena(EntityManager &em, Entity &p);
+    void comprobarEscena();
     void iniciarMap();
     void configurarEventos();
     int setGanador();
-    void finalizarRonda(bool ganaJugador, int id);
 
-    void probarPowerUp();
+    void init1player();
+    void init2players();
+    void init3players();
+    void init4players();
+    void initNPCs();
+
 
     // Implementaciones de funciones virtuales de Escena
     void update() override

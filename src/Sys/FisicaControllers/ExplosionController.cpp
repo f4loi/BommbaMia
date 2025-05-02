@@ -235,6 +235,9 @@ std::vector<Entity> ExplosionController::calcularExplosion(EntityManager &em, fi
     std::vector<MiVector3> posicionesIrrompibles = getPosicionesCubos(mapSystem);
     std::vector<Entity> bloquesDestruibles = em.getEntitiesByType(EntityType::DESTRUIBLE);
 
+    auto entidadbomba = em.getEntity(bombaComp.ownerId);
+    auto &bombaCMPentidad = em.bombs.get(entidadbomba.bomb_key);
+
     float tileSize = 2.0f;
     int range = bombaComp.expRange;
 
@@ -256,7 +259,7 @@ std::vector<Entity> ExplosionController::calcularExplosion(EntityManager &em, fi
             if(mapSystem.getTile(checkX, checkZ) < 10){
                 iaSystem->getGrafo().actualizarZonaInfluencia(checkZ,checkX, mapSystem.getMap(), true);
                 mapSystem.setTile(checkX, checkZ, BOMBA);                
-                mapSystem.setTileColor(checkX, checkZ, bombaComp.ownerId+1);
+                mapSystem.setTileColor(checkX, checkZ, bombaCMPentidad.pinturaId);
             }
             
         }
