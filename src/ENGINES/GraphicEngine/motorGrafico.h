@@ -334,6 +334,7 @@ public:
     void ConfigurarLuces();
 
     void crearParticulasGame();
+    void generarHumo(glm::vec3 origen, int cantidad);
 private:
 
     BellotaEngine MotorDeJuegoPropio;

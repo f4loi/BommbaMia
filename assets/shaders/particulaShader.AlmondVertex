@@ -4,15 +4,38 @@ layout (location = 0) in vec3 aPos;
 layout (location = 1) in vec3 instancePos;
 layout (location = 2) in vec4 instanceColor;
 layout (location = 3) in float instanceSize;
+layout (location = 4) in float instanceAngle; // nuevo: ángulo por instancia
 
 uniform mat4 view;
 uniform mat4 projection;
 uniform vec3 viewPos;
 
 out vec4 particleColor;
+out vec2 TexCoord;
 
 void main() {
-    vec4 worldPos = vec4(instancePos + aPos * instanceSize, 1.0);
+    // Ángulo de rotación fijo en radianes (por ejemplo, 45 grados)
+    float angle = instanceAngle;
+    mat2 rotation = mat2(
+        cos(angle), -sin(angle),
+        sin(angle),  cos(angle)
+    );
+
+    // Aplica rotación SOLO a los ejes X e Y del vértice local (aPos)
+    vec2 rotatedXY = rotation * aPos.xy;
+
+    // Construye nuevo aPos con rotación aplicada
+    vec3 rotatedPos = vec3(rotatedXY, aPos.z);
+
+    // Calcula la posición final en el mundo
+    vec4 worldPos = vec4(instancePos + rotatedPos * instanceSize, 1.0);
+    
+    // Proyección
     gl_Position = projection * view * worldPos;
+
+    // Color con alpha
     particleColor = instanceColor;
+    
+    // Generar texCoord basado en posición local (de -0.5 a 0.5 → 0 a 1)
+    TexCoord = aPos.xy + vec2(0.5);
 }

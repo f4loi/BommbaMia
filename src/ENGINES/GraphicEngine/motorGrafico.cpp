@@ -697,6 +697,15 @@ void ElMotorRaylib::gameRender(EntityManager &em,
     if (pintura)
         pintarCuadrados(mapMatrix);
 
+        if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_V) == GLFW_PRESS)
+        {
+            generarHumo(glm::vec3(0.0f, 4.0f, 0.0f), 10); // emite 10 partículas desde el origen
+        }
+
+    float dt = 0.016f; // tu lógica de tiempo entre frames
+    for (auto& parti : particulas) {
+            parti.actualizarHumo(dt);
+    }
     // 5) Recorrer y renderizar el árbol de juego
     MotorDeJuegoPropio.RecorrerArbolDeJuego();
     for(auto &parti : particulas ){
@@ -2592,7 +2601,22 @@ void ElMotorRaylib::SeleccionRender(EntityManager &em, const FisicaSystem &physi
         seleccionBool = true;
     }
 
+    if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_V) == GLFW_PRESS)
+        {
+            generarHumo(glm::vec3(-12.0f, 8.0f, -8.0f), 10); // emite 10 partículas desde el origen
+        }
+
+    float dt = 0.016f; // tu lógica de tiempo entre frames
+    for (auto& parti : particulas) {
+            parti.actualizarHumo(dt);
+    }
+    
+
     MotorDeJuegoPropio.RecorrerArbolDeJuego();
+
+    for(auto &parti : particulas ){
+        MotorDeJuegoPropio.pintarParticula(parti);
+    }
 }
 
 void ElMotorRaylib::noDibujaEntidad(EntityManager &em, Entity const &e, const FisicaSystem &physics)
@@ -2772,6 +2796,8 @@ void ElMotorRaylib::crearParticulasGame(){
         AlmondShader* shaderVertexParticulas = MotorDeJuegoPropio.gestor.getRecurso<AlmondShader>(nombre);
         const std::string &nombre2 = "assets/shaders/particulaShader.AlmondFragment";
         AlmondShader* shaderFragmentParticulas = MotorDeJuegoPropio.gestor.getRecurso<AlmondShader>(nombre2);
+        const std::string &nombre3 = "assets/sprites/smoke.png";
+        AlmondTextura* textu = MotorDeJuegoPropio.gestor.getRecurso<AlmondTextura>(nombre3);
         
         // Crear algunas partículas:
         for (int i = 0; i < 20; ++i) { // 20 partículas de ejemplo
@@ -2788,13 +2814,57 @@ void ElMotorRaylib::crearParticulasGame(){
         );
         
         float tam = 0.5f + static_cast<float>(rand() % 50) / 100.0f; // Tamaño entre 0.5 y 1
-        float vida = 5.0f; // 5 segundos de vida
+        float vida = 0.0f; // 5 segundos de vida
         glm::vec3 vel(
             static_cast<float>(rand() % 10 - 5) / 10.0f,
             static_cast<float>(rand() % 10) / 10.0f,
             static_cast<float>(rand() % 10 - 5) / 10.0f
         );
         
-        particulas.emplace_back(pos, color, tam, vida,vel, quadVertices, shaderVertexParticulas, shaderFragmentParticulas);
+        particulas.emplace_back(pos, color, tam, vida,vel, quadVertices, shaderVertexParticulas, shaderFragmentParticulas, 45.0f,textu);
         }
+}
+
+void ElMotorRaylib::generarHumo(glm::vec3 origen, int cantidad) {
+    for (int i = 0; i < cantidad; ++i) {
+        // Buscar partícula muerta
+        auto it = std::find_if(particulas.begin(), particulas.end(), [](const AlmondParticula& p) {
+            return p.getVida() <= 0.0f;
+        });
+
+        if (it != particulas.end()) {
+            // Reutilizar partícula
+            it->setVida(2.0f);
+
+            // Recolocar en el origen
+            it->setPosicion(origen);
+
+            // Tamaño aleatorio entre 0.5 y 1.0
+            // float tam = 0.5f + static_cast<float>(rand() % 50) / 100.0f;
+            // it->setTamanyo(tam);
+            // Tamaño aleatorio más pequeño entre 0.3 y 0.4
+            float tam = 0.3f + static_cast<float>(rand() % 40) / 100.0f;
+            it->setTamanyo(tam);
+
+            // Color gris con leve variación aleatoria
+            float gris = 0.4f + static_cast<float>(rand() % 40) / 100.0f; // valor entre 0.4 y 0.8
+            it->setColor(glm::vec3(gris, gris, gris));
+
+            // Color opcional (fijo si lo prefieres)
+            // it->setColor(glm::vec3(1.0f, 0.3f + static_cast<float>(rand() % 30) / 100.0f, 0.0f));
+
+            // Velocidad: algo de dispersión + subida
+            glm::vec3 vel(
+                static_cast<float>(rand() % 10 - 5) / 10.0f,
+                static_cast<float>(rand() % 5 + 5) / 10.0f, // subida positiva
+                static_cast<float>(rand() % 10 - 5) / 10.0f
+            );
+            it->setVelocidad(vel);
+
+            // Ángulo de rotación aleatorio entre 0.0 y 2π
+            float angulo = static_cast<float>(rand()) / RAND_MAX * 2.0f * glm::pi<float>();
+            it->setAngulo(angulo);
+
+        }
+    }
 }
