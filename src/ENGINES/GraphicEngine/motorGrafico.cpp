@@ -2819,7 +2819,7 @@ void ElMotorRaylib::crearParticulasGame(){
             static_cast<float>(rand() % 10 - 5) / 10.0f
         );
         
-        particulas.emplace_back(pos, color, tam, vida,vel, quadVertices, shaderVertexParticulas, shaderFragmentParticulas);
+        particulas.emplace_back(pos, color, tam, vida,vel, quadVertices, shaderVertexParticulas, shaderFragmentParticulas, 45.0f);
         }
 }
 
@@ -2858,6 +2858,11 @@ void ElMotorRaylib::generarHumo(glm::vec3 origen, int cantidad) {
                 static_cast<float>(rand() % 10 - 5) / 10.0f
             );
             it->setVelocidad(vel);
+
+            // Ángulo de rotación aleatorio entre 0.0 y 2π
+            float angulo = static_cast<float>(rand()) / RAND_MAX * 2.0f * glm::pi<float>();
+            it->setAngulo(angulo);
+
         }
     }
 }

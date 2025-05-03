@@ -13,7 +13,7 @@ class AlmondParticula
 public:
     AlmondParticula();
     //constructor propio
-    AlmondParticula(glm::vec3 posi,glm::vec3 col,float tam, float vida, glm::vec3 velo, glm::vec3 verti[4],AlmondShader* shaderVertexPAS,AlmondShader* shaderFragmentPAS);
+    AlmondParticula(glm::vec3 posi,glm::vec3 col,float tam, float vida, glm::vec3 velo, glm::vec3 verti[4],AlmondShader* shaderVertexPAS,AlmondShader* shaderFragmentPAS,float ang);
     ~AlmondParticula();
     //---------------------------GETTERS----------------------
     glm::vec3 getPosicion() const;
@@ -34,6 +34,9 @@ public:
     void dibujar(const glm::mat4& view, const glm::mat4& projection,const glm::vec3& campos);
     void actualizarHumo(float dt);
 
+    void setAngulo(float a);
+    float getAngulo() const;
+
 private:
     glm::vec3 posicion;
     glm::vec3 color;
@@ -42,6 +45,7 @@ private:
     glm::vec3 velocidad;
     glm::vec3 vertices[4]; // usando GLM //tendra 4
     float vidaInicial; 
+    float angulo;
 
     unsigned int VAO, VBO, EBO, VBOinstancia;
     GLuint shaderProgram; // Programa de shaders
