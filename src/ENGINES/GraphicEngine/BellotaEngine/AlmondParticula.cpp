@@ -22,9 +22,10 @@ AlmondParticula::AlmondParticula(){
     configurar();
     vidaInicial = vida;
     setAngulo(45.0f);
+    textura = nullptr;
 }
 
-AlmondParticula::AlmondParticula(glm::vec3 posi,glm::vec3 col,float tam, float vida, glm::vec3 velo, glm::vec3 verti[4], AlmondShader* shaderVertexPAS,AlmondShader* shaderFragmentPAS,float ang){
+AlmondParticula::AlmondParticula(glm::vec3 posi,glm::vec3 col,float tam, float vida, glm::vec3 velo, glm::vec3 verti[4], AlmondShader* shaderVertexPAS,AlmondShader* shaderFragmentPAS,float ang,AlmondTextura* tex){
     shaderVertex = nullptr;
     shaderFragment = nullptr;
     VAO = 0;
@@ -42,6 +43,7 @@ AlmondParticula::AlmondParticula(glm::vec3 posi,glm::vec3 col,float tam, float v
     configurar();
     vidaInicial = vida;
     setAngulo(ang);
+    textura = tex;
 }
 
 AlmondParticula::~AlmondParticula(){
@@ -180,6 +182,12 @@ void AlmondParticula::dibujar(const glm::mat4& view, const glm::mat4& projection
     
     glBindBuffer(GL_ARRAY_BUFFER, 0);
 
+    if (textura != nullptr) {
+        glActiveTexture(GL_TEXTURE0);
+        glBindTexture(GL_TEXTURE_2D, textura->getId());
+        glUniform1i(glGetUniformLocation(shaderProgram, "particleTexture"), 0);
+    }
+
     // Dibujar
     glBindVertexArray(VAO);
     glDrawElementsInstanced(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0, 1);
@@ -214,4 +222,11 @@ void AlmondParticula::setAngulo(float a) {
 
 float AlmondParticula::getAngulo() const {
     return angulo;
+}
+
+void AlmondParticula::setTextura(AlmondTextura* tex) {
+     textura = tex; 
+    }
+AlmondTextura* AlmondParticula::getTextura() const { 
+    return textura; 
 }

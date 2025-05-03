@@ -2,6 +2,7 @@
 #define ALMONDPARTICULA_H
 
 #include "AlmondShader.h"
+#include "AlmondTextura.h"
 
 #include <glm/glm.hpp>  
 #include <glm/gtc/matrix_transform.hpp>  
@@ -13,7 +14,7 @@ class AlmondParticula
 public:
     AlmondParticula();
     //constructor propio
-    AlmondParticula(glm::vec3 posi,glm::vec3 col,float tam, float vida, glm::vec3 velo, glm::vec3 verti[4],AlmondShader* shaderVertexPAS,AlmondShader* shaderFragmentPAS,float ang);
+    AlmondParticula(glm::vec3 posi,glm::vec3 col,float tam, float vida, glm::vec3 velo, glm::vec3 verti[4],AlmondShader* shaderVertexPAS,AlmondShader* shaderFragmentPAS,float ang, AlmondTextura* tex);
     ~AlmondParticula();
     //---------------------------GETTERS----------------------
     glm::vec3 getPosicion() const;
@@ -36,6 +37,8 @@ public:
 
     void setAngulo(float a);
     float getAngulo() const;
+    void setTextura(AlmondTextura* tex);
+    AlmondTextura* getTextura() const;
 
 private:
     glm::vec3 posicion;
@@ -51,6 +54,7 @@ private:
     GLuint shaderProgram; // Programa de shaders
     AlmondShader* shaderVertex; 
     AlmondShader* shaderFragment;
+    AlmondTextura* textura;
     
 };
 

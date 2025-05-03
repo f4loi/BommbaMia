@@ -3,6 +3,10 @@
 in vec4 particleColor;
 out vec4 FragColor;
 
+in vec2 TexCoord;
+uniform sampler2D particleTexture;
+
 void main() {
-    FragColor = particleColor;
+    vec4 texColor = texture(particleTexture, TexCoord);
+    FragColor = texColor * particleColor;
 }

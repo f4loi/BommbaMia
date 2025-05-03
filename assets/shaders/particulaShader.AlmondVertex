@@ -11,6 +11,7 @@ uniform mat4 projection;
 uniform vec3 viewPos;
 
 out vec4 particleColor;
+out vec2 TexCoord;
 
 void main() {
     // Ángulo de rotación fijo en radianes (por ejemplo, 45 grados)
@@ -34,4 +35,7 @@ void main() {
 
     // Color con alpha
     particleColor = instanceColor;
+    
+    // Generar texCoord basado en posición local (de -0.5 a 0.5 → 0 a 1)
+    TexCoord = aPos.xy + vec2(0.5);
 }

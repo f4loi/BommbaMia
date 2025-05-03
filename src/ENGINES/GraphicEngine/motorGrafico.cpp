@@ -2796,6 +2796,8 @@ void ElMotorRaylib::crearParticulasGame(){
         AlmondShader* shaderVertexParticulas = MotorDeJuegoPropio.gestor.getRecurso<AlmondShader>(nombre);
         const std::string &nombre2 = "assets/shaders/particulaShader.AlmondFragment";
         AlmondShader* shaderFragmentParticulas = MotorDeJuegoPropio.gestor.getRecurso<AlmondShader>(nombre2);
+        const std::string &nombre3 = "assets/sprites/smoke.png";
+        AlmondTextura* textu = MotorDeJuegoPropio.gestor.getRecurso<AlmondTextura>(nombre3);
         
         // Crear algunas partículas:
         for (int i = 0; i < 20; ++i) { // 20 partículas de ejemplo
@@ -2819,7 +2821,7 @@ void ElMotorRaylib::crearParticulasGame(){
             static_cast<float>(rand() % 10 - 5) / 10.0f
         );
         
-        particulas.emplace_back(pos, color, tam, vida,vel, quadVertices, shaderVertexParticulas, shaderFragmentParticulas, 45.0f);
+        particulas.emplace_back(pos, color, tam, vida,vel, quadVertices, shaderVertexParticulas, shaderFragmentParticulas, 45.0f,textu);
         }
 }
 
