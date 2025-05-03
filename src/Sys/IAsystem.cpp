@@ -1135,15 +1135,18 @@ bool IASystem::bloqueRRompible(int x, int y, const std::vector<std::vector<int>>
     return false;
 }
 
-int IASystem::takeFocoTarget(int id, int x, int y, EntityManager& em, Entity& entidad, int foco, float pesado){
+int IASystem::takeFocoTarget(int id, float x, float y, EntityManager& em, Entity& entidad, int foco, float pesado){
     std::vector<std::pair<int,float>> distancia;
     int contador = 0;
+
+    std::vector<fisicaComponent> fisicasjoder;
 
     auto enemigos = em.getEnemies(entidad);
     for(auto& e : enemigos) {
         auto &fisicaComponent = em.fisicas.get(e.fisica_key);
-        if(!fisicaComponent.esFantasma && e.getId() != id){
-            distancia.push_back({contador,distanciaNormalizada(x,y,fisicaComponent.tileX,fisicaComponent.tileZ)});
+        fisicasjoder.push_back(fisicaComponent);
+        if(!fisicaComponent.esFantasma){
+            distancia.push_back({contador,distanciaNormalizada(x,y,fisicaComponent.x,fisicaComponent.z)});
             contador++;
             if(e.getId() == foco){
                 distancia.back().second *= pesado;
@@ -1151,10 +1154,10 @@ int IASystem::takeFocoTarget(int id, int x, int y, EntityManager& em, Entity& en
         }
     }
     
-    float auxPuntos = 0.0f;
+    float auxPuntos = 999.0f;
     int pos = 0;
     for(auto& d : distancia){
-        if(d.second > auxPuntos){
+        if(d.second < auxPuntos){
             auxPuntos = d.second;
             pos = d.first;
         }
@@ -1163,17 +1166,8 @@ int IASystem::takeFocoTarget(int id, int x, int y, EntityManager& em, Entity& en
     return enemigos[pos].getId();
 }
 
-float IASystem::distanciaNormalizada(float x1, float y1, float x2, float y2) {
-    float d_max = 17.0;
-    float distancia = std::sqrt(std::pow(x2 - x1, 2) + std::pow(y2 - y1, 2));
-    float res = distancia / d_max;
-    if(res>1) {res = 1;}
-    return res;
-}
-
 void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
     auto &iaComponent = em.ia.get(entidad.ia_key);
-    bool encontrado = false;
     Entity enemigo;
 
     auto enemigos = em.getEnemies(entidad);
@@ -1187,22 +1181,30 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
     auto &fisicaComponentEnemigo = em.fisicas.get(enemigo.fisica_key);
     auto &fisicaComponent = em.fisicas.get(entidad.fisica_key);
 
-    float distanciaX = fisicaComponent.x - fisicaComponentEnemigo.x;
-    float distanciaZ = fisicaComponent.z - fisicaComponentEnemigo.z;
+    float distanciaX = fisicaComponentEnemigo.x - fisicaComponent.x;
+    float distanciaZ = fisicaComponentEnemigo.z - fisicaComponent.z;
 
-    fisicaComponent.ax = sign(distanciaX);
-    fisicaComponent.az = sign(distanciaZ);
+    fisicaComponent.vx = sign(distanciaX) * 0.1f;
+    fisicaComponent.vz = sign(distanciaZ) * 0.1f;
 
-    if(distanciaX + distanciaZ < 5){
+    if(abs(distanciaX) + abs(distanciaZ) < 2){
         iaComponent.inPositionToFlash = true;
     }else{
         iaComponent.inPositionToFlash = false;
     }
 }
 
+float IASystem::distanciaNormalizada(float x1, float y1, float x2, float y2) {
+    float d_max = 17.0;
+    float distancia = std::sqrt(std::pow(x2 - x1, 2) + std::pow(y2 - y1, 2));
+    float res = distancia / d_max;
+    if(res>1) {res = 1;}
+    return res;
+}
+
 int IASystem::sign(int h){
-    if(h > 0) return 1;
-    if(h < 0) return -1;
+    if(h > 0) return -1;
+    if(h < 0) return 1;
     return 0;
 }
 
