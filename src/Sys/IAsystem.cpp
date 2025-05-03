@@ -113,6 +113,52 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     iaComponent.rootModoFoco->addChild(iaComponent.atacarFoco);
 }
 
+void IASystem::crearUtilityPintura(EntityManager& em, Entity& entidad){
+    auto &iaComponent = em.ia.get(entidad.ia_key);
+
+    iaComponent.RootPintura                   = std::make_shared<Root>();
+
+    iaComponent.HuirPintura            = std::make_shared<Huir>();
+    iaComponent.CaminoPintura          = std::make_shared<Camino>();
+    iaComponent.WaitPintura            = std::make_shared<Wait>();
+    iaComponent.AtacarPintura          = std::make_shared<AtacarPintura>();           //Nuevo nodo
+    iaComponent.RecogerPowerupPintura  = std::make_shared<RecogerPowerup>();
+
+    iaComponent.moverNPC        = std::make_shared<MoverNPC>();
+    iaComponent.colocarBomba    = std::make_shared<ColocarBomba>();
+    iaComponent.crearCamino     = std::make_shared<CrearCamino>();
+
+    iaComponent.RootPintura->addChild(iaComponent.HuirPintura);
+    iaComponent.RootPintura->addChild(iaComponent.CaminoPintura);
+    iaComponent.RootPintura->addChild(iaComponent.WaitPintura);
+    iaComponent.RootPintura->addChild(iaComponent.AtacarPintura);                     //Nuevo nodo
+    iaComponent.RootPintura->addChild(iaComponent.RecogerPowerupPintura);
+
+    iaComponent.HuirPintura->addChild(iaComponent.crearCamino);
+    iaComponent.HuirPintura->addChild(iaComponent.moverNPC);
+
+    iaComponent.CaminoPintura->addChild(iaComponent.crearCamino);
+    iaComponent.CaminoPintura->addChild(iaComponent.moverNPC);
+    iaComponent.CaminoPintura->addChild(iaComponent.colocarBomba);
+
+    iaComponent.AtacarPintura->addChild(iaComponent.crearCamino);          // Nuevo nodo
+    iaComponent.AtacarPintura->addChild(iaComponent.moverNPC);             // Nuevo nodo
+    iaComponent.AtacarPintura->addChild(iaComponent.colocarBomba);         // Nuevo nodo
+
+    iaComponent.RecogerPowerupPintura->addChild(iaComponent.crearCamino);
+    iaComponent.RecogerPowerupPintura->addChild(iaComponent.moverNPC);
+    
+    // EL MODO FOCO EN EL MODO PINTURA NO SIRVE
+    //iaComponent.rootModoFoco    = std::make_shared<Foco>();
+    //iaComponent.escogerFoco     = std::make_shared<EscogerFoco>();
+    //iaComponent.moverFoco       = std::make_shared<MoverFoco>();
+    //iaComponent.atacarFoco      = std::make_shared<AtacarFoco>();
+
+    //iaComponent.rootModoFoco->addChild(iaComponent.escogerFoco);
+    //iaComponent.rootModoFoco->addChild(iaComponent.moverFoco);
+    //iaComponent.rootModoFoco->addChild(iaComponent.atacarFoco);
+}
+
 // ============================================================================================================0
 
 /*
@@ -151,6 +197,37 @@ void IASystem::ejecutarUtility(EntityManager& em, Entity& entidad, std::vector<s
     }
 
 }
+
+void IASystem::ejecutarUtilityPintura(EntityManager& em, Entity& entidad, std::vector<std::vector<int>> mapa, BombSystem& bombsystem, MapSystem& mapsystem) {
+
+    auto &iaComponent = em.ia.get(entidad.ia_key);
+    auto &fisicaComponent = em.fisicas.get(entidad.fisica_key);
+
+    auto start = std::chrono::high_resolution_clock::now();
+    auto end = start + std::chrono::milliseconds(50);
+
+    // Recalcular las variables para las funciones de utilidad
+
+    iaComponent.dangerLevel             = calcularDanger(em, entidad, mapa);  // Nivel de peligro actual (0.0 a 1.0)
+    iaComponent.distanceToBomb          = calcularBombaCercana(em, entidad);  // Distancia a la bomba más cercana
+    iaComponent.distanceToTarget        = calcularDistanciaToTarget(em, entidad);  // Distancia al objetivo
+    iaComponent.distanceTraveled        = calcularDistanceTraveled(em, entidad);
+    iaComponent.hasPath                 = !iaComponent.camino.empty();                      // Indica si ya hay un camino calculado                 (TRUE = 1 | FALSE = 0)
+    iaComponent.canEscapeAfterBomb      = calcularCanEscapeAfterBomb(em, entidad, mapa);    // Si puede escapar después de poner una bomba                                (TRUE = 1 | FALSE = 0)
+    iaComponent.peligrosidad            = peligrosidadEnUnPunto(em,entidad,mapa);           // Peligrosidad de la casilla actual
+    iaComponent.distanciaPW             = distanciaPowerUp(em,entidad);              // Distancia al powerup
+    iaComponent.pwObtenidos             = pwObtenidos(em,entidad);             // Powerups obtenidos
+    //iaComponent.areaNidos               = valorarCasillas();             // Area de nidos
+    iaComponent.bloquesTotales          = bloquesTotales(em,mapa);          // Bloques totales
+    iaComponent.distanciaNPC            = enemigosCercanos(em,entidad);          // Distancia a los enemigos
+    iaComponent.bombaCercana            = bombasCercanas(em,entidad,mapa);          // Distancia a las bomb
+        
+    // Ejecutar el UB
+    iaComponent.RootPintura->evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem, end);
+
+
+}
+
 
 
 

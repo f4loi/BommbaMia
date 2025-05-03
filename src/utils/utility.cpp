@@ -292,6 +292,9 @@ TaskStatus CrearCamino::run(std::vector<std::vector<int>> mapa, EntityManager& e
         case NodoClass::ATACAR:
             iaComponent.camino = iaSystem.valorarCasillas(fisicaComponent.tileZ, fisicaComponent.tileX, mapa, em, e, 3);
             break;
+        
+        case NodoClass::ATACARPINTURA:
+            iaComponent.camino = iaSystem.valorarCasillas(fisicaComponent.tileZ, fisicaComponent.tileX, mapa, em, e, 4);
 
         default:
             break;
@@ -379,6 +382,17 @@ float RecogerPowerup::calculateUtility(EntityManager& em, Entity& e) {
     float a=0.3f, b=0.5f, c=0.8f;
     float utilidad = iaComponent.puedePW * (pow(1 - iaComponent.peligrosidad, a) * pow(iaComponent.distanciaPW, b) * pow(1 - iaComponent.pwObtenidos, c));
     return utilidad;
+}
+
+/*
+    HAY QUE MIRAR ESTO PARA QUE CALCULE BIEN BIEN
+*/
+float AtacarPintura::calculateUtility(EntityManager& em, Entity& e) {
+    auto &iaComponent = em.ia.get(e.ia_key);
+    float a=0.3f, b=0.5f, c=0.8f;
+    float utilidad = iaComponent.puedePW * (pow(1 - iaComponent.peligrosidad, a) * pow(iaComponent.distanciaPW, b) * pow(1 - iaComponent.pwObtenidos, c));
+    // Por ahora le meto return 1
+    return 1;
 
 }
 

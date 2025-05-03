@@ -151,7 +151,7 @@ void Pintura::iniciarIA()
             auto &iacomponent = em.ia.get(entidad.ia_key);
             if (iacomponent.tieneBT == true)
             {
-                iaSystem.crearUtility(em, entidad);
+                iaSystem.crearUtilityPintura(em, entidad);
             }
         }
     }
@@ -297,7 +297,7 @@ void Pintura::buclePinturaUpdate()
             {
                 if (npc.type == EntityType::NPC)
                 {
-                    iaSystem.ejecutarUtility(em, npc, mapSystem.getMap(), bombSystem, mapSystem);
+                    iaSystem.ejecutarUtilityPintura(em, npc, mapSystem.getMap(), bombSystem, mapSystem);
                 }
             }
 
