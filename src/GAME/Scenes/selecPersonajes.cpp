@@ -243,7 +243,7 @@ void SelecPersonajes::manejarClicBoton()
             botonCMP.pathSprite = botonCMP.pathHovered;
 
             // Detectar el momento del clic
-            if (motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT) && mouseReleased && contFrames == 20)
+            if (motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT) && mouseReleased && contFrames == 30)
             {
                 mouseReleased = false; // Marcar que el botón ha sido presionado
 
@@ -346,11 +346,11 @@ void SelecPersonajes::manejarClicBoton()
         {
             botonCMP.pathSprite = botonCMP.auxiliarArenderear;
         }
-        if (boolRetraso && contFrames < 20)
+        if (boolRetraso && contFrames < 30)
         {
             contFrames++;
         }
-        else if (contFrames >= 20)
+        else if (contFrames >= 30)
         {
             boolRetraso = false;
         }

@@ -24,6 +24,7 @@ void FisicaSystem::update(EntityManager &em, InputSystem &inputSystem, GameplayS
 
     for(Entity& player : players){
         fisicaComponent &fisicaPlayer = em.fisicas.get(player.fisica_key);
+        inputSystem.actualizarInputMap(player);
         const auto &inputMap = inputSystem.getInputMap(player);
         if(!fisicaPlayer.esFantasma){
             // mover al player

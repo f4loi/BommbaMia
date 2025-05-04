@@ -539,9 +539,6 @@ void Pintura::buclePinturaUpdate()
             // Actualizar input y físicas de cada jugador
             for (auto &player : players)
             {
-                inputSystem.actualizarInputMap(player);
-                const auto &inputMap = inputSystem.getInputMap(player);
-
                 physics.update(em, inputSystem, gameplay, players);
             }
 
