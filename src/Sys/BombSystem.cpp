@@ -46,7 +46,7 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em, MapSystem 
             // Agrega el evento al componente
             soundMusica.addSoundEvent(se);
 
-            bombaComponent bombaCMP{false, explosionDuration, bombComp.expRange, fisica.maxBombs, bombComp.bombsPlaced, jugador.id, lifetime, false};
+            bombaComponent bombaCMP{false, explosionDuration, bombComp.expRange, fisica.maxBombs, bombComp.bombsPlaced, jugador.id, 0,lifetime, false};
             iaComponent bombatieneBT{false};
             buttonComponent bombaButton{};
 
@@ -62,7 +62,7 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em, MapSystem 
     }
 }
 
-void BombSystem::updateBombs(EntityManager &em, float deltaTime, MapSystem &mapSystem)
+void BombSystem:: updateBombs(EntityManager &em, float deltaTime, MapSystem &mapSystem)
 {
     std::vector<int> bombsToRemove;
     auto bombs = em.getEntitiesByType(EntityType::BOMBA);
@@ -72,6 +72,9 @@ void BombSystem::updateBombs(EntityManager &em, float deltaTime, MapSystem &mapS
         auto &fisica = em.fisicas.get(b.fisica_key);
         auto &soundComp = em.sounds.get(b.sound_key);
         auto &bombComp = em.bombs.get(b.bomb_key);
+
+        auto entidad = em.getEntity(bombComp.ownerId);
+        auto &entidadBomb = em.bombs.get(entidad.bomb_key);
 
         // Lógica de lifetime
         if (!bombComp.isExploding)
@@ -95,7 +98,7 @@ void BombSystem::updateBombs(EntityManager &em, float deltaTime, MapSystem &mapS
                 iaSystemPtr->getGrafo().actualizarZonaInfluencia(fisica.z/2,fisica.x/2,mapSystem.getMap(), false);
 
                 mapSystem.setTile(fisica.x / 2, fisica.z / 2, 0); // Bloque vacío
-                mapSystem.setTileColor(fisica.x / 2, fisica.z / 2, bombComp.ownerId + 1);
+                mapSystem.setTileColor(fisica.x / 2, fisica.z / 2, entidadBomb.pinturaId);
             }
         }
     }

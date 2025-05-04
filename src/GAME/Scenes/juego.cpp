@@ -489,10 +489,10 @@ void Juego::bucleJuegoUpdate()
     }
 
     // Obtenemos el deltaTime desde tu TimeManager
-    auto deltaTime = motorRaylib.getFixedDeltaTime();  // en segundos
+    auto deltaTime = motorRaylib.getFixedDeltaTime(); // en segundos
 
     // (3) Lógica a 15 UPS
-    if (!PausarJuego && !segundosIniciales && !perdido && !animacion )
+    if (!PausarJuego && !segundosIniciales && !perdido && !animacion)
     {
         // 3.1) Inputs, fantasmas y bombas de jugadores
         auto players = em.getEntitiesByType(EntityType::PLAYER);
@@ -500,7 +500,7 @@ void Juego::bucleJuegoUpdate()
         {
             auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
             inputSystem.actualizarInputMap(player);
-            const auto &inputMap = inputSystem.getInputMap();
+            const auto &inputMap = inputSystem.getInputMap(player);
 
             if (fisicaPlayer.vida <= 0)
                 fisicaPlayer.esFantasma = true;
@@ -512,10 +512,10 @@ void Juego::bucleJuegoUpdate()
                 else
                     fisicaPlayer.estuneo = true;
             }
+            physics.update(em, inputSystem.getInputMap(player), gameplay, players);
         }
 
         // 3.2) Físicas globales
-        physics.update(em, inputSystem.getInputMap(), gameplay, players);
 
         bombSystem.updateBombs(em, deltaTime, mapSystem);
 
@@ -541,7 +541,6 @@ void Juego::bucleJuegoUpdate()
     // (6) (Opcional) actualizar audio
     // soundEngine->update();
 }
-
 
 void Juego::bucleJuegoRender()
 {

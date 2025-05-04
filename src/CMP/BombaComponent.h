@@ -28,6 +28,7 @@ struct bombaComponent {
     int maxBombs{3};                 ///< Máximo de bombas que la entidad puede colocar simultáneamente.
     int bombsPlaced{0};              ///< Número de bombas actualmente colocadas por la entidad.
     int ownerId{-1};                 ///< Identificador de la entidad que colocó la bomba.
+    int pinturaId{-1};                ///< Identificador de la entidad que colocó la bomba en el modo pintura.
     float lifetime{3.0f};            ///< Tiempo de vida restante de la bomba.
     bool explosionPropagated{false}; ///< Indica si la explosión ya se propagó.
     int ContadorSegundos{0};         ///< Contador de segundos para el temporizador de la bomba.

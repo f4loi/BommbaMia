@@ -4,33 +4,34 @@
 #include "../AlmondGE/EntityManager.h"
 #include "EventSystem.h"
 #include <unordered_map>
+#include <unordered_set>
 #include <string>
-#include "../ENGINES/GraphicEngine/motorGrafico.h" // Motor gráfico
+#include "../ENGINES/GraphicEngine/motorGrafico.h"
 
-class InputSystem {
+class InputSystem
+{
 public:
-    // Se inyecta el EventSystem para que se pueda usar al detectar inputs
-    InputSystem(EventSystem* eventSystem = nullptr);
+    InputSystem(EventSystem *eventSystem = nullptr);
     ~InputSystem();
 
-    // Actualiza el mapa de inputs y dispara eventos asociados
-    void actualizarInputMap(Entity& player);
-
-    const std::unordered_map<std::string, bool>& getInputMap() const;
+    void actualizarInputMap(Entity &player);
+    const std::unordered_map<std::string, bool> &getInputMap(Entity &player) const;
 
 private:
-    std::unordered_map<std::string, bool> inputMap;
-    EventSystem* eventSystem;  // Puntero al sistema de eventos central
+    std::unordered_map<unsigned int, std::unordered_map<std::string, bool>> inputMaps;
+    EventSystem *eventSystem;
+    std::unordered_map<unsigned int, int> playerToJoystick;
+    std::unordered_set<int> joystickAssigned;
 
-    // Variables de estado para evitar múltiples detecciones en teclado
+    // Estado del teclado (solo para el primer jugador)
     bool teclaEnter_presionada = false;
     bool teclaEspacio_presionada = false;
     bool teclaPause_presionada = false;
 
-    // Variables de estado para evitar múltiples detecciones en gamepad
-    bool botonA_presionado = false;
-    bool botonB_presionado = false;
-    bool botonStart_presionado = false;
+    // Estado del joystick por jugador
+    std::unordered_map<unsigned int, bool> botonA_presionado;
+    std::unordered_map<unsigned int, bool> botonB_presionado;
+    std::unordered_map<unsigned int, bool> botonStart_presionado;
 };
 
 #endif // INPUTSYSTEM_H

@@ -311,7 +311,7 @@ void SelecPersonajes::manejarClicBoton()
                 {
                     // Cambiar a la escena de juego
                     this->getESM()->SetAnterior(0);
-                    this->getESM()->cambiarEstado("Juego");
+                    this->getESM()->cambiarEstado("Pintura");
                 }
             }
 
