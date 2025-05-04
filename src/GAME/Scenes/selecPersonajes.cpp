@@ -179,8 +179,28 @@ void SelecPersonajes::iniciarBotones()
     bombaComponent bombaBoton5{};
     iaComponent botontieneBT5{false};
     buttonComponent buttonBoton5{
-        5, 910, 608, 200, 100, "assets/sprites/opciones.png", "assets/sprites/opcionesHover.png", "assets/sprites/opciones.png", false};
+        5, 100, 308, 200, 100, "assets/sprites/clasico.png", "assets/sprites/clasicoHover.png", "assets/sprites/clasico.png", false};
     em.createEntityComponents(jugar, fisicaBoton5, renderBoton5, powerBloqueBoton5, soundBoton5, bombaBoton5, botontieneBT5, buttonBoton5);
+
+    Entity &pintura = em.createEntity(EntityType::BUTTON);
+    fisicaComponent fisicaBoton6{};
+    MiColor colorPersonalizado7(0, 0, 0, 0);
+    renderComponent renderBoton6{0, colorPersonalizado7};
+    soundComponent soundBoton6;
+    SoundEvent se7;
+    se7.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
+    se7.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
+    se7.looping = false;                           // No en bucle
+    se7.isPlaying = false;                         // No está reproduciéndose inicialmente
+    se7.volume = 1.0f;                             // Volumen predeterminado
+    // Agrega el evento al componente
+    soundBoton6.addSoundEvent(se7);
+    powerUpComponent powerBloqueBoton6{};
+    bombaComponent bombaBoton6{};
+    iaComponent botontieneBT6{false};
+    buttonComponent buttonBoton6{
+        6, 640, 308, 200, 100, "assets/sprites/pintura.png", "assets/sprites/pinturaHover.png", "assets/sprites/pintura.png", false};
+    em.createEntityComponents(pintura, fisicaBoton6, renderBoton6, powerBloqueBoton6, soundBoton6, bombaBoton6, botontieneBT6, buttonBoton6);
 }
 
 void SelecPersonajes::bucleSelecPersonajesRender()
@@ -216,44 +236,41 @@ void SelecPersonajes::manejarClicBoton()
 
         // Verificar si el ratón está sobre el botón
         botonCMP.isHovered = motorRaylib.IsMouseOver(
-            botonCMP.x, botonCMP.y, botonCMP.ancho, botonCMP.largo, botonCMP.pathSprite
-        );
-
-        static bool isButtonPressed = false; // Solo se establece una vez por clic
+            botonCMP.x, botonCMP.y, botonCMP.ancho, botonCMP.largo, botonCMP.pathSprite);
 
         if (botonCMP.isHovered)
         {
             botonCMP.pathSprite = botonCMP.pathHovered;
 
             // Detectar el momento del clic
-            if (motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT) && !isButtonPressed)
+            if (motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT) && mouseReleased && contFrames == 20)
             {
-                isButtonPressed = true; // Marcar que el botón ha sido presionado
+                mouseReleased = false; // Marcar que el botón ha sido presionado
 
                 // Cada rama mantiene su lógica de toggle, pero ajustamos numPlayers
                 if (botonCMP.id == 1)
                 {
                     auto players = em.getEntitiesByType(EntityType::PLAYER);
-                    auto &jugador2       = players[0];
+                    auto &jugador2 = players[0];
                     auto &jugador2Render = em.renders.get(jugador2.render_key);
 
                     if (!jugador2Render.isRendering)
                     {
                         motorRaylib.pintaALosPersonajes(em, physics, jugador2.id);
                         jugador2Render.isRendering = true;
-                        ++numPlayers;   // sumamos uno al mostrar
+                        ++numPlayers; // sumamos uno al mostrar
                     }
                     else
                     {
                         motorRaylib.despintaALosPersonajes(em, physics, jugador2.id);
                         jugador2Render.isRendering = false;
-                        --numPlayers;   // restamos uno al ocultar
+                        --numPlayers; // restamos uno al ocultar
                     }
                 }
                 else if (botonCMP.id == 2)
                 {
                     auto players = em.getEntitiesByType(EntityType::PLAYER);
-                    auto &jugador3       = players[1];
+                    auto &jugador3 = players[1];
                     auto &jugador3Render = em.renders.get(jugador3.render_key);
 
                     if (!jugador3Render.isRendering)
@@ -272,7 +289,7 @@ void SelecPersonajes::manejarClicBoton()
                 else if (botonCMP.id == 3)
                 {
                     auto players = em.getEntitiesByType(EntityType::PLAYER);
-                    auto &jugador4       = players[2];
+                    auto &jugador4 = players[2];
                     auto &jugador4Render = em.renders.get(jugador4.render_key);
 
                     if (!jugador4Render.isRendering)
@@ -291,7 +308,7 @@ void SelecPersonajes::manejarClicBoton()
                 else if (botonCMP.id == 4)
                 {
                     auto players = em.getEntitiesByType(EntityType::PLAYER);
-                    auto &jugador5       = players[3];
+                    auto &jugador5 = players[3];
                     auto &jugador5Render = em.renders.get(jugador5.render_key);
 
                     if (!jugador5Render.isRendering)
@@ -309,7 +326,11 @@ void SelecPersonajes::manejarClicBoton()
                 }
                 else if (botonCMP.id == 5)
                 {
-                    // Cambiar a la escena de juego
+                    this->getESM()->SetAnterior(0);
+                    this->getESM()->cambiarEstado("Juego");
+                }
+                else if (botonCMP.id == 6)
+                {
                     this->getESM()->SetAnterior(0);
                     this->getESM()->cambiarEstado("Pintura");
                 }
@@ -318,14 +339,22 @@ void SelecPersonajes::manejarClicBoton()
             // Si el botón no está siendo presionado, restablecer el estado
             if (!motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT))
             {
-                isButtonPressed = false;
+                mouseReleased = true; // Permitir que el botón sea presionado nuevamente
             }
         }
         else
         {
             botonCMP.pathSprite = botonCMP.auxiliarArenderear;
         }
-        //std::cout << "NumPlayers: " << numPlayers << std::endl;
+        if (boolRetraso && contFrames < 20)
+        {
+            contFrames++;
+        }
+        else if (contFrames >= 20)
+        {
+            boolRetraso = false;
+        }
+
+        // std::cout << "NumPlayers: " << numPlayers << std::endl;
     }
 }
-

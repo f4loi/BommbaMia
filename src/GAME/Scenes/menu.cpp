@@ -50,27 +50,27 @@ void Menu::iniciarMenu()
     bombaComponent bombaBoton{};
     iaComponent botontieneBT{false};
     buttonComponent buttonBoton{
-        1, 136, 108, 200, 100, "assets/sprites/clasico.png", "assets/sprites/clasicoHover.png", "assets/sprites/clasico.png", false};
+        1, 336, 108, 200, 100, "assets/sprites/clasico.png", "assets/sprites/clasicoHover.png", "assets/sprites/clasico.png", false};
     em.createEntityComponents(clasico, fisicaBoton, renderBoton, powerBloqueBoton, soundBoton, bombaBoton, botontieneBT, buttonBoton);
 
-    Entity &pintura = em.createEntity(EntityType::BUTTON);
-    fisicaComponent fisicaBoton2{};
-    MiColor colorPersonalizado3(0, 0, 0, 0);
-    renderComponent renderBoton2{0, colorPersonalizado3};
-    soundComponent soundBoton2;
-    SoundEvent se3;
-    se3.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se3.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
-    se3.looping = false;                           // No en bucle
-    se3.isPlaying = false;                         // No está reproduciéndose inicialmente
-    se3.volume = 1.0f;                             // Volumen predeterminado
-    soundBoton2.addSoundEvent(se3);
-    powerUpComponent powerBloqueBoton2{};
-    bombaComponent bombaBoton2{};
-    iaComponent botontieneBT2{false};
-    buttonComponent buttonBoton2{
-        2, 668, 108, 200, 100, "assets/sprites/pintura.png", "assets/sprites/pinturaHover.png", "assets/sprites/pintura.png", false};
-    em.createEntityComponents(pintura, fisicaBoton2, renderBoton2, powerBloqueBoton2, soundBoton2, bombaBoton2, botontieneBT2, buttonBoton2);
+    // Entity &pintura = em.createEntity(EntityType::BUTTON);
+    // fisicaComponent fisicaBoton2{};
+    // MiColor colorPersonalizado3(0, 0, 0, 0);
+    // renderComponent renderBoton2{0, colorPersonalizado3};
+    // soundComponent soundBoton2;
+    // SoundEvent se3;
+    // se3.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
+    // se3.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
+    // se3.looping = false;                           // No en bucle
+    // se3.isPlaying = false;                         // No está reproduciéndose inicialmente
+    // se3.volume = 1.0f;                             // Volumen predeterminado
+    // soundBoton2.addSoundEvent(se3);
+    // powerUpComponent powerBloqueBoton2{};
+    // bombaComponent bombaBoton2{};
+    // iaComponent botontieneBT2{false};
+    // buttonComponent buttonBoton2{
+    //     2, 668, 108, 200, 100, "assets/sprites/pintura.png", "assets/sprites/pinturaHover.png", "assets/sprites/pintura.png", false};
+    // em.createEntityComponents(pintura, fisicaBoton2, renderBoton2, powerBloqueBoton2, soundBoton2, bombaBoton2, botontieneBT2, buttonBoton2);
 
     Entity &salir = em.createEntity(EntityType::BUTTON);
     fisicaComponent fisicaBoton3{};
@@ -201,63 +201,36 @@ void Menu::bucleMenuRender()
 void Menu::manejarClicBoton()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-    // Obtener todos los botones
     auto botones = em.getEntitiesByType(EntityType::BUTTON);
-    auto sonidos = em.getEntitiesByType(EntityType::SOUND);
 
     for (auto &boton : botones)
     {
         auto &botonCMP = em.buttons.get(boton.button_key);
 
-        // Verificar si el ratón está sobre el botón
         botonCMP.isHovered = motorRaylib.IsMouseOver(botonCMP.x, botonCMP.y, botonCMP.ancho, botonCMP.largo, botonCMP.pathSprite);
-
-        static bool isButtonPressed = false; // Solo se establece una vez por clic
 
         if (botonCMP.isHovered)
         {
-
             botonCMP.pathSprite = botonCMP.pathHovered;
-            // Si el botón es presionado y aún no se ha registrado como presionado
-            if (motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT) && !isButtonPressed)
+
+            // Solo permitimos el clic si se ha soltado el botón desde el último clic
+            if (motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT) && mouseReleased)
             {
-                isButtonPressed = true; // Marcar que el botón ha sido presionado
-                if (botonCMP.id == 1)   //modo clasico
+                mouseReleased = false;
+
+                Entity sonido = buscarSonido(1);
+                soundSystem->playSound(sonido);
+
+                if (botonCMP.id == 1)
                 {
-                    Entity sonido = buscarSonido(1);
-                    soundSystem->playSound(sonido);
-                    this->getESM()->SetAnterior(1);
-                    this->getESM()->cambiarEstado("Juego");
-                }
-                if (botonCMP.id == 2)   
-                {
-                    Entity sonido = buscarSonido(1);
-                    soundSystem->playSound(sonido);
                     this->getESM()->SetAnterior(1);
                     this->getESM()->cambiarEstado("SelecPersonajes");
                 }
-                // if(botonCMP.id == 4){
-                //  Entity sonido = buscarSonido(1);
-                //  soundSystem->playSound(sonido);
-                //  this->getESM()->SetAnterior(1);
-                //  this->getESM()->cambiarEstado("Ajustes");
-                // }
-                if (botonCMP.id == 5){
-                    Entity sonido = buscarSonido(1);
-                    soundSystem->playSound(sonido);
+                if (botonCMP.id == 5)
+                {
                     this->getESM()->SetAnterior(1);
                     this->getESM()->cambiarEstado("Controles");
                 }
-                
-
-                // Ejecutar la acción del botón, por ejemplo, cambiar el estado
-                // Agregar lógica específica para cada botón, si es necesario.
-            }
-
-            // Si el botón no está siendo presionado, restablecer el estado
-            if (!motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT))
-            {
-                isButtonPressed = false;
             }
         }
         else
@@ -265,7 +238,14 @@ void Menu::manejarClicBoton()
             botonCMP.pathSprite = botonCMP.auxiliarArenderear;
         }
     }
+
+    // Si el ratón ya no está presionado, permitimos un nuevo clic
+    if (!motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT))
+    {
+        mouseReleased = true;
+    }
 }
+
 
 
 Entity Menu::buscarSonido(int idSonido)
