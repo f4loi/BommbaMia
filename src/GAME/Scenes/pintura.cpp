@@ -542,7 +542,7 @@ void Pintura::buclePinturaUpdate()
                 inputSystem.actualizarInputMap(player);
                 const auto &inputMap = inputSystem.getInputMap(player);
 
-                physics.update(em, inputMap, gameplay, players);
+                physics.update(em, inputSystem, gameplay, players);
             }
 
             // Actualizar bombas

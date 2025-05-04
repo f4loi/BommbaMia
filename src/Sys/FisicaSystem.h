@@ -13,6 +13,7 @@
 
 class MapSystem;
 class GameplaySystem;
+class InputSystem;
 
 class FisicaSystem
 {
@@ -22,7 +23,7 @@ public:
 
     void init(EntityManager& em, MapSystem &mapSystem);
 
-    void update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, GameplaySystem &gameplaySystem,std::vector<Entity>& players);
+    void update(EntityManager &em, InputSystem &inputSystem, GameplaySystem &gameplaySystem,std::vector<Entity>& players);
 
     void bombaBloqueRompible(EntityManager &em, MapSystem &mapSystem);
    

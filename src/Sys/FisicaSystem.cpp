@@ -8,6 +8,7 @@
 #include "GameplaySystem.h"
 #include "../utils/Const.h"
 #include "../ENGINES/GraphicEngine/motorGrafico.h"
+#include "InputSystem.h"
 
 
 FisicaSystem::FisicaSystem() : collisionController(), movementController(), explosionController() {}
@@ -19,11 +20,11 @@ void FisicaSystem::init(EntityManager &em, MapSystem &mapSystem){
 }
 
 
-void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::string, bool> &inputMap, GameplaySystem &gameplaySystem, std::vector<Entity>& players){
+void FisicaSystem::update(EntityManager &em, InputSystem &inputSystem, GameplaySystem &gameplaySystem, std::vector<Entity>& players){
 
     for(Entity& player : players){
         fisicaComponent &fisicaPlayer = em.fisicas.get(player.fisica_key);
-        
+        const auto &inputMap = inputSystem.getInputMap(player);
         if(!fisicaPlayer.esFantasma){
             // mover al player
             movementController.moverEntityPorTeclado(player, inputMap, em, collisionController, *mapSystem);

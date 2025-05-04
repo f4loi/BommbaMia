@@ -512,7 +512,7 @@ void Juego::bucleJuegoUpdate()
                 else
                     fisicaPlayer.estuneo = true;
             }
-            physics.update(em, inputSystem.getInputMap(player), gameplay, players);
+            physics.update(em, inputSystem, gameplay, players);
         }
 
         // 3.2) Físicas globales
