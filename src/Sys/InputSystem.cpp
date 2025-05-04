@@ -14,13 +14,6 @@ void InputSystem::actualizarInputMap(Entity &player)
     unsigned int id = player.getId();
     auto &inputMap = inputMaps[id];  // Usamos el inputMap específico para este jugador
 
-    std::cout << "Actualizando entradas para Jugador: " << player.getId() << std::endl;
-    std::cout << "InputMap antes de actualizaciones: ";
-    for (const auto& input : inputMap) {
-        std::cout << input.first << " = " << input.second << " ";
-    }
-    std::cout << std::endl;
-
     // Reset
     inputMap["moveRight"] = false;
     inputMap["moveLeft"] = false;

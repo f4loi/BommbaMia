@@ -435,7 +435,7 @@ void Root::evaluateAndExecute(std::vector<std::vector<int>> mapa, EntityManager&
         contador++;
 
     }
-    std::cout<<"|||||||||||||||||||||||||||||||\n";
+    //std::cout<<"|||||||||||||||||||||||||||||||\n";
 
     /*
         Si la accion no era la misma que la anterior (si lo era la va a ejecutar pase lo que pase)
