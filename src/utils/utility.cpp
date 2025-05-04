@@ -408,23 +408,23 @@ void Root::evaluateAndExecute(std::vector<std::vector<int>> mapa, EntityManager&
         
         switch (contador){
         case 0:
-            std::cout<<"HUIDA ::  |"<<utility<<"|\n";
+            //std::cout<<"HUIDA ::  |"<<utility<<"|\n";
             iacomponentVariables.huirlargo = utility;
             break;
         case 1:
-            std::cout<<"CAMINO :: |"<<utility<<"|\n";
+            //std::cout<<"CAMINO :: |"<<utility<<"|\n";
             iacomponentVariables.caminolargo = utility;
             break;
         case 2:
-            std::cout<<"WAIT ::   |"<<utility<<"|\n";
+            //std::cout<<"WAIT ::   |"<<utility<<"|\n";
             iacomponentVariables.powerlargo = utility;
             break;
         case 3:
-            std::cout<<"ATACAR :: |"<<utility<<"|\n";
+            //std::cout<<"ATACAR :: |"<<utility<<"|\n";
             iacomponentVariables.atacarlargo = utility;
             break;
         case 4:
-            std::cout<<"TAKEPW :: |"<<utility<<"|\n";
+            //std::cout<<"TAKEPW :: |"<<utility<<"|\n";
             iacomponentVariables.defaultlargo = utility;
             break;
         

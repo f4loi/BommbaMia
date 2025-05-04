@@ -23,7 +23,7 @@ void FisicaSystem::update(EntityManager &em, const std::unordered_map<std::strin
 
     for(Entity& player : players){
         fisicaComponent &fisicaPlayer = em.fisicas.get(player.fisica_key);
-
+        
         if(!fisicaPlayer.esFantasma){
             // mover al player
             movementController.moverEntityPorTeclado(player, inputMap, em, collisionController, *mapSystem);

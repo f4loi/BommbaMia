@@ -470,15 +470,13 @@ void Pintura::buclePinturaUpdate()
         todos.insert(todos.end(), players.begin(), players.end());
         todos.insert(todos.end(), npcs.begin(), npcs.end());
 
-        for(int i = 0; i < todos.size(); i++)
+        for (int i = 0; i < todos.size(); i++)
         {
             auto &entidad = todos[i];
             auto &bombas = em.bombs.get(entidad.bomb_key);
-            
-            bombas.pinturaId = i+1;
-        }
-        
 
+            bombas.pinturaId = i + 1;
+        }
 
         boolEntidades = true;
     }
@@ -542,7 +540,8 @@ void Pintura::buclePinturaUpdate()
             for (auto &player : players)
             {
                 inputSystem.actualizarInputMap(player);
-                const auto &inputMap = inputSystem.getInputMap();
+                const auto &inputMap = inputSystem.getInputMap(player);
+
                 physics.update(em, inputMap, gameplay, players);
             }
 
@@ -661,8 +660,6 @@ void Pintura::init()
 {
     iniciarTodo();
 }
-
-
 
 int Pintura::setGanador()
 {

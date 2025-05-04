@@ -160,7 +160,7 @@ void BellotaEngine::dibujarRectanguloConColor(float x, float y, float width, flo
     glColor4f(r / 255.0f, g / 255.0f, b / 255.0f, a / 255.0f);
 
     // Dibujar el rectángulo con `GL_QUADS`
-    std::cout << "Dibujando el rectángulo..." << std::endl;
+    //std::cout << "Dibujando el rectángulo..." << std::endl;
     glBegin(GL_QUADS);
         glVertex2f(x, y);                   
         glVertex2f(x + width, y);           
@@ -176,7 +176,7 @@ void BellotaEngine::dibujarRectanguloConColor(float x, float y, float width, flo
     glMatrixMode(GL_MODELVIEW);
 
     // Restaurar configuraciones para 3D
-    std::cout << "Restaurando configuraciones para 3D..." << std::endl;
+    //std::cout << "Restaurando configuraciones para 3D..." << std::endl;
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_LIGHTING);
     glEnable(GL_CULL_FACE);
