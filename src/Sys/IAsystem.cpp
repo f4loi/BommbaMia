@@ -1194,8 +1194,8 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
     float distanciaX = fisicaComponentEnemigo.x - fisicaComponent.x;
     float distanciaZ = fisicaComponentEnemigo.z - fisicaComponent.z;
 
-    fisicaComponent.vx = sign(distanciaX) * 0.1f;
-    fisicaComponent.vz = sign(distanciaZ) * 0.1f;
+    fisicaComponent.vx = sign(distanciaZ) * 0.1f;
+    fisicaComponent.vz = sign(distanciaX) * 0.1f;
 
     if(abs(distanciaX) + abs(distanciaZ) < 2){
         iaComponent.inPositionToFlash = true;
