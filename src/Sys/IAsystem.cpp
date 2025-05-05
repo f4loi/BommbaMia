@@ -664,12 +664,10 @@ float IASystem::enemigosCercanos(EntityManager& em, Entity& entidad) const {
     std::array<std::pair<int,int>,3> enemigosPos;
     int iterator = 0;
 
-    for (auto& e : em.getEntitiesByType(EntityType::NPC)) {
-        if( entidad.getId() != e.getId() ){
-            if (!em.fisicas.get(e.fisica_key).estaMuerto) {
-                enemigosPos[iterator] = {em.fisicas.get(e.fisica_key).tileX, em.fisicas.get(e.fisica_key).tileZ};
-                iterator++;
-            }
+    for(auto& e : em.getEnemies(entidad)){
+        if (!em.fisicas.get(e.fisica_key).estaMuerto) {
+            enemigosPos[iterator] = {em.fisicas.get(e.fisica_key).tileX, em.fisicas.get(e.fisica_key).tileZ};
+            iterator++;
         }
     }
 

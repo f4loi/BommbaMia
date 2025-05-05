@@ -271,7 +271,7 @@ class Grafo{
 
         std::vector<Nodo*> getNido(int id) const {
             if(nidos[id][0] != nullptr) { return nidos[id];}
-            // else {return nullptr;}
+            else {return std::vector<Nodo*>();}
         }
 };
 
