@@ -328,3 +328,22 @@ std::array<Entity,3> EntityManager::getEnemies(Entity& entidad) {
 
     return enemigos;
 }
+
+
+/**
+ * @brief Obtiene el ID de pintura asociado a una entidad.
+ *
+ * Devuelve el número de la entidad asociado a la pintura en el modo pintura.
+ *
+ * @param entityId ID de la entidad.
+ * @return Número de la entidad asociado a la pintura.
+ */
+int EntityManager::getPinturaId(int entityId)
+{
+    auto Entidad = getEntity(entityId);
+
+    auto &bombFisica = bombs.get(Entidad.bomb_key);
+
+    return bombFisica.pinturaId;
+
+}

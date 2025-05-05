@@ -93,6 +93,14 @@ public:
     Entity &getEntityOfType(EntityType tipo);
 
     /**
+     * @brief Te devuelve el numero con el cual esta pintando el modo pintura esa partida una entidad
+     * 
+     * @param entityId id de la entidad
+     * @return int numero de la entidad asociado a la pintura
+     */
+    int getPinturaId(int entityId);
+
+    /**
      * @brief Devuelve todas las entidades de un tipo específico.
      *
      * @param tipo Tipo de entidad a buscar.
