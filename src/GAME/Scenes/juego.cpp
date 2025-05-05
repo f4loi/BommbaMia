@@ -128,6 +128,9 @@ void Juego::init1player()
     iaComponent npctieneBT3{true};
 
     em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
+
+    iaManager managerdeia;
+    managerdeia.cargarNPC3("src/utils/ia.json", em, npc, npc2, npc3);
 }
 
 void Juego::init2players()
@@ -180,6 +183,9 @@ void Juego::init2players()
     iaComponent npctieneBT3{true};
 
     em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
+    iaManager managerdeia;
+    managerdeia.cargarNPC2("src/utils/ia.json", em, npc2, npc3);
+
 }
 
 void Juego::init3players()
@@ -232,6 +238,8 @@ void Juego::init3players()
     iaComponent npctieneBT3{true};
 
     em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
+    iaManager managerdeia;
+    managerdeia.cargarNPC1("src/utils/ia.json", em, npc3);
 }
 
 void Juego::init4players()

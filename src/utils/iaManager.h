@@ -10,7 +10,9 @@
 struct Entity;
 
 struct iaManager {
-    void cargarNPC(const std::string&, EntityManager&, Entity& /*, Entity&, Entity&*/);
+    void cargarNPC1(const std::string&, EntityManager&, Entity&);
+    void cargarNPC2(const std::string&, EntityManager&, Entity&, Entity&);
+    void cargarNPC3(const std::string&, EntityManager&, Entity&, Entity&, Entity&);
     void GuardarJSON(const nlohmann::json &datos, const std::string &filename);
 };
 

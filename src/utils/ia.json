@@ -41,6 +41,90 @@
                 }
             },
             "waitedTime": 0.0
+        },
+        {
+            "canEscapeAfterBomb": true,
+            "dangerLevel": 0.8,
+            "debugger": {
+                "buscoCaminoX": 0,
+                "buscoCaminoZ": 0,
+                "dondeVoyX": 0,
+                "dondeVoyZ": 0,
+                "estadoDebugger": 0,
+                "siguienteCaminoX": 0,
+                "siguienteCaminoZ": 0
+            },
+            "distanceToBomb": 5.0,
+            "distanceToTarget": 10.0,
+            "distanceTraveled": 0.0,
+            "elapsedTime": 0.0,
+            "hasHuidaPath": false,
+            "hasPath": false,
+            "id": 2,
+            "inPositionToPlaceBomb": false,
+            "rasgo1": 0.30000001192092896,
+            "rasgo2": 0.5,
+            "rasgo3": 0.699999988079071,
+            "tiempoEntreBombas": 0.3,
+            "tiempoEsperando": 5.0,
+            "tieneBT": true,
+            "totalPathDistance": 0.0,
+            "tozudez": 0.0,
+            "utilityBehavior": {
+                "derecha": {
+                    "hijo1": "moverNPC",
+                    "hijo2": "colocarBomba",
+                    "hijo3": "wait"
+                },
+                "izquierda": {
+                    "hijo1": "crearCaminoHuida",
+                    "hijo2": "crearCaminoIda",
+                    "hijo3": "wait"
+                }
+            },
+            "waitedTime": 0.0
+        },
+        {
+            "canEscapeAfterBomb": true,
+            "dangerLevel": 0.8,
+            "debugger": {
+                "buscoCaminoX": 0,
+                "buscoCaminoZ": 0,
+                "dondeVoyX": 0,
+                "dondeVoyZ": 0,
+                "estadoDebugger": 0,
+                "siguienteCaminoX": 0,
+                "siguienteCaminoZ": 0
+            },
+            "distanceToBomb": 5.0,
+            "distanceToTarget": 10.0,
+            "distanceTraveled": 0.0,
+            "elapsedTime": 0.0,
+            "hasHuidaPath": false,
+            "hasPath": false,
+            "id": 3,
+            "inPositionToPlaceBomb": false,
+            "rasgo1": 0.30000001192092896,
+            "rasgo2": 0.5,
+            "rasgo3": 0.699999988079071,
+            "tiempoEntreBombas": 0.3,
+            "tiempoEsperando": 5.0,
+            "tieneBT": true,
+            "totalPathDistance": 0.0,
+            "tozudez": 0.0,
+            "utilityBehavior": {
+                "derecha": {
+                    "hijo1": "moverNPC",
+                    "hijo2": "colocarBomba",
+                    "hijo3": "wait"
+                },
+                "izquierda": {
+                    "hijo1": "crearCaminoHuida",
+                    "hijo2": "crearCaminoIda",
+                    "hijo3": "wait"
+                }
+            },
+            "waitedTime": 0.0
         }
     ]
 }
