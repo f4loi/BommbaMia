@@ -771,7 +771,7 @@ float IASystem::pwObtenidos(EntityManager& em, Entity& entidad) const
 }
 
 //METODOs ENCONTRAR OBJETIVO
-std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& entidad, int id) {
+std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vector<std::vector<int>>& mapa, const std::vector<std::vector<int>>& mapaColor, EntityManager& em, Entity& entidad, int id) {
     auto &fisica = em.fisicas.get(entidad.fisica_key);
     auto &iacomponentVariables = em.ia.get(entidad.ia_key);
     // Inicializa el mapa de probabilidades con -1
@@ -849,8 +849,10 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
                         break;
 
                     case 4: //PINTAR
+
+
                         distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
-                        calculo =  puntosColorear(i,j,mapa) + 5.0f / (1 + distancia);
+                        calculo =  puntosColorear(i , j,mapa, mapaColor, em.getPinturaId(entidad.getId())) + 5.0f / (1 + distancia);
                         puntuacionPorCasilla.push_back({i, j, calculo});  
 
                         //Falta debugger de pintura
@@ -1056,7 +1058,7 @@ float IASystem::puntosAtacarCelda(const std::pair<int,int>& objetivo,const std::
     return score;
 }
 
-float IASystem::puntosColorear(int x, int y, const std::vector<std::vector<int>>& mapa){
+float IASystem::puntosColorear(int x, int y, const std::vector<std::vector<int>>& mapa, const std::vector<std::vector<int>>& mapaColor, int idColor){
     int rango = 3;
 
     std::array<int,4> Up_Right_Down_Left {0,0,0,0};
@@ -1105,6 +1107,14 @@ float IASystem::puntosColorear(int x, int y, const std::vector<std::vector<int>>
                     //Me he topado con un espacio de color
                     //Si esta sin pintar +1.0
                     //Si esta pintador por otro +1.5
+                    if(mapaColor[xx][yy] == 0){
+                        //COLOR BLANCO + 1
+                        puntuacionPorPintar+=1.0f;
+                    } else if(mapaColor[xx][yy] != idColor){
+                        //OTRO COLOR
+                        puntuacionPorPintar+=1.5f;
+                    }
+                        //MISMO COLOR + 0
 
                     Up_Right_Down_Left[j] = 0;
                 }

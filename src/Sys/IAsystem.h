@@ -112,8 +112,8 @@ public:
     float distanciaNormalizada(float x1, float y1, float x2, float y2);
     void moverFocoNpc(EntityManager& em, Entity& entidad);
     int sign(int h);
-    float puntosColorear(int x, int y, const std::vector<std::vector<int>>& mapa);
-    std::vector<Conexion*> valorarCasillas(int x, int y, const std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& entidad, int id);
+    float puntosColorear(int x, int y, const std::vector<std::vector<int>>& mapa, const std::vector<std::vector<int>>& mapaColor, int idColor);
+    std::vector<Conexion*> valorarCasillas(int x, int y, const std::vector<std::vector<int>>& mapa, const std::vector<std::vector<int>>& mapaColores, EntityManager& em, Entity& entidad, int id);
 
 };
 
