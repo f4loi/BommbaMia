@@ -1666,8 +1666,10 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                         //std::cout << "Estructura después de modificar:\n" << datos.dump(4) << std::endl;
 
                         //std::cout<<"EL ID NUEVO ES "<<datos["npcs"][current_entity_index]["tieneBT"]<<"\n";
+                        // AQUI HACE FALTA CAMBIAR COSITAS
+                        // CARGAR NPC TIENE QUE DEPENDER CUANTOS JUGADORES HAY...
                         managerdeia.GuardarJSON(datos, "src/utils/ia.json");
-                        managerdeia.cargarNPC("src/utils/ia.json", em, entities[0], entities[1], entities[2]);
+                        managerdeia.cargarNPC1("src/utils/ia.json", em, entities[0]/*, entities[1], entities[2]*/);
                     }
                 }
                 ImGui::End();
