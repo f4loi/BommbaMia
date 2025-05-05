@@ -185,6 +185,10 @@ TaskStatus NodoPrimerNivel::run(std::vector<std::vector<int>> mapa, EntityManage
 
     int i = 0;
     TaskStatus r = TaskStatus::WAITING;
+
+    if(nodoClass == NodoClass::ATACARPINTURA){
+        std::cout<<"ATACO MODO PINTURA\n";
+    }
     
     while (i<childs.size()) {         //Mientras no haya recorrido todos sus hijos
 
@@ -294,6 +298,9 @@ TaskStatus CrearCamino::run(std::vector<std::vector<int>> mapa, EntityManager& e
             iaComponent.camino = iaSystem.valorarCasillas(fisicaComponent.tileZ, fisicaComponent.tileX, mapsystem.getMap(), mapsystem.getColorMap(), em, e, 3);
             break;
 
+        case NodoClass::ATACARPINTURA:
+            iaComponent.camino = iaSystem.valorarCasillas(fisicaComponent.tileZ, fisicaComponent.tileX, mapsystem.getMap(), mapsystem.getColorMap(), em, e, 4);
+            break;
         default:
             break;
     }
@@ -355,7 +362,7 @@ float Camino::calculateUtility(EntityManager& em, Entity& e) {
     //Previamente rasgo1 ,2 y 3 eran a b y c respectivamente. Ahora son un iacomponent para poder cambiarlo desde el json
     auto &iaComponent = em.ia.get(e.ia_key);
     float utilidad = pow(iaComponent.areaNidos,iaComponent.rasgo3) * pow(1-iaComponent.bloquesTotales, iaComponent.rasgo1) * pow(1-iaComponent.peligrosidad, iaComponent.rasgo2);
-    return utilidad;
+    return utilidad-1;
     //de aqui falta ver el areaNido ya que devuleve un tipo conexion y deberia devolver un float
 }
 
@@ -381,6 +388,17 @@ float RecogerPowerup::calculateUtility(EntityManager& em, Entity& e) {
     float utilidad = iaComponent.puedePW * (pow(1 - iaComponent.peligrosidad, a) * pow(iaComponent.distanciaPW, b) * pow(1 - iaComponent.pwObtenidos, c));
     return utilidad;
 
+}
+
+/*
+    HAY QUE MIRAR ESTO PARA QUE CALCULE BIEN BIEN
+*/
+float AtacarPintura::calculateUtility(EntityManager& em, Entity& e) {
+    auto &iaComponent = em.ia.get(e.ia_key);
+    float a=0.3f, b=0.5f, c=0.8f;
+    float utilidad = iaComponent.puedePW * (pow(1 - iaComponent.peligrosidad, a) * pow(iaComponent.distanciaPW, b) * pow(1 - iaComponent.pwObtenidos, c));
+    // Por ahora le meto return 1
+    return 1;
 }
 
 float Foco::calculateUtility(EntityManager& em, Entity& e) {

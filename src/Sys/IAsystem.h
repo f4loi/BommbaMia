@@ -47,7 +47,9 @@ public:
     // void ejecutarBT(EntityManager& em, Entity& entidad, std::vector<std::vector<int>> mapa, MapSystem& mapsys, BombSystem& bombsys);
 
     void ejecutarUtility(EntityManager &, Entity &, std::vector<std::vector<int>>, BombSystem &, MapSystem &);
+    void ejecutarUtilityPintura(EntityManager&, Entity&, std::vector<std::vector<int>>, BombSystem&, MapSystem&);
     void crearUtility(EntityManager &, Entity &);
+    void crearUtilityPintura(EntityManager &, Entity &);
 
     // Funciones Utility
     bool casillaEsSalva(std::vector<std::vector<int>> mapa, EntityManager &em, int miposx, int miposz) const;

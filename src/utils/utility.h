@@ -24,7 +24,8 @@ enum struct NodoClass {
     HUIR,
     CAMINO,
     POWERUP,
-    FOCO
+    FOCO,
+    ATACARPINTURA
 };
 
 enum class TaskStatus{
@@ -144,6 +145,14 @@ class Foco : public NodoPrimerNivel {
 
 };
 
+class AtacarPintura : public NodoPrimerNivel {
+    public:
+        // Constructor por defecto
+        AtacarPintura() : NodoPrimerNivel(NodoClass::ATACARPINTURA){}
+
+        // Ejecuta la formula
+        float calculateUtility(EntityManager& em, Entity& e) override;
+};
 
 //-----------------------------------------------------------------------------------
 //-----------------------------------------------------------------------------------

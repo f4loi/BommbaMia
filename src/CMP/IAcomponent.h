@@ -64,6 +64,14 @@ struct iaComponent {
     std::shared_ptr<NodoUB> colocarBomba;
     std::shared_ptr<NodoUB> crearCamino;
 
+    //Pintura
+    std::shared_ptr<Root> RootPintura;
+    std::shared_ptr<NodoPrimerNivel> HuirPintura;
+    std::shared_ptr<NodoPrimerNivel> CaminoPintura;
+    std::shared_ptr<NodoPrimerNivel> WaitPintura;
+    std::shared_ptr<NodoPrimerNivel> AtacarPintura;
+    std::shared_ptr<NodoPrimerNivel> RecogerPowerupPintura;
+
     //Foco
     std::shared_ptr<NodoPrimerNivel> rootModoFoco;
 
