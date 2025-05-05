@@ -182,9 +182,12 @@ TaskStatus NodoUB::invoke(std::vector<std::vector<int>> mapa, EntityManager& em,
 TaskStatus NodoPrimerNivel::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
     // std::cout<<"Ejecuto nodo Huir\n";
     auto &iaComponent = em.ia.get(e.ia_key);
-
     int i = 0;
     TaskStatus r = TaskStatus::WAITING;
+
+    if(nodoClass == NodoClass::ATACARPINTURA){
+        std::cout<<"ATACO MODO PINTURA\n";
+    }
     
     while (i<childs.size()) {         //Mientras no haya recorrido todos sus hijos
 
