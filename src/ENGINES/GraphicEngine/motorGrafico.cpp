@@ -310,6 +310,8 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
                 render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarBombasYDevuelve(fisica.x, fisica.y - 2, fisica.z, nombre);
                 render.cargadoEnElArbol = true;
             }
+            //voy generando humo por cada frame mientras sigue la bomba sin explotar
+            generarHumo(glm::vec3(fisica.x + 0.5f, 2.0f, fisica.z), 3); // emite 10 partículas desde el origen
         }
         else
         {
@@ -697,10 +699,10 @@ void ElMotorRaylib::gameRender(EntityManager &em,
     if (pintura)
         pintarCuadrados(mapMatrix);
 
-        if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_V) == GLFW_PRESS)
-        {
-            generarHumo(glm::vec3(0.0f, 4.0f, 0.0f), 10); // emite 10 partículas desde el origen
-        }
+        // if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_V) == GLFW_PRESS)
+        // {
+        //     generarHumo(glm::vec3(0.0f, 4.0f, 0.0f), 10); // emite 10 partículas desde el origen
+        // }
 
     float dt = 0.016f; // tu lógica de tiempo entre frames
     for (auto& parti : particulas) {
@@ -2800,7 +2802,7 @@ void ElMotorRaylib::crearParticulasGame(){
         AlmondTextura* textu = MotorDeJuegoPropio.gestor.getRecurso<AlmondTextura>(nombre3);
         
         // Crear algunas partículas:
-        for (int i = 0; i < 20; ++i) { // 20 partículas de ejemplo
+        for (int i = 0; i < 40; ++i) { // 40 partículas de ejemplo
         glm::vec3 pos(
             static_cast<float>(rand() % 10 - 5), 
             static_cast<float>(rand() % 10 - 5), 
