@@ -181,8 +181,12 @@ bool CollisionController::bombPlayerCollision(Entity &player, EntityManager &em,
         bombaFisica.updateBoundingBox();
 
         if (!bombaFisica.encimaBomba) {
-            if (!checkBoxesCollision(playerFisica.siguienteBB, bombaFisica.boundingBox)) {
+            int ownerId = em.bombs.get(entidad.bomb_key).ownerId;
+            Entity& p = em.getEntity(ownerId);
+            auto &pFisicas = em.fisicas.get(p.fisica_key);
+            if (!checkBoxesCollision(pFisicas.siguienteBB, bombaFisica.boundingBox)) {
                 bombaFisica.encimaBomba = true;
+                pFisicas.chocadoConBomba = false;
             }
             continue;
         }
