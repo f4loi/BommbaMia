@@ -1667,7 +1667,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
 
                         //std::cout<<"EL ID NUEVO ES "<<datos["npcs"][current_entity_index]["tieneBT"]<<"\n";
                         managerdeia.GuardarJSON(datos, "src/utils/ia.json");
-                        managerdeia.cargarNPC("src/utils/ia.json", em, entities[0] /*, entities[1], entities[2]*/);
+                        managerdeia.cargarNPC("src/utils/ia.json", em, entities[0], entities[1], entities[2]);
                     }
                 }
                 ImGui::End();

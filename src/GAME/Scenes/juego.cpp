@@ -130,7 +130,7 @@ void Juego::init1player()
     em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
 
     iaManager managerdeia;
-    managerdeia.cargarNPC("src/utils/ia.json", em, npc /*, npc2, npc3*/);
+    managerdeia.cargarNPC("src/utils/ia.json", em, npc, npc2, npc3);
 }
 
 void Juego::init2players()

@@ -1,6 +1,6 @@
 #include "iaManager.h"
 
-void iaManager::cargarNPC(const std::string& ruta, EntityManager& em, Entity& e1){    
+void iaManager::cargarNPC(const std::string& ruta, EntityManager& em, Entity& e1, Entity& e2, Entity& e3){    
     
     std::ifstream archivo(ruta);
 
@@ -27,7 +27,7 @@ void iaManager::cargarNPC(const std::string& ruta, EntityManager& em, Entity& e1
         iaComponent.rasgo3            = datosNPCs["npcs"][0]["rasgo3"];
         iaComponent.tozudez           = datosNPCs["npcs"][0]["tozudez"];
     }
-    /*
+    
     if(datosNPCs["npcs"][1]["id"] == 2){
         std::cout<<"AQUI INICIALIZO NPC CON ID "<<datosNPCs["npcs"][0]["id"]<<"\n";
         auto &iaComponent             = em.ia.get(e2.ia_key);
@@ -38,6 +38,10 @@ void iaManager::cargarNPC(const std::string& ruta, EntityManager& em, Entity& e1
         iaComponent.tiempoEsperando   = datosNPCs["npcs"][1]["tiempoEsperando"];
         iaComponent.dangerLevel       = datosNPCs["npcs"][1]["dangerLevel"];
         iaComponent.distanceToBomb    = datosNPCs["npcs"][1]["distanceToBomb"];
+        iaComponent.rasgo1            = datosNPCs["npcs"][1]["rasgo1"];
+        iaComponent.rasgo2            = datosNPCs["npcs"][1]["rasgo2"];
+        iaComponent.rasgo3            = datosNPCs["npcs"][1]["rasgo3"];
+        iaComponent.tozudez           = datosNPCs["npcs"][1]["tozudez"];
     }
     if(datosNPCs["npcs"][2]["id"] == 3){
         std::cout<<"AQUI INICIALIZO NPC CON ID "<<datosNPCs["npcs"][2]["id"]<<"\n";
@@ -49,7 +53,11 @@ void iaManager::cargarNPC(const std::string& ruta, EntityManager& em, Entity& e1
         iaComponent.tiempoEsperando   = datosNPCs["npcs"][2]["tiempoEsperando"];
         iaComponent.dangerLevel       = datosNPCs["npcs"][2]["dangerLevel"];
         iaComponent.distanceToBomb    = datosNPCs["npcs"][2]["distanceToBomb"];
-    }*/
+        iaComponent.rasgo1            = datosNPCs["npcs"][2]["rasgo1"];
+        iaComponent.rasgo2            = datosNPCs["npcs"][2]["rasgo2"];
+        iaComponent.rasgo3            = datosNPCs["npcs"][2]["rasgo3"];
+        iaComponent.tozudez           = datosNPCs["npcs"][2]["tozudez"];
+    }
 }
 
 void iaManager::GuardarJSON(const nlohmann::json &datos, const std::string &filename)
