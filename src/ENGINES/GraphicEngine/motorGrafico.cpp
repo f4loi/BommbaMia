@@ -224,7 +224,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
 
             if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
             {
-                float deltatimeanim = 0.016f;
+                float deltatimeanim = getFixedDeltaTime();
                 entidadAnim->actualizarAnimacion(deltatimeanim);
             }
             if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_V) == GLFW_PRESS)
@@ -658,8 +658,7 @@ void ElMotorRaylib::gameRender(EntityManager &em,
 
             if (fisicaPlayer.estuneo)
             {
-                fisicaPlayer.tiempoCarga += MotorDeJuegoPropio.getTiempoAcumulado();
-                //fisicaPlayer.tiempoCarga += 0.016f
+                fisicaPlayer.tiempoCarga += getFixedDeltaTime();
                 float progreso = std::clamp(fisicaPlayer.tiempoCarga / 1.0f, 0.0f, 1.0f);
                 //renderPlayer.color.a = 127 + (progreso * (255 - 127));
                 auto entidad2 = renderPlayer.TieneFoco->getEntidad();
@@ -745,7 +744,7 @@ void ElMotorRaylib::gameRender(EntityManager &em,
         //     generarHumo(glm::vec3(0.0f, 4.0f, 0.0f), 10); // emite 10 partículas desde el origen
         // }
 
-    float dt = 0.016f; // tu lógica de tiempo entre frames
+    float dt = getFixedDeltaTime(); // tu lógica de tiempo entre frames
     for (auto& parti : particulas) {
             parti.actualizarHumo(dt);
     }
@@ -1429,8 +1428,7 @@ void ElMotorRaylib::animacionInicio(bool &animacion)
         Vector3 objetivoFinal = {12.0f, 0.0f, 8.5f};
 
         // Incrementar el tiempo transcurrido
-        tiempoTranscurrido += MotorDeJuegoPropio.getTiempoAcumulado();
-        // tiempoTranscurrido += 0.016f;
+        tiempoTranscurrido += getFixedDeltaTime();
         if (tiempoTranscurrido > duracionAnimacion)
         {
             tiempoTranscurrido = duracionAnimacion;
@@ -2651,7 +2649,7 @@ void ElMotorRaylib::SeleccionRender(EntityManager &em, const FisicaSystem &physi
             generarHumo(glm::vec3(-12.0f, 8.0f, -8.0f), 10); // emite 10 partículas desde el origen
         }
 
-    float dt = 0.016f; // tu lógica de tiempo entre frames
+    float dt = getFixedDeltaTime(); // tu lógica de tiempo entre frames
     for (auto& parti : particulas) {
             parti.actualizarHumo(dt);
     }

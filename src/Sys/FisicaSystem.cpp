@@ -45,8 +45,6 @@ void FisicaSystem::update(EntityManager &em, InputSystem &inputSystem, GameplayS
     explosionController.collisionPersonajeRastroExplosion(em, *mapSystem);
 
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-    //float tiempo = GetFrameTime(); //////////////////////////////////////
-    //float tiempo = motorRaylib.getMotorDeJuego().getTiempoAcumulado();
     float tiempo = motorRaylib.getFixedDeltaTime();
     actualizarEstuneo(em, tiempo); //////////////////////////////////////
 
