@@ -9,6 +9,7 @@
 #include "AlmondEntidadLuz.h"
 #include "AlmondEntidadCamara.h"
 #include "AlmondEntidadModelo.h"
+#include "AlmondEntidadAnimacion.h"
 #include "AlmondGestorRecursos.h"
 #include "../../../utils/miVector2.h"
 #include "AlmondParticula.h"
@@ -69,6 +70,10 @@ public:
         float atenCte,float atenLineal,float atenCuadrat,float apertura,float penumbra);
 
     void pintarParticula(AlmondParticula& pasada);
+
+    //----------------------------------animaciones---------------------------------
+    AlmondNode* CargarAnimacionesYDevuelve(float x, float y, float z,const std::string &nombreAnimacion, const std::vector<std::string> &rutasAnimacion);
+    //----------------------------------animaciones---------------------------------
 
     //variables
     GLFWwindow* window; //puntero a la ventana que sera la que muestre el juego

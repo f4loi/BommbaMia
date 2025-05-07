@@ -13,6 +13,7 @@
 #include "AlmondEntidadCamara.h"
 //#include "AlmondEntidadModelo.h"
 class AlmondEntidadModelo;
+class AlmondEntidadAnimacion;
 
 class AlmondNode {
 public:

@@ -192,7 +192,27 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
         if (render.cargadoEnElArbol == false)
         {
             const std::string &nombre = "assets/modelos/personajes.obj";
-            render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+            std::vector<std::string> rutasPersonaje;
+            rutasPersonaje.push_back("assets/modelos/personajes.obj");
+            rutasPersonaje.push_back("assets/modelos/Personaje1 IDLE.obj");
+            rutasPersonaje.push_back("assets/modelos/bomba.obj");
+            rutasPersonaje.push_back("assets/modelos/pianola.obj");
+            render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarAnimacionesYDevuelve(fisica.x, fisica.y, fisica.z, "personajes", rutasPersonaje);
+            //render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+            //guardo mas animaciones
+            auto entidad = render.SusDatosEnElArbol->getEntidad();
+
+            std::vector<std::string> rutasPersonaje2;
+            rutasPersonaje2.push_back("assets/modelos/npc.obj");
+            rutasPersonaje2.push_back("assets/modelos/ladrillo.obj");
+            rutasPersonaje2.push_back("assets/modelos/pinturaProvisional3.obj");
+            rutasPersonaje2.push_back("assets/modelos/poker.obj");
+            if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+            {
+                
+                entidadAnim->cargarAnimacion("segundaAnimacion", rutasPersonaje2);
+            }
+
             render.cargadoEnElArbol = true;
         }
         else
@@ -200,6 +220,27 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
             // aplico cambios deposiciono de lo que quiera   PROVISIONAL
             render.SusDatosEnElArbol->setTraslacion(glm::vec3(fisica.x, fisica.y, fisica.z));
             render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, render.rotacion, 0.0f));
+            auto entidad = render.SusDatosEnElArbol->getEntidad();
+
+            if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+            {
+                float deltatimeanim = 0.016f;
+                entidadAnim->actualizarAnimacion(deltatimeanim);
+            }
+            if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_V) == GLFW_PRESS)
+            {
+                if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+                {
+                    entidadAnim->reproducirAnimacion("personajes");
+                }
+            }
+            if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_B) == GLFW_PRESS)
+            {
+                if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+                {
+                    entidadAnim->reproducirAnimacion("segundaAnimacion");
+                }
+            }
         }
 
         if (fisica.esFantasma)

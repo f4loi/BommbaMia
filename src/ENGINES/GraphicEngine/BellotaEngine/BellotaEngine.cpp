@@ -1250,3 +1250,37 @@ void BellotaEngine::pintarParticula(AlmondParticula& pasada){
     glDisable(GL_BLEND);  // Si no necesitas transparencias
     glEnable(GL_DEPTH_TEST); // Vuelve a habilitar el test de profundidad
 }
+
+AlmondNode* BellotaEngine::CargarAnimacionesYDevuelve(float x, float y, float z,const std::string &nombreAnimacion, const std::vector<std::string> &rutasAnimacion){
+    //creo el nodo que contendra el modelo
+    nodosJuego.push_back(std::make_unique<AlmondNode>());
+    //lo añado al padre que es personajes
+    //lo obtengo porque es el ultimo que he metido
+    AlmondNode* nodoPersonaje = nodosJuego.back().get();
+    nodosJuego[3]->addHijo(nodoPersonaje);  // nEscena -> personajes
+    nodoPersonaje->trasladar(glm::vec3(x, y, z));
+    
+    nodoPersonaje->setEntidad(std::make_unique<AlmondEntidadAnimacion>());
+
+    auto entidad = nodoPersonaje->getEntidad();
+    if (entidad) {
+        // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
+        //         << ", Dirección de la entidad: " << entidad << std::endl;
+    } else {
+        std::cerr << "Entidad es nula." << std::endl;
+    }
+
+    if (auto* entidadAnim = dynamic_cast<AlmondEntidadAnimacion*>(entidad)) {
+        //std::cout << "Entidad modelo correctamente asignada." << std::endl;
+        entidadAnim->guardarGestor(&gestor);
+        entidadAnim->cargarAnimacion(nombreAnimacion, rutasAnimacion);
+        entidadAnim->reproducirAnimacion(nombreAnimacion);
+        entidadAnim->setFPS(3.0f);
+        entidadAnim->setLoop(true);
+    } else {
+        std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadAnimacion." << std::endl;
+    }
+
+    //Devuelvo la direccion de memoria al nodo,para poder usar este nodo, pero el control de su destruccion lo mantiene el vector de esta clase
+    return nodoPersonaje;
+}

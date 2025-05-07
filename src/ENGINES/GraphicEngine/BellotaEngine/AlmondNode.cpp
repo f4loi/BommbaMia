@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <iostream>
 #include "AlmondEntidadModelo.h"
+#include "AlmondEntidadAnimacion.h"
 
 
 
@@ -179,6 +180,12 @@
         }
         else if(auto* entidadLuz = dynamic_cast<AlmondEntidadLuz*>(entidad.get())){
             entidad->dibujar(matrixTranf,view,projection,campos,luces);
+        }else if(auto* entidadAnimacion = dynamic_cast<AlmondEntidadAnimacion *>(entidad.get())){
+            if(entidadAnimacion->getCargado()== true){
+                if(Sepinta == true){
+                    entidad->dibujar(matrixTranf,view,projection,campos,luces);  //dibujo la entidad
+                }
+            }
         }
         
     }
