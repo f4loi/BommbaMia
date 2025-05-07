@@ -41,29 +41,19 @@ void Scheduler::addTaskFisica(Task tarea)
  * ====================================================================
  */
 
-void Scheduler::updateIA()
-{
-    frameContIA++;
-    for (auto &task : tareasIA)
-    {
-        if (frameContIA % task.getFrecuencia() == task.getFase())
-        {
-            task.getFuncion()();
-        }
-    }
-}
+ void Scheduler::updateIA(double deltaTime)
+ {
+     frameContIA++;
+     for (auto &task : tareasIA)
+     {
+         if (frameContIA % task.getFrecuencia() == task.getFase())
+         {
+             task.getFuncion()(deltaTime);
+         }
+     }
+ }
 
-void Scheduler::updateFisica()
-{
-    frameContFisica++;
-    for (auto &task : tareasFisica)
-    {
-        if (frameContFisica % task.getFrecuencia() == task.getFase())
-        {
-            task.getFuncion()();
-        }
-    }
-}
+
 
 /*
  *=====================================================================

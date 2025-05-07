@@ -32,8 +32,7 @@ public:
      * INPUTS: void
      * OUTPUT: void
      */
-    void updateIA();
-    void updateFisica();
+    void updateIA(double deltaTime);
 
     /*
      * Metodos: getFrameCont(IA/Fisica)

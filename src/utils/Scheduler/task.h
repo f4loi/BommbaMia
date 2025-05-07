@@ -13,16 +13,16 @@
 class Task
 {
 public:
-    Task(std::function<void()> funcion, int frecuencia, int fase) : funcion(funcion), frecuencia(frecuencia), fase(fase) {}
-    void setFuncion(std::function<void()> funcion) { this->funcion = funcion; }
-    void setFrecuencia(int frecuencia) { this->frecuencia = frecuencia; }
-    void setFase(int fase) { this->fase = fase; }
+    Task(std::function<void(double)> funcion, int frecuencia, int fase) : funcion(funcion), frecuencia(frecuencia), fase(fase) {}
+    void setFuncion(std::function<void(double)> fun) { this->funcion = fun; }
+    void setFrecuencia(int freq) { this->frecuencia = freq; }
+    void setFase(int f) { this->fase = f; }
     int getFrecuencia() { return frecuencia; }
     int getFase() { return fase; }
-    std::function<void()> getFuncion() { return funcion; }
+    std::function<void(double)> getFuncion() const { return funcion; }
 
 private:
-    std::function<void()> funcion;
+    std::function<void(double)> funcion;
     int frecuencia;
     int fase;
 };

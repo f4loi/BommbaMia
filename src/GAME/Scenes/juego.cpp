@@ -185,7 +185,6 @@ void Juego::init2players()
     em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
     iaManager managerdeia;
     managerdeia.cargarNPC2("src/utils/ia.json", em, npc2, npc3);
-
 }
 
 void Juego::init3players()
@@ -383,41 +382,25 @@ void Juego::iniciarIA()
     physics.saveIaSystem(iaSystem);
     bombSystem.saveIaSystem(iaSystem);
 
-    // Calcula una sola vez la ruta A* (ejemplo: de nodo ID=112 a ID=0)
-    // auto &npc = em.getEntityOfType(EntityType::NPC);
-    // auto &fisica = em.fisicas.get(npc.fisica_key);
-    // fisica.vx = 0.0f;
-    // fisica.vz = 0.0f;
-
-    // Asignamos el camino a Enemy (sólo una vez)
-    // enemy.actualizarCamino(npcPath, em);
-
-    for (Entity &entidad : em.getEntities())
+    em.forEach(EntityType::NPC, [this](Entity &e)
     {
-        if (entidad.type == EntityType::NPC)
+        auto &iaComponent = em.ia.get(e.ia_key);
+        if (iaComponent.tieneBT)
         {
-            auto &iacomponent = em.ia.get(entidad.ia_key);
-            if (iacomponent.tieneBT == true)
-            {
-                iaSystem.crearUtility(em, entidad);
-            }
-            int id = entidad.getId();
-            scheduler.addTaskIA(Task([this, id]()
-                                     {
-            // Buscar la entidad en el EntityManager usando su id
-            Entity &ent = em.getEntity(id);
-            iaSystem.ejecutarIASlice(em, ent, mapSystem.getMap(), bombSystem, mapSystem, 0.032f); }, 2, 0));
+            iaSystem.crearUtility(em, e);
         }
-        // if (entidad.type == EntityType::PLAYER)
-        // {
-        //     int id = entidad.getId();
-        //     scheduler.addTaskFisica(Task([this, id]()
-        //                                  {
-        //     // Buscar la entidad en el EntityManager usando su id
-        //     Entity &ent = em.getEntity(id);
-        //     physics.update(em, inputSystem.getInputMap(), gameplay); }, 1, 0));
-        // }
-    }
+
+        int id = e.getId();
+        scheduler.addTaskIA(Task(
+            [this, id](double dt)
+            {
+                Entity &ent = em.getEntity(id);
+                iaSystem.ejecutarIASlice(em, ent, mapSystem.getMap(), bombSystem, mapSystem, dt);
+            },
+            2, // cada 2 frames
+            0  // fase
+        ));
+    });
 }
 void Juego::iniciarTodo()
 {
@@ -499,7 +482,6 @@ void Juego::bucleJuegoUpdate()
     // Obtenemos el deltaTime desde tu TimeManager
     auto deltaTime = motorRaylib.getFixedDeltaTime(); // en segundos
 
-    // (3) Lógica a 15 UPS
     if (!PausarJuego && !segundosIniciales && !perdido && !animacion)
     {
         // 3.1) Inputs, fantasmas y bombas de jugadores
@@ -528,7 +510,7 @@ void Juego::bucleJuegoUpdate()
         bombSystem.updateBombs(em, deltaTime, mapSystem);
 
         // 3.4) IA
-        scheduler.updateIA();
+        scheduler.updateIA(deltaTime);
 
         if (enableMoveOrDie)
             gameplay.moveOrDie();
