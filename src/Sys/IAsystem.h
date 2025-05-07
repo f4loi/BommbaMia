@@ -87,6 +87,11 @@ public:
     bool iaStep(EntityManager &em, Entity &entidad,  std::vector<std::vector<int>> &mapa,
                 BombSystem &bombsystem, MapSystem &mapsystem);
 
+    bool iaStepPintura(EntityManager &em, Entity &entidad,  std::vector<std::vector<int>> &mapa,
+                BombSystem &bombsystem, MapSystem &mapsystem);
+    void ejecutarIASlicePintura(EntityManager &em, Entity &entidad,  std::vector<std::vector<int>> &mapa,
+                         BombSystem &bombsystem, MapSystem &mapsystem, float tiempoMaximo);
+
 
     // METODOS CALCULO IA ESCUTIA
 
