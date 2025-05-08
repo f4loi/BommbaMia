@@ -362,7 +362,7 @@ float Camino::calculateUtility(EntityManager& em, Entity& e) {
     //Previamente rasgo1 ,2 y 3 eran a b y c respectivamente. Ahora son un iacomponent para poder cambiarlo desde el json
     auto &iaComponent = em.ia.get(e.ia_key);
     float utilidad = pow(iaComponent.areaNidos,iaComponent.rasgo3) * pow(1-iaComponent.bloquesTotales, iaComponent.rasgo1) * pow(1-iaComponent.peligrosidad, iaComponent.rasgo2);
-    return utilidad-1;
+    return utilidad;
     //de aqui falta ver el areaNido ya que devuleve un tipo conexion y deberia devolver un float
 }
 
@@ -398,7 +398,7 @@ float AtacarPintura::calculateUtility(EntityManager& em, Entity& e) {
     float a=0.3f, b=0.5f, c=0.8f;
     float utilidad = iaComponent.puedePW * (pow(1 - iaComponent.peligrosidad, a) * pow(iaComponent.distanciaPW, b) * pow(1 - iaComponent.pwObtenidos, c));
     // Por ahora le meto return 1
-    return 1;
+    return utilidad;
 }
 
 float Foco::calculateUtility(EntityManager& em, Entity& e) {
