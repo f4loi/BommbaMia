@@ -1,6 +1,7 @@
 #ifndef Pintura_H
 #define Pintura_H
 
+#include "../../utils/iaManager.h"
 #include "../../Sys/GameplaySystem.h"
 #include "../../Sys/RenderSystem.h"
 #include "../../Sys/IAsystem.h"
@@ -12,6 +13,7 @@
 #include "../../GAME/Scenes/escena.h"
 #include "../../GAME/Scenes/sceneManager.h"
 #include "../../Sys/MapSystem.h"
+#include "../../utils/Scheduler/Scheduler.h"
 // #include "../../Sys/Enemy.h"
 #include <vector>
 #include <memory> // Para std::unique_ptr
@@ -30,6 +32,7 @@ private:
     MapSystem mapSystem;
     EventSystem eventSystem;
     std::unique_ptr<SoundSystem> soundSystem;
+    Scheduler scheduler;
     // Enemy enemy;
 
     bool jugando;

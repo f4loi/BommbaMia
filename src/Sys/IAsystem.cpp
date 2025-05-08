@@ -308,6 +308,60 @@ bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vecto
 }
 
 
+bool IASystem::iaStepPintura(EntityManager &em, Entity &entidad, std::vector<std::vector<int>> &mapa, BombSystem &bombsystem, MapSystem &mapsystem) {
+    auto &iaComponent = em.ia.get(entidad.ia_key);
+    auto &fisicaComponent = em.fisicas.get(entidad.fisica_key);
+
+    auto start = std::chrono::high_resolution_clock::now();
+    auto end = start + std::chrono::milliseconds(50); // Tiempo límite para ejecutar
+
+    if (iaComponent.sliceStep == 0) {
+        // Paso 0: Actualizar variables de utilidad para pintura
+        iaComponent.dangerLevel        = calcularDanger(em, entidad, mapa);
+        iaComponent.distanceToBomb     = calcularBombaCercana(em, entidad);
+        iaComponent.distanceToTarget   = calcularDistanciaToTarget(em, entidad);
+        iaComponent.distanceTraveled   = calcularDistanceTraveled(em, entidad);
+        iaComponent.hasPath            = !iaComponent.camino.empty();
+        iaComponent.canEscapeAfterBomb = calcularCanEscapeAfterBomb(em, entidad, mapa);
+        iaComponent.peligrosidad       = peligrosidadEnUnPunto(em, entidad, mapa);
+        iaComponent.distanciaPW        = distanciaPowerUp(em, entidad);
+        iaComponent.pwObtenidos        = pwObtenidos(em, entidad);
+        iaComponent.bloquesTotales     = bloquesTotales(em, mapa);
+        iaComponent.distanciaNPC       = enemigosCercanos(em, entidad);
+        iaComponent.bombaCercana       = bombasCercanas(em, entidad, mapa);
+
+        iaComponent.sliceStep = 1;
+        return false;
+    } else if (iaComponent.sliceStep == 1) {
+        // Paso 1: Evaluar y ejecutar comportamiento RootPintura
+        if (iaComponent.RootPintura != nullptr) {
+            iaComponent.RootPintura->evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem, end);
+        }
+
+        iaComponent.sliceStep = 0; 
+        return true;
+    }
+
+    return true; 
+}
+
+
+void IASystem::ejecutarIASlicePintura(EntityManager &em, Entity &entidad, std::vector<std::vector<int>> &mapa, BombSystem &bombsystem, MapSystem &mapsystem, float tiempoMaximo) {
+    auto start = std::chrono::high_resolution_clock::now();
+    bool completado = false;
+    while (!completado) {
+        completado = iaStepPintura(em, entidad, mapa, bombsystem, mapsystem);
+        auto now = std::chrono::high_resolution_clock::now();
+        std::chrono::duration<float> elapsed = now - start;
+        if (elapsed.count() >= tiempoMaximo) {
+            break;
+        }
+    }
+}
+
+
+
+
 /*
     Calcula si el npc esta en peligro.
     INPUTS -> EntityManager, la entidad y el mapa

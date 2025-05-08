@@ -21,6 +21,7 @@ Pintura::Pintura(ElMotorRaylib &motorRaylib)
       bombSystem(),
       gameplay(em),
       inputSystem(&eventSystem),
+      scheduler(),
       seleccionActual(0),
       tiempoRestante(0.0f),
       minutosDePintura(1),
@@ -120,6 +121,8 @@ void Pintura::init1player()
     iaComponent npctieneBT3{true};
 
     em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
+    iaManager managerdeia;
+    managerdeia.cargarNPC3("src/utils/ia.json", em, npc, npc2, npc3);
 }
 
 void Pintura::init2players()
@@ -172,6 +175,8 @@ void Pintura::init2players()
     iaComponent npctieneBT3{true};
 
     em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
+    iaManager managerdeia;
+    managerdeia.cargarNPC2("src/utils/ia.json", em, npc2, npc3);
 }
 
 void Pintura::init3players()
@@ -224,6 +229,8 @@ void Pintura::init3players()
     iaComponent npctieneBT3{true};
 
     em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
+    iaManager managerdeia;
+    managerdeia.cargarNPC1("src/utils/ia.json", em, npc3);
 }
 
 void Pintura::init4players()
@@ -366,25 +373,34 @@ void Pintura::iniciarIA()
     iaSystem.init(mapSystem.getMap());
     physics.saveIaSystem(iaSystem);
 
-    // Calcula una sola vez la ruta A* (ejemplo: de nodo ID=112 a ID=0)
-    // auto npc = em.getEntityOfType(EntityType::NPC);
-    // auto &fisica = em.fisicas.get(npc.fisica_key);
-    // fisica.vx = 0.0f;
-    // fisica.vz = 0.0f;
 
-    // Asignamos el camino a Enemy (sólo una vez)
-    // enemy.actualizarCamino(npcPath, em);
+    std::vector<Entity> npcs = em.getEntitiesByType(EntityType::NPC);
+    int cantidadNPCs = static_cast<int>(npcs.size());
 
-    for (Entity &entidad : em.getEntities())
+    int frecuencia = cantidadNPCs; // Espaciamos entre frames
+    int fase = 0;
+
+    for (Entity& entidad : npcs)
     {
-        if (entidad.type == EntityType::NPC)
+        auto& iacomponent = em.ia.get(entidad.ia_key);
+        if (iacomponent.tieneBT)
         {
-            auto &iacomponent = em.ia.get(entidad.ia_key);
-            if (iacomponent.tieneBT == true)
-            {
-                iaSystem.crearUtilityPintura(em, entidad);
-            }
+            iaSystem.crearUtilityPintura(em, entidad);
         }
+
+        int id = entidad.getId();
+
+        scheduler.addTaskIA(Task(
+            [this, id](double dt)
+            {
+                Entity& ent = em.getEntity(id);
+                iaSystem.ejecutarIASlicePintura(em, ent, mapSystem.getMap(), bombSystem, mapSystem, dt);
+            },
+            frecuencia, 
+            fase        
+        ));
+
+        fase++; // Próxima tarea en una fase diferente
     }
 }
 
@@ -536,20 +552,14 @@ void Pintura::buclePinturaUpdate()
                 actualizarRespawn(fisica, 3.0f, spawnPoints[i]);
             }
 
-            // Actualizar input y físicas de cada jugador
-            for (auto &player : players)
-            {
-                physics.update(em, inputSystem, gameplay, players);
-            }
+
+            physics.update(em, inputSystem, gameplay, players);
 
             // Actualizar bombas
             bombSystem.updateBombs(em, deltaTime, mapSystem);
 
             // Actualizar IA
-            for (Entity &npc : npcs)
-            {
-                iaSystem.ejecutarUtilityPintura(em, npc, mapSystem.getMap(), bombSystem, mapSystem);
-            }
+            scheduler.updateIA(deltaTime);
 
             if (enableMoveOrDie)
             {

@@ -377,31 +377,40 @@ void Juego::iniciarMap()
 
 void Juego::iniciarIA()
 {
-    // Inicializa IA (esto crea el grafo)
     iaSystem.init(mapSystem.getMap());
     physics.saveIaSystem(iaSystem);
     bombSystem.saveIaSystem(iaSystem);
 
-    em.forEach(EntityType::NPC, [this](Entity &e)
+    std::vector<Entity> npcs = em.getEntitiesByType(EntityType::NPC);
+    int cantidadNPCs = static_cast<int>(npcs.size());
+
+    int frecuencia = cantidadNPCs; // Espaciamos entre frames
+    int fase = 0;
+
+    for (Entity& entidad : npcs)
     {
-        auto &iaComponent = em.ia.get(e.ia_key);
-        if (iaComponent.tieneBT)
+        auto& iacomponent = em.ia.get(entidad.ia_key);
+        if (iacomponent.tieneBT)
         {
-            iaSystem.crearUtility(em, e);
+            iaSystem.crearUtility(em, entidad);
         }
 
-        int id = e.getId();
+        int id = entidad.getId();
+
         scheduler.addTaskIA(Task(
             [this, id](double dt)
             {
-                Entity &ent = em.getEntity(id);
+                Entity& ent = em.getEntity(id);
                 iaSystem.ejecutarIASlice(em, ent, mapSystem.getMap(), bombSystem, mapSystem, dt);
             },
-            2, // cada 2 frames
-            0  // fase
+            frecuencia, // Cada X frames (según cuántos NPCs haya)
+            fase        // Offset para rotar ejecución entre frames
         ));
-    });
+
+        fase++; // Próxima tarea en una fase diferente
+    }
 }
+
 void Juego::iniciarTodo()
 {
     animacion = true;
@@ -502,9 +511,9 @@ void Juego::bucleJuegoUpdate()
                 else
                     fisicaPlayer.estuneo = true;
             }
-            physics.update(em, inputSystem, gameplay, players);
+            
         }
-
+        physics.update(em, inputSystem, gameplay, players);
         // 3.2) Físicas globales
 
         bombSystem.updateBombs(em, deltaTime, mapSystem);
