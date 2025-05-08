@@ -210,7 +210,7 @@ void AlmondParticula::actualizarParticulas(float dt){
         actualizarHumo(dt);
     }else if(tipoDeParticula == 2){
         //actualizo las explosiones
-        
+        actualizarExplosion(dt);
     }
 }
 
@@ -232,6 +232,26 @@ void AlmondParticula::actualizarHumo(float dt) {
 
     velocidad += glm::vec3(0.0f, 1.0f * impulso, 0.0f) * dt;
     
+}
+
+void AlmondParticula::actualizarExplosion(float dt) {
+    if (vida <= 0.0f) return;
+    // Movimiento
+    posicion += velocidad * dt;
+
+    // Vida
+    vida -= dt;
+
+    // Desvanecimiento visual (achicar)
+    tamanyo -= 0.5f * dt;
+    if (tamanyo < 0.0f) tamanyo = 0.0f;
+
+    // Frenado (resistencia al aire)
+    velocidad *= 0.9f;
+
+    // Opcional: desaturar el color con el tiempo
+    float factor = vida / vidaInicial;
+    color *= glm::vec3(factor);
 }
 
 void AlmondParticula::setAngulo(float a) {

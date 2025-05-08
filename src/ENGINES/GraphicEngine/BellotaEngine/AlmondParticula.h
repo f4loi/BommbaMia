@@ -37,6 +37,7 @@ public:
     void dibujar(const glm::mat4& view, const glm::mat4& projection,const glm::vec3& campos);
     void actualizarParticulas(float dt);
     void actualizarHumo(float dt);
+    void actualizarExplosion(float dt);
 
     void setAngulo(float a);
     float getAngulo() const;

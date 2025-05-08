@@ -2648,6 +2648,10 @@ void ElMotorRaylib::SeleccionRender(EntityManager &em, const FisicaSystem &physi
         {
             generarHumo(glm::vec3(-12.0f, 8.0f, -8.0f), 10); // emite 10 partículas desde el origen
         }
+        if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_C) == GLFW_PRESS)
+        {
+            generarExplosion(glm::vec3(-12.0f, 8.0f, -8.0f), 10); // emite 10 partículas desde el origen
+        }
 
     float dt = getFixedDeltaTime(); // tu lógica de tiempo entre frames
     for (auto& parti : particulas) {
@@ -2910,7 +2914,60 @@ void ElMotorRaylib::generarHumo(glm::vec3 origen, int cantidad) {
 
             //el humo el la particula de tipo 1
             it->setTipoDeParticula(1);
+            //le asignamos su textura del humo
+            const std::string &nombre3 = "assets/sprites/smoke.png";
+            AlmondTextura* textu = MotorDeJuegoPropio.gestor.getRecurso<AlmondTextura>(nombre3);
+            it->setTextura(textu);
+        }
+    }
+}
 
+void ElMotorRaylib::generarExplosion(glm::vec3 origen, int cantidad) {
+    for (int i = 0; i < cantidad; ++i) {
+        // Buscar partícula muerta
+        auto it = std::find_if(particulas.begin(), particulas.end(), [](const AlmondParticula& p) {
+            return p.getVida() <= 0.0f;
+        });
+
+        if (it != particulas.end()) {
+            // Reutilizar partícula
+            it->setVida(2.0f);
+
+            // Recolocar en el origen
+            it->setPosicion(origen);
+
+            // Tamaño aleatorio entre 0.5 y 1.0
+            // float tam = 0.5f + static_cast<float>(rand() % 50) / 100.0f;
+            // it->setTamanyo(tam);
+            // Tamaño aleatorio más pequeño entre 0.3 y 0.4
+            float tam = 0.3f + static_cast<float>(rand() % 40) / 100.0f;
+            it->setTamanyo(tam);
+
+             // Color fuego: mezcla de rojo, naranja y amarillo
+             float r = 1.0f;
+             float g = 0.3f + static_cast<float>(rand() % 50) / 100.0f; // entre 0.3 y 0.8
+             float b = 0.0f;
+             it->setColor(glm::vec3(r, g, b));
+
+           // Velocidad aleatoria radial
+           glm::vec3 dir(
+            static_cast<float>(rand() % 200 - 100) / 100.0f,
+            static_cast<float>(rand() % 200 - 100) / 100.0f,
+            static_cast<float>(rand() % 200 - 100) / 100.0f
+            );
+            it->setVelocidad(glm::normalize(dir) * (1.0f + static_cast<float>(rand() % 100) / 100.0f)); // magnitud aleatoria
+
+
+            // Ángulo de rotación aleatorio entre 0.0 y 2π
+            float angulo = static_cast<float>(rand()) / RAND_MAX * 2.0f * glm::pi<float>();
+            it->setAngulo(angulo);
+
+            //el humo el la particula de tipo 1
+            it->setTipoDeParticula(2);
+            //le asignamos su textura del humo
+            const std::string &nombre3 = "assets/sprites/smoke.png";
+            AlmondTextura* textu = MotorDeJuegoPropio.gestor.getRecurso<AlmondTextura>(nombre3);
+            it->setTextura(textu);
         }
     }
 }
