@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{c2b01739-80bd-433c-b718-71dad43a11fb}">
+		<property name="note">
+			<value>Obtenido desde banco de sonidos externo
+
+Bits por muestra: 32, Tasa de bits: 66 kb/s
+
+APico: -6dBFS</value>
+		</property>
 		<property name="assetPath">
 			<value>Externos/coger moneda.ogg</value>
 		</property>

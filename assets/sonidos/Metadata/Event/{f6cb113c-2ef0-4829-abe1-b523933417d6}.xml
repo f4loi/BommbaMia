@@ -69,7 +69,7 @@ Hemos combinado distintas pistas para obtener este evento: varias sirenas de pol
 			<destination>{dce00311-d20a-4e32-9618-35361a790cff}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{3da19f8d-52cd-4ea1-b520-c558d94d43ab}</destination>
+			<destination>{e0b6f322-95e4-457f-a20d-db861dd0bb37}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{1d9a96e3-a629-4ed3-bb2a-cd9527dfa347}" />
@@ -224,7 +224,7 @@ Hemos combinado distintas pistas para obtener este evento: varias sirenas de pol
 	</object>
 	<object class="EventMixerGroup" id="{5146700e-b679-4b51-ab0c-8a71d2d65b03}">
 		<property name="volume">
-			<value>-29</value>
+			<value>-20.5</value>
 		</property>
 		<property name="name">
 			<value>Audio 2</value>
@@ -322,7 +322,7 @@ Hemos combinado distintas pistas para obtener este evento: varias sirenas de pol
 	</object>
 	<object class="EventMixerGroup" id="{d0579b91-c14e-49cd-9e13-24ca1cf8c64b}">
 		<property name="volume">
-			<value>-11.5</value>
+			<value>-17.5</value>
 		</property>
 		<property name="name">
 			<value>Audio 5</value>

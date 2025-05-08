@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{ca2e4116-6bc3-4a5b-9e24-8365fae27cc3}">
+		<property name="note">
+			<value>Obtenido desde banco de sonidos externo
+
+Bits por muestra: 32, Tasa de bits: 38 kb/s
+
+APico: -5 dBFS</value>
+		</property>
 		<property name="assetPath">
 			<value>Externos/italian voice (voice)2.ogg</value>
 		</property>

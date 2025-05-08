@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{83334add-6e5d-4641-bc54-fc4710a55a1b}">
+		<property name="note">
+			<value>Obtencion: Sintetizado desde CSound
+
+ Tasa de bits: 16 kb/s
+</value>
+		</property>
 		<property name="assetPath">
 			<value>Sintetizados/menu2.ogg</value>
 		</property>

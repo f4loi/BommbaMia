@@ -63,7 +63,7 @@ Le hemos aplicado un pasa-alta</value>
 			<destination>{89a3ac57-58e1-43d0-823b-c0fdcab5ff19}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{3da19f8d-52cd-4ea1-b520-c558d94d43ab}</destination>
+			<destination>{e0b6f322-95e4-457f-a20d-db861dd0bb37}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{b165cf13-00cb-482e-a9af-6aabfa9f41f2}" />

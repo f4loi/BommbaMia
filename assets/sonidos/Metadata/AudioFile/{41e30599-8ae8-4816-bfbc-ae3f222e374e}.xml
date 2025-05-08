@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{41e30599-8ae8-4816-bfbc-ae3f222e374e}">
+		<property name="note">
+			<value>Obtencion: Grabado en el estudio, con una bolsa con liquido congelante dentro
+
+Tasa de bits: 35 kb/s</value>
+		</property>
 		<property name="assetPath">
 			<value>Grabados/pintura1.ogg</value>
 		</property>

@@ -63,7 +63,7 @@ Le hemos añadido un pasa-baja</value>
 			<destination>{f5a36335-0d24-413a-a9c5-82455b7a4852}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{3da19f8d-52cd-4ea1-b520-c558d94d43ab}</destination>
+			<destination>{e0b6f322-95e4-457f-a20d-db861dd0bb37}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{177236b7-4d3b-415e-a649-b8a851b0dc8a}" />
@@ -85,7 +85,6 @@ Le hemos añadido un pasa-baja</value>
 		<property name="key">
 			<value>Rol</value>
 		</property>
-		<property name="value" />
 	</object>
 	<object class="EventMixerMaster" id="{98f5bfaf-62c1-4873-9ce0-58e428a71c13}">
 		<relationship name="effectChain">

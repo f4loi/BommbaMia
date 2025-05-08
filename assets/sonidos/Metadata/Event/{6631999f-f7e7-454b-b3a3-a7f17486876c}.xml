@@ -63,7 +63,7 @@ Este sonido lo grabamos dandole un "capirotazo" con la uña a una copa de crista
 			<destination>{2969bc71-3276-4f1e-aa74-c74aa0725493}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{3da19f8d-52cd-4ea1-b520-c558d94d43ab}</destination>
+			<destination>{e0b6f322-95e4-457f-a20d-db861dd0bb37}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{2ff477c5-bbb7-41a4-aae8-4d33901eb088}" />

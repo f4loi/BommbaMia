@@ -53,24 +53,6 @@ void Menu::iniciarMenu()
         1, 336, 108, 200, 100, "assets/sprites/clasico.png", "assets/sprites/clasicoHover.png", "assets/sprites/clasico.png", false};
     em.createEntityComponents(clasico, fisicaBoton, renderBoton, powerBloqueBoton, soundBoton, bombaBoton, botontieneBT, buttonBoton);
 
-    // Entity &pintura = em.createEntity(EntityType::BUTTON);
-    // fisicaComponent fisicaBoton2{};
-    // MiColor colorPersonalizado3(0, 0, 0, 0);
-    // renderComponent renderBoton2{0, colorPersonalizado3};
-    // soundComponent soundBoton2;
-    // SoundEvent se3;
-    // se3.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    // se3.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
-    // se3.looping = false;                           // No en bucle
-    // se3.isPlaying = false;                         // No está reproduciéndose inicialmente
-    // se3.volume = 1.0f;                             // Volumen predeterminado
-    // soundBoton2.addSoundEvent(se3);
-    // powerUpComponent powerBloqueBoton2{};
-    // bombaComponent bombaBoton2{};
-    // iaComponent botontieneBT2{false};
-    // buttonComponent buttonBoton2{
-    //     2, 668, 108, 200, 100, "assets/sprites/pintura.png", "assets/sprites/pinturaHover.png", "assets/sprites/pintura.png", false};
-    // em.createEntityComponents(pintura, fisicaBoton2, renderBoton2, powerBloqueBoton2, soundBoton2, bombaBoton2, botontieneBT2, buttonBoton2);
 
     Entity &salir = em.createEntity(EntityType::BUTTON);
     fisicaComponent fisicaBoton3{};

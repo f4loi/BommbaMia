@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{549a3859-916d-4cff-93eb-f0e7f4549a5c}">
+		<property name="note">
+			<value>Obtenido desde banco de sonidos externo
+
+Bits por muestra: 32, Tasa de bits: 112 kb/s
+
+APico: -6 dBFS</value>
+		</property>
 		<property name="assetPath">
 			<value>Externos/musica italiana.ogg</value>
 		</property>
