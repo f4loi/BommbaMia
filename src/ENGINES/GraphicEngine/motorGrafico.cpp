@@ -746,7 +746,7 @@ void ElMotorRaylib::gameRender(EntityManager &em,
 
     float dt = getFixedDeltaTime(); // tu lógica de tiempo entre frames
     for (auto& parti : particulas) {
-            parti.actualizarHumo(dt);
+            parti.actualizarParticulas(dt);
     }
     // 5) Recorrer y renderizar el árbol de juego
     MotorDeJuegoPropio.RecorrerArbolDeJuego();
@@ -2651,7 +2651,7 @@ void ElMotorRaylib::SeleccionRender(EntityManager &em, const FisicaSystem &physi
 
     float dt = getFixedDeltaTime(); // tu lógica de tiempo entre frames
     for (auto& parti : particulas) {
-            parti.actualizarHumo(dt);
+            parti.actualizarParticulas(dt);
     }
     
 
@@ -2864,7 +2864,7 @@ void ElMotorRaylib::crearParticulasGame(){
             static_cast<float>(rand() % 10 - 5) / 10.0f
         );
         
-        particulas.emplace_back(pos, color, tam, vida,vel, quadVertices, shaderVertexParticulas, shaderFragmentParticulas, 45.0f,textu);
+        particulas.emplace_back(pos, color, tam, vida,vel, quadVertices, shaderVertexParticulas, shaderFragmentParticulas, 45.0f,textu,0);
         }
 }
 
@@ -2907,6 +2907,9 @@ void ElMotorRaylib::generarHumo(glm::vec3 origen, int cantidad) {
             // Ángulo de rotación aleatorio entre 0.0 y 2π
             float angulo = static_cast<float>(rand()) / RAND_MAX * 2.0f * glm::pi<float>();
             it->setAngulo(angulo);
+
+            //el humo el la particula de tipo 1
+            it->setTipoDeParticula(1);
 
         }
     }

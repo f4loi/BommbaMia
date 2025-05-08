@@ -23,9 +23,10 @@ AlmondParticula::AlmondParticula(){
     vidaInicial = vida;
     setAngulo(45.0f);
     textura = nullptr;
+    setTipoDeParticula(0);
 }
 
-AlmondParticula::AlmondParticula(glm::vec3 posi,glm::vec3 col,float tam, float vida, glm::vec3 velo, glm::vec3 verti[4], AlmondShader* shaderVertexPAS,AlmondShader* shaderFragmentPAS,float ang,AlmondTextura* tex){
+AlmondParticula::AlmondParticula(glm::vec3 posi,glm::vec3 col,float tam, float vida, glm::vec3 velo, glm::vec3 verti[4], AlmondShader* shaderVertexPAS,AlmondShader* shaderFragmentPAS,float ang,AlmondTextura* tex, int tip){
     shaderVertex = nullptr;
     shaderFragment = nullptr;
     VAO = 0;
@@ -44,6 +45,7 @@ AlmondParticula::AlmondParticula(glm::vec3 posi,glm::vec3 col,float tam, float v
     vidaInicial = vida;
     setAngulo(ang);
     textura = tex;
+    setTipoDeParticula(tip);
 }
 
 AlmondParticula::~AlmondParticula(){
@@ -69,6 +71,9 @@ glm::vec3 AlmondParticula::getVelocidad() const{
 const glm::vec3* AlmondParticula::getVertices() const { 
     return vertices; 
 }
+int AlmondParticula::getTipoDeParticula(){
+    return tipoDeParticula;
+}
 //---------------------------SETTERS----------------------
 void AlmondParticula::setPosicion(glm::vec3 posi){
     posicion = posi;
@@ -92,6 +97,9 @@ void AlmondParticula::setVertices(const glm::vec3 verts[4])
     {
         vertices[i] = verts[i];
     }
+}
+void AlmondParticula::setTipoDeParticula(int tip){
+    tipoDeParticula = tip;
 }
  //----------------------FUNCIONES PROPIAS----------------
  void AlmondParticula::configurar() {
@@ -194,6 +202,16 @@ void AlmondParticula::dibujar(const glm::mat4& view, const glm::mat4& projection
     glBindVertexArray(0);
     }
     
+}
+
+void AlmondParticula::actualizarParticulas(float dt){
+    if(tipoDeParticula == 1){
+        //actualizo el humo
+        actualizarHumo(dt);
+    }else if(tipoDeParticula == 2){
+        //actualizo las explosiones
+        
+    }
 }
 
 void AlmondParticula::actualizarHumo(float dt) {
