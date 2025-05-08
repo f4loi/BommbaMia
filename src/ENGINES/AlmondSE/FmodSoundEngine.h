@@ -38,6 +38,12 @@ public:
     void loadAllBanks(const std::string &jsonPath);
     void unloadAllBanks();
 
+    void stopAllSounds(EntityManager &em);
+    void stopSoundById(EntityManager &em, int entityId);
+
+    void playMusicaFondo(EntityManager &em, Entity &entity);
+    void playSoundEffect(EntityManager &em, Entity &entity);
+
 private:
     EntityManager &entityManager;
     FMOD_STUDIO_SYSTEM *system;

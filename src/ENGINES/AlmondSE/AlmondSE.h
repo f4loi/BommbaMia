@@ -125,4 +125,36 @@ public:
      * Debe llamarse de forma regular para procesar los eventos y actualizaciones internas.
      */
     virtual void update() = 0;
+
+    /**
+     * @brief Detiene todos los sonidos.
+     *
+     * @param em Referencia al EntityManager.
+     * @param entity Entidad que contiene el componente de sonido.
+     */
+    virtual void stopAllSounds(EntityManager &em) = 0;
+
+    /**
+     * @brief Detiene un sonido específico por su ID.
+     *
+     * @param em Referencia al EntityManager.
+     * @param entityId ID de la entidad cuyo sonido se desea detener.
+     */
+    virtual void stopSoundById(EntityManager &em, int entityId) = 0;
+
+    /**
+     * @brief Reproduce la música de fondo asociada a una entidad.
+     *
+     * @param em Referencia al EntityManager.
+     * @param entity Entidad que contiene el componente de sonido.
+     */
+    virtual void playMusicaFondo(EntityManager &em, Entity &entity) = 0;
+
+    /**
+     * @brief Reproduce un efecto de sonido asociado a una entidad.
+     *
+     * @param em Referencia al EntityManager.
+     * @param entity Entidad que contiene el componente de sonido.
+     */
+    virtual void playSoundEffect(EntityManager &em, Entity &entity) = 0;
 };

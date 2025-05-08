@@ -20,10 +20,19 @@ void SelecPersonajes::iniciarSelecPersonajes()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
 
-    // cargarBancosSonido();
     initPersonajes();
     iniciarBotones();
 }
+
+void SelecPersonajes::initBancos()
+{
+    soundSystem->unloadAllBanks();
+    soundSystem->init("src/utils/audioConfig.json");
+    soundSystem->loadBanksForScene("global", "src/utils/audioConfig.json");
+    soundSystem->loadBanksForScene("EscenaGameplay", "src/utils/audioConfig.json");
+    soundSystem->loadBanksForScene("EscenaMenu", "src/utils/audioConfig.json");
+}
+
 
 void SelecPersonajes::initPersonajes()
 {
@@ -91,6 +100,7 @@ void SelecPersonajes::iniciarBotones()
     se2.looping = false;                           // No en bucle
     se2.isPlaying = false;                         // No está reproduciéndose inicialmente
     se2.volume = 1.0f;                             // Volumen predeterminado
+    se2.soundId = 3;
 
     // Agrega el evento al componente
     soundBoton.addSoundEvent(se2);
@@ -113,6 +123,7 @@ void SelecPersonajes::iniciarBotones()
     se3.looping = false;                           // No en bucle
     se3.isPlaying = false;                         // No está reproduciéndose inicialmente
     se3.volume = 1.0f;                             // Volumen predeterminado
+    se3.soundId = 4;
     // Agrega el evento al componente
     soundBoton2.addSoundEvent(se3);
     powerUpComponent powerBloqueBoton2{};
@@ -133,6 +144,7 @@ void SelecPersonajes::iniciarBotones()
     se4.looping = false;                           // No en bucle
     se4.isPlaying = false;                         // No está reproduciéndose inicialmente
     se4.volume = 1.0f;                             // Volumen predeterminado
+    se4.soundId = 5;
     // Agrega el evento al componente
     soundBoton3.addSoundEvent(se4);
     powerUpComponent powerBloqueBoton3{};
@@ -153,6 +165,7 @@ void SelecPersonajes::iniciarBotones()
     se5.looping = false;                           // No en bucle
     se5.isPlaying = false;                         // No está reproduciéndose inicialmente
     se5.volume = 1.0f;                             // Volumen predeterminado
+    se5.soundId = 6;
     // Agrega el evento al componente
     soundBoton4.addSoundEvent(se5);
     powerUpComponent powerBloqueBoton4{};
@@ -173,6 +186,7 @@ void SelecPersonajes::iniciarBotones()
     se6.looping = false;                           // No en bucle
     se6.isPlaying = false;                         // No está reproduciéndose inicialmente
     se6.volume = 1.0f;                             // Volumen predeterminado
+    se6.soundId = 7;
     // Agrega el evento al componente
     soundBoton5.addSoundEvent(se6);
     powerUpComponent powerBloqueBoton5{};
@@ -193,6 +207,7 @@ void SelecPersonajes::iniciarBotones()
     se7.looping = false;                           // No en bucle
     se7.isPlaying = false;                         // No está reproduciéndose inicialmente
     se7.volume = 1.0f;                             // Volumen predeterminado
+    se7.soundId = 8;
     // Agrega el evento al componente
     soundBoton6.addSoundEvent(se7);
     powerUpComponent powerBloqueBoton6{};
@@ -214,6 +229,11 @@ void SelecPersonajes::bucleSelecPersonajesRender()
 void SelecPersonajes::bucleSelecPersonajesUpdate()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
+    if(initBancosBool)
+    {
+        initBancos();
+        initBancosBool = false;
+    }
     if (setReset == false)
     {
         motorRaylib.getMotorDeJuego().Reset();
@@ -222,6 +242,7 @@ void SelecPersonajes::bucleSelecPersonajesUpdate()
     }
 
     manejarClicBoton();
+    soundSystem->update();
 }
 
 void SelecPersonajes::manejarClicBoton()
@@ -250,6 +271,8 @@ void SelecPersonajes::manejarClicBoton()
                 // Cada rama mantiene su lógica de toggle, pero ajustamos numPlayers
                 if (botonCMP.id == 1)
                 {
+                    Entity sonido = buscarSonido(3);
+                    soundSystem->playSoundEffect(em, sonido);
                     auto players = em.getEntitiesByType(EntityType::PLAYER);
                     auto &jugador2 = players[0];
                     auto &jugador2Render = em.renders.get(jugador2.render_key);
@@ -269,6 +292,8 @@ void SelecPersonajes::manejarClicBoton()
                 }
                 else if (botonCMP.id == 2)
                 {
+                    Entity sonido = buscarSonido(4);
+                    soundSystem->playSoundEffect(em, sonido);
                     auto players = em.getEntitiesByType(EntityType::PLAYER);
                     auto &jugador3 = players[1];
                     auto &jugador3Render = em.renders.get(jugador3.render_key);
@@ -288,6 +313,8 @@ void SelecPersonajes::manejarClicBoton()
                 }
                 else if (botonCMP.id == 3)
                 {
+                    Entity sonido = buscarSonido(5);
+                    soundSystem->playSoundEffect(em, sonido);
                     auto players = em.getEntitiesByType(EntityType::PLAYER);
                     auto &jugador4 = players[2];
                     auto &jugador4Render = em.renders.get(jugador4.render_key);
@@ -307,6 +334,8 @@ void SelecPersonajes::manejarClicBoton()
                 }
                 else if (botonCMP.id == 4)
                 {
+                    Entity sonido = buscarSonido(6);
+                    soundSystem->playSoundEffect(em, sonido);
                     auto players = em.getEntitiesByType(EntityType::PLAYER);
                     auto &jugador5 = players[3];
                     auto &jugador5Render = em.renders.get(jugador5.render_key);
@@ -326,11 +355,17 @@ void SelecPersonajes::manejarClicBoton()
                 }
                 else if (botonCMP.id == 5)
                 {
+                    Entity sonido = buscarSonido(7);
+                    soundSystem->playSoundEffect(em, sonido);
+                    initBancosBool = true;
                     this->getESM()->SetAnterior(0);
                     this->getESM()->cambiarEstado("Juego");
                 }
                 else if (botonCMP.id == 6)
                 {
+                    Entity sonido = buscarSonido(8);
+                    soundSystem->playSoundEffect(em, sonido);
+                    initBancosBool = true;
                     this->getESM()->SetAnterior(0);
                     this->getESM()->cambiarEstado("Pintura");
                 }
@@ -357,4 +392,34 @@ void SelecPersonajes::manejarClicBoton()
 
         // std::cout << "NumPlayers: " << numPlayers << std::endl;
     }
+}
+
+Entity SelecPersonajes::buscarSonido(int idSonido)
+{
+    auto sonidos = em.getEntitiesByType(EntityType::SOUND);
+    for (auto &sonido : sonidos)
+    {
+        const auto &sonidoCMP = em.sounds.get(sonido.sound_key);
+        for (auto &evento : sonidoCMP.events)
+        {
+            if (evento.soundId == idSonido)
+            {
+                return sonido;
+            }
+        }
+    }
+
+    auto sonidos2 = em.getEntitiesByType(EntityType::BUTTON);
+    for (auto &sonido : sonidos2)
+    {
+        const auto &sonidoCMP = em.sounds.get(sonido.sound_key);
+        for (auto &evento : sonidoCMP.events)
+        {
+            if (evento.soundId == idSonido)
+            {
+                return sonido;
+            }
+        }
+    }
+    return Entity();
 }

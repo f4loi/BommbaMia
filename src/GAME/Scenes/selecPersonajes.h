@@ -37,6 +37,9 @@ class SelecPersonajes : public Escena
     void manejarClicBoton();
     int getNumPlayers();
     void initPersonajes();
+    Entity buscarSonido(int idSonido);
+    void initBancos();
+    
 
 
 private:
@@ -47,5 +50,6 @@ private:
     bool mouseReleased = true;            // Bandera para controlar el clic del ratón
     int contFrames = 0;
     bool boolRetraso = true;
+    bool initBancosBool = true;
 };
 

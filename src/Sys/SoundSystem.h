@@ -13,7 +13,7 @@ public:
 
     void init(const std::string &configFilePath);
     // Actualiza el sistema de sonido cada frame.
-    void update(float deltaTime);
+    void update();
 
     // Reproduce el sonido asociado a una entidad.
     void playSound(Entity &entity);
@@ -32,6 +32,10 @@ public:
     void unloadBanksForScene(const std::string &sceneName, const std::string &jsonPath);
     void loadAllBanks(const std::string &jsonPath);
     void unloadAllBanks();
+    void stopAllSounds(EntityManager &em);
+    void stopSoundById(EntityManager &em, int entityId);
+    void playMusicaFondo(EntityManager &em, Entity &entity);
+    void playSoundEffect(EntityManager &em, Entity &entity);
 
 private:
     std::unique_ptr<AlmondSE> engine;
