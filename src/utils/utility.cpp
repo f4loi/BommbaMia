@@ -395,9 +395,7 @@ float RecogerPowerup::calculateUtility(EntityManager& em, Entity& e) {
 */
 float AtacarPintura::calculateUtility(EntityManager& em, Entity& e) {
     auto &iaComponent = em.ia.get(e.ia_key);
-    float a=0.3f, b=0.5f, c=0.8f;
-    float utilidad = iaComponent.puedePW * (pow(1 - iaComponent.peligrosidad, a) * pow(iaComponent.distanciaPW, b) * pow(1 - iaComponent.pwObtenidos, c));
-    // Por ahora le meto return 1
+    float utilidad = iaComponent.distanciaNPC * (1-iaComponent.bombaCercana);
     return utilidad;
 }
 
