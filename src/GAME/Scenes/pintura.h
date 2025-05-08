@@ -1,6 +1,7 @@
 #ifndef Pintura_H
 #define Pintura_H
 
+#include "../../utils/iaManager.h"
 #include "../../Sys/GameplaySystem.h"
 #include "../../Sys/RenderSystem.h"
 #include "../../Sys/IAsystem.h"
