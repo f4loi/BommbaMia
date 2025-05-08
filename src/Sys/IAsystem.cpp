@@ -261,12 +261,14 @@ bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vecto
     if (iaComponent.sliceStep == 0) {
         // Paso 0: Actualizar variables de utilidad.
         if(!fisicaComponent.esFantasma){
-            iaComponent.dangerLevel        = calcularDanger(em, entidad, mapa);
-            iaComponent.distanceToBomb     = calcularBombaCercana(em, entidad);
-            iaComponent.distanceToTarget   = calcularDistanciaToTarget(em, entidad);
-            iaComponent.distanceTraveled   = calcularDistanceTraveled(em, entidad);
-            iaComponent.hasPath            = !iaComponent.camino.empty();
+            ////////////////////////////
+            // iaComponent.dangerLevel        = calcularDanger(em, entidad, mapa);
+            // iaComponent.distanceToBomb     = calcularBombaCercana(em, entidad);
+            // iaComponent.distanceToTarget   = calcularDistanciaToTarget(em, entidad);
+            // iaComponent.distanceTraveled   = calcularDistanceTraveled(em, entidad);
+            // iaComponent.hasPath            = !iaComponent.camino.empty();
             iaComponent.canEscapeAfterBomb = calcularCanEscapeAfterBomb(em, entidad, mapa);
+            ////////////////////////////
             iaComponent.peligrosidad            = peligrosidadEnUnPunto(em,entidad,mapa);           // Peligrosidad de la casilla actual
             iaComponent.distanciaPW             = distanciaPowerUp(em,entidad);              // Distancia al powerup
             iaComponent.pwObtenidos             = pwObtenidos(em,entidad);
@@ -1321,8 +1323,8 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
     float distanciaX = fisicaComponentEnemigo.x - fisicaComponent.x;
     float distanciaZ = fisicaComponentEnemigo.z - fisicaComponent.z;
 
-    fisicaComponent.vx = sign(distanciaZ) * 0.1f;
-    fisicaComponent.vz = sign(distanciaX) * 0.1f;
+    fisicaComponent.vx = sign(distanciaX) * 0.1f;
+    fisicaComponent.vz = sign(distanciaZ) * 0.1f;
 
     if(abs(distanciaX) + abs(distanciaZ) < 2){
         iaComponent.inPositionToFlash = true;
@@ -1340,11 +1342,45 @@ float IASystem::distanciaNormalizada(float x1, float y1, float x2, float y2) {
 }
 
 int IASystem::sign(int h){
-    if(h > 0) return -1;
-    if(h < 0) return 1;
+    if(h > 0) return 1;
+    if(h < 0) return -1;
     return 0;
 }
 
+bool IASystem::noQuieroMorir(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e){
+    fisicaComponent fisicas = em.fisicas.get(e.fisica_key);
+
+    int y = fisicas.tileX;
+    int x = fisicas.tileZ;
+    int auxMapa = mapa[x][y];
+    bool exit = false;
+
+
+    mapa[x][y] = 7;
+
+    int radio = 3;
+    float seguridad = 0.0f;
+
+    for(int w=0;w<radio;w++) {
+        for(int i=y-w;i<=y+w;i++) {
+            for(int j=x-w;j<=x+w;j++) {
+                if(enRangoMapa(i,j)){
+                    if(i==y-w || i==y+w || j==x-w || j==x+w){
+                        seguridad = puntosSeguridadCasilla(i, j, mapa);
+                        if(seguridad > 0.65f){
+                            exit = true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    
+
+    mapa[x][y] = auxMapa;
+    return exit;
+}
 
 
 /*

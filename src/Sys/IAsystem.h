@@ -121,6 +121,8 @@ public:
     int sign(int h);
     float puntosColorear(int x, int y, const std::vector<std::vector<int>>& mapa, const std::vector<std::vector<int>>& mapaColor, int idColor);
     std::vector<Conexion*> valorarCasillas(int x, int y, const std::vector<std::vector<int>>& mapa, const std::vector<std::vector<int>>& mapaColores, EntityManager& em, Entity& entidad, int id);
+    bool noQuieroMorir(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e);
+
 
 };
 

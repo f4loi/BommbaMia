@@ -262,7 +262,9 @@ TaskStatus ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& 
 
     auto &iaComponent = em.ia.get(e.ia_key);
     // std::cout<<"BOMBA\n";
-    // bombsystem.crearBomba(e, em, mapsystem);
+    if(iaSystem.noQuieroMorir(mapa,em,e)){
+        // bombsystem.crearBomba(e, em, mapsystem);
+    }
     iaComponent.inPositionToPlaceBomb = false;
 
     iaComponent.estadoDebugger = 4;
