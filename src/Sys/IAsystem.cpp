@@ -661,37 +661,36 @@ float IASystem::enemigosCercanos(EntityManager& em, Entity& entidad) const {
     auto &iaComponent = em.ia.get(entidad.ia_key);
     auto &fisica = em.fisicas.get(entidad.fisica_key);
 
-    std::array<std::pair<int,int>,3> enemigosPos;
-    int iterator = 0;
+    // std::array<std::pair<int,int>,3> enemigosPos;
+    std::vector<std::pair<int,int>> enemigosPos;
+    // int iterator = 0;
 
     for(auto& e : em.getEnemies(entidad)){
         if (!em.fisicas.get(e.fisica_key).estaMuerto) {
-            enemigosPos[iterator] = {em.fisicas.get(e.fisica_key).tileX, em.fisicas.get(e.fisica_key).tileZ};
-            iterator++;
+            // enemigosPos[iterator] = {em.fisicas.get(e.fisica_key).tileX, em.fisicas.get(e.fisica_key).tileZ};
+            enemigosPos.push_back({em.fisicas.get(e.fisica_key).tileX, em.fisicas.get(e.fisica_key).tileZ});
+            // iterator++;
         }
     }
 
-    //Puede que necesite comprobar si el player esta vivo o muerto
-    const auto& player = em.getEntitiesByType(EntityType::PLAYER);
-    enemigosPos[iterator] = {em.fisicas.get(player.begin()->fisica_key).tileX, em.fisicas.get(player.begin()->fisica_key).tileZ};
-    iterator++;
-
-    int x = fisica.tileX;
-    int z = fisica.tileZ;
-
     // Si no hay enemigos, peligrosidad = 0
-    if (iterator == 0) return 0.0f;
+    if (enemigosPos.size() == 0) return 0.0f;
 
+    // //Puede que necesite comprobar si el player esta vivo o muerto
+    // const auto& player = em.getEntitiesByType(EntityType::PLAYER);
+    // enemigosPos[iterator] = {em.fisicas.get(player.begin()->fisica_key).tileX, em.fisicas.get(player.begin()->fisica_key).tileZ};
+    // iterator++;
     // Calcular la peligrosidad en base a la distancia de los enemigos
-    float peligrosidad = 0.0f;
-    float pesoMaximo = 1.0f / iterator;  // Cada enemigo aporta hasta 1/N
 
-    for (int i = 0; i < iterator; i++) {
+    float peligrosidad = 0.0f;
+    float pesoMaximo = 1.0f / enemigosPos.size();  // Cada enemigo aporta hasta 1/N
+
+    for (int i = 0; i < enemigosPos.size(); i++) {
         int ex = enemigosPos[i].first;
         int ez = enemigosPos[i].second;
 
         // Calcular distancia Manhattan
-        int distancia = std::abs(ex - x) + std::abs(ez - z);
+        int distancia = std::abs(ex - fisica.tileX) + std::abs(ez - fisica.tileZ);
 
         // Evitar división por cero si está en la misma posición
         if (distancia == 0) distancia = 1;
