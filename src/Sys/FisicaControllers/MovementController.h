@@ -17,7 +17,7 @@ public:
 
     void moverNPC(EntityManager& em);
 
-    void moverFoco(const std::unordered_map<std::string, bool> &inputMap, EntityManager &em, CollisionController &collisionController, MapSystem &mapSystem);
+    void moverFoco(Entity& player, const std::unordered_map<std::string, bool> &inputMap, EntityManager &em, CollisionController &collisionController, MapSystem &mapSystem);
     void moverFocoNPC(EntityManager &em, Entity &e, int direccion);
 
 private:
