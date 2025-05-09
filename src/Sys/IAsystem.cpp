@@ -972,7 +972,6 @@ bool IASystem::noQuieroMorir(std::vector<std::vector<int>> mapa, EntityManager& 
     int auxMapa = mapa[x][y];
     bool exit = false;
 
-
     mapa[x][y] = 7;
 
     int radio = 3;
@@ -992,8 +991,6 @@ bool IASystem::noQuieroMorir(std::vector<std::vector<int>> mapa, EntityManager& 
             }
         }
     }
-
-    
 
     mapa[x][y] = auxMapa;
     return exit;

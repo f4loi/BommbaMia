@@ -25,57 +25,6 @@
 
 /*
     ==============================================================
-                        METODOS ADICIONALES
-    ==============================================================
-*/
-
-// int puntuarCasillaRodeada(int estoyx, int estoyz, std::vector<std::vector<int>> mapa, int ronda){
-//     int cantidadDeBloques = 0;
-//     for(int i=1; i<=3; i++){
-//         if(estoyx+i < mapa.size() && estoyx-i >= 0){
-//             if(mapa[estoyx+i][estoyz] == 2 || (mapa[estoyx+i][estoyz] > 109 && mapa[estoyx+i][estoyz] <118) ||
-//                mapa[estoyx-i][estoyz] == 2 || (mapa[estoyx-i][estoyz] > 109 && mapa[estoyx-i][estoyz] <118)){
-//                 if(i == 1){
-//                     cantidadDeBloques += 3;
-//                 }
-//                 if(i == 2){
-//                     cantidadDeBloques += 2;
-//                 }
-//                 if(i == 3){
-//                     cantidadDeBloques +=1;
-//                 }
-//             } 
-//             if(mapa[estoyx+i][estoyz] == 1 || mapa[estoyx-i][estoyz] == 1){
-//                 cantidadDeBloques--;
-//             }
-//         }
-//         if(estoyz+i < mapa[0].size() && estoyz-i >= 0){
-            
-//             if(mapa[estoyx][estoyz+i] == 2 || (mapa[estoyx][estoyz+i] > 109 && mapa[estoyx][estoyz+i] <118) ||
-//                mapa[estoyx][estoyz-i] == 2 || (mapa[estoyx][estoyz-i] > 109 && mapa[estoyx][estoyz-i] <118)){
-//                 if(i == 1){
-//                     cantidadDeBloques += 3;
-//                 }
-//                 if(i == 2){
-//                     cantidadDeBloques += 2;
-//                 }
-//                 if(i == 3){
-//                     cantidadDeBloques +=1;
-//                 }
-//             }
-//             if(mapa[estoyx][estoyz+i] == 1 || mapa[estoyx][estoyz-i] == 1){
-//                 cantidadDeBloques-2;
-//             } 
-//         }
-//     }
-//     int aux = cantidadDeBloques + ronda;
-//     if(aux<0) aux = 0;
-//     return aux;
-// }
-
-
-/*
-    ==============================================================
                             TODOS LOS INVOKE
     ==============================================================
 */
@@ -190,7 +139,7 @@ TaskStatus ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& 
     auto &iaComponent = em.ia.get(e.ia_key);
     // std::cout<<"BOMBA\n";
     if(iaSystem.noQuieroMorir(mapa,em,e)){
-        //bombsystem.crearBomba(e, em, mapsystem);
+        bombsystem.crearBomba(e, em, mapsystem);
     }
     iaComponent.inPositionToPlaceBomb = false;
 
@@ -291,7 +240,7 @@ float Camino::calculateUtility(EntityManager& em, Entity& e) {
     //Previamente rasgo1 ,2 y 3 eran a b y c respectivamente. Ahora son un iacomponent para poder cambiarlo desde el json
     auto &iaComponent = em.ia.get(e.ia_key);
     float utilidad = pow(iaComponent.areaNidos,iaComponent.rasgo3) * pow(1-iaComponent.bloquesTotales, iaComponent.rasgo1) * pow(1-iaComponent.peligrosidad, iaComponent.rasgo2);
-    return utilidad-1;
+    return utilidad;
     //de aqui falta ver el areaNido ya que devuleve un tipo conexion y deberia devolver un float
 }
 
@@ -327,7 +276,7 @@ float AtacarPintura::calculateUtility(EntityManager& em, Entity& e) {
     float a=0.3f, b=0.5f, c=0.8f;
     float utilidad = iaComponent.puedePW * (pow(1 - iaComponent.peligrosidad, a) * pow(iaComponent.distanciaPW, b) * pow(1 - iaComponent.pwObtenidos, c));
     // Por ahora le meto return 1
-    return 1;
+    return utilidad;
 }
 
 float Foco::calculateUtility(EntityManager& em, Entity& e) {
