@@ -237,9 +237,8 @@ void MovementController::desplazarMovimientoLateral(EntityManager& em, Entity& e
     }
 }
 
-void MovementController::moverFoco(const std::unordered_map<std::string, bool> &inputMap, EntityManager &em, CollisionController &collisionController, MapSystem &mapSystem){
+void MovementController::moverFoco(Entity& player, const std::unordered_map<std::string, bool> &inputMap, EntityManager &em, CollisionController &collisionController, MapSystem &mapSystem){
     
-    Entity &player = em.getEntityOfType(EntityType::PLAYER);
     auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
 
     fisicaPlayer.nextX = fisicaPlayer.x;

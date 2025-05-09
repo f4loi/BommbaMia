@@ -31,7 +31,7 @@ void FisicaSystem::update(EntityManager &em, InputSystem &inputSystem, GameplayS
             movementController.moverEntityPorTeclado(player, inputMap, em, collisionController, *mapSystem);
         }
         else{
-            movementController.moverFoco(inputMap, em, collisionController, *mapSystem);
+            movementController.moverFoco(player, inputMap, em, collisionController, *mapSystem);
             comprobarColisionEstuneo(em, player);
         }
     }
