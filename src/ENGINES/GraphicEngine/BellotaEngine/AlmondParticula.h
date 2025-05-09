@@ -38,6 +38,7 @@ public:
     void actualizarParticulas(float dt);
     void actualizarHumo(float dt);
     void actualizarExplosion(float dt);
+    void actualizarChispa(float dt);
 
     void setAngulo(float a);
     float getAngulo() const;

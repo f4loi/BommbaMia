@@ -2651,6 +2651,7 @@ void ElMotorRaylib::SeleccionRender(EntityManager &em, const FisicaSystem &physi
         if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_C) == GLFW_PRESS)
         {
             generarExplosion(glm::vec3(-12.0f, 8.0f, -8.0f), 10); // emite 10 partículas desde el origen
+            generarChispas(glm::vec3(-12.0f, 8.0f, -8.0f), 10); //emite las chispas
         }
 
     float dt = getFixedDeltaTime(); // tu lógica de tiempo entre frames
@@ -2891,6 +2892,7 @@ void ElMotorRaylib::generarHumo(glm::vec3 origen, int cantidad) {
             // it->setTamanyo(tam);
             // Tamaño aleatorio más pequeño entre 0.3 y 0.4
             float tam = 0.3f + static_cast<float>(rand() % 40) / 100.0f;
+            //float tam = 0.7f + static_cast<float>(rand() % 90) / 100.0f; //mas grande
             it->setTamanyo(tam);
 
             // Color gris con leve variación aleatoria
@@ -2940,7 +2942,8 @@ void ElMotorRaylib::generarExplosion(glm::vec3 origen, int cantidad) {
             // float tam = 0.5f + static_cast<float>(rand() % 50) / 100.0f;
             // it->setTamanyo(tam);
             // Tamaño aleatorio más pequeño entre 0.3 y 0.4
-            float tam = 0.3f + static_cast<float>(rand() % 40) / 100.0f;
+            //float tam = 0.3f + static_cast<float>(rand() % 40) / 100.0f;
+            float tam = 0.7f + static_cast<float>(rand() % 90) / 100.0f;
             it->setTamanyo(tam);
 
              // Color fuego: mezcla de rojo, naranja y amarillo
@@ -2968,6 +2971,45 @@ void ElMotorRaylib::generarExplosion(glm::vec3 origen, int cantidad) {
             const std::string &nombre3 = "assets/sprites/smoke.png";
             AlmondTextura* textu = MotorDeJuegoPropio.gestor.getRecurso<AlmondTextura>(nombre3);
             it->setTextura(textu);
+        }
+    }
+}
+
+void ElMotorRaylib::generarChispas(glm::vec3 origen, int cantidad) {
+    for (int i = 0; i < cantidad; ++i) {
+        auto it = std::find_if(particulas.begin(), particulas.end(), [](const AlmondParticula& p) {
+            return p.getVida() <= 0.0f;
+        });
+
+        if (it != particulas.end()) {
+            it->setVida(0.3f); // vida muy corta
+            it->setPosicion(origen);
+
+            // Tamaño pequeño entre 0.05 y 0.1
+            float tam = 0.05f + static_cast<float>(rand() % 30) / 1000.0f;
+            it->setTamanyo(tam);
+
+            // Color brillante tipo chispa (amarillo o blanco)
+            float choice = static_cast<float>(rand()) / RAND_MAX;
+            glm::vec3 color = (choice > 0.5f)
+                ? glm::vec3(1.0f, 1.0f, 0.3f) // amarillo claro
+                : glm::vec3(1.0f); // blanco puro
+            it->setColor(color);
+
+            // Dirección rápida aleatoria
+            glm::vec3 dir(
+                static_cast<float>(rand() % 200 - 100) / 100.0f,
+                static_cast<float>(rand() % 200 - 100) / 100.0f,
+                static_cast<float>(rand() % 200 - 100) / 100.0f
+            );
+            it->setVelocidad(glm::normalize(dir) * (2.0f + static_cast<float>(rand() % 100) / 50.0f)); // muy rápido
+
+            float angulo = static_cast<float>(rand()) / RAND_MAX * 2.0f * glm::pi<float>();
+            it->setAngulo(angulo);
+
+            it->setTipoDeParticula(3); // chispa
+
+            it->setTextura(nullptr);
         }
     }
 }

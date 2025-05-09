@@ -190,6 +190,10 @@ void AlmondParticula::dibujar(const glm::mat4& view, const glm::mat4& projection
     
     glBindBuffer(GL_ARRAY_BUFFER, 0);
 
+    //textura
+    bool tieneTextura = (textura != nullptr);
+    glUniform1i(glGetUniformLocation(shaderProgram, "usarTextura"), tieneTextura);
+
     if (textura != nullptr) {
         glActiveTexture(GL_TEXTURE0);
         glBindTexture(GL_TEXTURE_2D, textura->getId());
@@ -211,6 +215,8 @@ void AlmondParticula::actualizarParticulas(float dt){
     }else if(tipoDeParticula == 2){
         //actualizo las explosiones
         actualizarExplosion(dt);
+    }else if(tipoDeParticula == 3){
+        actualizarChispa(dt);
     }
 }
 
@@ -253,6 +259,21 @@ void AlmondParticula::actualizarExplosion(float dt) {
     float factor = vida / vidaInicial;
     color *= glm::vec3(factor);
 }
+
+void AlmondParticula::actualizarChispa(float dt) {
+    if (vida <= 0.0f) return;
+
+    posicion += velocidad * dt;
+    vida -= dt;
+
+    // Leve desvanecimiento
+    // float factor = vida / vidaInicial;
+    // color *= glm::vec3(factor);
+
+    // Fricción ligera
+    velocidad *= 0.95f;
+}
+
 
 void AlmondParticula::setAngulo(float a) {
     angulo = a;
