@@ -194,9 +194,9 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
             const std::string &nombre = "assets/modelos/personajes.obj";
             std::vector<std::string> rutasPersonaje;
             rutasPersonaje.push_back("assets/modelos/personajes.obj");
-            rutasPersonaje.push_back("assets/modelos/Personaje1 IDLE.obj");
-            rutasPersonaje.push_back("assets/modelos/bomba.obj");
-            rutasPersonaje.push_back("assets/modelos/pianola.obj");
+            //rutasPersonaje.push_back("assets/modelos/Personaje1 IDLE.obj");
+            //rutasPersonaje.push_back("assets/modelos/bomba.obj");
+            //rutasPersonaje.push_back("assets/modelos/pianola.obj");
             render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarAnimacionesYDevuelve(fisica.x, fisica.y, fisica.z, "personajes", rutasPersonaje);
             //render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
             //guardo mas animaciones
