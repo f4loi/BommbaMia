@@ -98,7 +98,7 @@ public:
     float puntosSeguridadCasilla(int x, int y, const std::vector<std::vector<int>>& mapa);
     bool puntosPowerUp(int x, int y, const std::vector<std::vector<int>>& mapa);
     float puntosAtacarCelda(const std::pair<int,int>& objetivo,const std::pair<int,int>& player, const std::vector<std::vector<int>>& mapa, const std::array<std::pair<int,int>,3> enemigos);
-    int takeFocoTarget(int id, float x, float y, EntityManager& em, Entity& entidad, int foco, float pesado);
+    int takeFocoTarget(float x, float y, EntityManager& em, Entity& entidad, float pesado);
     float distanciaNormalizada(float x1, float y1, float x2, float y2);
     void moverFocoNpc(EntityManager& em, Entity& entidad);
     int sign(int h);

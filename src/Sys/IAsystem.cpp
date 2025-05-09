@@ -894,7 +894,8 @@ bool IASystem::bloqueRRompible(int x, int y, const std::vector<std::vector<int>>
     return false;
 }
 
-int IASystem::takeFocoTarget(int id, float x, float y, EntityManager& em, Entity& entidad, int foco, float pesado){
+int IASystem::takeFocoTarget(float x, float y, EntityManager& em, Entity& entidad, float pesado){
+    auto &focoId = em.ia.get(entidad.ia_key).idFocoTarget;
     std::vector<std::pair<int,float>> distancia;
     int contador = 0;
 
@@ -907,7 +908,7 @@ int IASystem::takeFocoTarget(int id, float x, float y, EntityManager& em, Entity
         if(!fisicaComponent.esFantasma){
             distancia.push_back({contador,distanciaNormalizada(x,y,fisicaComponent.x,fisicaComponent.z)});
             contador++;
-            if(e.getId() == foco){
+            if(e.getId() == focoId){
                 distancia.back().second *= pesado;
             }
         }
@@ -927,26 +928,36 @@ int IASystem::takeFocoTarget(int id, float x, float y, EntityManager& em, Entity
 
 void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
     auto &iaComponent = em.ia.get(entidad.ia_key);
+    auto &fisicaComponent = em.fisicas.get(entidad.fisica_key);
+
     Entity enemigo;
 
-    auto enemigos = em.getEnemies(entidad);
-    for(auto& e : enemigos) {
+    for(auto& e : em.getEnemies(entidad)) {
         if(e.getId() == iaComponent.idFocoTarget){
             enemigo = e;
             break;
         }
     }
-
     auto &fisicaComponentEnemigo = em.fisicas.get(enemigo.fisica_key);
-    auto &fisicaComponent = em.fisicas.get(entidad.fisica_key);
+
+    if(fisicaComponentEnemigo.esFantasma){
+        takeFocoTarget(fisicaComponent.x, fisicaComponent.z, em, entidad, 1);
+        for(auto& e : em.getEnemies(entidad)) {
+            if(e.getId() == iaComponent.idFocoTarget){
+                enemigo = e;
+                break;
+            }
+        }
+        auto &fisicaComponentEnemigo = em.fisicas.get(enemigo.fisica_key);
+    }
 
     float distanciaX = fisicaComponentEnemigo.x - fisicaComponent.x;
     float distanciaZ = fisicaComponentEnemigo.z - fisicaComponent.z;
 
-    fisicaComponent.vx = sign(distanciaX) * 0.1f;
-    fisicaComponent.vz = sign(distanciaZ) * 0.1f;
+    fisicaComponent.vz = sign(distanciaX) * 0.1f;
+    fisicaComponent.vx = sign(distanciaZ) * 0.1f;
 
-    if(abs(distanciaX) + abs(distanciaZ) < 2){
+    if(abs(distanciaX) + abs(distanciaZ) < 3){
         iaComponent.inPositionToFlash = true;
     }else{
         iaComponent.inPositionToFlash = false;
