@@ -29,123 +29,50 @@
     ==============================================================
 */
 
-int puntuarCasillaRodeada(int estoyx, int estoyz, std::vector<std::vector<int>> mapa, int ronda){
-    int cantidadDeBloques = 0;
-    for(int i=1; i<=3; i++){
-        if(estoyx+i < mapa.size() && estoyx-i >= 0){
-            if(mapa[estoyx+i][estoyz] == 2 || (mapa[estoyx+i][estoyz] > 109 && mapa[estoyx+i][estoyz] <118) ||
-               mapa[estoyx-i][estoyz] == 2 || (mapa[estoyx-i][estoyz] > 109 && mapa[estoyx-i][estoyz] <118)){
-                if(i == 1){
-                    cantidadDeBloques += 3;
-                }
-                if(i == 2){
-                    cantidadDeBloques += 2;
-                }
-                if(i == 3){
-                    cantidadDeBloques +=1;
-                }
-            } 
-            if(mapa[estoyx+i][estoyz] == 1 || mapa[estoyx-i][estoyz] == 1){
-                cantidadDeBloques--;
-            }
-        }
-        if(estoyz+i < mapa[0].size() && estoyz-i >= 0){
+// int puntuarCasillaRodeada(int estoyx, int estoyz, std::vector<std::vector<int>> mapa, int ronda){
+//     int cantidadDeBloques = 0;
+//     for(int i=1; i<=3; i++){
+//         if(estoyx+i < mapa.size() && estoyx-i >= 0){
+//             if(mapa[estoyx+i][estoyz] == 2 || (mapa[estoyx+i][estoyz] > 109 && mapa[estoyx+i][estoyz] <118) ||
+//                mapa[estoyx-i][estoyz] == 2 || (mapa[estoyx-i][estoyz] > 109 && mapa[estoyx-i][estoyz] <118)){
+//                 if(i == 1){
+//                     cantidadDeBloques += 3;
+//                 }
+//                 if(i == 2){
+//                     cantidadDeBloques += 2;
+//                 }
+//                 if(i == 3){
+//                     cantidadDeBloques +=1;
+//                 }
+//             } 
+//             if(mapa[estoyx+i][estoyz] == 1 || mapa[estoyx-i][estoyz] == 1){
+//                 cantidadDeBloques--;
+//             }
+//         }
+//         if(estoyz+i < mapa[0].size() && estoyz-i >= 0){
             
-            if(mapa[estoyx][estoyz+i] == 2 || (mapa[estoyx][estoyz+i] > 109 && mapa[estoyx][estoyz+i] <118) ||
-               mapa[estoyx][estoyz-i] == 2 || (mapa[estoyx][estoyz-i] > 109 && mapa[estoyx][estoyz-i] <118)){
-                if(i == 1){
-                    cantidadDeBloques += 3;
-                }
-                if(i == 2){
-                    cantidadDeBloques += 2;
-                }
-                if(i == 3){
-                    cantidadDeBloques +=1;
-                }
-            }
-            if(mapa[estoyx][estoyz+i] == 1 || mapa[estoyx][estoyz-i] == 1){
-                cantidadDeBloques-2;
-            } 
-        }
-    }
-    int aux = cantidadDeBloques + ronda;
-    if(aux<0) aux = 0;
-    return aux;
-}
+//             if(mapa[estoyx][estoyz+i] == 2 || (mapa[estoyx][estoyz+i] > 109 && mapa[estoyx][estoyz+i] <118) ||
+//                mapa[estoyx][estoyz-i] == 2 || (mapa[estoyx][estoyz-i] > 109 && mapa[estoyx][estoyz-i] <118)){
+//                 if(i == 1){
+//                     cantidadDeBloques += 3;
+//                 }
+//                 if(i == 2){
+//                     cantidadDeBloques += 2;
+//                 }
+//                 if(i == 3){
+//                     cantidadDeBloques +=1;
+//                 }
+//             }
+//             if(mapa[estoyx][estoyz+i] == 1 || mapa[estoyx][estoyz-i] == 1){
+//                 cantidadDeBloques-2;
+//             } 
+//         }
+//     }
+//     int aux = cantidadDeBloques + ronda;
+//     if(aux<0) aux = 0;
+//     return aux;
+// }
 
-std::vector<Conexion*> buscarCaminoObjetivo(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iasystem){
-    auto &fisicacomponent = em.fisicas.get(e.fisica_key);
-    int estoyx = fisicacomponent.tileX;
-    int estoyz = fisicacomponent.tileZ;
-
-    SimpleHeuristic heuristic;
-
-    std::vector<std::vector<int>> casillasDisponibles;
-    std::vector<std::vector<Conexion*>> caminosPosibles;
-    std::vector<Conexion*> camino;
-
-
-    std::vector<std::vector<int>> posicionesPosibles;
-    std::vector<int> puntosRonda;
-
-    float rx = 0;
-    float rz = 0;
-    bool r = false;
-    int rondo = mapa.size();
-
-    for(int w=rondo;w>0;w--){
-        for(int i=estoyz-w;i<=estoyz+w;i++){
-            for(int j=estoyx-w;j<=estoyx+w;j++){
-                if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0 ){
-                    if(i==estoyz-w || i==estoyz+w){
-                        if(iasystem.casillaEsSalva(mapa, em, j,i)){
-                            posicionesPosibles.push_back({i,j});
-                            puntosRonda.push_back(w);
-                        }
-                    }else if(j==estoyx-w || j==estoyx+w){
-                        if(iasystem.casillaEsSalva(mapa, em, j,i)){
-                            posicionesPosibles.push_back({i,j});
-                            puntosRonda.push_back(w);
-                        }
-                    }
-                }
-            }
-        }
-        // if(r == true){ break; }
-    }
-    std::vector<int> puntuacionesDeCasillas;
-    //SIGUIENTE PASO
-    for(int i=0; i<posicionesPosibles.size(); i++){
-        puntuacionesDeCasillas.push_back(puntuarCasillaRodeada(posicionesPosibles[i][0], posicionesPosibles[i][1], mapa, puntosRonda[i]));        
-    }
-    
-    int n = puntuacionesDeCasillas.size();
-    for (int i = 0; i < n - 1; i++) {
-        for (int j = 0; j < n - i - 1; j++) {
-            if (puntuacionesDeCasillas[j] > puntuacionesDeCasillas[j + 1]) {
-                // Intercambia puntuacionesDeCasillas[j] y puntuacionesDeCasillas[j+1]
-                int temp = puntuacionesDeCasillas[j];
-                puntuacionesDeCasillas[j] = puntuacionesDeCasillas[j + 1];
-                puntuacionesDeCasillas[j + 1] = temp;
-
-                std::vector<int> temp2 = posicionesPosibles[j];
-                posicionesPosibles[j] = posicionesPosibles[j + 1];
-                posicionesPosibles[j + 1] = temp2;
-            }
-        }
-    }
-    std::vector<Conexion*> elVeldaeroCamino;
-    std::vector<Conexion*> elFarzoCamino;
-
-    for(int i=puntuacionesDeCasillas.size()-1; i>=0; i--){
-        elFarzoCamino = iasystem.encontrarCamino(estoyz, estoyx, posicionesPosibles[i][0], posicionesPosibles[i][1], heuristic);
-        if(!elFarzoCamino.empty()){
-            elVeldaeroCamino = elFarzoCamino;
-            break;
-        }
-    }
-    return elVeldaeroCamino;
-}
 
 /*
     ==============================================================

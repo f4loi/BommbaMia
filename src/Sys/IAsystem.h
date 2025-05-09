@@ -35,9 +35,6 @@ public:
     void agregarNodoANido(int x, int y);
     void agregarConexion(int idDesde, int idHacia, double coste);
 
-    // Métodos de búsqueda
-    std::vector<Conexion *> encontrarCamino(int posX1, int posY1, int posX2, int posY2, const Heuristics &heuristica);
-
     // Métodos auxiliares
     Nodo *obtenerNodoPorId(int id) const;
 
@@ -46,25 +43,13 @@ public:
     // void crearBT(EntityManager&, Entity&);
     // void ejecutarBT(EntityManager& em, Entity& entidad, std::vector<std::vector<int>> mapa, MapSystem& mapsys, BombSystem& bombsys);
 
-    void ejecutarUtility(EntityManager &, Entity &, std::vector<std::vector<int>>, BombSystem &, MapSystem &);
-    void ejecutarUtilityPintura(EntityManager&, Entity&, std::vector<std::vector<int>>, BombSystem&, MapSystem&);
     void crearUtility(EntityManager &, Entity &);
     void crearUtilityPintura(EntityManager &, Entity &);
 
     // Funciones Utility
-    bool casillaEsSalva(std::vector<std::vector<int>> mapa, EntityManager &em, int miposx, int miposz) const;
     bool casillaAtravesable(int x, int y, const std::vector<std::vector<int>>& mapa);
     bool enRangoMapa(int x, int y);
     bool bloqueRRompible(int x, int y, const std::vector<std::vector<int>>& mapa);  
-
-
-
-    bool calcularDanger(EntityManager &, Entity &, std::vector<std::vector<int>>) const;
-    float calcularBombaCercana(EntityManager &em, Entity &entidad) const;
-    float calcularDistanciaToTarget(EntityManager &em, Entity &entidad) const;
-    bool calcularPosToTarget(EntityManager &em, Entity &entidad) const;
-    bool calcularCanEscapeAfterBomb(EntityManager &em, Entity &entidad, std::vector<std::vector<int>> mapa);
-    float calcularDistanceTraveled(EntityManager &em, Entity &entidad);
 
     int generarNumeroAleatorio(int min, int max)
     {
@@ -99,12 +84,10 @@ public:
     float bombasCercanas(EntityManager &em, Entity &entidad, std::vector<std::vector<int>>& mapa) const;
     float peligrosidadEnUnPunto(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const;
     float calcularEspacioLibre(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const;
-    bool bloqueLibreAdyacente(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const;
     bool alcanzaUnPW(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const;
     // METODOS CALCULO IA MANU
 
     float distanciaPowerUp(EntityManager &em, Entity &pw) const;
-    float calculoVida(EntityManager &em, Entity &entidad) const;
     float bloquesTotales(EntityManager &em, std::vector<std::vector<int>>& mapa)const;
     float pwObtenidos(EntityManager &em, Entity &entidad) const;
 

@@ -45,20 +45,6 @@ void IASystem::agregarConexion(int idDesde, int idHacia, double coste) {
     nodoDesde->addConexion(nodoHacia, coste);
 }
 
-// Encuentra un camino utilizando el algoritmo A*
-std::vector<Conexion *> IASystem::encontrarCamino(int posX1, int posY1, int posX2, int posY2, const Heuristics &heuristica) {
-    Nodo *inicio = grafo.getNodoByPos(posX1, posY1);
-    Nodo *objetivo = grafo.getNodoByPos(posX2, posY2);
-
-    if (!inicio || !objetivo)
-    {
-        std::cerr << "Error: Nodos de inicio o objetivo no válidos.\n";
-        return {};
-    }
-
-    return AStar::pathfindAStar(grafo, inicio, objetivo, heuristica);
-}
-
 // Obtiene un nodo por su ID
 Nodo *IASystem::obtenerNodoPorId(int id) const {
     return grafo.getNodoById(id);
@@ -275,85 +261,6 @@ void IASystem::ejecutarIASlicePintura(EntityManager &em, Entity &entidad, std::v
             break;
         }
     }
-}
-
-
-/*
-    METODO A COMENTAR
-*/
-bool IASystem::casillaEsSalva(std::vector<std::vector<int>> mapa, EntityManager& em, int miposx, int miposz) const{
-
-    // Si la casilla no es ni 0, ni 9 (vacias) ni tampoco esta entre 10 y 17 (powerup) no es una casilla valida a la que ir
-    // MENCIONAR MANUEL LOGICA DE MATRIZ
-    
-    if((mapa[miposz][miposx] != 0 && mapa[miposz][miposx] != 9) && !(mapa[miposz][miposx] > 9 && mapa[miposz][miposx] < 18)){
-        return false;
-    }
-
-    bool esSalva = true;
-    int nComprobaciones = 3;
-
-    // Por cada entidad
-    for(Entity entidad : em.getEntities()) {
-        // De tipo bomba
-        if(entidad.type == EntityType::BOMBA) {
-            auto &bombapos = em.fisicas.get(entidad.fisica_key);
-
-            // Si esta en la misma file y en el otro eje esta a menos de 3
-            if(bombapos.tileX == miposx && abs(bombapos.tileZ - miposz) <= nComprobaciones) {
-                // En principio no esta a salvo pero
-                esSalva= false;
-
-                // Revisa que la casilla tenga bloques adyacentes nComprobaciones rango
-                for(int i=1; i<nComprobaciones; i++) {
-
-                    // Comprueba que no se salga del mapa si se intenta comprobar una esquina
-                    if(miposz+i < mapa.size() && miposz-i >= 0 && miposx < mapa[0].size() && miposx >= 0) {
-
-                        // Si es bomba arriba o abajo
-                        if(mapa[miposz+i][miposx] == 7) {
-                            break;
-                        }
-                        if(mapa[miposz-i][miposx] == 7) {
-                            break;
-                        }
-
-                        // Si es bloque arriba o abajo (hace falta meter los bloques no destruibles tambien, no?)
-                        if(bombapos.tileZ > miposz && mapa[miposz+i][miposx] == 1) {
-                            esSalva= true;
-                            break;
-                        }
-                        if(bombapos.tileZ < miposz && mapa[miposz-i][miposx] == 1) {
-                            esSalva= true;
-                            break;
-                        }
-                    }
-                }
-            }
-            // Si esta en la misma columna repite el proceso de arriba
-            if(bombapos.tileZ == miposz && abs(bombapos.tileX - miposx) <= nComprobaciones) {
-                esSalva= false;
-                for(int i=1; i<nComprobaciones; i++) {
-                    if(mapa[miposz][miposx+i] == 7) {
-                        break;
-                    }
-                    if(mapa[miposz][miposx-i] == 7) {
-                        break;
-                    }
-                    if(bombapos.tileX > miposx && mapa[miposz][miposx+i] == 1) {
-                        esSalva= true;
-                        break;
-                    }
-                    if(bombapos.tileX < miposx && mapa[miposz][miposx-i] == 1) {
-                        esSalva= true;
-                        break;
-                    }
-                }
-            }
-        }
-    }
-    // True si esta a salvo, false si esta en peligro
-    return esSalva;
 }
 
 // Actualiza el camino y calcula la velocidad hacia el próximo nodo
