@@ -64,61 +64,54 @@ int main()
     seleccionPersonajes.inicializarEscena(&ESM);
     motorRaylib.iniciarCrono();
 
-    while (motorRaylib.run())
-    {
-        motorRaylib.tick();
-        
-        while (motorRaylib.canUpdate()) {
-            ESM.actualizar();
+    while(motorRaylib.run()){
+        motorRaylib.getMotorDeJuego().GuardarInicioDeFrame(); // ← Calcula delta y suma al acumulador
+
+        // Update en pasos fijos
+    while (motorRaylib.getMotorDeJuego().acumulador >= motorRaylib.getMotorDeJuego().tiempoPorFrame) {
+        ESM.actualizar();   // Actualiza la escena actual
+        motorRaylib.getMotorDeJuego().acumulador -= motorRaylib.getMotorDeJuego().tiempoPorFrame;
+    }
+        if(motorRaylib.run()){
+            ESM.renderizar();   // Renderiza la escena actual
         }
 
-        if (motorRaylib.canRender())
-        {
-            ESM.renderizar(); // Renderiza la escena actual}
-        }
-        motorRaylib.getMotorDeJuego().actualizarPantalla();
-        // parte que recibe si hay que cambiar de escena
-        if (ESM.estado == 0)
-        {
+
+        //parte que recibe si hay que cambiar de escena
+        if(ESM.estado == 0){
             ESM.ActualmenteUsada = &menu;
         }
-        else if (ESM.estado == 1)
-        {
+        else if(ESM.estado == 1){
             ESM.ActualmenteUsada = &juego;
         }
-        else if (ESM.estado == 2)
-        {
+        else if(ESM.estado == 2){
             ESM.ActualmenteUsada = &intro;
         }
-        else if (ESM.estado == 3)
-        {
+        else if(ESM.estado == 3){
             ESM.ActualmenteUsada = &ajustes;
         }
-        else if (ESM.estado == 4)
-        {
+        else if(ESM.estado == 4){
             ESM.ActualmenteUsada = &seleccion;
         }
-        else if (ESM.estado == 5)
-        {
+        else if(ESM.estado == 5){
             ESM.ActualmenteUsada = &pintura;
         }
-        else if (ESM.estado == 6)
-        {
+        else if(ESM.estado == 6){
             ESM.ActualmenteUsada = &gameOver;
         }
-        else if (ESM.estado == 7)
-        {
+        else if(ESM.estado == 7){
             ESM.ActualmenteUsada = &win;
         }
-        else if (ESM.estado == 8)
-        {
+        else if(ESM.estado == 8){
             ESM.ActualmenteUsada = &controles;
         }
-        else if (ESM.estado == 9)
-        {
+        else if(ESM.estado == 9){
             ESM.ActualmenteUsada = &seleccionPersonajes;
         }
+
+
     }
 
     return 0;
 }
+
