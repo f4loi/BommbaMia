@@ -230,9 +230,12 @@ bool IASystem::iaStepPintura(EntityManager &em, Entity &entidad, std::vector<std
         iaComponent.peligrosidad       = peligrosidadEnUnPunto(em, entidad, mapa);
         iaComponent.distanciaPW        = distanciaPowerUp(em, entidad);
         iaComponent.pwObtenidos        = pwObtenidos(em, entidad);
+        iaComponent.areaNidos          = calcularEspacioLibre(em,entidad,mapa);             // Area de nidos
         iaComponent.bloquesTotales     = bloquesTotales(em, mapa);
         iaComponent.distanciaNPC       = enemigosCercanos(em, entidad);
         iaComponent.bombaCercana       = bombasCercanas(em, entidad, mapa);
+        iaComponent.puedePW            = alcanzaUnPW(em, entidad, mapa); // Indica si el NPC puede recoger un powerup
+
 
         iaComponent.sliceStep = 1;
         return false;
