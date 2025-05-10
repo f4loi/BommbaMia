@@ -7,6 +7,11 @@
 #include <thread>
 #include <chrono>
 
+//ESTA FUNCION ES PARA EL TAMAÑO DE LA PANTALLA, NO HACE FALTA QUE SEA DE LA CLASE, YA QUE ES COMO UNA FUNCION GLOBAL
+void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
+    glViewport(0, 0, width, height);
+}
+
 BellotaEngine::BellotaEngine(){
     window = nullptr;
     int w = 800;
@@ -50,6 +55,9 @@ void BellotaEngine::inicializarMotor(int const w, int const h, const std::string
 
     // Hago que la ventana sea el contexto actual de opengl(QUE SEA LA VENTANA QUE SE VE)
     glfwMakeContextCurrent(window);
+
+    // Registrar el callback de tamaño de framebuffer, ESTO ES PARA REAJUSSTAR EL TAMAÑO DE LA PANTALLA
+    glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 
     // Inicializar GLEW, para cargar las funciones de opengl(PARA PODER USAR LAS FUNCIONES DE OPENGL)
     glewExperimental = GL_TRUE; // Habilita funciones modernas de OpenGL
