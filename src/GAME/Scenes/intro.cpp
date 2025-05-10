@@ -9,6 +9,34 @@ Intro::Intro()
     soundSystem = std::make_unique<SoundSystem>(
         std::make_unique<FmodSoundEngine>(em),
         &em);
+
+        //todas las rutas de los modelos a cargar
+        rutasParaCargar = {
+            "assets/modelos/bomba.obj",
+            "assets/modelos/bombDOWN.obj",
+            "assets/modelos/bombUP.obj",
+            "assets/modelos/rangeUP.obj",
+            "assets/modelos/rangeDOWN.obj",
+            "assets/modelos/rangeMAX.obj",
+            "assets/modelos/speedUP.obj",
+            "assets/modelos/speedDOWN.obj",
+            "assets/modelos/pushBOMBS.obj",
+            "assets/modelos/explosionProvisional.obj",
+            "assets/modelos/taburetes.obj",
+            "assets/modelos/sillasPoker.obj",
+            "assets/modelos/sillasNormales.obj",
+            "assets/modelos/mesas.obj",
+            "assets/modelos/poker.obj",
+            "assets/modelos/estanterias.obj",
+            "assets/modelos/perchero.obj",
+            "assets/modelos/pianola.obj",
+            "assets/modelos/alfombra.obj",
+            "assets/modelos/barra.obj",
+            "assets/modelos/musica.obj",
+            "assets/modelos/paredes.obj",
+            "assets/modelos/suelo.obj"
+        };
+        indiceCarga = 0;
 }
 
 Intro::~Intro()
@@ -66,41 +94,51 @@ void Intro::bucleIntroUpdate()
         }
         else
         {
-
             alpha -= 0.01f; // Decrementar opacidad
             if (alpha <= 0.0f)
             {
-                // Cuando la animación del logo termina, cambiamos a la siguiente etapa
+                // Cuando termina la animación, ocultamos el logo y empezamos a cargar
                 logoVisible = false;
 
-                // Agregar el sprite del juego al GUIManager
-                int logoX = 1280 / 2 - 270;           // Centrado horizontalmente
-                int logoY = 720 / 2 - 200;            // Posición vertical
-                int logoWidth = 400;                  // Ancho del sprite
-                int logoHeight = 200;                 // Alto del sprite
-                float logoScale = 1.0f;               // Escala predeterminada
-                float logoRotation = 0.0f;            // Sin rotación
-                MiColor logoTint(255, 255, 255, 255); // Blanco (sin cambios de color)
+                // Aquí podrías añadir código para mostrar una pantalla de carga si quieres
             }
         }
     }
     else
     {
-        this->getESM()->SetAnterior(2);
-        this->getESM()->cambiarEstado("Menu");
+        pantallasDeCarga = true;
+        // Ya terminó la animación, ahora carga poco a poco los recursos
+        if (indiceCarga < rutasParaCargar.size())
+        {
+            motorRaylib.getMotorDeJuego().PrecargarRecursosMalla(rutasParaCargar[indiceCarga]);
+            indiceCarga++;
+            if(indiceCarga == rutasParaCargar.size()){
+                recursosCargados = true;
+            }
+        }
+        else
+        {
+            if(recursosCargados == true){
+            // Solo cambiamos de estado cuando todos los recursos estén cargados
+            this->getESM()->SetAnterior(2);
+            this->getESM()->cambiarEstado("Menu");
+            }
+        }
     }
+
     // soundSystem->update(GetFrameTime());
 }
+
 
 void Intro::bucleIntroRender()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     motorRaylib.empezarEscena();
 
-    if (logoVisible)
+    if (logoVisible || pantallasDeCarga)
     {
         // Renderizar el logo inicial con la opacidad ajustada por alpha
-        motorRaylib.introRender(alpha);
+        motorRaylib.introRender(alpha, pantallasDeCarga);
     }
     else
     {

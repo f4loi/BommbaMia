@@ -840,55 +840,6 @@ void ElMotorRaylib::iniciarMotor()
         // para pintar debugger
         pintaDebugger = true;
 
-        // carga de modelos, para que sea mas a meno en partida
-        const std::string &nombre = "assets/modelos/bomba.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombre);
-        const std::string &nombre2 = "assets/modelos/bombDOWN.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombre2);
-        const std::string &nombre3 = "assets/modelos/bombUP.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombre3);
-        const std::string &nombre4 = "assets/modelos/rangeUP.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombre4);
-        const std::string &nombre5 = "assets/modelos/rangeDOWN.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombre5);
-        const std::string &nombre6 = "assets/modelos/rangeMAX.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombre6);
-        const std::string &nombre7 = "assets/modelos/speedUP.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombre7);
-        const std::string &nombre8 = "assets/modelos/speedDOWN.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombre8);
-        const std::string &nombre9 = "assets/modelos/pushBOMBS.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombre9);
-        const std::string &nombre10 = "assets/modelos/explosionProvisional.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombre10);
-
-        const std::string &nombred = "assets/modelos/taburetes.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombre);
-        const std::string &nombred2 = "assets/modelos/sillasPoker.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombred2);
-        const std::string &nombred3 = "assets/modelos/sillasNormales.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombred3);
-        const std::string &nombred4 = "assets/modelos/mesas.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombred4);
-        const std::string &nombred5 = "assets/modelos/poker.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombred5);
-        const std::string &nombred6 = "assets/modelos/estanterias.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombred6);
-        const std::string &nombred7 = "assets/modelos/perchero.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombred7);
-        const std::string &nombred8 = "assets/modelos/pianola.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombred8);
-        const std::string &nombred9 = "assets/modelos/alfombra.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombred9);
-        const std::string &nombred10 = "assets/modelos/barra.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombred10);
-        const std::string &nombred11 = "assets/modelos/musica.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombred11);
-        const std::string &nombred12 = "assets/modelos/paredes.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombred12);
-        const std::string &nombred13 = "assets/modelos/suelo.obj";
-        MotorDeJuegoPropio.PrecargarRecursosMalla(nombred13);
-
         //particulas
         crearParticulasGame();
     }
@@ -1151,22 +1102,51 @@ int ElMotorRaylib::GetAnchuraPantalla()
     return width_;
 }
 
-void ElMotorRaylib::introRender(float alpha)
+void ElMotorRaylib::introRender(float alpha, bool pantallasDeCarga)
 {
-    MiColor colorFondo(217, 181, 137, 255);
-    // ClearBackground({colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a}); // Fondo personalizado
-    MotorDeJuegoPropio.limpiarPantalla(colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a);
+    if(pantallasDeCarga == false){
+        MiColor colorFondo(217, 181, 137, 255);
+        // ClearBackground({colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a}); // Fondo personalizado
+        MotorDeJuegoPropio.limpiarPantalla(colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a);
 
-    const std::string &nombre = "assets/sprites/almondLogo.png";
-    int logoX = -1;            // Centrado horizontalmente
-    int logoY = -1;            // Posición vertical
-    float logoScale = 1.0f;    // Escala predeterminada
-    float logoRotation = 0.0f; // Sin rotación
+        const std::string &nombre = "assets/sprites/almondLogo.png";
+        int logoX = -1;            // Centrado horizontalmente
+        int logoY = -1;            // Posición vertical
+        float logoScale = 1.0f;    // Escala predeterminada
+        float logoRotation = 0.0f; // Sin rotación
 
-    // // Dibujar la textura con transparencia controlada por alpha
-    MiColor colorLogo(255, 255, 255, static_cast<int>(alpha * 255)); // Transparencia basada en alpha
+        // // Dibujar la textura con transparencia controlada por alpha
+        MiColor colorLogo(255, 255, 255, static_cast<int>(alpha * 255)); // Transparencia basada en alpha
 
-    DibujarTextura(nombre, logoX, logoY, logoScale, logoRotation, colorLogo);
+        DibujarTextura(nombre, logoX, logoY, logoScale, logoRotation, colorLogo);
+    }
+    if(pantallasDeCarga == true){
+        MiColor colorFondo2(43,14,0,255);
+        MotorDeJuegoPropio.limpiarPantalla(colorFondo2.r, colorFondo2.g, colorFondo2.b, colorFondo2.a);
+        const std::string &nombre2 = "assets/sprites/PantallasDeCarga/pantallaDeCarga1.png";
+        int logoX = -1;            // Centrado horizontalmente
+        int logoY = -1;            // Posición vertical
+        float logoScale = 1.0f;    // Escala predeterminada
+        float logoRotation = 0.0f; // Sin rotación
+        MiColor fondo(255, 255, 255, 255);
+        DibujarTextura(nombre2, logoX, logoY, logoScale, logoRotation, fondo);
+        const std::string &nombre3 = "assets/sprites/PantallasDeCarga/cargandoPantalla.png";
+        DibujarTextura(nombre3, 100, 20, logoScale, logoRotation, fondo);
+        const std::string &nombre4 = "assets/sprites/PantallasDeCarga/cargandoPantallaPunto.png";
+        tiempoPantallaDeCargaPuntos += 1;
+        if(tiempoPantallaDeCargaPuntos >= 1){
+            DibujarTextura(nombre4, 500, 50, logoScale, logoRotation, fondo);
+        }
+        if(tiempoPantallaDeCargaPuntos >= 2){
+            DibujarTextura(nombre4, 530, 50, logoScale, logoRotation, fondo);
+        }
+        if(tiempoPantallaDeCargaPuntos >= 3){
+            DibujarTextura(nombre4, 560, 50, logoScale, logoRotation, fondo);
+        } 
+        if(tiempoPantallaDeCargaPuntos >= 4){
+            tiempoPantallaDeCargaPuntos = 0;
+        }
+    }
 }
 
 void ElMotorRaylib::dibujaTiempoInicial(int tiempo, bool animacion)
@@ -3027,4 +3007,54 @@ void ElMotorRaylib::generarChispas(glm::vec3 origen, int cantidad) {
             it->setTextura(nullptr);
         }
     }
+}
+
+void ElMotorRaylib::cargarTodosLosRecursos() {
+    const std::string &nombre = "assets/modelos/bomba.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombre);
+    const std::string &nombre2 = "assets/modelos/bombDOWN.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombre2);
+    const std::string &nombre3 = "assets/modelos/bombUP.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombre3);
+    const std::string &nombre4 = "assets/modelos/rangeUP.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombre4);
+    const std::string &nombre5 = "assets/modelos/rangeDOWN.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombre5);
+    const std::string &nombre6 = "assets/modelos/rangeMAX.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombre6);
+    const std::string &nombre7 = "assets/modelos/speedUP.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombre7);
+    const std::string &nombre8 = "assets/modelos/speedDOWN.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombre8);
+    const std::string &nombre9 = "assets/modelos/pushBOMBS.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombre9);
+    const std::string &nombre10 = "assets/modelos/explosionProvisional.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombre10);
+
+    const std::string &nombred = "assets/modelos/taburetes.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred);
+    const std::string &nombred2 = "assets/modelos/sillasPoker.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred2);
+    const std::string &nombred3 = "assets/modelos/sillasNormales.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred3);
+    const std::string &nombred4 = "assets/modelos/mesas.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred4);
+    const std::string &nombred5 = "assets/modelos/poker.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred5);
+    const std::string &nombred6 = "assets/modelos/estanterias.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred6);
+    const std::string &nombred7 = "assets/modelos/perchero.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred7);
+    const std::string &nombred8 = "assets/modelos/pianola.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred8);
+    const std::string &nombred9 = "assets/modelos/alfombra.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred9);
+    const std::string &nombred10 = "assets/modelos/barra.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred10);
+    const std::string &nombred11 = "assets/modelos/musica.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred11);
+    const std::string &nombred12 = "assets/modelos/paredes.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred12);
+    const std::string &nombred13 = "assets/modelos/suelo.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred13);
 }

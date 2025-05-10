@@ -54,6 +54,12 @@ private:
     std::unique_ptr<SoundSystem> soundSystem;
     EntityManager em;
 
+    //pantalla de carga
+    std::vector<std::string> rutasParaCargar;
+    bool recursosCargados = false;
+    size_t indiceCarga;
+    bool pantallasDeCarga = false;
+
 };
 
 #endif 
