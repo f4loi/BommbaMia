@@ -1130,6 +1130,22 @@ void ElMotorRaylib::introRender(float alpha, bool pantallasDeCarga)
         float logoRotation = 0.0f; // Sin rotación
         MiColor fondo(255, 255, 255, 255);
         DibujarTextura(nombre2, logoX, logoY, logoScale, logoRotation, fondo);
+        const std::string &nombre3 = "assets/sprites/PantallasDeCarga/cargandoPantalla.png";
+        DibujarTextura(nombre3, 100, 20, logoScale, logoRotation, fondo);
+        const std::string &nombre4 = "assets/sprites/PantallasDeCarga/cargandoPantallaPunto.png";
+        tiempoPantallaDeCargaPuntos += 1;
+        if(tiempoPantallaDeCargaPuntos >= 1){
+            DibujarTextura(nombre4, 500, 50, logoScale, logoRotation, fondo);
+        }
+        if(tiempoPantallaDeCargaPuntos >= 2){
+            DibujarTextura(nombre4, 530, 50, logoScale, logoRotation, fondo);
+        }
+        if(tiempoPantallaDeCargaPuntos >= 3){
+            DibujarTextura(nombre4, 560, 50, logoScale, logoRotation, fondo);
+        } 
+        if(tiempoPantallaDeCargaPuntos >= 4){
+            tiempoPantallaDeCargaPuntos = 0;
+        }
     }
 }
 

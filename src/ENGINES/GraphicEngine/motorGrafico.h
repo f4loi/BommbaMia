@@ -408,6 +408,9 @@ private:
     bool iniciadoYa = false;
 
     std::vector<AlmondParticula> particulas;
+
+    //Pantalla de carga
+    int tiempoPantallaDeCargaPuntos = 0;
 };
 
 #endif // MOTORRAYLIB_H
