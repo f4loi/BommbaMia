@@ -376,11 +376,15 @@ float IASystem::enemigosCercanos(EntityManager& em, Entity& entidad) const {
     // int iterator = 0;
 
     for(auto& e : em.getEnemies(entidad)){
-        if (!em.fisicas.get(e.fisica_key).estaMuerto) {
-            // enemigosPos[iterator] = {em.fisicas.get(e.fisica_key).tileX, em.fisicas.get(e.fisica_key).tileZ};
-            enemigosPos.push_back({em.fisicas.get(e.fisica_key).tileX, em.fisicas.get(e.fisica_key).tileZ});
-            // iterator++;
+        if(e.type == EntityType::NPC || e.type == EntityType::PLAYER)    
+        {
+            if (!em.fisicas.get(e.fisica_key).estaMuerto) {
+                // enemigosPos[iterator] = {em.fisicas.get(e.fisica_key).tileX, em.fisicas.get(e.fisica_key).tileZ};
+                enemigosPos.push_back({em.fisicas.get(e.fisica_key).tileX, em.fisicas.get(e.fisica_key).tileZ});
+                // iterator++;
+            }
         }
+        
     }
 
     // Si no hay enemigos, peligrosidad = 0

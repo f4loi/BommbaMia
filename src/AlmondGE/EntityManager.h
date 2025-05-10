@@ -144,8 +144,10 @@ public:
      * Borra todas las entidades y sus componentes asociados, y reinicia el contador de IDs.
      */
     void clear();
-    std::array<Entity,3> getEnemies(Entity& entidad);
+    std::vector<Entity> getEnemies(Entity& entidad);
 
+
+    void forEachErase(EntityType tipo);
 
 
     // Slotmaps para la gestión de componentes:

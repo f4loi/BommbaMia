@@ -454,9 +454,8 @@ void Juego::reset()
     compruebaJuego = true;
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
 
-    iniciarEntidades();
     iniciarMap();
-    iniciarIA();
+    
     motorRaylib.getMotorDeJuego().Reset();
     motorRaylib.ResetDibujadoDeMapa();
     motorRaylib.iniciarMotor();
@@ -465,6 +464,7 @@ void Juego::reset()
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
     mapSystem.printMap();
+    boolEntidades = false;
 }
 
 // ================================================================

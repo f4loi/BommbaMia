@@ -309,20 +309,17 @@ void EntityManager::clear()
     nextId = 0;
 }
 
-std::array<Entity,3> EntityManager::getEnemies(Entity& entidad) {
-    std::array<Entity,3> enemigos;
-    int contador = 0;
+std::vector<Entity> EntityManager::getEnemies(Entity& entidad) {
+    std::vector<Entity> enemigos;
     for(auto& e : getEntitiesByType(EntityType::NPC)){
         if(e.getId() != entidad.getId()){
-            enemigos[contador] = e;
-            contador++;
+            enemigos.push_back(e);
         }
     }
-    
+
     for(auto& e : getEntitiesByType(EntityType::PLAYER)){
         if(e.getId() != entidad.getId()){
-            enemigos[contador] = e;
-            contador++;
+            enemigos.push_back(e);
         }
     }
 
@@ -346,4 +343,29 @@ int EntityManager::getPinturaId(int entityId)
 
     return bombFisica.pinturaId;
 
+}
+
+
+/**
+ * @brief Aplica una función a cada entidad de un tipo específico y las elimina.
+ *
+ * Itera sobre todas las entidades y, si coinciden con el tipo especificado, aplica la función dada
+ * y luego elimina la entidad.
+ *
+ * @param tipo Tipo de entidad a filtrar.
+ * @param func Función a aplicar a cada entidad filtrada.
+ */
+void EntityManager::forEachErase(EntityType tipo)
+{
+    for (auto it = entities_.begin(); it != entities_.end();)
+    {
+        if (it->type == tipo)
+        {
+            eraseEntity(it->id);
+        }
+        else
+        {
+            ++it;
+        }
+    }
 }
