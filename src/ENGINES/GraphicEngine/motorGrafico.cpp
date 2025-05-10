@@ -194,9 +194,9 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
             const std::string &nombre = "assets/modelos/personajes.obj";
             std::vector<std::string> rutasPersonaje;
             rutasPersonaje.push_back("assets/modelos/personajes.obj");
-            rutasPersonaje.push_back("assets/modelos/Personaje1 IDLE.obj");
-            rutasPersonaje.push_back("assets/modelos/bomba.obj");
-            rutasPersonaje.push_back("assets/modelos/pianola.obj");
+            // rutasPersonaje.push_back("assets/modelos/Personaje1 IDLE.obj");
+            // rutasPersonaje.push_back("assets/modelos/bomba.obj");
+            // rutasPersonaje.push_back("assets/modelos/pianola.obj");
             render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarAnimacionesYDevuelve(fisica.x, fisica.y, fisica.z, "personajes", rutasPersonaje);
             //render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
             //guardo mas animaciones
@@ -1478,7 +1478,21 @@ MiVector2 ElMotorRaylib::ObtenerPosicionMouse()
     // return {posicion.x, posicion.y}; // Convierte a MiVector2
     double x, y;
     glfwGetCursorPos(MotorDeJuegoPropio.getWindow(), &x, &y); // 'window' es el puntero a tu ventana de GLFW
-    return {static_cast<float>(x), static_cast<float>(y)};    // Convierte a MiVector2
+
+    //obtengo el tamaño actual de la pantalla
+    int windowWidth, windowHeight;
+    glfwGetFramebufferSize(MotorDeJuegoPropio.getWindow(), &windowWidth, &windowHeight);
+
+    float logicalWidth = GetAnchuraPantalla();
+    float logicalHeight = GetAlturaPantalla();
+
+    float scaleX = logicalWidth / windowWidth;
+    float scaleY = logicalHeight / windowHeight;
+
+    float logicalMouseX = x * scaleX;
+    float logicalMouseY = y * scaleY;
+
+    return {logicalMouseX, logicalMouseY};    // Convierte a MiVector2
 }
 
 // Verifica si un botón del mouse está siendo presionado
