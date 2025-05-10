@@ -5,8 +5,13 @@ out vec4 FragColor;
 
 in vec2 TexCoord;
 uniform sampler2D particleTexture;
+uniform bool usarTextura;
 
 void main() {
-    vec4 texColor = texture(particleTexture, TexCoord);
-    FragColor = texColor * particleColor;
+    if (usarTextura) {
+        vec4 texColor = texture(particleTexture, TexCoord);
+        FragColor = texColor * particleColor;
+    } else {
+        FragColor = particleColor; // SOLO color
+    }
 }
