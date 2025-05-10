@@ -211,8 +211,9 @@ public:
         Renderiza la intro del juego
         INPUTS:
             - el canal alpha para la transparencia del color
+            -bool para saber si pintar ya las pantallas de carga
     */
-    void introRender(float);
+    void introRender(float, bool);
 
     /*
         Método: dibujaTiempoInicial

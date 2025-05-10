@@ -58,6 +58,7 @@ private:
     std::vector<std::string> rutasParaCargar;
     bool recursosCargados = false;
     size_t indiceCarga;
+    bool pantallasDeCarga = false;
 
 };
 

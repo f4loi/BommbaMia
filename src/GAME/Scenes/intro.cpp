@@ -106,17 +106,23 @@ void Intro::bucleIntroUpdate()
     }
     else
     {
+        pantallasDeCarga = true;
         // Ya terminó la animación, ahora carga poco a poco los recursos
         if (indiceCarga < rutasParaCargar.size())
         {
             motorRaylib.getMotorDeJuego().PrecargarRecursosMalla(rutasParaCargar[indiceCarga]);
             indiceCarga++;
+            if(indiceCarga == rutasParaCargar.size()){
+                recursosCargados = true;
+            }
         }
         else
         {
+            if(recursosCargados == true){
             // Solo cambiamos de estado cuando todos los recursos estén cargados
             this->getESM()->SetAnterior(2);
             this->getESM()->cambiarEstado("Menu");
+            }
         }
     }
 
@@ -129,10 +135,10 @@ void Intro::bucleIntroRender()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     motorRaylib.empezarEscena();
 
-    if (logoVisible)
+    if (logoVisible || pantallasDeCarga)
     {
         // Renderizar el logo inicial con la opacidad ajustada por alpha
-        motorRaylib.introRender(alpha);
+        motorRaylib.introRender(alpha, pantallasDeCarga);
     }
     else
     {

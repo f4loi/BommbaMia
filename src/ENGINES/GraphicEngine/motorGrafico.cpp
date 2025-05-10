@@ -1102,22 +1102,35 @@ int ElMotorRaylib::GetAnchuraPantalla()
     return width_;
 }
 
-void ElMotorRaylib::introRender(float alpha)
+void ElMotorRaylib::introRender(float alpha, bool pantallasDeCarga)
 {
-    MiColor colorFondo(217, 181, 137, 255);
-    // ClearBackground({colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a}); // Fondo personalizado
-    MotorDeJuegoPropio.limpiarPantalla(colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a);
+    if(pantallasDeCarga == false){
+        MiColor colorFondo(217, 181, 137, 255);
+        // ClearBackground({colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a}); // Fondo personalizado
+        MotorDeJuegoPropio.limpiarPantalla(colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a);
 
-    const std::string &nombre = "assets/sprites/almondLogo.png";
-    int logoX = -1;            // Centrado horizontalmente
-    int logoY = -1;            // Posición vertical
-    float logoScale = 1.0f;    // Escala predeterminada
-    float logoRotation = 0.0f; // Sin rotación
+        const std::string &nombre = "assets/sprites/almondLogo.png";
+        int logoX = -1;            // Centrado horizontalmente
+        int logoY = -1;            // Posición vertical
+        float logoScale = 1.0f;    // Escala predeterminada
+        float logoRotation = 0.0f; // Sin rotación
 
-    // // Dibujar la textura con transparencia controlada por alpha
-    MiColor colorLogo(255, 255, 255, static_cast<int>(alpha * 255)); // Transparencia basada en alpha
+        // // Dibujar la textura con transparencia controlada por alpha
+        MiColor colorLogo(255, 255, 255, static_cast<int>(alpha * 255)); // Transparencia basada en alpha
 
-    DibujarTextura(nombre, logoX, logoY, logoScale, logoRotation, colorLogo);
+        DibujarTextura(nombre, logoX, logoY, logoScale, logoRotation, colorLogo);
+    }
+    if(pantallasDeCarga == true){
+        MiColor colorFondo2(43,14,0,255);
+        MotorDeJuegoPropio.limpiarPantalla(colorFondo2.r, colorFondo2.g, colorFondo2.b, colorFondo2.a);
+        const std::string &nombre2 = "assets/sprites/PantallasDeCarga/pantallaDeCarga1.png";
+        int logoX = -1;            // Centrado horizontalmente
+        int logoY = -1;            // Posición vertical
+        float logoScale = 1.0f;    // Escala predeterminada
+        float logoRotation = 0.0f; // Sin rotación
+        MiColor fondo(255, 255, 255, 255);
+        DibujarTextura(nombre2, logoX, logoY, logoScale, logoRotation, fondo);
+    }
 }
 
 void ElMotorRaylib::dibujaTiempoInicial(int tiempo, bool animacion)
