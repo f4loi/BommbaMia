@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{5575b755-ce5e-4ce4-bf6b-63fd5b748c29}">
+		<property name="note">
+			<value>Obtenido desde banco de sonidos externo
+
+Bits por muestra: 32, Tasa de bits: 23 kb/s
+
+APico: -17dBFS</value>
+		</property>
 		<property name="assetPath">
 			<value>Externos/Ambiente ciudad.ogg</value>
 		</property>

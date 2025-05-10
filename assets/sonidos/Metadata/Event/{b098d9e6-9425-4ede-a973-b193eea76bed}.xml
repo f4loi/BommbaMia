@@ -69,7 +69,7 @@ Algunos efectos que hemos añadido han sido de panorama y de pitchShifter para q
 			<destination>{66354692-9a58-4bff-8cd6-f4dc97353f2f}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{3da19f8d-52cd-4ea1-b520-c558d94d43ab}</destination>
+			<destination>{e0b6f322-95e4-457f-a20d-db861dd0bb37}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{96655254-ccec-461e-aafb-63ddfeb2be17}" />

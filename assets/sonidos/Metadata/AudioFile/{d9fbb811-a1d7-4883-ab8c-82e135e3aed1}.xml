@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{d9fbb811-a1d7-4883-ab8c-82e135e3aed1}">
+		<property name="note">
+			<value>Obtenido desde banco de sonidos externo
+
+Bits por muestra: 32, Tasa de bits: 40 kb/s
+
+APico: -12 dBFS</value>
+		</property>
 		<property name="assetPath">
 			<value>Externos/musica_callejera(ambiente).ogg</value>
 		</property>

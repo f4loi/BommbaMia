@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{b7257a37-4fe6-494a-90d9-44f66a68adb7}">
+		<property name="note">
+			<value>Obtenido desde banco de sonidos externo
+
+Bits por muestra: 32, Tasa de bits: 40 kb/s
+
+APico: -7 dBFS</value>
+		</property>
 		<property name="assetPath">
 			<value>Externos/level-up voice.ogg</value>
 		</property>

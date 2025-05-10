@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{0d14629b-5948-486d-a7b8-f19982264ab7}">
+		<property name="note">
+			<value>Obtenido desde banco de sonidos externo
+
+Bits por muestra: 32
+
+APico:</value>
+		</property>
 		<property name="assetPath">
 			<value>Externos/efecto2.ogg</value>
 		</property>

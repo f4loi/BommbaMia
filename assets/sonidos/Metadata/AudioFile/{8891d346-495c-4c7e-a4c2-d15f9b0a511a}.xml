@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{8891d346-495c-4c7e-a4c2-d15f9b0a511a}">
-		<property name="note" />
+		<property name="note">
+			<value>Obtenido desde banco de sonidos externo
+
+Bits por muestra: 32
+
+APico: -10 dBFS</value>
+		</property>
 		<property name="assetPath">
 			<value>Externos/itemVelocidad.ogg</value>
 		</property>

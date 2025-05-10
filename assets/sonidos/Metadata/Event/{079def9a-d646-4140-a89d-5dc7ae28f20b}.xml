@@ -64,7 +64,7 @@ Le hemos cambiado los parametros un poco con MultibandEQ</value>
 			<destination>{1188ac2a-5ac8-4952-beae-c25d61c38a49}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{3da19f8d-52cd-4ea1-b520-c558d94d43ab}</destination>
+			<destination>{e0b6f322-95e4-457f-a20d-db861dd0bb37}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{d0fd1946-f25c-476f-83be-7cabee7e5987}" />

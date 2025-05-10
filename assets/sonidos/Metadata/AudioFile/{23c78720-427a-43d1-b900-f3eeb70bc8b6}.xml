@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{23c78720-427a-43d1-b900-f3eeb70bc8b6}">
+		<property name="note">
+			<value>Obtencion: Compuesto, tocado y grabado por nosotros mismos. (En el estudio de grabacion de un familiar nuestro).
+
+Bits por muestra: 32, Tasa de bits: 23 kb/s
+
+APico: </value>
+		</property>
 		<property name="assetPath">
 			<value>Musica/musica.ogg</value>
 		</property>

@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{e1bacefb-35fc-4f87-b15d-bf07e7d43e6f}">
+		<property name="note">
+			<value>Obtenido desde banco de sonidos externo
+
+Bits por muestra: 32, Tasa de bits: 26 kb/s
+
+APico: -12 dBFS</value>
+		</property>
 		<property name="assetPath">
 			<value>Externos/level-up italiano.ogg</value>
 		</property>

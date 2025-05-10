@@ -63,7 +63,7 @@ Le hemos bajado la ganancia</value>
 			<destination>{8791f7f4-50d6-455d-a170-d40238bc4df5}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{3da19f8d-52cd-4ea1-b520-c558d94d43ab}</destination>
+			<destination>{e0b6f322-95e4-457f-a20d-db861dd0bb37}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{b07cc84d-2b32-46f1-9b6a-e05228c7c26d}" />
@@ -85,7 +85,6 @@ Le hemos bajado la ganancia</value>
 		<property name="key">
 			<value>Rol</value>
 		</property>
-		<property name="value" />
 	</object>
 	<object class="EventMixerMaster" id="{7ebc544f-8e35-452f-aa57-5d47c169b7a6}">
 		<relationship name="effectChain">

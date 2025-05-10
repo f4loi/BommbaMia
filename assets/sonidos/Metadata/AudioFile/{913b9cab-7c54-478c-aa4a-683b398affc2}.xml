@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{913b9cab-7c54-478c-aa4a-683b398affc2}">
+		<property name="note">
+			<value>Obtencion: Grabado en el estudio, encendiendo un mechero
+
+Tasa de bits: 72 kb/s
+
+APico: -6 dBFS</value>
+		</property>
 		<property name="assetPath">
 			<value>Grabados/mechero3.ogg</value>
 		</property>

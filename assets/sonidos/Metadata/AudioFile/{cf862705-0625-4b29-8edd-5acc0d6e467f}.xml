@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{cf862705-0625-4b29-8edd-5acc0d6e467f}">
+		<property name="note">
+			<value>Obtencion: Grabado en el estudio, despegando una tira de belcro
+
+Tasa de bits: 86 kb/s
+
+APico: -6 dBFS</value>
+		</property>
 		<property name="assetPath">
 			<value>Grabados/belcro.ogg</value>
 		</property>

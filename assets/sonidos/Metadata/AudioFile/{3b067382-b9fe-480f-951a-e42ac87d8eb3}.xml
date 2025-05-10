@@ -1,18 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
-	<object class="AudioFile" id="{03859040-bc1c-4fc5-8d46-0a9730beb89d}">
+	<object class="AudioFile" id="{3b067382-b9fe-480f-951a-e42ac87d8eb3}">
 		<property name="note">
 			<value>Obtencion: Grabado en el estudio, dejando caer monedas dentro de una copa de cristal
 
-Resolucion:
+Bits por muestra: 32, Tasa de bits: 70 kb/s
 
 APico: -5 dBFS</value>
 		</property>
 		<property name="assetPath">
 			<value>Grabados/monedas.ogg</value>
-		</property>
-		<property name="isStreaming">
-			<value>true</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>44.0999985</value>
@@ -21,7 +18,7 @@ APico: -5 dBFS</value>
 			<value>1</value>
 		</property>
 		<property name="length">
-			<value>15.692312925170068</value>
+			<value>1.6465079365079365</value>
 		</property>
 		<relationship name="masterAssetFolder">
 			<destination>{0081cce3-c8a1-473e-9ce8-0499efe8869e}</destination>

@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{55cbdd22-cd3c-4105-9ffe-6a49e654f655}">
+		<property name="note">
+			<value>Obtenido desde banco de sonidos externo
+
+Tasa de bits: 86 kb/s
+
+APico: -9 dBFS</value>
+		</property>
 		<property name="assetPath">
 			<value>Externos/no puedes subir mas volumen.ogg</value>
 		</property>

@@ -64,7 +64,7 @@ Este sonido lo hemos sintetizado desde CSound</value>
 			<destination>{f162f52c-3e8a-4f6b-92e0-becaad51914b}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{3da19f8d-52cd-4ea1-b520-c558d94d43ab}</destination>
+			<destination>{e0b6f322-95e4-457f-a20d-db861dd0bb37}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{5ef3de55-01df-42b7-8af5-b4acb16f6a2e}" />

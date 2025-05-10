@@ -65,7 +65,7 @@ Hemos combinado dos sonidos de distintas monedas para ello.</value>
 			<destination>{39b607f1-510a-4607-ab1c-ec75c45d4ed4}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{3da19f8d-52cd-4ea1-b520-c558d94d43ab}</destination>
+			<destination>{e0b6f322-95e4-457f-a20d-db861dd0bb37}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{09e9c0a0-122a-47f3-a21b-5b8d152ff193}" />

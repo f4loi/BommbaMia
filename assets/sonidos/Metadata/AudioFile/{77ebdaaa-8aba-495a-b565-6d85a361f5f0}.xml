@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{77ebdaaa-8aba-495a-b565-6d85a361f5f0}">
+		<property name="note">
+			<value>Obtencion: Sintetizado desde CSound
+
+Tasa de bits: 23 kb/s
+</value>
+		</property>
 		<property name="assetPath">
 			<value>Sintetizados/zumbido_agudo.ogg</value>
 		</property>

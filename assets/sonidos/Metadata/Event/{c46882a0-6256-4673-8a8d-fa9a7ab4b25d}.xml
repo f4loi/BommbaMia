@@ -67,7 +67,7 @@ El primer sonido lo grabamos con una cerilla</value>
 			<destination>{1b1a6606-ff9a-4f43-8f84-7eb8e7a17172}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{3da19f8d-52cd-4ea1-b520-c558d94d43ab}</destination>
+			<destination>{e0b6f322-95e4-457f-a20d-db861dd0bb37}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{b5b0c158-e4fc-494b-b46f-2d51212f1f20}" />
@@ -266,7 +266,7 @@ El primer sonido lo grabamos con una cerilla</value>
 	</object>
 	<object class="AutomationPoint" id="{1e2d4b3d-04ba-4bf7-8c55-b0f6d9fb96fe}">
 		<property name="position">
-			<value>4</value>
+			<value>5</value>
 		</property>
 		<property name="value">
 			<value>1</value>

@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{5888ad7b-1a73-444d-bc3d-0539e5a879eb}">
+		<property name="note">
+			<value>Obtenido desde banco de sonidos externo
+
+Tasa de bits: 120 kb/s
+
+APico: -9 dBFS</value>
+		</property>
 		<property name="assetPath">
 			<value>Externos/cartoon pop.ogg</value>
 		</property>
