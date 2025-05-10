@@ -3028,3 +3028,53 @@ void ElMotorRaylib::generarChispas(glm::vec3 origen, int cantidad) {
         }
     }
 }
+
+void ElMotorRaylib::cargarTodosLosRecursos() {
+    const std::string &nombre = "assets/modelos/bomba.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombre);
+    const std::string &nombre2 = "assets/modelos/bombDOWN.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombre2);
+    const std::string &nombre3 = "assets/modelos/bombUP.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombre3);
+    const std::string &nombre4 = "assets/modelos/rangeUP.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombre4);
+    const std::string &nombre5 = "assets/modelos/rangeDOWN.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombre5);
+    const std::string &nombre6 = "assets/modelos/rangeMAX.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombre6);
+    const std::string &nombre7 = "assets/modelos/speedUP.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombre7);
+    const std::string &nombre8 = "assets/modelos/speedDOWN.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombre8);
+    const std::string &nombre9 = "assets/modelos/pushBOMBS.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombre9);
+    const std::string &nombre10 = "assets/modelos/explosionProvisional.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombre10);
+
+    const std::string &nombred = "assets/modelos/taburetes.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred);
+    const std::string &nombred2 = "assets/modelos/sillasPoker.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred2);
+    const std::string &nombred3 = "assets/modelos/sillasNormales.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred3);
+    const std::string &nombred4 = "assets/modelos/mesas.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred4);
+    const std::string &nombred5 = "assets/modelos/poker.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred5);
+    const std::string &nombred6 = "assets/modelos/estanterias.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred6);
+    const std::string &nombred7 = "assets/modelos/perchero.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred7);
+    const std::string &nombred8 = "assets/modelos/pianola.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred8);
+    const std::string &nombred9 = "assets/modelos/alfombra.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred9);
+    const std::string &nombred10 = "assets/modelos/barra.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred10);
+    const std::string &nombred11 = "assets/modelos/musica.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred11);
+    const std::string &nombred12 = "assets/modelos/paredes.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred12);
+    const std::string &nombred13 = "assets/modelos/suelo.obj";
+    MotorDeJuegoPropio.PrecargarRecursosMalla(nombred13);
+}

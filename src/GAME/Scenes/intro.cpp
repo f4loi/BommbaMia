@@ -9,6 +9,33 @@ Intro::Intro()
     soundSystem = std::make_unique<SoundSystem>(
         std::make_unique<FmodSoundEngine>(em),
         &em);
+
+        //todas las rutas de los modelos a cargar
+        rutasParaCargar = {
+            "assets/modelos/bomba.obj",
+            "assets/modelos/bombDOWN.obj",
+            "assets/modelos/bombUP.obj",
+            "assets/modelos/rangeUP.obj",
+            "assets/modelos/rangeDOWN.obj",
+            "assets/modelos/rangeMAX.obj",
+            "assets/modelos/speedUP.obj",
+            "assets/modelos/speedDOWN.obj",
+            "assets/modelos/pushBOMBS.obj",
+            "assets/modelos/explosionProvisional.obj",
+            "assets/modelos/taburetes.obj",
+            "assets/modelos/sillasPoker.obj",
+            "assets/modelos/sillasNormales.obj",
+            "assets/modelos/mesas.obj",
+            "assets/modelos/poker.obj",
+            "assets/modelos/estanterias.obj",
+            "assets/modelos/perchero.obj",
+            "assets/modelos/pianola.obj",
+            "assets/modelos/alfombra.obj",
+            "assets/modelos/barra.obj",
+            "assets/modelos/musica.obj",
+            "assets/modelos/paredes.obj",
+            "assets/modelos/suelo.obj"
+        };
 }
 
 Intro::~Intro()

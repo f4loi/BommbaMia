@@ -337,6 +337,8 @@ public:
     void generarHumo(glm::vec3 origen, int cantidad);
     void generarExplosion(glm::vec3 origen, int cantidad);
     void generarChispas(glm::vec3 origen, int cantidad);
+
+    void cargarTodosLosRecursos();
     
 private:
 
