@@ -2848,7 +2848,7 @@ void ElMotorRaylib::crearParticulasGame(){
         AlmondTextura* textu = MotorDeJuegoPropio.gestor.getRecurso<AlmondTextura>(nombre3);
         
         // Crear algunas partículas:
-        for (int i = 0; i < 40; ++i) { // 40 partículas de ejemplo
+        for (int i = 0; i < 100; ++i) { // 100 partículas de ejemplo
         glm::vec3 pos(
             static_cast<float>(rand() % 10 - 5), 
             static_cast<float>(rand() % 10 - 5), 
@@ -2943,7 +2943,8 @@ void ElMotorRaylib::generarExplosion(glm::vec3 origen, int cantidad) {
             // it->setTamanyo(tam);
             // Tamaño aleatorio más pequeño entre 0.3 y 0.4
             //float tam = 0.3f + static_cast<float>(rand() % 40) / 100.0f;
-            float tam = 0.7f + static_cast<float>(rand() % 90) / 100.0f;
+            //float tam = 0.7f + static_cast<float>(rand() % 90) / 100.0f;
+            float tam = 2.0f + static_cast<float>(rand() % 200) / 100.0f; // Rango: 2.0 - 4.0
             it->setTamanyo(tam);
 
              // Color fuego: mezcla de rojo, naranja y amarillo
@@ -2982,7 +2983,7 @@ void ElMotorRaylib::generarChispas(glm::vec3 origen, int cantidad) {
         });
 
         if (it != particulas.end()) {
-            it->setVida(0.3f); // vida muy corta
+            it->setVida(0.8f); // vida muy corta
             it->setPosicion(origen);
 
             // Tamaño pequeño entre 0.05 y 0.1
