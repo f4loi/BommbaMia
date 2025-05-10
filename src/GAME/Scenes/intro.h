@@ -56,8 +56,8 @@ private:
 
     //pantalla de carga
     std::vector<std::string> rutasParaCargar;
-    size_t indiceCarga = 0;
     bool recursosCargados = false;
+    size_t indiceCarga;
 
 };
 
