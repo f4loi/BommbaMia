@@ -42,7 +42,35 @@ struct SubMalla {
     AlmondShader* shaderVertex; 
     AlmondShader* shaderFragment;
 
+    // Cache de ubicaciones de uniformes
+    GLint modelLoc = -1;
+    GLint viewLoc = -1;
+    GLint projLoc = -1;
+    GLint viewPosLoc = -1;
+    GLint texLoc = -1;
+    GLint objectColorLoc = -1;
+    GLint ambLoc = -1;
+    GLint difLoc = -1;
+    GLint speLoc = -1;
+    GLint shiLoc = -1;
+    //GLint u_numLightsLoc = -1;
+
     SubMalla() : VAO(0), VBO(0), EBO(0), materialIndex(0) {}
+
+    //funcion que carga esto y evita hacerlo todo el rato
+    void cacheUniformLocations() {
+        modelLoc        = glGetUniformLocation(shaderProgram, "model");
+        viewLoc         = glGetUniformLocation(shaderProgram, "view");
+        projLoc         = glGetUniformLocation(shaderProgram, "projection");
+        viewPosLoc      = glGetUniformLocation(shaderProgram, "viewPos");
+        texLoc          = glGetUniformLocation(shaderProgram, "texture1");
+        objectColorLoc  = glGetUniformLocation(shaderProgram, "objectColor");
+        ambLoc          = glGetUniformLocation(shaderProgram, "amb");
+        difLoc          = glGetUniformLocation(shaderProgram, "dif");
+        speLoc          = glGetUniformLocation(shaderProgram, "spe");
+        shiLoc          = glGetUniformLocation(shaderProgram, "shi");
+        //u_numLightsLoc    = glGetUniformLocation(shaderProgram, "numLights");
+    }
 
     void cargarShaders(AlmondShader* shaderVertexPAS,AlmondShader* shaderFragmentPAS){
         shaderVertex = shaderVertexPAS;
@@ -64,7 +92,7 @@ struct SubMalla {
         glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);
         if (!success) {
             glGetProgramInfoLog(shaderProgram, 512, NULL, infoLog);
-            std::cerr << "Error linkeando el Shader Program: " << infoLog << std::endl;
+           // std::cerr << "Error linkeando el Shader Program: " << infoLog << std::endl;
         }
     // ----- CREAR Y COMPILAR SHADERS ----- SON DE PRUEBA, ESTE CODIGO SE BORRARA
 
@@ -102,17 +130,19 @@ struct SubMalla {
         // Desvincula el VAO (para terminar la configuración)
         glBindVertexArray(0);
 
+        cacheUniformLocations();
+
     }
 
     void draw(const glm::mat4& transformacion, const glm::mat4& view, const glm::mat4& projection, const std::vector<AlmondMaterial*>& materiales, const std::vector<int>& materialesIndex, const glm::vec3& campos, std::vector<AlmondNode*> luces) const{
         //std::cout << "Material Index: " << materialIndex << std::endl; // Esto funciona
             glUseProgram(shaderProgram);//aqui ira la funcion de usar del shader
              
-            GLint modelLoc = glGetUniformLocation(shaderProgram, "model");
-            GLint viewLoc  = glGetUniformLocation(shaderProgram, "view");
-            GLint projLoc  = glGetUniformLocation(shaderProgram, "projection");
-            GLint viewPosLoc  = glGetUniformLocation(shaderProgram, "viewPos");
-            GLint texLoc   = glGetUniformLocation(shaderProgram, "texture1");  // Ubicación de la textura en el shader
+            // GLint modelLoc = glGetUniformLocation(shaderProgram, "model");
+            // GLint viewLoc  = glGetUniformLocation(shaderProgram, "view");
+            // GLint projLoc  = glGetUniformLocation(shaderProgram, "projection");
+            // GLint viewPosLoc  = glGetUniformLocation(shaderProgram, "viewPos");
+            // GLint texLoc   = glGetUniformLocation(shaderProgram, "texture1");  // Ubicación de la textura en el shader
 
             // glUniformMatrix4fv(modelLoc, 1, GL_FALSE, &model[0][0]);
             // glUniformMatrix4fv(viewLoc, 1, GL_FALSE, &view[0][0]);
@@ -154,19 +184,19 @@ struct SubMalla {
                         textureIndex = aux->getId();
                     }
                 } else {
-                    std::cerr << "Error: Índice fuera de rango en materiales." << std::endl;
+                   // std::cerr << "Error: Índice fuera de rango en materiales." << std::endl;
                 }
             } else {
-                std::cerr << "MaterialIndex no encontrado en materialesIndex: " << materialIndex << std::endl;
+               // std::cerr << "MaterialIndex no encontrado en materialesIndex: " << materialIndex << std::endl;
             }
 
             // GLint lightPosLoc  = glGetUniformLocation(shaderProgram, "lightPos");
             // GLint lightColorLoc = glGetUniformLocation(shaderProgram, "lightColor");
-            GLint objectColorLoc = glGetUniformLocation(shaderProgram, "objectColor");
-            GLint ambLoc = glGetUniformLocation(shaderProgram, "amb");
-            GLint difLoc = glGetUniformLocation(shaderProgram, "dif");
-            GLint speLoc = glGetUniformLocation(shaderProgram, "spe");
-            GLint shiLoc = glGetUniformLocation(shaderProgram, "shi");
+            // GLint objectColorLoc = glGetUniformLocation(shaderProgram, "objectColor");
+            // GLint ambLoc = glGetUniformLocation(shaderProgram, "amb");
+            // GLint difLoc = glGetUniformLocation(shaderProgram, "dif");
+            // GLint speLoc = glGetUniformLocation(shaderProgram, "spe");
+            // GLint shiLoc = glGetUniformLocation(shaderProgram, "shi");
 
             // glUniform3fv(lightPosLoc, 1, glm::value_ptr(lightPos));
             // glUniform3fv(lightColorLoc, 1, glm::value_ptr(lightColor));
@@ -186,7 +216,7 @@ struct SubMalla {
 
                 auto* luz = dynamic_cast<AlmondEntidadLuz*>(entidad); // aseguramos que es luz
                 if (luz == nullptr) {
-                    std::cerr << "Advertencia: Nodo no contiene una luz válida\n";
+                    //std::cerr << "Advertencia: Nodo no contiene una luz válida\n";
                     continue;
                 }
 
