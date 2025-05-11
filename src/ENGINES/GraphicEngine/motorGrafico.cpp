@@ -638,8 +638,15 @@ void ElMotorRaylib::gameRender(EntityManager &em,
     ActivaPintadoDebbuger();
     if (!mapaPintado)
     {
-        dibujaMapa(mapMatrix.getMap());
-        pintarDecoraciones();
+        if(pintura){
+            dibujaMapa(mapMatrix.getMap());
+            pintarDecoraciones();
+        }
+        else{
+            dibujaMapa(mapMatrix.getMap());
+            pintarDecoracionesClasico();
+        }
+
     }
 
     // 1) Obtenemos el vector de todos los players
@@ -2577,6 +2584,34 @@ void ElMotorRaylib::pintarDecoraciones()
     const std::string &nombred12 = "assets/modelos/paredes.obj";
     MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred12, 0.0f, 2);
     const std::string &nombred13 = "assets/modelos/suelo.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred13, 0.0f, 2);
+}
+
+
+void ElMotorRaylib::pintarDecoracionesClasico(){
+    const std::string &nombred = "assets/modelos/edificioNaranja.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred, 0.0f, 3);
+    const std::string &nombred2 = "assets/modelos/edificioEsquina.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred2, 0.0f, 3);
+    const std::string &nombred3 = "assets/modelos/Pizzeria.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred3, 0.0f, 0);
+    const std::string &nombred4 = "assets/modelos/edificioNegro.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred4, 0.0f, 0);
+    const std::string &nombred5 = "assets/modelos/edificioVinos.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred5, 0.0f, 2);
+    const std::string &nombred6 = "assets/modelos/farolas.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred6, 0.0f, 3);
+    const std::string &nombred7 = "assets/modelos/mesas.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred7, 0.0f, 0);
+    const std::string &nombred8 = "assets/modelos/acera.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred8, 0.0f, 0);
+    const std::string &nombred9 = "assets/modelos/carretera.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred9, 0.0f, 0);
+    const std::string &nombred10 = "assets/modelos/cochePolicia.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred10, 0.0f, 2);
+    const std::string &nombred11 = "assets/modelos/cocheNaranja.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred11, 0.0f, 1);
+    const std::string &nombred13 = "assets/modelos/taxi.obj";
     MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred13, 0.0f, 2);
 }
 

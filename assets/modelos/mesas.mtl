@@ -1,11 +1,11 @@
-# Blender 4.3.2 MTL File: 'blocking de dentro.blend'
+# Blender 4.3.2 MTL File: 'blocking de FUERA.blend'
 # www.blender.org
 
-newmtl madera_perchero.001
-Ns 328.781219
+newmtl Marron.001
+Ns 250.000000
 Ka 1.000000 1.000000 1.000000
-Kd 0.150349 0.079919 0.033208
-Ks 0.123853 0.123853 0.123853
+Kd 0.196880 0.069346 0.008608
+Ks 0.500000 0.500000 0.500000
 Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
