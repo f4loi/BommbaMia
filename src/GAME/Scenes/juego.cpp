@@ -684,6 +684,8 @@ void Juego::comprobarEscena(EntityManager &em)
     if (contPlayer == rondasTotales)
     {
         contPlayer = contNPC = contNPC2 = contNPC3 = 0;
+        numPlayers = 0;
+        reset();
         getESM()->SetAnterior(1);
         getESM()->cambiarEstado("Win");
         return;
@@ -695,6 +697,7 @@ void Juego::comprobarEscena(EntityManager &em)
         {
             gameplay.determinarGanadorNPC(npcs[i].getId());
             contPlayer = contNPC = contNPC2 = contNPC3 = 0;
+            numPlayers = 0;
             getESM()->SetAnterior(1);
             getESM()->cambiarEstado("GameOver");
             return;

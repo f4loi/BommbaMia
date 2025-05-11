@@ -51,5 +51,6 @@ private:
     int contFrames = 0;
     bool boolRetraso = true;
     bool initBancosBool = true;
+    bool boolEntidades = true;
 };
 

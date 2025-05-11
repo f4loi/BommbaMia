@@ -240,6 +240,17 @@ void SelecPersonajes::bucleSelecPersonajesUpdate()
         motorRaylib.initCamara();
         setReset = true;
     }
+    if(boolEntidades)
+    {
+        auto players = em.getEntitiesByType(EntityType::PLAYER);
+        for(auto &player : players)
+        {
+            auto &jugadorRender = em.renders.get(player.render_key);
+            jugadorRender.SusDatosEnElArbol = nullptr;
+            jugadorRender.cargadoEnElArbol = false;
+        }
+        boolEntidades = false;
+    }
 
     manejarClicBoton();
     soundSystem->update();
@@ -358,6 +369,7 @@ void SelecPersonajes::manejarClicBoton()
                     Entity sonido = buscarSonido(7);
                     soundSystem->playSoundEffect(em, sonido);
                     initBancosBool = true;
+                    boolEntidades = true;
                     this->getESM()->SetAnterior(0);
                     this->getESM()->cambiarEstado("Juego");
                 }
@@ -366,6 +378,7 @@ void SelecPersonajes::manejarClicBoton()
                     Entity sonido = buscarSonido(8);
                     soundSystem->playSoundEffect(em, sonido);
                     initBancosBool = true;
+                    boolEntidades = true;
                     this->getESM()->SetAnterior(0);
                     this->getESM()->cambiarEstado("Pintura");
                 }
