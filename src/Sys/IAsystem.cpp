@@ -350,9 +350,9 @@ float IASystem::bombasCercanas(EntityManager& em, Entity& entidad, std::vector<s
             for(int j=posX-w;j<=posX+w;j++){
                 if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0 ){
                     if(i==posZ-w || i==posZ+w || j==posX-w || j==posX+w){
-                        if(mapa[i][j] == 7) {//BOMBA
+                        if(mapa[i][j] == BOMBA) {//BOMBA
                             sumaBombas += 1.0 / (1 + w);
-                        } else if (mapa[i][j] == 30) {//FUEGO
+                        } else if (mapa[i][j] == FUEGO) {//FUEGO
                             sumaFuegos += 1.0 / pow(1 + w, 2);
                         }
                     }
@@ -434,7 +434,7 @@ float IASystem::calcularEspacioLibre(EntityManager& em, Entity& entidad, std::ve
             if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0 ) {
                 if(mapa[i][j] != 1) {
                     calculatedSpace++;
-                    if(mapa[i][j] == 30 || mapa[i][j] == 7 || mapa[i][j] == 0) {
+                    if(mapa[i][j] == FUEGO || mapa[i][j] == BOMBA|| mapa[i][j] == 0) {
                         freeSpace++;
                     }
                 }
@@ -786,7 +786,7 @@ float IASystem::puntosSeguridadCasilla(int x, int y, const std::vector<std::vect
                                 //Me he topado con un rompible
                                 Up_Right_Down_Left[j] = 2;
 
-                            } else if (mapa[xx][yy] == 30) {
+                            } else if (mapa[xx][yy] == FUEGO || casillaAtravesable(xx,yy,mapa)) {
                                 //Me he topado con fuego
                                 Up_Right_Down_Left[j] = 0;
                                 dist = distanciaNormalizada(x,y,xx,yy);
@@ -815,9 +815,9 @@ float IASystem::puntosSeguridadCasilla(int x, int y, const std::vector<std::vect
     //         for(int j=y-w;j<=y+w;j++) {
     //             if(enRangoMapa(i,j)){
     //                 if(i==x-w || i==x+w || j==y-w || j==y+w){
-    //                     if(mapa[i][j] == 7) {//BOMBA
+    //                     if(mapa[i][j] == BOMBA) {//BOMBA
     //                         sumaBombas += 1.0 / (1 + w);
-    //                     } else if (mapa[i][j] == 30) {//FUEGO
+    //                     } else if (mapa[i][j] == FUEGO) {//FUEGO
     //                         sumaFuegos += 1.0 / pow(1 + w, 2);
     //                     }
     //                 }
@@ -1066,7 +1066,7 @@ bool IASystem::noQuieroMorir(std::vector<std::vector<int>> mapa, EntityManager& 
     int auxMapa = mapa[x][y];
     bool exit = false;
 
-    mapa[x][y] = 7;
+    mapa[x][y] = BOMBA;
 
     int radio = 3;
     float seguridad = 0.0f;
