@@ -95,7 +95,7 @@ public:
     //METODOS CALCULO OBJETIVO CAMINO
     float puntosDestruccionCruz(int x, int y, const std::vector<std::vector<int>>& mapa);
     float puntosAlineamientoEscape(std::pair<int, int> actual, std::pair<int, int> vecino, std::pair<int, int> velocidad);
-    float puntosSeguridadCasilla(int x, int y, const std::vector<std::vector<int>>& mapa);
+    float puntosSeguridadCasilla(int x, int y, const std::vector<std::vector<int>>& mapa, EntityManager& em);
     bool puntosPowerUp(int x, int y, const std::vector<std::vector<int>>& mapa);
     float puntosAtacarCelda(const std::pair<int,int>& objetivo,const std::pair<int,int>& player, const std::vector<std::vector<int>>& mapa, const std::array<std::pair<int,int>,3> enemigos);
     int takeFocoTarget(float x, float y, EntityManager& em, Entity& entidad, float pesado);

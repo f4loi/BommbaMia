@@ -574,7 +574,7 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
                     //ANOTACION PARA ESCUTIA
                     //SEGURAMENTE HAYA QUE CAMBIAR EL VALOR DE SEGURIDAD DE CASILLA PORQUE CREO QUE DA EL VALOR INVERSO
                         distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
-                        auxPuntuacion = -puntosSeguridadCasilla(i, j, mapa) + puntosAlineamientoEscape( std::pair<int,int>{fisica.tileX, fisica.tileZ}, std::pair<int,int>{i, j}, std::pair<int,int>{fisica.vx, fisica.vz});
+                        auxPuntuacion = -puntosSeguridadCasilla(i, j, mapa, em) + puntosAlineamientoEscape( std::pair<int,int>{fisica.tileX, fisica.tileZ}, std::pair<int,int>{i, j}, std::pair<int,int>{fisica.vx, fisica.vz});
                         calculo = auxPuntuacion + 5.0f / (1 + distancia);
                         puntuacionPorCasilla.push_back({i, j, calculo});
 
@@ -727,29 +727,105 @@ float IASystem::puntosAlineamientoEscape(std::pair<int, int> actual, std::pair<i
     return magnitude == 0 ? 0 : dotProduct / magnitude; // Coseno del ángulo entre ambos vectores   
 }
 
-float IASystem::puntosSeguridadCasilla(int x, int y, const std::vector<std::vector<int>>& mapa){
-    int radio = 4;
-    float sumaBombas = 0.0f;
-    float sumaFuegos = 0.0f;
-    float alpha = 2.0f;
-    float beta = 10.0f;
+float IASystem::puntosSeguridadCasilla(int x, int y, const std::vector<std::vector<int>>& mapa, EntityManager& em){
 
-    for(int w=0;w<radio;w++) {
-        for(int i=x-w;i<=x+w;i++) {
-            for(int j=y-w;j<=y+w;j++) {
-                if(enRangoMapa(i,j)){
-                    if(i==x-w || i==x+w || j==y-w || j==y+w){
-                        if(mapa[i][j] == 7) {//BOMBA
-                            sumaBombas += 1.0 / (1 + w);
-                        } else if (mapa[i][j] == 30) {//FUEGO
-                            sumaFuegos += 1.0 / pow(1 + w, 2);
+    auto bombas =  em.getBombs();
+
+    float bombDanger = 0.5f;
+    float fireDanger = 0.3f;
+    float peligroTotal = 0.0f;
+    float dist = 0.0f;
+
+    std::array<int,4> Up_Right_Down_Left {0,0,0,0};
+    int xx;
+    int yy;
+    int rango = 4;
+
+    for(auto b : bombas){
+        auto& fisicas = em.fisicas.get(b.fisica_key);
+        auto& bomba = em.bombs.get(b.bomb_key);
+        
+        float fil = fisicas.x;
+        float col = fisicas.z;
+
+        dist = distanciaNormalizada(x, y, fil, col);
+        if(dist > 0.3f){
+            peligroTotal += bombDanger * dist;
+            if(bomba.isExploding){
+                for (int i = 1; i <= rango; i++) {
+                    for (int j = 0; j < 4; j++) {
+                        switch (j) {
+                            case 0:
+                                xx = x-i;
+                                yy = y;
+                                break;
+
+                            case 1:
+                                xx = x;
+                                yy = y+i;
+                                break;
+
+                            case 2:
+                                xx = x+i;
+                                yy = y;
+                                break;
+
+                            case 3:
+                                xx = x;
+                                yy = y-i;
+                                break;
+                            
+                            default:
+                                break;
+                        }
+                        if (Up_Right_Down_Left[j] != 1 && Up_Right_Down_Left[j] != 2 && (enRangoMapa(xx,yy))) {
+                            if (mapa[xx][yy] == 1) {
+                                //Me he topado con un irrompible
+                                Up_Right_Down_Left[j] = 1;
+                            } else if (bloqueRRompible(xx,yy,mapa)) {
+                                //Me he topado con un rompible
+                                Up_Right_Down_Left[j] = 2;
+
+                            } else if (mapa[xx][yy] == 30) {
+                                //Me he topado con fuego
+                                Up_Right_Down_Left[j] = 0;
+                                dist = distanciaNormalizada(x,y,xx,yy);
+                                if(dist > 0.3f){
+                                    peligroTotal += fireDanger * dist;
+                                }   
+                            }
                         }
                     }
                 }
             }
-        }
+        }       
     }
-    return 1 - exp(-(alpha * sumaBombas + beta * sumaFuegos));
+
+    return peligroTotal;
+    
+
+    // int radio = 4;
+    // float sumaBombas = 0.0f;
+    // float sumaFuegos = 0.0f;
+    // float alpha = 2.0f;
+    // float beta = 10.0f;
+
+    // for(int w=0;w<radio;w++) {
+    //     for(int i=x-w;i<=x+w;i++) {
+    //         for(int j=y-w;j<=y+w;j++) {
+    //             if(enRangoMapa(i,j)){
+    //                 if(i==x-w || i==x+w || j==y-w || j==y+w){
+    //                     if(mapa[i][j] == 7) {//BOMBA
+    //                         sumaBombas += 1.0 / (1 + w);
+    //                     } else if (mapa[i][j] == 30) {//FUEGO
+    //                         sumaFuegos += 1.0 / pow(1 + w, 2);
+    //                     }
+    //                 }
+    //             }
+    //         }
+    //     }
+    // }
+    // return 1 - exp(-(alpha * sumaBombas + beta * sumaFuegos));
 }
 
 bool IASystem::puntosPowerUp(int x, int y, const std::vector<std::vector<int>>& mapa) {
@@ -1000,7 +1076,7 @@ bool IASystem::noQuieroMorir(std::vector<std::vector<int>> mapa, EntityManager& 
             for(int j=y-w;j<=y+w;j++) {
                 if(enRangoMapa(i,j)){
                     if(casillaAtravesable(i,j,mapa) && (i==x-w || i==x+w || j==y-w || j==y+w)){
-                        seguridad = puntosSeguridadCasilla(i, j, mapa);
+                        seguridad = puntosSeguridadCasilla(i, j, mapa, em);
                         if(seguridad < 0.50f){
                             exit = true;
                             break;
