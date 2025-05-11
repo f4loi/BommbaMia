@@ -735,10 +735,10 @@ float IASystem::puntosSeguridadCasilla(int x, int y, const std::vector<std::vect
     float beta = 10.0f;
 
     for(int w=0;w<radio;w++) {
-        for(int i=y-w;i<=y+w;i++) {
-            for(int j=x-w;j<=x+w;j++) {
+        for(int i=x-w;i<=x+w;i++) {
+            for(int j=y-w;j<=y+w;j++) {
                 if(enRangoMapa(i,j)){
-                    if(i==y-w || i==y+w || j==x-w || j==x+w){
+                    if(i==x-w || i==x+w || j==y-w || j==y+w){
                         if(mapa[i][j] == 7) {//BOMBA
                             sumaBombas += 1.0 / (1 + w);
                         } else if (mapa[i][j] == 30) {//FUEGO
@@ -985,8 +985,8 @@ int IASystem::sign(int h){
 bool IASystem::noQuieroMorir(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e){
     fisicaComponent fisicas = em.fisicas.get(e.fisica_key);
 
-    int y = fisicas.tileX;
     int x = fisicas.tileZ;
+    int y = fisicas.tileX;
     int auxMapa = mapa[x][y];
     bool exit = false;
 
@@ -996,18 +996,21 @@ bool IASystem::noQuieroMorir(std::vector<std::vector<int>> mapa, EntityManager& 
     float seguridad = 0.0f;
 
     for(int w=0;w<radio;w++) {
-        for(int i=y-w;i<=y+w;i++) {
-            for(int j=x-w;j<=x+w;j++) {
+        for(int i=x-w;i<=x+w;i++) {
+            for(int j=y-w;j<=y+w;j++) {
                 if(enRangoMapa(i,j)){
-                    if(i==y-w || i==y+w || j==x-w || j==x+w){
+                    if(casillaAtravesable(i,j,mapa) && (i==x-w || i==x+w || j==y-w || j==y+w)){
                         seguridad = puntosSeguridadCasilla(i, j, mapa);
-                        if(seguridad > 0.65f){
+                        if(seguridad < 0.50f){
                             exit = true;
+                            break;
                         }
                     }
                 }
             }
+            if(exit){break;}
         }
+        if(exit){break;}
     }
 
     mapa[x][y] = auxMapa;
