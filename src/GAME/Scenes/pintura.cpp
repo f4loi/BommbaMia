@@ -373,16 +373,15 @@ void Pintura::iniciarIA()
     iaSystem.init(mapSystem.getMap());
     physics.saveIaSystem(iaSystem);
 
-
     std::vector<Entity> npcs = em.getEntitiesByType(EntityType::NPC);
     int cantidadNPCs = static_cast<int>(npcs.size());
 
     int frecuencia = cantidadNPCs; // Espaciamos entre frames
     int fase = 0;
 
-    for (Entity& entidad : npcs)
+    for (Entity &entidad : npcs)
     {
-        auto& iacomponent = em.ia.get(entidad.ia_key);
+        auto &iacomponent = em.ia.get(entidad.ia_key);
         if (iacomponent.tieneBT)
         {
             iaSystem.crearUtilityPintura(em, entidad);
@@ -393,12 +392,11 @@ void Pintura::iniciarIA()
         scheduler.addTaskIA(Task(
             [this, id](double dt)
             {
-                Entity& ent = em.getEntity(id);
+                Entity &ent = em.getEntity(id);
                 iaSystem.ejecutarIASlicePintura(em, ent, mapSystem.getMap(), bombSystem, mapSystem, dt);
             },
-            frecuencia, 
-            fase        
-        ));
+            frecuencia,
+            fase));
 
         fase++; // Próxima tarea en una fase diferente
     }
@@ -508,15 +506,9 @@ void Pintura::buclePinturaUpdate()
     {
         float x, y, z;
     };
-    std::vector<Pos> spawnPoints = {
-        {2.0f, 0.0f, 2.0f},  // esquina inferior izquierda
-        {26.0f, 0.0f, 2.0f}, // esquina inferior derecha
-        {2.0f, 0.0f, 22.0f}, // esquina superior izquierda
-        {26.0f, 0.0f, 22.0f} // esquina superior derecha
-    };
 
     // Función lambda para actualizar el respawn de una entidad
-    auto actualizarRespawn = [&](fisicaComponent &fisica, float respawnInicial, const Pos &pos)
+    auto actualizarRespawn = [&](fisicaComponent &fisica, float respawnInicial)
     {
         if (fisica.vida <= 0 && !fisica.estaMuerto)
         {
@@ -530,13 +522,12 @@ void Pintura::buclePinturaUpdate()
             {
                 fisica.estaMuerto = false;
                 fisica.vida = 200;
-                fisica.x = pos.x;
-                fisica.y = pos.y;
-                fisica.z = pos.z;
+                fisica.x = fisica.respawnX;
+                fisica.y = fisica.respawnY;
+                fisica.z = fisica.respawnZ;
             }
         }
     };
-
     if (!PausarJuego)
     {
         if (!segundosIniciales && !perdido && !animacion)
@@ -545,13 +536,11 @@ void Pintura::buclePinturaUpdate()
             todos.insert(todos.end(), players.begin(), players.end());
             todos.insert(todos.end(), npcs.begin(), npcs.end());
 
-            for (size_t i = 0; i < todos.size() && i < spawnPoints.size(); ++i)
+            for (auto &entidad : todos)
             {
-                auto &entidad = todos[i];
                 auto &fisica = em.fisicas.get(entidad.fisica_key);
-                actualizarRespawn(fisica, 3.0f, spawnPoints[i]);
+                actualizarRespawn(fisica, 3.0f);
             }
-
 
             physics.update(em, inputSystem, gameplay, players);
 

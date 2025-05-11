@@ -62,6 +62,7 @@ struct fisicaComponent
 
     bool estaMuerto{false};        ///< Indica si la entidad está muerta.
     float respawn{3.0f};           ///< Tiempo de respawn en segundos.
+    float respawnX{x}, respawnY{y}, respawnZ{z}; ///< Posición de respawn.
 
     bool gana{};
 
