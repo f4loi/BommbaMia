@@ -242,6 +242,7 @@ void SelecPersonajes::bucleSelecPersonajesUpdate()
     {
         motorRaylib.getMotorDeJuego().Reset();
         motorRaylib.initCamara();
+        motorRaylib.ConfigurarLuces();
         setReset = true;
     }
     if (boolEntidades)
@@ -455,4 +456,6 @@ Entity SelecPersonajes::buscarSonido(int idSonido)
 void SelecPersonajes::reset()
 {
     em.forEachErase(EntityType::PLAYER);
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
+   // motorRaylib.setSeleccionbool(false);
 }
