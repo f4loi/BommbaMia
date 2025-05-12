@@ -32,7 +32,7 @@ void Menu::iniciarMenu()
 
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
 
-    Entity &clasico = em.createEntity(EntityType::BUTTON);
+    Entity &jugar = em.createEntity(EntityType::BUTTON);
     fisicaComponent fisicaBoton{};
     MiColor colorPersonalizado2(0, 0, 0, 0);
     renderComponent renderBoton{0, colorPersonalizado2};
@@ -51,8 +51,9 @@ void Menu::iniciarMenu()
     bombaComponent bombaBoton{};
     iaComponent botontieneBT{false};
     buttonComponent buttonBoton{
-        1, 336, 108, 200, 100, "assets/sprites/clasico.png", "assets/sprites/clasicoHover.png", "assets/sprites/clasico.png", false};
-    em.createEntityComponents(clasico, fisicaBoton, renderBoton, powerBloqueBoton, soundBoton, bombaBoton, botontieneBT, buttonBoton);
+        1, 0, 170, 200, 100, "assets/sprites/jugar.png", "assets/sprites/jugarHover.png", "assets/sprites/jugar.png", false};
+    em.createEntityComponents(jugar, fisicaBoton, renderBoton, powerBloqueBoton, soundBoton, bombaBoton, botontieneBT, buttonBoton);
+
 
 
     Entity &salir = em.createEntity(EntityType::BUTTON);
@@ -71,7 +72,7 @@ void Menu::iniciarMenu()
     bombaComponent bombaBoton3{};
     iaComponent botontieneBT3{false};
     buttonComponent buttonBoton3{
-        3, 806, 576, 200, 100, "assets/sprites/salir.png", "assets/sprites/salirHover.png", "assets/sprites/salir.png", false};
+        3, 0, 560, 200, 100, "assets/sprites/salir.png", "assets/sprites/salirHover.png", "assets/sprites/salir.png", false};
     em.createEntityComponents(salir, fisicaBoton3, renderBoton3, powerBloqueBoton3, soundBoton3, bombaBoton3, botontieneBT3, buttonBoton3);
 
     Entity &opciones = em.createEntity(EntityType::BUTTON);
@@ -90,7 +91,7 @@ void Menu::iniciarMenu()
     bombaComponent bombaBoton4{};
     iaComponent botontieneBT4{false};
     buttonComponent buttonBoton4{
-        4, 290, 576, 200, 100, "assets/sprites/opciones.png", "assets/sprites/opcionesHover.png", "assets/sprites/opciones.png", false};
+        4, 0, 300, 200, 100, "assets/sprites/opciones.png", "assets/sprites/opcionesHover.png", "assets/sprites/opciones.png", false};
     em.createEntityComponents(opciones, fisicaBoton4, renderBoton4, powerBloqueBoton4, soundBoton4, bombaBoton4, botontieneBT4, buttonBoton4);
 
     Entity &controles = em.createEntity(EntityType::BUTTON);
@@ -109,7 +110,7 @@ void Menu::iniciarMenu()
     bombaComponent bombaBoton5{};
     iaComponent botontieneBT5{false};
     buttonComponent buttonBoton5{
-        5, 548, 576, 200, 100, "assets/sprites/controles.png", "assets/sprites/controlesHover.png", "assets/sprites/controles.png", false};
+        5, 0, 430, 200, 100, "assets/sprites/controles.png", "assets/sprites/controlesHover.png", "assets/sprites/controles.png", false};
     em.createEntityComponents(controles, fisicaBoton5, renderBoton5, powerBloqueBoton5, soundBoton5, bombaBoton5, botontieneBT5, buttonBoton5);
 
 
