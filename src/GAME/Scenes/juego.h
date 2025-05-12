@@ -56,6 +56,7 @@ private:
     int contNPC3 = 0;
     int contPlayer = 0;
     bool boolEntidades = false;
+    bool boolInit = true;
     
    
     bool ganaJugador = false;
@@ -81,6 +82,8 @@ public:
     void iniciarRonda();
     void finalizarRonda(bool ganaJugador, int id);
     void comprobarJugadores();
+    void resetModo();
+    void initMotorMallas();
 
     void init1player();
     void init2players();

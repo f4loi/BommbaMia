@@ -33,7 +33,6 @@ void SelecPersonajes::initBancos()
     soundSystem->loadBanksForScene("EscenaMenu", "src/utils/audioConfig.json");
 }
 
-
 void SelecPersonajes::initPersonajes()
 {
     Entity &player = em.createEntity(EntityType::PLAYER);
@@ -229,7 +228,12 @@ void SelecPersonajes::bucleSelecPersonajesRender()
 void SelecPersonajes::bucleSelecPersonajesUpdate()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-    if(initBancosBool)
+    if (!boolReset)
+    {
+        initPersonajes();
+        boolReset = true;
+    }
+    if (initBancosBool)
     {
         initBancos();
         initBancosBool = false;
@@ -240,16 +244,21 @@ void SelecPersonajes::bucleSelecPersonajesUpdate()
         motorRaylib.initCamara();
         setReset = true;
     }
-    if(boolEntidades)
+    if (boolEntidades)
     {
         auto players = em.getEntitiesByType(EntityType::PLAYER);
-        for(auto &player : players)
+        for (auto &player : players)
         {
             auto &jugadorRender = em.renders.get(player.render_key);
             jugadorRender.SusDatosEnElArbol = nullptr;
             jugadorRender.cargadoEnElArbol = false;
         }
         boolEntidades = false;
+    }
+    auto players = em.getEntitiesByType(EntityType::PLAYER);
+    for (auto &player : players)
+    {
+        auto &jugadorRender = em.renders.get(player.render_key);
     }
 
     manejarClicBoton();
@@ -370,6 +379,9 @@ void SelecPersonajes::manejarClicBoton()
                     soundSystem->playSoundEffect(em, sonido);
                     initBancosBool = true;
                     boolEntidades = true;
+                    setReset = false;
+                    boolReset = false;
+                    reset();
                     this->getESM()->SetAnterior(0);
                     this->getESM()->cambiarEstado("Juego");
                 }
@@ -379,6 +391,9 @@ void SelecPersonajes::manejarClicBoton()
                     soundSystem->playSoundEffect(em, sonido);
                     initBancosBool = true;
                     boolEntidades = true;
+                    setReset = false;
+                    boolReset = false;
+                    reset();
                     this->getESM()->SetAnterior(0);
                     this->getESM()->cambiarEstado("Pintura");
                 }
@@ -435,4 +450,9 @@ Entity SelecPersonajes::buscarSonido(int idSonido)
         }
     }
     return Entity();
+}
+
+void SelecPersonajes::reset()
+{
+    em.forEachErase(EntityType::PLAYER);
 }

@@ -39,7 +39,7 @@ class SelecPersonajes : public Escena
     void initPersonajes();
     Entity buscarSonido(int idSonido);
     void initBancos();
-    
+    void reset();
 
 
 private:
@@ -52,5 +52,6 @@ private:
     bool boolRetraso = true;
     bool initBancosBool = true;
     bool boolEntidades = true;
+    bool boolReset = true;
 };
 

@@ -387,9 +387,9 @@ void Juego::iniciarIA()
     int frecuencia = cantidadNPCs; // Espaciamos entre frames
     int fase = 0;
 
-    for (Entity& entidad : npcs)
+    for (Entity &entidad : npcs)
     {
-        auto& iacomponent = em.ia.get(entidad.ia_key);
+        auto &iacomponent = em.ia.get(entidad.ia_key);
         if (iacomponent.tieneBT)
         {
             iaSystem.crearUtility(em, entidad);
@@ -400,12 +400,12 @@ void Juego::iniciarIA()
         scheduler.addTaskIA(Task(
             [this, id](double dt)
             {
-                Entity& ent = em.getEntity(id);
+                Entity &ent = em.getEntity(id);
                 iaSystem.ejecutarIASlice(em, ent, mapSystem.getMap(), bombSystem, mapSystem, dt);
             },
             frecuencia, // Cada X frames (según cuántos NPCs haya)
             fase        // Offset para rotar ejecución entre frames
-        ));
+            ));
 
         fase++; // Próxima tarea en una fase diferente
     }
@@ -429,6 +429,34 @@ void Juego::iniciarTodo()
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
     mapSystem.printMap();
+}
+
+void Juego::initMotorMallas()
+{
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
+
+    minutosDeJuego = 1;
+    contadorCuadrosJuego = 0;
+    segundosIniciales = true;
+    contadorCuadrosSegundosIniciales = 0;
+    perdido = false;
+    animacion = true;
+
+    configurarEventos();
+    // Re-inicializar la escena:
+    animacion = true;
+    perdido = false;
+    compruebaJuego = true;
+
+    motorRaylib.getMotorDeJuego().Reset();
+    motorRaylib.ResetDibujadoDeMapa();
+    motorRaylib.iniciarMotor();
+    motorRaylib.resetAnimacion();
+
+    const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
+    motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
+    mapSystem.printMap();
+    boolEntidades = false;
 }
 
 void Juego::reset()
@@ -455,7 +483,7 @@ void Juego::reset()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
 
     iniciarMap();
-    
+
     motorRaylib.getMotorDeJuego().Reset();
     motorRaylib.ResetDibujadoDeMapa();
     motorRaylib.iniciarMotor();
@@ -467,6 +495,16 @@ void Juego::reset()
     boolEntidades = false;
 }
 
+void Juego::resetModo()
+{
+    // Detener la música de la partida.
+
+    eventSystem.clear();
+    // Eliminar todas las entidades existentes.
+    em.clear();
+    motorRaylib.getMotorDeJuego().Reset();
+}
+
 // ================================================================
 //                      BUCLES DEL JUEGO
 // ================================================================
@@ -474,10 +512,9 @@ void Juego::reset()
 void Juego::bucleJuegoUpdate()
 {
     // (1) Cambio de escena
-    if (IsKeyPressed(KEY_O))
+    if (!boolInit)
     {
-        getESM()->SetAnterior(1);
-        getESM()->cambiarEstado("Ajustes");
+        initMotorMallas();
     }
 
     // (2) Inicialización de entidades
@@ -511,7 +548,6 @@ void Juego::bucleJuegoUpdate()
                 else
                     fisicaPlayer.estuneo = true;
             }
-            
         }
         physics.update(em, inputSystem, gameplay, players);
         // 3.2) Físicas globales
@@ -685,7 +721,8 @@ void Juego::comprobarEscena(EntityManager &em)
     {
         contPlayer = contNPC = contNPC2 = contNPC3 = 0;
         numPlayers = 0;
-        reset();
+        boolInit = false;
+        resetModo();
         getESM()->SetAnterior(1);
         getESM()->cambiarEstado("Win");
         return;
@@ -698,6 +735,7 @@ void Juego::comprobarEscena(EntityManager &em)
             gameplay.determinarGanadorNPC(npcs[i].getId());
             contPlayer = contNPC = contNPC2 = contNPC3 = 0;
             numPlayers = 0;
+            boolInit = false;
             getESM()->SetAnterior(1);
             getESM()->cambiarEstado("GameOver");
             return;
