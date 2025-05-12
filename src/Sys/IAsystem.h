@@ -106,6 +106,8 @@ public:
     std::vector<Conexion*> valorarCasillas(int x, int y, const std::vector<std::vector<int>>& mapa, const std::vector<std::vector<int>>& mapaColores, EntityManager& em, Entity& entidad, int id);
     bool noQuieroMorir(std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& e);
     float calculoFuegoCercano(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa);
+    bool casillaEstaRodeada(int x, int y, std::vector<std::vector<int>>& mapa);
+
 
 
 

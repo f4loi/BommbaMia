@@ -1082,7 +1082,7 @@ bool IASystem::noQuieroMorir(std::vector<std::vector<int>>& mapa, EntityManager&
                 if(enRangoMapa(i,j)){
                     if(casillaAtravesable(i,j,mapa) && (i==x-w || i==x+w || j==y-w || j==y+w)){
                         seguridad = puntosSeguridadCasilla(i, j, mapa, em);
-                        if(seguridad < 0.50f){
+                        if(seguridad < 3.0f && !casillaEstaRodeada(i, j, mapa)){
                             exit = true;
                             break;
                         }
@@ -1096,6 +1096,13 @@ bool IASystem::noQuieroMorir(std::vector<std::vector<int>>& mapa, EntityManager&
 
     mapa[x][y] = auxMapa;
     return exit;
+}
+
+bool IASystem::casillaEstaRodeada(int x, int y, std::vector<std::vector<int>>& mapa){
+    if(casillaAtravesable(x+1, y, mapa) && casillaAtravesable(x-1, y, mapa) && casillaAtravesable(x, y+1, mapa) && casillaAtravesable(x, y-1, mapa)){
+        return true;
+    }
+    return false;
 }
 
 float IASystem::calculoFuegoCercano(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa){
