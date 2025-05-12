@@ -1104,7 +1104,7 @@ float IASystem::calculoFuegoCercano(EntityManager& em, Entity& entidad, std::vec
     int y = fisicas.tileX;
     
     float peligroFuego = 0.0f;
-    int radio = 3;
+    int radio = 2;
     bool exit = false;
 
     for(int w=0;w<radio;w++) {
