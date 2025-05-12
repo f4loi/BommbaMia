@@ -359,7 +359,11 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
             if (!render.explosionaelrender)
             {
                 // Apagamos el modelo original de la bomba
-                render.SusDatosEnElArbol->setSepinta(false);
+                if(render.SusDatosEnElArbol != nullptr)
+                {  
+                    render.SusDatosEnElArbol->setSepinta(false);
+                }
+                
 
                 // Modelo de explosión
                 const std::string &nombreExplosion = "assets/modelos/explosionProvisional.obj";
