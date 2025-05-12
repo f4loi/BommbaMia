@@ -129,6 +129,17 @@ TaskStatus MoverNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, 
     }
 }
 
+TaskStatus PararNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
+    
+    auto& fisica = em.fisicas.get(e.fisica_key);
+    fisica.vx = 0;
+    fisica.vz = 0;
+
+    std::cout<<"QUIETO PARAO\n";
+
+    return TaskStatus::SUCCESS;
+}
+
 /*
     Coloca una bomba en la posicion en la que esté
     INPUTS -> NO
@@ -245,12 +256,12 @@ float Camino::calculateUtility(EntityManager& em, Entity& e) {
 }
 
 float Wait::calculateUtility(EntityManager& em, Entity& e) {
-    return 0;
-    // if(mode == Mode::LEFT){
-    //     return hasPath*(1-dangerLevel);
-    // }else{
-    //     return (1-hasPath) + (1-canEscapeAfterBomb);
-    // }
+    float utilidad = 0.0f;
+
+    auto &iaComponent = em.ia.get(e.ia_key);
+    utilidad = iaComponent.fuegoCercano;
+    
+    return utilidad;
         
 }
 

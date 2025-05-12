@@ -69,6 +69,8 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     iaComponent.colocarBomba    = std::make_shared<ColocarBomba>();
     iaComponent.crearCamino     = std::make_shared<CrearCamino>();
 
+    iaComponent.pararNPC     = std::make_shared<PararNPC>();
+
     iaComponent.root->addChild(iaComponent.Huir);
     iaComponent.root->addChild(iaComponent.Camino);
     iaComponent.root->addChild(iaComponent.Wait);
@@ -88,7 +90,11 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
 
     iaComponent.RecogerPowerup->addChild(iaComponent.crearCamino);
     iaComponent.RecogerPowerup->addChild(iaComponent.moverNPC);
+
+    iaComponent.Wait->addChild(iaComponent.pararNPC);
     
+
+    // MODO FOCO
     iaComponent.rootModoFoco    = std::make_shared<Foco>();
     iaComponent.escogerFoco     = std::make_shared<EscogerFoco>();
     iaComponent.moverFoco       = std::make_shared<MoverFoco>();
@@ -97,6 +103,8 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     iaComponent.rootModoFoco->addChild(iaComponent.escogerFoco);
     iaComponent.rootModoFoco->addChild(iaComponent.moverFoco);
     iaComponent.rootModoFoco->addChild(iaComponent.atacarFoco);
+
+
 }
 
 void IASystem::crearUtilityPintura(EntityManager& em, Entity& entidad){
@@ -113,6 +121,8 @@ void IASystem::crearUtilityPintura(EntityManager& em, Entity& entidad){
     iaComponent.moverNPC        = std::make_shared<MoverNPC>();
     iaComponent.colocarBomba    = std::make_shared<ColocarBomba>();
     iaComponent.crearCamino     = std::make_shared<CrearCamino>();
+
+    iaComponent.pararNPC        = std::make_shared<PararNPC>();
 
     iaComponent.RootPintura->addChild(iaComponent.HuirPintura);
     iaComponent.RootPintura->addChild(iaComponent.CaminoPintura);
@@ -134,15 +144,7 @@ void IASystem::crearUtilityPintura(EntityManager& em, Entity& entidad){
     iaComponent.RecogerPowerupPintura->addChild(iaComponent.crearCamino);
     iaComponent.RecogerPowerupPintura->addChild(iaComponent.moverNPC);
 
-    // EL MODO FOCO EN EL MODO PINTURA NO SIRVE
-    //iaComponent.rootModoFoco    = std::make_shared<Foco>();
-    //iaComponent.escogerFoco     = std::make_shared<EscogerFoco>();
-    //iaComponent.moverFoco       = std::make_shared<MoverFoco>();
-    //iaComponent.atacarFoco      = std::make_shared<AtacarFoco>();
-
-    //iaComponent.rootModoFoco->addChild(iaComponent.escogerFoco);
-    //iaComponent.rootModoFoco->addChild(iaComponent.moverFoco);
-    //iaComponent.rootModoFoco->addChild(iaComponent.atacarFoco);
+    iaComponent.WaitPintura->addChild(iaComponent.pararNPC);
 }
 
 // ============================================================================================================0
@@ -186,6 +188,7 @@ bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vecto
             iaComponent.distanciaNPC            = enemigosCercanos(em,entidad);          // Distancia a los enemigos
             iaComponent.bombaCercana            = bombasCercanas(em,entidad,mapa);          // Distancia a las bomba
             iaComponent.puedePW                 = alcanzaUnPW(em, entidad, mapa); // Indica si el NPC puede recoger un powerup
+            iaComponent.fuegoCercano            = calculoFuegoCercano(em, entidad, mapa);
         }else{
             iaComponent.rootModoFoco->run(mapa, em, entidad, *this, bombsystem, mapsystem, end);
         }
@@ -235,6 +238,8 @@ bool IASystem::iaStepPintura(EntityManager &em, Entity &entidad, std::vector<std
         iaComponent.distanciaNPC       = enemigosCercanos(em, entidad);
         iaComponent.bombaCercana       = bombasCercanas(em, entidad, mapa);
         iaComponent.puedePW            = alcanzaUnPW(em, entidad, mapa); // Indica si el NPC puede recoger un powerup
+        iaComponent.fuegoCercano            = calculoFuegoCercano(em, entidad, mapa);
+
 
 
         iaComponent.sliceStep = 1;
@@ -1058,7 +1063,7 @@ int IASystem::sign(int h){
     return 0;
 }
 
-bool IASystem::noQuieroMorir(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e){
+bool IASystem::noQuieroMorir(std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& e){
     fisicaComponent fisicas = em.fisicas.get(e.fisica_key);
 
     int x = fisicas.tileZ;
@@ -1093,3 +1098,32 @@ bool IASystem::noQuieroMorir(std::vector<std::vector<int>> mapa, EntityManager& 
     return exit;
 }
 
+float IASystem::calculoFuegoCercano(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa){
+    auto& fisicas = em.fisicas.get(entidad.fisica_key);
+    int x = fisicas.tileZ;
+    int y = fisicas.tileX;
+    
+    float peligroFuego = 0.0f;
+    int radio = 3;
+    bool exit = false;
+
+    for(int w=0;w<radio;w++) {
+        for(int i=x-w;i<=x+w;i++) {
+            for(int j=y-w;j<=y+w;j++) {
+                if(enRangoMapa(i,j)){
+                    if(i==x-w || i==x+w || j==y-w || j==y+w){
+                        if(mapa[i][j] == FUEGO){
+                            peligroFuego = 1.0f;
+                            exit = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            if(exit){break;}
+        }
+        if(exit){break;}
+    }
+    
+    return peligroFuego;
+}
