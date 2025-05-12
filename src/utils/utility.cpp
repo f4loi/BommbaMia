@@ -129,6 +129,17 @@ TaskStatus MoverNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, 
     }
 }
 
+TaskStatus PararNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
+    
+    auto& fisica = em.fisicas.get(e.fisica_key);
+    fisica.vx = 0;
+    fisica.vz = 0;
+
+    std::cout<<"QUIETO PARAO\n";
+
+    return TaskStatus::SUCCESS;
+}
+
 /*
     Coloca una bomba en la posicion en la que esté
     INPUTS -> NO
@@ -245,12 +256,12 @@ float Camino::calculateUtility(EntityManager& em, Entity& e) {
 }
 
 float Wait::calculateUtility(EntityManager& em, Entity& e) {
-    return 0;
-    // if(mode == Mode::LEFT){
-    //     return hasPath*(1-dangerLevel);
-    // }else{
-    //     return (1-hasPath) + (1-canEscapeAfterBomb);
-    // }
+    float utilidad = 0.0f;
+
+    auto &iaComponent = em.ia.get(e.ia_key);
+    utilidad = iaComponent.fuegoCercano;
+    
+    return utilidad;
         
 }
 
@@ -332,7 +343,8 @@ void Root::evaluateAndExecute(std::vector<std::vector<int>> mapa, EntityManager&
         contador++;
 
     }
-    std::cout<<"|||||||||||||||||||||||||||||||\n";
+    
+
 
     /*
         Si la accion no era la misma que la anterior (si lo era la va a ejecutar pase lo que pase)
@@ -348,19 +360,44 @@ void Root::evaluateAndExecute(std::vector<std::vector<int>> mapa, EntityManager&
         switch(iacomponentVariables.nodoActual){
             case NodoClass::ATACAR:
                 bestAction = iacomponentVariables.Atacar;
+                break;
             case NodoClass::CAMINO:
                 bestAction = iacomponentVariables.Camino;
+                break;
             case NodoClass::HUIR:
                 bestAction = iacomponentVariables.Huir;
+                break;
             case NodoClass::POWERUP:
                 bestAction = iacomponentVariables.RecogerPowerup;
+                break;
             case NodoClass::WAIT:
                 bestAction = iacomponentVariables.Wait;
+                break;
         }
     }
 
     iacomponentVariables.nodoActual = bestAction->getNodoClass();
     iacomponentVariables.utilidadNodoActual = maxUtility;
+
+    std::cout<<"-------------------------------------\n";
+    switch(bestAction->getNodoClass()){
+        case NodoClass::ATACAR:
+            std::cout<<"EJECUTO ATACAR\n";
+            break;
+        case NodoClass::CAMINO:
+            std::cout<<"EJECUTO CAMINO\n";
+            break;
+        case NodoClass::HUIR:
+            std::cout<<"EJECUTO HUIR\n";
+            break;
+        case NodoClass::POWERUP:
+            std::cout<<"EJECUTO POWERUP\n";
+            break;
+        case NodoClass::WAIT:
+            std::cout<<"EJECUTO WAIT\n";
+            break;
+    }
+        std::cout<<"|||||||||||||||||||||||||||||||\n";
 
     if (bestAction) {
         bestAction->invoke(mapa, em, e, iaSystem, bombsystem, mapsystem, end);

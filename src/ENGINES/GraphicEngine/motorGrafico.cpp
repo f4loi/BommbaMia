@@ -2155,15 +2155,15 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                             ImGui::Text("Distancia caminada");
                             ImGui::BulletText("Distancia: %.2f", iacomponent.distanceTraveled);
 
-                            EmpezarModo3D();
+                            //EmpezarModo3D();
                             DibujarCubo({iacomponent.dondeVoyZ * 2, 0.0f, iacomponent.dondeVoyX * 2}, size, size / 2, size, MY_VIOLET);
-                            DibujarAlambresCubo({iacomponent.dondeVoyZ * 2, 0.0f, iacomponent.dondeVoyX * 2}, size, size / 2, size, MY_BLACK);
+                            // DibujarAlambresCubo({iacomponent.dondeVoyZ * 2, 0.0f, iacomponent.dondeVoyX * 2}, size, size / 2, size, MY_BLACK);
 
                             DibujarCubo({iacomponent.buscoCaminoZ * 2, 0.0f, iacomponent.buscoCaminoX * 2}, size, size * 2, size, MY_LIME);
-                            DibujarAlambresCubo({iacomponent.buscoCaminoZ * 2, 0.0f, iacomponent.buscoCaminoX * 2}, size, size * 2, size, MY_BLACK);
+                            // DibujarAlambresCubo({iacomponent.buscoCaminoZ * 2, 0.0f, iacomponent.buscoCaminoX * 2}, size, size * 2, size, MY_BLACK);
 
                             // DibujarCubo({iacomponent.siguienteCaminoZ *2, 0.0f, iacomponent.siguienteCaminoX *2}, size, size*2, size, MY_SKYBLUE);
-                            // DibujarAlambresCubo({iacomponent.siguienteCaminoZ *2, 0.0f, iacomponent.siguienteCaminoX *2}, size, size*2, size, MY_BLACK);
+                            // // DibujarAlambresCubo({iacomponent.siguienteCaminoZ *2, 0.0f, iacomponent.siguienteCaminoX *2}, size, size*2, size, MY_BLACK);
 
                             // Recorrer los vectores camx y camz
                             for (size_t i = 1; i < iacomponent.camx.size(); ++i)
@@ -2175,9 +2175,9 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                                 DibujarCubo({posZ, 0.0f, posX}, size, size * 2, size, MY_SKYBLUE);
 
                                 // Dibujar contorno del cubo en la misma posición
-                                DibujarAlambresCubo({posZ, 0.0f, posX}, size, size * 2, size, MY_BLACK);
+                                // DibujarAlambresCubo({posZ, 0.0f, posX}, size, size * 2, size, MY_BLACK);
                             }
-                            AcabarModo3D();
+                            // AcabarModo3D();
                         }
                     }
                     if (ImGui::CollapsingHeader("Nueva IA"))

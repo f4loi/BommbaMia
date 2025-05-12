@@ -95,7 +95,7 @@ public:
     //METODOS CALCULO OBJETIVO CAMINO
     float puntosDestruccionCruz(int x, int y, const std::vector<std::vector<int>>& mapa);
     float puntosAlineamientoEscape(std::pair<int, int> actual, std::pair<int, int> vecino, std::pair<int, int> velocidad);
-    float puntosSeguridadCasilla(int x, int y, const std::vector<std::vector<int>>& mapa);
+    float puntosSeguridadCasilla(int x, int y, const std::vector<std::vector<int>>& mapa, EntityManager& em);
     bool puntosPowerUp(int x, int y, const std::vector<std::vector<int>>& mapa);
     float puntosAtacarCelda(const std::pair<int,int>& objetivo,const std::pair<int,int>& player, const std::vector<std::vector<int>>& mapa, const std::array<std::pair<int,int>,3> enemigos);
     int takeFocoTarget(float x, float y, EntityManager& em, Entity& entidad, float pesado);
@@ -104,7 +104,11 @@ public:
     int sign(int h);
     float puntosColorear(int x, int y, const std::vector<std::vector<int>>& mapa, const std::vector<std::vector<int>>& mapaColor, int idColor);
     std::vector<Conexion*> valorarCasillas(int x, int y, const std::vector<std::vector<int>>& mapa, const std::vector<std::vector<int>>& mapaColores, EntityManager& em, Entity& entidad, int id);
-    bool noQuieroMorir(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e);
+    bool noQuieroMorir(std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& e);
+    float calculoFuegoCercano(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa);
+    bool casillaEstaRodeada(int x, int y, std::vector<std::vector<int>>& mapa);
+
+
 
 
 };

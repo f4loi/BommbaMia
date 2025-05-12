@@ -258,7 +258,7 @@ std::vector<Entity> ExplosionController::calcularExplosion(EntityManager &em, fi
 
             if(mapSystem.getTile(checkX, checkZ) < 10){
                 iaSystem->getGrafo().actualizarZonaInfluencia(checkZ,checkX, mapSystem.getMap(), true);
-                mapSystem.setTile(checkX, checkZ, BOMBA);                
+                mapSystem.setTile(checkX, checkZ, FUEGO);                
                 mapSystem.setTileColor(checkX, checkZ, bombaCMPentidad.pinturaId);
             }
             

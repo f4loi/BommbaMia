@@ -326,6 +326,15 @@ std::vector<Entity> EntityManager::getEnemies(Entity& entidad) {
     return enemigos;
 }
 
+const std::vector<Entity> EntityManager::getBombs() {
+    std::vector<Entity> bombas;
+    for(auto& e : getEntitiesByType(EntityType::BOMBA)){
+        bombas.push_back(e);
+
+    }
+    return bombas;
+}
+
 
 /**
  * @brief Obtiene el ID de pintura asociado a una entidad.

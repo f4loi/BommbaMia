@@ -163,6 +163,12 @@ class MoverNPC : public NodoUB{
         MoverNPC() = default;
         TaskStatus run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) override;
 };
+
+class PararNPC : public NodoUB{
+    public:
+        PararNPC() = default;
+        TaskStatus run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) override;
+};
     
 // NODO BASICO COLOCAR BOMBA
 class ColocarBomba : public NodoUB{

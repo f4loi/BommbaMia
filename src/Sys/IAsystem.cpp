@@ -69,6 +69,8 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     iaComponent.colocarBomba    = std::make_shared<ColocarBomba>();
     iaComponent.crearCamino     = std::make_shared<CrearCamino>();
 
+    iaComponent.pararNPC     = std::make_shared<PararNPC>();
+
     iaComponent.root->addChild(iaComponent.Huir);
     iaComponent.root->addChild(iaComponent.Camino);
     iaComponent.root->addChild(iaComponent.Wait);
@@ -88,7 +90,11 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
 
     iaComponent.RecogerPowerup->addChild(iaComponent.crearCamino);
     iaComponent.RecogerPowerup->addChild(iaComponent.moverNPC);
+
+    iaComponent.Wait->addChild(iaComponent.pararNPC);
     
+
+    // MODO FOCO
     iaComponent.rootModoFoco    = std::make_shared<Foco>();
     iaComponent.escogerFoco     = std::make_shared<EscogerFoco>();
     iaComponent.moverFoco       = std::make_shared<MoverFoco>();
@@ -97,6 +103,8 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     iaComponent.rootModoFoco->addChild(iaComponent.escogerFoco);
     iaComponent.rootModoFoco->addChild(iaComponent.moverFoco);
     iaComponent.rootModoFoco->addChild(iaComponent.atacarFoco);
+
+
 }
 
 void IASystem::crearUtilityPintura(EntityManager& em, Entity& entidad){
@@ -113,6 +121,8 @@ void IASystem::crearUtilityPintura(EntityManager& em, Entity& entidad){
     iaComponent.moverNPC        = std::make_shared<MoverNPC>();
     iaComponent.colocarBomba    = std::make_shared<ColocarBomba>();
     iaComponent.crearCamino     = std::make_shared<CrearCamino>();
+
+    iaComponent.pararNPC        = std::make_shared<PararNPC>();
 
     iaComponent.RootPintura->addChild(iaComponent.HuirPintura);
     iaComponent.RootPintura->addChild(iaComponent.CaminoPintura);
@@ -134,15 +144,7 @@ void IASystem::crearUtilityPintura(EntityManager& em, Entity& entidad){
     iaComponent.RecogerPowerupPintura->addChild(iaComponent.crearCamino);
     iaComponent.RecogerPowerupPintura->addChild(iaComponent.moverNPC);
 
-    // EL MODO FOCO EN EL MODO PINTURA NO SIRVE
-    //iaComponent.rootModoFoco    = std::make_shared<Foco>();
-    //iaComponent.escogerFoco     = std::make_shared<EscogerFoco>();
-    //iaComponent.moverFoco       = std::make_shared<MoverFoco>();
-    //iaComponent.atacarFoco      = std::make_shared<AtacarFoco>();
-
-    //iaComponent.rootModoFoco->addChild(iaComponent.escogerFoco);
-    //iaComponent.rootModoFoco->addChild(iaComponent.moverFoco);
-    //iaComponent.rootModoFoco->addChild(iaComponent.atacarFoco);
+    iaComponent.WaitPintura->addChild(iaComponent.pararNPC);
 }
 
 // ============================================================================================================0
@@ -186,6 +188,7 @@ bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vecto
             iaComponent.distanciaNPC            = enemigosCercanos(em,entidad);          // Distancia a los enemigos
             iaComponent.bombaCercana            = bombasCercanas(em,entidad,mapa);          // Distancia a las bomba
             iaComponent.puedePW                 = alcanzaUnPW(em, entidad, mapa); // Indica si el NPC puede recoger un powerup
+            iaComponent.fuegoCercano            = calculoFuegoCercano(em, entidad, mapa);
         }else{
             iaComponent.rootModoFoco->run(mapa, em, entidad, *this, bombsystem, mapsystem, end);
         }
@@ -235,6 +238,8 @@ bool IASystem::iaStepPintura(EntityManager &em, Entity &entidad, std::vector<std
         iaComponent.distanciaNPC       = enemigosCercanos(em, entidad);
         iaComponent.bombaCercana       = bombasCercanas(em, entidad, mapa);
         iaComponent.puedePW            = alcanzaUnPW(em, entidad, mapa); // Indica si el NPC puede recoger un powerup
+        iaComponent.fuegoCercano            = calculoFuegoCercano(em, entidad, mapa);
+
 
 
         iaComponent.sliceStep = 1;
@@ -350,9 +355,9 @@ float IASystem::bombasCercanas(EntityManager& em, Entity& entidad, std::vector<s
             for(int j=posX-w;j<=posX+w;j++){
                 if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0 ){
                     if(i==posZ-w || i==posZ+w || j==posX-w || j==posX+w){
-                        if(mapa[i][j] == 7) {//BOMBA
+                        if(mapa[i][j] == BOMBA) {//BOMBA
                             sumaBombas += 1.0 / (1 + w);
-                        } else if (mapa[i][j] == 30) {//FUEGO
+                        } else if (mapa[i][j] == FUEGO) {//FUEGO
                             sumaFuegos += 1.0 / pow(1 + w, 2);
                         }
                     }
@@ -434,7 +439,7 @@ float IASystem::calcularEspacioLibre(EntityManager& em, Entity& entidad, std::ve
             if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0 ) {
                 if(mapa[i][j] != 1) {
                     calculatedSpace++;
-                    if(mapa[i][j] == 30 || mapa[i][j] == 7 || mapa[i][j] == 0) {
+                    if(mapa[i][j] == FUEGO || mapa[i][j] == BOMBA|| mapa[i][j] == 0) {
                         freeSpace++;
                     }
                 }
@@ -574,7 +579,7 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
                     //ANOTACION PARA ESCUTIA
                     //SEGURAMENTE HAYA QUE CAMBIAR EL VALOR DE SEGURIDAD DE CASILLA PORQUE CREO QUE DA EL VALOR INVERSO
                         distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
-                        auxPuntuacion = -puntosSeguridadCasilla(i, j, mapa) + puntosAlineamientoEscape( std::pair<int,int>{fisica.tileX, fisica.tileZ}, std::pair<int,int>{i, j}, std::pair<int,int>{fisica.vx, fisica.vz});
+                        auxPuntuacion = -puntosSeguridadCasilla(i, j, mapa, em) + puntosAlineamientoEscape( std::pair<int,int>{fisica.tileX, fisica.tileZ}, std::pair<int,int>{i, j}, std::pair<int,int>{fisica.vx, fisica.vz});
                         calculo = auxPuntuacion + 5.0f / (1 + distancia);
                         puntuacionPorCasilla.push_back({i, j, calculo});
 
@@ -727,29 +732,105 @@ float IASystem::puntosAlineamientoEscape(std::pair<int, int> actual, std::pair<i
     return magnitude == 0 ? 0 : dotProduct / magnitude; // Coseno del ángulo entre ambos vectores   
 }
 
-float IASystem::puntosSeguridadCasilla(int x, int y, const std::vector<std::vector<int>>& mapa){
-    int radio = 4;
-    float sumaBombas = 0.0f;
-    float sumaFuegos = 0.0f;
-    float alpha = 2.0f;
-    float beta = 10.0f;
+float IASystem::puntosSeguridadCasilla(int x, int y, const std::vector<std::vector<int>>& mapa, EntityManager& em){
 
-    for(int w=0;w<radio;w++) {
-        for(int i=x-w;i<=x+w;i++) {
-            for(int j=y-w;j<=y+w;j++) {
-                if(enRangoMapa(i,j)){
-                    if(i==x-w || i==x+w || j==y-w || j==y+w){
-                        if(mapa[i][j] == 7) {//BOMBA
-                            sumaBombas += 1.0 / (1 + w);
-                        } else if (mapa[i][j] == 30) {//FUEGO
-                            sumaFuegos += 1.0 / pow(1 + w, 2);
+    auto bombas =  em.getBombs();
+
+    float bombDanger = 0.5f;
+    float fireDanger = 0.3f;
+    float peligroTotal = 0.0f;
+    float dist = 0.0f;
+
+    std::array<int,4> Up_Right_Down_Left {0,0,0,0};
+    int xx;
+    int yy;
+    int rango = 4;
+
+    for(auto b : bombas){
+        auto& fisicas = em.fisicas.get(b.fisica_key);
+        auto& bomba = em.bombs.get(b.bomb_key);
+        
+        float fil = fisicas.tileZ;
+        float col = fisicas.tileX;
+
+        dist = distanciaNormalizada(x, y, fil, col);
+        if(dist < 0.55f){
+            peligroTotal += bombDanger / dist;
+            if(bomba.isExploding){
+                for (int i = 1; i <= rango; i++) {
+                    for (int j = 0; j < 4; j++) {
+                        switch (j) {
+                            case 0:
+                                xx = x-i;
+                                yy = y;
+                                break;
+
+                            case 1:
+                                xx = x;
+                                yy = y+i;
+                                break;
+
+                            case 2:
+                                xx = x+i;
+                                yy = y;
+                                break;
+
+                            case 3:
+                                xx = x;
+                                yy = y-i;
+                                break;
+                            
+                            default:
+                                break;
+                        }
+                        if (Up_Right_Down_Left[j] != 1 && Up_Right_Down_Left[j] != 2 && (enRangoMapa(xx,yy))) {
+                            if (mapa[xx][yy] == 1) {
+                                //Me he topado con un irrompible
+                                Up_Right_Down_Left[j] = 1;
+                            } else if (bloqueRRompible(xx,yy,mapa)) {
+                                //Me he topado con un rompible
+                                Up_Right_Down_Left[j] = 2;
+
+                            } else if (mapa[xx][yy] == FUEGO) {
+                                //Me he topado con fuego
+                                Up_Right_Down_Left[j] = 0;
+                                dist = distanciaNormalizada(x,y,xx,yy);
+                                if(dist < 0.55f){
+                                    peligroTotal += fireDanger * dist;
+                                }   
+                            }
                         }
                     }
                 }
             }
-        }
+        }       
     }
-    return 1 - exp(-(alpha * sumaBombas + beta * sumaFuegos));
+
+    return peligroTotal;
+    
+
+    // int radio = 4;
+    // float sumaBombas = 0.0f;
+    // float sumaFuegos = 0.0f;
+    // float alpha = 2.0f;
+    // float beta = 10.0f;
+
+    // for(int w=0;w<radio;w++) {
+    //     for(int i=x-w;i<=x+w;i++) {
+    //         for(int j=y-w;j<=y+w;j++) {
+    //             if(enRangoMapa(i,j)){
+    //                 if(i==x-w || i==x+w || j==y-w || j==y+w){
+    //                     if(mapa[i][j] == BOMBA) {//BOMBA
+    //                         sumaBombas += 1.0 / (1 + w);
+    //                     } else if (mapa[i][j] == FUEGO) {//FUEGO
+    //                         sumaFuegos += 1.0 / pow(1 + w, 2);
+    //                     }
+    //                 }
+    //             }
+    //         }
+    //     }
+    // }
+    // return 1 - exp(-(alpha * sumaBombas + beta * sumaFuegos));
 }
 
 bool IASystem::puntosPowerUp(int x, int y, const std::vector<std::vector<int>>& mapa) {
@@ -982,7 +1063,7 @@ int IASystem::sign(int h){
     return 0;
 }
 
-bool IASystem::noQuieroMorir(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e){
+bool IASystem::noQuieroMorir(std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& e){
     fisicaComponent fisicas = em.fisicas.get(e.fisica_key);
 
     int x = fisicas.tileZ;
@@ -990,7 +1071,7 @@ bool IASystem::noQuieroMorir(std::vector<std::vector<int>> mapa, EntityManager& 
     int auxMapa = mapa[x][y];
     bool exit = false;
 
-    mapa[x][y] = 7;
+    mapa[x][y] = BOMBA;
 
     int radio = 3;
     float seguridad = 0.0f;
@@ -1000,8 +1081,8 @@ bool IASystem::noQuieroMorir(std::vector<std::vector<int>> mapa, EntityManager& 
             for(int j=y-w;j<=y+w;j++) {
                 if(enRangoMapa(i,j)){
                     if(casillaAtravesable(i,j,mapa) && (i==x-w || i==x+w || j==y-w || j==y+w)){
-                        seguridad = puntosSeguridadCasilla(i, j, mapa);
-                        if(seguridad < 0.50f){
+                        seguridad = puntosSeguridadCasilla(i, j, mapa, em);
+                        if(seguridad < 3.0f && !casillaEstaRodeada(i, j, mapa)){
                             exit = true;
                             break;
                         }
@@ -1017,3 +1098,39 @@ bool IASystem::noQuieroMorir(std::vector<std::vector<int>> mapa, EntityManager& 
     return exit;
 }
 
+bool IASystem::casillaEstaRodeada(int x, int y, std::vector<std::vector<int>>& mapa){
+    if(casillaAtravesable(x+1, y, mapa) && casillaAtravesable(x-1, y, mapa) && casillaAtravesable(x, y+1, mapa) && casillaAtravesable(x, y-1, mapa)){
+        return true;
+    }
+    return false;
+}
+
+float IASystem::calculoFuegoCercano(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa){
+    auto& fisicas = em.fisicas.get(entidad.fisica_key);
+    int x = fisicas.tileZ;
+    int y = fisicas.tileX;
+    
+    float peligroFuego = 0.0f;
+    int radio = 2;
+    bool exit = false;
+
+    for(int w=0;w<radio;w++) {
+        for(int i=x-w;i<=x+w;i++) {
+            for(int j=y-w;j<=y+w;j++) {
+                if(enRangoMapa(i,j)){
+                    if(i==x-w || i==x+w || j==y-w || j==y+w){
+                        if(mapa[i][j] == FUEGO){
+                            peligroFuego = 1.0f;
+                            exit = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            if(exit){break;}
+        }
+        if(exit){break;}
+    }
+    
+    return peligroFuego;
+}

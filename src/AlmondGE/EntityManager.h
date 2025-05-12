@@ -145,6 +145,7 @@ public:
      */
     void clear();
     std::vector<Entity> getEnemies(Entity& entidad);
+    const std::vector<Entity> getBombs();
 
 
     void forEachErase(EntityType tipo);

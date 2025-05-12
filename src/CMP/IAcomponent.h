@@ -46,6 +46,7 @@ struct iaComponent {
     bool  puedePW{false}; // Indica si el NPC puede recoger un powerup
     int idFocoTarget{999};
     bool inPositionToFlash{false};
+    float fuegoCercano{0.0f};
 
     float rasgo1{0.0f};
     float rasgo2{0.0f};
@@ -63,6 +64,7 @@ struct iaComponent {
     std::shared_ptr<NodoUB> moverNPC;
     std::shared_ptr<NodoUB> colocarBomba;
     std::shared_ptr<NodoUB> crearCamino;
+    std::shared_ptr<NodoUB> pararNPC;
 
     //Pintura
     std::shared_ptr<Root> RootPintura;
