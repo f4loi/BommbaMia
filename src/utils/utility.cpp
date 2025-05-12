@@ -332,7 +332,8 @@ void Root::evaluateAndExecute(std::vector<std::vector<int>> mapa, EntityManager&
         contador++;
 
     }
-    std::cout<<"|||||||||||||||||||||||||||||||\n";
+    
+
 
     /*
         Si la accion no era la misma que la anterior (si lo era la va a ejecutar pase lo que pase)
@@ -348,19 +349,44 @@ void Root::evaluateAndExecute(std::vector<std::vector<int>> mapa, EntityManager&
         switch(iacomponentVariables.nodoActual){
             case NodoClass::ATACAR:
                 bestAction = iacomponentVariables.Atacar;
+                break;
             case NodoClass::CAMINO:
                 bestAction = iacomponentVariables.Camino;
+                break;
             case NodoClass::HUIR:
                 bestAction = iacomponentVariables.Huir;
+                break;
             case NodoClass::POWERUP:
                 bestAction = iacomponentVariables.RecogerPowerup;
+                break;
             case NodoClass::WAIT:
                 bestAction = iacomponentVariables.Wait;
+                break;
         }
     }
 
     iacomponentVariables.nodoActual = bestAction->getNodoClass();
     iacomponentVariables.utilidadNodoActual = maxUtility;
+
+    std::cout<<"-------------------------------------\n";
+    switch(bestAction->getNodoClass()){
+        case NodoClass::ATACAR:
+            std::cout<<"EJECUTO ATACAR\n";
+            break;
+        case NodoClass::CAMINO:
+            std::cout<<"EJECUTO CAMINO\n";
+            break;
+        case NodoClass::HUIR:
+            std::cout<<"EJECUTO HUIR\n";
+            break;
+        case NodoClass::POWERUP:
+            std::cout<<"EJECUTO POWERUP\n";
+            break;
+        case NodoClass::WAIT:
+            std::cout<<"EJECUTO WAIT\n";
+            break;
+    }
+        std::cout<<"|||||||||||||||||||||||||||||||\n";
 
     if (bestAction) {
         bestAction->invoke(mapa, em, e, iaSystem, bombsystem, mapsystem, end);
