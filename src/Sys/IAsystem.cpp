@@ -745,12 +745,12 @@ float IASystem::puntosSeguridadCasilla(int x, int y, const std::vector<std::vect
         auto& fisicas = em.fisicas.get(b.fisica_key);
         auto& bomba = em.bombs.get(b.bomb_key);
         
-        float fil = fisicas.x;
-        float col = fisicas.z;
+        float fil = fisicas.tileZ;
+        float col = fisicas.tileX;
 
         dist = distanciaNormalizada(x, y, fil, col);
-        if(dist > 0.3f){
-            peligroTotal += bombDanger * dist;
+        if(dist < 0.55f){
+            peligroTotal += bombDanger / dist;
             if(bomba.isExploding){
                 for (int i = 1; i <= rango; i++) {
                     for (int j = 0; j < 4; j++) {
@@ -786,11 +786,11 @@ float IASystem::puntosSeguridadCasilla(int x, int y, const std::vector<std::vect
                                 //Me he topado con un rompible
                                 Up_Right_Down_Left[j] = 2;
 
-                            } else if (mapa[xx][yy] == FUEGO || casillaAtravesable(xx,yy,mapa)) {
+                            } else if (mapa[xx][yy] == FUEGO) {
                                 //Me he topado con fuego
                                 Up_Right_Down_Left[j] = 0;
                                 dist = distanciaNormalizada(x,y,xx,yy);
-                                if(dist > 0.3f){
+                                if(dist < 0.55f){
                                     peligroTotal += fireDanger * dist;
                                 }   
                             }
