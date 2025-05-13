@@ -109,7 +109,7 @@ void SelecPersonajes::iniciarBotones()
     bombaComponent bombaBoton{};
     iaComponent botontieneBT{false};
     buttonComponent buttonBoton{
-        1, 100, 108, 200, 100, "assets/sprites/opciones.png", "assets/sprites/opcionesHover.png", "assets/sprites/opciones.png", false};
+        1, 147, 75, 200, 100, "assets/sprites/personaje1.png", "assets/sprites/personaje1Hover.png", "assets/sprites/personaje1.png", false};
     em.createEntityComponents(jugador1, fisicaBoton, renderBoton, powerBloqueBoton, soundBoton, bombaBoton, botontieneBT, buttonBoton);
 
     Entity &jugador2 = em.createEntity(EntityType::BUTTON);
@@ -130,7 +130,7 @@ void SelecPersonajes::iniciarBotones()
     bombaComponent bombaBoton2{};
     iaComponent botontieneBT2{false};
     buttonComponent buttonBoton2{
-        2, 370, 108, 200, 100, "assets/sprites/opciones.png", "assets/sprites/opcionesHover.png", "assets/sprites/opciones.png", false};
+        2, 417, 75, 200, 100, "assets/sprites/personaje2.png", "assets/sprites/personaje2Hover.png", "assets/sprites/personaje2.png", false};
     em.createEntityComponents(jugador2, fisicaBoton2, renderBoton2, powerBloqueBoton2, soundBoton2, bombaBoton2, botontieneBT2, buttonBoton2);
 
     Entity &jugador3 = em.createEntity(EntityType::BUTTON);
@@ -151,7 +151,7 @@ void SelecPersonajes::iniciarBotones()
     bombaComponent bombaBoton3{};
     iaComponent botontieneBT3{false};
     buttonComponent buttonBoton3{
-        3, 640, 108, 200, 100, "assets/sprites/opciones.png", "assets/sprites/opcionesHover.png", "assets/sprites/opciones.png", false};
+        3, 687, 75, 200, 100, "assets/sprites/personaje3.png", "assets/sprites/personaje3Hover.png", "assets/sprites/personaje3.png", false};
     em.createEntityComponents(jugador3, fisicaBoton3, renderBoton3, powerBloqueBoton3, soundBoton3, bombaBoton3, botontieneBT3, buttonBoton3);
 
     Entity &jugador4 = em.createEntity(EntityType::BUTTON);
@@ -172,7 +172,7 @@ void SelecPersonajes::iniciarBotones()
     bombaComponent bombaBoton4{};
     iaComponent botontieneBT4{false};
     buttonComponent buttonBoton4{
-        4, 910, 108, 200, 100, "assets/sprites/opciones.png", "assets/sprites/opcionesHover.png", "assets/sprites/opciones.png", false};
+        4, 957, 75, 200, 100, "assets/sprites/personaje4.png", "assets/sprites/personaje4Hover.png", "assets/sprites/personaje4.png", false};
     em.createEntityComponents(jugador4, fisicaBoton4, renderBoton4, powerBloqueBoton4, soundBoton4, bombaBoton4, botontieneBT4, buttonBoton4);
 
     Entity &jugar = em.createEntity(EntityType::BUTTON);
@@ -193,7 +193,7 @@ void SelecPersonajes::iniciarBotones()
     bombaComponent bombaBoton5{};
     iaComponent botontieneBT5{false};
     buttonComponent buttonBoton5{
-        5, 100, 308, 200, 100, "assets/sprites/clasico.png", "assets/sprites/clasicoHover.png", "assets/sprites/clasico.png", false};
+        5, 140, 550, 200, 100, "assets/sprites/clasico.png", "assets/sprites/clasicoHover.png", "assets/sprites/clasico.png", false};
     em.createEntityComponents(jugar, fisicaBoton5, renderBoton5, powerBloqueBoton5, soundBoton5, bombaBoton5, botontieneBT5, buttonBoton5);
 
     Entity &pintura = em.createEntity(EntityType::BUTTON);
@@ -214,7 +214,7 @@ void SelecPersonajes::iniciarBotones()
     bombaComponent bombaBoton6{};
     iaComponent botontieneBT6{false};
     buttonComponent buttonBoton6{
-        6, 640, 308, 200, 100, "assets/sprites/pintura.png", "assets/sprites/pinturaHover.png", "assets/sprites/pintura.png", false};
+        6, 680, 550, 200, 100, "assets/sprites/pintura.png", "assets/sprites/pinturaHover.png", "assets/sprites/pintura.png", false};
     em.createEntityComponents(pintura, fisicaBoton6, renderBoton6, powerBloqueBoton6, soundBoton6, bombaBoton6, botontieneBT6, buttonBoton6);
 }
 
