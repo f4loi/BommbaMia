@@ -1876,8 +1876,8 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
             ImGui::SetNextWindowPos(ImVec2(GetScreenWidth() + 940, 220), ImGuiCond_Once); // Debajo de la ventana principal
             ImGui::SetNextWindowSize(ImVec2(340, 150), ImGuiCond_Once);
             ImGui::Begin("Ventana de FPS", &show_fps_window);           // Pasamos el puntero para que cierre la ventana con el botón de cerrar
-            ImGui::Text("FPS Actual: %i", getCurrentFPS()); 
-            ImGui::Text("DeltaTime: %.4f s", getDeltaTime());
+            ImGui::Text("FPS Actual: %.0f", MotorDeJuegoPropio.fpsReal); 
+            ImGui::Text("DeltaTime: %.4f s", MotorDeJuegoPropio.deltaTime);
             ImGui::Text("Objetivo FPS: %d", fps_i);
             // Control del target FPS
             ImGui::SliderInt("FPS", &fps_i, 1, 100);

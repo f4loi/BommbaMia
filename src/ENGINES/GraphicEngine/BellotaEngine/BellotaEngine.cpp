@@ -1116,7 +1116,7 @@ void BellotaEngine::GuardarInicioDeFrame() {
     if (deltaTime > 0.25) {
         deltaTime = 0.25;
     }
-
+    fpsReal = 1.0 / deltaTime; // Calcula los FPS actuales
     acumulador += deltaTime;
 }
 

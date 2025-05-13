@@ -90,6 +90,7 @@ public:
     double fpsActual = 0.0;             // FPS calculado real
     double acumulador = 0.0;      // tiempo acumulado desde el último update
     double tiempoAnterior = 0.0;  // tiempo del frame anterior
+    double fpsReal = 0.0; // FPS real
 
 
 private:
