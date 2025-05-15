@@ -146,7 +146,7 @@ bool ElMotorRaylib::run()
     */
 void ElMotorRaylib::closeMotor()
 {
-    MotorDeJuegoPropio.finalizarMotor();
+    //MotorDeJuegoPropio.finalizarMotor();
 }
 
 /*
