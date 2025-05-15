@@ -51,7 +51,7 @@ void SoundSystem::pauseSound(Entity &entity, bool pause)
     engine->pauseSound(*entityManager, entity, pause);
 }
 
-void SoundSystem::updateListener(const Vector3 &position, const Vector3 &forward, const Vector3 &up)
+void SoundSystem::updateListener(const MiVector3 &position, const MiVector3 &forward, const MiVector3 &up)
 {
     // Placeholder: si tu motor de sonido admite actualizar el listener, delega la llamada aquí.
     // Ejemplo: engine->updateListener(position, forward, up);

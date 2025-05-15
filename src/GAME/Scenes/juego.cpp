@@ -130,7 +130,7 @@ void Juego::init1player()
     em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
 
     iaManager managerdeia;
-    managerdeia.cargarNPC3("src/utils/ia.json", em, npc, npc2, npc3);
+    managerdeia.cargarNPC3("assets/ia.json", em, npc, npc2, npc3);
 }
 
 void Juego::init2players()
@@ -184,7 +184,7 @@ void Juego::init2players()
 
     em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
     iaManager managerdeia;
-    managerdeia.cargarNPC2("src/utils/ia.json", em, npc2, npc3);
+    managerdeia.cargarNPC2("assets/ia.json", em, npc2, npc3);
 }
 
 void Juego::init3players()
@@ -238,7 +238,7 @@ void Juego::init3players()
 
     em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
     iaManager managerdeia;
-    managerdeia.cargarNPC1("src/utils/ia.json", em, npc3);
+    managerdeia.cargarNPC1("assets/ia.json", em, npc3);
 }
 
 void Juego::init4players()
@@ -370,7 +370,7 @@ void Juego::iniciarEntidades()
 void Juego::iniciarMap()
 {
     // Cargar el mapa desde un archivo JSON
-    LevelLoader::cargarNivel("src/utils/niveles/nivel1.json", mapSystem);
+    LevelLoader::cargarNivel("assets/niveles/nivel1.json", mapSystem);
     // Llama al método para rellenar bloques destruibles, dejando un 75% aproximadamente
     gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
 }
@@ -473,13 +473,6 @@ void Juego::reset()
 
 void Juego::bucleJuegoUpdate()
 {
-    // (1) Cambio de escena
-    if (IsKeyPressed(KEY_O))
-    {
-        getESM()->SetAnterior(1);
-        getESM()->cambiarEstado("Ajustes");
-    }
-
     // (2) Inicialización de entidades
     if (!boolEntidades)
     {
@@ -736,24 +729,6 @@ void Juego::comprobarEscena(EntityManager &em)
         contadorCuadrosSegundosIniciales++;
         if (contadorCuadrosSegundosIniciales >= cuadrosSegundosIniciales)
             segundosIniciales = false;
-    }
-
-    // 8) Forzar fin de ronda con ENTER → victoria al player con más vida
-    if (IsKeyPressed(KEY_ENTER))
-    {
-        Entity ganador;
-        float maxVida = -1.0f;
-        for (auto &pl : players)
-        {
-            auto &f = em.fisicas.get(pl.fisica_key);
-            if (f.vida > maxVida)
-            {
-                maxVida = f.vida;
-                ganador = pl;
-            }
-        }
-        finalizarRonda(true, ganador.getId());
-        reset();
     }
 }
 

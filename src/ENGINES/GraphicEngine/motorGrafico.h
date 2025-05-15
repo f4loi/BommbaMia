@@ -155,32 +155,8 @@ public:
         planos, triángulos, textos, lineas3D, rectangulos y circulos. Permiten modificar fácilmente la implementación sin afectar el resto del código.
     */
     void DibujarCubo(MiVector3 position, double width, double height, double length, MiColor color);
-    void DibujarAlambresCubo(MiVector3 position, double width, double height, double length, MiColor color);
-    void DibujarEsfera(MiVector3 position, double radius, MiColor color);
-    void DibujarPlanos(MiVector3 center, MiVector2 size, MiColor color);
-    void DibujarTriangulos(MiVector2 p1, MiVector2 p2, MiVector2 p3, MiColor color);
     void DibujarTextos(std::string texto, int x, int y, int tamanyoFuente, MiColor color);
-    void DibujarLinea3D(MiVector3 startPos, MiVector3 endPos, MiColor color);
     void DibujarRectangulo(int posX, int posY, int width, int height, MiColor color);
-    void DibujarCirculo(int posX, int posY, int radio, MiColor color);
-
-    /*
-        Método: dibujarCuadricula
-        --------------------------
-        Renderiza una cuadrícula sobre el mapa.
-        INPUTS:
-            - tileSize: Tamaño de cada celda de la cuadrícula.
-            - gridWidth: Número de celdas en el ancho.
-            - gridHeight: Número de celdas en el alto.
-    */
-    void dibujarCuadricula(float tileSize, int gridWidth, int gridHeight);
-
-    /*
-        Método: manejarTiempoJuego
-        ---------------------------
-        Actualiza el tiempo restante del juego.
-    */
-    void manejarTiempoJuego();
 
     /*
         Método: PintaTiempoJuego
@@ -188,14 +164,6 @@ public:
         Renderiza el tiempo restante del juego en pantalla.
     */
     void PintaTiempoJuego(float);
-
-    /*
-        Métodos de modo 3D
-        -------------------
-        Inician y finalizan el modo 3D para renderizar escenas tridimensionales.
-    */
-    void EmpezarModo3D();
-    void AcabarModo3D();
 
     /*
        Métodos gettters
@@ -277,13 +245,7 @@ public:
     // Verifica si un botón del mouse está siendo soltado
     bool BotonMouseSoltado(int boton);
 
-    int CalcularAnchoTexto(const std::string &texto, int tamanyoFuente);
-
-    void DibujarRombo(int posX, int posY, int width, int height, MiColor color);
-
-    void CargarTextura(const std::string &nombre, const std::string &ruta);
     void DibujarTextura(const std::string &nombre, float x, float y, float escala = 1.0f, float rotacion = 0.0f, MiColor color = {255, 255, 255, 255});
-    void LiberarTexturas();
 
     void pintarCuadrados(MapSystem &mapMatrix);
 
@@ -362,27 +324,10 @@ private:
     // Nombre de la ventana
     std::string const nombre_{};
 
-    // Cámara 3D
-    Camera3D camera_;
-
-    /* Variables para la gestión del tiempo de juego
-    int contadorCuadrosJuego = 0;
-    const int cuadrosMaximosJuego = 10800; // Máximo de cuadros por partida (equivalente a 3 minutos)
-    bool compruebaJuego;
-    int minutosDeJuego = 3;*/
-
     // Instancia única del motor (Singleton)
     static ElMotorRaylib *instancia_;
 
-    // para los tres segundos del inicio
-    Texture2D tres;
-    Texture2D dos;
-    Texture2D uno;
-    Texture2D logoTexture;
-    Texture2D GameOver;
     CronoManager cronoManager;
-
-    std::unordered_map<std::string, Texture2D> texturasCargadas; // Almacena las texturas cargadas por nombre
 
     bool cargado = false;
     bool seleccionBool = false;

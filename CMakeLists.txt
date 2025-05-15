@@ -59,7 +59,6 @@ add_library(imgui STATIC
     "${CMAKE_SOURCE_DIR}/imgui/src/imgui_tables.cpp"
     "${CMAKE_SOURCE_DIR}/imgui/src/imgui_widgets.cpp"
     "${CMAKE_SOURCE_DIR}/imgui/src/imgui_impl_glfw.cpp"
-    "${CMAKE_SOURCE_DIR}/imgui/src/rlImGui.cpp"
     "${CMAKE_SOURCE_DIR}/imgui/src/imgui_impl_opengl3.cpp"  # Asegúrate de incluir este archivo
 )
 

@@ -25,7 +25,7 @@ public:
     void pauseSound(Entity &entity, bool pause);
 
     // Actualiza la posición y orientación del listener.
-    void updateListener(const Vector3 &position, const Vector3 &forward, const Vector3 &up);
+    void updateListener(const MiVector3 &position, const MiVector3 &forward, const MiVector3 &up);
     void loadBank(const std::string &bankPath);
     void unloadBank(const std::string &bankPath);
     void loadBanksForScene(const std::string &sceneName, const std::string &jsonPath);

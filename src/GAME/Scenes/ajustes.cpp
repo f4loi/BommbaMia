@@ -20,19 +20,19 @@ void Ajustes::iniciarAjustes()
 
 void Ajustes::bucleAjustesUpdate()
 {
-    if (IsKeyPressed(KEY_ENTER))
-    {
-        if (this->getESM()->GetAnterior() == 0)
-        {
-            this->getESM()->SetAnterior(3);
-            this->getESM()->cambiarEstado("Menu");
-        }
-        else if (this->getESM()->GetAnterior() == 1)
-        {
-            this->getESM()->SetAnterior(3);
-            this->getESM()->cambiarEstado("Juego");
-        }
-    }
+    // if (IsKeyPressed(KEY_ENTER))
+    // {
+    //     if (this->getESM()->GetAnterior() == 0)
+    //     {
+    //         this->getESM()->SetAnterior(3);
+    //         this->getESM()->cambiarEstado("Menu");
+    //     }
+    //     else if (this->getESM()->GetAnterior() == 1)
+    //     {
+    //         this->getESM()->SetAnterior(3);
+    //         this->getESM()->cambiarEstado("Juego");
+    //     }
+    // }
 }
 
 void Ajustes::bucleAjustesRender()

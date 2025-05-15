@@ -1,6 +1,5 @@
 #pragma once
 
-#include <raylib.h>
 #include "../utils/miVector3.h"
 #include "../utils/miVector2.h"
 

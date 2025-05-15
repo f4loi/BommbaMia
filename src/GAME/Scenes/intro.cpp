@@ -34,23 +34,35 @@ Intro::Intro()
             "assets/modelos/barra.obj",
             "assets/modelos/musica.obj",
             "assets/modelos/paredes.obj",
-            "assets/modelos/suelo.obj"
+            "assets/modelos/suelo.obj",
+            "assets/modelos/acera.obj",
+            "assets/modelos/carretera.obj",
+            "assets/modelos/pinturaProvisional.obj",
+            "assets/modelos/pinturaProvisional2.obj",
+            "assets/modelos/pinturaProvisional3.obj",
+            "assets/modelos/pinturaProvisional4.obj",
+            "assets/modelos/npc.obj",
+            "assets/modelos/barril.obj",
+            "assets/modelos/personajes.obj",
+            "assets/modelos/edificioEsquina.obj",
+            "assets/modelos/edificioVinos.obj",
+            "assets/modelos/barra.obj"
         };
         indiceCarga = 0;
 }
 
 Intro::~Intro()
 {
-    soundSystem->unloadBanksForScene("global", "src/utils/audioConfig.json");
-    soundSystem->unloadBanksForScene("EscenaGameplay", "src/utils/audioConfig.json");
+    soundSystem->unloadBanksForScene("global", "assets/audioConfig.json");
+    soundSystem->unloadBanksForScene("EscenaGameplay", "assets/audioConfig.json");
 }
 
 void Intro::iniciarIntro()
 {
     soundSystem->unloadAllBanks();
-    soundSystem->init("src/utils/audioConfig.json");
-    soundSystem->loadBanksForScene("global", "src/utils/audioConfig.json");
-    soundSystem->loadBanksForScene("EscenaGameplay", "src/utils/audioConfig.json");
+    soundSystem->init("assets/audioConfig.json");
+    soundSystem->loadBanksForScene("global", "assets/audioConfig.json");
+    soundSystem->loadBanksForScene("EscenaGameplay", "assets/audioConfig.json");
 
     Entity &musicaPartida = em.createEntity(EntityType::SOUND);
     fisicaComponent fisicaMusica{};

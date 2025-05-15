@@ -122,7 +122,7 @@ void Pintura::init1player()
 
     em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
     iaManager managerdeia;
-    managerdeia.cargarNPC3("src/utils/ia.json", em, npc, npc2, npc3);
+    managerdeia.cargarNPC3("assets/ia.json", em, npc, npc2, npc3);
 }
 
 void Pintura::init2players()
@@ -176,7 +176,7 @@ void Pintura::init2players()
 
     em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
     iaManager managerdeia;
-    managerdeia.cargarNPC2("src/utils/ia.json", em, npc2, npc3);
+    managerdeia.cargarNPC2("assets/ia.json", em, npc2, npc3);
 }
 
 void Pintura::init3players()
@@ -230,7 +230,7 @@ void Pintura::init3players()
 
     em.createEntityComponents(npc3, fisicaNpc3, renderNpc3, powerBloqueNpc3, soundNpc3, bombaNpc3, npctieneBT3, buttonJugador);
     iaManager managerdeia;
-    managerdeia.cargarNPC1("src/utils/ia.json", em, npc3);
+    managerdeia.cargarNPC1("assets/ia.json", em, npc3);
 }
 
 void Pintura::init4players()
@@ -362,7 +362,7 @@ void Pintura::iniciarEntidades()
 void Pintura::iniciarMap()
 {
     // Cargar el mapa desde un archivo JSON
-    LevelLoader::cargarNivel("src/utils/niveles/nivel1.json", mapSystem);
+    LevelLoader::cargarNivel("assets/niveles/nivel1.json", mapSystem);
     // Llama al método para rellenar bloques destruibles, dejando un 75% aproximadamente
     gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
 }
@@ -468,12 +468,6 @@ void Pintura::reset()
 
 void Pintura::buclePinturaUpdate()
 {
-    if (IsKeyPressed(KEY_O))
-    {
-        this->getESM()->SetAnterior(1);
-        this->getESM()->cambiarEstado("Ajustes");
-    }
-
     if (!boolEntidades)
     {
         iniciarEntidades();

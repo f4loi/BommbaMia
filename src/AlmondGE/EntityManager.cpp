@@ -1,5 +1,4 @@
 #include "EntityManager.h"
-#include "raylib.h"
 #include <algorithm>
 #include <iostream>
 #include <cmath>

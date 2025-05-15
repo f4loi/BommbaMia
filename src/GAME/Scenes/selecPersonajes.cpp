@@ -27,10 +27,10 @@ void SelecPersonajes::iniciarSelecPersonajes()
 void SelecPersonajes::initBancos()
 {
     soundSystem->unloadAllBanks();
-    soundSystem->init("src/utils/audioConfig.json");
-    soundSystem->loadBanksForScene("global", "src/utils/audioConfig.json");
-    soundSystem->loadBanksForScene("EscenaGameplay", "src/utils/audioConfig.json");
-    soundSystem->loadBanksForScene("EscenaMenu", "src/utils/audioConfig.json");
+    soundSystem->init("assets/audioConfig.json");
+    soundSystem->loadBanksForScene("global", "assets/audioConfig.json");
+    soundSystem->loadBanksForScene("EscenaGameplay", "assets/audioConfig.json");
+    soundSystem->loadBanksForScene("EscenaMenu", "assets/audioConfig.json");
 }
 
 
