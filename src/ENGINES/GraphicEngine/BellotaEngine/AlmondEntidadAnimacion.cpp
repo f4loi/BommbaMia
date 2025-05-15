@@ -35,14 +35,17 @@ bool AlmondEntidadAnimacion::getCargado() {
 void AlmondEntidadAnimacion::cargarAnimacion(const std::string& nombreAnim, const std::vector<std::string>& rutasFrames) {
     std::vector<AlmondMalla*> frames;
     for (const std::string& ruta : rutasFrames) {
+        //obtenemos los recursos de las mallas
         AlmondMalla* malla = gestorGuardado->getRecurso<AlmondMalla>(ruta);
         if (malla) {
+            //guardamos el puntero de la malla en el vector frames
             frames.push_back(malla);
         } else {
             std::cerr << "No se pudo cargar la malla para animacion: " << ruta << std::endl;
         }
     }
     if (!frames.empty()) {
+        //guardo los frames en el unordered map
         animaciones[nombreAnim] = frames;
         if (animacionActual.empty()) {
             animacionActual = nombreAnim;
