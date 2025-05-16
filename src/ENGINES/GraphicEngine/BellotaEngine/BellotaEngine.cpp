@@ -492,72 +492,6 @@ void BellotaEngine::RecorrerArbolDeJuego() {
         nodosJuego.end()
     );
 
-    //prueba particulas---------------------------------
-//     auto entidad2 = camaras[0]->getEntidad();
-//     if (entidad2) {
-//         // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
-//         //           << ", Dirección de la entidad: " << entidad << std::endl;
-//     } else {
-//         std::cerr << "Entidad es nula." << std::endl;
-//     }
-
-//     if (auto* entidadCamara = dynamic_cast<AlmondEntidadCamara*>(entidad2)) {
-//         // Calculamos la matriz de vista usando lookAt y las variables de la cámara
-//         view = entidadCamara->getMatrizDeVista();
-//         projection = entidadCamara->getMatrizDeProjection();
-//         camaraposition = entidadCamara->getPosicion();
-//         camTarget = entidadCamara->getTarget();
-//         fov = entidadCamara->getFov();
-
-//                 // Fuera del loop principal (en setup inicial o arriba del render loop)
-// std::vector<AlmondParticula> particulas;
-// // Crear quad base para todas las partículas (centrado en 0,0)
-// glm::vec3 quadVertices[4] = {
-// glm::vec3(-0.5f, -0.5f, 0.0f),
-// glm::vec3( 0.5f, -0.5f, 0.0f),
-// glm::vec3( 0.5f,  0.5f, 0.0f),
-// glm::vec3(-0.5f,  0.5f, 0.0f)
-// };
-
-// // Suponiendo que ya tienes cargados tus shaders:
-// const std::string &nombre = "assets/shaders/particulaShader.AlmondVertex";
-// AlmondShader* shaderVertexParticulas = gestor.getRecurso<AlmondShader>(nombre);
-// const std::string &nombre2 = "assets/shaders/particulaShader.AlmondFragment";
-// AlmondShader* shaderFragmentParticulas = gestor.getRecurso<AlmondShader>(nombre2);
-
-// // Crear algunas partículas:
-// for (int i = 0; i < 20; ++i) { // 20 partículas de ejemplo
-// glm::vec3 pos(
-//     static_cast<float>(10), 
-//     static_cast<float>(10), 
-//     static_cast<float>(10)
-// );
-
-// glm::vec3 color(
-//     static_cast<float>(rand() % 100) / 100.0f,
-//     static_cast<float>(rand() % 100) / 100.0f,
-//     static_cast<float>(rand() % 100) / 100.0f
-// );
-
-// float tam = 0.5f + static_cast<float>(rand() % 50) / 100.0f; // Tamaño entre 0.5 y 1
-// float vida = 5.0f; // 5 segundos de vida
-// glm::vec3 vel(
-//     static_cast<float>(rand() % 10 - 5) / 10.0f,
-//     static_cast<float>(rand() % 10) / 10.0f,
-//     static_cast<float>(rand() % 10 - 5) / 10.0f
-// );
-
-// particulas.emplace_back(pos, color, tam, vida,vel, quadVertices, shaderVertexParticulas, shaderFragmentParticulas);
-// }
-
-// // --- Aquí pintamos las partículas ---
-// for (auto& particula : particulas) {
-// particula.dibujar(view, projection, camaraposition);
-// }
-//     }
-
- //prueba particulas---------------------------------
-
     // Restaurar las matrices de OpenGL a su estado anterior
     glPopMatrix();  // Restaurar modelo
     glMatrixMode(GL_PROJECTION);
@@ -613,72 +547,9 @@ double BellotaEngine::getTiempoAcumulado() {
     return deltaTime;
 }
 
-void BellotaEngine::CargarPersonajes(float x, float y, float z, const std::string &nombre){
-    //creo el nodo que contendra el modelo
-    nodosJuego.push_back(std::make_unique<AlmondNode>());
-    //lo añado al padre que es personajes
-    //lo obtengo porque es el ultimo que he metido
-    AlmondNode* nodoPersonaje = nodosJuego.back().get();
-    nodosJuego[3]->addHijo(nodoPersonaje);  // nEscena -> personajes
-    nodoPersonaje->trasladar(glm::vec3(x, y, z));
-
-    nodoPersonaje->setEntidad(std::make_unique<AlmondEntidadModelo>());
-   
-    auto entidad = nodoPersonaje->getEntidad();
-    if (entidad) {
-        // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
-        //         << ", Dirección de la entidad: " << entidad << std::endl;
-    } else {
-        std::cerr << "Entidad es nula." << std::endl;
-    }
-
-    if (auto* entidadModelo = dynamic_cast<AlmondEntidadModelo*>(entidad)) {
-        //std::cout << "Entidad modelo correctamente asignada." << std::endl;
-        entidadModelo->guardarGestor(&gestor);
-        entidadModelo->cargarModelo(nombre, &gestor);
-    } else {
-        std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadModelo." << std::endl;
-    }
-
-    //float prueba =  nodoPersonaje->getTamanyoBoundingBox();
-
-}
-
 
 
 void BellotaEngine::CargarPW(float x, float y, float z,float rota, const std::string &nombre){
-    //creo el nodo que contendra el modelo
-    nodosJuego.push_back(std::make_unique<AlmondNode>());
-    //lo añado al padre que es personajes
-    //lo obtengo porque es el ultimo que he metido
-    AlmondNode* nodoPersonaje = nodosJuego.back().get();
-    nodosJuego[3]->addHijo(nodoPersonaje);  // nEscena -> personajes
-    nodoPersonaje->trasladar(glm::vec3(x, y, z));
-    nodoPersonaje->setRotacion(glm::vec3(0.0f, rota, 0.0f));
-
-    nodoPersonaje->setEntidad(std::make_unique<AlmondEntidadModelo>());
-
-    auto entidad = nodoPersonaje->getEntidad();
-    if (entidad) {
-        // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
-        //         << ", Dirección de la entidad: " << entidad << std::endl;
-    } else {
-        std::cerr << "Entidad es nula." << std::endl;
-    }
-
-    if (auto* entidadModelo = dynamic_cast<AlmondEntidadModelo*>(entidad)) {
-        //std::cout << "Entidad modelo correctamente asignada." << std::endl;
-        entidadModelo->guardarGestor(&gestor);
-        entidadModelo->cargarModelo(nombre, &gestor);
-    } else {
-        std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadModelo." << std::endl;
-    }
-
-}
-
-
-
-void BellotaEngine::CargarPersonajesRotacion(float x, float y, float z, const std::string &nombre, float rota){
     //creo el nodo que contendra el modelo
     nodosJuego.push_back(std::make_unique<AlmondNode>());
     //lo añado al padre que es personajes

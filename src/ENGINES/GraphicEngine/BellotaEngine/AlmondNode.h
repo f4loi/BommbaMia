@@ -15,9 +15,8 @@
 class AlmondEntidadModelo;
 class AlmondEntidadAnimacion;
 
-/**
- * @class AlmondNode
- * @brief Representa un nodo en una jerarquía de escena con transformaciones y una entidad asociada.
+/** 
+ * @brief AlmondNode Representa un nodo en una jerarquía de escena con transformaciones y una entidad asociada.
  */
 class AlmondNode {
 public:
