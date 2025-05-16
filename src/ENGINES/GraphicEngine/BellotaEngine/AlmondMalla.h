@@ -26,21 +26,28 @@ class AlmondGestorRecursos;
 // #include "AlmondEntidadLuz.h"
 
 
+/**
+ * @brief Estructura que representa un vértice de una malla.
+ */
 //estructura de los vertices 
 struct AlmondVertex {
-    glm::vec3 Position;
-    glm::vec3 Normal;
-    glm::vec2 TexCoords;
+    glm::vec3 Position; ///< Posición del vértice
+    glm::vec3 Normal;   ///< Normal del vértice
+    glm::vec2 TexCoords;///< Coordenadas de textura
 };
 
+
+/**
+ * @brief Representa una submalla con su propia geometría, material y shaders.
+ */
 struct SubMalla {
-    std::vector<AlmondVertex> vertices;
-    std::vector<unsigned int> indices;
-    unsigned int VAO, VBO, EBO;
-    unsigned int materialIndex;
-    GLuint shaderProgram; // Programa de shaders
-    AlmondShader* shaderVertex; 
-    AlmondShader* shaderFragment;
+    std::vector<AlmondVertex> vertices; ///< Lista de vértices
+    std::vector<unsigned int> indices;  ///< Índices para dibujado por elementos
+    unsigned int VAO, VBO, EBO;         ///< Buffers de OpenGL
+    unsigned int materialIndex;         ///< Índice al material correspondiente
+    GLuint shaderProgram;               ///< Programa de shader asociado
+    AlmondShader* shaderVertex;         ///< Shader de vértices
+    AlmondShader* shaderFragment;       ///< Shader de fragmentos
 
     // Cache de ubicaciones de uniformes
     GLint modelLoc = -1;
@@ -54,10 +61,15 @@ struct SubMalla {
     GLint speLoc = -1;
     GLint shiLoc = -1;
     //GLint u_numLightsLoc = -1;
-
+     /**
+     * @brief Constructor por defecto.
+     */
     SubMalla() : VAO(0), VBO(0), EBO(0), materialIndex(0) {}
 
     //funcion que carga esto y evita hacerlo todo el rato
+    /**
+     * @brief Carga las ubicaciones de los uniformes para optimización.
+     */
     void cacheUniformLocations() {
         modelLoc        = glGetUniformLocation(shaderProgram, "model");
         viewLoc         = glGetUniformLocation(shaderProgram, "view");
@@ -71,17 +83,19 @@ struct SubMalla {
         shiLoc          = glGetUniformLocation(shaderProgram, "shi");
         //u_numLightsLoc    = glGetUniformLocation(shaderProgram, "numLights");
     }
-
+    /**
+     * @brief Asigna los shaders a la submalla.
+     */
     void cargarShaders(AlmondShader* shaderVertexPAS,AlmondShader* shaderFragmentPAS){
         shaderVertex = shaderVertexPAS;
         shaderFragment = shaderFragmentPAS;
     }
-
+    /**
+     * @brief Configura los buffers de OpenGL.
+     */
     void setupMesh() {
         // Crear el programa de shaders
         shaderProgram = glCreateProgram();
-        // const std::string& ruta = "Recursos/shaderPrue.AlmondVertex";
-        // const std::string& ruta2 = "Recursos/shaderPrue.AlmondFragment";
         glAttachShader(shaderProgram, shaderVertex->getShader());
         glAttachShader(shaderProgram, shaderFragment->getShader());
         glLinkProgram(shaderProgram);
@@ -92,16 +106,12 @@ struct SubMalla {
         glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);
         if (!success) {
             glGetProgramInfoLog(shaderProgram, 512, NULL, infoLog);
-           // std::cerr << "Error linkeando el Shader Program: " << infoLog << std::endl;
         }
-    // ----- CREAR Y COMPILAR SHADERS ----- SON DE PRUEBA, ESTE CODIGO SE BORRARA
 
         // Genera los identificadores para el VAO, VBO y EBO
         glGenVertexArrays(1, &VAO); // Almacena la configuración de los atributos de los vértices.
         glGenBuffers(1, &VBO); // Almacena la información de los vértices (posiciones, normales, coordenadas de textura, etc.).
         glGenBuffers(1, &EBO); // Almacena los índices de los vértices para dibujar elementos con glDrawElements.
-
-        // std::cerr << "VAO: " << VAO << ", VBO: " << VBO << ", EBO: " << EBO << std::endl;
 
         // Vincula el VAO (esto comienza el proceso de configuración)
         glBindVertexArray(VAO);
@@ -133,28 +143,28 @@ struct SubMalla {
         cacheUniformLocations();
 
     }
-
+     /**
+    * @brief Método de dibujado que hereda de la clase Entidad.
+    *
+    * Renderiza la luz utilizando las matrices de transformación, vista y proyección, 
+    * además de la posición de la cámara y un conjunto de luces de la escena.
+    *
+    * @param transformacion Matriz de transformación del modelo.
+    * @param view Matriz de vista.
+    * @param projection Matriz de proyección.
+    * @param materiales punteros a los materiales.
+    * @param materialesIndex indices asignados a los materiales sobre esta malla en general.
+    * @param camPos Posición actual de la cámara.
+    * @param luces Vector de punteros a nodos de luces en la escena.
+    */
     void draw(const glm::mat4& transformacion, const glm::mat4& view, const glm::mat4& projection, const std::vector<AlmondMaterial*>& materiales, const std::vector<int>& materialesIndex, const glm::vec3& campos, std::vector<AlmondNode*> luces) const{
-        //std::cout << "Material Index: " << materialIndex << std::endl; // Esto funciona
             glUseProgram(shaderProgram);//aqui ira la funcion de usar del shader
              
-            // GLint modelLoc = glGetUniformLocation(shaderProgram, "model");
-            // GLint viewLoc  = glGetUniformLocation(shaderProgram, "view");
-            // GLint projLoc  = glGetUniformLocation(shaderProgram, "projection");
-            // GLint viewPosLoc  = glGetUniformLocation(shaderProgram, "viewPos");
-            // GLint texLoc   = glGetUniformLocation(shaderProgram, "texture1");  // Ubicación de la textura en el shader
-
-            // glUniformMatrix4fv(modelLoc, 1, GL_FALSE, &model[0][0]);
-            // glUniformMatrix4fv(viewLoc, 1, GL_FALSE, &view[0][0]);
-            // glUniformMatrix4fv(projLoc, 1, GL_FALSE, &projection[0][0]);
             glUniformMatrix4fv(modelLoc, 1, GL_FALSE, &transformacion[0][0]);
             glUniformMatrix4fv(viewLoc, 1, GL_FALSE, &view[0][0]);
             glUniformMatrix4fv(projLoc, 1, GL_FALSE, &projection[0][0]);
             glUniform3fv(viewPosLoc, 1, glm::value_ptr(campos));
 
-             // --- NUEVO: Pasar los uniformes de la luz ---    ESTO HAY QUE PASARSELO LUEGO DESDE LA LUZ COMO SEA(PENSARLO)
-            // glm::vec3 lightPos(12.0f, 20.0f, 25.0f);  // Posición de la luz
-            // glm::vec3 lightColor(1.0f, 1.0f, 1.0f); // Luz blanca
             glm::vec3 objectColor(1.0f, 0.0f, 0.0f); // Objeto rojo
             glm::vec3 amb(0.0f, 0.0f, 0.0f); // ambiente
             glm::vec3 dif(0.0f, 0.0f, 0.0f); // Objeto rojo
@@ -176,8 +186,6 @@ struct SubMalla {
                     dif = materiales[pos]->getDiffuse();
                     spe = materiales[pos]->getSpecular();
                     shi = materiales[pos]->getShininess();
-                    // std::cout << "MaterialIndex: " << materialIndex << " Color: "
-                    //         << objectColor.r << ", " << objectColor.g << ", " << objectColor.b << std::endl;
                     //obtengo la textura
                     AlmondTextura* aux = materiales[pos]->getTextura();
                     if(aux != nullptr){
@@ -190,16 +198,6 @@ struct SubMalla {
                // std::cerr << "MaterialIndex no encontrado en materialesIndex: " << materialIndex << std::endl;
             }
 
-            // GLint lightPosLoc  = glGetUniformLocation(shaderProgram, "lightPos");
-            // GLint lightColorLoc = glGetUniformLocation(shaderProgram, "lightColor");
-            // GLint objectColorLoc = glGetUniformLocation(shaderProgram, "objectColor");
-            // GLint ambLoc = glGetUniformLocation(shaderProgram, "amb");
-            // GLint difLoc = glGetUniformLocation(shaderProgram, "dif");
-            // GLint speLoc = glGetUniformLocation(shaderProgram, "spe");
-            // GLint shiLoc = glGetUniformLocation(shaderProgram, "shi");
-
-            // glUniform3fv(lightPosLoc, 1, glm::value_ptr(lightPos));
-            // glUniform3fv(lightColorLoc, 1, glm::value_ptr(lightColor));
             glUniform3fv(objectColorLoc, 1, glm::value_ptr(objectColor));
             glUniform3fv(ambLoc, 1, glm::value_ptr(amb));
             glUniform3fv(difLoc, 1, glm::value_ptr(dif));
@@ -260,49 +258,152 @@ struct SubMalla {
     }
 };
 
-
+/**
+ * @brief Clase AlmondMalla
+ *
+ * Esta clase hereda de la clase recurso y gestiona el funcionamiento y gestion de las mallas del motor grafico.
+ * 
+ */
 class AlmondMalla : public AlmondRecurso
 {
 public:
+    /**
+    * @brief Constructor de la clase AlmondMalla.
+    *
+    * Inicializa una instancia de la clase malla, que hereda de la clase recurso.
+    */
     AlmondMalla();
+    /**
+    * @brief Destructor de la clase AlmondMalla.
+    *
+    * Libera los recursos asociados a la instancia de la luz.
+    */
     ~AlmondMalla();
     //constructor predefinido
+    /**
+     * @brief Constructor con nombre del recurso.
+     *
+     * @param nombre ruta de la malla que usara.
+     */
     AlmondMalla(const std::string& nombre);
+    /**
+     * @brief Constructor con nombre del recurso y el gestor de recursos.
+     *
+     * @param nombre ruta de la malla que usara.
+     * @param gestor Puntero al gestor de recursos que contiene el modelo.
+     */
     AlmondMalla(const std::string& nombre,AlmondGestorRecursos* gestor);
+    /**
+    * @brief Método de dibujado que hereda de la clase Entidad.
+    *
+    * Renderiza la luz utilizando las matrices de transformación, vista y proyección, 
+    * además de la posición de la cámara y un conjunto de luces de la escena.
+    *
+    * @param model Matriz de transformación del modelo.
+    * @param view Matriz de vista.
+    * @param projection Matriz de proyección.
+    * @param camPos Posición actual de la cámara.
+    * @param luces Vector de punteros a nodos de luces en la escena.
+    */
     void dibujar(const glm::mat4&, const glm::mat4&, const glm::mat4&, const glm::vec3&, std::vector<AlmondNode*> );
+     /**
+     * @brief Sobreescribe la funcion de cargar fichero de la clase recurso, para cargar un recurso de clase malla usando Assimp.
+     *
+    * Esta función utiliza Assimp para leer un archivo de modelo (.obj, .fbx, etc.), y en caso de éxito,
+    * comienza el procesamiento recursivo de sus nodos.
+    *
+     * @param nombre ruta de la malla que usara.
+     */
     void cargarFichero (const std::string& nombre) override; 
+     /**
+     * @brief Guarda una textura em el vector de texturas de la malla
+     */
     void cargarTexturaALaMalla(AlmondTextura* tex);
-
+    /**
+    * @brief Guarda una referencia al gestor de recursos.
+    *
+    * Se utiliza para conservar el puntero al gestor y poder acceder a él más adelante cuando se necesite cargar recursos.
+    *
+    * @param gestor Puntero al gestor de recursos.
+    */
     void cargarGestor(AlmondGestorRecursos* gestor);
+    /**
+     * @brief Carga y guarda los shaders por defecto de vértices y fragmentos.Usa los mismos para todas las mallas
+     */
     void cargarAlmondVertexShader();
     void cargarAlmondFragmentShader();
+     /**
+     * @brief Asigna los shaders a todas las submallas para que puedan usarlos.
+     */
     void PasarShadersASubmallas();
-    AlmondGestorRecursos* gestorGuardado;
 
+    //getters bounding box
+    /**
+     * @brief Devuelve el centro del modelo cargado.
+     */
+    glm::vec3 getCentroBoundingBox() const;
+    /**
+     * @brief Devuelve el tamaño/lado/dimension mas grande de un modelo, para poder carcular una boundingbox cuadrada
+     */
+    float getTamanyoBoundingBox() const;
+    /**
+     * @brief Devuelve la dimension(x,y,z) de la malla mas pequeña, la distancia entre el punto mas lejano y cercano de cada coordenada
+     */
+    glm::vec3 getMinVertex() const;
+    /**
+     * @brief Devuelve la dimension(x,y,z) de la malla mas grande, la distancia entre el punto mas lejano y cercano de cada coordenada
+     */
+    glm::vec3 getMaxVertex() const;
+
+    /// @brief Puntero al gestor de recursos utilizado para cargar modelos o texturas.
+    AlmondGestorRecursos* gestorGuardado;
+    ///< Submallas que componen la malla
     std::vector<SubMalla> subMallas;
+    ///< Texturas usadas,seran de la clase AlmondTextura y sera un vector de punteros obtenidos con el get del gestor de recursos
     std::vector<AlmondTextura*> texturas; // seran de la clase AlmondTextura y sera un vector de punteros obtenidos con el get del gestor de recursos
     //tendremos materiales y los materiales estan compuestos por las texturas(y mas cosas pero puede que solo sea una textura)
     //almacenar los material index que indican a la malla que material usa cada malla
+    ///< Materiales usados
     std::vector<AlmondMaterial*> materiales;
+    ///< Índices de todos los materiales usados por esta malla
     std::vector<int> materialesIndex;
     //shaders
+    ///< Shader de vértices
     AlmondShader* shaderVertex; 
+    ///< Shader de fragmentos
     AlmondShader* shaderFragment;
 
-    //getters bounding box
-    glm::vec3 getCentroBoundingBox() const;
-    float getTamanyoBoundingBox() const;
-    glm::vec3 getMinVertex() const;
-    glm::vec3 getMaxVertex() const;
+    
     
 private:
-    
+    /**
+    * @brief Procesa recursivamente un nodo de la escena cargada por Assimp.
+    *
+    * Recorre cada malla asociada al nodo y luego procesa todos sus nodos hijos.
+    * También se encarga de calcular el centro y tamaño del bounding box global
+    * basado en los vértices de todas las submallas.
+    *
+    * @param nodo Puntero al nodo de Assimp que se va a procesar.
+    * @param scene Puntero a la escena completa cargada por Assimp.
+    */
     void procesarNodo(aiNode* nodo, const aiScene* scene);
+    /**
+    * @brief Procesa una malla individual y crea una SubMalla a partir de sus datos.
+    *
+    * Esta función extrae vértices, normales, coordenadas de textura e índices de la malla.
+    * También gestiona materiales y texturas, y configura la submalla con shaders y buffers de OpenGL.
+    * 
+    * @param mesh Puntero a la malla de Assimp que se va a procesar.
+    * @param scene Puntero a la escena de Assimp, necesario para acceder a materiales y texturas.
+    */
     void procesarMalla(aiMesh* mesh, const aiScene* scene);
-
+    ///< Centro del modelo cargado con assimp
     glm::vec3 centroBoundingBox;
+    ///< Lado del cubo, coge el tamaño de la cara mas grande, para que no quede nada fuera del bounding box
     float tamanyoBoundingBox;  // Lado del cubo, //coge el tamaño de la cara mas grande, para que no quede nada fuera del bounding box
+    ///< minimo tamaño de vertices del modelo entre las tres dimensiones x,y,z
     glm::vec3 minVertex;
+    ///< maximo tamaño de vertices del modelo entre las tres dimensiones x,y,z
     glm::vec3 maxVertex;
     
     
