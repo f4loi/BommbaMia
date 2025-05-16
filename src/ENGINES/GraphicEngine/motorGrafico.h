@@ -303,6 +303,8 @@ public:
     void generarChispas(glm::vec3 origen, int cantidad);
 
     void cargarTodosLosRecursos();
+
+    void setSeleccionbool(bool);
     
 private:
 

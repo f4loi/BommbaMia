@@ -449,9 +449,7 @@ void Pintura::reset()
     compruebaPintura = true;
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
 
-    iniciarEntidades();
     iniciarMap();
-    iniciarIA();
     motorRaylib.getMotorDeJuego().Reset();
     motorRaylib.ResetDibujadoDeMapa();
     motorRaylib.iniciarMotor();
@@ -460,6 +458,7 @@ void Pintura::reset()
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
     mapSystem.printMap();
+    boolEntidades = false;
 }
 
 // ================================================================
@@ -468,6 +467,12 @@ void Pintura::reset()
 
 void Pintura::buclePinturaUpdate()
 {
+    if (!boolPinturaReset)
+    {
+        reset();
+        boolPinturaReset = true;
+    }
+
     if (!boolEntidades)
     {
         iniciarEntidades();

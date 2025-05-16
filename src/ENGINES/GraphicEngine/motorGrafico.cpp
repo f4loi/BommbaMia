@@ -316,7 +316,11 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
             if (!render.explosionaelrender)
             {
                 // Apagamos el modelo original de la bomba
-                render.SusDatosEnElArbol->setSepinta(false);
+                if(render.SusDatosEnElArbol != nullptr)
+                {  
+                    render.SusDatosEnElArbol->setSepinta(false);
+                }
+                
 
                 // Modelo de explosión
                 const std::string &nombreExplosion = "assets/modelos/explosionProvisional.obj";
@@ -586,6 +590,7 @@ void ElMotorRaylib::gameRender(EntityManager &em,
                                bool &animacion,
                                bool pintura)
 {
+    seleccionBool = false;
     // Renderizar el contenido del juego con Raylib
     ActivaPintadoDebbuger();
     if (!mapaPintado)
@@ -2371,6 +2376,10 @@ void ElMotorRaylib::initCamara()
     MotorDeJuegoPropio.CrearCamara(camtarget, camup, 65.0f, true, camPosition);
 }
 
+void ElMotorRaylib::setSeleccionbool(bool n){
+    seleccionBool = n;
+}
+
 void ElMotorRaylib::SeleccionRender(EntityManager &em, const FisicaSystem &physics)
 {
     const std::string &nombre = "assets/sprites/fondo.png"; // Nombre de la textura de fondo
@@ -2386,7 +2395,7 @@ void ElMotorRaylib::SeleccionRender(EntityManager &em, const FisicaSystem &physi
 
     if (seleccionBool == false)
     {
-        ConfigurarLuces();
+        //ConfigurarLuces();
         em.forEach(EntityType::PLAYER, [this, &em, &physics](const Entity &e)
                    { this->noDibujaEntidad(em, e, physics); });
         em.forEach(EntityType::NPC, [this, &em, &physics](const Entity &e)
