@@ -123,6 +123,8 @@ TaskStatus MoverNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, 
     iaComponent.estadoDebugger = 3;
 
     if (iaComponent.inPositionToPlaceBomb){
+        iaComponent.inPositionToPlaceBomb = false;
+
         return TaskStatus::SUCCESS;
     } else {
         return TaskStatus::WAITING;
@@ -152,7 +154,6 @@ TaskStatus ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& 
     if(iaSystem.noQuieroMorir(mapa,em,e)){
         bombsystem.crearBomba(e, em, mapsystem);
     }
-    iaComponent.inPositionToPlaceBomb = false;
 
     iaComponent.estadoDebugger = 4;
 

@@ -569,8 +569,9 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
             if(casillaAtravesable(i,j,mapa)){
                 switch (id) {
                     case 0: //CAMINO
-                        distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
-                        calculo = puntosDestruccionCruz(i,j,mapa) + 5.0f / (1 + distancia);
+                        // distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
+                        distancia = distanciaNormalizada(fisica.tileZ,fisica.tileX, x , y);
+                        calculo = puntosDestruccionCruz(i,j,mapa);
                         puntuacionPorCasilla.push_back({i, j, calculo});
                         iacomponentVariables.mapaProbabilidades[i][j] = calculo;
                         break;
@@ -578,7 +579,8 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
                     case 1: //HUIR
                     //ANOTACION PARA ESCUTIA
                     //SEGURAMENTE HAYA QUE CAMBIAR EL VALOR DE SEGURIDAD DE CASILLA PORQUE CREO QUE DA EL VALOR INVERSO
-                        distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
+                        distancia = distanciaNormalizada(fisica.tileZ,fisica.tileX, x , y);
+                        // distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
                         auxPuntuacion = -puntosSeguridadCasilla(i, j, mapa, em) + puntosAlineamientoEscape( std::pair<int,int>{fisica.tileX, fisica.tileZ}, std::pair<int,int>{i, j}, std::pair<int,int>{fisica.vx, fisica.vz});
                         calculo = auxPuntuacion + 5.0f / (1 + distancia);
                         puntuacionPorCasilla.push_back({i, j, calculo});
@@ -650,7 +652,7 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
 }
 
 float IASystem::puntosDestruccionCruz(int x, int y, const std::vector<std::vector<int>>& mapa) {
-    int rango = 3;
+    int rango = 4;
 
     std::array<int,4> Up_Right_Down_Left {0,0,0,0};
     int freeSpaceCounter = 0;
@@ -658,7 +660,7 @@ float IASystem::puntosDestruccionCruz(int x, int y, const std::vector<std::vecto
     int xx = x;
     int yy = y;
 
-    for (int i = 1; i <= rango; i++) {
+    for (int i = 0; i < rango; i++) {
         for (int j = 0; j < 4; j++) {
             switch (j) {
                 case 0:
@@ -684,10 +686,13 @@ float IASystem::puntosDestruccionCruz(int x, int y, const std::vector<std::vecto
                 default:
                     break;
             }
-            if (Up_Right_Down_Left[j] != 1 && (enRangoMapa(xx,yy))) {
-                if (mapa[xx][yy] == 1) {
+            if (Up_Right_Down_Left[j] != 1 && Up_Right_Down_Left[j] != 3 && (enRangoMapa(xx,yy))) {
+                if (mapa[xx][yy] == SOLIDO) {
+                    //Bloque irrompible
                     Up_Right_Down_Left[j] = 1;
-                } else if (Up_Right_Down_Left[j] == 2 && (mapa[xx][yy] == 0 || mapa[xx][yy] == 9 || (mapa[xx][yy] > 9 && mapa[xx][yy] < 18 ))) {
+                }else if(Up_Right_Down_Left[j] == 2 && bloqueRRompible(xx,yy,mapa)) {
+                    Up_Right_Down_Left[j] = 3;
+                }else if (Up_Right_Down_Left[j] == 2 && casillaAtravesable(xx,yy,mapa)) {
                     auto nAUX = grafo.getNodoByPos(xx, yy);
                     if(nAUX != nullptr) {
                         auto nAUX2 = grafo.buscarIdNidoPorNodo(nAUX);
@@ -695,7 +700,7 @@ float IASystem::puntosDestruccionCruz(int x, int y, const std::vector<std::vecto
                         freeSpaceCounter += nAUX3.size();
                         Up_Right_Down_Left[j] = 3;
                     }
-                } else if (Up_Right_Down_Left[j] != 3 && (mapa[xx][yy] == 2 || (mapa[xx][yy] > 109 && mapa[xx][yy] < 118 ))) {
+                } else if (Up_Right_Down_Left[j] != 3 && bloqueRRompible(xx,yy,mapa)) {
                     Up_Right_Down_Left[j] = 2;
                 }
             }
@@ -712,11 +717,11 @@ float IASystem::puntosDestruccionCruz(int x, int y, const std::vector<std::vecto
     //Sumamos por cada direccion 
     for(int i=0;i<Up_Right_Down_Left.size(); i++) {
         if(Up_Right_Down_Left[i] == 2 || Up_Right_Down_Left[i] == 3){
-            destruccionCruz += 0.25f;
+            destruccionCruz += 0.33f;
         }
     }
     // float hola = static_cast<float>(freeSpaceCounter) / static_cast<float>(maxSpaceForNido) * 0.8f;
-    return (destruccionCruz * 0.3) + ((static_cast<float>(freeSpaceCounter) / static_cast<float>(maxSpaceForNido)) * 0.7);
+    return (destruccionCruz * 0.5) + ((static_cast<float>(freeSpaceCounter) / static_cast<float>(maxSpaceForNido)) * 0.5);
 }
 
 float IASystem::puntosAlineamientoEscape(std::pair<int, int> actual, std::pair<int, int> vecino, std::pair<int, int> velocidad) {
