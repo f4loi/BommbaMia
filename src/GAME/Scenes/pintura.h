@@ -53,6 +53,7 @@ private:
     int contNpc2 = 0;
     int contNpc3 = 0;
     bool boolEntidades = false;
+    bool boolPinturaReset = false;
 
     void manejarInput();
 

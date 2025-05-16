@@ -373,16 +373,15 @@ void Pintura::iniciarIA()
     iaSystem.init(mapSystem.getMap());
     physics.saveIaSystem(iaSystem);
 
-
     std::vector<Entity> npcs = em.getEntitiesByType(EntityType::NPC);
     int cantidadNPCs = static_cast<int>(npcs.size());
 
     int frecuencia = cantidadNPCs; // Espaciamos entre frames
     int fase = 0;
 
-    for (Entity& entidad : npcs)
+    for (Entity &entidad : npcs)
     {
-        auto& iacomponent = em.ia.get(entidad.ia_key);
+        auto &iacomponent = em.ia.get(entidad.ia_key);
         if (iacomponent.tieneBT)
         {
             iaSystem.crearUtilityPintura(em, entidad);
@@ -393,12 +392,11 @@ void Pintura::iniciarIA()
         scheduler.addTaskIA(Task(
             [this, id](double dt)
             {
-                Entity& ent = em.getEntity(id);
+                Entity &ent = em.getEntity(id);
                 iaSystem.ejecutarIASlicePintura(em, ent, mapSystem.getMap(), bombSystem, mapSystem, dt);
             },
-            frecuencia, 
-            fase        
-        ));
+            frecuencia,
+            fase));
 
         fase++; // Próxima tarea en una fase diferente
     }
@@ -451,9 +449,7 @@ void Pintura::reset()
     compruebaPintura = true;
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
 
-    iniciarEntidades();
     iniciarMap();
-    iniciarIA();
     motorRaylib.getMotorDeJuego().Reset();
     motorRaylib.ResetDibujadoDeMapa();
     motorRaylib.iniciarMotor();
@@ -462,6 +458,7 @@ void Pintura::reset()
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
     mapSystem.printMap();
+    boolEntidades = false;
 }
 
 // ================================================================
@@ -470,10 +467,10 @@ void Pintura::reset()
 
 void Pintura::buclePinturaUpdate()
 {
-    if (IsKeyPressed(KEY_O))
+    if (!boolPinturaReset)
     {
-        this->getESM()->SetAnterior(1);
-        this->getESM()->cambiarEstado("Ajustes");
+        reset();
+        boolPinturaReset = true;
     }
 
     if (!boolEntidades)
@@ -551,7 +548,6 @@ void Pintura::buclePinturaUpdate()
                 auto &fisica = em.fisicas.get(entidad.fisica_key);
                 actualizarRespawn(fisica, 3.0f, spawnPoints[i]);
             }
-
 
             physics.update(em, inputSystem, gameplay, players);
 

@@ -453,8 +453,8 @@ void Juego::initMotorMallas()
     motorRaylib.iniciarMotor();
     motorRaylib.resetAnimacion();
 
-    // const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
-    // motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
+    const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
+    motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
     // mapSystem.printMap();
     boolEntidades = false;
 }
