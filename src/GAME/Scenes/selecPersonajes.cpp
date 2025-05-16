@@ -216,6 +216,27 @@ void SelecPersonajes::iniciarBotones()
     buttonComponent buttonBoton6{
         6, 680, 550, 200, 100, "assets/sprites/pintura.png", "assets/sprites/pinturaHover.png", "assets/sprites/pintura.png", false};
     em.createEntityComponents(pintura, fisicaBoton6, renderBoton6, powerBloqueBoton6, soundBoton6, bombaBoton6, botontieneBT6, buttonBoton6);
+
+    Entity &atras = em.createEntity(EntityType::BUTTON);
+    fisicaComponent fisicaBoton7{};
+    MiColor colorPersonalizado8(0, 0, 0, 0);
+    renderComponent renderBoton7{0, colorPersonalizado8};
+    soundComponent soundBoton7;
+    SoundEvent se8;
+    se8.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
+    se8.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
+    se8.looping = false;                           // No en bucle
+    se8.isPlaying = false;                         // No está reproduciéndose inicialmente
+    se8.volume = 1.0f;                             // Volumen predeterminado
+    se8.soundId = 9;
+    // Agrega el evento al componente
+    soundBoton7.addSoundEvent(se8);
+    powerUpComponent powerBloqueBoton7{};
+    bombaComponent bombaBoton7{};
+    iaComponent botontieneBT7{false};
+    buttonComponent buttonBoton7{
+        7, 25, 25, 200, 100, "assets/sprites/atras2.png", "assets/sprites/atras2Hover.png", "assets/sprites/atras2.png", false};
+    em.createEntityComponents(atras, fisicaBoton7, renderBoton7, powerBloqueBoton7, soundBoton7, bombaBoton7, botontieneBT7, buttonBoton7);
 }
 
 void SelecPersonajes::bucleSelecPersonajesRender()
@@ -261,7 +282,11 @@ void SelecPersonajes::manejarClicBoton()
 
         if (botonCMP.isHovered)
         {
-            botonCMP.pathSprite = botonCMP.pathHovered;
+            if(botonCMP.id != 1 && botonCMP.id != 2 && botonCMP.id != 3 && botonCMP.id != 4)
+            {
+                botonCMP.pathSprite = botonCMP.pathHovered;
+            }
+            
 
             // Detectar el momento del clic
             if (motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT) && mouseReleased && contFrames == 30)
@@ -273,20 +298,17 @@ void SelecPersonajes::manejarClicBoton()
                 {
                     Entity sonido = buscarSonido(3);
                     soundSystem->playSoundEffect(em, sonido);
-                    auto players = em.getEntitiesByType(EntityType::PLAYER);
-                    auto &jugador2 = players[0];
-                    auto &jugador2Render = em.renders.get(jugador2.render_key);
-
-                    if (!jugador2Render.isRendering)
+                    
+                    if (!boolClickPinta)
                     {
-                        motorRaylib.pintaALosPersonajes(em, physics, jugador2.id);
-                        jugador2Render.isRendering = true;
+                        botonCMP.pathSprite = "assets/sprites/personaje1Hover.png";
+                        boolClickPinta = true;
                         ++numPlayers; // sumamos uno al mostrar
                     }
                     else
                     {
-                        motorRaylib.despintaALosPersonajes(em, physics, jugador2.id);
-                        jugador2Render.isRendering = false;
+                        botonCMP.pathSprite = botonCMP.auxiliarArenderear;
+                        boolClickPinta = false;
                         --numPlayers; // restamos uno al ocultar
                     }
                 }
@@ -294,20 +316,18 @@ void SelecPersonajes::manejarClicBoton()
                 {
                     Entity sonido = buscarSonido(4);
                     soundSystem->playSoundEffect(em, sonido);
-                    auto players = em.getEntitiesByType(EntityType::PLAYER);
-                    auto &jugador3 = players[1];
-                    auto &jugador3Render = em.renders.get(jugador3.render_key);
 
-                    if (!jugador3Render.isRendering)
+                    if (!boolClickPinta2)
                     {
-                        motorRaylib.pintaALosPersonajes(em, physics, jugador3.id);
-                        jugador3Render.isRendering = true;
+                        botonCMP.pathSprite = "assets/sprites/personaje2Hover.png";
+                       
+                        boolClickPinta2 = true;
                         ++numPlayers;
                     }
                     else
                     {
-                        motorRaylib.despintaALosPersonajes(em, physics, jugador3.id);
-                        jugador3Render.isRendering = false;
+                        botonCMP.pathSprite = botonCMP.auxiliarArenderear;
+                        boolClickPinta2 = false;
                         --numPlayers;
                     }
                 }
@@ -315,20 +335,18 @@ void SelecPersonajes::manejarClicBoton()
                 {
                     Entity sonido = buscarSonido(5);
                     soundSystem->playSoundEffect(em, sonido);
-                    auto players = em.getEntitiesByType(EntityType::PLAYER);
-                    auto &jugador4 = players[2];
-                    auto &jugador4Render = em.renders.get(jugador4.render_key);
 
-                    if (!jugador4Render.isRendering)
+                    if (!boolClickPinta3)
                     {
-                        motorRaylib.pintaALosPersonajes(em, physics, jugador4.id);
-                        jugador4Render.isRendering = true;
+                        botonCMP.pathSprite = "assets/sprites/personaje3Hover.png";
+                       
+                        boolClickPinta3 = true;
                         ++numPlayers;
                     }
                     else
                     {
-                        motorRaylib.despintaALosPersonajes(em, physics, jugador4.id);
-                        jugador4Render.isRendering = false;
+                        botonCMP.pathSprite = botonCMP.auxiliarArenderear;
+                        boolClickPinta3 = false;
                         --numPlayers;
                     }
                 }
@@ -336,20 +354,17 @@ void SelecPersonajes::manejarClicBoton()
                 {
                     Entity sonido = buscarSonido(6);
                     soundSystem->playSoundEffect(em, sonido);
-                    auto players = em.getEntitiesByType(EntityType::PLAYER);
-                    auto &jugador5 = players[3];
-                    auto &jugador5Render = em.renders.get(jugador5.render_key);
 
-                    if (!jugador5Render.isRendering)
+                    if (!boolClickPinta4)
                     {
-                        motorRaylib.pintaALosPersonajes(em, physics, jugador5.id);
-                        jugador5Render.isRendering = true;
+                        botonCMP.pathSprite = "assets/sprites/personaje4Hover.png";
+                        boolClickPinta4 = true;
                         ++numPlayers;
                     }
                     else
                     {
-                        motorRaylib.despintaALosPersonajes(em, physics, jugador5.id);
-                        jugador5Render.isRendering = false;
+                        botonCMP.pathSprite = botonCMP.auxiliarArenderear;
+                        boolClickPinta4 = false;
                         --numPlayers;
                     }
                 }
@@ -369,6 +384,14 @@ void SelecPersonajes::manejarClicBoton()
                     this->getESM()->SetAnterior(0);
                     this->getESM()->cambiarEstado("Pintura");
                 }
+                else if(botonCMP.id == 7)
+                {
+                    Entity sonido = buscarSonido(9);
+                    soundSystem->playSoundEffect(em, sonido);
+                    initBancosBool = true;
+                    this->getESM()->SetAnterior(0);
+                    this->getESM()->cambiarEstado("Menu");
+                }
             }
 
             // Si el botón no está siendo presionado, restablecer el estado
@@ -377,7 +400,7 @@ void SelecPersonajes::manejarClicBoton()
                 mouseReleased = true; // Permitir que el botón sea presionado nuevamente
             }
         }
-        else
+        else if(botonCMP.id != 1 && botonCMP.id != 2 && botonCMP.id != 3 && botonCMP.id != 4)
         {
             botonCMP.pathSprite = botonCMP.auxiliarArenderear;
         }

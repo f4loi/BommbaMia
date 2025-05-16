@@ -51,5 +51,9 @@ private:
     int contFrames = 0;
     bool boolRetraso = true;
     bool initBancosBool = true;
+    bool boolClickPinta = false;
+    bool boolClickPinta2 = false;
+    bool boolClickPinta3 = false;
+    bool boolClickPinta4 = false;
 };
 

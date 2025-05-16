@@ -29,7 +29,7 @@ void Win::iniciarWin()
     bombaComponent bombaBoton{};
     iaComponent botontieneBT{false};
     buttonComponent buttonBoton{
-        1, 600, 360, 1280, 720, "assets/sprites/win.png", "assets/sprites/winHover.png", "assets/sprites/win.png", false};
+        1, 446, 581, 1280, 720, "assets/sprites/volverMenuWin.png", "assets/sprites/volverMenuWinHover.png", "assets/sprites/volverMenuWin.png", false};
     em.createEntityComponents(win, fisicaBoton, renderBoton, powerBloqueBoton, soundBoton, bombaBoton, botontieneBT, buttonBoton);
 
 }

@@ -194,6 +194,19 @@ void Menu::bucleMenuRender()
 
     motorRaylib.menuRender(em, physics);
 
+    if(botonActivo == 1){
+        motorRaylib.DibujarTextura("assets/sprites/dibujo1.png", 700, 25, 1, 1, MiColor(255, 255, 255, 255));
+    }
+    else if(botonActivo == 2){
+        motorRaylib.DibujarTextura("assets/sprites/dibujo2.png", 750, 24, 1, 1, MiColor(255, 255, 255, 255));
+    }
+    else if(botonActivo == 3){
+        motorRaylib.DibujarTextura("assets/sprites/dibujo3.png", 750, 24, 1, 1, MiColor(255, 255, 255, 255));
+    }
+    else if(botonActivo == 4){
+        motorRaylib.DibujarTextura("assets/sprites/dibujo4.png", 650, 125, 1, 1, MiColor(255, 255, 255, 255));
+    }
+
     // Finalizar renderizado
     motorRaylib.acabarEscena();
 }
@@ -217,6 +230,18 @@ void Menu::manejarClicBoton()
         {
             botonCMP.pathSprite = botonCMP.pathHovered;
 
+            if(botonCMP.id == 1){
+                botonActivo = 1;
+            }
+            else if(botonCMP.id == 4){
+                botonActivo = 2;
+            }
+            else if(botonCMP.id == 5){
+                botonActivo = 3;
+            }
+            else if(botonCMP.id == 3){
+                botonActivo = 4;
+            }
             // Solo permitimos el clic si se ha soltado el botón desde el último clic
             if (motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT) && mouseReleased)
             {
@@ -232,7 +257,7 @@ void Menu::manejarClicBoton()
                     this->getESM()->SetAnterior(1);
                     this->getESM()->cambiarEstado("SelecPersonajes");
                 }
-                if (botonCMP.id == 5)
+                else if (botonCMP.id == 5)
                 {
                     this->getESM()->SetAnterior(1);
                     this->getESM()->cambiarEstado("Controles");
