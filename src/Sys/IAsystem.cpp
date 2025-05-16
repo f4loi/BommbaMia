@@ -577,8 +577,8 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
                 switch (id) {
                     case 0: //CAMINO
                         // distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
-                        distancia = distanciaNormalizada(fisica.tileZ,fisica.tileX, x , y);
-                        calculo = puntosDestruccionCruz(i,j,mapa);
+                        distancia = distanciaNormalizada(x, y, i , j);
+                        calculo = puntosDestruccionCruz(i,j,mapa) * (1.0f - distancia);
                         puntuacionPorCasilla.push_back({i, j, calculo});
                         iacomponentVariables.mapaProbabilidades[i][j] = calculo;
                         break;
@@ -586,10 +586,10 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
                     case 1: //HUIR
                     //ANOTACION PARA ESCUTIA
                     //SEGURAMENTE HAYA QUE CAMBIAR EL VALOR DE SEGURIDAD DE CASILLA PORQUE CREO QUE DA EL VALOR INVERSO
-                        distancia = distanciaNormalizada(fisica.tileZ,fisica.tileX, x , y);
-                        // distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
+                        distancia = distanciaNormalizada(x, y, i , j);
                         auxPuntuacion = -puntosSeguridadCasilla(i, j, mapa, em) + puntosAlineamientoEscape( std::pair<int,int>{fisica.tileX, fisica.tileZ}, std::pair<int,int>{i, j}, std::pair<int,int>{fisica.vx, fisica.vz});
-                        calculo = auxPuntuacion + 5.0f / (1 + distancia);
+                        //calculo = auxPuntuacion + 5.0f / (1 + distancia);
+                        calculo = auxPuntuacion * (1.0f - distancia);
                         puntuacionPorCasilla.push_back({i, j, calculo});
 
                         iacomponentVariables.mapaProbabilidades1[i][j] = calculo;
@@ -598,27 +598,27 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
                     case 2: //POWER UP
                         if (puntosPowerUp(i, j, mapa)) {
                             // Calcular la distancia entre la casilla (i, j) y la posición del power-up (x, y)
-                            distancia = std::sqrt(std::pow(i - x, 2) + std::pow(j - y, 2));
+                            distancia = distanciaNormalizada(x, y, i , j);
                             // Cuanto menor sea la distancia, mayor será la puntuación
-                            calculo = 5.0f / (1.0f + distancia);
+                            // calculo = 5.0f / (1.0f + distancia);
+                            // calculo = puntosDestruccionCruz(i,j,mapa) + (1.0f - distancia);
+                            calculo = 1.0f - distancia;
                             puntuacionPorCasilla.push_back({i, j, calculo});
                             iacomponentVariables.mapaProbabilidades2[i][j] = calculo;
                         }
                         break;
 
                     case 3: //ATACAR
-                        distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
-                        calculo =  puntosAtacarCelda(std::make_pair(i,j), std::make_pair(x,y),mapa,enemigosPos) + 5.0f / (1 + distancia);
+                        distancia = distanciaNormalizada(x, y, i , j);
+                        calculo =  puntosAtacarCelda(std::make_pair(i,j), std::make_pair(x,y),mapa,enemigosPos) * (1.0f - distancia);
                         puntuacionPorCasilla.push_back({i, j, calculo});  
 
                         iacomponentVariables.mapaProbabilidades3[i][j] = calculo;                   
                         break;
 
                     case 4: //PINTAR
-
-
-                        distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
-                        calculo =  puntosColorear(i , j,mapa, mapaColor, em.getPinturaId(entidad.getId())) + 5.0f / (1 + distancia);
+                        distancia = distanciaNormalizada(x, y, i , j);
+                        calculo =  puntosColorear(i , j,mapa, mapaColor, em.getPinturaId(entidad.getId())) * (1.0f - distancia);
                         puntuacionPorCasilla.push_back({i, j, calculo});  
 
                         //Falta debugger de pintura
@@ -626,8 +626,8 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
                         break;
 
                     default:
-                        distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
-                        calculo = puntosDestruccionCruz(i,j,mapa) + 5.0f / (1 + distancia);
+                        distancia = distanciaNormalizada(x, y, i , j);
+                        calculo = puntosDestruccionCruz(i,j,mapa) * (1.0f - distancia);
                         puntuacionPorCasilla.push_back({i, j, calculo});
                         iacomponentVariables.mapaProbabilidades[i][j] = calculo;
                         break;
