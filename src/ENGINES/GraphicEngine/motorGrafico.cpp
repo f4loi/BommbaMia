@@ -2432,7 +2432,7 @@ void ElMotorRaylib::SeleccionRender(EntityManager &em, const FisicaSystem &physi
     }
     
 
-    MotorDeJuegoPropio.RecorrerArbolDeJuego();
+    //MotorDeJuegoPropio.RecorrerArbolDeJuego();
 
     for(auto &parti : particulas ){
         MotorDeJuegoPropio.pintarParticula(parti);
