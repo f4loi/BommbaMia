@@ -723,7 +723,13 @@ void ElMotorRaylib::gameRender(EntityManager &em,
     dibujaHud(r);
     dibujaBarraMoveOrDie(em);
     dibujaTiempoInicial(contadorCuadrosSegundosIniciales, animacion);
-    mostrarInstrucciones(animacion);
+    if(!pintura){
+        mostrarInstrucciones(animacion, 0); //0 es la imagen de las explicacion del modo clásico
+    }
+    else{
+        mostrarInstrucciones(animacion, 1); //1 es la imagen de las explicacion del modo pintura
+    }
+    
 }
 
 /*
@@ -817,7 +823,7 @@ void ElMotorRaylib::iniciarMotor()
     */
 void ElMotorRaylib::menuRender(EntityManager &em, const FisicaSystem &physics)
 {
-    const std::string &nombre = "assets/sprites/fondo.png"; // Nombre de la textura de fondo
+    const std::string &nombre = "assets/sprites/fondoMenu.png"; // Nombre de la textura de fondo
     MiColor fondo(255, 255, 255, 255);
     DibujarTextura(nombre, 0, 0, 1.0f, 0.0f, fondo); // Dibuja la textura de fondo
     em.forEach(EntityType::BUTTON, [this, &em, &physics](const Entity &e)
@@ -826,7 +832,7 @@ void ElMotorRaylib::menuRender(EntityManager &em, const FisicaSystem &physics)
 
 void ElMotorRaylib::winRender(EntityManager &em, const FisicaSystem &physics)
 {
-    const std::string &nombre = "assets/sprites/fondo.png"; // Nombre de la textura de fondo
+    const std::string &nombre = "assets/sprites/winFondo.png"; // Nombre de la textura de fondo
     MiColor fondo(255, 255, 255, 255);
     DibujarTextura(nombre, 0, 0, 1.0f, 0.0f, fondo); // Dibuja la textura de fondo
     em.forEach(EntityType::BUTTON, [this, &em, &physics](const Entity &e)
@@ -844,7 +850,7 @@ void ElMotorRaylib::controlesRender(EntityManager &em, const FisicaSystem &physi
 
 void ElMotorRaylib::gameOverRender(EntityManager &em, const FisicaSystem &physics)
 {
-    const std::string &nombre = "assets/sprites/fondo.png"; // Nombre de la textura de fondo
+    const std::string &nombre = "assets/sprites/gameOverFondo.png"; // Nombre de la textura de fondo
     MiColor fondo(255, 255, 255, 255);
     DibujarTextura(nombre, 0, 0, 1.0f, 0.0f, fondo); // Dibuja la textura de fondo
     em.forEach(EntityType::BUTTON, [this, &em, &physics](const Entity &e)
@@ -1195,12 +1201,18 @@ void ElMotorRaylib::dibujaGameover(bool perdido)
     //     DibujarTextos(salir, screenWidth, screenHeight - 100, 50, MY_BLACK);
     // }
 }
-void ElMotorRaylib::mostrarInstrucciones(bool &ani)
+void ElMotorRaylib::mostrarInstrucciones(bool &ani, const int imagen)
 {
 
     if (animacion2 == false)
     {
-        DibujarTextura("assets/sprites/instrucciones.png", -1, -1, 1.0f, 0.0f, MY_WHITE);
+        if(imagen == 0){
+            DibujarTextura("assets/sprites/explicacionClasico.png", -1, -1, 1.0f, 0.0f, MY_WHITE);
+        }
+        else if(imagen == 1){
+            DibujarTextura("assets/sprites/explicacionPintura.png", -1, -1, 1.0f, 0.0f, MY_WHITE);
+        }
+
     }
 
     if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_ENTER) == GLFW_PRESS)
@@ -2382,14 +2394,14 @@ void ElMotorRaylib::setSeleccionbool(bool n){
 
 void ElMotorRaylib::SeleccionRender(EntityManager &em, const FisicaSystem &physics)
 {
-    const std::string &nombre = "assets/sprites/fondo.png"; // Nombre de la textura de fondo
-    MiColor fondo(255, 255, 255, 255);
+    const std::string &nombre0 = "assets/sprites/fondoSeleccion.png"; // Nombre de la textura de fondo
+    MiColor fondo0(255, 255, 255, 255);
+    DibujarTextura(nombre0, 0, 0, 1.0f, 0.0f, fondo0); // Dibuja la textura de fondo
 
     em.forEach(EntityType::PLAYER, [this, &em, &physics](const Entity &e)
                { this->dibujaEntidad(em, e, physics); });
     em.forEach(EntityType::NPC, [this, &em, &physics](const Entity &e)
                { this->dibujaEntidad(em, e, physics); });
-    DibujarTextura(nombre, 0, 0, 1.0f, 0.0f, fondo); // Dibuja la textura de fondo
     em.forEach(EntityType::BUTTON, [this, &em, &physics](const Entity &e)
                { this->dibujaEntidad(em, e, physics); });
 

@@ -44,6 +44,7 @@ private:
     FisicaSystem physics;
     bool mouseReleased = true;
     int contFrames = 0;
+    int botonActivo = 1;
     
 
     void manejarClicBoton(); // Manejar acciones de clics

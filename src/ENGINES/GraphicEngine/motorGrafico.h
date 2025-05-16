@@ -256,7 +256,7 @@ public:
     void winRender(EntityManager &em, const FisicaSystem &physics);
     void gameOverRender(EntityManager &em, const FisicaSystem &physics);
     void controlesRender(EntityManager &em, const FisicaSystem &physics);
-    void mostrarInstrucciones(bool& ani);
+    void mostrarInstrucciones(bool& ani, const int imagen);
     void resetAnimacion();
     void ResetDibujadoDeMapa();
 

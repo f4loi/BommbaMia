@@ -53,5 +53,9 @@ private:
     bool initBancosBool = true;
     bool boolEntidades = true;
     bool boolReset = true;
+    bool boolClickPinta = false;
+    bool boolClickPinta2 = false;
+    bool boolClickPinta3 = false;
+    bool boolClickPinta4 = false;
 };
 

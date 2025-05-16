@@ -33,7 +33,7 @@ void Controles::iniciarControles()
     bombaComponent bombaBoton{};
     iaComponent botontieneBT{false};
     buttonComponent buttonBoton{
-        1, 1100, 600, 150, 720, "assets/sprites/salir.png", "assets/sprites/salirHover.png", "assets/sprites/salir.png", false};
+        1, 25, 25, 150, 720, "assets/sprites/atras.png", "assets/sprites/atrasHover.png", "assets/sprites/atras.png", false};
     em.createEntityComponents(controles, fisicaBoton, renderBoton, powerBloqueBoton, soundBoton, bombaBoton, botontieneBT, buttonBoton);
 }
 

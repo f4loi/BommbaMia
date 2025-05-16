@@ -30,7 +30,7 @@ void GameOver::iniciarGameOver()
     bombaComponent bombaBoton{};
     iaComponent botontieneBT{false};
     buttonComponent buttonBoton{
-        1, 600, 360, 1280, 720, "assets/sprites/gameOver.png", "assets/sprites/gameOverHover.png", "assets/sprites/gameOver.png", false};
+        1, 450, 580, 1280, 720, "assets/sprites/volverMenuGO.png", "assets/sprites/volverMenuGOHover.png", "assets/sprites/volverMenuGO.png", false};
     em.createEntityComponents(win, fisicaBoton, renderBoton, powerBloqueBoton, soundBoton, bombaBoton, botontieneBT, buttonBoton);
 }
 
