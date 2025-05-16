@@ -84,6 +84,7 @@ TaskStatus NodoPrimerNivel::run(std::vector<std::vector<int>> mapa, EntityManage
         } else if(action->getStatus() == TaskStatus::SUCCESS){                    // Si ya es success sumo uno a i y paso al siguiente hijo (las condiciones ya seran del siguiente hijo) 
             i++;
         } else if(action->getStatus() == TaskStatus::FAILURE){         // Si es failure return false y se para la ejecucion de la accion padre pq no puede continuar
+            action->setStatusWaiting();
             return TaskStatus::FAILURE;
         } else if(action->getStatus() == TaskStatus::WAITING){         // Si el nodo estaba esperando se setea a running
             action->setStatusRunning();
@@ -117,9 +118,18 @@ TaskStatus NodoPrimerNivel::run(std::vector<std::vector<int>> mapa, EntityManage
 */
 TaskStatus MoverNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
     
-    iaSystem.actualizarCamino(em, e);
+
+
+    auto &fisica = em.fisicas.get(e.fisica_key);
+
+    if(fisica.estaMuerto){
+        return TaskStatus::FAILURE;
+    }
 
     auto &iaComponent = em.ia.get(e.ia_key);
+
+    iaSystem.actualizarCamino(em, e);
+
     iaComponent.estadoDebugger = 3;
 
     if (iaComponent.inPositionToPlaceBomb){
@@ -134,10 +144,13 @@ TaskStatus MoverNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, 
 TaskStatus PararNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
     
     auto& fisica = em.fisicas.get(e.fisica_key);
+
+    if(fisica.estaMuerto){
+        return TaskStatus::FAILURE;
+    }
+
     fisica.vx = 0;
     fisica.vz = 0;
-
-    std::cout<<"QUIETO PARAO\n";
 
     return TaskStatus::SUCCESS;
 }
@@ -148,6 +161,12 @@ TaskStatus PararNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, 
     OUTPUT -> NO
 */
 TaskStatus ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
+    
+    auto& fisica = em.fisicas.get(e.fisica_key);
+
+    if(fisica.estaMuerto){
+        return TaskStatus::FAILURE;
+    }
 
     auto &iaComponent = em.ia.get(e.ia_key);
     // std::cout<<"BOMBA\n";
@@ -167,8 +186,14 @@ TaskStatus ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& 
     Camino PW
 */
 TaskStatus CrearCamino::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
-    auto &iaComponent = em.ia.get(e.ia_key);
+    
     auto &fisicaComponent = em.fisicas.get(e.fisica_key);
+
+    if(fisicaComponent.estaMuerto){
+        return TaskStatus::FAILURE;
+    }
+
+    auto &iaComponent = em.ia.get(e.ia_key);
     
 
     switch (iaComponent.nodoActual){

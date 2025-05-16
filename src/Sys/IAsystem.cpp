@@ -259,14 +259,18 @@ bool IASystem::iaStepPintura(EntityManager &em, Entity &entidad, std::vector<std
 
 
 void IASystem::ejecutarIASlicePintura(EntityManager &em, Entity &entidad, std::vector<std::vector<int>> &mapa, BombSystem &bombsystem, MapSystem &mapsystem, float tiempoMaximo) {
-    auto start = std::chrono::high_resolution_clock::now();
-    bool completado = false;
-    while (!completado) {
-        completado = iaStepPintura(em, entidad, mapa, bombsystem, mapsystem);
-        auto now = std::chrono::high_resolution_clock::now();
-        std::chrono::duration<float> elapsed = now - start;
-        if (elapsed.count() >= tiempoMaximo) {
-            break;
+    auto &fisica = em.fisicas.get(entidad.fisica_key);
+
+    if(!fisica.estaMuerto){
+        auto start = std::chrono::high_resolution_clock::now();
+        bool completado = false;
+        while (!completado) {
+            completado = iaStepPintura(em, entidad, mapa, bombsystem, mapsystem);
+            auto now = std::chrono::high_resolution_clock::now();
+            std::chrono::duration<float> elapsed = now - start;
+            if (elapsed.count() >= tiempoMaximo) {
+                break;
+            }
         }
     }
 }
@@ -504,6 +508,9 @@ float IASystem::bloquesTotales(EntityManager& em, std::vector<std::vector<int>>&
 bool IASystem::alcanzaUnPW(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const {
     auto &fisicaPersonaje = em.fisicas.get(entidad.fisica_key);
     auto nodoStart = grafo.getNodoByPos(fisicaPersonaje.tileZ, fisicaPersonaje.tileX);
+    if(nodoStart == nullptr){
+        return false;
+    }
     SimpleHeuristic heuristic;
     std::vector<Conexion*> elVeldaeroCamino;
     for(int i=0;i<mapa.size(); i++){
