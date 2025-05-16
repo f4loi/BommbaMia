@@ -230,6 +230,7 @@ bool IASystem::iaStepPintura(EntityManager &em, Entity &entidad, std::vector<std
     auto end = start + std::chrono::milliseconds(50); // Tiempo límite para ejecutar
 
     if (iaComponent.sliceStep == 0) {
+
         iaComponent.peligrosidad       = peligrosidadEnUnPunto(em, entidad, mapa);
         iaComponent.distanciaPW        = distanciaPowerUp(em, entidad);
         iaComponent.pwObtenidos        = pwObtenidos(em, entidad);
@@ -238,8 +239,7 @@ bool IASystem::iaStepPintura(EntityManager &em, Entity &entidad, std::vector<std
         iaComponent.distanciaNPC       = enemigosCercanos(em, entidad);
         iaComponent.bombaCercana       = bombasCercanas(em, entidad, mapa);
         iaComponent.puedePW            = alcanzaUnPW(em, entidad, mapa); // Indica si el NPC puede recoger un powerup
-        iaComponent.fuegoCercano            = calculoFuegoCercano(em, entidad, mapa);
-
+        iaComponent.fuegoCercano       = calculoFuegoCercano(em, entidad, mapa); 
 
 
         iaComponent.sliceStep = 1;
@@ -259,14 +259,18 @@ bool IASystem::iaStepPintura(EntityManager &em, Entity &entidad, std::vector<std
 
 
 void IASystem::ejecutarIASlicePintura(EntityManager &em, Entity &entidad, std::vector<std::vector<int>> &mapa, BombSystem &bombsystem, MapSystem &mapsystem, float tiempoMaximo) {
-    auto start = std::chrono::high_resolution_clock::now();
-    bool completado = false;
-    while (!completado) {
-        completado = iaStepPintura(em, entidad, mapa, bombsystem, mapsystem);
-        auto now = std::chrono::high_resolution_clock::now();
-        std::chrono::duration<float> elapsed = now - start;
-        if (elapsed.count() >= tiempoMaximo) {
-            break;
+    auto &fisica = em.fisicas.get(entidad.fisica_key);
+
+    if(!fisica.estaMuerto){
+        auto start = std::chrono::high_resolution_clock::now();
+        bool completado = false;
+        while (!completado) {
+            completado = iaStepPintura(em, entidad, mapa, bombsystem, mapsystem);
+            auto now = std::chrono::high_resolution_clock::now();
+            std::chrono::duration<float> elapsed = now - start;
+            if (elapsed.count() >= tiempoMaximo) {
+                break;
+            }
         }
     }
 }
@@ -275,6 +279,7 @@ void IASystem::ejecutarIASlicePintura(EntityManager &em, Entity &entidad, std::v
 void IASystem::actualizarCamino(EntityManager &em, Entity &entidad) {
     auto &iaComponent = em.ia.get(entidad.ia_key);
     auto &fisica = em.fisicas.get(entidad.fisica_key);
+    
     int posNPCTileX = fisica.tileZ;
     int posNPCTileY = fisica.tileX;
 
@@ -504,6 +509,9 @@ float IASystem::bloquesTotales(EntityManager& em, std::vector<std::vector<int>>&
 bool IASystem::alcanzaUnPW(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const {
     auto &fisicaPersonaje = em.fisicas.get(entidad.fisica_key);
     auto nodoStart = grafo.getNodoByPos(fisicaPersonaje.tileZ, fisicaPersonaje.tileX);
+    if(nodoStart == nullptr){
+        return false;
+    }
     SimpleHeuristic heuristic;
     std::vector<Conexion*> elVeldaeroCamino;
     for(int i=0;i<mapa.size(); i++){
