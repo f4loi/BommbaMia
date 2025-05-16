@@ -96,7 +96,7 @@ void AlmondMalla::procesarMalla(aiMesh* mesh, const aiScene* scene) {
     SubMalla nuevaMalla;
     nuevaMalla.materialIndex = mesh->mMaterialIndex;  // Asociar la malla a su material
     // Imprimir el índice del material
-    std::cout << "Material Index de la malla: " << nuevaMalla.materialIndex << std::endl;
+    //std::cout << "Material Index de la malla: " << nuevaMalla.materialIndex << std::endl;
 
 
     if (mesh->mMaterialIndex >= scene->mNumMaterials) {

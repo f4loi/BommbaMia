@@ -61,7 +61,7 @@ class AlmondGestorRecursos {
                 return dynamic_cast<T*>(it->second.get()); 
             }
 
-            std::cout << "Cargando nuevo recurso: " << nombre << std::endl;
+           // std::cout << "Cargando nuevo recurso: " << nombre << std::endl;
 
             // Crear el recurso según la extensión
             std::unique_ptr<AlmondRecurso> nuevoRecurso;

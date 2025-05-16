@@ -17,7 +17,7 @@ AlmondMaterial* AlmondGestorRecursos::getMaterial(const std::string& nombre, glm
         return dynamic_cast<AlmondMaterial*>(it->second.get()); 
     }
 
-    std::cout << "Cargando nuevo recurso: " << nombre << std::endl;
+    //std::cout << "Cargando nuevo recurso: " << nombre << std::endl;
 
     // Crear el recurso según la extensión
     std::unique_ptr<AlmondMaterial> nuevoRecurso;
