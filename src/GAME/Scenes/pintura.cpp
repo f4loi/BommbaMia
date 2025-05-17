@@ -339,11 +339,7 @@ void Pintura::initNPCs()
 
 void Pintura::iniciarEntidades()
 {
-    soundSystem->unloadAllBanks();
-    soundSystem->init("assets/audioConfig.json");
-    soundSystem->loadBanksForScene("global", "assets/audioConfig.json");
-    soundSystem->loadBanksForScene("EscenaGameplay", "assets/audioConfig.json");
-    soundSystem->loadBanksForScene("EscenaMenu", "assets/audioConfig.json");
+    
 
     auto &musicaPartida = em.createEntity(EntityType::SOUND);
     fisicaComponent fisicaMusica{};
@@ -425,6 +421,7 @@ void Pintura::iniciarIA()
 
 void Pintura::iniciarTodo()
 {
+    soundSystem->init("assets/audioConfig.json");
     animacion = true;
     perdido = false;
     compruebaPintura = true;

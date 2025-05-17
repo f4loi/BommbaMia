@@ -18,6 +18,7 @@ SelecPersonajes::~SelecPersonajes() {}
 
 void SelecPersonajes::iniciarSelecPersonajes()
 {
+    soundSystem->init("assets/audioConfig.json");
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
 
     initPersonajes();
@@ -26,11 +27,6 @@ void SelecPersonajes::iniciarSelecPersonajes()
 
 void SelecPersonajes::initBancos()
 {
-    soundSystem->unloadAllBanks();
-    soundSystem->init("assets/audioConfig.json");
-    soundSystem->loadBanksForScene("global", "assets/audioConfig.json");
-    soundSystem->loadBanksForScene("EscenaGameplay", "assets/audioConfig.json");
-    soundSystem->loadBanksForScene("EscenaMenu", "assets/audioConfig.json");
 }
 
 void SelecPersonajes::initPersonajes()

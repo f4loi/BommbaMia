@@ -53,16 +53,12 @@ Intro::Intro()
 
 Intro::~Intro()
 {
-    soundSystem->unloadBanksForScene("global", "assets/audioConfig.json");
-    soundSystem->unloadBanksForScene("EscenaGameplay", "assets/audioConfig.json");
+    
 }
 
 void Intro::iniciarIntro()
 {
-    soundSystem->unloadAllBanks();
     soundSystem->init("assets/audioConfig.json");
-    soundSystem->loadBanksForScene("global", "assets/audioConfig.json");
-    soundSystem->loadBanksForScene("EscenaGameplay", "assets/audioConfig.json");
 
     Entity &musicaPartida = em.createEntity(EntityType::SOUND);
     fisicaComponent fisicaMusica{};

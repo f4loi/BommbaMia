@@ -40,6 +40,8 @@ void FmodSoundEngine::init(const std::string &configFilePath)
     }
 
     FMOD_Studio_System_GetCoreSystem(system, &coreSystem);
+
+    loadAllBanks(configFilePath);
 }
 
 void FmodSoundEngine::unloadBank(const std::string &bankPath)

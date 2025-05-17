@@ -348,11 +348,6 @@ void Juego::initNPCs()
 void Juego::iniciarEntidades()
 {
 
-    soundSystem->unloadAllBanks();
-    soundSystem->init("assets/audioConfig.json");
-    soundSystem->loadBanksForScene("global", "assets/audioConfig.json");
-    soundSystem->loadBanksForScene("EscenaGameplay", "assets/audioConfig.json");
-    soundSystem->loadBanksForScene("EscenaMenu", "assets/audioConfig.json");
 
     auto &musicaPartida = em.createEntity(EntityType::SOUND);
     fisicaComponent fisicaMusica{};
@@ -436,6 +431,7 @@ void Juego::iniciarIA()
 
 void Juego::iniciarTodo()
 {
+    soundSystem->init("assets/audioConfig.json");
     animacion = true;
     perdido = false;
     compruebaJuego = true;
