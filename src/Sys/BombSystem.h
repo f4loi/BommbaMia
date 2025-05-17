@@ -3,14 +3,20 @@
 
 #include "../AlmondGE/EntityManager.h"
 #include "../ENGINES/AlmondSE/FmodSoundEngine.h"
+#include "../../Sys/SoundSystem.h"
 #include "../utils/Const.h"
 #include "../Sys/MapSystem.h"
 #include "IAsystem.h"
 
 class BombSystem {
 private:
+    std::unique_ptr<SoundSystem> soundSystem;
     IASystem* iaSystemPtr;
+    EntityManager em;
+    
 public:
+    BombSystem();
+    ~BombSystem();
     // Creación de bomba
     void crearBomba(const Entity &jugador, EntityManager &em, MapSystem &mapSystem);
 

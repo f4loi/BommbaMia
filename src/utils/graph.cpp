@@ -119,7 +119,7 @@ Nodo* Grafo::getNodoByPos(int getX, int getY) const {
 }
 
 void Grafo::inicializar(const std::vector<std::vector<int>>& mapaMatriz) {
-    std::cout << "Grafo sin inicializar con " << nodos.size() << " nodos.\n";
+    //std::cout << "Grafo sin inicializar con " << nodos.size() << " nodos.\n";
     
     // A continuación, creamos los nodos SÓLO para las celdas == 0
     // (ya que 1 será un bloque no pasable).
@@ -140,7 +140,7 @@ void Grafo::inicializar(const std::vector<std::vector<int>>& mapaMatriz) {
         }
     }
 
-    std::cout << "[Nodos creados]\n";
+    //std::cout << "[Nodos creados]\n";
 
     // Creamos las conexiones (arriba, abajo, izquierda, derecha)
     // sólo entre las celdas que sí tienen nodo (== 0)
@@ -166,7 +166,7 @@ void Grafo::inicializar(const std::vector<std::vector<int>>& mapaMatriz) {
             }
         }
     }
-    std::cout << "[Conexiones creadas]\n";
+    //std::cout << "[Conexiones creadas]\n";
     matrizIdNodos = matrizNodos;
 
     // // (Opcional) Imprimir la matriz de IDs para ver dónde hay -1 (bloque) y un ID (espacio)
@@ -174,10 +174,10 @@ void Grafo::inicializar(const std::vector<std::vector<int>>& mapaMatriz) {
 
     // printConexionesNodos();
 
-    std::cout << "Grafo inicializado con " << nodos.size() << " nodos.\n";
+    //std::cout << "Grafo inicializado con " << nodos.size() << " nodos.\n";
 
     inicializarNidos();
-    std::cout << "Nidos iniciados.\n";
+    //std::cout << "Nidos iniciados.\n";
 }
 
 int Grafo::getLastNodoId() const {
@@ -199,7 +199,7 @@ void Grafo::instalarNodo(int x, int y) {
 
     // Si el nodo no existe, salir de la función
     if (nodo == nullptr) {
-        std::cout << "No se encontró un nodo en la posición (" << x << ", " << y << ")." << std::endl;
+        //std::cout << "No se encontró un nodo en la posición (" << x << ", " << y << ")." << std::endl;
         return;
     }
 
@@ -216,8 +216,8 @@ void Grafo::instalarNodo(int x, int y) {
             if (n->getPosX() == pos.first && n->getPosY() == pos.second) {
                 nodo->addConexion(n, 1.0); // Conectar con el nodo adyacente
                 n->addConexion(nodo, 1.0); // Conectar el adyacente de vuelta al nodo
-                std::cout << "Conexión bidireccional establecida entre (" << x << ", " << y 
-                          << ") y (" << pos.first << ", " << pos.second << ")." << std::endl;
+                //std::cout << "Conexión bidireccional establecida entre (" << x << ", " << y 
+                //          << ") y (" << pos.first << ", " << pos.second << ")." << std::endl;
             }
         }
     }
@@ -230,36 +230,36 @@ void Grafo::instalarNodo(int x, int y) {
 
 
 void Grafo::printMatrizNodos() const {
-    std::cout << "Matriz de Nodos (ID):\n";
+    //std::cout << "Matriz de Nodos (ID):\n";
     int filas = matrizIdNodos.size();
     int cols = matrizIdNodos[0].size();
     for (int i = 0; i < filas; i++) {
         for (int j = 0; j < cols; j++) {
             if (matrizIdNodos[i][j] != nullptr) {
-                std::cout << std::setw(3) << matrizIdNodos[i][j]->getId() << " ";
+                //std::cout << std::setw(3) << matrizIdNodos[i][j]->getId() << " ";
             } else {
-                std::cout << std::setw(3) << -1 << " ";
+                //std::cout << std::setw(3) << -1 << " ";
             }
         }
-        std::cout << std::endl;
+        //std::cout << std::endl;
     }
 }
 
 void Grafo::printConexionesNodos() const {
-    std::cout << "Conexiones entre Nodos:\n";
+    //std::cout << "Conexiones entre Nodos:\n";
     int filas = matrizIdNodos.size();
     int cols = matrizIdNodos[0].size();
 
-    std::cout << "Filas: " << filas << ", Columnas: " << cols << std::endl;
-    std::cout << "Grafo en la segunda impresión: nodos.size() = " << nodos.size() << std::endl;
+    //std::cout << "Filas: " << filas << ", Columnas: " << cols << std::endl;
+    //std::cout << "Grafo en la segunda impresión: nodos.size() = " << nodos.size() << std::endl;
     for (size_t i = 0; i < nodos.size(); i++) {
-        std::cout << "nodo[" << i << "] = " << nodos[i] << std::endl;
+        //td::cout << "nodo[" << i << "] = " << nodos[i] << std::endl;
     }
 
     for (int i = 0; i < 13; i++) {
         for (int j = 0; j < 15; j++) {
             if (matrizIdNodos[i][j] == nullptr) std::cout << "(N) ";
-            else std::cout << matrizIdNodos[i][j]->getId() << " ";
+            //else std::cout << matrizIdNodos[i][j]->getId() << " ";
         }
         std::cout << "\n";
     }
@@ -267,19 +267,19 @@ void Grafo::printConexionesNodos() const {
     for (int i = 0; i < filas; i++) {
         for (int j = 0; j < cols; j++) {
             if (matrizIdNodos[i][j] != nullptr) {
-                std::cout << "Nodo " << matrizIdNodos[i][j]->getId() << " conexiones: ";
+                //std::cout << "Nodo " << matrizIdNodos[i][j]->getId() << " conexiones: ";
                 const auto& conexiones = matrizIdNodos[i][j]->getConexiones();
                 for (const auto& conexion : conexiones) {
-                    std::cout << conexion->getTo()->getId() << " (costo: " << conexion->getCoste() << "), ";
+                    //std::cout << conexion->getTo()->getId() << " (costo: " << conexion->getCoste() << "), ";
                 }
-                std::cout << std::endl;
+                //std::cout << std::endl;
             }
         }
     }
 }
 
 void Grafo::limpiarNodos() {
-    std::cout << "Limpiando nodos...\n";
+    //std::cout << "Limpiando nodos...\n";
 
     // Liberar los nodos una vez, utilizando nodos como referencia principal
     for (Nodo* nodo : nodos) {
@@ -297,10 +297,10 @@ void Grafo::limpiarNodos() {
         nido.clear(); // Limpia cada nido
     }
 
-    std::cout << "Tamaño de nodos: " << nodos.size() << std::endl;
-    std::cout << "Tamaño de matrizIdNodos: " << matrizIdNodos.size() << std::endl;
+    //std::cout << "Tamaño de nodos: " << nodos.size() << std::endl;
+    //std::cout << "Tamaño de matrizIdNodos: " << matrizIdNodos.size() << std::endl;
 
-    std::cout << "Todos los nodos y conexiones han sido limpiados." << std::endl;
+    //std::cout << "Todos los nodos y conexiones han sido limpiados." << std::endl;
 }
 
 void Grafo::actualizarZonaInfluencia(int x, int y, const std::vector<std::vector<int>>& mapa, bool poner_quitar) {

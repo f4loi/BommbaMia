@@ -13,7 +13,7 @@ void iaManager::cargarNPC1(const std::string& ruta, EntityManager& em, Entity& e
     archivo.close();
 
     if(datosNPCs["npcs"][0]["id"] == 1){
-        std::cout<<"AQUI INICIALIZO NPC CON ID "<<datosNPCs["npcs"][1]["id"]<<"\n";
+        //std::cout<<"AQUI INICIALIZO NPC CON ID "<<datosNPCs["npcs"][1]["id"]<<"\n";
         auto &iaComponent             = em.ia.get(e1.ia_key);
         iaComponent.tieneBT           = datosNPCs["npcs"][0]["tieneBT"];
         iaComponent.elapsedTime       = datosNPCs["npcs"][0]["elapsedTime"];
@@ -42,7 +42,7 @@ void iaManager::cargarNPC2(const std::string& ruta, EntityManager& em, Entity& e
     archivo.close();
 
     if(datosNPCs["npcs"][0]["id"] == 1){
-        std::cout<<"AQUI INICIALIZO NPC CON ID "<<datosNPCs["npcs"][1]["id"]<<"\n";
+        //std::cout<<"AQUI INICIALIZO NPC CON ID "<<datosNPCs["npcs"][1]["id"]<<"\n";
         auto &iaComponent             = em.ia.get(e1.ia_key);
         iaComponent.tieneBT           = datosNPCs["npcs"][0]["tieneBT"];
         iaComponent.elapsedTime       = datosNPCs["npcs"][0]["elapsedTime"];
@@ -58,7 +58,7 @@ void iaManager::cargarNPC2(const std::string& ruta, EntityManager& em, Entity& e
     }
     
     if(datosNPCs["npcs"][1]["id"] == 2){
-        std::cout<<"AQUI INICIALIZO NPC CON ID "<<datosNPCs["npcs"][0]["id"]<<"\n";
+        //std::cout<<"AQUI INICIALIZO NPC CON ID "<<datosNPCs["npcs"][0]["id"]<<"\n";
         auto &iaComponent             = em.ia.get(e2.ia_key);
         iaComponent.tieneBT           = datosNPCs["npcs"][1]["tieneBT"];
         iaComponent.elapsedTime       = datosNPCs["npcs"][1]["elapsedTime"];
@@ -87,7 +87,7 @@ void iaManager::cargarNPC3(const std::string& ruta, EntityManager& em, Entity& e
     archivo.close();
 
     if(datosNPCs["npcs"][0]["id"] == 1){
-        std::cout<<"AQUI INICIALIZO NPC CON ID "<<datosNPCs["npcs"][1]["id"]<<"\n";
+        //std::cout<<"AQUI INICIALIZO NPC CON ID "<<datosNPCs["npcs"][1]["id"]<<"\n";
         auto &iaComponent             = em.ia.get(e1.ia_key);
         iaComponent.tieneBT           = datosNPCs["npcs"][0]["tieneBT"];
         iaComponent.elapsedTime       = datosNPCs["npcs"][0]["elapsedTime"];
@@ -103,7 +103,7 @@ void iaManager::cargarNPC3(const std::string& ruta, EntityManager& em, Entity& e
     }
     
     if(datosNPCs["npcs"][1]["id"] == 2){
-        std::cout<<"AQUI INICIALIZO NPC CON ID "<<datosNPCs["npcs"][0]["id"]<<"\n";
+        //std::cout<<"AQUI INICIALIZO NPC CON ID "<<datosNPCs["npcs"][0]["id"]<<"\n";
         auto &iaComponent             = em.ia.get(e2.ia_key);
         iaComponent.tieneBT           = datosNPCs["npcs"][1]["tieneBT"];
         iaComponent.elapsedTime       = datosNPCs["npcs"][1]["elapsedTime"];
@@ -118,7 +118,7 @@ void iaManager::cargarNPC3(const std::string& ruta, EntityManager& em, Entity& e
         iaComponent.tozudez           = datosNPCs["npcs"][1]["tozudez"];
     }
     if(datosNPCs["npcs"][2]["id"] == 3){
-        std::cout<<"AQUI INICIALIZO NPC CON ID "<<datosNPCs["npcs"][2]["id"]<<"\n";
+        //std::cout<<"AQUI INICIALIZO NPC CON ID "<<datosNPCs["npcs"][2]["id"]<<"\n";
         auto &iaComponent             = em.ia.get(e3.ia_key);
         iaComponent.tieneBT           = datosNPCs["npcs"][2]["tieneBT"];
         iaComponent.elapsedTime       = datosNPCs["npcs"][2]["elapsedTime"];
@@ -139,13 +139,13 @@ void iaManager::GuardarJSON(const nlohmann::json &datos, const std::string &file
     std::ofstream file(filename, std::ios::trunc); // Fuerza el borrado del contenido antes de escribir
     if (file.is_open())
     {
-        std::cout << "Guardando JSON con los siguientes datos:\n" << datos.dump(4) << std::endl;
+        //std::cout << "Guardando JSON con los siguientes datos:\n" << datos.dump(4) << std::endl;
         file << datos.dump(4);
         file.close();
-        std::cout << "Archivo JSON guardado correctamente.\n";
+        //std::cout << "Archivo JSON guardado correctamente.\n";
     }
     else
     {
-        std::cerr << "Error al abrir el archivo JSON.\n";
+        //std::cerr << "Error al abrir el archivo JSON.\n";
     }
 }

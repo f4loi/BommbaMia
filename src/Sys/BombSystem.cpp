@@ -5,6 +5,18 @@
 #include "../utils/Const.h"
 #include "../ENGINES/GraphicEngine/motorGrafico.h"
 
+
+BombSystem::BombSystem() {
+    soundSystem = std::make_unique<SoundSystem>(
+        std::make_unique<FmodSoundEngine>(em),
+        &em
+    );
+}
+
+BombSystem::~BombSystem() {
+}
+
+
 void BombSystem::crearBomba(const Entity &jugador, EntityManager &em, MapSystem &mapSystem)
 {
     auto &fisica = em.fisicas.get(jugador.fisica_key);
@@ -83,6 +95,8 @@ void BombSystem:: updateBombs(EntityManager &em, float deltaTime, MapSystem &map
             if (bombComp.lifetime <= 0.0f)
             {
                 bombComp.isExploding = true;
+                //soundSystem->playSoundEffect(em, b);
+                
 
                 bombComp.lifetime = bombComp.explosionDuration;
             }

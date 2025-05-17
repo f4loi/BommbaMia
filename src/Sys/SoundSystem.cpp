@@ -41,9 +41,9 @@ void SoundSystem::playSound(Entity &entity)
     engine->playSound(*entityManager, entity);
 }
 
-void SoundSystem::stopSound(Entity &entity)
+void SoundSystem::stopSound(EntityManager &em, Entity &entity)
 {
-    engine->stopSound(*entityManager, entity);
+    engine->stopSound(em, entity);
 }
 
 void SoundSystem::pauseSound(Entity &entity, bool pause)

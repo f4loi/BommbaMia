@@ -347,6 +347,8 @@ void Juego::initNPCs()
 
 void Juego::iniciarEntidades()
 {
+
+
     auto &musicaPartida = em.createEntity(EntityType::SOUND);
     fisicaComponent fisicaMusica{};
     MiColor colorPersonalizado7(0, 0, 0, 0);
@@ -354,7 +356,7 @@ void Juego::iniciarEntidades()
     soundComponent soundMusica;
     SoundEvent se7;
     se7.eventPath = "event:/Musica/TemaPropio"; // Ruta del evento
-    se7.soundId = 1;
+    se7.soundId = 16;
     soundMusica.addSoundEvent(se7);
     powerUpComponent powerBloqueMusica{};
     bombaComponent bombaMusica{};
@@ -429,6 +431,7 @@ void Juego::iniciarIA()
 
 void Juego::iniciarTodo()
 {
+    soundSystem->init("assets/audioConfig.json");
     animacion = true;
     perdido = false;
     compruebaJuego = true;
@@ -439,8 +442,6 @@ void Juego::iniciarTodo()
     physics.init(em, mapSystem);
 
     motorRaylib.iniciarMotor();
-
-    // soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
@@ -478,7 +479,9 @@ void Juego::initMotorMallas()
 void Juego::reset()
 {
     // Detener la música de la partida.
-
+    auto musica = buscarSonido(16);
+    soundSystem->stopSound(em, musica);
+    
     eventSystem.clear();
     // Eliminar todas las entidades existentes.
     em.clear();
@@ -544,10 +547,11 @@ void Juego::bucleJuegoUpdate()
 
     // Obtenemos el deltaTime desde tu TimeManager
     auto deltaTime = motorRaylib.getFixedDeltaTime(); // en segundos
-    auto musica = buscarSonido(1);
-    soundSystem->playMusicaFondo(em, musica);
+    
     if (!PausarJuego && !segundosIniciales && !perdido && !animacion)
     {
+        auto musica = buscarSonido(16);
+        soundSystem->playMusicaFondo(em, musica);
         // 3.1) Inputs, fantasmas y bombas de jugadores
         auto players = em.getEntitiesByType(EntityType::PLAYER);
         for (auto &player : players)
@@ -571,6 +575,14 @@ void Juego::bucleJuegoUpdate()
         // 3.2) Físicas globales
 
         bombSystem.updateBombs(em, deltaTime, mapSystem);
+        for(auto bomb : em.getBombs())
+        {
+            auto bombCMP = em.bombs.get(bomb.bomb_key);
+            if(bombCMP.isExploding)
+            {
+                soundSystem->playMusicaFondo(em, bomb);
+            }
+        }
 
         // 3.4) IA
         scheduler.updateIA(deltaTime);
@@ -818,8 +830,5 @@ Entity Juego::buscarSonido(int idSonido)
             }
         }
     }
-
-    
-
     return Entity();
 }

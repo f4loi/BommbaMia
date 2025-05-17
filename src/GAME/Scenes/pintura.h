@@ -80,6 +80,7 @@ public:
     void init3players();
     void init4players();
     void initNPCs();
+    Entity buscarSonido(int idSonido);
 
 
     // Implementaciones de funciones virtuales de Escena

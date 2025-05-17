@@ -22,7 +22,6 @@ Menu::~Menu() {}
 // y los alineamos a la izquierda.
 void Menu::iniciarMenu()
 {
-   
     soundSystem->init("assets/audioConfig.json");
     initSonidos();
     
@@ -245,7 +244,7 @@ void Menu::manejarClicBoton()
                 if (botonCMP.id == 1)
                 {
                     Entity pararMusica = buscarSonido(2);
-                    soundSystem->stopSound(pararMusica);
+                    soundSystem->stopSound(em,pararMusica);
                     this->getESM()->SetAnterior(1);
                     this->getESM()->cambiarEstado("SelecPersonajes");
                 }

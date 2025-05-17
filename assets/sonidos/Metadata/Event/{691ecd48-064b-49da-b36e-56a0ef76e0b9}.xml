@@ -153,6 +153,9 @@ Le hemos cambiado el panorama a alguno de ellos, como el dialogo o la musica
 		</property>
 	</object>
 	<object class="EventMixerMaster" id="{cee23c45-aec2-4076-a3ba-8618e9c4e9b1}">
+		<property name="volume">
+			<value>-8</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{00a871d6-e4dd-42b4-922d-8f9d80884214}</destination>
 		</relationship>

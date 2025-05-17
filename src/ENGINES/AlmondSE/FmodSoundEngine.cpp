@@ -40,6 +40,8 @@ void FmodSoundEngine::init(const std::string &configFilePath)
     }
 
     FMOD_Studio_System_GetCoreSystem(system, &coreSystem);
+
+    loadAllBanks(configFilePath);
 }
 
 void FmodSoundEngine::unloadBank(const std::string &bankPath)
@@ -215,8 +217,7 @@ void FmodSoundEngine::stopSoundById(EntityManager &em, int soundId)
     for (auto &[entityID, instances] : eventInstances)
     {
 
-        Entity entity;
-        entity.id = entityID;
+        auto entity = em.getEntity(entityID);
         auto &soundComp = em.sounds.get(entity.sound_key);
 
         for (size_t i = 0; i < soundComp.events.size(); ++i)

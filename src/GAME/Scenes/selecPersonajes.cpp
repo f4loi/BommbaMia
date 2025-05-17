@@ -18,6 +18,7 @@ SelecPersonajes::~SelecPersonajes() {}
 
 void SelecPersonajes::iniciarSelecPersonajes()
 {
+    soundSystem->init("assets/audioConfig.json");
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
 
     initPersonajes();

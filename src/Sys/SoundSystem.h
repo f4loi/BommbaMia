@@ -19,7 +19,7 @@ public:
     void playSound(Entity &entity);
 
     // Detiene el sonido asociado a una entidad.
-    void stopSound(Entity &entity);
+    void stopSound(EntityManager &em,Entity &entity);
 
     // Pausa o reanuda el sonido asociado a una entidad.
     void pauseSound(Entity &entity, bool pause);
