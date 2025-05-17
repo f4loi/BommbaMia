@@ -433,7 +433,7 @@ void Root::evaluateAndExecute(std::vector<std::vector<int>> mapa, EntityManager&
         Si mi tozudez es de 0.2 esto difiere mucho, entonces no va a cambiar. Entonces no entra en el if. 0.5 es < que 0.2 y no entra. 
         De este modo 1 es MUY TOZUDO porque siempre hara la misma accion y 0 es poco tozudo porque siempre que pueda cambiara a la mas optima
     */
-    if(iacomponentVariables.nodoActual != bestAction->getNodoClass() && abs(maxUtility-iacomponentVariables.utilidadNodoActual) < iacomponentVariables.tozudez){
+    if(iacomponentVariables.nodoActual != bestAction->getNodoClass() && abs(maxUtility-iacomponentVariables.utilidadNodoActual) > iacomponentVariables.tozudez){
         switch(iacomponentVariables.nodoActual){
             case NodoClass::ATACAR:
                 bestAction = iacomponentVariables.Atacar;
