@@ -22,11 +22,8 @@ Menu::~Menu() {}
 // y los alineamos a la izquierda.
 void Menu::iniciarMenu()
 {
-    soundSystem->unloadAllBanks();
+   
     soundSystem->init("assets/audioConfig.json");
-    soundSystem->loadBanksForScene("global", "assets/audioConfig.json");
-    soundSystem->loadBanksForScene("EscenaGameplay", "assets/audioConfig.json");
-    soundSystem->loadBanksForScene("EscenaMenu", "assets/audioConfig.json");
     initSonidos();
     
 
