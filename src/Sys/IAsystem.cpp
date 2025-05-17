@@ -578,7 +578,8 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
                 switch (id) {
                     case 0: //CAMINO
                         // distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
-                        distancia = distanciaNormalizada(fisica.tileZ,fisica.tileX, x , y);
+                        // fisica.z = 2 fisica.x = 26 -> esta en la 1,13. ESTA AL REVES
+                        distancia = distanciaNormalizada(fisica.z,fisica.x, x , y);
                         calculo = puntosDestruccionCruz(i,j,mapa);
                         puntuacionPorCasilla.push_back({i, j, calculo});
                         iacomponentVariables.mapaProbabilidades[i][j] = calculo;
@@ -587,7 +588,7 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
                     case 1: //HUIR
                     //ANOTACION PARA ESCUTIA
                     //SEGURAMENTE HAYA QUE CAMBIAR EL VALOR DE SEGURIDAD DE CASILLA PORQUE CREO QUE DA EL VALOR INVERSO
-                        distancia = distanciaNormalizada(fisica.tileZ,fisica.tileX, x , y);
+                        distancia = distanciaNormalizada(fisica.z,fisica.x, x , y);
                         // distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
                         auxPuntuacion = -puntosSeguridadCasilla(i, j, mapa, em) + puntosAlineamientoEscape( std::pair<int,int>{fisica.tileX, fisica.tileZ}, std::pair<int,int>{i, j}, std::pair<int,int>{fisica.vx, fisica.vz});
                         calculo = auxPuntuacion + 5.0f / (1 + distancia);
