@@ -670,28 +670,10 @@ float IASystem::puntosDestruccionCruz(int x, int y, const std::vector<std::vecto
     for (int i = 0; i < rango; i++) {
         for (int j = 0; j < 4; j++) {
             switch (j) {
-                case 0:
-                    xx = x-i;
-                    yy = y;
-                    break;
-
-                case 1:
-                    xx = x;
-                    yy = y+i;
-                    break;
-
-                case 2:
-                    xx = x+i;
-                    yy = y;
-                    break;
-
-                case 3:
-                    xx = x;
-                    yy = y-i;
-                    break;
-                
-                default:
-                    break;
+                case 0: xx = x-i; yy = y; break;
+                case 1: xx = x; yy = y+i; break;
+                case 2: xx = x+i; yy = y; break;
+                case 3: xx = x; yy = y-i; break;
             }
             if (Up_Right_Down_Left[j] != 1 && Up_Right_Down_Left[j] != 3 && (enRangoMapa(xx,yy))) {
                 if (mapa[xx][yy] == SOLIDO) {
@@ -751,7 +733,11 @@ float IASystem::puntosSeguridadCasilla(int x, int y, const std::vector<std::vect
     float bombDanger = 0.5f;
     float fireDanger = 0.3f;
     float peligroTotal = 0.0f;
-    float dist = 0.0f;
+    float dist = 0.01f;
+
+    const float maxBombInfluence = 3.0f;
+    const float maxFireInfluence = 2.0f;
+    const float maxPeligroTotal = maxBombInfluence + maxFireInfluence;
 
     std::array<int,4> Up_Right_Down_Left {0,0,0,0};
     int xx;
@@ -772,28 +758,10 @@ float IASystem::puntosSeguridadCasilla(int x, int y, const std::vector<std::vect
                 for (int i = 1; i <= rango; i++) {
                     for (int j = 0; j < 4; j++) {
                         switch (j) {
-                            case 0:
-                                xx = x-i;
-                                yy = y;
-                                break;
-
-                            case 1:
-                                xx = x;
-                                yy = y+i;
-                                break;
-
-                            case 2:
-                                xx = x+i;
-                                yy = y;
-                                break;
-
-                            case 3:
-                                xx = x;
-                                yy = y-i;
-                                break;
-                            
-                            default:
-                                break;
+                            case 0: xx = x-i; yy = y; break;
+                            case 1: xx = x; yy = y+i; break;
+                            case 2: xx = x+i; yy = y; break;
+                            case 3: xx = x; yy = y-i; break;
                         }
                         if (Up_Right_Down_Left[j] != 1 && Up_Right_Down_Left[j] != 2 && (enRangoMapa(xx,yy))) {
                             if (mapa[xx][yy] == 1) {
@@ -808,7 +776,7 @@ float IASystem::puntosSeguridadCasilla(int x, int y, const std::vector<std::vect
                                 Up_Right_Down_Left[j] = 0;
                                 dist = distanciaNormalizada(x,y,xx,yy);
                                 if(dist < 0.55f){
-                                    peligroTotal += fireDanger * dist;
+                                    peligroTotal += fireDanger / dist;
                                 }   
                             }
                         }
@@ -818,7 +786,7 @@ float IASystem::puntosSeguridadCasilla(int x, int y, const std::vector<std::vect
         }       
     }
 
-    return peligroTotal;
+    return std::min(peligroTotal / maxPeligroTotal, 1.0f);
     
 
     // int radio = 4;
@@ -915,28 +883,10 @@ float IASystem::puntosColorear(int x, int y, const std::vector<std::vector<int>>
     for (int i = 1; i <= rango; i++) {
         for (int j = 0; j < 4; j++) {
             switch (j) {
-                case 0:
-                    xx = x-i;
-                    yy = y;
-                    break;
-
-                case 1:
-                    xx = x;
-                    yy = y+i;
-                    break;
-
-                case 2:
-                    xx = x+i;
-                    yy = y;
-                    break;
-
-                case 3:
-                    xx = x;
-                    yy = y-i;
-                    break;
-                
-                default:
-                    break;
+                case 0: xx = x-i; yy = y; break;
+                case 1: xx = x; yy = y+i; break;
+                case 2: xx = x+i; yy = y; break;
+                case 3: xx = x; yy = y-i; break;
             }
 
             if (Up_Right_Down_Left[j] != 1 && Up_Right_Down_Left[j] != 2 && (enRangoMapa(xx,yy))) {
