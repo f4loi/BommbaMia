@@ -997,19 +997,22 @@ int IASystem::takeFocoTarget(float x, float y, EntityManager& em, Entity& entida
     std::vector<std::pair<int,float>> distancia;
     int contador = 0;
 
-    std::vector<fisicaComponent> fisicasjoder;
+    // std::vector<fisicaComponent> fisicasjoder;
 
     auto enemigos = em.getEnemies(entidad);
     for(auto& e : enemigos) {
         auto &fisicaComponent = em.fisicas.get(e.fisica_key);
-        fisicasjoder.push_back(fisicaComponent);
-        if(!fisicaComponent.esFantasma){
+        // fisicasjoder.push_back(fisicaComponent);
+
+        if(!fisicaComponent.esFantasma && e.getId() != focoId){
             distancia.push_back({contador,distanciaNormalizada(x,y,fisicaComponent.x,fisicaComponent.z)});
-            contador++;
-            if(e.getId() == focoId){
-                distancia.back().second *= pesado;
-            }
+            
+
+            // if(e.getId() == focoId){
+            //     distancia.back().second *= pesado;
+            // }
         }
+        contador++;
     }
     
     float auxPuntos = 999.0f;
@@ -1039,14 +1042,14 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
     auto &fisicaComponentEnemigo = em.fisicas.get(enemigo.fisica_key);
 
     if(fisicaComponentEnemigo.esFantasma){
-        takeFocoTarget(fisicaComponent.x, fisicaComponent.z, em, entidad, 1);
+        iaComponent.idFocoTarget = takeFocoTarget(fisicaComponent.x, fisicaComponent.z, em, entidad, 1);
         for(auto& e : em.getEnemies(entidad)) {
             if(e.getId() == iaComponent.idFocoTarget){
                 enemigo = e;
                 break;
             }
         }
-        auto &fisicaComponentEnemigo = em.fisicas.get(enemigo.fisica_key);
+        fisicaComponentEnemigo = em.fisicas.get(enemigo.fisica_key);
     }
 
     float distanciaX = fisicaComponentEnemigo.x - fisicaComponent.x;
@@ -1063,7 +1066,7 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
 }
 
 float IASystem::distanciaNormalizada(float x1, float y1, float x2, float y2) {
-    float d_max = 17.0;
+    float d_max = 18.0;
     float distancia = std::sqrt(std::pow(x2 - x1, 2) + std::pow(y2 - y1, 2));
     float res = distancia / d_max;
     if(res>1) {res = 1;}
