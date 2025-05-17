@@ -753,7 +753,7 @@ float IASystem::puntosSeguridadCasilla(int x, int y, const std::vector<std::vect
 
         dist = distanciaNormalizada(x, y, fil, col);
         if(dist < 0.55f){
-            peligroTotal += bombDanger / dist;
+            peligroTotal += bombDanger / (dist*2);
             if(bomba.isExploding){
                 for (int i = 1; i <= rango; i++) {
                     for (int j = 0; j < 4; j++) {
@@ -776,7 +776,7 @@ float IASystem::puntosSeguridadCasilla(int x, int y, const std::vector<std::vect
                                 Up_Right_Down_Left[j] = 0;
                                 dist = distanciaNormalizada(x,y,xx,yy);
                                 if(dist < 0.55f){
-                                    peligroTotal += fireDanger / dist;
+                                    peligroTotal += fireDanger / (dist*2);
                                 }   
                             }
                         }

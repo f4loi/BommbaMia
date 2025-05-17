@@ -269,39 +269,83 @@ TaskStatus AtacarFoco::run(std::vector<std::vector<int>> mapa, EntityManager& em
         canEscapeAfterBomb      = 1 si puede escapar 0 si no puede escapar
 */
 float Huir::calculateUtility(EntityManager& em, Entity& e) {
-    auto &iaComponent = em.ia.get(e.ia_key);
-    return iaComponent.peligrosidad;
+    // auto &iaComponent = em.ia.get(e.ia_key);
+    // return iaComponent.peligrosidad;
+
+    auto &iaComponent   = em.ia.get(e.ia_key);
+
+    float originalScore = 1*iaComponent.peligrosidad;
+    float size          = 1.0f;
+    float modFactor     = 1-(1/size); 
+    float makeupValue   = (1-originalScore)*modFactor;
+    
+    return originalScore + (makeupValue*originalScore);
 }
 
 float Camino::calculateUtility(EntityManager& em, Entity& e) {
     //Previamente rasgo1 ,2 y 3 eran a b y c respectivamente. Ahora son un iacomponent para poder cambiarlo desde el json
-    auto &iaComponent = em.ia.get(e.ia_key);
-    float utilidad = pow(iaComponent.areaNidos,iaComponent.rasgo3) * pow(1-iaComponent.bloquesTotales, iaComponent.rasgo1) * pow(1-iaComponent.peligrosidad, iaComponent.rasgo2);
-    return utilidad;
+    //auto &iaComponent = em.ia.get(e.ia_key);
+    //float utilidad = pow(iaComponent.areaNidos,iaComponent.rasgo3) * pow(1-iaComponent.bloquesTotales, iaComponent.rasgo1) * pow(1-iaComponent.peligrosidad, iaComponent.rasgo2);
+    //return utilidad;
     //de aqui falta ver el areaNido ya que devuleve un tipo conexion y deberia devolver un float
+    auto &iaComponent   = em.ia.get(e.ia_key);
+
+    float originalScore = 1*pow(iaComponent.areaNidos,iaComponent.rasgo3) * pow(1-iaComponent.bloquesTotales, iaComponent.rasgo1) * pow(1-iaComponent.peligrosidad, iaComponent.rasgo2);
+    float size          = 6.0f;
+    float modFactor     = 1-(1/size); 
+    float makeupValue   = (1-originalScore)*modFactor;
+    
+    return originalScore + (makeupValue*originalScore);
 }
 
 float Wait::calculateUtility(EntityManager& em, Entity& e) {
-    float utilidad = 0.0f;
+    // float utilidad = 0.0f;
 
-    auto &iaComponent = em.ia.get(e.ia_key);
-    utilidad = iaComponent.fuegoCercano;
+    // auto &iaComponent = em.ia.get(e.ia_key);
+    // utilidad = iaComponent.fuegoCercano;
     
-    return utilidad;
+    // return utilidad;
+
+    auto &iaComponent   = em.ia.get(e.ia_key);
+
+    float originalScore = 1*iaComponent.fuegoCercano;
+    float size          = 1.0f;
+    float modFactor     = 1-(1/size); 
+    float makeupValue   = (1-originalScore)*modFactor;
+    
+    return originalScore + (makeupValue*originalScore);
         
 }
 
 float Atacar::calculateUtility(EntityManager& em, Entity& e) {
-    auto &iaComponent = em.ia.get(e.ia_key);
-    float utilidad = iaComponent.distanciaNPC * (1-iaComponent.bombaCercana);
-    return utilidad;
+    //auto &iaComponent = em.ia.get(e.ia_key);
+    //float utilidad = iaComponent.distanciaNPC * (1-iaComponent.bombaCercana);
+    //return utilidad;
+
+    auto &iaComponent   = em.ia.get(e.ia_key);
+
+    float originalScore = iaComponent.distanciaNPC * (1-iaComponent.bombaCercana);
+    float size          = 2.0f;
+    float modFactor     = 1-(1/size); 
+    float makeupValue   = (1-originalScore)*modFactor;
+    
+    return originalScore + (makeupValue*originalScore);
 }
 
 float RecogerPowerup::calculateUtility(EntityManager& em, Entity& e) {
-    auto &iaComponent = em.ia.get(e.ia_key);
-    float a=0.3f, b=0.5f, c=0.8f;
-    float utilidad = iaComponent.puedePW * (pow(1 - iaComponent.peligrosidad, a) * pow(iaComponent.distanciaPW, b) * pow(1 - iaComponent.pwObtenidos, c));
-    return utilidad;
+    // auto &iaComponent = em.ia.get(e.ia_key);
+    // float a=0.3f, b=0.5f, c=0.8f;
+    // float utilidad = iaComponent.puedePW * (pow(1 - iaComponent.peligrosidad, a) * pow(iaComponent.distanciaPW, b) * pow(1 - iaComponent.pwObtenidos, c));
+    // return utilidad;
+
+    auto &iaComponent   = em.ia.get(e.ia_key);
+
+    float originalScore = iaComponent.puedePW * (pow(1 - iaComponent.peligrosidad, iaComponent.rasgo1) * pow(iaComponent.distanciaPW, iaComponent.rasgo2) * pow(1 - iaComponent.pwObtenidos, iaComponent.rasgo3));
+    float size          = 6.0f;
+    float modFactor     = 1-(1/size); 
+    float makeupValue   = (1-originalScore)*modFactor;
+    
+    return originalScore + (makeupValue*originalScore);
 
 }
 
@@ -309,11 +353,20 @@ float RecogerPowerup::calculateUtility(EntityManager& em, Entity& e) {
     HAY QUE MIRAR ESTO PARA QUE CALCULE BIEN BIEN
 */
 float AtacarPintura::calculateUtility(EntityManager& em, Entity& e) {
-    auto &iaComponent = em.ia.get(e.ia_key);
-    float a=0.3f, b=0.5f, c=0.8f;
-    float utilidad = iaComponent.puedePW * (pow(1 - iaComponent.peligrosidad, a) * pow(iaComponent.distanciaPW, b) * pow(1 - iaComponent.pwObtenidos, c));
-    // Por ahora le meto return 1
-    return utilidad;
+    // auto &iaComponent = em.ia.get(e.ia_key);
+    // float a=0.3f, b=0.5f, c=0.8f;
+    // float utilidad = iaComponent.puedePW * (pow(1 - iaComponent.peligrosidad, a) * pow(iaComponent.distanciaPW, b) * pow(1 - iaComponent.pwObtenidos, c));
+    // // Por ahora le meto return 1
+    // return utilidad;
+
+    auto &iaComponent   = em.ia.get(e.ia_key);
+
+    float originalScore = iaComponent.puedePW * (pow(1 - iaComponent.peligrosidad, iaComponent.rasgo1) * pow(iaComponent.distanciaPW, iaComponent.rasgo2) * pow(1 - iaComponent.pwObtenidos, iaComponent.rasgo3));
+    float size          = 6.0f;
+    float modFactor     = 1-(1/size); 
+    float makeupValue   = (1-originalScore)*modFactor;
+    
+    return originalScore + (makeupValue*originalScore);
 }
 
 float Foco::calculateUtility(EntityManager& em, Entity& e) {
@@ -382,8 +435,9 @@ void Root::evaluateAndExecute(std::vector<std::vector<int>> mapa, EntityManager&
         Si mi tozudez es de 0.2 esto difiere mucho, entonces no va a cambiar. Entonces no entra en el if. 0.5 es < que 0.2 y no entra. 
         De este modo 1 es MUY TOZUDO porque siempre hara la misma accion y 0 es poco tozudo porque siempre que pueda cambiara a la mas optima
     */
-    if(iacomponentVariables.nodoActual != bestAction->getNodoClass() && abs(maxUtility-iacomponentVariables.utilidadNodoActual) < iacomponentVariables.tozudez){
-        switch(iacomponentVariables.nodoActual){
+    if(iacomponentVariables.nodoActual != bestAction->getNodoClass() && abs(maxUtility-iacomponentVariables.utilidadNodoActual) > iacomponentVariables.tozudez){
+        //switch(iacomponentVariables.nodoActual){
+        switch(bestAction->getNodoClass()){
             case NodoClass::ATACAR:
                 bestAction = iacomponentVariables.Atacar;
                 break;
