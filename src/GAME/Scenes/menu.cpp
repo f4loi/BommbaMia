@@ -51,7 +51,7 @@ void Menu::iniciarMenu()
     bombaComponent bombaBoton{};
     iaComponent botontieneBT{false};
     buttonComponent buttonBoton{
-        1, 0, 155, 200, 100, "assets/sprites/jugar.png", "assets/sprites/jugarHover.png", "assets/sprites/jugar.png", false};
+        1, 0, 225, 200, 100, "assets/sprites/jugar.png", "assets/sprites/jugarHover.png", "assets/sprites/jugar.png", false};
     em.createEntityComponents(jugar, fisicaBoton, renderBoton, powerBloqueBoton, soundBoton, bombaBoton, botontieneBT, buttonBoton);
 
 
@@ -72,7 +72,7 @@ void Menu::iniciarMenu()
     bombaComponent bombaBoton3{};
     iaComponent botontieneBT3{false};
     buttonComponent buttonBoton3{
-        3, 0, 560, 200, 100, "assets/sprites/salir.png", "assets/sprites/salirHover.png", "assets/sprites/salir.png", false};
+        3, 0, 570, 200, 100, "assets/sprites/salir.png", "assets/sprites/salirHover.png", "assets/sprites/salir.png", false};
     em.createEntityComponents(salir, fisicaBoton3, renderBoton3, powerBloqueBoton3, soundBoton3, bombaBoton3, botontieneBT3, buttonBoton3);
 
     Entity &opciones = em.createEntity(EntityType::BUTTON);
@@ -91,7 +91,7 @@ void Menu::iniciarMenu()
     bombaComponent bombaBoton4{};
     iaComponent botontieneBT4{false};
     buttonComponent buttonBoton4{
-        4, 0, 290, 200, 100, "assets/sprites/opciones.png", "assets/sprites/opcionesHover.png", "assets/sprites/opciones.png", false};
+        4, 0, 340, 200, 100, "assets/sprites/opciones.png", "assets/sprites/opcionesHover.png", "assets/sprites/opciones.png", false};
     em.createEntityComponents(opciones, fisicaBoton4, renderBoton4, powerBloqueBoton4, soundBoton4, bombaBoton4, botontieneBT4, buttonBoton4);
 
     Entity &controles = em.createEntity(EntityType::BUTTON);
@@ -110,7 +110,7 @@ void Menu::iniciarMenu()
     bombaComponent bombaBoton5{};
     iaComponent botontieneBT5{false};
     buttonComponent buttonBoton5{
-        5, 0, 425, 200, 100, "assets/sprites/controles.png", "assets/sprites/controlesHover.png", "assets/sprites/controles.png", false};
+        5, 0, 455, 200, 100, "assets/sprites/controles.png", "assets/sprites/controlesHover.png", "assets/sprites/controles.png", false};
     em.createEntityComponents(controles, fisicaBoton5, renderBoton5, powerBloqueBoton5, soundBoton5, bombaBoton5, botontieneBT5, buttonBoton5);
 
 
@@ -190,16 +190,16 @@ void Menu::bucleMenuRender()
     motorRaylib.menuRender(em, physics);
 
     if(botonActivo == 1){
-        motorRaylib.DibujarTextura("assets/sprites/dibujo1.png", 700, 25, 1, 1, MiColor(255, 255, 255, 255));
+        motorRaylib.DibujarTextura("assets/sprites/dibujo1.png", 790, 120, 1, 1, MiColor(255, 255, 255, 255));
     }
     else if(botonActivo == 2){
-        motorRaylib.DibujarTextura("assets/sprites/dibujo2.png", 750, 24, 1, 1, MiColor(255, 255, 255, 255));
+        motorRaylib.DibujarTextura("assets/sprites/dibujo2.png", 800, 120, 1, 1, MiColor(255, 255, 255, 255));
     }
     else if(botonActivo == 3){
-        motorRaylib.DibujarTextura("assets/sprites/dibujo3.png", 750, 24, 1, 1, MiColor(255, 255, 255, 255));
+        motorRaylib.DibujarTextura("assets/sprites/dibujo3.png", 800, 120, 1, 1, MiColor(255, 255, 255, 255));
     }
     else if(botonActivo == 4){
-        motorRaylib.DibujarTextura("assets/sprites/dibujo4.png", 650, 125, 1, 1, MiColor(255, 255, 255, 255));
+        motorRaylib.DibujarTextura("assets/sprites/dibujo4.png", 750, 215, 1, 1, MiColor(255, 255, 255, 255));
     }
 
     // Finalizar renderizado

@@ -395,6 +395,10 @@ void SelecPersonajes::manejarClicBoton()
                     soundSystem->playSoundEffect(em, sonido);
                     initBancosBool = true;
                     boolEntidades = true;
+                    boolClickPinta = false;
+                    boolClickPinta2 = false;
+                    boolClickPinta3 = false;
+                    boolClickPinta4 = false;
                     setReset = false;
                     boolReset = false;
                     reset();
@@ -407,6 +411,10 @@ void SelecPersonajes::manejarClicBoton()
                     soundSystem->playSoundEffect(em, sonido);
                     initBancosBool = true;
                     boolEntidades = true;
+                    boolClickPinta = false;
+                    boolClickPinta2 = false;
+                    boolClickPinta3 = false;
+                    boolClickPinta4 = false;
                     setReset = false;
                     boolReset = false;
                     reset();
