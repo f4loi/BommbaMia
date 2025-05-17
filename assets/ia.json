@@ -27,7 +27,7 @@
             "tiempoEsperando": 5.0,
             "tieneBT": true,
             "totalPathDistance": 0.0,
-            "tozudez": 0.0,
+            "tozudez": 0.5,
             "utilityBehavior": {
                 "derecha": {
                     "hijo1": "moverNPC",
@@ -69,7 +69,7 @@
             "tiempoEsperando": 5.0,
             "tieneBT": true,
             "totalPathDistance": 0.0,
-            "tozudez": 0.0,
+            "tozudez": 0.5,
             "utilityBehavior": {
                 "derecha": {
                     "hijo1": "moverNPC",
@@ -111,7 +111,7 @@
             "tiempoEsperando": 5.0,
             "tieneBT": true,
             "totalPathDistance": 0.0,
-            "tozudez": 0.0,
+            "tozudez": 0.5,
             "utilityBehavior": {
                 "derecha": {
                     "hijo1": "moverNPC",
