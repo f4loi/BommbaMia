@@ -449,7 +449,7 @@ void Pintura::reset()
 
     // Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
     // soundEngine->stopSound(em, musicaPartida);
-    auto musica =buscarSonido(16);
+    auto musica = buscarSonido(16);
     soundSystem->stopSound(em, musica);
     eventSystem.clear();
     // Eliminar todas las entidades existentes.
@@ -569,6 +569,14 @@ void Pintura::buclePinturaUpdate()
 
             // Actualizar bombas
             bombSystem.updateBombs(em, deltaTime, mapSystem);
+            for (auto bomb : em.getBombs())
+            {
+                auto bombCMP = em.bombs.get(bomb.bomb_key);
+                if (bombCMP.isExploding)
+                {
+                    soundSystem->playMusicaFondo(em, bomb);
+                }
+            }
 
             // Actualizar IA
             scheduler.updateIA(deltaTime);

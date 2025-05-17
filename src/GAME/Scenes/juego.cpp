@@ -579,6 +579,14 @@ void Juego::bucleJuegoUpdate()
         // 3.2) Físicas globales
 
         bombSystem.updateBombs(em, deltaTime, mapSystem);
+        for(auto bomb : em.getBombs())
+        {
+            auto bombCMP = em.bombs.get(bomb.bomb_key);
+            if(bombCMP.isExploding)
+            {
+                soundSystem->playMusicaFondo(em, bomb);
+            }
+        }
 
         // 3.4) IA
         scheduler.updateIA(deltaTime);
