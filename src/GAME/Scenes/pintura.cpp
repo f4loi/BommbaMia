@@ -339,6 +339,27 @@ void Pintura::initNPCs()
 
 void Pintura::iniciarEntidades()
 {
+    soundSystem->unloadAllBanks();
+    soundSystem->init("assets/audioConfig.json");
+    soundSystem->loadBanksForScene("global", "assets/audioConfig.json");
+    soundSystem->loadBanksForScene("EscenaGameplay", "assets/audioConfig.json");
+    soundSystem->loadBanksForScene("EscenaMenu", "assets/audioConfig.json");
+
+    auto &musicaPartida = em.createEntity(EntityType::SOUND);
+    fisicaComponent fisicaMusica{};
+    MiColor colorPersonalizado7(0, 0, 0, 0);
+    renderComponent renderMusica{};
+    soundComponent soundMusica;
+    SoundEvent se7;
+    se7.eventPath = "event:/Ambientes/Bar Italiano"; // Ruta del evento
+    se7.soundId = 16;
+    soundMusica.addSoundEvent(se7);
+    powerUpComponent powerBloqueMusica{};
+    bombaComponent bombaMusica{};
+    iaComponent musicatieneBT{false};
+    buttonComponent buttonMusica{};
+    em.createEntityComponents(musicaPartida, fisicaMusica, renderMusica, powerBloqueMusica, soundMusica, bombaMusica, musicatieneBT, buttonMusica);
+
     switch (numPlayers)
     {
     case 1:
@@ -428,7 +449,8 @@ void Pintura::reset()
 
     // Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
     // soundEngine->stopSound(em, musicaPartida);
-
+    auto musica =buscarSonido(16);
+    soundSystem->stopSound(em, musica);
     eventSystem.clear();
     // Eliminar todas las entidades existentes.
     em.clear();
@@ -531,6 +553,8 @@ void Pintura::buclePinturaUpdate()
     {
         if (!segundosIniciales && !perdido && !animacion)
         {
+            auto musica = buscarSonido(16);
+            soundSystem->playMusicaFondo(em, musica);
             std::vector<Entity> todos;
             todos.insert(todos.end(), players.begin(), players.end());
             todos.insert(todos.end(), npcs.begin(), npcs.end());
@@ -560,6 +584,7 @@ void Pintura::buclePinturaUpdate()
     {
         comprobarEscena();
     }
+    soundSystem->update();
 }
 
 void Pintura::buclePinturaRender()
@@ -694,4 +719,21 @@ int Pintura::setGanador()
         return ganadores[0];
     else
         return 0;
+}
+
+Entity Pintura::buscarSonido(int idSonido)
+{
+    auto sonidos = em.getEntitiesByType(EntityType::SOUND);
+    for (auto &sonido : sonidos)
+    {
+        const auto &sonidoCMP = em.sounds.get(sonido.sound_key);
+        for (auto &evento : sonidoCMP.events)
+        {
+            if (evento.soundId == idSonido)
+            {
+                return sonido;
+            }
+        }
+    }
+    return Entity();
 }

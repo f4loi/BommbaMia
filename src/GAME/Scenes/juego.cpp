@@ -347,6 +347,13 @@ void Juego::initNPCs()
 
 void Juego::iniciarEntidades()
 {
+
+    soundSystem->unloadAllBanks();
+    soundSystem->init("assets/audioConfig.json");
+    soundSystem->loadBanksForScene("global", "assets/audioConfig.json");
+    soundSystem->loadBanksForScene("EscenaGameplay", "assets/audioConfig.json");
+    soundSystem->loadBanksForScene("EscenaMenu", "assets/audioConfig.json");
+
     auto &musicaPartida = em.createEntity(EntityType::SOUND);
     fisicaComponent fisicaMusica{};
     MiColor colorPersonalizado7(0, 0, 0, 0);
@@ -354,7 +361,7 @@ void Juego::iniciarEntidades()
     soundComponent soundMusica;
     SoundEvent se7;
     se7.eventPath = "event:/Musica/TemaPropio"; // Ruta del evento
-    se7.soundId = 1;
+    se7.soundId = 16;
     soundMusica.addSoundEvent(se7);
     powerUpComponent powerBloqueMusica{};
     bombaComponent bombaMusica{};
@@ -440,8 +447,6 @@ void Juego::iniciarTodo()
 
     motorRaylib.iniciarMotor();
 
-    // soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
-
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
     mapSystem.printMap();
@@ -478,7 +483,9 @@ void Juego::initMotorMallas()
 void Juego::reset()
 {
     // Detener la música de la partida.
-
+    auto musica = buscarSonido(16);
+    soundSystem->stopSound(em, musica);
+    
     eventSystem.clear();
     // Eliminar todas las entidades existentes.
     em.clear();
@@ -544,10 +551,11 @@ void Juego::bucleJuegoUpdate()
 
     // Obtenemos el deltaTime desde tu TimeManager
     auto deltaTime = motorRaylib.getFixedDeltaTime(); // en segundos
-    auto musica = buscarSonido(1);
-    soundSystem->playMusicaFondo(em, musica);
+    
     if (!PausarJuego && !segundosIniciales && !perdido && !animacion)
     {
+        auto musica = buscarSonido(16);
+        soundSystem->playMusicaFondo(em, musica);
         // 3.1) Inputs, fantasmas y bombas de jugadores
         auto players = em.getEntitiesByType(EntityType::PLAYER);
         for (auto &player : players)
@@ -818,8 +826,5 @@ Entity Juego::buscarSonido(int idSonido)
             }
         }
     }
-
-    
-
     return Entity();
 }

@@ -63,7 +63,7 @@ TaskStatus NodoPrimerNivel::run(std::vector<std::vector<int>> mapa, EntityManage
     TaskStatus r = TaskStatus::WAITING;
 
     if(nodoClass == NodoClass::ATACARPINTURA){
-        std::cout<<"ATACO MODO PINTURA\n";
+        //std::cout<<"ATACO MODO PINTURA\n";
     }
     
     while (i<childs.size()) {         //Mientras no haya recorrido todos sus hijos
@@ -224,7 +224,7 @@ TaskStatus CrearCamino::run(std::vector<std::vector<int>> mapa, EntityManager& e
 }
 
 TaskStatus EscogerFoco::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
-    std::cout<<"Escojo enemigo\n";
+    //std::cout<<"Escojo enemigo\n";
     auto &iaComponent = em.ia.get(e.ia_key);
     auto &fisicaComponent = em.fisicas.get(e.fisica_key);
     iaComponent.idFocoTarget = iaSystem.takeFocoTarget(fisicaComponent.x, fisicaComponent.z, em, e, 1.1);
@@ -232,7 +232,7 @@ TaskStatus EscogerFoco::run(std::vector<std::vector<int>> mapa, EntityManager& e
 }
 
 TaskStatus MoverFoco::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
-    std::cout<<"Muevo a enemigo\n";
+    //std::cout<<"Muevo a enemigo\n";
 
     iaSystem.moverFocoNpc(em, e);
 
@@ -245,7 +245,7 @@ TaskStatus MoverFoco::run(std::vector<std::vector<int>> mapa, EntityManager& em,
     }
 }
 TaskStatus AtacarFoco::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
-    std::cout<<"Ataco a enemigo\n";
+    //std::cout<<"Ataco a enemigo\n";
     //Atacar FOCO
     return TaskStatus::SUCCESS;
 }
@@ -342,23 +342,23 @@ void Root::evaluateAndExecute(std::vector<std::vector<int>> mapa, EntityManager&
         
         switch (contador){
         case 0:
-            std::cout<<"HUIDA ::  |"<<utility<<"|\n";
+            //std::cout<<"HUIDA ::  |"<<utility<<"|\n";
             iacomponentVariables.huirlargo = utility;
             break;
         case 1:
-            std::cout<<"CAMINO :: |"<<utility<<"|\n";
+            //std::cout<<"CAMINO :: |"<<utility<<"|\n";
             iacomponentVariables.caminolargo = utility;
             break;
         case 2:
-            std::cout<<"WAIT ::   |"<<utility<<"|\n";
+            //std::cout<<"WAIT ::   |"<<utility<<"|\n";
             iacomponentVariables.powerlargo = utility;
             break;
         case 3:
-            std::cout<<"ATACAR :: |"<<utility<<"|\n";
+            //std::cout<<"ATACAR :: |"<<utility<<"|\n";
             iacomponentVariables.atacarlargo = utility;
             break;
         case 4:
-            std::cout<<"TAKEPW :: |"<<utility<<"|\n";
+            //std::cout<<"TAKEPW :: |"<<utility<<"|\n";
             iacomponentVariables.defaultlargo = utility;
             break;
         
@@ -405,25 +405,25 @@ void Root::evaluateAndExecute(std::vector<std::vector<int>> mapa, EntityManager&
     iacomponentVariables.nodoActual = bestAction->getNodoClass();
     iacomponentVariables.utilidadNodoActual = maxUtility;
 
-    std::cout<<"-------------------------------------\n";
+    //std::cout<<"-------------------------------------\n";
     switch(bestAction->getNodoClass()){
         case NodoClass::ATACAR:
-            std::cout<<"EJECUTO ATACAR\n";
+            //std::cout<<"EJECUTO ATACAR\n";
             break;
         case NodoClass::CAMINO:
-            std::cout<<"EJECUTO CAMINO\n";
+            //std::cout<<"EJECUTO CAMINO\n";
             break;
         case NodoClass::HUIR:
-            std::cout<<"EJECUTO HUIR\n";
+            //std::cout<<"EJECUTO HUIR\n";
             break;
         case NodoClass::POWERUP:
-            std::cout<<"EJECUTO POWERUP\n";
+            //std::cout<<"EJECUTO POWERUP\n";
             break;
         case NodoClass::WAIT:
-            std::cout<<"EJECUTO WAIT\n";
+            //std::cout<<"EJECUTO WAIT\n";
             break;
     }
-        std::cout<<"|||||||||||||||||||||||||||||||\n";
+        //std::cout<<"|||||||||||||||||||||||||||||||\n";
 
     if (bestAction) {
         bestAction->invoke(mapa, em, e, iaSystem, bombsystem, mapsystem, end);

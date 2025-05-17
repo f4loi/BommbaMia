@@ -47,7 +47,7 @@
         }
     }
 
-    std::cout << "Material cargado correctamente: " << nombre << std::endl;
+    //std::cout << "Material cargado correctamente: " << nombre << std::endl;
     archivo.close();
 
     }
@@ -60,16 +60,16 @@
         textura = text;
 
         // Imprimir los valores recibidos
-        std::cout << "Cargando material desde: " << ruta << std::endl;
-        std::cout << "Ambiente: (" << ambient.x << ", " << ambient.y << ", " << ambient.z << ")" << std::endl;
-        std::cout << "Diffuse: (" << diffuse.x << ", " << diffuse.y << ", " << diffuse.z << ")" << std::endl;
-        std::cout << "Specular: (" << specular.x << ", " << specular.y << ", " << specular.z << ")" << std::endl;
-        std::cout << "Shininess: " << shininess << std::endl;
+        // std::cout << "Cargando material desde: " << ruta << std::endl;
+        // std::cout << "Ambiente: (" << ambient.x << ", " << ambient.y << ", " << ambient.z << ")" << std::endl;
+        // std::cout << "Diffuse: (" << diffuse.x << ", " << diffuse.y << ", " << diffuse.z << ")" << std::endl;
+        // std::cout << "Specular: (" << specular.x << ", " << specular.y << ", " << specular.z << ")" << std::endl;
+        // std::cout << "Shininess: " << shininess << std::endl;
     
         if (textura) {
-            std::cout << "Textura asignada correctamente." << std::endl;
+            //std::cout << "Textura asignada correctamente." << std::endl;
         } else {
-            std::cout << "No se asignó textura (textura es nullptr)." << std::endl;
+            //std::cout << "No se asignó textura (textura es nullptr)." << std::endl;
         }
     }
 

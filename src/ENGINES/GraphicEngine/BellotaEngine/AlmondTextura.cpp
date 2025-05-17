@@ -43,7 +43,7 @@
         }
         else
         {
-            std::cout << "No se pudo cargar la textura" << std::endl;
+            //std::cout << "No se pudo cargar la textura" << std::endl;
         }
         //Libera la memoria usada por stbi_load(), ya que la imagen ya está en la GPU.
         stbi_image_free(data);
