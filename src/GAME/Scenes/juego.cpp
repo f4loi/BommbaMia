@@ -347,6 +347,20 @@ void Juego::initNPCs()
 
 void Juego::iniciarEntidades()
 {
+    auto &musicaPartida = em.createEntity(EntityType::SOUND);
+    fisicaComponent fisicaMusica{};
+    MiColor colorPersonalizado7(0, 0, 0, 0);
+    renderComponent renderMusica{};
+    soundComponent soundMusica;
+    SoundEvent se7;
+    se7.eventPath = "event:/Musica/TemaPropio"; // Ruta del evento
+    se7.soundId = 1;
+    soundMusica.addSoundEvent(se7);
+    powerUpComponent powerBloqueMusica{};
+    bombaComponent bombaMusica{};
+    iaComponent musicatieneBT{false};
+    buttonComponent buttonMusica{};
+    em.createEntityComponents(musicaPartida, fisicaMusica, renderMusica, powerBloqueMusica, soundMusica, bombaMusica, musicatieneBT, buttonMusica);
     switch (numPlayers)
     {
     case 1:
@@ -365,6 +379,8 @@ void Juego::iniciarEntidades()
         initNPCs();
         break;
     }
+
+    
 }
 
 void Juego::iniciarMap()
@@ -528,7 +544,8 @@ void Juego::bucleJuegoUpdate()
 
     // Obtenemos el deltaTime desde tu TimeManager
     auto deltaTime = motorRaylib.getFixedDeltaTime(); // en segundos
-
+    auto musica = buscarSonido(1);
+    soundSystem->playMusicaFondo(em, musica);
     if (!PausarJuego && !segundosIniciales && !perdido && !animacion)
     {
         // 3.1) Inputs, fantasmas y bombas de jugadores
@@ -574,8 +591,8 @@ void Juego::bucleJuegoUpdate()
     comprobarJugadores();
     comprobarEscena(em);
 
-    // (6) (Opcional) actualizar audio
-    // soundEngine->update();
+    
+    soundSystem->update();
 }
 
 void Juego::bucleJuegoRender()
@@ -784,4 +801,25 @@ void Juego::comprobarEscena(EntityManager &em)
 void Juego::init()
 {
     iniciarTodo();
+}
+
+
+Entity Juego::buscarSonido(int idSonido)
+{
+    auto sonidos = em.getEntitiesByType(EntityType::SOUND);
+    for (auto &sonido : sonidos)
+    {
+        const auto &sonidoCMP = em.sounds.get(sonido.sound_key);
+        for (auto &evento : sonidoCMP.events)
+        {
+            if (evento.soundId == idSonido)
+            {
+                return sonido;
+            }
+        }
+    }
+
+    
+
+    return Entity();
 }

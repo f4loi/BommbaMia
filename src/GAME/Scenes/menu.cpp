@@ -166,12 +166,7 @@ void Menu::bucleMenuUpdate()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     Entity sonido = buscarSonido(2);
     soundSystem->playMusicaFondo(em, sonido);
-    // Cambiar de estado al presionar la tecla 'P'
-    if (glfwGetKey(motorRaylib.getMotorDeJuego().getWindow(), GLFW_KEY_P) == GLFW_PRESS)
-    {
-        this->getESM()->SetAnterior(1);
-        this->getESM()->cambiarEstado("Pintura");
-    }
+    
     manejarClicBoton();
 
     soundSystem->update();

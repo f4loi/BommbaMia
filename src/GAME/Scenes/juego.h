@@ -90,7 +90,7 @@ public:
     void init3players();
     void init4players();
     void initNPCs();
-
+    Entity buscarSonido(int id);
 
     void probarPowerUp();
 
