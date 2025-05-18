@@ -329,22 +329,37 @@ void MovementController::moverNPC(EntityManager &em)
                 // Usamos ControlDeAcceleraccion2 para actualizar velocidades
                 // MiVector3 velocity = ControlDeAcceleraccion2(fisica);
                 // Actualizamos la posición del NPC
-                fisica.x += fisica.vz;
-                fisica.z += fisica.vx;
-                if(isOnTileEnemy(fisica.x, 2.0f, 0.15f)){
-                    fisica.tileX = static_cast<int>(fisica.x / 2);
+                if(fisica.moverArriba){
+                    fisica.vz = std::max(fisica.vz - fisica.az, -fisica.maxSpeed);
                 }
-                if(isOnTileEnemy(fisica.z, 2.0f, 0.15f)){
-                    fisica.tileZ = static_cast<int>(fisica.z / 2);
+                else if(fisica.moverAbajo){
+                    fisica.vz = std::min(fisica.vz + fisica.az, fisica.maxSpeed);
                 }
-                fisica.updateBoundingBox();
+                else if(fisica.moverIzquierda){
+                    fisica.vx = std::max(fisica.vx - fisica.ax, -fisica.maxSpeed);
+                }
+                else if(fisica.moverDerecha){
+                    fisica.vx = std::min(fisica.vx + fisica.ax, fisica.maxSpeed);
+                }
+
             }
             else{
                 fisica.vx = 0.0f;
                 fisica.vz = 0.0f;
             }
-        
-        }        
+
+            fisica.nextX += fisica.vx;
+            fisica.nextZ += fisica.vz;
+            fisica.updateBoundingBox();
+            moverEntity(em, npc);
+
+            if(isOnTileEnemy(fisica.x, 2.0f, 0.15f)){
+                fisica.tileX = static_cast<int>(fisica.x / 2);
+            }
+            if(isOnTileEnemy(fisica.z, 2.0f, 0.15f)){
+                fisica.tileZ = static_cast<int>(fisica.z / 2);
+            }
+        }
     }
 }
 

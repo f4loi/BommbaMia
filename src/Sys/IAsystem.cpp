@@ -330,8 +330,30 @@ void IASystem::actualizarCamino(EntityManager &em, Entity &entidad) {
         direccion.x = 0; // Forzar movimiento solo en Y
     }
 
-    fisica.vx = direccion.x;
-    fisica.vz = direccion.y;
+    if(direccion.y > 0){
+        fisica.moverDerecha = true;
+        fisica.moverIzquierda = false;
+        fisica.moverAbajo = false;
+        fisica.moverArriba = false;
+    }else if(direccion.y < 0){
+        fisica.moverIzquierda = true;
+        fisica.moverDerecha = false;
+        fisica.moverAbajo = false;
+        fisica.moverArriba = false;
+    }else if(direccion.x > 0){
+        fisica.moverAbajo = true;
+        fisica.moverArriba = false;
+        fisica.moverDerecha = false;
+        fisica.moverIzquierda = false;
+    }else if(direccion.x < 0){
+        fisica.moverArriba = true;
+        fisica.moverAbajo = false;
+        fisica.moverDerecha = false;
+        fisica.moverIzquierda = false;
+    }
+
+    // fisica.vx = direccion.x;
+    // fisica.vz = direccion.y;
 
     // Depuración
     // std::cout << "Posición NPC: (" << fisica.tileZ << ", " << fisica.tileX << ")\n";
