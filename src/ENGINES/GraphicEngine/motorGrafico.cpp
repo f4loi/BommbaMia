@@ -250,12 +250,14 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
                 float deltatimeanim = getFixedDeltaTime();
                 entidadAnim->actualizarAnimacion(deltatimeanim);
             }
-            if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_V) == GLFW_PRESS)
+            if (render.animacion == 1 && render.animacionYaIniciada == false)
             {
                 if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
                 {
                     entidadAnim->reproducirAnimacion("idle");
+                    entidadAnim->setFPS(6.0f);
                 }
+                render.animacionYaIniciada = true;
             }
             if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_B) == GLFW_PRESS)
             {

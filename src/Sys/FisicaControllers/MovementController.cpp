@@ -80,8 +80,15 @@ void MovementController::moverEntityPorTeclado(Entity& player, const std::unorde
             render.rotacion = 180.0f;
         }
     } 
-    else {
+    else { 
         fisicaPlayer.vz = 0.0f;
+    }
+
+    if(!moviendoZ && !moviendoX){
+        if(render.animacion != 1){
+            render.animacion = 1;
+            render.animacionYaIniciada = false;
+        }
     }
 
     //aplicar movimiento
