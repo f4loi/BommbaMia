@@ -221,17 +221,16 @@ std::vector<Entity> EntityManager::getEntitiesByType(EntityType tipo)
     return result;
 }
 
-
 /**
  * @brief Obtiene punteros a todas las entidades de un tipo específico.
  *
  * @param tipo Tipo de entidad a buscar.
  * @return Vector con punteros a las entidades del tipo especificado.
  */
-std::vector<Entity*> EntityManager::getEntitiesByTypePunteros(EntityType tipo)
+std::vector<Entity *> EntityManager::getEntitiesByTypePunteros(EntityType tipo)
 {
-    std::vector<Entity*> result;
-    for (auto& entity : entities_)
+    std::vector<Entity *> result;
+    for (auto &entity : entities_)
     {
         if (entity.type == tipo)
         {
@@ -240,7 +239,6 @@ std::vector<Entity*> EntityManager::getEntitiesByTypePunteros(EntityType tipo)
     }
     return result;
 }
-
 
 /**
  * @brief Calcula la posición en el mapa a partir de una posición 3D.
@@ -257,8 +255,6 @@ MiVector2 EntityManager::getTilePosition(MiVector3 position)
     tilePos.y = (position.z / TILE_SIZE);
     return tilePos;
 }
-
-
 
 /**
  * @brief Elimina todas las entidades y sus componentes asociados.
@@ -308,16 +304,21 @@ void EntityManager::clear()
     nextId = 0;
 }
 
-std::vector<Entity> EntityManager::getEnemies(Entity& entidad) {
+std::vector<Entity> EntityManager::getEnemies(Entity &entidad)
+{
     std::vector<Entity> enemigos;
-    for(auto& e : getEntitiesByType(EntityType::NPC)){
-        if(e.getId() != entidad.getId()){
+    for (auto &e : getEntitiesByType(EntityType::NPC))
+    {
+        if (e.getId() != entidad.getId())
+        {
             enemigos.push_back(e);
         }
     }
 
-    for(auto& e : getEntitiesByType(EntityType::PLAYER)){
-        if(e.getId() != entidad.getId()){
+    for (auto &e : getEntitiesByType(EntityType::PLAYER))
+    {
+        if (e.getId() != entidad.getId())
+        {
             enemigos.push_back(e);
         }
     }
@@ -325,15 +326,15 @@ std::vector<Entity> EntityManager::getEnemies(Entity& entidad) {
     return enemigos;
 }
 
-const std::vector<Entity> EntityManager::getBombs() {
+const std::vector<Entity> EntityManager::getBombs()
+{
     std::vector<Entity> bombas;
-    for(auto& e : getEntitiesByType(EntityType::BOMBA)){
+    for (auto &e : getEntitiesByType(EntityType::BOMBA))
+    {
         bombas.push_back(e);
-
     }
     return bombas;
 }
-
 
 /**
  * @brief Obtiene el ID de pintura asociado a una entidad.
@@ -350,9 +351,7 @@ int EntityManager::getPinturaId(int entityId)
     auto &bombFisica = bombs.get(Entidad.bomb_key);
 
     return bombFisica.pinturaId;
-
 }
-
 
 /**
  * @brief Aplica una función a cada entidad de un tipo específico y las elimina.
@@ -376,4 +375,22 @@ void EntityManager::forEachErase(EntityType tipo)
             ++it;
         }
     }
+}
+
+/**
+ * @brief Devuelve todas las entidades de la partida.
+ *
+ * @return Vector con todas las entidades activas en el juego.
+ */
+std::vector<Entity> EntityManager::getAllEntitiesInGame()
+{
+    std::vector<Entity> aux;
+    for (auto &e : entities_)
+    {
+        if (e.type == EntityType::PLAYER || e.type == EntityType::NPC)
+        {
+            aux.push_back(e);
+        }
+    }
+    return aux;
 }

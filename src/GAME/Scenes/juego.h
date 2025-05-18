@@ -57,7 +57,7 @@ private:
     int contPlayer = 0;
     bool boolEntidades = false;
     bool boolInit = true;
-    
+    std::unordered_map<int, int> rondasPorEntidad;
    
     bool ganaJugador = false;
 
