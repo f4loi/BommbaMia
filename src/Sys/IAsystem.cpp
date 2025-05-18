@@ -1038,14 +1038,14 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
     auto &fisicaComponentEnemigo = em.fisicas.get(enemigo.fisica_key);
 
     if(fisicaComponentEnemigo.esFantasma){
-        iaComponent.idFocoTarget = takeFocoTarget(fisicaComponent.x, fisicaComponent.z, em, entidad, 1);
+        takeFocoTarget(fisicaComponent.x, fisicaComponent.z, em, entidad, 1);
         for(auto& e : em.getEnemies(entidad)) {
             if(e.getId() == iaComponent.idFocoTarget){
                 enemigo = e;
                 break;
             }
         }
-        fisicaComponentEnemigo = em.fisicas.get(enemigo.fisica_key);
+        auto &fisicaComponentEnemigo = em.fisicas.get(enemigo.fisica_key);
     }
 
     float distanciaX = fisicaComponentEnemigo.x - fisicaComponent.x;
