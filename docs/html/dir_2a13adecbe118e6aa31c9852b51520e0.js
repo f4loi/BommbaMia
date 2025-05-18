@@ -10,5 +10,6 @@ var dir_2a13adecbe118e6aa31c9852b51520e0 =
     [ "pintura.h", "d8/d0c/pintura_8h_source.html", null ],
     [ "sceneManager.h", "dc/dc7/sceneManager_8h_source.html", null ],
     [ "seleccionJuego.h", "d3/df6/seleccionJuego_8h_source.html", null ],
+    [ "selecPersonajes.h", "d7/ddb/selecPersonajes_8h_source.html", null ],
     [ "win.h", "d9/d9e/win_8h_source.html", null ]
 ];

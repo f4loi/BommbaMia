@@ -1,5 +1,7 @@
 var searchData=
 [
-  ['loadallbanks_0',['loadAllBanks',['../d1/dfe/classAlmondSE.html#ab99dd03fc335047be3480c4a0b91ec77',1,'AlmondSE::loadAllBanks()'],['../d9/dc8/classFmodSoundEngine.html#a1e65617fc8218f8f3d241d7fa6b1e273',1,'FmodSoundEngine::loadAllBanks()']]],
-  ['loadbanksforscene_1',['loadBanksForScene',['../d1/dfe/classAlmondSE.html#af6837666a81c4b0171681e8311726e0d',1,'AlmondSE::loadBanksForScene()'],['../d9/dc8/classFmodSoundEngine.html#aa5dabd3c5b9f4f9b337c46c7a12447df',1,'FmodSoundEngine::loadBanksForScene()']]]
+  ['inicializarcuboluz_0',['inicializarCuboLuz',['../d1/dbc/classAlmondEntidadLuz.html#a2c23d29504a1453daec0b55a003e9eca',1,'AlmondEntidadLuz']]],
+  ['inicializarmotor_1',['inicializarMotor',['../d5/dcc/classBellotaEngine.html#a5d8743ddf78210f777aae5eb436bcd10',1,'BellotaEngine']]],
+  ['init_2',['init',['../d1/dfe/classAlmondSE.html#a1fa24412c12945aefc967f47500bc8f4',1,'AlmondSE::init()'],['../d9/dc8/classFmodSoundEngine.html#a9ca095c80bd035b8ce09e370aa3ef1bc',1,'FmodSoundEngine::init()']]],
+  ['isvsyncactivo_3',['IsVSyncActivo',['../d5/dcc/classBellotaEngine.html#a8ed8faeafb75944e1589680f137ddc2f',1,'BellotaEngine']]]
 ];

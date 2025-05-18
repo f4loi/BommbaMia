@@ -109,13 +109,18 @@ $(function(){initNavTree('d1/dbc/classAlmondEntidadLuz.html','../../'); initResi
   <div class="headertitle"><div class="title">Referencia de la clase AlmondEntidadLuz</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Clase <a class="el" href="../../d1/dbc/classAlmondEntidadLuz.html" title="Clase AlmondEntidadLuz.">AlmondEntidadLuz</a>.  
+ <a href="#details">Más...</a></p>
+
+<p><code>#include &lt;<a class="el" href="../../d4/d2b/AlmondEntidadLuz_8h_source.html">AlmondEntidadLuz.h</a>&gt;</code></p>
 <div class="dynheader">
 Diagrama de herencia de AlmondEntidadLuz</div>
 <div class="dyncontent">
 <div class="center"><img src="../../df/df1/classAlmondEntidadLuz__inherit__graph.png" border="0" usemap="#aAlmondEntidadLuz_inherit__map" alt="Inheritance graph"/></div>
 <map name="aAlmondEntidadLuz_inherit__map" id="aAlmondEntidadLuz_inherit__map">
-<area shape="rect" title=" " alt="" coords="5,81,148,109"/>
-<area shape="rect" href="../../dd/df6/classAlmondEntidad.html" title=" " alt="" coords="16,5,137,33"/>
+<area shape="rect" title="Clase AlmondEntidadLuz." alt="" coords="5,81,148,109"/>
+<area shape="rect" href="../../dd/df6/classAlmondEntidad.html" title="Clase AlmondEntidad." alt="" coords="16,5,137,33"/>
 <area shape="poly" title=" " alt="" coords="79,49,79,81,74,81,74,49"/>
 </map>
 <center><span class="legend">[<a target="top" href="../../graph_legend.html">leyenda</a>]</span></center></div>
@@ -124,84 +129,463 @@ Diagrama de colaboración de AlmondEntidadLuz:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d8/ddd/classAlmondEntidadLuz__coll__graph.png" border="0" usemap="#aAlmondEntidadLuz_coll__map" alt="Collaboration graph"/></div>
 <map name="aAlmondEntidadLuz_coll__map" id="aAlmondEntidadLuz_coll__map">
-<area shape="rect" title=" " alt="" coords="16,209,158,237"/>
-<area shape="rect" href="../../dd/df6/classAlmondEntidad.html" title=" " alt="" coords="5,82,126,110"/>
+<area shape="rect" title="Clase AlmondEntidadLuz." alt="" coords="16,209,158,237"/>
+<area shape="rect" href="../../dd/df6/classAlmondEntidad.html" title="Clase AlmondEntidad." alt="" coords="5,82,126,110"/>
 <area shape="poly" title=" " alt="" coords="73,125,87,208,82,209,68,126"/>
-<area shape="rect" href="../../d4/d77/classAlmondShader.html" title=" " alt="" coords="150,82,266,110"/>
+<area shape="rect" href="../../d4/d77/classAlmondShader.html" title="AlmondShader Clase encargada de gestionar shaders en OpenGL." alt="" coords="150,82,266,110"/>
 <area shape="poly" title=" " alt="" coords="187,123,101,210,98,207,183,119"/>
-<area shape="rect" href="../../db/d82/classAlmondRecurso.html" title=" " alt="" coords="146,5,270,33"/>
+<area shape="rect" href="../../db/d82/classAlmondRecurso.html" title="AlmondRecurso Clase base abstracta para todos los recursos del sistema Almond." alt="" coords="146,5,270,33"/>
 <area shape="poly" title=" " alt="" coords="211,48,211,82,206,82,206,48"/>
 </map>
 <center><span class="legend">[<a target="top" href="../../graph_legend.html">leyenda</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
-<tr class="memitem:a1b397df19c2c166711f04248aef683f1" id="r_a1b397df19c2c166711f04248aef683f1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b397df19c2c166711f04248aef683f1">dibujar</a> (const glm::mat4 &amp;, const glm::mat4 &amp;, const glm::mat4 &amp;, const glm::vec3 &amp;) override</td></tr>
-<tr class="separator:a1b397df19c2c166711f04248aef683f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2de03bfd317873c41245f2a85c0d8102" id="r_a2de03bfd317873c41245f2a85c0d8102"><td class="memItemLeft" align="right" valign="top"><a id="a2de03bfd317873c41245f2a85c0d8102" name="a2de03bfd317873c41245f2a85c0d8102"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>setIntensidad</b> (glm::vec4)</td></tr>
-<tr class="separator:a2de03bfd317873c41245f2a85c0d8102"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aba995e4d735ead6cc5a62ea70713d714" id="r_aba995e4d735ead6cc5a62ea70713d714"><td class="memItemLeft" align="right" valign="top"><a id="aba995e4d735ead6cc5a62ea70713d714" name="aba995e4d735ead6cc5a62ea70713d714"></a>
-glm::vec4&#160;</td><td class="memItemRight" valign="bottom"><b>getIntensidad</b> ()</td></tr>
-<tr class="separator:aba995e4d735ead6cc5a62ea70713d714"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abb635bb93e156e193f869257730ed62a" id="r_abb635bb93e156e193f869257730ed62a"><td class="memItemLeft" align="right" valign="top"><a id="abb635bb93e156e193f869257730ed62a" name="abb635bb93e156e193f869257730ed62a"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>cargarShadersLuz</b> (<a class="el" href="../../d4/d77/classAlmondShader.html">AlmondShader</a> *SFV, <a class="el" href="../../d4/d77/classAlmondShader.html">AlmondShader</a> *SLYF, <a class="el" href="../../d4/d77/classAlmondShader.html">AlmondShader</a> *SF)</td></tr>
+<tr class="memitem:ac0f55a88e7b79742a950fbabed0d87f5" id="r_ac0f55a88e7b79742a950fbabed0d87f5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac0f55a88e7b79742a950fbabed0d87f5">AlmondEntidadLuz</a> ()</td></tr>
+<tr class="memdesc:ac0f55a88e7b79742a950fbabed0d87f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor de la clase <a class="el" href="../../d1/dbc/classAlmondEntidadLuz.html" title="Clase AlmondEntidadLuz.">AlmondEntidadLuz</a>.  <br /></td></tr>
+<tr class="separator:ac0f55a88e7b79742a950fbabed0d87f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a479ebcb7a98942812e19a918ff09ac61" id="r_a479ebcb7a98942812e19a918ff09ac61"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a479ebcb7a98942812e19a918ff09ac61">~AlmondEntidadLuz</a> ()</td></tr>
+<tr class="memdesc:a479ebcb7a98942812e19a918ff09ac61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor de la clase <a class="el" href="../../d1/dbc/classAlmondEntidadLuz.html" title="Clase AlmondEntidadLuz.">AlmondEntidadLuz</a>.  <br /></td></tr>
+<tr class="separator:a479ebcb7a98942812e19a918ff09ac61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abac0a63cefb428d1c16b9347bdd20a9e" id="r_abac0a63cefb428d1c16b9347bdd20a9e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abac0a63cefb428d1c16b9347bdd20a9e">dibujar</a> (const glm::mat4 &amp;, const glm::mat4 &amp;, const glm::mat4 &amp;, const glm::vec3 &amp;, std::vector&lt; <a class="el" href="../../db/ddb/classAlmondNode.html">AlmondNode</a> * &gt;) override</td></tr>
+<tr class="memdesc:abac0a63cefb428d1c16b9347bdd20a9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Método de dibujado que hereda de la clase Entidad.  <br /></td></tr>
+<tr class="separator:abac0a63cefb428d1c16b9347bdd20a9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3fd0be941600c846bd9cab5a87cbf1c2" id="r_a3fd0be941600c846bd9cab5a87cbf1c2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3fd0be941600c846bd9cab5a87cbf1c2">setIntensidad</a> (glm::vec3)</td></tr>
+<tr class="memdesc:a3fd0be941600c846bd9cab5a87cbf1c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Establece la intensidad de la luz.  <br /></td></tr>
+<tr class="separator:a3fd0be941600c846bd9cab5a87cbf1c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b9072139cc73adcb738f89788bedd35" id="r_a5b9072139cc73adcb738f89788bedd35"><td class="memItemLeft" align="right" valign="top">glm::vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b9072139cc73adcb738f89788bedd35">getIntensidad</a> ()</td></tr>
+<tr class="memdesc:a5b9072139cc73adcb738f89788bedd35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene la intensidad de la luz.  <br /></td></tr>
+<tr class="separator:a5b9072139cc73adcb738f89788bedd35"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abb635bb93e156e193f869257730ed62a" id="r_abb635bb93e156e193f869257730ed62a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb635bb93e156e193f869257730ed62a">cargarShadersLuz</a> (<a class="el" href="../../d4/d77/classAlmondShader.html">AlmondShader</a> *SFV, <a class="el" href="../../d4/d77/classAlmondShader.html">AlmondShader</a> *SLYF, <a class="el" href="../../d4/d77/classAlmondShader.html">AlmondShader</a> *SF)</td></tr>
+<tr class="memdesc:abb635bb93e156e193f869257730ed62a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carga los shaders necesarios para la luz.  <br /></td></tr>
 <tr class="separator:abb635bb93e156e193f869257730ed62a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2c23d29504a1453daec0b55a003e9eca" id="r_a2c23d29504a1453daec0b55a003e9eca"><td class="memItemLeft" align="right" valign="top"><a id="a2c23d29504a1453daec0b55a003e9eca" name="a2c23d29504a1453daec0b55a003e9eca"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>inicializarCuboLuz</b> ()</td></tr>
+<tr class="memitem:a2c23d29504a1453daec0b55a003e9eca" id="r_a2c23d29504a1453daec0b55a003e9eca"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2c23d29504a1453daec0b55a003e9eca">inicializarCuboLuz</a> ()</td></tr>
+<tr class="memdesc:a2c23d29504a1453daec0b55a003e9eca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa el cubo que representa visualmente la luz.  <br /></td></tr>
 <tr class="separator:a2c23d29504a1453daec0b55a003e9eca"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a105698eb99c22362ab45dd774a31746e" id="r_a105698eb99c22362ab45dd774a31746e"><td class="memItemLeft" align="right" valign="top"><a id="a105698eb99c22362ab45dd774a31746e" name="a105698eb99c22362ab45dd774a31746e"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>crearPrograma</b> ()</td></tr>
+<tr class="memitem:a105698eb99c22362ab45dd774a31746e" id="r_a105698eb99c22362ab45dd774a31746e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a105698eb99c22362ab45dd774a31746e">crearPrograma</a> ()</td></tr>
+<tr class="memdesc:a105698eb99c22362ab45dd774a31746e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea el programa de shaders.  <br /></td></tr>
 <tr class="separator:a105698eb99c22362ab45dd774a31746e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7c0a821e2543a1aab67aaaa1287f6585" id="r_a7c0a821e2543a1aab67aaaa1287f6585"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c0a821e2543a1aab67aaaa1287f6585">ConfigurarLuzDireccional</a> (glm::vec3 direccion, glm::vec3 color, float ambStrength, float diffStrength, float specStrength)</td></tr>
+<tr class="memdesc:a7c0a821e2543a1aab67aaaa1287f6585"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configura una luz direccional.  <br /></td></tr>
+<tr class="separator:a7c0a821e2543a1aab67aaaa1287f6585"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2db018f12a93c5d589c49eae6e2409eb" id="r_a2db018f12a93c5d589c49eae6e2409eb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2db018f12a93c5d589c49eae6e2409eb">ConfigurarLuzPuntual</a> (glm::vec3 posicion, glm::vec3 color, float ambStrength, float diffStrength, float specStrength, float atenCte, float atenLineal, float atenCuadrat)</td></tr>
+<tr class="memdesc:a2db018f12a93c5d589c49eae6e2409eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configura una luz puntual.  <br /></td></tr>
+<tr class="separator:a2db018f12a93c5d589c49eae6e2409eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a157e598eb7bdaf48a889a06505c41b1a" id="r_a157e598eb7bdaf48a889a06505c41b1a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a157e598eb7bdaf48a889a06505c41b1a">ConfigurarLuzSpot</a> (glm::vec3 posicion, glm::vec3 direccion, glm::vec3 color, float ambStrength, float diffStrength, float specStrength, float atenCte, float atenLineal, float atenCuadrat, float apertura, float penumbra)</td></tr>
+<tr class="memdesc:a157e598eb7bdaf48a889a06505c41b1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configura una luz tipo spotlight (foco).  <br /></td></tr>
+<tr class="separator:a157e598eb7bdaf48a889a06505c41b1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adc7c9d4aad0b4a27157838f0cada25f0" id="r_adc7c9d4aad0b4a27157838f0cada25f0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc7c9d4aad0b4a27157838f0cada25f0">setPosicion</a> (glm::vec3 luzPos)</td></tr>
+<tr class="memdesc:adc7c9d4aad0b4a27157838f0cada25f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Establece la posición de la luz.  <br /></td></tr>
+<tr class="separator:adc7c9d4aad0b4a27157838f0cada25f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac0ffd14241ac95a6469be16d1c437f23" id="r_ac0ffd14241ac95a6469be16d1c437f23"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac0ffd14241ac95a6469be16d1c437f23">setDireccion</a> (glm::vec3 dir)</td></tr>
+<tr class="memdesc:ac0ffd14241ac95a6469be16d1c437f23"><td class="mdescLeft">&#160;</td><td class="mdescRight">Establece la dirección de la luz.  <br /></td></tr>
+<tr class="separator:ac0ffd14241ac95a6469be16d1c437f23"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae0255afe86fac7193e0190122f8b0a7" id="r_aae0255afe86fac7193e0190122f8b0a7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aae0255afe86fac7193e0190122f8b0a7">setAmbientStrength</a> (float ambStrength)</td></tr>
+<tr class="memdesc:aae0255afe86fac7193e0190122f8b0a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Establece la fuerza de la luz ambiental.  <br /></td></tr>
+<tr class="separator:aae0255afe86fac7193e0190122f8b0a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4854f6b7e20be50dfb9a2f9de54e676d" id="r_a4854f6b7e20be50dfb9a2f9de54e676d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4854f6b7e20be50dfb9a2f9de54e676d">setDiffuseStrength</a> (float diffStrength)</td></tr>
+<tr class="memdesc:a4854f6b7e20be50dfb9a2f9de54e676d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Establece la fuerza de la luz difusa.  <br /></td></tr>
+<tr class="separator:a4854f6b7e20be50dfb9a2f9de54e676d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abb16526f091fcdeb4edb9c882b27ebc2" id="r_abb16526f091fcdeb4edb9c882b27ebc2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb16526f091fcdeb4edb9c882b27ebc2">setSpecularStrength</a> (float specStrength)</td></tr>
+<tr class="memdesc:abb16526f091fcdeb4edb9c882b27ebc2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Establece la fuerza de la luz especular.  <br /></td></tr>
+<tr class="separator:abb16526f091fcdeb4edb9c882b27ebc2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd8fed3a95a45a5d47a3382a4df54231" id="r_acd8fed3a95a45a5d47a3382a4df54231"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd8fed3a95a45a5d47a3382a4df54231">setAtenCte</a> (float value)</td></tr>
+<tr class="memdesc:acd8fed3a95a45a5d47a3382a4df54231"><td class="mdescLeft">&#160;</td><td class="mdescRight">Establece la atenuación constante.  <br /></td></tr>
+<tr class="separator:acd8fed3a95a45a5d47a3382a4df54231"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adeaf7c7074599a25e4932c2a5d146569" id="r_adeaf7c7074599a25e4932c2a5d146569"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adeaf7c7074599a25e4932c2a5d146569">setAtenLineal</a> (float value)</td></tr>
+<tr class="memdesc:adeaf7c7074599a25e4932c2a5d146569"><td class="mdescLeft">&#160;</td><td class="mdescRight">Establece la atenuación lineal.  <br /></td></tr>
+<tr class="separator:adeaf7c7074599a25e4932c2a5d146569"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aba013aad7e962714904044af3271c8fd" id="r_aba013aad7e962714904044af3271c8fd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba013aad7e962714904044af3271c8fd">setAtenCuadrat</a> (float value)</td></tr>
+<tr class="memdesc:aba013aad7e962714904044af3271c8fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Establece la atenuación cuadrática.  <br /></td></tr>
+<tr class="separator:aba013aad7e962714904044af3271c8fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac8999782699b0cc5ae699141e3c0ccab" id="r_ac8999782699b0cc5ae699141e3c0ccab"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8999782699b0cc5ae699141e3c0ccab">setApertura</a> (float angle)</td></tr>
+<tr class="memdesc:ac8999782699b0cc5ae699141e3c0ccab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Establece el ángulo de apertura del foco.  <br /></td></tr>
+<tr class="separator:ac8999782699b0cc5ae699141e3c0ccab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a16814bc708969a157c69f47b13ee5aa6" id="r_a16814bc708969a157c69f47b13ee5aa6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a16814bc708969a157c69f47b13ee5aa6">setPenumbra</a> (float angle)</td></tr>
+<tr class="memdesc:a16814bc708969a157c69f47b13ee5aa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Establece el ángulo de apertura del foco.  <br /></td></tr>
+<tr class="separator:a16814bc708969a157c69f47b13ee5aa6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6626374ca0a1e1e1c6b56873b0b8852e" id="r_a6626374ca0a1e1e1c6b56873b0b8852e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6626374ca0a1e1e1c6b56873b0b8852e">setTipoLuz</a> (int tipo)</td></tr>
+<tr class="memdesc:a6626374ca0a1e1e1c6b56873b0b8852e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define el tipo de luz.  <br /></td></tr>
+<tr class="separator:a6626374ca0a1e1e1c6b56873b0b8852e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aacdd1a67b42d58d7dc4ea2c6ac7c4751" id="r_aacdd1a67b42d58d7dc4ea2c6ac7c4751"><td class="memItemLeft" align="right" valign="top">glm::vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aacdd1a67b42d58d7dc4ea2c6ac7c4751">getPosicion</a> ()</td></tr>
+<tr class="memdesc:aacdd1a67b42d58d7dc4ea2c6ac7c4751"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene la posición actual de la luz.  <br /></td></tr>
+<tr class="separator:aacdd1a67b42d58d7dc4ea2c6ac7c4751"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a36a4461e24f1851e9c8c160b3f82461c" id="r_a36a4461e24f1851e9c8c160b3f82461c"><td class="memItemLeft" align="right" valign="top">glm::vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a36a4461e24f1851e9c8c160b3f82461c">getDireccion</a> ()</td></tr>
+<tr class="memdesc:a36a4461e24f1851e9c8c160b3f82461c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene la dirección actual de la luz.  <br /></td></tr>
+<tr class="separator:a36a4461e24f1851e9c8c160b3f82461c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a67c26e05d62a988484558fe9421e9965" id="r_a67c26e05d62a988484558fe9421e9965"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67c26e05d62a988484558fe9421e9965">getAmbientStrength</a> ()</td></tr>
+<tr class="memdesc:a67c26e05d62a988484558fe9421e9965"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene la intensidad ambiental.  <br /></td></tr>
+<tr class="separator:a67c26e05d62a988484558fe9421e9965"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab117956a0780fbc43dc17d181fdcc1a8" id="r_ab117956a0780fbc43dc17d181fdcc1a8"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab117956a0780fbc43dc17d181fdcc1a8">getDiffuseStrength</a> ()</td></tr>
+<tr class="memdesc:ab117956a0780fbc43dc17d181fdcc1a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene la intensidad difusa.  <br /></td></tr>
+<tr class="separator:ab117956a0780fbc43dc17d181fdcc1a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66729afbe63a3c1bd697b5ce5ce1d08c" id="r_a66729afbe63a3c1bd697b5ce5ce1d08c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a66729afbe63a3c1bd697b5ce5ce1d08c">getSpecularStrength</a> ()</td></tr>
+<tr class="memdesc:a66729afbe63a3c1bd697b5ce5ce1d08c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene la intensidad especular.  <br /></td></tr>
+<tr class="separator:a66729afbe63a3c1bd697b5ce5ce1d08c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9f1381386c2479606576f4c7fa2097b1" id="r_a9f1381386c2479606576f4c7fa2097b1"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f1381386c2479606576f4c7fa2097b1">getAtenCte</a> ()</td></tr>
+<tr class="memdesc:a9f1381386c2479606576f4c7fa2097b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene la atenuación constante.  <br /></td></tr>
+<tr class="separator:a9f1381386c2479606576f4c7fa2097b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a09eb50d84a3b14f1e797ba1d3c2ff320" id="r_a09eb50d84a3b14f1e797ba1d3c2ff320"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a09eb50d84a3b14f1e797ba1d3c2ff320">getAtenLineal</a> ()</td></tr>
+<tr class="memdesc:a09eb50d84a3b14f1e797ba1d3c2ff320"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene la atenuación lineal.  <br /></td></tr>
+<tr class="separator:a09eb50d84a3b14f1e797ba1d3c2ff320"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa4e59b2eae025f0bcbd65becd39c408d" id="r_aa4e59b2eae025f0bcbd65becd39c408d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa4e59b2eae025f0bcbd65becd39c408d">getAtenCuadrat</a> ()</td></tr>
+<tr class="memdesc:aa4e59b2eae025f0bcbd65becd39c408d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene la atenuación cuadrática.  <br /></td></tr>
+<tr class="separator:aa4e59b2eae025f0bcbd65becd39c408d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64a6ac4e7a60f84c992268d2b8707e0e" id="r_a64a6ac4e7a60f84c992268d2b8707e0e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a64a6ac4e7a60f84c992268d2b8707e0e">getApertura</a> ()</td></tr>
+<tr class="memdesc:a64a6ac4e7a60f84c992268d2b8707e0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene el valor de apertura del spotlight.  <br /></td></tr>
+<tr class="separator:a64a6ac4e7a60f84c992268d2b8707e0e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0f2f124dd13f903feff7784cff551b49" id="r_a0f2f124dd13f903feff7784cff551b49"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0f2f124dd13f903feff7784cff551b49">getPenumbra</a> ()</td></tr>
+<tr class="memdesc:a0f2f124dd13f903feff7784cff551b49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene el valor de penumbra del spotlight.  <br /></td></tr>
+<tr class="separator:a0f2f124dd13f903feff7784cff551b49"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abc52611927092d8a56f9118a4267c44e" id="r_abc52611927092d8a56f9118a4267c44e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc52611927092d8a56f9118a4267c44e">getTipoLuz</a> ()</td></tr>
+<tr class="memdesc:abc52611927092d8a56f9118a4267c44e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene el tipo actual de luz.  <br /></td></tr>
+<tr class="separator:abc52611927092d8a56f9118a4267c44e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Atributos públicos</h2></td></tr>
-<tr class="memitem:adfeca9eb318a86052216f6638f1e0ff3" id="r_adfeca9eb318a86052216f6638f1e0ff3"><td class="memItemLeft" align="right" valign="top"><a id="adfeca9eb318a86052216f6638f1e0ff3" name="adfeca9eb318a86052216f6638f1e0ff3"></a>
-glm::vec4&#160;</td><td class="memItemRight" valign="bottom"><b>intensidad</b></td></tr>
-<tr class="separator:adfeca9eb318a86052216f6638f1e0ff3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a97a78779c1d0be1c3cf5381bd7f7c90a" id="r_a97a78779c1d0be1c3cf5381bd7f7c90a"><td class="memItemLeft" align="right" valign="top"><a id="a97a78779c1d0be1c3cf5381bd7f7c90a" name="a97a78779c1d0be1c3cf5381bd7f7c90a"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>apertura</b></td></tr>
-<tr class="separator:a97a78779c1d0be1c3cf5381bd7f7c90a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7b6ce10dcb181355a4357f5572abad89" id="r_a7b6ce10dcb181355a4357f5572abad89"><td class="memItemLeft" align="right" valign="top"><a id="a7b6ce10dcb181355a4357f5572abad89" name="a7b6ce10dcb181355a4357f5572abad89"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>atenAngular</b></td></tr>
-<tr class="separator:a7b6ce10dcb181355a4357f5572abad89"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a474a777f54e7a9bb9452e6500af12b63" id="r_a474a777f54e7a9bb9452e6500af12b63"><td class="memItemLeft" align="right" valign="top"><a id="a474a777f54e7a9bb9452e6500af12b63" name="a474a777f54e7a9bb9452e6500af12b63"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>atenCte</b></td></tr>
-<tr class="separator:a474a777f54e7a9bb9452e6500af12b63"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a34bbc7c5971b79b816e4991f8447947b" id="r_a34bbc7c5971b79b816e4991f8447947b"><td class="memItemLeft" align="right" valign="top"><a id="a34bbc7c5971b79b816e4991f8447947b" name="a34bbc7c5971b79b816e4991f8447947b"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>atenLineal</b></td></tr>
-<tr class="separator:a34bbc7c5971b79b816e4991f8447947b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a371817aba288fa3a1f0d007e5eef8e8d" id="r_a371817aba288fa3a1f0d007e5eef8e8d"><td class="memItemLeft" align="right" valign="top"><a id="a371817aba288fa3a1f0d007e5eef8e8d" name="a371817aba288fa3a1f0d007e5eef8e8d"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>atenCuadrat</b></td></tr>
-<tr class="separator:a371817aba288fa3a1f0d007e5eef8e8d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8710739ae7bd7390d127d243c41310ea" id="r_a8710739ae7bd7390d127d243c41310ea"><td class="memItemLeft" align="right" valign="top"><a id="a8710739ae7bd7390d127d243c41310ea" name="a8710739ae7bd7390d127d243c41310ea"></a>
-glm::vec3&#160;</td><td class="memItemRight" valign="bottom"><b>posicion</b></td></tr>
-<tr class="separator:a8710739ae7bd7390d127d243c41310ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a666c581f8bece45a8f2fe4925b17b5c1" id="r_a666c581f8bece45a8f2fe4925b17b5c1"><td class="memItemLeft" align="right" valign="top"><a id="a666c581f8bece45a8f2fe4925b17b5c1" name="a666c581f8bece45a8f2fe4925b17b5c1"></a>
 <a class="el" href="../../d4/d77/classAlmondShader.html">AlmondShader</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>shaderFiguraVertex</b></td></tr>
+<tr class="memdesc:a666c581f8bece45a8f2fe4925b17b5c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shader de vértices para el cubo de luz. <br /></td></tr>
 <tr class="separator:a666c581f8bece45a8f2fe4925b17b5c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a234f12e252c0fb131175a4237114ddc1" id="r_a234f12e252c0fb131175a4237114ddc1"><td class="memItemLeft" align="right" valign="top"><a id="a234f12e252c0fb131175a4237114ddc1" name="a234f12e252c0fb131175a4237114ddc1"></a>
 <a class="el" href="../../d4/d77/classAlmondShader.html">AlmondShader</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>shaderLuzYFigura</b></td></tr>
+<tr class="memdesc:a234f12e252c0fb131175a4237114ddc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shader de fragmento este shader sera tanto para la propia luz como para la figura FRAGMENT SHADER. <br /></td></tr>
 <tr class="separator:a234f12e252c0fb131175a4237114ddc1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a526c14fb2a1e8445b159c38d2979ae0f" id="r_a526c14fb2a1e8445b159c38d2979ae0f"><td class="memItemLeft" align="right" valign="top"><a id="a526c14fb2a1e8445b159c38d2979ae0f" name="a526c14fb2a1e8445b159c38d2979ae0f"></a>
 <a class="el" href="../../d4/d77/classAlmondShader.html">AlmondShader</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>shaderFigura</b></td></tr>
+<tr class="memdesc:a526c14fb2a1e8445b159c38d2979ae0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shader de fragmento exclusivo para el cubo (figura). <br /></td></tr>
 <tr class="separator:a526c14fb2a1e8445b159c38d2979ae0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5396f1977e05c6d6735e758c429f2885" id="r_a5396f1977e05c6d6735e758c429f2885"><td class="memItemLeft" align="right" valign="top"><a id="a5396f1977e05c6d6735e758c429f2885" name="a5396f1977e05c6d6735e758c429f2885"></a>
 GLuint&#160;</td><td class="memItemRight" valign="bottom"><b>shaderProgram</b></td></tr>
+<tr class="memdesc:a5396f1977e05c6d6735e758c429f2885"><td class="mdescLeft">&#160;</td><td class="mdescRight">Programa de shaders para renderizado general. <br /></td></tr>
 <tr class="separator:a5396f1977e05c6d6735e758c429f2885"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1fb6842606451cf3f3f3831df914001b" id="r_a1fb6842606451cf3f3f3831df914001b"><td class="memItemLeft" align="right" valign="top"><a id="a1fb6842606451cf3f3f3831df914001b" name="a1fb6842606451cf3f3f3831df914001b"></a>
 GLuint&#160;</td><td class="memItemRight" valign="bottom"><b>shaderProgramCUBO</b></td></tr>
+<tr class="memdesc:a1fb6842606451cf3f3f3831df914001b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Programa de shaders específico para el cubo de luz. <br /></td></tr>
 <tr class="separator:a1fb6842606451cf3f3f3831df914001b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa97ef62f5593354647aad5dd122a06a4" id="r_aa97ef62f5593354647aad5dd122a06a4"><td class="memItemLeft" align="right" valign="top"><a id="aa97ef62f5593354647aad5dd122a06a4" name="aa97ef62f5593354647aad5dd122a06a4"></a>
 unsigned int&#160;</td><td class="memItemRight" valign="bottom"><b>lightVAO</b></td></tr>
+<tr class="memdesc:aa97ef62f5593354647aad5dd122a06a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vertex Array Object para el cubo de luz y Vertex Buffer Object para el cubo de luz. <br /></td></tr>
 <tr class="separator:aa97ef62f5593354647aad5dd122a06a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aae6ba9646a97a194092d7bf66af9627c" id="r_aae6ba9646a97a194092d7bf66af9627c"><td class="memItemLeft" align="right" valign="top"><a id="aae6ba9646a97a194092d7bf66af9627c" name="aae6ba9646a97a194092d7bf66af9627c"></a>
 unsigned int&#160;</td><td class="memItemRight" valign="bottom"><b>lightVBO</b></td></tr>
 <tr class="separator:aae6ba9646a97a194092d7bf66af9627c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Clase <a class="el" href="../../d1/dbc/classAlmondEntidadLuz.html" title="Clase AlmondEntidadLuz.">AlmondEntidadLuz</a>. </p>
+<p>Esta clase hereda de la clase entidad y gestiona el funcionamiento de las luces del motor grafico </p>
+</div><h2 class="groupheader">Documentación de constructores y destructores</h2>
+<a id="ac0f55a88e7b79742a950fbabed0d87f5" name="ac0f55a88e7b79742a950fbabed0d87f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0f55a88e7b79742a950fbabed0d87f5">&#9670;&#160;</a></span>AlmondEntidadLuz()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">AlmondEntidadLuz::AlmondEntidadLuz </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Constructor de la clase <a class="el" href="../../d1/dbc/classAlmondEntidadLuz.html" title="Clase AlmondEntidadLuz.">AlmondEntidadLuz</a>. </p>
+<p>Inicializa una instancia de la luz, que hereda de la clase Entidad. </p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d1/dbc/classAlmondEntidadLuz_ac0f55a88e7b79742a950fbabed0d87f5_cgraph.png" border="0" usemap="#ad1/dbc/classAlmondEntidadLuz_ac0f55a88e7b79742a950fbabed0d87f5_cgraph" alt=""/></div>
+<map name="ad1/dbc/classAlmondEntidadLuz_ac0f55a88e7b79742a950fbabed0d87f5_cgraph" id="ad1/dbc/classAlmondEntidadLuz_ac0f55a88e7b79742a950fbabed0d87f5_cgraph">
+<area shape="rect" title="Constructor de la clase AlmondEntidadLuz." alt="" coords="5,5,206,50"/>
+<area shape="rect" href="../../d1/dbc/classAlmondEntidadLuz.html#a2c23d29504a1453daec0b55a003e9eca" title="Inicializa el cubo que representa visualmente la luz." alt="" coords="254,5,467,50"/>
+<area shape="poly" title=" " alt="" coords="206,25,238,25,238,30,206,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a479ebcb7a98942812e19a918ff09ac61" name="a479ebcb7a98942812e19a918ff09ac61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a479ebcb7a98942812e19a918ff09ac61">&#9670;&#160;</a></span>~AlmondEntidadLuz()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">AlmondEntidadLuz::~AlmondEntidadLuz </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Destructor de la clase <a class="el" href="../../d1/dbc/classAlmondEntidadLuz.html" title="Clase AlmondEntidadLuz.">AlmondEntidadLuz</a>. </p>
+<p>Libera los recursos asociados a la instancia de la luz. </p>
+
+</div>
+</div>
 <h2 class="groupheader">Documentación de funciones miembro</h2>
-<a id="a1b397df19c2c166711f04248aef683f1" name="a1b397df19c2c166711f04248aef683f1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1b397df19c2c166711f04248aef683f1">&#9670;&#160;</a></span>dibujar()</h2>
+<a id="abb635bb93e156e193f869257730ed62a" name="abb635bb93e156e193f869257730ed62a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb635bb93e156e193f869257730ed62a">&#9670;&#160;</a></span>cargarShadersLuz()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AlmondEntidadLuz::cargarShadersLuz </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d4/d77/classAlmondShader.html">AlmondShader</a> *</td>          <td class="paramname"><span class="paramname"><em>SFV</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d4/d77/classAlmondShader.html">AlmondShader</a> *</td>          <td class="paramname"><span class="paramname"><em>SLYF</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d4/d77/classAlmondShader.html">AlmondShader</a> *</td>          <td class="paramname"><span class="paramname"><em>SF</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Carga los shaders necesarios para la luz. </p>
+<p>Recibe los punteros a los shaders utilizados para representar la luz y sus efectos.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">SFV</td><td>Shader de vértices para el cubo de luz. </td></tr>
+    <tr><td class="paramname">SLYF</td><td>Fragment Shader para la figura y la luz, el shader de la propia luz. </td></tr>
+    <tr><td class="paramname">SF</td><td>Fragment Shader específico de la figura, un cubo que se usaba de referencia para ver donde esta la luz,. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a7c0a821e2543a1aab67aaaa1287f6585" name="a7c0a821e2543a1aab67aaaa1287f6585"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c0a821e2543a1aab67aaaa1287f6585">&#9670;&#160;</a></span>ConfigurarLuzDireccional()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AlmondEntidadLuz::ConfigurarLuzDireccional </td>
+          <td>(</td>
+          <td class="paramtype">glm::vec3</td>          <td class="paramname"><span class="paramname"><em>direccion</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::vec3</td>          <td class="paramname"><span class="paramname"><em>color</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>ambStrength</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>diffStrength</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>specStrength</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configura una luz direccional. </p>
+<p>Define los parámetros básicos para una luz de tipo direccional.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">direccion</td><td>Dirección de la luz. </td></tr>
+    <tr><td class="paramname">color</td><td>Color RGB de la luz. </td></tr>
+    <tr><td class="paramname">ambStrength</td><td>Fuerza de la luz ambiental. </td></tr>
+    <tr><td class="paramname">diffStrength</td><td>Fuerza de la luz difusa. </td></tr>
+    <tr><td class="paramname">specStrength</td><td>Fuerza de la luz especular. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a2db018f12a93c5d589c49eae6e2409eb" name="a2db018f12a93c5d589c49eae6e2409eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2db018f12a93c5d589c49eae6e2409eb">&#9670;&#160;</a></span>ConfigurarLuzPuntual()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AlmondEntidadLuz::ConfigurarLuzPuntual </td>
+          <td>(</td>
+          <td class="paramtype">glm::vec3</td>          <td class="paramname"><span class="paramname"><em>posicion</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::vec3</td>          <td class="paramname"><span class="paramname"><em>color</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>ambStrength</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>diffStrength</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>specStrength</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>atenCte</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>atenLineal</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>atenCuadrat</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configura una luz puntual. </p>
+<p>Define todos los parámetros de una luz puntual, incluyendo atenuación.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">posicion</td><td>Posición de la luz. </td></tr>
+    <tr><td class="paramname">color</td><td>Color RGB de la luz. </td></tr>
+    <tr><td class="paramname">ambStrength</td><td>Fuerza de la luz ambiental. </td></tr>
+    <tr><td class="paramname">diffStrength</td><td>Fuerza de la luz difusa. </td></tr>
+    <tr><td class="paramname">specStrength</td><td>Fuerza de la luz especular. </td></tr>
+    <tr><td class="paramname">atenCte</td><td>Atenuación constante. </td></tr>
+    <tr><td class="paramname">atenLineal</td><td>Atenuación lineal. </td></tr>
+    <tr><td class="paramname">atenCuadrat</td><td>Atenuación cuadrática. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a157e598eb7bdaf48a889a06505c41b1a" name="a157e598eb7bdaf48a889a06505c41b1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a157e598eb7bdaf48a889a06505c41b1a">&#9670;&#160;</a></span>ConfigurarLuzSpot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AlmondEntidadLuz::ConfigurarLuzSpot </td>
+          <td>(</td>
+          <td class="paramtype">glm::vec3</td>          <td class="paramname"><span class="paramname"><em>posicion</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::vec3</td>          <td class="paramname"><span class="paramname"><em>direccion</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::vec3</td>          <td class="paramname"><span class="paramname"><em>color</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>ambStrength</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>diffStrength</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>specStrength</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>atenCte</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>atenLineal</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>atenCuadrat</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>apertura</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>penumbra</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configura una luz tipo spotlight (foco). </p>
+<p>Define todos los parámetros para un foco de luz incluyendo ángulos y atenuación.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">posicion</td><td>Posición del foco. </td></tr>
+    <tr><td class="paramname">direccion</td><td>Dirección hacia donde apunta. </td></tr>
+    <tr><td class="paramname">color</td><td>Color RGB de la luz. </td></tr>
+    <tr><td class="paramname">ambStrength</td><td>Fuerza de la luz ambiental. </td></tr>
+    <tr><td class="paramname">diffStrength</td><td>Fuerza de la luz difusa. </td></tr>
+    <tr><td class="paramname">specStrength</td><td>Fuerza de la luz especular. </td></tr>
+    <tr><td class="paramname">atenCte</td><td>Atenuación constante. </td></tr>
+    <tr><td class="paramname">atenLineal</td><td>Atenuación lineal. </td></tr>
+    <tr><td class="paramname">atenCuadrat</td><td>Atenuación cuadrática. </td></tr>
+    <tr><td class="paramname">apertura</td><td>Ángulo de apertura del haz (coseno). </td></tr>
+    <tr><td class="paramname">penumbra</td><td>Ángulo de penumbra (coseno externo). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a105698eb99c22362ab45dd774a31746e" name="a105698eb99c22362ab45dd774a31746e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a105698eb99c22362ab45dd774a31746e">&#9670;&#160;</a></span>crearPrograma()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AlmondEntidadLuz::crearPrograma </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Crea el programa de shaders. </p>
+<p>Compila y enlaza los shaders cargados en un programa para su uso en renderizado. </p>
+
+</div>
+</div>
+<a id="abac0a63cefb428d1c16b9347bdd20a9e" name="abac0a63cefb428d1c16b9347bdd20a9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abac0a63cefb428d1c16b9347bdd20a9e">&#9670;&#160;</a></span>dibujar()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -227,7 +611,12 @@ unsigned int&#160;</td><td class="memItemRight" valign="bottom"><b>lightVBO</b><
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const glm::vec3 &amp;</td>          <td class="paramname"><span class="paramname"><em>campos</em></span>&#160;)</td>
+          <td class="paramtype">const glm::vec3 &amp;</td>          <td class="paramname"><span class="paramname"><em>campos</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="../../db/ddb/classAlmondNode.html">AlmondNode</a> * &gt;</td>          <td class="paramname"><span class="paramname"><em>luces</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -237,7 +626,592 @@ unsigned int&#160;</td><td class="memItemRight" valign="bottom"><b>lightVBO</b><
 </table>
 </div><div class="memdoc">
 
-<p>Implementa <a class="el" href="../../dd/df6/classAlmondEntidad.html">AlmondEntidad</a>.</p>
+<p>Método de dibujado que hereda de la clase Entidad. </p>
+<p>Renderiza la luz utilizando las matrices de transformación, vista y proyección, además de la posición de la cámara y un conjunto de luces de la escena.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">model</td><td>Matriz de transformación del modelo. </td></tr>
+    <tr><td class="paramname">view</td><td>Matriz de vista. </td></tr>
+    <tr><td class="paramname">projection</td><td>Matriz de proyección. </td></tr>
+    <tr><td class="paramname">camPos</td><td>Posición actual de la cámara. </td></tr>
+    <tr><td class="paramname">luces</td><td>Vector de punteros a nodos de luces en la escena. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementa <a class="el" href="../../dd/df6/classAlmondEntidad.html#ab42cdd1fe3021dd89a351da588f96a8f">AlmondEntidad</a>.</p>
+
+</div>
+</div>
+<a id="a67c26e05d62a988484558fe9421e9965" name="a67c26e05d62a988484558fe9421e9965"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67c26e05d62a988484558fe9421e9965">&#9670;&#160;</a></span>getAmbientStrength()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float AlmondEntidadLuz::getAmbientStrength </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene la intensidad ambiental. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Valor float de intensidad ambiental. </dd></dl>
+
+</div>
+</div>
+<a id="a64a6ac4e7a60f84c992268d2b8707e0e" name="a64a6ac4e7a60f84c992268d2b8707e0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64a6ac4e7a60f84c992268d2b8707e0e">&#9670;&#160;</a></span>getApertura()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float AlmondEntidadLuz::getApertura </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene el valor de apertura del spotlight. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Valor float del ángulo. </dd></dl>
+
+</div>
+</div>
+<a id="a9f1381386c2479606576f4c7fa2097b1" name="a9f1381386c2479606576f4c7fa2097b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f1381386c2479606576f4c7fa2097b1">&#9670;&#160;</a></span>getAtenCte()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float AlmondEntidadLuz::getAtenCte </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene la atenuación constante. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Valor float. </dd></dl>
+
+</div>
+</div>
+<a id="aa4e59b2eae025f0bcbd65becd39c408d" name="aa4e59b2eae025f0bcbd65becd39c408d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4e59b2eae025f0bcbd65becd39c408d">&#9670;&#160;</a></span>getAtenCuadrat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float AlmondEntidadLuz::getAtenCuadrat </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene la atenuación cuadrática. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Valor float. </dd></dl>
+
+</div>
+</div>
+<a id="a09eb50d84a3b14f1e797ba1d3c2ff320" name="a09eb50d84a3b14f1e797ba1d3c2ff320"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09eb50d84a3b14f1e797ba1d3c2ff320">&#9670;&#160;</a></span>getAtenLineal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float AlmondEntidadLuz::getAtenLineal </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene la atenuación lineal. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Valor float. </dd></dl>
+
+</div>
+</div>
+<a id="ab117956a0780fbc43dc17d181fdcc1a8" name="ab117956a0780fbc43dc17d181fdcc1a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab117956a0780fbc43dc17d181fdcc1a8">&#9670;&#160;</a></span>getDiffuseStrength()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float AlmondEntidadLuz::getDiffuseStrength </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene la intensidad difusa. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Valor float de intensidad difusa. </dd></dl>
+
+</div>
+</div>
+<a id="a36a4461e24f1851e9c8c160b3f82461c" name="a36a4461e24f1851e9c8c160b3f82461c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36a4461e24f1851e9c8c160b3f82461c">&#9670;&#160;</a></span>getDireccion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec3 AlmondEntidadLuz::getDireccion </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene la dirección actual de la luz. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Vector vec3 con la dirección. </dd></dl>
+
+</div>
+</div>
+<a id="a5b9072139cc73adcb738f89788bedd35" name="a5b9072139cc73adcb738f89788bedd35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b9072139cc73adcb738f89788bedd35">&#9670;&#160;</a></span>getIntensidad()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec3 AlmondEntidadLuz::getIntensidad </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene la intensidad de la luz. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Vector vec3 que representa la intensidad (RGB). </dd></dl>
+
+</div>
+</div>
+<a id="a0f2f124dd13f903feff7784cff551b49" name="a0f2f124dd13f903feff7784cff551b49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f2f124dd13f903feff7784cff551b49">&#9670;&#160;</a></span>getPenumbra()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float AlmondEntidadLuz::getPenumbra </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene el valor de penumbra del spotlight. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Valor float del ángulo. </dd></dl>
+
+</div>
+</div>
+<a id="aacdd1a67b42d58d7dc4ea2c6ac7c4751" name="aacdd1a67b42d58d7dc4ea2c6ac7c4751"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aacdd1a67b42d58d7dc4ea2c6ac7c4751">&#9670;&#160;</a></span>getPosicion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec3 AlmondEntidadLuz::getPosicion </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene la posición actual de la luz. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Vector vec3 con la posición. </dd></dl>
+
+</div>
+</div>
+<a id="a66729afbe63a3c1bd697b5ce5ce1d08c" name="a66729afbe63a3c1bd697b5ce5ce1d08c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66729afbe63a3c1bd697b5ce5ce1d08c">&#9670;&#160;</a></span>getSpecularStrength()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float AlmondEntidadLuz::getSpecularStrength </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene la intensidad especular. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Valor float de intensidad especular. </dd></dl>
+
+</div>
+</div>
+<a id="abc52611927092d8a56f9118a4267c44e" name="abc52611927092d8a56f9118a4267c44e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc52611927092d8a56f9118a4267c44e">&#9670;&#160;</a></span>getTipoLuz()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int AlmondEntidadLuz::getTipoLuz </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene el tipo actual de luz. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>0 = direccional, 1 = puntual, 2 = spotlight. </dd></dl>
+
+</div>
+</div>
+<a id="a2c23d29504a1453daec0b55a003e9eca" name="a2c23d29504a1453daec0b55a003e9eca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c23d29504a1453daec0b55a003e9eca">&#9670;&#160;</a></span>inicializarCuboLuz()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AlmondEntidadLuz::inicializarCuboLuz </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa el cubo que representa visualmente la luz. </p>
+<p>Crea los buffers necesarios (VAO y VBO) para renderizar la luz como un cubo.Esta funcion solo se usaba para depuracion de la posicion de la luz </p>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d1/dbc/classAlmondEntidadLuz_a2c23d29504a1453daec0b55a003e9eca_icgraph.png" border="0" usemap="#ad1/dbc/classAlmondEntidadLuz_a2c23d29504a1453daec0b55a003e9eca_icgraph" alt=""/></div>
+<map name="ad1/dbc/classAlmondEntidadLuz_a2c23d29504a1453daec0b55a003e9eca_icgraph" id="ad1/dbc/classAlmondEntidadLuz_a2c23d29504a1453daec0b55a003e9eca_icgraph">
+<area shape="rect" title="Inicializa el cubo que representa visualmente la luz." alt="" coords="254,5,467,50"/>
+<area shape="rect" href="../../d1/dbc/classAlmondEntidadLuz.html#ac0f55a88e7b79742a950fbabed0d87f5" title="Constructor de la clase AlmondEntidadLuz." alt="" coords="5,5,206,50"/>
+<area shape="poly" title=" " alt="" coords="238,30,206,30,206,25,238,25"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="aae0255afe86fac7193e0190122f8b0a7" name="aae0255afe86fac7193e0190122f8b0a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae0255afe86fac7193e0190122f8b0a7">&#9670;&#160;</a></span>setAmbientStrength()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AlmondEntidadLuz::setAmbientStrength </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>ambStrength</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Establece la fuerza de la luz ambiental. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ambStrength</td><td>Valor de intensidad ambiental. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac8999782699b0cc5ae699141e3c0ccab" name="ac8999782699b0cc5ae699141e3c0ccab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8999782699b0cc5ae699141e3c0ccab">&#9670;&#160;</a></span>setApertura()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AlmondEntidadLuz::setApertura </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>angle</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Establece el ángulo de apertura del foco. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">angle</td><td>Ángulo. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="acd8fed3a95a45a5d47a3382a4df54231" name="acd8fed3a95a45a5d47a3382a4df54231"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd8fed3a95a45a5d47a3382a4df54231">&#9670;&#160;</a></span>setAtenCte()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AlmondEntidadLuz::setAtenCte </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Establece la atenuación constante. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>Valor de atenuación constante. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aba013aad7e962714904044af3271c8fd" name="aba013aad7e962714904044af3271c8fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba013aad7e962714904044af3271c8fd">&#9670;&#160;</a></span>setAtenCuadrat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AlmondEntidadLuz::setAtenCuadrat </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Establece la atenuación cuadrática. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>Valor de atenuación cuadrática. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="adeaf7c7074599a25e4932c2a5d146569" name="adeaf7c7074599a25e4932c2a5d146569"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adeaf7c7074599a25e4932c2a5d146569">&#9670;&#160;</a></span>setAtenLineal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AlmondEntidadLuz::setAtenLineal </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Establece la atenuación lineal. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>Valor de atenuación lineal. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a4854f6b7e20be50dfb9a2f9de54e676d" name="a4854f6b7e20be50dfb9a2f9de54e676d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4854f6b7e20be50dfb9a2f9de54e676d">&#9670;&#160;</a></span>setDiffuseStrength()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AlmondEntidadLuz::setDiffuseStrength </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>diffStrength</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Establece la fuerza de la luz difusa. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">diffStrength</td><td>Valor de intensidad difusa. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac0ffd14241ac95a6469be16d1c437f23" name="ac0ffd14241ac95a6469be16d1c437f23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0ffd14241ac95a6469be16d1c437f23">&#9670;&#160;</a></span>setDireccion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AlmondEntidadLuz::setDireccion </td>
+          <td>(</td>
+          <td class="paramtype">glm::vec3</td>          <td class="paramname"><span class="paramname"><em>dir</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Establece la dirección de la luz. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dir</td><td>Vector dirección. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3fd0be941600c846bd9cab5a87cbf1c2" name="a3fd0be941600c846bd9cab5a87cbf1c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3fd0be941600c846bd9cab5a87cbf1c2">&#9670;&#160;</a></span>setIntensidad()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AlmondEntidadLuz::setIntensidad </td>
+          <td>(</td>
+          <td class="paramtype">glm::vec3</td>          <td class="paramname"><span class="paramname"><em>inten</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Establece la intensidad de la luz. </p>
+<p>Define la intensidad de la luz como un vector RGB.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">intensidad</td><td>Vector con los valores RGB de la intensidad. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a16814bc708969a157c69f47b13ee5aa6" name="a16814bc708969a157c69f47b13ee5aa6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16814bc708969a157c69f47b13ee5aa6">&#9670;&#160;</a></span>setPenumbra()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AlmondEntidadLuz::setPenumbra </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>angle</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Establece el ángulo de apertura del foco. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">angle</td><td>Ángulo en radianes o coseno. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="adc7c9d4aad0b4a27157838f0cada25f0" name="adc7c9d4aad0b4a27157838f0cada25f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc7c9d4aad0b4a27157838f0cada25f0">&#9670;&#160;</a></span>setPosicion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AlmondEntidadLuz::setPosicion </td>
+          <td>(</td>
+          <td class="paramtype">glm::vec3</td>          <td class="paramname"><span class="paramname"><em>luzPos</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Establece la posición de la luz. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">luzPos</td><td>Nueva posición. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="abb16526f091fcdeb4edb9c882b27ebc2" name="abb16526f091fcdeb4edb9c882b27ebc2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb16526f091fcdeb4edb9c882b27ebc2">&#9670;&#160;</a></span>setSpecularStrength()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AlmondEntidadLuz::setSpecularStrength </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>specStrength</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Establece la fuerza de la luz especular. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">specStrength</td><td>Valor de intensidad especular. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a6626374ca0a1e1e1c6b56873b0b8852e" name="a6626374ca0a1e1e1c6b56873b0b8852e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6626374ca0a1e1e1c6b56873b0b8852e">&#9670;&#160;</a></span>setTipoLuz()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AlmondEntidadLuz::setTipoLuz </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>tipo</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Define el tipo de luz. </p>
+<p>0 = direccional, 1 = puntual, 2 = spotlight.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">tipo</td><td>Valor entero del tipo de luz. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

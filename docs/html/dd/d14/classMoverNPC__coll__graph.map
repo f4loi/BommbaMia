@@ -1,5 +1,5 @@
 <map id="MoverNPC" name="MoverNPC">
 <area shape="rect" id="Node000001" title=" " alt="" coords="5,81,95,109"/>
-<area shape="rect" id="Node000002" href="$db/d09/classAction.html" title=" " alt="" coords="19,5,81,33"/>
+<area shape="rect" id="Node000002" href="$d1/df3/classNodoUB.html" title=" " alt="" coords="13,5,87,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="53,49,53,81,47,81,47,49"/>
 </map>

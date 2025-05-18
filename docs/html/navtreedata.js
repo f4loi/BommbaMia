@@ -30,8 +30,8 @@ var NAVTREE =
       [ "Índice de clases", "classes.html", null ],
       [ "Jerarquía de clases", "hierarchy.html", "hierarchy" ],
       [ "Miembros de clases", "functions.html", [
-        [ "Todos", "functions.html", null ],
-        [ "Funciones", "functions_func.html", null ],
+        [ "Todos", "functions.html", "functions_dup" ],
+        [ "Funciones", "functions_func.html", "functions_func" ],
         [ "Variables", "functions_vars.html", null ]
       ] ]
     ] ],
@@ -44,7 +44,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"dd/d5f/classEntityManager.html#a0d984e44d1854426b74b07690a80a849"
+"d5/dcc/classBellotaEngine.html#acfb37faa339dafb169429fe654306745",
+"dd/d5f/classEntityManager.html#af388badd637708c1a3e0e05b3b8ac674"
 ];
 
 var SYNCONMSG = 'pulsar para deshabilitar sincronización';

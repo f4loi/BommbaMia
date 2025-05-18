@@ -339,7 +339,6 @@ void Pintura::initNPCs()
 
 void Pintura::iniciarEntidades()
 {
-    
 
     auto &musicaPartida = em.createEntity(EntityType::SOUND);
     fisicaComponent fisicaMusica{};
@@ -634,40 +633,36 @@ bool Pintura::getTiempo()
 
 void Pintura::comprobarEscena()
 {
-    auto players = em.getEntitiesByType(EntityType::PLAYER);
-    auto npcs = em.getEntitiesByType(EntityType::NPC);
-
-    //--------caso 1: Finaliza tiempo------------
+    //--------Finaliza tiempo------------
     if (!getTiempo())
     {
         int ganador = setGanador(); // Debes asegurarte de que setGanador() funcione con múltiples jugadores/NPCs
-
-        // Por si quieres contar los vivos
-        int contPlayersVivos = 0;
-        int contNPCsVivos = 0;
-
-        for (const auto &p : players)
+        auto jugadores = em.getAllEntitiesInGame();
+        bool escenaCambiada = false;
+        for (auto &jugador : jugadores)
         {
-            const auto &fisica = em.fisicas.get(p.fisica_key);
-            if (!fisica.estaMuerto)
-                contPlayersVivos++;
+            auto &cmp = em.bombs.get(jugador.bomb_key);
+            if (!escenaCambiada)
+            {
+                if (jugador.type == EntityType::PLAYER && cmp.pinturaId == ganador)
+                {   
+                    escenaCambiada = true;
+                    reset();
+                    getESM()->SetAnterior(1);
+                    getESM()->cambiarEstado("Win");
+                    break;
+                    
+                }
+                else if (jugador.type == EntityType::NPC && cmp.pinturaId == ganador)
+                {
+                    escenaCambiada = true;
+                    reset();
+                    getESM()->SetAnterior(1);
+                    getESM()->cambiarEstado("GameOver");
+                    break;
+                }
+            }
         }
-
-        for (const auto &n : npcs)
-        {
-            const auto &fisica = em.fisicas.get(n.fisica_key);
-            if (!fisica.estaMuerto)
-                contNPCsVivos++;
-        }
-
-        // Escoger escena según el resultado
-        std::string siguienteEstado = "GameOver";
-        if (ganador == 1)
-            siguienteEstado = "Win";
-
-        reset();
-        this->getESM()->SetAnterior(1);
-        this->getESM()->cambiarEstado(siguienteEstado);
     }
 
     // Control de cuenta atrás inicial
@@ -690,6 +685,8 @@ int Pintura::setGanador()
 {
     auto matrizPintura = mapSystem.getColorMap();
     std::unordered_map<int, int> contadorPintura;
+    int maxPintura = 0;
+    int ganador = -1;
 
     for (const auto &fila : matrizPintura)
     {
@@ -701,29 +698,16 @@ int Pintura::setGanador()
             }
         }
     }
-
-    int maxPintado = -1;
-    for (const auto &par : contadorPintura)
+    for (const auto &[idJugador, cantidad] : contadorPintura)
     {
-        if (par.second > maxPintado)
+        if (cantidad > maxPintura)
         {
-            maxPintado = par.second;
+            maxPintura = cantidad;
+            ganador = idJugador;
         }
     }
 
-    std::vector<int> ganadores;
-    for (const auto &par : contadorPintura)
-    {
-        if (par.second == maxPintado)
-        {
-            ganadores.push_back(par.first);
-        }
-    }
-
-    if (ganadores.size() == 1)
-        return ganadores[0];
-    else
-        return 0;
+    return ganador;
 }
 
 Entity Pintura::buscarSonido(int idSonido)

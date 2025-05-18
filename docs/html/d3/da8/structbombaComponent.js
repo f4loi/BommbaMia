@@ -12,6 +12,7 @@ var structbombaComponent =
     [ "lifetime", "d3/da8/structbombaComponent.html#a763af68363fea6bafc73c35d6a2f5283", null ],
     [ "maxBombs", "d3/da8/structbombaComponent.html#a40ba0bd5b48d8a780ee50b7203b856d6", null ],
     [ "ownerId", "d3/da8/structbombaComponent.html#a31deebc89675790231a96686a9d101ce", null ],
+    [ "pinturaId", "d3/da8/structbombaComponent.html#a9020ddeb8ef51b47602eda9e48ca3ac7", null ],
     [ "tiempoTotalBomba", "d3/da8/structbombaComponent.html#a7acc61b9b440632f371d2df12522bb19", null ],
     [ "TX", "d3/da8/structbombaComponent.html#a081a8ea441c80f85f5af7b2d95115b2c", null ],
     [ "TZ", "d3/da8/structbombaComponent.html#a567f2949602a61e9332cb478a9dfa0f4", null ]

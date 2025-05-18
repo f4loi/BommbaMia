@@ -1,13 +1,11 @@
 <map id="Gráfico de jerarquía de clases" name="Gráfico de jerarquía de clases">
-<area shape="rect" id="Node000000" href="$db/d09/classAction.html" title=" " alt="" coords="5,109,68,137"/>
-<area shape="rect" id="Node000001" href="$d2/da5/classColocarBomba.html" title=" " alt="" coords="130,5,246,33"/>
-<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="57,95,83,69,114,44,139,31,141,36,117,48,86,73,61,99"/>
-<area shape="rect" id="Node000002" href="$d9/d0c/classCrearCaminoHuida.html" title=" " alt="" coords="116,57,260,85"/>
-<area shape="poly" id="edge2_Node000000_Node000002" title=" " alt="" coords="82,105,145,83,146,88,84,110"/>
-<area shape="rect" id="Node000003" href="$dd/d20/classCrearCaminoIda.html" title=" " alt="" coords="125,109,251,137"/>
-<area shape="poly" id="edge3_Node000000_Node000003" title=" " alt="" coords="83,120,124,120,124,126,83,126"/>
-<area shape="rect" id="Node000004" href="$da/d6c/classMoverNPC.html" title=" " alt="" coords="143,161,232,189"/>
-<area shape="poly" id="edge4_Node000000_Node000004" title=" " alt="" coords="84,136,146,158,145,163,82,141"/>
-<area shape="rect" id="Node000005" href="$d7/dee/classWait.html" title=" " alt="" coords="163,213,213,241"/>
-<area shape="poly" id="edge5_Node000000_Node000005" title=" " alt="" coords="61,147,86,174,117,198,140,210,163,218,161,223,138,215,114,203,83,178,57,151"/>
+<area shape="rect" id="Node000000" href="$dd/df6/classAlmondEntidad.html" title="Clase AlmondEntidad." alt="" coords="5,84,126,112"/>
+<area shape="rect" id="Node000001" href="$d3/d28/classAlmondEntidadAnimacion.html" title="Clase AlmondEntidadAnimacion." alt="" coords="174,5,363,33"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="105,74,173,43,210,31,212,36,175,48,108,79"/>
+<area shape="rect" id="Node000002" href="$d8/d00/classAlmondEntidadCamara.html" title="Clase AlmondEntidadCamara." alt="" coords="183,57,354,85"/>
+<area shape="poly" id="edge2_Node000000_Node000002" title=" " alt="" coords="140,85,182,80,182,85,141,91"/>
+<area shape="rect" id="Node000003" href="$d1/dbc/classAlmondEntidadLuz.html" title="Clase AlmondEntidadLuz." alt="" coords="197,109,340,137"/>
+<area shape="poly" id="edge3_Node000000_Node000003" title=" " alt="" coords="141,105,197,112,196,117,140,110"/>
+<area shape="rect" id="Node000004" href="$d6/d9e/classAlmondEntidadModelo.html" title="Clase AlmondEntidadModelo." alt="" coords="184,161,352,189"/>
+<area shape="poly" id="edge4_Node000000_Node000004" title=" " alt="" coords="108,117,175,146,212,158,210,163,173,151,106,121"/>
 </map>

@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['pausesound_0',['pauseSound',['../d1/dfe/classAlmondSE.html#a8889a844f6cc26bebdc5667d801d06a5',1,'AlmondSE::pauseSound()'],['../d9/dc8/classFmodSoundEngine.html#ae3e5e2966b1819f6faccf29a22dccd49',1,'FmodSoundEngine::pauseSound()']]],
-  ['playsound_1',['playSound',['../d1/dfe/classAlmondSE.html#a4877db2c702c8681c27f1cafee3c212f',1,'AlmondSE::playSound()'],['../d9/dc8/classFmodSoundEngine.html#ab08f791140779b02bfaed5617156d0e5',1,'FmodSoundEngine::playSound()']]],
-  ['playunavez_2',['playUnaVez',['../d1/dfe/classAlmondSE.html#a4ceb00cd1df872ef3babf5d5f91d7e4d',1,'AlmondSE::playUnaVez()'],['../d9/dc8/classFmodSoundEngine.html#acfcf99fc7a3434c7362a7e3388e6804e',1,'FmodSoundEngine::playUnaVez()']]]
+  ['limpiarpantalla_0',['limpiarPantalla',['../d5/dcc/classBellotaEngine.html#aafee49bcf7483366c6447760729a5b54',1,'BellotaEngine']]],
+  ['loadallbanks_1',['loadAllBanks',['../d1/dfe/classAlmondSE.html#ab99dd03fc335047be3480c4a0b91ec77',1,'AlmondSE::loadAllBanks()'],['../d9/dc8/classFmodSoundEngine.html#a1e65617fc8218f8f3d241d7fa6b1e273',1,'FmodSoundEngine::loadAllBanks()']]],
+  ['loadbanksforscene_2',['loadBanksForScene',['../d1/dfe/classAlmondSE.html#af6837666a81c4b0171681e8311726e0d',1,'AlmondSE::loadBanksForScene()'],['../d9/dc8/classFmodSoundEngine.html#aa5dabd3c5b9f4f9b337c46c7a12447df',1,'FmodSoundEngine::loadBanksForScene()']]]
 ];

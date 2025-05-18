@@ -70,6 +70,8 @@ struct fisicaComponent
 
     bool canPushBombs{false};      ///< Indica si la entidad puede empujar bombas.
 
+    int rondasGanadas{0};           ///< Contador de rondas ganadas por la entidad.
+
     MiVector3 size{2.0f, 2.0f, 2.0f}; ///< Tamaño del objeto en el espacio tridimensional.
     BoundingBOX boundingBox;          ///< Caja delimitadora para detectar colisiones.
     BoundingBOX siguienteBB;          ///< Caja delimitadora para la posición futura.

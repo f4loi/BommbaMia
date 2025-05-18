@@ -1,0 +1,9 @@
+<map id="AlmondShader::cargarFichero" name="AlmondShader::cargarFichero">
+<area shape="rect" id="Node000001" title="Sobrescribe la funcion de la clase recurso.Carga y compila un shader desde el archivo dado." alt="" coords="5,44,218,72"/>
+<area shape="rect" id="Node000002" href="$d4/d77/classAlmondShader.html#a0bdf6a46e8c077fa9bc25d771101e483" title="Lee el archivo fuente y extrae el código del shader." alt="" coords="274,5,491,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="218,44,258,39,259,44,218,49"/>
+<area shape="rect" id="Node000003" href="$d4/d77/classAlmondShader.html#a4c7ef27203ba1b37a014eec7e65ddaa7" title="Lee el archivo fuente y extrae el código del shader, luego se usara la funcion de compilarShader para..." alt="" coords="266,74,499,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="218,67,250,71,250,76,218,72"/>
+<area shape="rect" id="Node000004" href="$d4/d77/classAlmondShader.html#a181033cb97a89f1ead46972464aa284b" title="Compila un shader individual." alt="" coords="547,74,773,102"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="500,85,532,85,532,90,500,90"/>
+</map>

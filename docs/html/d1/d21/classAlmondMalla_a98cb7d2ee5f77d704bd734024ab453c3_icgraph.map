@@ -1,0 +1,7 @@
+<map id="AlmondMalla::cargarFichero" name="AlmondMalla::cargarFichero">
+<area shape="rect" id="Node000001" title="Sobreescribe la funcion de cargar fichero de la clase recurso, para cargar un recurso de clase malla ..." alt="" coords="255,32,458,60"/>
+<area shape="rect" id="Node000002" href="$d1/d21/classAlmondMalla.html#ad0f8a076a9388fc615d30b8a52828f4c" title="Constructor con nombre del recurso." alt="" coords="5,5,207,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="239,36,207,33,207,27,240,31"/>
+<area shape="rect" id="Node000003" href="$d1/d21/classAlmondMalla.html#aa4e640479383d0764a64190d37a8e1f0" title="Constructor con nombre del recurso y el gestor de recursos." alt="" coords="5,57,207,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="239,60,207,64,207,58,239,55"/>
+</map>

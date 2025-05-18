@@ -348,7 +348,6 @@ void Juego::initNPCs()
 void Juego::iniciarEntidades()
 {
 
-
     auto &musicaPartida = em.createEntity(EntityType::SOUND);
     fisicaComponent fisicaMusica{};
     MiColor colorPersonalizado7(0, 0, 0, 0);
@@ -381,8 +380,6 @@ void Juego::iniciarEntidades()
         initNPCs();
         break;
     }
-
-    
 }
 
 void Juego::iniciarMap()
@@ -451,8 +448,7 @@ void Juego::iniciarTodo()
 void Juego::initMotorMallas()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
-
-    minutosDeJuego = 1;
+    minutosDeJuego = 3;
     contadorCuadrosJuego = 0;
     segundosIniciales = true;
     contadorCuadrosSegundosIniciales = 0;
@@ -481,13 +477,13 @@ void Juego::reset()
     // Detener la música de la partida.
     auto musica = buscarSonido(16);
     soundSystem->stopSound(em, musica);
-    
+
     eventSystem.clear();
     // Eliminar todas las entidades existentes.
     em.clear();
 
     // Reiniciar contadores y banderas del estado de la partida.
-    minutosDeJuego = 1;
+    minutosDeJuego = 3;
     contadorCuadrosJuego = 0;
     segundosIniciales = true;
     contadorCuadrosSegundosIniciales = 0;
@@ -517,7 +513,7 @@ void Juego::reset()
 void Juego::resetModo()
 {
     // Detener la música de la partida.
-
+    rondasPorEntidad.clear();
     eventSystem.clear();
     // Eliminar todas las entidades existentes.
     em.clear();
@@ -547,7 +543,7 @@ void Juego::bucleJuegoUpdate()
 
     // Obtenemos el deltaTime desde tu TimeManager
     auto deltaTime = motorRaylib.getFixedDeltaTime(); // en segundos
-    
+
     if (!PausarJuego && !segundosIniciales && !perdido && !animacion)
     {
         auto musica = buscarSonido(16);
@@ -575,10 +571,10 @@ void Juego::bucleJuegoUpdate()
         // 3.2) Físicas globales
 
         bombSystem.updateBombs(em, deltaTime, mapSystem);
-        for(auto bomb : em.getBombs())
+        for (auto bomb : em.getBombs())
         {
             auto bombCMP = em.bombs.get(bomb.bomb_key);
-            if(bombCMP.isExploding)
+            if (bombCMP.isExploding)
             {
                 soundSystem->playMusicaFondo(em, bomb);
             }
@@ -603,7 +599,6 @@ void Juego::bucleJuegoUpdate()
     comprobarJugadores();
     comprobarEscena(em);
 
-    
     soundSystem->update();
 }
 
@@ -623,31 +618,6 @@ void Juego::bucleJuegoRender()
 void Juego::iniciarRonda()
 {
     reset();
-}
-
-void Juego::finalizarRonda(bool ganaJugador, int id)
-{
-    auto &entidad = em.getEntity(id);
-    auto &fisica = em.fisicas.get(entidad.fisica_key);
-    if (ganaJugador)
-    {
-        contPlayer++;
-    }
-    else
-    {
-        if (id == 1)
-        {
-            contNPC++;
-        }
-        if (id == 2)
-        {
-            contNPC2++;
-        }
-        if (id == 3)
-        {
-            contNPC3++;
-        }
-    }
 }
 
 bool Juego::getTiempo()
@@ -706,107 +676,69 @@ void Juego::comprobarEscena(EntityManager &em)
 {
     int rondasTotales = gameplay.getRondasTotales();
 
-    // 1) Recuperar todos los players y NPCs
-    auto players = em.getEntitiesByType(EntityType::PLAYER);
-    auto npcs = em.getEntitiesByType(EntityType::NPC);
-    size_t totalNPCs = npcs.size(); // número al inicio de la ronda
+    bool debeResetear = false;
+    bool debeResetearModo = false;
+    std::string proximoEstado;
+    auto players = em.getAllEntitiesInGame();
+    std::vector<Entity> vivos;
 
-    // 2) Contar cuántos quedan vivos de cada tipo y guardar el último vivo
-    size_t vivosPlayers = 0;
-    Entity ultimoPlayerVivo;
-    for (auto &pl : players)
-    {
-        auto &f = em.fisicas.get(pl.fisica_key);
-        if (f.vida > 0.0f)
-        {
-            vivosPlayers++;
-            ultimoPlayerVivo = pl;
-        }
-    }
-
-    size_t vivosNPCs = 0;
-    Entity ultimoNPCVivo;
-    for (auto &nc : npcs)
-    {
-        auto &f = em.fisicas.get(nc.fisica_key);
-        if (f.vida > 0.0f)
-        {
-            vivosNPCs++;
-            ultimoNPCVivo = nc;
-        }
-    }
-
-    // 3) Si sólo queda UNA entidad viva en total → fin de ronda inmediato
-    if (vivosPlayers + vivosNPCs == 1)
-    {
-        bool ganoPlayer = (vivosPlayers == 1);
-        Entity &ganador = ganoPlayer ? ultimoPlayerVivo : ultimoNPCVivo;
-        finalizarRonda(ganoPlayer, ganador.getId());
-        reset();
-        return;
-    }
-
-    // 4) Win/GameOver por rondas completas
-    if (contPlayer == rondasTotales)
-    {
-        contPlayer = contNPC = contNPC2 = contNPC3 = 0;
-        numPlayers = 0;
-        boolInit = false;
-        resetModo();
-        getESM()->SetAnterior(1);
-        getESM()->cambiarEstado("Win");
-        return;
-    }
-    std::array<int *, 3> conts = {&contNPC, &contNPC2, &contNPC3};
-    for (size_t i = 0; i < npcs.size() && i < conts.size(); ++i)
-    {
-        if (*conts[i] == rondasTotales)
-        {
-            gameplay.determinarGanadorNPC(npcs[i].getId());
-            contPlayer = contNPC = contNPC2 = contNPC3 = 0;
-            numPlayers = 0;
-            boolInit = false;
-            getESM()->SetAnterior(1);
-            getESM()->cambiarEstado("GameOver");
-            return;
-        }
-    }
-
-    // 5) Sólo si había NPCs al inicio Y ahora no queda ninguno → gana el último player vivo
-    if (totalNPCs > 0 && vivosNPCs == 0 && vivosPlayers > 0)
-    {
-        finalizarRonda(true, ultimoPlayerVivo.getId());
-        reset();
-        return;
-    }
-
-    // 6) Si se acaba el tiempo → sumar 1 punto de ronda a cada superviviente
+    // Se acaba el tiempo
     if (!getTiempo())
     {
-        // Players
-        for (auto &pl : players)
-        {
-            auto &f = em.fisicas.get(pl.fisica_key);
-            if (f.vida > 0.0f)
-                contPlayer++;
-        }
-        // Hasta tres NPCs
-        for (size_t i = 0; i < npcs.size() && i < conts.size(); ++i)
-        {
-            auto &f = em.fisicas.get(npcs[i].fisica_key);
-            if (f.vida > 0.0f)
-                (*conts[i])++;
-        }
         reset();
-        return;
     }
 
-    // 7) Gestión de segundos iniciales y animación previa
+    for (auto &p : players)
+    {
+        auto &cmp = em.fisicas.get(p.fisica_key);
+        if (cmp.vida > 0)
+        {
+            vivos.push_back(p);
+        }
+
+        if (rondasPorEntidad[p.id] == rondasTotales)
+        {
+            if (p.type == EntityType::PLAYER)
+            {
+                numPlayers = 0;
+                boolInit = false;
+                debeResetearModo = true;
+                proximoEstado = "Win";
+                break;
+            }
+            else if (p.type == EntityType::NPC)
+            {
+                numPlayers = 0;
+                boolInit = false;
+                debeResetearModo = true;
+                proximoEstado = "GameOver";
+                break;
+            }
+        }
+    }
+
+    if (vivos.size() == 1)
+    {
+        rondasPorEntidad[vivos[0].id]++;
+        debeResetear = true;
+    }
+
     if (segundosIniciales && !animacion && !PausarJuego)
     {
         contadorCuadrosSegundosIniciales++;
         if (contadorCuadrosSegundosIniciales >= cuadrosSegundosIniciales)
             segundosIniciales = false;
+    }
+    if (debeResetear)
+    {
+        reset();
+    }
+
+    if (debeResetearModo)
+    {
+        resetModo();
+        getESM()->SetAnterior(1);
+        getESM()->cambiarEstado(proximoEstado);
     }
 }
 
@@ -814,7 +746,6 @@ void Juego::init()
 {
     iniciarTodo();
 }
-
 
 Entity Juego::buscarSonido(int idSonido)
 {

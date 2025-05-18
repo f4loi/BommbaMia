@@ -1,0 +1,5 @@
+<map id="BellotaEngine::pintarParticula" name="BellotaEngine::pintarParticula">
+<area shape="rect" id="Node000001" title="Dibuja una partícula en pantalla.Llama a la funcion de dibujar de la clase particula." alt="" coords="5,5,219,33"/>
+<area shape="rect" id="Node000002" href="$df/d73/classAlmondParticula.html#a7eb23dbfe10ed580f35af37dbe22a5f6" title="Dibuja la partícula con los shaders y parámetros proporcionados." alt="" coords="267,5,447,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,16,251,16,251,22,219,22"/>
+</map>

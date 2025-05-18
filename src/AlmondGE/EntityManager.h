@@ -150,6 +150,13 @@ public:
 
     void forEachErase(EntityType tipo);
 
+    /**
+     * @brief Te busca todos las entidades de la partida
+     *  
+     * 
+     */
+    std::vector<Entity> getAllEntitiesInGame();
+
 
     // Slotmaps para la gestión de componentes:
     // - fisicas: Componentes de física (posición, movimiento, etc.).

@@ -45,7 +45,7 @@ void GameOver::bucleGameOverRender()
     motorRaylib.empezarEscena();
     MiColor colorFondo(242, 205, 136, 255); // #F2CD88
     motorRaylib.getMotorDeJuego().limpiarPantalla(colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a);
-    motorRaylib.winRender(em, physics);
+    motorRaylib.gameOverRender(em, physics);
     motorRaylib.acabarEscena();
 }
 
