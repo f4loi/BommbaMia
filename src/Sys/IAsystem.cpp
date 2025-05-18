@@ -330,30 +330,8 @@ void IASystem::actualizarCamino(EntityManager &em, Entity &entidad) {
         direccion.x = 0; // Forzar movimiento solo en Y
     }
 
-    if(direccion.y > 0){
-        fisica.moverDerecha = true;
-        fisica.moverIzquierda = false;
-        fisica.moverAbajo = false;
-        fisica.moverArriba = false;
-    }else if(direccion.y < 0){
-        fisica.moverIzquierda = true;
-        fisica.moverDerecha = false;
-        fisica.moverAbajo = false;
-        fisica.moverArriba = false;
-    }else if(direccion.x > 0){
-        fisica.moverAbajo = true;
-        fisica.moverArriba = false;
-        fisica.moverDerecha = false;
-        fisica.moverIzquierda = false;
-    }else if(direccion.x < 0){
-        fisica.moverArriba = true;
-        fisica.moverAbajo = false;
-        fisica.moverDerecha = false;
-        fisica.moverIzquierda = false;
-    }
-
-    // fisica.vx = direccion.x;
-    // fisica.vz = direccion.y;
+    fisica.vx = direccion.x;
+    fisica.vz = direccion.y;
 
     // Depuración
     // std::cout << "Posición NPC: (" << fisica.tileZ << ", " << fisica.tileX << ")\n";
@@ -1078,8 +1056,30 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
     float distanciaX = fisicaComponentEnemigo.x - fisicaComponent.x;
     float distanciaZ = fisicaComponentEnemigo.z - fisicaComponent.z;
 
-    fisicaComponent.vz = sign(distanciaX) * 0.1f;
-    fisicaComponent.vx = sign(distanciaZ) * 0.1f;
+    // fisicaComponent.vz = sign(distanciaX) * 0.1f;
+    // fisicaComponent.vx = sign(distanciaZ) * 0.1f;
+
+    if(distanciaX > 0){
+        fisicaComponent.moverDerecha = true;
+        fisicaComponent.moverIzquierda = false;
+        fisicaComponent.moverAbajo = false;
+        fisicaComponent.moverArriba = false;
+    }else if(distanciaX < 0){
+        fisicaComponent.moverIzquierda = true;
+        fisicaComponent.moverDerecha = false;
+        fisicaComponent.moverAbajo = false;
+        fisicaComponent.moverArriba = false;
+    }else if(distanciaZ > 0){
+        fisicaComponent.moverAbajo = true;
+        fisicaComponent.moverArriba = false;
+        fisicaComponent.moverDerecha = false;
+        fisicaComponent.moverIzquierda = false;
+    }else if(distanciaZ < 0){
+        fisicaComponent.moverArriba = true;
+        fisicaComponent.moverAbajo = false;
+        fisicaComponent.moverDerecha = false;
+        fisicaComponent.moverIzquierda = false;
+    }
 
     if(abs(distanciaX) + abs(distanciaZ) < 3){
         iaComponent.inPositionToFlash = true;

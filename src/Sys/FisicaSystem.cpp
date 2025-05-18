@@ -37,6 +37,7 @@ void FisicaSystem::update(EntityManager &em, InputSystem &inputSystem, GameplayS
     }
     //mover el npc
     movementController.moverNPC(em);
+    //movementController.moverFocoNPC(em);
 
     //Maneja las colisiones del personaje
     collisionController.recogerPowerUp(em, gameplaySystem, *mapSystem);

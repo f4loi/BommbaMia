@@ -324,58 +324,55 @@ void MovementController::moverNPC(EntityManager &em)
         if(npc.type == EntityType::NPC)
         {
             auto &fisica = em.fisicas.get(npc.fisica_key);
-
-            if(!fisica.esta_estuneado){
-                // Usamos ControlDeAcceleraccion2 para actualizar velocidades
-                // MiVector3 velocity = ControlDeAcceleraccion2(fisica);
-                // Actualizamos la posición del NPC
-                if(fisica.moverArriba){
-                    fisica.vz = std::max(fisica.vz - fisica.az, -fisica.maxSpeed);
-                }
-                else if(fisica.moverAbajo){
-                    fisica.vz = std::min(fisica.vz + fisica.az, fisica.maxSpeed);
-                }
-                else if(fisica.moverIzquierda){
-                    fisica.vx = std::max(fisica.vx - fisica.ax, -fisica.maxSpeed);
-                }
-                else if(fisica.moverDerecha){
-                    fisica.vx = std::min(fisica.vx + fisica.ax, fisica.maxSpeed);
-                }
-
+            if(fisica.esFantasma){
+                moverFocoNPC(em);
             }
             else{
-                fisica.vx = 0.0f;
-                fisica.vz = 0.0f;
+                if(!fisica.esta_estuneado){
+                    // Usamos ControlDeAcceleraccion2 para actualizar velocidades
+                    // MiVector3 velocity = ControlDeAcceleraccion2(fisica);
+                    // Actualizamos la posición del NPC
+                    fisica.x += fisica.vz;
+                    fisica.z += fisica.vx;
+                    if(isOnTileEnemy(fisica.x, 2.0f, 0.15f)){
+                        fisica.tileX = static_cast<int>(fisica.x / 2);
+                    }
+                    if(isOnTileEnemy(fisica.z, 2.0f, 0.15f)){
+                        fisica.tileZ = static_cast<int>(fisica.z / 2);
+                    }
+                    fisica.updateBoundingBox();
+                }
+                else{
+                    fisica.vx = 0.0f;
+                    fisica.vz = 0.0f;
+                }
             }
-
-            fisica.nextX += fisica.vx;
-            fisica.nextZ += fisica.vz;
-            fisica.updateBoundingBox();
-            moverEntity(em, npc);
-
-            if(isOnTileEnemy(fisica.x, 2.0f, 0.15f)){
-                fisica.tileX = static_cast<int>(fisica.x / 2);
-            }
-            if(isOnTileEnemy(fisica.z, 2.0f, 0.15f)){
-                fisica.tileZ = static_cast<int>(fisica.z / 2);
-            }
-        }
+        }        
     }
 }
+void MovementController::moverFocoNPC(EntityManager &em){
 
-void MovementController::moverFocoNPC(EntityManager &em, Entity &e, int direccion){
-    auto &foco = em.fisicas.get(e.fisica_key);
-    if(direccion==1){
-        foco.vx = std::clamp(foco.vx + foco.ax, -foco.maxSpeed, foco.maxSpeed);
+    for(auto &npc : em.getEntities())
+    {
+        if(npc.type == EntityType::NPC)
+        {
+            auto &fisica = em.fisicas.get(npc.fisica_key);
+            if(fisica.moverArriba){
+                fisica.vz = std::max(fisica.vz - fisica.az, -fisica.maxSpeed);
+            }
+            else if(fisica.moverAbajo){
+                fisica.vz = std::min(fisica.vz + fisica.az, fisica.maxSpeed);
+            }
+            else if(fisica.moverIzquierda){
+                fisica.vx = std::max(fisica.vx - fisica.ax, -fisica.maxSpeed);
+            }
+            else if(fisica.moverDerecha){
+                fisica.vx = std::min(fisica.vx + fisica.ax, fisica.maxSpeed);
+            }
+            fisica.nextX += fisica.vx;
+            fisica.nextZ += fisica.vz;
+            
+            moverEntity(em, npc);
+        }
     }
-    else if(direccion==2){
-        foco.vx = std::clamp(foco.vx - foco.ax, -foco.maxSpeed, foco.maxSpeed);
-    }
-    else if(direccion==3){
-        foco.vz = std::clamp(foco.vz + foco.az, -foco.maxSpeed, foco.maxSpeed);
-    }
-    else if(direccion==4){
-        foco.vz = std::clamp(foco.vz - foco.az, -foco.maxSpeed, foco.maxSpeed);
-    }
-    moverEntity(em, e);
 }
