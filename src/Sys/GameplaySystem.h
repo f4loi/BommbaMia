@@ -11,7 +11,6 @@ public:
     GameplaySystem(EntityManager &em) : em(em) {}
 
     void aplicarPowerUp(Entity &jugador, PowerUpType tipo);
-    void moveOrDie();
     void rellenarBloquesDestruibles(MapSystem &mapSystem, float porcentaje);
     void recolocarPowerUps(MapSystem &mapSystem, std::vector<PowerUpType> collectedPowerUps);
     void setRondas(int rondas);

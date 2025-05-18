@@ -576,11 +576,6 @@ void Pintura::buclePinturaUpdate()
 
             // Actualizar IA
             scheduler.updateIA(deltaTime);
-
-            if (enableMoveOrDie)
-            {
-                gameplay.moveOrDie();
-            }
         }
     }
 
@@ -645,13 +640,12 @@ void Pintura::comprobarEscena()
             if (!escenaCambiada)
             {
                 if (jugador.type == EntityType::PLAYER && cmp.pinturaId == ganador)
-                {   
+                {
                     escenaCambiada = true;
                     reset();
                     getESM()->SetAnterior(1);
                     getESM()->cambiarEstado("Win");
                     break;
-                    
                 }
                 else if (jugador.type == EntityType::NPC && cmp.pinturaId == ganador)
                 {

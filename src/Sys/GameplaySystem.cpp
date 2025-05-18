@@ -63,23 +63,7 @@ void GameplaySystem::aplicarPowerUp(Entity &jugador, PowerUpType tipo)
     }
 }
 
-void GameplaySystem::moveOrDie()
-{
-    em.forEach(EntityType::PLAYER, [this](const Entity &entidad)
-               {
-        auto &fisica = em.fisicas.get(entidad.fisica_key);
 
-        if (fisica.x  == fisica.prev_tileX && fisica.z == fisica.prev_tileZ) {
-            if (fisica.vida > 0.0f) {
-                fisica.vida -= 1.0f;
-            }
-        } else {
-            fisica.vida = std::min(fisica.vida + 1.0f, 200.0f);
-        }
-
-        fisica.prev_tileX = fisica.x ;
-        fisica.prev_tileZ = fisica.z; });
-}
 
 void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porcentaje)
 {
