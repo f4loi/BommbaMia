@@ -24,32 +24,34 @@ void GameplaySystem::aplicarPowerUp(Entity &jugador, PowerUpType tipo)
     switch (tipo)
     {
     case PowerUpType::BOMB_UP:
-        bombComp.maxBombs += 1;
+        if(bombComp.maxBombs < 6)
+            bombComp.maxBombs += 1;
         break;
     case PowerUpType::BOMB_DOWN:
-        if (bombComp.maxBombs > 0)
+        if (bombComp.maxBombs > 1)
             bombComp.maxBombs -= 1;
         break;
     case PowerUpType::EXP_RANGE_UP:
-        if (bombComp.expRange < 9)
+        if (bombComp.expRange < 8)
             bombComp.expRange += 1;
         break;
     case PowerUpType::EXP_RANGE_DOWN:
-        if (bombComp.expRange > 0)
+        if (bombComp.expRange > 1)
             bombComp.expRange -= 1;
         break;
     case PowerUpType::EXP_RANGE_MAX:
         bombComp.expRange = 9;
         break;
     case PowerUpType::SPEED_UP:
-        fisica.vx += 0.1f;
-        fisica.vz += 0.1f;
+        if(fisica.maxSpeed < 0.15f){
+            fisica.maxSpeed += 0.0125f;
+            fisica.ax = +0.1f;
+            fisica.az = +0.1f;
+        }
         break;
     case PowerUpType::SPEED_DOWN:
-        if (fisica.vx > 1.0f && fisica.vz > 1.0f)
-        {
-            fisica.vx -= 0.1f;
-            fisica.vz -= 0.1f;
+        if(fisica.maxSpeed > 0.095f){
+            fisica.maxSpeed -= 0.0125f;
         }
         break;
     case PowerUpType::PUSH_BOMB:
@@ -103,7 +105,8 @@ void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porc
         PowerUpType::EXP_RANGE_DOWN,
 
         // 4 SPEED_UP
-        // PowerUpType::SPEED_UP, PowerUpType::SPEED_UP, PowerUpType::SPEED_UP, PowerUpType::SPEED_UP,
+        PowerUpType::SPEED_UP, PowerUpType::SPEED_UP, PowerUpType::SPEED_UP, PowerUpType::SPEED_UP,
+        PowerUpType::SPEED_UP,
 
         // 4 SPEED_DOWN
         PowerUpType::SPEED_DOWN, PowerUpType::SPEED_DOWN, PowerUpType::SPEED_DOWN, PowerUpType::SPEED_DOWN,
