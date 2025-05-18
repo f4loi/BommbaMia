@@ -62,6 +62,11 @@ public:
     */
     void finalizarMotor();
     /**
+    * @brief Cierra el ciclo de juego.
+    *
+    */
+    bool cerrarJuego();
+    /**
     * @brief Comprueba si el motor sigue en ejecución.
     * 
     * @return true si la ventana aún no ha sido cerrada, false en caso contrario.

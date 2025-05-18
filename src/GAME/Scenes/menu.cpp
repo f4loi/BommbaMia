@@ -248,6 +248,15 @@ void Menu::manejarClicBoton()
                     this->getESM()->SetAnterior(1);
                     this->getESM()->cambiarEstado("SelecPersonajes");
                 }
+                else if (botonCMP.id == 3)
+                {
+                    motorRaylib.getMotorDeJuego().cerrarJuego();
+                }
+                else if(botonCMP.id == 4)
+                {
+                    this->getESM()->SetAnterior(1);
+                    this->getESM()->cambiarEstado("Ajustes");
+                }
                 else if (botonCMP.id == 5)
                 {
                     this->getESM()->SetAnterior(1);

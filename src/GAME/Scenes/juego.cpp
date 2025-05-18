@@ -582,9 +582,6 @@ void Juego::bucleJuegoUpdate()
 
         // 3.4) IA
         scheduler.updateIA(deltaTime);
-
-        if (enableMoveOrDie)
-            gameplay.moveOrDie();
     }
 
     // (4) Marcar NPCs muertos como fantasmas
