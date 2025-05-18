@@ -87,7 +87,7 @@ void Juego::init1player()
         2.0f,
     };
     MiColor colorPersonalizado(0, 121, 241, 255);
-    renderComponent renderJugador{size, colorPersonalizado};
+    renderComponent renderJugador{size, colorPersonalizado, 0.0f, "assets/modelos/animaciones/personaje1.obj"};
     powerUpComponent powerBloque{};
     soundComponent soundJugador{};
     bombaComponent bombaJugador{};
@@ -99,7 +99,7 @@ void Juego::init1player()
     Entity &npc = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaNpc{26.0f, 0, 22.0f};
     MiColor colorPersonalizado2(230, 41, 55, 255);
-    renderComponent renderNpc{size, colorPersonalizado2};
+    renderComponent renderNpc{size, colorPersonalizado2, 180.0f, "assets/modelos/animaciones/personaje2.obj"};
     soundComponent soundNpc{};
     powerUpComponent powerBloqueNpc{};
     bombaComponent bombaNpc{};
@@ -110,7 +110,7 @@ void Juego::init1player()
     Entity &npc2 = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaNpc2{2.0f, 0, 22.0f};
     MiColor colorPersonalizadoNPC(230, 41, 55, 255);
-    renderComponent renderNpc2{size, colorPersonalizado2};
+    renderComponent renderNpc2{size, colorPersonalizado2, 180.0f, "assets/modelos/animaciones/personaje3.obj"};
     soundComponent soundNpc2{};
     powerUpComponent powerBloqueNpc2{};
     bombaComponent bombaNpc2{};
@@ -121,7 +121,7 @@ void Juego::init1player()
     Entity &npc3 = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
     MiColor colorPersonalizadoNPC2(230, 41, 55, 255);
-    renderComponent renderNpc3{size, colorPersonalizado2};
+    renderComponent renderNpc3{size, colorPersonalizado2, 0.0f, "assets/modelos/animaciones/personaje4.obj"};
     soundComponent soundNpc3{};
     powerUpComponent powerBloqueNpc3{};
     bombaComponent bombaNpc3{};
@@ -142,7 +142,7 @@ void Juego::init2players()
         2.0f,
     };
     MiColor colorPersonalizado(0, 121, 241, 255);
-    renderComponent renderJugador{size, colorPersonalizado};
+    renderComponent renderJugador{size, colorPersonalizado, 0.0f, "assets/modelos/animaciones/personaje1.obj"};
     powerUpComponent powerBloque{};
     soundComponent soundJugador{};
     bombaComponent bombaJugador{};
@@ -154,7 +154,7 @@ void Juego::init2players()
     Entity &player2 = em.createEntity(EntityType::PLAYER);
     fisicaComponent fisicaNpc{26.0f, 0, 22.0f};
     MiColor colorPersonalizado2(230, 41, 55, 255);
-    renderComponent renderNpc{size, colorPersonalizado2};
+    renderComponent renderNpc{size, colorPersonalizado2, 180.0f, "assets/modelos/animaciones/personaje2.obj"};
     soundComponent soundNpc{};
     powerUpComponent powerBloqueNpc{};
     bombaComponent bombaNpc{};
@@ -165,7 +165,7 @@ void Juego::init2players()
     Entity &npc2 = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaNpc2{2.0f, 0, 22.0f};
     MiColor colorPersonalizadoNPC(230, 41, 55, 255);
-    renderComponent renderNpc2{size, colorPersonalizado2};
+    renderComponent renderNpc2{size, colorPersonalizado2, 180.0f, "assets/modelos/animaciones/personaje3.obj"};
     soundComponent soundNpc2{};
     powerUpComponent powerBloqueNpc2{};
     bombaComponent bombaNpc2{};
@@ -176,7 +176,7 @@ void Juego::init2players()
     Entity &npc3 = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
     MiColor colorPersonalizadoNPC2(230, 41, 55, 255);
-    renderComponent renderNpc3{size, colorPersonalizado2};
+    renderComponent renderNpc3{size, colorPersonalizado2, 0.0f, "assets/modelos/animaciones/personaje4.obj"};
     soundComponent soundNpc3{};
     powerUpComponent powerBloqueNpc3{};
     bombaComponent bombaNpc3{};
@@ -196,7 +196,7 @@ void Juego::init3players()
         2.0f,
     };
     MiColor colorPersonalizado(0, 121, 241, 255);
-    renderComponent renderJugador{size, colorPersonalizado};
+    renderComponent renderJugador{size, colorPersonalizado, 0.0f, "assets/modelos/animaciones/personaje1.obj"};
     powerUpComponent powerBloque{};
     soundComponent soundJugador{};
     bombaComponent bombaJugador{};
@@ -208,7 +208,7 @@ void Juego::init3players()
     Entity &player2 = em.createEntity(EntityType::PLAYER);
     fisicaComponent fisicaNpc{26.0f, 0, 22.0f};
     MiColor colorPersonalizado2(230, 41, 55, 255);
-    renderComponent renderNpc{size, colorPersonalizado2};
+    renderComponent renderNpc{size, colorPersonalizado2, 180.0f, "assets/modelos/animaciones/personaje2.obj"};
     soundComponent soundNpc{};
     powerUpComponent powerBloqueNpc{};
     bombaComponent bombaNpc{};
@@ -219,7 +219,7 @@ void Juego::init3players()
     Entity &player3 = em.createEntity(EntityType::PLAYER);
     fisicaComponent fisicaNpc2{2.0f, 0, 22.0f};
     MiColor colorPersonalizadoNPC(230, 41, 55, 255);
-    renderComponent renderNpc2{size, colorPersonalizado2};
+    renderComponent renderNpc2{size, colorPersonalizado2, 180.0f, "assets/modelos/animaciones/personaje3.obj"};
     soundComponent soundNpc2{};
     powerUpComponent powerBloqueNpc2{};
     bombaComponent bombaNpc2{};
@@ -230,7 +230,7 @@ void Juego::init3players()
     Entity &npc3 = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
     MiColor colorPersonalizadoNPC2(230, 41, 55, 255);
-    renderComponent renderNpc3{size, colorPersonalizado2};
+    renderComponent renderNpc3{size, colorPersonalizado2, 180.0f, "assets/modelos/animaciones/personaje4.obj"};
     soundComponent soundNpc3{};
     powerUpComponent powerBloqueNpc3{};
     bombaComponent bombaNpc3{};
@@ -250,7 +250,7 @@ void Juego::init4players()
         2.0f,
     };
     MiColor colorPersonalizado(0, 121, 241, 255);
-    renderComponent renderJugador{size, colorPersonalizado};
+    renderComponent renderJugador{size, colorPersonalizado, 0.0f, "assets/modelos/animaciones/personaje1.obj"};
     powerUpComponent powerBloque{};
     soundComponent soundJugador{};
     bombaComponent bombaJugador{};
@@ -262,7 +262,7 @@ void Juego::init4players()
     Entity &player2 = em.createEntity(EntityType::PLAYER);
     fisicaComponent fisicaNpc{26.0f, 0, 22.0f};
     MiColor colorPersonalizado2(230, 41, 55, 255);
-    renderComponent renderNpc{size, colorPersonalizado2};
+    renderComponent renderNpc{size, colorPersonalizado2, 180.0f, "assets/modelos/animaciones/personaje2.obj"};
     soundComponent soundNpc{};
     powerUpComponent powerBloqueNpc{};
     bombaComponent bombaNpc{};
@@ -273,7 +273,7 @@ void Juego::init4players()
     Entity &player3 = em.createEntity(EntityType::PLAYER);
     fisicaComponent fisicaNpc2{2.0f, 0, 22.0f};
     MiColor colorPersonalizadoNPC(230, 41, 55, 255);
-    renderComponent renderNpc2{size, colorPersonalizado2};
+    renderComponent renderNpc2{size, colorPersonalizado2, 180.0f, "assets/modelos/animaciones/personaje3.obj"};
     soundComponent soundNpc2{};
     powerUpComponent powerBloqueNpc2{};
     bombaComponent bombaNpc2{};
@@ -284,7 +284,7 @@ void Juego::init4players()
     Entity &player4 = em.createEntity(EntityType::PLAYER);
     fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
     MiColor colorPersonalizadoNPC2(230, 41, 55, 255);
-    renderComponent renderNpc3{size, colorPersonalizado2};
+    renderComponent renderNpc3{size, colorPersonalizado2, 0.0f, "assets/modelos/animaciones/personaje4.obj"};
     soundComponent soundNpc3{};
     powerUpComponent powerBloqueNpc3{};
     bombaComponent bombaNpc3{};
@@ -302,7 +302,7 @@ void Juego::initNPCs()
         2.0f,
     };
     MiColor colorPersonalizado(0, 121, 241, 255);
-    renderComponent renderJugador{size, colorPersonalizado};
+    renderComponent renderJugador{size, colorPersonalizado, 0.0f, "assets/modelos/animaciones/personaje1.obj"};
     powerUpComponent powerBloque{};
     soundComponent soundJugador{};
     bombaComponent bombaJugador{};
@@ -314,7 +314,7 @@ void Juego::initNPCs()
     Entity &npc = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaNpc{26.0f, 0, 22.0f};
     MiColor colorPersonalizado2(230, 41, 55, 255);
-    renderComponent renderNpc{size, colorPersonalizado2};
+    renderComponent renderNpc{size, colorPersonalizado2, 180.0f, "assets/modelos/animaciones/personaje2.obj"};
     soundComponent soundNpc{};
     powerUpComponent powerBloqueNpc{};
     bombaComponent bombaNpc{};
@@ -325,7 +325,7 @@ void Juego::initNPCs()
     Entity &npc2 = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaNpc2{2.0f, 0, 22.0f};
     MiColor colorPersonalizadoNPC(230, 41, 55, 255);
-    renderComponent renderNpc2{size, colorPersonalizado2};
+    renderComponent renderNpc2{size, colorPersonalizado2, 180.0f, "assets/modelos/animaciones/personaje3.obj"};
     soundComponent soundNpc2{};
     powerUpComponent powerBloqueNpc2{};
     bombaComponent bombaNpc2{};
@@ -336,7 +336,7 @@ void Juego::initNPCs()
     Entity &npc3 = em.createEntity(EntityType::NPC);
     fisicaComponent fisicaNpc3{26.0f, 0, 2.0f};
     MiColor colorPersonalizadoNPC2(230, 41, 55, 255);
-    renderComponent renderNpc3{size, colorPersonalizado2};
+    renderComponent renderNpc3{size, colorPersonalizado2, 0.0f, "assets/modelos/animaciones/personaje4.obj"};
     soundComponent soundNpc3{};
     powerUpComponent powerBloqueNpc3{};
     bombaComponent bombaNpc3{};
