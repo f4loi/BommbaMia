@@ -192,25 +192,48 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
         if (render.cargadoEnElArbol == false)
         {
             const std::string &nombre = render.modeloPersonaje;
+
+            std::string keyword = "personaje";
+            size_t pos = nombre.find(keyword);
+                // Extraemos el número justo después de "personaje"
+                pos += keyword.length();
+                std::string numeroPersonaje;
+
+                while (pos < nombre.length() && std::isdigit(nombre[pos])) {
+                    numeroPersonaje += nombre[pos];
+                    ++pos;
+                }
+            
+
             std::vector<std::string> rutasPersonaje;
-            rutasPersonaje.push_back(render.modeloPersonaje);
-            // rutasPersonaje.push_back("assets/modelos/Personaje1 IDLE.obj");
-            // rutasPersonaje.push_back("assets/modelos/bomba.obj");
-            // rutasPersonaje.push_back("assets/modelos/pianola.obj");
-            render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarAnimacionesYDevuelve(fisica.x, fisica.y, fisica.z, "personajes", rutasPersonaje);
+            //rutasPersonaje.push_back(render.modeloPersonaje);
+            // Generamos rutas de animaciones IDLE
+            for (int i = 1; i <= 5; ++i) {
+                rutasPersonaje.push_back("assets/modelos/animaciones/idle/player" + numeroPersonaje + "Idle" + std::to_string(i) + ".obj");
+            }
+            render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarAnimacionesYDevuelve(fisica.x, fisica.y- 1, fisica.z, "idle", rutasPersonaje);
             //render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
             //guardo mas animaciones
             auto entidad = render.SusDatosEnElArbol->getEntidad();
+            render.animacion = 1;
 
             std::vector<std::string> rutasPersonaje2;
-            rutasPersonaje2.push_back("assets/modelos/npc.obj");
-            // rutasPersonaje2.push_back("assets/modelos/ladrillo.obj");
-            // rutasPersonaje2.push_back("assets/modelos/pinturaProvisional3.obj");
-            // rutasPersonaje2.push_back("assets/modelos/poker.obj");
+            for (int i = 1; i <= 5; ++i) {
+                rutasPersonaje2.push_back("assets/modelos/animaciones/correr/player" + numeroPersonaje + "Correr" + std::to_string(i) + ".obj");
+            }
             if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
             {
                 
-                entidadAnim->cargarAnimacion("segundaAnimacion", rutasPersonaje2);
+                entidadAnim->cargarAnimacion("correr", rutasPersonaje2);
+            }
+            std::vector<std::string> rutasPersonaje3;
+            for (int i = 1; i <= 4; ++i) {
+                rutasPersonaje3.push_back("assets/modelos/animaciones/colocarBomba/player" + numeroPersonaje + "bomba" + std::to_string(i) + ".obj");
+            }
+            if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+            {
+                
+                entidadAnim->cargarAnimacion("colocarBombas", rutasPersonaje3);
             }
 
             render.cargadoEnElArbol = true;
@@ -218,7 +241,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
         else
         {
             // aplico cambios deposiciono de lo que quiera   PROVISIONAL
-            render.SusDatosEnElArbol->setTraslacion(glm::vec3(fisica.x, fisica.y, fisica.z));
+            render.SusDatosEnElArbol->setTraslacion(glm::vec3(fisica.x, fisica.y -1, fisica.z));
             render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, render.rotacion, 0.0f));
             auto entidad = render.SusDatosEnElArbol->getEntidad();
 
@@ -231,15 +254,24 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
             {
                 if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
                 {
-                    entidadAnim->reproducirAnimacion("personajes");
+                    entidadAnim->reproducirAnimacion("idle");
                 }
             }
             if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_B) == GLFW_PRESS)
             {
                 if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
                 {
-                    entidadAnim->reproducirAnimacion("segundaAnimacion");
+                    entidadAnim->reproducirAnimacion("colocarBombas");
                 }
+            }
+            if (render.animacion == 3 && render.animacionYaIniciada == false)
+            {
+                if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+                {
+                    entidadAnim->reproducirAnimacion("correr");
+                    entidadAnim->setFPS(12.0f);
+                }
+                render.animacionYaIniciada = true;
             }
         }
 
@@ -2447,33 +2479,23 @@ void ElMotorRaylib::SeleccionRender(EntityManager &em, const FisicaSystem &physi
     MiColor fondo0(255, 255, 255, 255);
     DibujarTextura(nombre0, 0, 0, 1.0f, 0.0f, fondo0); // Dibuja la textura de fondo
 
-    em.forEach(EntityType::PLAYER, [this, &em, &physics](const Entity &e)
-               { this->dibujaEntidad(em, e, physics); });
-    em.forEach(EntityType::NPC, [this, &em, &physics](const Entity &e)
-               { this->dibujaEntidad(em, e, physics); });
+    // em.forEach(EntityType::PLAYER, [this, &em, &physics](const Entity &e)
+    //            { this->dibujaEntidad(em, e, physics); });
+    // em.forEach(EntityType::NPC, [this, &em, &physics](const Entity &e)
+    //            { this->dibujaEntidad(em, e, physics); });
     em.forEach(EntityType::BUTTON, [this, &em, &physics](const Entity &e)
                { this->dibujaEntidad(em, e, physics); });
 
-    if (seleccionBool == false)
-    {
-        //ConfigurarLuces();
-        em.forEach(EntityType::PLAYER, [this, &em, &physics](const Entity &e)
-                   { this->noDibujaEntidad(em, e, physics); });
-        em.forEach(EntityType::NPC, [this, &em, &physics](const Entity &e)
-                   { this->noDibujaEntidad(em, e, physics); });
+    // if (seleccionBool == false)
+    // {
+    //     //ConfigurarLuces();
+    //     em.forEach(EntityType::PLAYER, [this, &em, &physics](const Entity &e)
+    //                { this->noDibujaEntidad(em, e, physics); });
+    //     em.forEach(EntityType::NPC, [this, &em, &physics](const Entity &e)
+    //                { this->noDibujaEntidad(em, e, physics); });
 
-        seleccionBool = true;
-    }
-
-    if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_V) == GLFW_PRESS)
-        {
-            generarHumo(glm::vec3(-12.0f, 8.0f, -8.0f), 10); // emite 10 partículas desde el origen
-        }
-        if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_C) == GLFW_PRESS)
-        {
-            generarExplosion(glm::vec3(-12.0f, 8.0f, -8.0f), 10); // emite 10 partículas desde el origen
-            generarChispas(glm::vec3(-12.0f, 8.0f, -8.0f), 10); //emite las chispas
-        }
+    //     seleccionBool = true;
+    // }
 
     float dt = getFixedDeltaTime(); // tu lógica de tiempo entre frames
     for (auto& parti : particulas) {

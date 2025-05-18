@@ -30,5 +30,7 @@ struct renderComponent
     //modo foco
     AlmondNode* TieneFoco{nullptr};
     bool cargadoEnElArbolFoco{false};
+    int animacion{0}; ///< Elnumero de la animacion que esta activa
+    bool animacionYaIniciada{false};
 
 };

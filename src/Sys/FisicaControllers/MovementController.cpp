@@ -32,6 +32,12 @@ void MovementController::moverEntityPorTeclado(Entity& player, const std::unorde
 
     //Eje X
     if (moviendoX) {
+        //para cambiar la animacion
+        if(render.animacion != 3){
+            render.animacion = 3;
+            render.animacionYaIniciada = false;
+        }
+        //-----------------
         if (moveRight) {
             if (fisicaPlayer.vx < 0){
                 fisicaPlayer.vx = std::min(fisicaPlayer.maxSpeed, -fisicaPlayer.vx);
@@ -53,6 +59,12 @@ void MovementController::moverEntityPorTeclado(Entity& player, const std::unorde
 
     //Eje Z
     if (moviendoZ) {
+        //para cambiar la animacion
+        if(render.animacion != 3){
+            render.animacion = 3;
+            render.animacionYaIniciada = false;
+        }
+        //-----------------
         if (moveDown) {
             if (fisicaPlayer.vz < 0){
                 fisicaPlayer.vz = std::min(fisicaPlayer.maxSpeed, -fisicaPlayer.vz);
