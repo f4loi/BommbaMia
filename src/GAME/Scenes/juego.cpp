@@ -448,8 +448,7 @@ void Juego::iniciarTodo()
 void Juego::initMotorMallas()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
-
-    minutosDeJuego = 1;
+    minutosDeJuego = 3;
     contadorCuadrosJuego = 0;
     segundosIniciales = true;
     contadorCuadrosSegundosIniciales = 0;
@@ -484,7 +483,7 @@ void Juego::reset()
     em.clear();
 
     // Reiniciar contadores y banderas del estado de la partida.
-    minutosDeJuego = 1;
+    minutosDeJuego = 3;
     contadorCuadrosJuego = 0;
     segundosIniciales = true;
     contadorCuadrosSegundosIniciales = 0;
@@ -677,8 +676,17 @@ void Juego::comprobarEscena(EntityManager &em)
 {
     int rondasTotales = gameplay.getRondasTotales();
 
+    bool debeResetear = false;
+    bool debeResetearModo = false;
+    std::string proximoEstado;
     auto players = em.getAllEntitiesInGame();
     std::vector<Entity> vivos;
+
+    // Se acaba el tiempo
+    if (!getTiempo())
+    {
+        reset();
+    }
 
     for (auto &p : players)
     {
@@ -694,32 +702,25 @@ void Juego::comprobarEscena(EntityManager &em)
             {
                 numPlayers = 0;
                 boolInit = false;
-                resetModo();
-                getESM()->SetAnterior(1);
-                getESM()->cambiarEstado("Win");
+                debeResetearModo = true;
+                proximoEstado = "Win";
+                break;
             }
             else if (p.type == EntityType::NPC)
             {
                 numPlayers = 0;
                 boolInit = false;
-                resetModo();
-                getESM()->SetAnterior(1);
-                getESM()->cambiarEstado("GameOver");
+                debeResetearModo = true;
+                proximoEstado = "GameOver";
+                break;
             }
         }
     }
 
-    // Solo queda una entidad
     if (vivos.size() == 1)
     {
         rondasPorEntidad[vivos[0].id]++;
-        reset();
-    }
-
-    // Se acaba el tiempo
-    if (!getTiempo())
-    {
-        reset();
+        debeResetear = true;
     }
 
     if (segundosIniciales && !animacion && !PausarJuego)
@@ -727,6 +728,17 @@ void Juego::comprobarEscena(EntityManager &em)
         contadorCuadrosSegundosIniciales++;
         if (contadorCuadrosSegundosIniciales >= cuadrosSegundosIniciales)
             segundosIniciales = false;
+    }
+    if (debeResetear)
+    {
+        reset();
+    }
+
+    if (debeResetearModo)
+    {
+        resetModo();
+        getESM()->SetAnterior(1);
+        getESM()->cambiarEstado(proximoEstado);
     }
 }
 
