@@ -54,6 +54,10 @@ struct fisicaComponent
     bool estuneo{false};           ///< Indica si la entidad está estuneada.
     bool esta_estuneado {false};
     float tiempoEstuneado {0.0f};
+    bool moverArriba{false};
+    bool moverAbajo{false};
+    bool moverDerecha{false};
+    bool moverIzquierda{false};
     // BoundingCIRCLE boundingCircle{
     //     {x, z},
     //     1.0f,

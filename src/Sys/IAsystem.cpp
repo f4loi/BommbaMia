@@ -1038,21 +1038,36 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
     auto &fisicaComponentEnemigo = em.fisicas.get(enemigo.fisica_key);
 
     if(fisicaComponentEnemigo.esFantasma){
-        takeFocoTarget(fisicaComponent.x, fisicaComponent.z, em, entidad, 1);
+        iaComponent.idFocoTarget = takeFocoTarget(fisicaComponent.x, fisicaComponent.z, em, entidad, 1);
         for(auto& e : em.getEnemies(entidad)) {
             if(e.getId() == iaComponent.idFocoTarget){
                 enemigo = e;
                 break;
             }
         }
-        auto &fisicaComponentEnemigo = em.fisicas.get(enemigo.fisica_key);
+        fisicaComponentEnemigo = em.fisicas.get(enemigo.fisica_key);
     }
 
     float distanciaX = fisicaComponentEnemigo.x - fisicaComponent.x;
     float distanciaZ = fisicaComponentEnemigo.z - fisicaComponent.z;
 
-    fisicaComponent.vz = sign(distanciaX) * 0.1f;
-    fisicaComponent.vx = sign(distanciaZ) * 0.1f;
+    // fisicaComponent.vz = sign(distanciaX) * 0.1f;
+    // fisicaComponent.vx = sign(distanciaZ) * 0.1f;
+
+    if(distanciaX > 0){
+        fisicaComponent.moverDerecha = true;
+        fisicaComponent.moverIzquierda = false;
+    }else if(distanciaX < 0){
+        fisicaComponent.moverIzquierda = true;
+        fisicaComponent.moverDerecha = false;
+    }
+    if(distanciaZ > 0){
+        fisicaComponent.moverAbajo = true;
+        fisicaComponent.moverArriba = false;
+    }else if(distanciaZ < 0){
+        fisicaComponent.moverArriba = true;
+        fisicaComponent.moverAbajo = false;
+    }
 
     if(abs(distanciaX) + abs(distanciaZ) < 3){
         iaComponent.inPositionToFlash = true;
