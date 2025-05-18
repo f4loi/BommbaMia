@@ -92,6 +92,14 @@ bool BellotaEngine::motorEnFuncionamiento(){
     return !glfwWindowShouldClose(window); // Devuelve true mientras la ventana NO deba cerrarse
 }
 
+
+bool BellotaEngine::cerrarJuego(){
+    //cerramos el juego
+    glfwSetWindowShouldClose(window, true);
+    return true;
+}
+
+
 void BellotaEngine::actualizarPantalla(){
     double tiempoDeFinal = glfwGetTime();
     deltaTime = tiempoDeFinal - tiempoDeInicio;
@@ -117,6 +125,7 @@ void BellotaEngine::actualizarPantalla(){
 void BellotaEngine::configurarOpenGL(){
     glEnable(GL_DEPTH_TEST); // Habilita la prueba de profundidad
 }
+
 
 void BellotaEngine::limpiarPantalla(unsigned char r, unsigned char g, unsigned char b, unsigned char a){
     //los convertimos a floats

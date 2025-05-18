@@ -806,7 +806,7 @@ void ElMotorRaylib::gameRender(EntityManager &em,
     // 6) UI y HUD
     ImGuiRendeUI(em, mapMatrix, physics);
     dibujaHud(r);
-    dibujaBarraMoveOrDie(em);
+    //dibujaBarraMoveOrDie(em);
     dibujaTiempoInicial(contadorCuadrosSegundosIniciales, animacion);
     if(!pintura){
         mostrarInstrucciones(animacion, 0); //0 es la imagen de las explicacion del modo clásico
