@@ -514,7 +514,7 @@ void Juego::reset()
 void Juego::resetModo()
 {
     // Detener la música de la partida.
-
+    rondasPorEntidad.clear();
     eventSystem.clear();
     // Eliminar todas las entidades existentes.
     em.clear();
