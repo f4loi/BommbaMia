@@ -14,6 +14,7 @@ struct renderComponent
     float size{2.0f};         ///< Tamaño del cubo o esfera que representa la entidad.
     MiColor color{255, 255, 255, 255}; ///< Color del objeto, definido en formato RGBA.
     float rotacion{0.0f};
+    std::string modeloPersonaje;    ///< Ruta al modelo del personaje
     AlmondNode* SusDatosEnElArbol{nullptr}; //contiene la direccion al nodo del arbol que representa esta entidad
     
 

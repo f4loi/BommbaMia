@@ -191,9 +191,9 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
         // sino esta cargado en el arbol, lo cargo
         if (render.cargadoEnElArbol == false)
         {
-            const std::string &nombre = "assets/modelos/personajes.obj";
+            const std::string &nombre = render.modeloPersonaje;
             std::vector<std::string> rutasPersonaje;
-            rutasPersonaje.push_back("assets/modelos/personajes.obj");
+            rutasPersonaje.push_back(render.modeloPersonaje);
             // rutasPersonaje.push_back("assets/modelos/Personaje1 IDLE.obj");
             // rutasPersonaje.push_back("assets/modelos/bomba.obj");
             // rutasPersonaje.push_back("assets/modelos/pianola.obj");
@@ -366,13 +366,14 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
         {
             if (render.cargadoEnElArbol == false)
             {
-                const std::string &nombre = "assets/modelos/npc.obj";
+                const std::string &nombre = render.modeloPersonaje;
                 render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
                 render.cargadoEnElArbol = true;
             }
             else
             {
                 render.SusDatosEnElArbol->setTraslacion(glm::vec3(fisica.x, fisica.y, fisica.z));
+                render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, render.rotacion, 0.0f));
             }
         }
          if (fisica.esFantasma)
