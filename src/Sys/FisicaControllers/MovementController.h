@@ -18,7 +18,7 @@ public:
     void moverNPC(EntityManager& em);
 
     void moverFoco(Entity& player, const std::unordered_map<std::string, bool> &inputMap, EntityManager &em, CollisionController &collisionController, MapSystem &mapSystem);
-    void moverFocoNPC(EntityManager &em);
+    void moverFocoNPC(EntityManager &em, Entity& npc);
 
 private:
     bool isOnTileEnemy(float position, float tileSize, float velocity);

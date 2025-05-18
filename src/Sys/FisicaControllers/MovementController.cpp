@@ -325,9 +325,8 @@ void MovementController::moverNPC(EntityManager &em)
         {
             auto &fisica = em.fisicas.get(npc.fisica_key);
             if(fisica.esFantasma){
-                moverFocoNPC(em);
-            }
-            else{
+                moverFocoNPC(em, npc);
+            }else{
                 if(!fisica.esta_estuneado){
                     // Usamos ControlDeAcceleraccion2 para actualizar velocidades
                     // MiVector3 velocity = ControlDeAcceleraccion2(fisica);
@@ -350,29 +349,23 @@ void MovementController::moverNPC(EntityManager &em)
         }        
     }
 }
-void MovementController::moverFocoNPC(EntityManager &em){
-
-    for(auto &npc : em.getEntities())
-    {
-        if(npc.type == EntityType::NPC)
-        {
-            auto &fisica = em.fisicas.get(npc.fisica_key);
-            if(fisica.moverArriba){
-                fisica.vz = std::max(fisica.vz - fisica.az, -fisica.maxSpeed);
-            }
-            else if(fisica.moverAbajo){
-                fisica.vz = std::min(fisica.vz + fisica.az, fisica.maxSpeed);
-            }
-            else if(fisica.moverIzquierda){
-                fisica.vx = std::max(fisica.vx - fisica.ax, -fisica.maxSpeed);
-            }
-            else if(fisica.moverDerecha){
-                fisica.vx = std::min(fisica.vx + fisica.ax, fisica.maxSpeed);
-            }
-            fisica.nextX += fisica.vx;
-            fisica.nextZ += fisica.vz;
-            
-            moverEntity(em, npc);
-        }
+void MovementController::moverFocoNPC(EntityManager &em, Entity& npc){
+    auto &fisica = em.fisicas.get(npc.fisica_key);
+    if(fisica.moverArriba){
+        fisica.vz = std::max(fisica.vz - fisica.az, -fisica.maxSpeed);
     }
+    else if(fisica.moverAbajo){
+        fisica.vz = std::min(fisica.vz + fisica.az, fisica.maxSpeed);
+    }
+    else if(fisica.moverIzquierda){
+        fisica.vx = std::max(fisica.vx - fisica.ax, -fisica.maxSpeed);
+    }
+    else if(fisica.moverDerecha){
+        fisica.vx = std::min(fisica.vx + fisica.ax, fisica.maxSpeed);
+    }
+    fisica.nextX += fisica.vx;
+    fisica.nextZ += fisica.vz;
+    
+    moverEntity(em, npc);
+
 }
