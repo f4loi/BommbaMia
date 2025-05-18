@@ -5,18 +5,22 @@
 // #include <vector>
 #include <unordered_map>
 #include <algorithm>
+#include <math.h>
 
 class Heuristics {
     public:
-        virtual double estimate (Nodo* current, Nodo* goal) const = 0;  
+        virtual float estimate(Nodo* current, Nodo* goal) const = 0;  
 };
 
 // Heurística simple
 class SimpleHeuristic : public Heuristics {
 public:
-    double estimate(Nodo *current, Nodo *goal) const override
-    {
-        return 0;
+    float estimate(Nodo* current, Nodo* goal) const override{
+        float d_max = 18.0;
+        float distancia = std::sqrt(std::pow(goal->getPosX() - current->getPosX(), 2) + std::pow(goal->getPosY() - current->getPosY(), 2));
+        float res = distancia / d_max;
+        if(res>1) {res = 1;}
+        return res;
     }
 };
 
