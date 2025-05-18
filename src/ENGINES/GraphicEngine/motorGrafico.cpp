@@ -259,12 +259,14 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
                 }
                 render.animacionYaIniciada = true;
             }
-            if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_B) == GLFW_PRESS)
+            if (render.animacion == 2 && render.animacionYaIniciada == false)
             {
                 if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
                 {
                     entidadAnim->reproducirAnimacion("colocarBombas");
+                    entidadAnim->setFPS(6.0f);
                 }
+                render.animacionYaIniciada = true;
             }
             if (render.animacion == 3 && render.animacionYaIniciada == false)
             {
@@ -401,12 +403,12 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
             if (render.cargadoEnElArbol == false)
             {
                 const std::string &nombre = render.modeloPersonaje;
-                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y-1, fisica.z, nombre);
                 render.cargadoEnElArbol = true;
             }
             else
             {
-                render.SusDatosEnElArbol->setTraslacion(glm::vec3(fisica.x, fisica.y, fisica.z));
+                render.SusDatosEnElArbol->setTraslacion(glm::vec3(fisica.x, fisica.y-1, fisica.z));
                 render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, render.rotacion, 0.0f));
             }
         }
