@@ -333,6 +333,9 @@ void MovementController::moverNPC(EntityManager &em)
                     // Actualizamos la posición del NPC
                     fisica.x += fisica.vz;
                     fisica.z += fisica.vx;
+
+                    fisica.nextX = fisica.x;
+                    fisica.nextZ = fisica.z;
                     if(isOnTileEnemy(fisica.x, 2.0f, 0.15f)){
                         fisica.tileX = static_cast<int>(fisica.x / 2);
                     }
@@ -357,7 +360,8 @@ void MovementController::moverFocoNPC(EntityManager &em, Entity& npc){
     else if(fisica.moverAbajo){
         fisica.vz = std::min(fisica.vz + fisica.az, fisica.maxSpeed);
     }
-    else if(fisica.moverIzquierda){
+    
+    if(fisica.moverIzquierda){
         fisica.vx = std::max(fisica.vx - fisica.ax, -fisica.maxSpeed);
     }
     else if(fisica.moverDerecha){

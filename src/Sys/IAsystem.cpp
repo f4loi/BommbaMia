@@ -1062,23 +1062,16 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
     if(distanciaX > 0){
         fisicaComponent.moverDerecha = true;
         fisicaComponent.moverIzquierda = false;
-        fisicaComponent.moverAbajo = false;
-        fisicaComponent.moverArriba = false;
     }else if(distanciaX < 0){
         fisicaComponent.moverIzquierda = true;
         fisicaComponent.moverDerecha = false;
-        fisicaComponent.moverAbajo = false;
-        fisicaComponent.moverArriba = false;
-    }else if(distanciaZ > 0){
+    }
+    if(distanciaZ > 0){
         fisicaComponent.moverAbajo = true;
         fisicaComponent.moverArriba = false;
-        fisicaComponent.moverDerecha = false;
-        fisicaComponent.moverIzquierda = false;
     }else if(distanciaZ < 0){
         fisicaComponent.moverArriba = true;
         fisicaComponent.moverAbajo = false;
-        fisicaComponent.moverDerecha = false;
-        fisicaComponent.moverIzquierda = false;
     }
 
     if(abs(distanciaX) + abs(distanciaZ) < 3){
