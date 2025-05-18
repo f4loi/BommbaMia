@@ -1,10 +1,19 @@
 var searchData=
 [
-  ['unloadallbanks_0',['unloadAllBanks',['../d1/dfe/classAlmondSE.html#acd1f00f5c73f2d396cd76c032275cb4e',1,'AlmondSE::unloadAllBanks()'],['../d9/dc8/classFmodSoundEngine.html#a3284066622dee608559f480bf1abf180',1,'FmodSoundEngine::unloadAllBanks()']]],
-  ['unloadbanksforscene_1',['unloadBanksForScene',['../d1/dfe/classAlmondSE.html#a8b6e81db6a9445cabe71be49ce1f1c33',1,'AlmondSE::unloadBanksForScene()'],['../d9/dc8/classFmodSoundEngine.html#afe3cf1de118dccf853c0a9c680f05317',1,'FmodSoundEngine::unloadBanksForScene()']]],
-  ['update_2',['update',['../d1/dfe/classAlmondSE.html#a4ef9c00bd792eb8d7e7a4b3161bbdcea',1,'AlmondSE::update()'],['../d9/dc8/classFmodSoundEngine.html#abac6f4ac2d2225b2b538ff4c03e9c66b',1,'FmodSoundEngine::update()']]],
-  ['updateboundingbox_3',['updateBoundingBox',['../da/d45/structfisicaComponent.html#a2938bdc9dd8f0eaad7a21bdc25fbc815',1,'fisicaComponent']]],
-  ['updatesiguientebb_4',['updateSiguienteBB',['../da/d45/structfisicaComponent.html#a47e87ec76baa77bb21d1f2460a7d88df',1,'fisicaComponent']]],
-  ['updatesoundparameters_5',['updateSoundParameters',['../d1/dfe/classAlmondSE.html#af852710729296d24a2795ff0afa2dcdb',1,'AlmondSE::updateSoundParameters()'],['../d9/dc8/classFmodSoundEngine.html#aeb7eb2898bc2a60e37733c4fd16ec0ef',1,'FmodSoundEngine::updateSoundParameters()']]],
-  ['utilityselector_6',['UtilitySelector',['../d6/df6/classUtilitySelector.html',1,'']]]
+  ['target_0',['target',['../d8/d00/classAlmondEntidadCamara.html#a9dc3f7b3d3b000304b03dcdfe741d379',1,'AlmondEntidadCamara']]],
+  ['task_1',['Task',['../d6/d9c/classTask.html',1,'']]],
+  ['texcoords_2',['TexCoords',['../db/d3c/structAlmondVertex.html#a625eb886015e472d47423f758868b4a6',1,'AlmondVertex']]],
+  ['tiempoanterior_3',['tiempoAnterior',['../d5/dcc/classBellotaEngine.html#a1cdc335996dced28448e9fad5e9d0c03',1,'BellotaEngine']]],
+  ['tiempocarga_4',['tiempoCarga',['../da/d45/structfisicaComponent.html#a7f098bc1403a61c810074bfcafdf7034',1,'fisicaComponent']]],
+  ['tiempodeinicio_5',['tiempoDeInicio',['../d5/dcc/classBellotaEngine.html#a98232fa911f161353327c181a6db11f8',1,'BellotaEngine']]],
+  ['tiempoporframe_6',['tiempoPorFrame',['../d5/dcc/classBellotaEngine.html#a95f37f9ba1e68ecaddcba380db83016e',1,'BellotaEngine']]],
+  ['tiempototalbomba_7',['tiempoTotalBomba',['../d3/da8/structbombaComponent.html#a7acc61b9b440632f371d2df12522bb19',1,'bombaComponent']]],
+  ['tilex_8',['tileX',['../d1/d8c/structExplosionRastro.html#a5fa0dee5f19c44a843bdf65061d8aeea',1,'ExplosionRastro::tileX'],['../da/d45/structfisicaComponent.html#adaf9fd19f7d529fc5896cd6ec6e6d3ac',1,'fisicaComponent::tileX']]],
+  ['tilez_9',['tileZ',['../d1/d8c/structExplosionRastro.html#a7ca386b4cefc87ee870ed8738eb40da1',1,'ExplosionRastro::tileZ'],['../da/d45/structfisicaComponent.html#a0cedfe77e78495031c76954499a036a1',1,'fisicaComponent::tileZ']]],
+  ['tipo_10',['tipo',['../d4/d77/classAlmondShader.html#a9dde232eba8bdda9adb5d2365d01ade7',1,'AlmondShader']]],
+  ['traslacion_11',['traslacion',['../db/ddb/classAlmondNode.html#a3803a55864d961fba32f859df72a0eb3',1,'AlmondNode']]],
+  ['trasladar_12',['trasladar',['../db/ddb/classAlmondNode.html#a482cdd9a2b2d01c9f755e39d96f40b97',1,'AlmondNode']]],
+  ['tx_13',['TX',['../d3/da8/structbombaComponent.html#a081a8ea441c80f85f5af7b2d95115b2c',1,'bombaComponent']]],
+  ['type_14',['type',['../d3/db3/structEntity.html#a4bc4656e671f86ebd33eaa78d1855ea9',1,'Entity::type'],['../d6/d54/structpowerUpComponent.html#a213d824458699a13ab12d5bc9db03103',1,'powerUpComponent::type']]],
+  ['tz_15',['TZ',['../d3/da8/structbombaComponent.html#a567f2949602a61e9332cb478a9dfa0f4',1,'bombaComponent']]]
 ];

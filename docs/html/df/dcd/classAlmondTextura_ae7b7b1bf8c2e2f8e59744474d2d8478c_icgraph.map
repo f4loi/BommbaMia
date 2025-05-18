@@ -1,0 +1,9 @@
+<map id="AlmondTextura::getId" name="AlmondTextura::getId">
+<area shape="rect" id="Node000001" title="Obtiene el ID OpenGL de la textura." alt="" coords="505,36,665,64"/>
+<area shape="rect" id="Node000002" href="$d0/d97/structSubMalla.html#addd15e2089185ff8f27f38e298c4991c" title="Método de dibujado que hereda de la clase Entidad." alt="" coords="299,5,420,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="489,39,420,30,421,25,490,34"/>
+<area shape="rect" id="Node000003" href="$d5/dcc/classBellotaEngine.html#ac043236ac1343fef1878b0a0f4eb0bea" title="Pinta un sprite en pantalla con textura, posición, escala, rotación y color, en esta funcion hago el ..." alt="" coords="262,57,457,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="490,65,458,69,457,64,489,60"/>
+<area shape="rect" id="Node000004" href="$d5/dcc/classBellotaEngine.html#a37e266e221377daaccbc9ba8f1b85ae6" title="Funcion para el dibujado de textos." alt="" coords="5,57,214,102"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="246,82,214,82,214,76,246,76"/>
+</map>

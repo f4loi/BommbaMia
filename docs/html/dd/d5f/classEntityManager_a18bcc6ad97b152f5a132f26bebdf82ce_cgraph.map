@@ -1,0 +1,5 @@
+<map id="EntityManager::getPinturaId" name="EntityManager::getPinturaId">
+<area shape="rect" id="Node000001" title="Te devuelve el numero con el cual esta pintando el modo pintura esa partida una entidad." alt="" coords="5,5,209,33"/>
+<area shape="rect" id="Node000002" href="$dd/d5f/classEntityManager.html#ac4bdee989902b17996ab53b9db680805" title="Obtiene una entidad por su ID." alt="" coords="257,5,440,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,16,241,16,241,22,209,22"/>
+</map>

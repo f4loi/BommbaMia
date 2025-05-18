@@ -1,10 +1,11 @@
 var searchData=
 [
-  ['siguientebb_0',['siguienteBB',['../da/d45/structfisicaComponent.html#ac8bc32317076e28418ec483e9082a42e',1,'fisicaComponent']]],
-  ['siguientecaminox_1',['siguienteCaminoX',['../d9/d44/structiaComponent.html#abe7b2d19baf0d5b992d9dce6d31a80b0',1,'iaComponent']]],
-  ['siguientecaminoz_2',['siguienteCaminoZ',['../d9/d44/structiaComponent.html#ad9223a00826f61f94829de0dc584d8c2',1,'iaComponent']]],
-  ['size_3',['size',['../da/d45/structfisicaComponent.html#ac877619485e79fa2f415d411eb606931',1,'fisicaComponent::size'],['../dd/d0f/structrenderComponent.html#aad2da52608a8f4c4052b90a254812570',1,'renderComponent::size']]],
-  ['slicestep_4',['sliceStep',['../d9/d44/structiaComponent.html#ac2ba2faa45fbe5ec75c5eaf99efa3c6b',1,'iaComponent']]],
-  ['sound_5fkey_5',['sound_key',['../d3/db3/structEntity.html#a8369fa976e0fd3efaf514b538e6ebdcb',1,'Entity']]],
-  ['sounds_6',['sounds',['../dd/d5f/classEntityManager.html#ac3c60ba4e7eff945fa5e98d21caff2a6',1,'EntityManager']]]
+  ['range_0',['range',['../da/d45/structfisicaComponent.html#a4e54999d717c5e263d2c019fad552cd1',1,'fisicaComponent']]],
+  ['recursos_1',['recursos',['../d7/dbd/classAlmondGestorRecursos.html#a845eb2c7f8cf2a39abc344281fe68183',1,'AlmondGestorRecursos']]],
+  ['remainingtime_2',['remainingTime',['../d1/d8c/structExplosionRastro.html#a2aa7523596ccb77075d8ca712ac9f7ae',1,'ExplosionRastro']]],
+  ['render_5fkey_3',['render_key',['../d3/db3/structEntity.html#ae7b7b279e25e3ae6bdddfdf1b21124b1',1,'Entity']]],
+  ['renders_4',['renders',['../dd/d5f/classEntityManager.html#ab37d6a638c094ed80494035cb5789677',1,'EntityManager']]],
+  ['respawn_5',['respawn',['../da/d45/structfisicaComponent.html#a0b855e3291d10e4e66ec8f1a942233af',1,'fisicaComponent']]],
+  ['respawnz_6',['respawnZ',['../da/d45/structfisicaComponent.html#a14608801480b8398d4ad477668881bff',1,'fisicaComponent']]],
+  ['rotacion_7',['rotacion',['../db/ddb/classAlmondNode.html#a755418db17b915d5f7312dc2a36c0ad5',1,'AlmondNode']]]
 ];

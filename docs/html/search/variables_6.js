@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['hashuidapath_0',['hasHuidaPath',['../d9/d44/structiaComponent.html#ab36678cba8403393f942bfd0b881dc55',1,'iaComponent']]],
-  ['haspath_1',['hasPath',['../d9/d44/structiaComponent.html#a673a5757f6c769901508a5096b905bad',1,'iaComponent']]]
+  ['gestor_0',['gestor',['../d5/dcc/classBellotaEngine.html#acf744f5281b6c843e6a2e52ed50dc3a9',1,'BellotaEngine']]],
+  ['gestorguardado_1',['gestorGuardado',['../d6/d9e/classAlmondEntidadModelo.html#af760af55fff21c6ab9900db0eaf3513f',1,'AlmondEntidadModelo::gestorGuardado'],['../d1/d21/classAlmondMalla.html#a6d90abdb60e93daa8b45b808b202170e',1,'AlmondMalla::gestorGuardado']]]
 ];

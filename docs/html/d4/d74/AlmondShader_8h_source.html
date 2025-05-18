@@ -121,54 +121,50 @@ $(function(){initNavTree('d4/d74/AlmondShader_8h_source.html','../../'); initRes
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;assimp/Importer.hpp&gt;</span></div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;assimp/scene.h&gt;</span></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;assimp/postprocess.h&gt;</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">enum</span> AlmondShaderType{</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    VERTEX,</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    FRAGMENT</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>};</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
-<div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="../../d4/d77/classAlmondShader.html">   23</a></span><span class="keyword">class </span>AlmondShader : <span class="keyword">public</span> <a class="code hl_class" href="../../db/d82/classAlmondRecurso.html">AlmondRecurso</a></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>{</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    AlmondShader();</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    ~AlmondShader();</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="comment">//constructor predefinido</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    AlmondShader(<span class="keyword">const</span> std::string&amp; nombre);</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keywordtype">void</span> cargarFichero (<span class="keyword">const</span> std::string&amp; nombre) <span class="keyword">override</span>; </div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    AlmondShaderType tipo;</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    GLuint shaderProgram; <span class="comment">// Programa de shaders // ID del programa de shaders</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keywordtype">void</span> usar();</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordtype">void</span> cargarShadersDesdeArchivo(<span class="keyword">const</span> std::string&amp; rutaArchivo, std::string&amp; stringShaderCode);</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    GLuint compilarShaders(<span class="keyword">const</span> std::string&amp; shaderCode, AlmondShaderType tipo); </div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    GLuint compilarShader(<span class="keyword">const</span> std::string&amp; codigoFuente, GLenum tipoShader);</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="comment">//MENSAJE PARA JUAN CREA UN GET DEl GLuint del shader, NO es el shaderprogram, es el que se crea en compilarShader-----------------------------------------------------------------------</span></div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    GLuint getShader();</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="comment">// GLuint compilarShader(GLenum tipo, const std::string&amp; codigo);</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="comment">// std::string leerArchivo(const std::string&amp; ruta);</span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="comment">// Métodos para asignar valor a uniforms</span></div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="comment">// setInt</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="comment">// setFloat</span></div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="comment">// setMat4 ...</span></div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="comment">//variables</span></div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="comment">//int id (glCreateProgram)</span></div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    </div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>};</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">enum</span> AlmondShaderType{</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    VERTEX,     </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    FRAGMENT    </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>};</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="foldopen" id="foldopen00033" data-start="{" data-end="};">
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="../../d4/d77/classAlmondShader.html">   33</a></span><span class="keyword">class </span><a class="code hl_function" href="../../d4/d77/classAlmondShader.html#a7f4011f8b3579815ab845b0daf766126">AlmondShader</a> : <span class="keyword">public</span> <a class="code hl_class" href="../../db/d82/classAlmondRecurso.html">AlmondRecurso</a></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>{</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <a class="code hl_function" href="../../d4/d77/classAlmondShader.html#a7f4011f8b3579815ab845b0daf766126">AlmondShader</a>();</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <a class="code hl_function" href="../../d4/d77/classAlmondShader.html#a42ebf0c95a8906d5726dd05b1bd069b1">~AlmondShader</a>();</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="comment">//constructor predefinido</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <a class="code hl_function" href="../../d4/d77/classAlmondShader.html#a7f4011f8b3579815ab845b0daf766126">AlmondShader</a>(<span class="keyword">const</span> std::string&amp; <a class="code hl_variable" href="../../db/d82/classAlmondRecurso.html#ab7d120bf65ecdd7a1682815858df55e4">nombre</a>);</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d77/classAlmondShader.html#a413d99eaeb21615489930d000cdec3d4">cargarFichero</a> (<span class="keyword">const</span> std::string&amp; <a class="code hl_variable" href="../../db/d82/classAlmondRecurso.html#ab7d120bf65ecdd7a1682815858df55e4">nombre</a>) <span class="keyword">override</span>; </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d77/classAlmondShader.html#a8346f89420b545ef95e21575d459a56e">usar</a>();</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d4/d77/classAlmondShader.html#a0bdf6a46e8c077fa9bc25d771101e483">cargarShadersDesdeArchivo</a>(<span class="keyword">const</span> std::string&amp; rutaArchivo, std::string&amp; stringShaderCode);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    GLuint <a class="code hl_function" href="../../d4/d77/classAlmondShader.html#a4c7ef27203ba1b37a014eec7e65ddaa7">compilarShaders</a>(<span class="keyword">const</span> std::string&amp; shaderCode, AlmondShaderType <a class="code hl_variable" href="../../d4/d77/classAlmondShader.html#a9dde232eba8bdda9adb5d2365d01ade7">tipo</a>); </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    GLuint <a class="code hl_function" href="../../d4/d77/classAlmondShader.html#a181033cb97a89f1ead46972464aa284b">compilarShader</a>(<span class="keyword">const</span> std::string&amp; codigoFuente, GLenum tipoShader);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    GLuint <a class="code hl_function" href="../../d4/d77/classAlmondShader.html#aded14087d968da1c81fca03152a1ca56">getShader</a>();</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>   </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="../../d4/d77/classAlmondShader.html#a9dde232eba8bdda9adb5d2365d01ade7">   85</a></span>    AlmondShaderType <a class="code hl_variable" href="../../d4/d77/classAlmondShader.html#a9dde232eba8bdda9adb5d2365d01ade7">tipo</a>;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="../../d4/d77/classAlmondShader.html#ab5b4788b54c3e37abfd763d5cd50e552">   87</a></span>    GLuint <a class="code hl_variable" href="../../d4/d77/classAlmondShader.html#ab5b4788b54c3e37abfd763d5cd50e552">shaderProgram</a>; <span class="comment">// Programa de shaders // ID del programa de shaders</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    </div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    </div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>};</div>
 </div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="preprocessor">#endif </span></div>
-<div class="ttc" id="aclassAlmondRecurso_html"><div class="ttname"><a href="../../db/d82/classAlmondRecurso.html">AlmondRecurso</a></div><div class="ttdef"><b>Definition</b> AlmondRecurso.h:11</div></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="preprocessor">#endif </span></div>
+<div class="ttc" id="aclassAlmondRecurso_html"><div class="ttname"><a href="../../db/d82/classAlmondRecurso.html">AlmondRecurso</a></div><div class="ttdoc">AlmondRecurso Clase base abstracta para todos los recursos del sistema Almond.</div><div class="ttdef"><b>Definition</b> AlmondRecurso.h:18</div></div>
+<div class="ttc" id="aclassAlmondRecurso_html_ab7d120bf65ecdd7a1682815858df55e4"><div class="ttname"><a href="../../db/d82/classAlmondRecurso.html#ab7d120bf65ecdd7a1682815858df55e4">AlmondRecurso::nombre</a></div><div class="ttdeci">std::string nombre</div><div class="ttdoc">Nombre del recurso, variable de tipo protected (usado como identificador o referencia en el sistema)</div><div class="ttdef"><b>Definition</b> AlmondRecurso.h:52</div></div>
+<div class="ttc" id="aclassAlmondShader_html_a0bdf6a46e8c077fa9bc25d771101e483"><div class="ttname"><a href="../../d4/d77/classAlmondShader.html#a0bdf6a46e8c077fa9bc25d771101e483">AlmondShader::cargarShadersDesdeArchivo</a></div><div class="ttdeci">void cargarShadersDesdeArchivo(const std::string &amp;rutaArchivo, std::string &amp;stringShaderCode)</div><div class="ttdoc">Lee el archivo fuente y extrae el código del shader.</div><div class="ttdef"><b>Definition</b> AlmondShader.cpp:35</div></div>
+<div class="ttc" id="aclassAlmondShader_html_a181033cb97a89f1ead46972464aa284b"><div class="ttname"><a href="../../d4/d77/classAlmondShader.html#a181033cb97a89f1ead46972464aa284b">AlmondShader::compilarShader</a></div><div class="ttdeci">GLuint compilarShader(const std::string &amp;codigoFuente, GLenum tipoShader)</div><div class="ttdoc">Compila un shader individual.</div><div class="ttdef"><b>Definition</b> AlmondShader.cpp:74</div></div>
+<div class="ttc" id="aclassAlmondShader_html_a413d99eaeb21615489930d000cdec3d4"><div class="ttname"><a href="../../d4/d77/classAlmondShader.html#a413d99eaeb21615489930d000cdec3d4">AlmondShader::cargarFichero</a></div><div class="ttdeci">void cargarFichero(const std::string &amp;nombre) override</div><div class="ttdoc">Sobrescribe la funcion de la clase recurso.Carga y compila un shader desde el archivo dado.</div><div class="ttdef"><b>Definition</b> AlmondShader.cpp:18</div></div>
+<div class="ttc" id="aclassAlmondShader_html_a42ebf0c95a8906d5726dd05b1bd069b1"><div class="ttname"><a href="../../d4/d77/classAlmondShader.html#a42ebf0c95a8906d5726dd05b1bd069b1">AlmondShader::~AlmondShader</a></div><div class="ttdeci">~AlmondShader()</div><div class="ttdoc">Destructor que libera el shader.</div><div class="ttdef"><b>Definition</b> AlmondShader.cpp:9</div></div>
+<div class="ttc" id="aclassAlmondShader_html_a4c7ef27203ba1b37a014eec7e65ddaa7"><div class="ttname"><a href="../../d4/d77/classAlmondShader.html#a4c7ef27203ba1b37a014eec7e65ddaa7">AlmondShader::compilarShaders</a></div><div class="ttdeci">GLuint compilarShaders(const std::string &amp;shaderCode, AlmondShaderType tipo)</div><div class="ttdoc">Lee el archivo fuente y extrae el código del shader, luego se usara la funcion de compilarShader para...</div><div class="ttdef"><b>Definition</b> AlmondShader.cpp:62</div></div>
+<div class="ttc" id="aclassAlmondShader_html_a7f4011f8b3579815ab845b0daf766126"><div class="ttname"><a href="../../d4/d77/classAlmondShader.html#a7f4011f8b3579815ab845b0daf766126">AlmondShader::AlmondShader</a></div><div class="ttdeci">AlmondShader()</div><div class="ttdoc">Constructor por defecto.</div><div class="ttdef"><b>Definition</b> AlmondShader.cpp:6</div></div>
+<div class="ttc" id="aclassAlmondShader_html_a8346f89420b545ef95e21575d459a56e"><div class="ttname"><a href="../../d4/d77/classAlmondShader.html#a8346f89420b545ef95e21575d459a56e">AlmondShader::usar</a></div><div class="ttdeci">void usar()</div><div class="ttdoc">Activa el shader para su uso con OpenGL.</div><div class="ttdef"><b>Definition</b> AlmondShader.cpp:30</div></div>
+<div class="ttc" id="aclassAlmondShader_html_a9dde232eba8bdda9adb5d2365d01ade7"><div class="ttname"><a href="../../d4/d77/classAlmondShader.html#a9dde232eba8bdda9adb5d2365d01ade7">AlmondShader::tipo</a></div><div class="ttdeci">AlmondShaderType tipo</div><div class="ttdoc">Tipo actual del shader cargado (VERTEX o FRAGMENT)</div><div class="ttdef"><b>Definition</b> AlmondShader.h:85</div></div>
+<div class="ttc" id="aclassAlmondShader_html_ab5b4788b54c3e37abfd763d5cd50e552"><div class="ttname"><a href="../../d4/d77/classAlmondShader.html#ab5b4788b54c3e37abfd763d5cd50e552">AlmondShader::shaderProgram</a></div><div class="ttdeci">GLuint shaderProgram</div><div class="ttdoc">ID del programa de shader generado con OpenGL.</div><div class="ttdef"><b>Definition</b> AlmondShader.h:87</div></div>
+<div class="ttc" id="aclassAlmondShader_html_aded14087d968da1c81fca03152a1ca56"><div class="ttname"><a href="../../d4/d77/classAlmondShader.html#aded14087d968da1c81fca03152a1ca56">AlmondShader::getShader</a></div><div class="ttdeci">GLuint getShader()</div><div class="ttdoc">Devuelve el ID del shader compilado.</div><div class="ttdef"><b>Definition</b> AlmondShader.cpp:94</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

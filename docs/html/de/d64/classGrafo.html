@@ -141,10 +141,60 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>printConexionesNodos<
 <tr class="memitem:acd7151396567728ae14413b5d28aa5a9" id="r_acd7151396567728ae14413b5d28aa5a9"><td class="memItemLeft" align="right" valign="top"><a id="acd7151396567728ae14413b5d28aa5a9" name="acd7151396567728ae14413b5d28aa5a9"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>limpiarNodos</b> ()</td></tr>
 <tr class="separator:acd7151396567728ae14413b5d28aa5a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6bba0176445bd3eefc8e281dba337e4e" id="r_a6bba0176445bd3eefc8e281dba337e4e"><td class="memItemLeft" align="right" valign="top"><a id="a6bba0176445bd3eefc8e281dba337e4e" name="a6bba0176445bd3eefc8e281dba337e4e"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>actualizarZonaInfluencia</b> (int x, int y, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa)</td></tr>
-<tr class="separator:a6bba0176445bd3eefc8e281dba337e4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1bfcd25aa57a13404610bb104523ee0" id="r_aa1bfcd25aa57a13404610bb104523ee0"><td class="memItemLeft" align="right" valign="top"><a id="aa1bfcd25aa57a13404610bb104523ee0" name="aa1bfcd25aa57a13404610bb104523ee0"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>actualizarZonaInfluencia</b> (int x, int y, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa, bool poner_quitar)</td></tr>
+<tr class="separator:aa1bfcd25aa57a13404610bb104523ee0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a16d4451ccac896cd8e0c0a8bb79a30b9" id="r_a16d4451ccac896cd8e0c0a8bb79a30b9"><td class="memItemLeft" align="right" valign="top"><a id="a16d4451ccac896cd8e0c0a8bb79a30b9" name="a16d4451ccac896cd8e0c0a8bb79a30b9"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>inicializarNidos</b> ()</td></tr>
+<tr class="separator:a16d4451ccac896cd8e0c0a8bb79a30b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8bad9d678c3d67436e4f2175018aecd8" id="r_a8bad9d678c3d67436e4f2175018aecd8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8bad9d678c3d67436e4f2175018aecd8">nodoInNido</a> (<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> &amp;nodo) const</td></tr>
+<tr class="separator:a8bad9d678c3d67436e4f2175018aecd8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac78d03f6170a3400c7c0f781147fb138" id="r_ac78d03f6170a3400c7c0f781147fb138"><td class="memItemLeft" align="right" valign="top"><a id="ac78d03f6170a3400c7c0f781147fb138" name="ac78d03f6170a3400c7c0f781147fb138"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>recursivaIncluirNodosEnNidos</b> (<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> &amp;nodo, int idNido)</td></tr>
+<tr class="separator:ac78d03f6170a3400c7c0f781147fb138"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6fd364362690dd16b7b2b5819adc160c" id="r_a6fd364362690dd16b7b2b5819adc160c"><td class="memItemLeft" align="right" valign="top"><a id="a6fd364362690dd16b7b2b5819adc160c" name="a6fd364362690dd16b7b2b5819adc160c"></a>
+std::vector&lt; <a class="el" href="../../d0/d52/classNodo.html">Nodo</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>buscarNidoPorNodo</b> (<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *nodo) const</td></tr>
+<tr class="separator:a6fd364362690dd16b7b2b5819adc160c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a156a6e578c066dd8609a916951641b70" id="r_a156a6e578c066dd8609a916951641b70"><td class="memItemLeft" align="right" valign="top"><a id="a156a6e578c066dd8609a916951641b70" name="a156a6e578c066dd8609a916951641b70"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><b>buscarIdNidoPorNodo</b> (<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *nodo) const</td></tr>
+<tr class="separator:a156a6e578c066dd8609a916951641b70"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4904c6138b685ee7edb1f3bf7a2eb4aa" id="r_a4904c6138b685ee7edb1f3bf7a2eb4aa"><td class="memItemLeft" align="right" valign="top"><a id="a4904c6138b685ee7edb1f3bf7a2eb4aa" name="a4904c6138b685ee7edb1f3bf7a2eb4aa"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><b>buscarIdNidoPorPos</b> (int x, int y) const</td></tr>
+<tr class="separator:a4904c6138b685ee7edb1f3bf7a2eb4aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:add18cc61447685bd61efb2f6030aac9f" id="r_add18cc61447685bd61efb2f6030aac9f"><td class="memItemLeft" align="right" valign="top"><a id="add18cc61447685bd61efb2f6030aac9f" name="add18cc61447685bd61efb2f6030aac9f"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>integrarNodoInNido</b> (<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> &amp;nodo)</td></tr>
+<tr class="separator:add18cc61447685bd61efb2f6030aac9f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afcfb6274784ae434bb2102257d3be9fd" id="r_afcfb6274784ae434bb2102257d3be9fd"><td class="memItemLeft" align="right" valign="top"><a id="afcfb6274784ae434bb2102257d3be9fd" name="afcfb6274784ae434bb2102257d3be9fd"></a>
+std::vector&lt; <a class="el" href="../../d0/d52/classNodo.html">Nodo</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>getNido</b> (int id) const</td></tr>
+<tr class="separator:afcfb6274784ae434bb2102257d3be9fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<h2 class="groupheader">Documentación de funciones miembro</h2>
+<a id="a8bad9d678c3d67436e4f2175018aecd8" name="a8bad9d678c3d67436e4f2175018aecd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8bad9d678c3d67436e4f2175018aecd8">&#9670;&#160;</a></span>nodoInNido()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Grafo::nodoInNido </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d0/d52/classNodo.html">Nodo</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>nodo</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">nodo</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true </dd>
+<dd>
+false </dd></dl>
+
+</div>
+</div>
 <hr/>La documentación de esta clase está generada de los siguientes archivos:<ul>
 <li>src/utils/<a class="el" href="../../d6/df3/graph_8h_source.html">graph.h</a></li>
 <li>src/utils/<b>graph.cpp</b></li>

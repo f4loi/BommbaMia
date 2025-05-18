@@ -1,0 +1,9 @@
+<map id="BellotaEngine::configurarOpenGL" name="BellotaEngine::configurarOpenGL">
+<area shape="rect" id="Node000001" title="Configura parámetros básicos de OpenGL." alt="" coords="493,24,677,68"/>
+<area shape="rect" id="Node000002" href="$d5/dcc/classBellotaEngine.html#a5d8743ddf78210f777aae5eb436bcd10" title="Inicializa todos los componentes del motor." alt="" coords="263,24,445,68"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="478,48,446,48,446,43,478,43"/>
+<area shape="rect" id="Node000003" href="$d5/dcc/classBellotaEngine.html#a1b4d7197df1c187a57228d8b5bef9835" title="Constructor por defecto." alt="" coords="5,5,215,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="247,37,215,33,216,28,247,31"/>
+<area shape="rect" id="Node000004" href="$d5/dcc/classBellotaEngine.html#a87a0427477a0dbf405be3c1e26c1d401" title="Constructor de BellotaEngine." alt="" coords="5,57,215,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="247,60,216,63,215,58,247,54"/>
+</map>

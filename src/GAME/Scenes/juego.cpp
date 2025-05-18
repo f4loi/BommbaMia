@@ -706,102 +706,16 @@ void Juego::comprobarEscena(EntityManager &em)
 {
     int rondasTotales = gameplay.getRondasTotales();
 
-    // 1) Recuperar todos los players y NPCs
+    
     auto players = em.getEntitiesByType(EntityType::PLAYER);
     auto npcs = em.getEntitiesByType(EntityType::NPC);
-    size_t totalNPCs = npcs.size(); // número al inicio de la ronda
-
-    // 2) Contar cuántos quedan vivos de cada tipo y guardar el último vivo
-    size_t vivosPlayers = 0;
-    Entity ultimoPlayerVivo;
-    for (auto &pl : players)
+    
+    for(auto &p : players)
     {
-        auto &f = em.fisicas.get(pl.fisica_key);
-        if (f.vida > 0.0f)
-        {
-            vivosPlayers++;
-            ultimoPlayerVivo = pl;
-        }
+
     }
 
-    size_t vivosNPCs = 0;
-    Entity ultimoNPCVivo;
-    for (auto &nc : npcs)
-    {
-        auto &f = em.fisicas.get(nc.fisica_key);
-        if (f.vida > 0.0f)
-        {
-            vivosNPCs++;
-            ultimoNPCVivo = nc;
-        }
-    }
-
-    // 3) Si sólo queda UNA entidad viva en total → fin de ronda inmediato
-    if (vivosPlayers + vivosNPCs == 1)
-    {
-        bool ganoPlayer = (vivosPlayers == 1);
-        Entity &ganador = ganoPlayer ? ultimoPlayerVivo : ultimoNPCVivo;
-        finalizarRonda(ganoPlayer, ganador.getId());
-        reset();
-        return;
-    }
-
-    // 4) Win/GameOver por rondas completas
-    if (contPlayer == rondasTotales)
-    {
-        contPlayer = contNPC = contNPC2 = contNPC3 = 0;
-        numPlayers = 0;
-        boolInit = false;
-        resetModo();
-        getESM()->SetAnterior(1);
-        getESM()->cambiarEstado("Win");
-        return;
-    }
-    std::array<int *, 3> conts = {&contNPC, &contNPC2, &contNPC3};
-    for (size_t i = 0; i < npcs.size() && i < conts.size(); ++i)
-    {
-        if (*conts[i] == rondasTotales)
-        {
-            gameplay.determinarGanadorNPC(npcs[i].getId());
-            contPlayer = contNPC = contNPC2 = contNPC3 = 0;
-            numPlayers = 0;
-            boolInit = false;
-            getESM()->SetAnterior(1);
-            getESM()->cambiarEstado("GameOver");
-            return;
-        }
-    }
-
-    // 5) Sólo si había NPCs al inicio Y ahora no queda ninguno → gana el último player vivo
-    if (totalNPCs > 0 && vivosNPCs == 0 && vivosPlayers > 0)
-    {
-        finalizarRonda(true, ultimoPlayerVivo.getId());
-        reset();
-        return;
-    }
-
-    // 6) Si se acaba el tiempo → sumar 1 punto de ronda a cada superviviente
-    if (!getTiempo())
-    {
-        // Players
-        for (auto &pl : players)
-        {
-            auto &f = em.fisicas.get(pl.fisica_key);
-            if (f.vida > 0.0f)
-                contPlayer++;
-        }
-        // Hasta tres NPCs
-        for (size_t i = 0; i < npcs.size() && i < conts.size(); ++i)
-        {
-            auto &f = em.fisicas.get(npcs[i].fisica_key);
-            if (f.vida > 0.0f)
-                (*conts[i])++;
-        }
-        reset();
-        return;
-    }
-
-    // 7) Gestión de segundos iniciales y animación previa
+    
     if (segundosIniciales && !animacion && !PausarJuego)
     {
         contadorCuadrosSegundosIniciales++;

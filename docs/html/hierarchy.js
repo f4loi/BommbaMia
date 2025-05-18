@@ -1,19 +1,14 @@
 var hierarchy =
 [
-    [ "Action", "db/d09/classAction.html", [
-      [ "ColocarBomba", "d2/da5/classColocarBomba.html", null ],
-      [ "CrearCaminoHuida", "d9/d0c/classCrearCaminoHuida.html", null ],
-      [ "CrearCaminoIda", "dd/d20/classCrearCaminoIda.html", null ],
-      [ "MoverNPC", "da/d6c/classMoverNPC.html", null ],
-      [ "Wait", "d7/dee/classWait.html", null ]
-    ] ],
     [ "AlmondEntidad", "dd/df6/classAlmondEntidad.html", [
+      [ "AlmondEntidadAnimacion", "d3/d28/classAlmondEntidadAnimacion.html", null ],
       [ "AlmondEntidadCamara", "d8/d00/classAlmondEntidadCamara.html", null ],
       [ "AlmondEntidadLuz", "d1/dbc/classAlmondEntidadLuz.html", null ],
       [ "AlmondEntidadModelo", "d6/d9e/classAlmondEntidadModelo.html", null ]
     ] ],
     [ "AlmondGestorRecursos", "d7/dbd/classAlmondGestorRecursos.html", null ],
     [ "AlmondNode", "db/ddb/classAlmondNode.html", null ],
+    [ "AlmondParticula", "df/d73/classAlmondParticula.html", null ],
     [ "AlmondRecurso", "db/d82/classAlmondRecurso.html", [
       [ "AlmondMalla", "d1/d21/classAlmondMalla.html", null ],
       [ "AlmondMaterial", "d6/d9e/classAlmondMaterial.html", null ],
@@ -32,6 +27,7 @@ var hierarchy =
     [ "buttonComponent", "df/d5c/structbuttonComponent.html", null ],
     [ "CollisionController", "db/d60/classCollisionController.html", null ],
     [ "Conexion", "d5/db0/classConexion.html", null ],
+    [ "CronoManager", "dc/d97/classCronoManager.html", null ],
     [ "ElMotorRaylib", "d0/d4c/classElMotorRaylib.html", null ],
     [ "Entity", "d3/db3/structEntity.html", null ],
     [ "EntityManager", "dd/d5f/classEntityManager.html", null ],
@@ -43,6 +39,7 @@ var hierarchy =
       [ "Juego", "db/d46/classJuego.html", null ],
       [ "Menu", "d8/ddb/classMenu.html", null ],
       [ "Pintura", "dc/d18/classPintura.html", null ],
+      [ "SelecPersonajes", "d7/d0d/classSelecPersonajes.html", null ],
       [ "Seleccion", "d8/d51/classSeleccion.html", null ],
       [ "Win", "df/d80/classWin.html", null ]
     ] ],
@@ -57,6 +54,7 @@ var hierarchy =
       [ "SimpleHeuristic", "db/d82/classSimpleHeuristic.html", null ]
     ] ],
     [ "iaComponent", "d9/d44/structiaComponent.html", null ],
+    [ "iaManager", "db/d15/structiaManager.html", null ],
     [ "IASystem", "d0/df8/classIASystem.html", null ],
     [ "InputSystem", "d1/d94/classInputSystem.html", null ],
     [ "LevelLoader", "de/d09/classLevelLoader.html", null ],
@@ -67,19 +65,36 @@ var hierarchy =
     [ "MovementController", "d0/d78/classMovementController.html", null ],
     [ "Nodo", "d0/d52/classNodo.html", null ],
     [ "NodoRecord", "d7/d17/structNodoRecord.html", null ],
+    [ "NodoUB", "d1/df3/classNodoUB.html", [
+      [ "AtacarFoco", "dc/d03/classAtacarFoco.html", null ],
+      [ "ColocarBomba", "d2/da5/classColocarBomba.html", null ],
+      [ "CrearCamino", "d7/d9b/classCrearCamino.html", null ],
+      [ "EscogerFoco", "df/d9c/classEscogerFoco.html", null ],
+      [ "MoverFoco", "d3/d77/classMoverFoco.html", null ],
+      [ "MoverNPC", "da/d6c/classMoverNPC.html", null ],
+      [ "NodoPrimerNivel", "db/ddf/classNodoPrimerNivel.html", [
+        [ "Atacar", "d7/d30/classAtacar.html", null ],
+        [ "AtacarPintura", "d2/d01/classAtacarPintura.html", null ],
+        [ "Camino", "d4/de3/classCamino.html", null ],
+        [ "Foco", "de/d13/classFoco.html", null ],
+        [ "Huir", "dd/df1/classHuir.html", null ],
+        [ "RecogerPowerup", "db/d69/classRecogerPowerup.html", null ],
+        [ "Wait", "d7/dee/classWait.html", null ]
+      ] ],
+      [ "PararNPC", "d3/d38/classPararNPC.html", null ]
+    ] ],
     [ "PathFindingList", "d8/d55/classPathFindingList.html", null ],
     [ "powerUpComponent", "d6/d54/structpowerUpComponent.html", null ],
     [ "renderComponent", "dd/d0f/structrenderComponent.html", null ],
     [ "RenderSystem", "d3/d88/classRenderSystem.html", null ],
+    [ "Root", "d8/d73/classRoot.html", null ],
     [ "SceneManager", "d5/d9e/classSceneManager.html", null ],
     [ "Scheduler", "d6/df8/classScheduler.html", null ],
-    [ "SequenceNode", "db/d02/classSequenceNode.html", null ],
     [ "Slotmap< DataType, Capacity >", "d3/d09/structSlotmap.html", null ],
     [ "soundComponent", "d4/dc4/structsoundComponent.html", null ],
     [ "SoundEvent", "d1/d24/structSoundEvent.html", null ],
     [ "SoundSystem", "d3/dd2/classSoundSystem.html", null ],
     [ "stbi_io_callbacks", "da/d02/structstbi__io__callbacks.html", null ],
     [ "SubMalla", "d0/d97/structSubMalla.html", null ],
-    [ "Task", "d6/d9c/classTask.html", null ],
-    [ "UtilitySelector", "d6/df6/classUtilitySelector.html", null ]
+    [ "Task", "d6/d9c/classTask.html", null ]
 ];

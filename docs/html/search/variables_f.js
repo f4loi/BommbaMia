@@ -1,14 +1,16 @@
 var searchData=
 [
-  ['tiempocarga_0',['tiempoCarga',['../da/d45/structfisicaComponent.html#a7f098bc1403a61c810074bfcafdf7034',1,'fisicaComponent']]],
-  ['tiempoentrebombas_1',['tiempoEntreBombas',['../d9/d44/structiaComponent.html#aa0606477e13e81cb295948539658a6e0',1,'iaComponent']]],
-  ['tiempoesperando_2',['tiempoEsperando',['../d9/d44/structiaComponent.html#a65fef0330dd6cb80733c180f6a70de5c',1,'iaComponent']]],
-  ['tiempototalbomba_3',['tiempoTotalBomba',['../d3/da8/structbombaComponent.html#a7acc61b9b440632f371d2df12522bb19',1,'bombaComponent']]],
-  ['tienebt_4',['tieneBT',['../d9/d44/structiaComponent.html#a018268beec0efcc2100ba4f33c81b919',1,'iaComponent']]],
-  ['tilex_5',['tileX',['../d1/d8c/structExplosionRastro.html#a5fa0dee5f19c44a843bdf65061d8aeea',1,'ExplosionRastro::tileX'],['../da/d45/structfisicaComponent.html#adaf9fd19f7d529fc5896cd6ec6e6d3ac',1,'fisicaComponent::tileX']]],
-  ['tilez_6',['tileZ',['../d1/d8c/structExplosionRastro.html#a7ca386b4cefc87ee870ed8738eb40da1',1,'ExplosionRastro::tileZ'],['../da/d45/structfisicaComponent.html#a0cedfe77e78495031c76954499a036a1',1,'fisicaComponent::tileZ']]],
-  ['totalpathdistance_7',['totalPathDistance',['../d9/d44/structiaComponent.html#a5d6aa18602d81041d96218dd819aca48',1,'iaComponent']]],
-  ['tx_8',['TX',['../d3/da8/structbombaComponent.html#a081a8ea441c80f85f5af7b2d95115b2c',1,'bombaComponent']]],
-  ['type_9',['type',['../d3/db3/structEntity.html#a4bc4656e671f86ebd33eaa78d1855ea9',1,'Entity::type'],['../d6/d54/structpowerUpComponent.html#a213d824458699a13ab12d5bc9db03103',1,'powerUpComponent::type']]],
-  ['tz_10',['TZ',['../d3/da8/structbombaComponent.html#a567f2949602a61e9332cb478a9dfa0f4',1,'bombaComponent']]]
+  ['shaderfigura_0',['shaderFigura',['../d1/dbc/classAlmondEntidadLuz.html#a526c14fb2a1e8445b159c38d2979ae0f',1,'AlmondEntidadLuz']]],
+  ['shaderfiguravertex_1',['shaderFiguraVertex',['../d1/dbc/classAlmondEntidadLuz.html#a666c581f8bece45a8f2fe4925b17b5c1',1,'AlmondEntidadLuz']]],
+  ['shaderfragment_2',['shaderFragment',['../d0/d97/structSubMalla.html#a278206467a968b832469a5f3da795e9a',1,'SubMalla']]],
+  ['shaderluzyfigura_3',['shaderLuzYFigura',['../d1/dbc/classAlmondEntidadLuz.html#a234f12e252c0fb131175a4237114ddc1',1,'AlmondEntidadLuz']]],
+  ['shaderprogram_4',['shaderProgram',['../d1/dbc/classAlmondEntidadLuz.html#a5396f1977e05c6d6735e758c429f2885',1,'AlmondEntidadLuz::shaderProgram'],['../d0/d97/structSubMalla.html#aea837ce8aa9192cb82c60ae3e251eead',1,'SubMalla::shaderProgram'],['../d4/d77/classAlmondShader.html#ab5b4788b54c3e37abfd763d5cd50e552',1,'AlmondShader::shaderProgram']]],
+  ['shaderprogramcubo_5',['shaderProgramCUBO',['../d1/dbc/classAlmondEntidadLuz.html#a1fb6842606451cf3f3f3831df914001b',1,'AlmondEntidadLuz']]],
+  ['shadervertex_6',['shaderVertex',['../d0/d97/structSubMalla.html#a0e16acbcfbc03d2c8daf0986c0d02537',1,'SubMalla::shaderVertex'],['../d1/d21/classAlmondMalla.html#a5df8548b93d7b77f8de262c2cf5a829b',1,'AlmondMalla::shaderVertex']]],
+  ['siguientebb_7',['siguienteBB',['../da/d45/structfisicaComponent.html#ac8bc32317076e28418ec483e9082a42e',1,'fisicaComponent']]],
+  ['size_8',['size',['../da/d45/structfisicaComponent.html#ac877619485e79fa2f415d411eb606931',1,'fisicaComponent::size'],['../dd/d0f/structrenderComponent.html#aad2da52608a8f4c4052b90a254812570',1,'renderComponent::size']]],
+  ['sound_5fkey_9',['sound_key',['../d3/db3/structEntity.html#a8369fa976e0fd3efaf514b538e6ebdcb',1,'Entity']]],
+  ['soundid_10',['soundId',['../d1/d24/structSoundEvent.html#ac57333c6307800474b61625c06af6528',1,'SoundEvent']]],
+  ['sounds_11',['sounds',['../dd/d5f/classEntityManager.html#ac3c60ba4e7eff945fa5e98d21caff2a6',1,'EntityManager']]],
+  ['submallas_12',['subMallas',['../d1/d21/classAlmondMalla.html#a991741ed1ceea40e919106ee936942b3',1,'AlmondMalla']]]
 ];

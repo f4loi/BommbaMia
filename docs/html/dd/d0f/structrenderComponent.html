@@ -118,9 +118,12 @@ Diagrama de colaboración de renderComponent:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d9/d55/structrenderComponent__coll__graph.png" border="0" usemap="#arenderComponent_coll__map" alt="Collaboration graph"/></div>
 <map name="arenderComponent_coll__map" id="arenderComponent_coll__map">
-<area shape="rect" title="Componente de renderizado." alt="" coords="5,98,144,126"/>
-<area shape="rect" href="../../d8/dfc/classMiColor.html" title=" " alt="" coords="39,5,110,33"/>
-<area shape="poly" title=" " alt="" coords="77,48,77,98,72,98,72,48"/>
+<area shape="rect" title="Componente de renderizado." alt="" coords="16,115,154,143"/>
+<area shape="rect" href="../../d8/dfc/classMiColor.html" title=" " alt="" coords="5,5,77,33"/>
+<area shape="poly" title=" " alt="" coords="52,47,67,90,80,113,75,116,63,92,47,49"/>
+<area shape="rect" href="../../db/ddb/classAlmondNode.html" title="AlmondNode Representa un nodo en una jerarquía de escena con transformaciones y una entidad asociada." alt="" coords="100,5,206,33"/>
+<area shape="poly" title=" " alt="" coords="139,48,95,116,91,114,134,45"/>
+<area shape="poly" title=" " alt="" coords="223,9,232,19,224,29,207,32,206,27,222,24,227,19,219,13"/>
 </map>
 <center><span class="legend">[<a target="top" href="../../graph_legend.html">leyenda</a>]</span></center></div>
 <table class="memberdecls">
@@ -134,6 +137,12 @@ float&#160;</td><td class="memItemRight" valign="bottom"><b>size</b> {2.0f}</td>
 <a class="el" href="../../d8/dfc/classMiColor.html">MiColor</a>&#160;</td><td class="memItemRight" valign="bottom"><b>color</b> {255, 255, 255, 255}</td></tr>
 <tr class="memdesc:ab3660dde7e975359cbe4bdae76f2b450"><td class="mdescLeft">&#160;</td><td class="mdescRight">Color del objeto, definido en formato RGBA. <br /></td></tr>
 <tr class="separator:ab3660dde7e975359cbe4bdae76f2b450"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f3557c294293c189553576fa1472b1a" id="r_a7f3557c294293c189553576fa1472b1a"><td class="memItemLeft" align="right" valign="top"><a id="a7f3557c294293c189553576fa1472b1a" name="a7f3557c294293c189553576fa1472b1a"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>rotacion</b> {0.0f}</td></tr>
+<tr class="separator:a7f3557c294293c189553576fa1472b1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab681172a0cecd8cf08f1910984fec765" id="r_ab681172a0cecd8cf08f1910984fec765"><td class="memItemLeft" align="right" valign="top"><a id="ab681172a0cecd8cf08f1910984fec765" name="ab681172a0cecd8cf08f1910984fec765"></a>
+<a class="el" href="../../db/ddb/classAlmondNode.html">AlmondNode</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>SusDatosEnElArbol</b> {nullptr}</td></tr>
+<tr class="separator:ab681172a0cecd8cf08f1910984fec765"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a30393d782b4641b08b52a805bbf1da12" id="r_a30393d782b4641b08b52a805bbf1da12"><td class="memItemLeft" align="right" valign="top"><a id="a30393d782b4641b08b52a805bbf1da12" name="a30393d782b4641b08b52a805bbf1da12"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>x</b> {}</td></tr>
 <tr class="separator:a30393d782b4641b08b52a805bbf1da12"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -152,6 +161,21 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>pathSprite</b>
 <tr class="memitem:a0d5681dd2f47a6eec6b2b43a22b13782" id="r_a0d5681dd2f47a6eec6b2b43a22b13782"><td class="memItemLeft" align="right" valign="top"><a id="a0d5681dd2f47a6eec6b2b43a22b13782" name="a0d5681dd2f47a6eec6b2b43a22b13782"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>isHovered</b> {false}</td></tr>
 <tr class="separator:a0d5681dd2f47a6eec6b2b43a22b13782"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adc747ea826211f848810fe7996349854" id="r_adc747ea826211f848810fe7996349854"><td class="memItemLeft" align="right" valign="top"><a id="adc747ea826211f848810fe7996349854" name="adc747ea826211f848810fe7996349854"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>cargadoEnElArbol</b> {false}</td></tr>
+<tr class="separator:adc747ea826211f848810fe7996349854"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0484402faff7da95daa1ef8639c715e7" id="r_a0484402faff7da95daa1ef8639c715e7"><td class="memItemLeft" align="right" valign="top"><a id="a0484402faff7da95daa1ef8639c715e7" name="a0484402faff7da95daa1ef8639c715e7"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>explosionaelrender</b> {false}</td></tr>
+<tr class="separator:a0484402faff7da95daa1ef8639c715e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa43f84c615f3fef4416aa59ba6c41665" id="r_aa43f84c615f3fef4416aa59ba6c41665"><td class="memItemLeft" align="right" valign="top"><a id="aa43f84c615f3fef4416aa59ba6c41665" name="aa43f84c615f3fef4416aa59ba6c41665"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>isRendering</b> {false}</td></tr>
+<tr class="separator:aa43f84c615f3fef4416aa59ba6c41665"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa03eca914ee602a6ab43462b6f700946" id="r_aa03eca914ee602a6ab43462b6f700946"><td class="memItemLeft" align="right" valign="top"><a id="aa03eca914ee602a6ab43462b6f700946" name="aa03eca914ee602a6ab43462b6f700946"></a>
+<a class="el" href="../../db/ddb/classAlmondNode.html">AlmondNode</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>TieneFoco</b> {nullptr}</td></tr>
+<tr class="separator:aa03eca914ee602a6ab43462b6f700946"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ace42cb50e0f396f7cc51d249c2c64e54" id="r_ace42cb50e0f396f7cc51d249c2c64e54"><td class="memItemLeft" align="right" valign="top"><a id="ace42cb50e0f396f7cc51d249c2c64e54" name="ace42cb50e0f396f7cc51d249c2c64e54"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>cargadoEnElArbolFoco</b> {false}</td></tr>
+<tr class="separator:ace42cb50e0f396f7cc51d249c2c64e54"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
 <div class="textblock"><p>Componente de renderizado. </p>

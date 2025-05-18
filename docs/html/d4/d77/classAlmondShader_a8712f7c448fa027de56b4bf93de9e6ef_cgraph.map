@@ -1,0 +1,11 @@
+<map id="AlmondShader::AlmondShader" name="AlmondShader::AlmondShader">
+<area shape="rect" id="Node000001" title="Constructor que permite inicializar directamente con el nombre del shader." alt="" coords="5,44,225,72"/>
+<area shape="rect" id="Node000002" href="$d4/d77/classAlmondShader.html#a413d99eaeb21615489930d000cdec3d4" title="Sobrescribe la funcion de la clase recurso.Carga y compila un shader desde el archivo dado." alt="" coords="273,44,485,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,56,257,56,257,61,225,61"/>
+<area shape="rect" id="Node000003" href="$d4/d77/classAlmondShader.html#a0bdf6a46e8c077fa9bc25d771101e483" title="Lee el archivo fuente y extrae el código del shader." alt="" coords="541,5,758,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="485,44,525,39,526,44,486,49"/>
+<area shape="rect" id="Node000004" href="$d4/d77/classAlmondShader.html#a4c7ef27203ba1b37a014eec7e65ddaa7" title="Lee el archivo fuente y extrae el código del shader, luego se usara la funcion de compilarShader para..." alt="" coords="533,74,766,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="486,67,518,71,517,76,485,72"/>
+<area shape="rect" id="Node000005" href="$d4/d77/classAlmondShader.html#a181033cb97a89f1ead46972464aa284b" title="Compila un shader individual." alt="" coords="814,74,1041,102"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="767,85,799,85,799,90,767,90"/>
+</map>

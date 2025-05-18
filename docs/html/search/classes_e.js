@@ -3,7 +3,7 @@ var searchData=
   ['scenemanager_0',['SceneManager',['../d5/d9e/classSceneManager.html',1,'']]],
   ['scheduler_1',['Scheduler',['../d6/df8/classScheduler.html',1,'']]],
   ['seleccion_2',['Seleccion',['../d8/d51/classSeleccion.html',1,'']]],
-  ['sequencenode_3',['SequenceNode',['../db/d02/classSequenceNode.html',1,'']]],
+  ['selecpersonajes_3',['SelecPersonajes',['../d7/d0d/classSelecPersonajes.html',1,'']]],
   ['simpleheuristic_4',['SimpleHeuristic',['../db/d82/classSimpleHeuristic.html',1,'']]],
   ['slotmap_5',['Slotmap',['../d3/d09/structSlotmap.html',1,'']]],
   ['slotmap_3c_20bombacomponent_2c_20100_20_3e_6',['Slotmap&lt; bombaComponent, 100 &gt;',['../d3/d09/structSlotmap.html',1,'']]],

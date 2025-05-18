@@ -1,0 +1,9 @@
+<map id="BellotaEngine::PintarSpriteTextura" name="BellotaEngine::PintarSpriteTextura">
+<area shape="rect" id="Node000001" title="Pinta un sprite en pantalla con textura, posición, escala, rotación y color, en esta funcion hago el ..." alt="" coords="5,49,201,94"/>
+<area shape="rect" id="Node000002" href="$df/dcd/classAlmondTextura.html#aa262c988d896d465799ff88c3e058fce" title="Obtiene la altura de la textura." alt="" coords="249,5,440,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,47,261,34,262,39,202,53"/>
+<area shape="rect" id="Node000003" href="$df/dcd/classAlmondTextura.html#ae7b7b1bf8c2e2f8e59744474d2d8478c" title="Obtiene el ID OpenGL de la textura." alt="" coords="264,57,424,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="201,68,248,68,248,74,201,74"/>
+<area shape="rect" id="Node000004" href="$df/dcd/classAlmondTextura.html#a8c647aa27dba30da1cc9e0823a3a2c47" title="Obtiene el ancho de la textura." alt="" coords="251,109,438,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="202,90,262,103,261,108,200,95"/>
+</map>

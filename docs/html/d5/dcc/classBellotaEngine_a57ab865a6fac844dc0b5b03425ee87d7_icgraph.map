@@ -1,0 +1,7 @@
+<map id="BellotaEngine::CrearArbolDeJuego" name="BellotaEngine::CrearArbolDeJuego">
+<area shape="rect" id="Node000001" title="Crea el árbol jerárquico de nodos de juego inicial." alt="" coords="263,24,451,68"/>
+<area shape="rect" id="Node000002" href="$d5/dcc/classBellotaEngine.html#a87a0427477a0dbf405be3c1e26c1d401" title="Constructor de BellotaEngine." alt="" coords="5,5,215,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="247,37,215,33,216,28,248,31"/>
+<area shape="rect" id="Node000003" href="$d5/dcc/classBellotaEngine.html#a650abd6b516212a0ae96af944632df77" title="Elimina las camaras, luces, nodos y despues inicializa otra vez el arbol con la estructura basica." alt="" coords="32,57,188,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="247,60,189,66,188,60,247,54"/>
+</map>
