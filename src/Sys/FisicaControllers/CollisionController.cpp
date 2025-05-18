@@ -280,31 +280,30 @@ void CollisionController::collisionPersonajePowerUp(EntityManager &em, Entity &e
     auto &jugador = em.fisicas.get(e.fisica_key);
     auto &jugadorPW = em.powerUps.get(e.powerUp_key);
 
-    for (Entity &entidad : em.getEntities())
-    {
+    if(!jugador.estaMuerto && !jugador.esFantasma){
+        for (Entity &entidad : em.getEntities()){
 
-        if (entidad.type == EntityType::POWERUP)
-        {
-            auto &powerupFisicas = em.fisicas.get(entidad.fisica_key);
-            auto &powerup = em.powerUps.get(entidad.powerUp_key);
-            auto &render = em.renders.get(entidad.render_key);
-            powerupFisicas.updateBoundingBox();
+            if (entidad.type == EntityType::POWERUP){
+                auto &powerupFisicas = em.fisicas.get(entidad.fisica_key);
+                auto &powerup = em.powerUps.get(entidad.powerUp_key);
+                auto &render = em.renders.get(entidad.render_key);
+                powerupFisicas.updateBoundingBox();
 
-            if (checkBoxesCollision(jugador.boundingBox, powerupFisicas.boundingBox))
-            {
-                int tileX = static_cast<int>(round(powerupFisicas.x / 2.0f));
-                int tileZ = static_cast<int>(round(powerupFisicas.z / 2.0f));
-                // Se le añade el powerUp al jugador, se le aplica y se borra
-                jugadorPW.collectedPowerUps.push_back(powerup.type);
-                gameplay.aplicarPowerUp(e, powerup.type);
+                if (checkBoxesCollision(jugador.boundingBox, powerupFisicas.boundingBox)){
+                    int tileX = static_cast<int>(round(powerupFisicas.x / 2.0f));
+                    int tileZ = static_cast<int>(round(powerupFisicas.z / 2.0f));
+                    // Se le añade el powerUp al jugador, se le aplica y se borra
+                    jugadorPW.collectedPowerUps.push_back(powerup.type);
+                    gameplay.aplicarPowerUp(e, powerup.type);
 
-                //Lo borro del arbol del motor grafico
-                ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-                motorRaylib.getMotorDeJuego().EliminarPersonaje(render.SusDatosEnElArbol);
-                em.eraseEntity(entidad.id);
+                    //Lo borro del arbol del motor grafico
+                    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
+                    motorRaylib.getMotorDeJuego().EliminarPersonaje(render.SusDatosEnElArbol);
+                    em.eraseEntity(entidad.id);
 
-                iaComponent->getGrafo().actualizarZonaInfluencia(tileZ,tileX, mapSystem.getMap(), false);
-                mapSystem.setTile(tileX, tileZ, 0);
+                    iaComponent->getGrafo().actualizarZonaInfluencia(tileZ,tileX, mapSystem.getMap(), false);
+                    mapSystem.setTile(tileX, tileZ, 0);
+                }
             }
         }
     }
