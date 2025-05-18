@@ -570,6 +570,8 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
         }
     }
 
+    x = x*2;
+    y = y*2;
     enemigosPos[counter] = {em.fisicas.get(em.getEntitiesByType(EntityType::PLAYER)[0].fisica_key).tileX, em.fisicas.get(em.getEntitiesByType(EntityType::PLAYER)[0].fisica_key).tileZ};
 
     for(int i=0;i<mapa.size();i++){
@@ -645,6 +647,9 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
         });
 
     std::vector<Conexion*> elVeldaeroCamino;
+
+    x = x/2;
+    y = y/2;
 
     auto nodoStart = grafo.getNodoByPos(x,y);
     SimpleHeuristic heuristic;
