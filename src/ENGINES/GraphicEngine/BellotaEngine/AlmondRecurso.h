@@ -48,7 +48,7 @@ public:
 private:
 
 protected: // Para que las subclases puedan acceder a estas cosas, si queremos que sean globales
-    /// Nombre del recurso, variable de tipo protected (usado como identificador o referencia en el sistema)
+    ///< Nombre del recurso, variable de tipo protected (usado como identificador o referencia en el sistema)
     std::string nombre; // Nombre del recurso (textura, modelo, etc.)
     
 };

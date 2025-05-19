@@ -81,9 +81,9 @@ public:
      */
     GLuint getShader();
    
-    /// Tipo actual del shader cargado (VERTEX o FRAGMENT)
+    ///< Tipo actual del shader cargado (VERTEX o FRAGMENT)
     AlmondShaderType tipo;
-    /// ID del programa de shader generado con OpenGL
+    ///< ID del programa de shader generado con OpenGL
     GLuint shaderProgram; // Programa de shaders // ID del programa de shaders
     
 
