@@ -513,6 +513,8 @@ void Juego::resetModo()
     eventSystem.clear();
     // Eliminar todas las entidades existentes.
     em.clear();
+    boolInit = false;
+    boolEntidades = false;
     motorRaylib.getMotorDeJuego().Reset();
 }
 
