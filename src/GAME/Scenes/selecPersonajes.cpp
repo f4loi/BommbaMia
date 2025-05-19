@@ -294,6 +294,19 @@ void SelecPersonajes::manejarClicBoton()
     {
         auto &botonCMP = em.buttons.get(boton.button_key);
 
+        if(botonCMP.id == 1 && boolClickPinta==false){
+            botonCMP.pathSprite = "assets/sprites/personaje1.png";
+        }
+        else if(botonCMP.id == 2 && boolClickPinta2==false){
+            botonCMP.pathSprite = "assets/sprites/personaje2.png";
+        }
+        else if(botonCMP.id == 3 && boolClickPinta3==false){
+            botonCMP.pathSprite = "assets/sprites/personaje3.png";
+        }
+        else if(botonCMP.id == 4 && boolClickPinta4==false){
+            botonCMP.pathSprite = "assets/sprites/personaje4.png";
+        }   
+
         // Verificar si el ratón está sobre el botón
         botonCMP.isHovered = motorRaylib.IsMouseOver(
             botonCMP.x, botonCMP.y, botonCMP.ancho, botonCMP.largo, botonCMP.pathSprite);
@@ -303,8 +316,7 @@ void SelecPersonajes::manejarClicBoton()
             if(botonCMP.id != 1 && botonCMP.id != 2 && botonCMP.id != 3 && botonCMP.id != 4)
             {
                 botonCMP.pathSprite = botonCMP.pathHovered;
-            }
-            
+            }             
 
             // Detectar el momento del clic
             if (motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT) && mouseReleased && contFrames == 30)
@@ -325,7 +337,7 @@ void SelecPersonajes::manejarClicBoton()
                     }
                     else
                     {
-                        botonCMP.pathSprite = botonCMP.auxiliarArenderear;
+                        botonCMP.pathSprite = "assets/sprites/personaje1.png";
                         boolClickPinta = false;
                         --numPlayers; // restamos uno al ocultar
                     }
@@ -344,7 +356,7 @@ void SelecPersonajes::manejarClicBoton()
                     }
                     else
                     {
-                        botonCMP.pathSprite = botonCMP.auxiliarArenderear;
+                        botonCMP.pathSprite = "assets/sprites/personaje2.png";
                         boolClickPinta2 = false;
                         --numPlayers;
                     }
@@ -363,7 +375,7 @@ void SelecPersonajes::manejarClicBoton()
                     }
                     else
                     {
-                        botonCMP.pathSprite = botonCMP.auxiliarArenderear;
+                        botonCMP.pathSprite = "assets/sprites/personaje3.png";
                         boolClickPinta3 = false;
                         --numPlayers;
                     }
@@ -381,7 +393,7 @@ void SelecPersonajes::manejarClicBoton()
                     }
                     else
                     {
-                        botonCMP.pathSprite = botonCMP.auxiliarArenderear;
+                        botonCMP.pathSprite = "assets/sprites/personaje4.png";
                         boolClickPinta4 = false;
                         --numPlayers;
                     }
