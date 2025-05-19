@@ -502,7 +502,7 @@ void Juego::reset()
     motorRaylib.getMotorDeJuego().Reset();
     motorRaylib.ResetDibujadoDeMapa();
     motorRaylib.iniciarMotor();
-    motorRaylib.resetAnimacion();
+    // motorRaylib.resetAnimacion();
 
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
