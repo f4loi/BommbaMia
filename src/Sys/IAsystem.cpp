@@ -63,7 +63,7 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     iaComponent.Huir            = std::make_shared<Huir>();
     iaComponent.Camino          = std::make_shared<Camino>();
     iaComponent.Wait            = std::make_shared<Wait>();
-    iaComponent.Atacar          = std::make_shared<Atacar>();
+    //iaComponent.Atacar          = std::make_shared<Atacar>();
     iaComponent.RecogerPowerup  = std::make_shared<RecogerPowerup>();
 
     iaComponent.moverNPCAtacar        = std::make_shared<MoverNPC>();
@@ -85,7 +85,7 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     iaComponent.root->addChild(iaComponent.Huir);
     iaComponent.root->addChild(iaComponent.Camino);
     iaComponent.root->addChild(iaComponent.Wait);
-    iaComponent.root->addChild(iaComponent.Atacar);
+    //iaComponent.root->addChild(iaComponent.Atacar);
     iaComponent.root->addChild(iaComponent.RecogerPowerup);
 
     iaComponent.Huir->addChild(iaComponent.crearCaminoHuir);
@@ -95,9 +95,9 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     iaComponent.Camino->addChild(iaComponent.moverNPCCamino);
     iaComponent.Camino->addChild(iaComponent.colocarBombaCamino);
 
-    iaComponent.Atacar->addChild(iaComponent.crearCaminoAtacar);
-    iaComponent.Atacar->addChild(iaComponent.moverNPCAtacar);
-    iaComponent.Atacar->addChild(iaComponent.colocarBombaAtacar);
+    //iaComponent.Atacar->addChild(iaComponent.crearCaminoAtacar);
+    //iaComponent.Atacar->addChild(iaComponent.moverNPCAtacar);
+    //iaComponent.Atacar->addChild(iaComponent.colocarBombaAtacar);
 
     iaComponent.RecogerPowerup->addChild(iaComponent.crearCaminoPw);
     iaComponent.RecogerPowerup->addChild(iaComponent.moverNPCPw);
