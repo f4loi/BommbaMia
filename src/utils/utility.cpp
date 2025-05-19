@@ -265,6 +265,8 @@ float Huir::calculateUtility(EntityManager& em, Entity& e) {
      // auto &iaComponent = em.ia.get(e.ia_key);
     // return iaComponent.peligrosidad;
 
+    return 0;
+
     auto &iaComponent   = em.ia.get(e.ia_key);
 
     float originalScore = 1*iaComponent.peligrosidad;
