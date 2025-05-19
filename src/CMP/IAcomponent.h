@@ -61,12 +61,30 @@ struct iaComponent {
     std::shared_ptr<Root> root;
     
     // Crear hijos nodo basico tal y cual
-    std::shared_ptr<NodoUB> moverNPC;
-    std::shared_ptr<NodoUB> colocarBomba;
-    std::shared_ptr<NodoUB> crearCamino;
+    std::shared_ptr<NodoUB> moverNPCAtacar;
+    std::shared_ptr<NodoUB> colocarBombaAtacar;
+    std::shared_ptr<NodoUB> crearCaminoAtacar;
+
+    std::shared_ptr<NodoUB> moverNPCCamino;
+    std::shared_ptr<NodoUB> colocarBombaCamino;
+    std::shared_ptr<NodoUB> crearCaminoCamino;
+
+    std::shared_ptr<NodoUB> moverNPCHuir;
+    std::shared_ptr<NodoUB> crearCaminoHuir;
+
+    std::shared_ptr<NodoUB> moverNPCPw;
+    std::shared_ptr<NodoUB> crearCaminoPw;
+
+
+    //Solo para el nodo wait
     std::shared_ptr<NodoUB> pararNPC;
 
     //Pintura
+
+    std::shared_ptr<NodoUB> moverNPC;
+    std::shared_ptr<NodoUB> colocarBomba;
+    std::shared_ptr<NodoUB> crearCamino;
+
     std::shared_ptr<Root> RootPintura;
     std::shared_ptr<NodoPrimerNivel> HuirPintura;
     std::shared_ptr<NodoPrimerNivel> CaminoPintura;

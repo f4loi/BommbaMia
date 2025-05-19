@@ -61,10 +61,6 @@ TaskStatus NodoPrimerNivel::run(std::vector<std::vector<int>> mapa, EntityManage
 
     int i = 0;
     TaskStatus r = TaskStatus::WAITING;
-
-    if(nodoClass == NodoClass::ATACARPINTURA){
-        std::cout<<"ATACO MODO PINTURA\n";
-    }
     
     while (i<childs.size()) {         //Mientras no haya recorrido todos sus hijos
 
