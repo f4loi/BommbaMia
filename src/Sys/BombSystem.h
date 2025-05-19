@@ -10,7 +10,7 @@
 
 class BombSystem {
 private:
-    std::unique_ptr<SoundSystem> soundSystem;
+    
     IASystem* iaSystemPtr;
     EntityManager em;
     

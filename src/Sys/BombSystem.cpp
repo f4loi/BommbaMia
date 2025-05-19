@@ -7,10 +7,6 @@
 
 
 BombSystem::BombSystem() {
-    soundSystem = std::make_unique<SoundSystem>(
-        std::make_unique<FmodSoundEngine>(em),
-        &em
-    );
 }
 
 BombSystem::~BombSystem() {

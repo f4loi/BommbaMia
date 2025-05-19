@@ -39,8 +39,6 @@ public:
 
 private:
     EntityManager em;                      // Administrador de entidades
-    std::unique_ptr<AlmondSE> almondSound; // Motor de sonido
-    std::unique_ptr<SoundSystem> soundSystem; // Motor de sonido
     FisicaSystem physics;
     bool mouseReleased = true;
     int contFrames = 0;

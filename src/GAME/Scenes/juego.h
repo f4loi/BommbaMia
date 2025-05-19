@@ -33,7 +33,7 @@ private:
     MapSystem mapSystem;
     EventSystem eventSystem;
     Scheduler scheduler;
-    std::unique_ptr<SoundSystem> soundSystem;
+    
 
     //Enemy enemy;
 

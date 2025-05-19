@@ -51,7 +51,6 @@ private:
     float alpha = 0.0f; // Controla la opacidad de las transiciones
     bool fadingIn = true; // Indica si la intro está en transición de entrada
     bool logoVisible = true; // Indica si el logo inicial todavía está visible
-    std::unique_ptr<SoundSystem> soundSystem;
     EntityManager em;
 
     //pantalla de carga

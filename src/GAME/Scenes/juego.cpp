@@ -31,9 +31,6 @@ Juego::Juego(ElMotorRaylib &motorRaylib)
       perdido(false),
       animacion(true)
 {
-    soundSystem = std::make_unique<SoundSystem>(
-        std::make_unique<FmodSoundEngine>(em),
-        &em);
     configurarEventos();
 }
 
@@ -428,7 +425,6 @@ void Juego::iniciarIA()
 
 void Juego::iniciarTodo()
 {
-    soundSystem->init("assets/audioConfig.json");
     animacion = true;
     perdido = false;
     compruebaJuego = true;
@@ -476,7 +472,7 @@ void Juego::reset()
 {
     // Detener la música de la partida.
     auto musica = buscarSonido(16);
-    soundSystem->stopSound(em, musica);
+    SoundSystem::getInstance().stopSound(em, musica);
 
     eventSystem.clear();
     // Eliminar todas las entidades existentes.
@@ -547,7 +543,7 @@ void Juego::bucleJuegoUpdate()
     if (!PausarJuego && !segundosIniciales && !perdido && !animacion)
     {
         auto musica = buscarSonido(16);
-        soundSystem->playMusicaFondo(em, musica);
+        SoundSystem::getInstance().playMusicaFondo(em, musica);
         // 3.1) Inputs, fantasmas y bombas de jugadores
         auto players = em.getEntitiesByType(EntityType::PLAYER);
         for (auto &player : players)
@@ -576,7 +572,7 @@ void Juego::bucleJuegoUpdate()
             auto bombCMP = em.bombs.get(bomb.bomb_key);
             if (bombCMP.isExploding)
             {
-                soundSystem->playMusicaFondo(em, bomb);
+                SoundSystem::getInstance().playMusicaFondo(em, bomb);
             }
         }
 
@@ -596,7 +592,8 @@ void Juego::bucleJuegoUpdate()
     comprobarJugadores();
     comprobarEscena(em);
 
-    soundSystem->update();
+    
+    SoundSystem::getInstance().update();
 }
 
 void Juego::bucleJuegoRender()

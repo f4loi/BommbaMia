@@ -31,7 +31,6 @@ private:
     InputSystem inputSystem;
     MapSystem mapSystem;
     EventSystem eventSystem;
-    std::unique_ptr<SoundSystem> soundSystem;
     Scheduler scheduler;
     // Enemy enemy;
 
