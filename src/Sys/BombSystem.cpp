@@ -23,6 +23,12 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em, MapSystem 
     if(!fisica.estaMuerto){
         auto &fisica = em.fisicas.get(jugador.fisica_key);
         auto &bombComp = em.bombs.get(jugador.bomb_key);
+        auto &render = em.renders.get(jugador.render_key);
+        if(render.animacion != 2){
+            render.animacion = 2;
+            render.animacionYaIniciada = false;
+            render.colocandoBombaAnimacion = true;
+        }
 
         if (bombComp.bombsPlaced < bombComp.maxBombs)
         {

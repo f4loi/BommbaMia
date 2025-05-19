@@ -36,6 +36,7 @@ void MovementController::moverEntityPorTeclado(Entity& player, const std::unorde
         if(render.animacion != 3){
             render.animacion = 3;
             render.animacionYaIniciada = false;
+            render.colocandoBombaAnimacion = false;
         }
         //-----------------
         if (moveRight) {
@@ -63,6 +64,7 @@ void MovementController::moverEntityPorTeclado(Entity& player, const std::unorde
         if(render.animacion != 3){
             render.animacion = 3;
             render.animacionYaIniciada = false;
+            render.colocandoBombaAnimacion = false;
         }
         //-----------------
         if (moveDown) {
@@ -85,7 +87,7 @@ void MovementController::moverEntityPorTeclado(Entity& player, const std::unorde
     }
 
     if(!moviendoZ && !moviendoX){
-        if(render.animacion != 1){
+        if(render.animacion != 1 && render.colocandoBombaAnimacion == false){
             render.animacion = 1;
             render.animacionYaIniciada = false;
         }

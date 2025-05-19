@@ -32,5 +32,6 @@ struct renderComponent
     bool cargadoEnElArbolFoco{false};
     int animacion{0}; ///< Elnumero de la animacion que esta activa
     bool animacionYaIniciada{false};
+    bool colocandoBombaAnimacion{false};
 
 };

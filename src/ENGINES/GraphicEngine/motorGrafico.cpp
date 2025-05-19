@@ -264,7 +264,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
                 if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
                 {
                     entidadAnim->reproducirAnimacion("colocarBombas");
-                    entidadAnim->setFPS(6.0f);
+                    entidadAnim->setFPS(12.0f);
                 }
                 render.animacionYaIniciada = true;
             }
