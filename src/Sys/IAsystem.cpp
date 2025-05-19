@@ -63,7 +63,7 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     iaComponent.Huir            = std::make_shared<Huir>();
     iaComponent.Camino          = std::make_shared<Camino>();
     iaComponent.Wait            = std::make_shared<Wait>();
-    //iaComponent.Atacar          = std::make_shared<Atacar>();
+    iaComponent.Atacar          = std::make_shared<Atacar>();
     iaComponent.RecogerPowerup  = std::make_shared<RecogerPowerup>();
 
     iaComponent.moverNPCAtacar        = std::make_shared<MoverNPC>();
@@ -85,7 +85,7 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     iaComponent.root->addChild(iaComponent.Huir);
     iaComponent.root->addChild(iaComponent.Camino);
     iaComponent.root->addChild(iaComponent.Wait);
-    //iaComponent.root->addChild(iaComponent.Atacar);
+    iaComponent.root->addChild(iaComponent.Atacar);
     iaComponent.root->addChild(iaComponent.RecogerPowerup);
 
     iaComponent.Huir->addChild(iaComponent.crearCaminoHuir);
@@ -95,9 +95,9 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     iaComponent.Camino->addChild(iaComponent.moverNPCCamino);
     iaComponent.Camino->addChild(iaComponent.colocarBombaCamino);
 
-    //iaComponent.Atacar->addChild(iaComponent.crearCaminoAtacar);
-    //iaComponent.Atacar->addChild(iaComponent.moverNPCAtacar);
-    //iaComponent.Atacar->addChild(iaComponent.colocarBombaAtacar);
+    iaComponent.Atacar->addChild(iaComponent.crearCaminoAtacar);
+    iaComponent.Atacar->addChild(iaComponent.moverNPCAtacar);
+    iaComponent.Atacar->addChild(iaComponent.colocarBombaAtacar);
 
     iaComponent.RecogerPowerup->addChild(iaComponent.crearCaminoPw);
     iaComponent.RecogerPowerup->addChild(iaComponent.moverNPCPw);
@@ -186,7 +186,7 @@ bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vecto
 
 
     auto start = std::chrono::high_resolution_clock::now();
-    auto end = start + std::chrono::milliseconds(50000);
+    auto end = start + std::chrono::milliseconds(50);
 
     if (iaComponent.sliceStep == 0) {
         // Paso 0: Actualizar variables de utilidad.
@@ -688,28 +688,10 @@ float IASystem::puntosDestruccionCruz(int x, int y, const std::vector<std::vecto
     for (int i = 0; i < rango; i++) {
         for (int j = 0; j < 4; j++) {
             switch (j) {
-                case 0:
-                    xx = x-i;
-                    yy = y;
-                    break;
-
-                case 1:
-                    xx = x;
-                    yy = y+i;
-                    break;
-
-                case 2:
-                    xx = x+i;
-                    yy = y;
-                    break;
-
-                case 3:
-                    xx = x;
-                    yy = y-i;
-                    break;
-                
-                default:
-                    break;
+                case 0: xx = x-i; yy = y; break;
+                case 1: xx = x; yy = y+i; break;
+                case 2: xx = x+i; yy = y; break;
+                case 3: xx = x; yy = y-i; break;
             }
             if (Up_Right_Down_Left[j] != 1 && Up_Right_Down_Left[j] != 3 && (enRangoMapa(xx,yy))) {
                 if (mapa[xx][yy] == SOLIDO) {
@@ -790,28 +772,10 @@ float IASystem::puntosSeguridadCasilla(int x, int y, const std::vector<std::vect
                 for (int i = 1; i <= rango; i++) {
                     for (int j = 0; j < 4; j++) {
                         switch (j) {
-                            case 0:
-                                xx = x-i;
-                                yy = y;
-                                break;
-
-                            case 1:
-                                xx = x;
-                                yy = y+i;
-                                break;
-
-                            case 2:
-                                xx = x+i;
-                                yy = y;
-                                break;
-
-                            case 3:
-                                xx = x;
-                                yy = y-i;
-                                break;
-                            
-                            default:
-                                break;
+                            case 0: xx = x-i; yy = y; break;
+                            case 1: xx = x; yy = y+i; break;
+                            case 2: xx = x+i; yy = y; break;
+                            case 3: xx = x; yy = y-i; break;
                         }
                         if (Up_Right_Down_Left[j] != 1 && Up_Right_Down_Left[j] != 2 && (enRangoMapa(xx,yy))) {
                             if (mapa[xx][yy] == 1) {
@@ -933,28 +897,10 @@ float IASystem::puntosColorear(int x, int y, const std::vector<std::vector<int>>
     for (int i = 1; i <= rango; i++) {
         for (int j = 0; j < 4; j++) {
             switch (j) {
-                case 0:
-                    xx = x-i;
-                    yy = y;
-                    break;
-
-                case 1:
-                    xx = x;
-                    yy = y+i;
-                    break;
-
-                case 2:
-                    xx = x+i;
-                    yy = y;
-                    break;
-
-                case 3:
-                    xx = x;
-                    yy = y-i;
-                    break;
-                
-                default:
-                    break;
+                case 0: xx = x-i; yy = y; break;
+                case 1: xx = x; yy = y+i; break;
+                case 2: xx = x+i; yy = y; break;
+                case 3: xx = x; yy = y-i; break;
             }
 
             if (Up_Right_Down_Left[j] != 1 && Up_Right_Down_Left[j] != 2 && (enRangoMapa(xx,yy))) {
