@@ -7,10 +7,7 @@
 Menu::Menu()
     : physics()
 {
-    // Se crea la implementación concreta del motor de sonido (FmodSoundEngine) usando el EntityManager de esta escena.
-    soundSystem = std::make_unique<SoundSystem>(
-        std::make_unique<FmodSoundEngine>(em),
-        &em);
+    
 }
 
 Menu::~Menu() {}
@@ -22,7 +19,6 @@ Menu::~Menu() {}
 // y los alineamos a la izquierda.
 void Menu::iniciarMenu()
 {
-    soundSystem->init("assets/audioConfig.json");
     initSonidos();
     
 
@@ -161,11 +157,11 @@ void Menu::bucleMenuUpdate()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     Entity sonido = buscarSonido(2);
-    soundSystem->playMusicaFondo(em, sonido);
+    SoundSystem::getInstance().playMusicaFondo(em,sonido);
     
     manejarClicBoton();
 
-    soundSystem->update();
+    SoundSystem::getInstance().update();
 }
 
 // -----------------------------------------------------------------------------
@@ -239,12 +235,12 @@ void Menu::manejarClicBoton()
                 mouseReleased = false;
 
                 Entity sonido = buscarSonido(1);
-                soundSystem->playSound(sonido);
+                SoundSystem::getInstance().playSound(sonido);
 
                 if (botonCMP.id == 1)
                 {
                     Entity pararMusica = buscarSonido(2);
-                    soundSystem->stopSound(em,pararMusica);
+                    SoundSystem::getInstance().stopSound(em, pararMusica);
                     this->getESM()->SetAnterior(1);
                     this->getESM()->cambiarEstado("SelecPersonajes");
                 }

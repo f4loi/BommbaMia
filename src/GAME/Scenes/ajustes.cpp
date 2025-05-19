@@ -5,9 +5,6 @@
 
 Ajustes::Ajustes()
 {
-    soundSystem = std::make_unique<SoundSystem>(
-        std::make_unique<FmodSoundEngine>(em),
-        &em);
 }
 
 Ajustes::~Ajustes()

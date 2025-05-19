@@ -4,9 +4,6 @@
 Controles::Controles()
     : physics()
 {
-    soundSystem = std::make_unique<SoundSystem>(
-        std::make_unique<FmodSoundEngine>(em),
-        &em);
 }
 Controles::~Controles()
 {

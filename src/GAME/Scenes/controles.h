@@ -54,5 +54,5 @@ public:
 private:
     EntityManager em;
     FisicaSystem physics;
-    std::unique_ptr<SoundSystem> soundSystem;
+    
 };

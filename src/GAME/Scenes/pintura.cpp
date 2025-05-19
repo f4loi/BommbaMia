@@ -31,9 +31,6 @@ Pintura::Pintura(ElMotorRaylib &motorRaylib)
       perdido(false),
       animacion(true)
 {
-    soundSystem = std::make_unique<SoundSystem>(
-        std::make_unique<FmodSoundEngine>(em),
-        &em);
     configurarEventos();
 }
 
@@ -420,7 +417,6 @@ void Pintura::iniciarIA()
 
 void Pintura::iniciarTodo()
 {
-    soundSystem->init("assets/audioConfig.json");
     animacion = true;
     perdido = false;
     compruebaPintura = true;
@@ -446,7 +442,7 @@ void Pintura::reset()
     // Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
     // soundEngine->stopSound(em, musicaPartida);
     auto musica = buscarSonido(16);
-    soundSystem->stopSound(em, musica);
+    SoundSystem::getInstance().stopSound(em,musica);
     eventSystem.clear();
     // Eliminar todas las entidades existentes.
     em.clear();
@@ -550,7 +546,7 @@ void Pintura::buclePinturaUpdate()
         if (!segundosIniciales && !perdido && !animacion)
         {
             auto musica = buscarSonido(16);
-            soundSystem->playMusicaFondo(em, musica);
+            SoundSystem::getInstance().playMusicaFondo(em, musica);
             std::vector<Entity> todos;
             todos.insert(todos.end(), players.begin(), players.end());
             todos.insert(todos.end(), npcs.begin(), npcs.end());
@@ -570,7 +566,7 @@ void Pintura::buclePinturaUpdate()
                 auto bombCMP = em.bombs.get(bomb.bomb_key);
                 if (bombCMP.isExploding)
                 {
-                    soundSystem->playMusicaFondo(em, bomb);
+                    SoundSystem::getInstance().playMusicaFondo(em, bomb);
                 }
             }
 
@@ -583,7 +579,7 @@ void Pintura::buclePinturaUpdate()
     {
         comprobarEscena();
     }
-    soundSystem->update();
+    SoundSystem::getInstance().update();
 }
 
 void Pintura::buclePinturaRender()
