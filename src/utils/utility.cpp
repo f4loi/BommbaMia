@@ -29,7 +29,7 @@
     ==============================================================
 */
 
-TaskStatus NodoUB::invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
+TaskStatus NodoUB::invoke(std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
     
     auto start = std::chrono::high_resolution_clock::now();
     if(start<end){                                                          
@@ -55,7 +55,7 @@ TaskStatus NodoUB::invoke(std::vector<std::vector<int>> mapa, EntityManager& em,
     Pone como nodo en ejecucion Huir
     HAce el while raro
 */
-TaskStatus NodoPrimerNivel::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
+TaskStatus NodoPrimerNivel::run(std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
     // std::cout<<"Ejecuto nodo Huir\n";
     auto &iaComponent = em.ia.get(e.ia_key);
 
@@ -116,7 +116,7 @@ TaskStatus NodoPrimerNivel::run(std::vector<std::vector<int>> mapa, EntityManage
     INPUTS -> NO
     OUTPUT -> NO -> El resultado es el movimiento mediante las fisics
 */
-TaskStatus MoverNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
+TaskStatus MoverNPC::run(std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
     
 
 
@@ -141,7 +141,7 @@ TaskStatus MoverNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, 
     }
 }
 
-TaskStatus PararNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
+TaskStatus PararNPC::run(std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
     
     auto& fisica = em.fisicas.get(e.fisica_key);
 
@@ -160,7 +160,7 @@ TaskStatus PararNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, 
     INPUTS -> NO
     OUTPUT -> NO
 */
-TaskStatus ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
+TaskStatus ColocarBomba::run(std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
     
     auto& fisica = em.fisicas.get(e.fisica_key);
 
@@ -185,7 +185,7 @@ TaskStatus ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& 
     Camino camino romper
     Camino PW
 */
-TaskStatus CrearCamino::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
+TaskStatus CrearCamino::run(std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
     
     auto &fisicaComponent = em.fisicas.get(e.fisica_key);
 
@@ -223,7 +223,7 @@ TaskStatus CrearCamino::run(std::vector<std::vector<int>> mapa, EntityManager& e
     return TaskStatus::SUCCESS;
 }
 
-TaskStatus EscogerFoco::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
+TaskStatus EscogerFoco::run(std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
     //std::cout<<"Escojo enemigo\n";
     auto &iaComponent = em.ia.get(e.ia_key);
     auto &fisicaComponent = em.fisicas.get(e.fisica_key);
@@ -231,7 +231,7 @@ TaskStatus EscogerFoco::run(std::vector<std::vector<int>> mapa, EntityManager& e
     return TaskStatus::SUCCESS;
 }
 
-TaskStatus MoverFoco::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
+TaskStatus MoverFoco::run(std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
     //std::cout<<"Muevo a enemigo\n";
 
     iaSystem.moverFocoNpc(em, e);
@@ -244,7 +244,7 @@ TaskStatus MoverFoco::run(std::vector<std::vector<int>> mapa, EntityManager& em,
         return TaskStatus::WAITING;
     }
 }
-TaskStatus AtacarFoco::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
+TaskStatus AtacarFoco::run(std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
     //std::cout<<"Ataco a enemigo\n";
     //Atacar FOCO
     return TaskStatus::SUCCESS;
