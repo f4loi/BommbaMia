@@ -681,28 +681,11 @@ float IASystem::puntosDestruccionCruz(int x, int y, const std::vector<std::vecto
     for (int i = 0; i < rango; i++) {
         for (int j = 0; j < 4; j++) {
             switch (j) {
-                case 0:
-                    xx = x-i;
-                    yy = y;
-                    break;
-
-                case 1:
-                    xx = x;
-                    yy = y+i;
-                    break;
-
-                case 2:
-                    xx = x+i;
-                    yy = y;
-                    break;
-
-                case 3:
-                    xx = x;
-                    yy = y-i;
-                    break;
-                
-                default:
-                    break;
+                case 0: xx = x-i; yy = y; break;
+                case 1: xx = x; yy = y+i; break;
+                case 2: xx = x+i; yy = y; break;
+                case 3: xx = x; yy = y-i; break;
+                default:                  break;
             }
             if (Up_Right_Down_Left[j] != 1 && Up_Right_Down_Left[j] != 3 && (enRangoMapa(xx,yy))) {
                 if (mapa[xx][yy] == SOLIDO) {
@@ -783,28 +766,11 @@ float IASystem::puntosSeguridadCasilla(int x, int y, const std::vector<std::vect
                 for (int i = 1; i <= rango; i++) {
                     for (int j = 0; j < 4; j++) {
                         switch (j) {
-                            case 0:
-                                xx = x-i;
-                                yy = y;
-                                break;
-
-                            case 1:
-                                xx = x;
-                                yy = y+i;
-                                break;
-
-                            case 2:
-                                xx = x+i;
-                                yy = y;
-                                break;
-
-                            case 3:
-                                xx = x;
-                                yy = y-i;
-                                break;
-                            
-                            default:
-                                break;
+                            case 0: xx = x-i; yy = y; break;
+                            case 1: xx = x; yy = y+i; break;
+                            case 2: xx = x+i; yy = y; break;
+                            case 3: xx = x; yy = y-i; break;
+                            default:                  break;
                         }
                         if (Up_Right_Down_Left[j] != 1 && Up_Right_Down_Left[j] != 2 && (enRangoMapa(xx,yy))) {
                             if (mapa[xx][yy] == 1) {
@@ -926,28 +892,11 @@ float IASystem::puntosColorear(int x, int y, const std::vector<std::vector<int>>
     for (int i = 1; i <= rango; i++) {
         for (int j = 0; j < 4; j++) {
             switch (j) {
-                case 0:
-                    xx = x-i;
-                    yy = y;
-                    break;
-
-                case 1:
-                    xx = x;
-                    yy = y+i;
-                    break;
-
-                case 2:
-                    xx = x+i;
-                    yy = y;
-                    break;
-
-                case 3:
-                    xx = x;
-                    yy = y-i;
-                    break;
-                
-                default:
-                    break;
+                case 0: xx = x-i; yy = y; break;
+                case 1: xx = x; yy = y+i; break;
+                case 2: xx = x+i; yy = y; break;
+                case 3: xx = x; yy = y-i; break;
+                default:                  break;
             }
 
             if (Up_Right_Down_Left[j] != 1 && Up_Right_Down_Left[j] != 2 && (enRangoMapa(xx,yy))) {
