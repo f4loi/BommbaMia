@@ -645,16 +645,127 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em, const std::vecto
     OUTPUTS -> NO
     */
 
-void ElMotorRaylib::dibujaHud(float r)
-{
-    const std::string &nombre = "assets/sprites/bombaHUD.png";
-    int logoX = 10;            // Centrado horizontalmente
-    int logoY = 82;            // Posición vertical
-    float logoScale = 1.0f;    // Escala predeterminada
-    float logoRotation = 0.0f; // Sin rotación
-    MiColor fondo(255, 255, 255, 255);
+void ElMotorRaylib::dibujaHud(float r, EntityManager &em) {
+    // const std::string &nombre = "assets/sprites/bombaHUD.png";
+    // int logoX = 10;            // Centrado horizontalmente
+    // int logoY = 82;            // Posición vertical
+    // float logoScale = 1.0f;    // Escala predeterminada
+    // float logoRotation = 0.0f; // Sin rotación
+    // MiColor fondo(255, 255, 255, 255);
 
-    DibujarTextura(nombre, logoX, logoY, logoScale, logoRotation, fondo);
+    // DibujarTextura(nombre, logoX, logoY, logoScale, logoRotation, fondo);
+
+    int player = 0;
+    std::string fotoBanner = "assets/sprites/hud/banner.png";
+    
+    auto jugadores = em.getAllEntitiesInGame();
+    // em.forEach(EntityType::PLAYER, [this, &em](const Entity &e) {
+    for(auto& e : jugadores){
+
+        std::string fotoPlayer = "assets/sprites/hud/player" + std::to_string(player) + ".png";
+
+
+        //Pintar Bombas
+        auto &fisica = em.fisicas.get(e.fisica_key);
+        auto &bomb = em.bombs.get(e.bomb_key); 
+        //DibujarRectangulo(10, 60, 200, 22, MY_LIGHTGRAY);
+        //DibujarRectangulo(10, 60, static_cast<int>(fisica.vida), 22, MY_MAROON); 
+
+        int bombita = bomb.maxBombs - bomb.bombsPlaced;
+        if(bombita < 0){
+            bombita = 0;
+        }
+
+        float logoScale = 0.07f;                // Escala predeterminada
+        float logoRotation = 0.0f;             // Sin rotación
+        MiColor fondo(255, 255, 255, 255);
+        int logoX = 0;
+        int logoY = 0;
+
+        int arriba = 37;
+        int abajo = 495;
+        int izquierda = 10;
+        int derecha = 1000;
+        int espacio = 70;
+
+        switch (player){
+            case 0:
+                //Arriba IZQ
+                DibujarTextura(fotoBanner,  -665, 17, 0.4, logoRotation, fondo); 
+                DibujarTextura(fotoPlayer,  -25, 50, 0.5, logoRotation, fondo); 
+                break;
+            case 1:
+                //Abajo DCHA
+                DibujarTextura(fotoBanner,  1140, 475, 0.4, 180, fondo); 
+                DibujarTextura(fotoPlayer,  1170, 510, 0.5, logoRotation, fondo); 
+                break;
+            case 2:
+                //Abajo IZQ
+                DibujarTextura(fotoBanner,  -665 + 210, 475, 0.4, logoRotation, fondo); 
+                DibujarTextura(fotoPlayer,  -25, 510, 0.5, logoRotation, fondo);
+                break;
+            case 3:
+                //Arriba DHCA
+                DibujarTextura(fotoBanner,  1140, 17, 0.4, 180, fondo); 
+                DibujarTextura(fotoPlayer,  1170, 50, 0.5, logoRotation, fondo);
+                break;
+        }
+
+        //Pinta bombas----------------------
+        for(int i = 0; i<bombita; i++){
+            std::string nombreNumero = "assets/sprites/hud/bombaON.png";
+
+            switch (player){
+                case 0:
+                    logoX = izquierda + (espacio * i);
+                    logoY = arriba;
+                    break;
+                case 1:
+                    logoX = derecha - (espacio * i);
+                    logoY = abajo;
+                    break;
+                case 2:
+                    logoX = izquierda + (espacio * i);
+                    logoY = abajo;
+                    break;
+                case 3:
+                    logoX = derecha - (espacio * i);
+                    logoY = arriba;
+                    break;
+            }
+
+
+
+            DibujarTextura(nombreNumero,  logoX, logoY, logoScale, logoRotation, fondo); 
+        }
+
+        //Pinta papeles
+        for(int i = bombita; i<bomb.maxBombs; i++){
+            std::string nombreNumero = "assets/sprites/hud/bombaOFF.png";
+
+            switch (player){
+                case 0:
+                    logoX = izquierda + (espacio * i);
+                    logoY = arriba;
+                    break;
+                case 1:
+                    logoX = derecha - (espacio * i);
+                    logoY = abajo;
+                    break;
+                case 2:
+                    logoX = izquierda + (espacio * i);
+                    logoY = abajo;
+                    break;
+                case 3:
+                    logoX = derecha - (espacio * i);
+                    logoY = arriba;
+                    break;
+            }
+
+            DibujarTextura(nombreNumero,  logoX, logoY, logoScale, logoRotation, fondo); 
+        }
+        player++;
+    }
     // DibujarTriangulos(arriba_derecha, abajo_izquierda, abajo_derecha, MY_BLUE);
     // DibujarTriangulos(arriba_derecha, arriba_izquierda, abajo_izquierda, MY_BLUE);
 
@@ -805,7 +916,7 @@ void ElMotorRaylib::gameRender(EntityManager &em,
 
     // 6) UI y HUD
     ImGuiRendeUI(em, mapMatrix, physics);
-    dibujaHud(r);
+    dibujaHud(r, em);
     //dibujaBarraMoveOrDie(em);
     dibujaTiempoInicial(contadorCuadrosSegundosIniciales, animacion);
     if(!pintura){
@@ -950,6 +1061,10 @@ void ElMotorRaylib::gameOverRender(EntityManager &em, const FisicaSystem &physic
 
 void ElMotorRaylib::PintaTiempoJuego(float r)
 {
+    const std::string &nombre = "assets/sprites/hud/timer.png";
+    MiColor fondo(255, 255, 255, 255);
+
+
     // Convierte el tiempo restante en minutos y segundos
     int minutosRestantes = (int)r / 60;
     int segundosRestantes = (int)r % 60;
@@ -960,7 +1075,8 @@ void ElMotorRaylib::PintaTiempoJuego(float r)
     snprintf(textoTiempo, sizeof(textoTiempo), "%02d:%02d", minutosRestantes, segundosRestantes);
 
     // Dibuja el texto en pantalla
-    DibujarTextos(textoTiempo, 10, 10, 20, MY_RED);
+    DibujarTextura(nombre,540, -75, 0.8, 0, fondo); 
+    DibujarTextos(textoTiempo, 550, 10, 20, MY_RED);
 }
 
 /*
@@ -1118,8 +1234,8 @@ void ElMotorRaylib::dibujaBarraMoveOrDie(EntityManager &em)
                {
                    auto &fisica = em.fisicas.get(e.fisica_key);
                    auto &bomb = em.bombs.get(e.bomb_key); 
-                   DibujarRectangulo(10, 60, 200, 22, MY_LIGHTGRAY);
-                   DibujarRectangulo(10, 60, static_cast<int>(fisica.vida), 22, MY_MAROON); 
+                //    DibujarRectangulo(10, 60, 200, 22, MY_LIGHTGRAY);
+                //    DibujarRectangulo(10, 60, static_cast<int>(fisica.vida), 22, MY_MAROON); 
 
                    int bombita = bomb.maxBombs - bomb.bombsPlaced;
                    if(bombita < 0){

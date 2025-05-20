@@ -114,7 +114,7 @@ public:
         ------------------
         Renderiza el HUD del juego, incluyendo un contador de tiempo y otros elementos gráficos.
     */
-    void dibujaHud(float);
+    void dibujaHud(float r, EntityManager &em);
 
     /*
         Método: gameRender

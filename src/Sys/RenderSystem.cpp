@@ -27,7 +27,7 @@ void RenderSystem::renderizarMapa()
 
 void RenderSystem::renderizarHud(float r)
 {
-    motor_.dibujaHud(r);
+    // motor_.dibujaHud(r);
 }
 
 void RenderSystem::renderizarMenuPowerUps(int seleccionActual)
