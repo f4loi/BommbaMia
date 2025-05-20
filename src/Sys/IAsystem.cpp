@@ -158,7 +158,7 @@ void IASystem::crearUtilityPintura(EntityManager& em, Entity& entidad){
     iaComponent.WaitPintura->addChild(iaComponent.pararNPC);
 }
 
-// ============================================================================================================0
+// ============================================================================================================
 
 void IASystem::ejecutarIASlice(EntityManager &em, Entity &entidad,  std::vector<std::vector<int>> &mapa, BombSystem &bombsystem, MapSystem &mapsystem, float tiempoMaximo) {
     auto start = std::chrono::high_resolution_clock::now();
@@ -186,7 +186,7 @@ bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vecto
 
 
     auto start = std::chrono::high_resolution_clock::now();
-    auto end = start + std::chrono::milliseconds(500000);
+    auto end = start + std::chrono::milliseconds(50);
 
     if (iaComponent.sliceStep == 0) {
         // Paso 0: Actualizar variables de utilidad.
