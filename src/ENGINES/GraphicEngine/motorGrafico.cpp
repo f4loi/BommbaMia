@@ -192,49 +192,19 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
         if (render.cargadoEnElArbol == false)
         {
             const std::string &nombre = render.modeloPersonaje;
-
-            std::string keyword = "personaje";
-            size_t pos = nombre.find(keyword);
-                // Extraemos el número justo después de "personaje"
-                pos += keyword.length();
-                std::string numeroPersonaje;
-
-                while (pos < nombre.length() && std::isdigit(nombre[pos])) {
-                    numeroPersonaje += nombre[pos];
-                    ++pos;
-                }
             
 
             std::vector<std::string> rutasPersonaje;
             //rutasPersonaje.push_back(render.modeloPersonaje);
             // Generamos rutas de animaciones IDLE
-            for (int i = 1; i <= 5; ++i) {
-                rutasPersonaje.push_back("assets/modelos/animaciones/idle/player" + numeroPersonaje + "Idle" + std::to_string(i) + ".obj");
-            }
+                rutasPersonaje.push_back(nombre);
+            
             render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarAnimacionesYDevuelve(fisica.x, fisica.y- 1, fisica.z, "idle", rutasPersonaje);
             //render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
             //guardo mas animaciones
             auto entidad = render.SusDatosEnElArbol->getEntidad();
             render.animacion = 1;
 
-            std::vector<std::string> rutasPersonaje2;
-            for (int i = 1; i <= 5; ++i) {
-                rutasPersonaje2.push_back("assets/modelos/animaciones/correr/player" + numeroPersonaje + "Correr" + std::to_string(i) + ".obj");
-            }
-            if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
-            {
-                
-                entidadAnim->cargarAnimacion("correr", rutasPersonaje2);
-            }
-            std::vector<std::string> rutasPersonaje3;
-            for (int i = 1; i <= 4; ++i) {
-                rutasPersonaje3.push_back("assets/modelos/animaciones/colocarBomba/player" + numeroPersonaje + "bomba" + std::to_string(i) + ".obj");
-            }
-            if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
-            {
-                
-                entidadAnim->cargarAnimacion("colocarBombas", rutasPersonaje3);
-            }
 
             render.cargadoEnElArbol = true;
         }
@@ -243,40 +213,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
             // aplico cambios deposiciono de lo que quiera   PROVISIONAL
             render.SusDatosEnElArbol->setTraslacion(glm::vec3(fisica.x, fisica.y -1, fisica.z));
             render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, render.rotacion, 0.0f));
-            auto entidad = render.SusDatosEnElArbol->getEntidad();
 
-            if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
-            {
-                float deltatimeanim = getFixedDeltaTime();
-                entidadAnim->actualizarAnimacion(deltatimeanim);
-            }
-            if (render.animacion == 1 && render.animacionYaIniciada == false)
-            {
-                if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
-                {
-                    entidadAnim->reproducirAnimacion("idle");
-                    entidadAnim->setFPS(6.0f);
-                }
-                render.animacionYaIniciada = true;
-            }
-            if (render.animacion == 2 && render.animacionYaIniciada == false)
-            {
-                if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
-                {
-                    entidadAnim->reproducirAnimacion("colocarBombas");
-                    entidadAnim->setFPS(12.0f);
-                }
-                render.animacionYaIniciada = true;
-            }
-            if (render.animacion == 3 && render.animacionYaIniciada == false)
-            {
-                if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
-                {
-                    entidadAnim->reproducirAnimacion("correr");
-                    entidadAnim->setFPS(12.0f);
-                }
-                render.animacionYaIniciada = true;
-            }
         }
 
         if (fisica.esFantasma)
@@ -405,48 +342,18 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
             {
                 const std::string &nombre = render.modeloPersonaje;
 
-            std::string keyword = "personaje";
-            size_t pos = nombre.find(keyword);
-                // Extraemos el número justo después de "personaje"
-                pos += keyword.length();
-                std::string numeroPersonaje;
-
-                while (pos < nombre.length() && std::isdigit(nombre[pos])) {
-                    numeroPersonaje += nombre[pos];
-                    ++pos;
-                }
             
 
             std::vector<std::string> rutasPersonaje;
             //rutasPersonaje.push_back(render.modeloPersonaje);
             // Generamos rutas de animaciones IDLE
-            for (int i = 1; i <= 5; ++i) {
-                rutasPersonaje.push_back("assets/modelos/animaciones/idle/player" + numeroPersonaje + "Idle" + std::to_string(i) + ".obj");
-            }
+                rutasPersonaje.push_back(nombre);
+            
             render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarAnimacionesYDevuelve(fisica.x, fisica.y- 1, fisica.z, "idle", rutasPersonaje);
             //render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
             //guardo mas animaciones
             auto entidad = render.SusDatosEnElArbol->getEntidad();
             render.animacion = 1;
-
-            std::vector<std::string> rutasPersonaje2;
-            for (int i = 1; i <= 5; ++i) {
-                rutasPersonaje2.push_back("assets/modelos/animaciones/correr/player" + numeroPersonaje + "Correr" + std::to_string(i) + ".obj");
-            }
-            if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
-            {
-                
-                entidadAnim->cargarAnimacion("correr", rutasPersonaje2);
-            }
-            std::vector<std::string> rutasPersonaje3;
-            for (int i = 1; i <= 4; ++i) {
-                rutasPersonaje3.push_back("assets/modelos/animaciones/colocarBomba/player" + numeroPersonaje + "bomba" + std::to_string(i) + ".obj");
-            }
-            if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
-            {
-                
-                entidadAnim->cargarAnimacion("colocarBombas", rutasPersonaje3);
-            }
 
                 render.cargadoEnElArbol = true;
             }
@@ -454,40 +361,7 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
             {
                 render.SusDatosEnElArbol->setTraslacion(glm::vec3(fisica.x, fisica.y-1, fisica.z));
                 render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, render.rotacion, 0.0f));
-                auto entidad = render.SusDatosEnElArbol->getEntidad();
 
-            if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
-            {
-                float deltatimeanim = getFixedDeltaTime();
-                entidadAnim->actualizarAnimacion(deltatimeanim);
-            }
-            if (render.animacion == 1 && render.animacionYaIniciada == false)
-            {
-                if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
-                {
-                    entidadAnim->reproducirAnimacion("idle");
-                    entidadAnim->setFPS(6.0f);
-                }
-                render.animacionYaIniciada = true;
-            }
-            if (render.animacion == 2 && render.animacionYaIniciada == false)
-            {
-                if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
-                {
-                    entidadAnim->reproducirAnimacion("colocarBombas");
-                    entidadAnim->setFPS(12.0f);
-                }
-                render.animacionYaIniciada = true;
-            }
-            if (render.animacion == 3 && render.animacionYaIniciada == false)
-            {
-                if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
-                {
-                    entidadAnim->reproducirAnimacion("correr");
-                    entidadAnim->setFPS(12.0f);
-                }
-                render.animacionYaIniciada = true;
-            }
 
                     if (fisica.vx > 0)
                     {
