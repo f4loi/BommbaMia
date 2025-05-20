@@ -2606,7 +2606,7 @@ void ElMotorRaylib::pintarDecoraciones()
     MotorDeJuegoPropio.CargarDecoraciones(1.0f, 0.0f, 0.0f, nombred2, 0.0f, 1);
     const std::string &nombred3 = "assets/modelos/sillasNormales.obj";
     MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 2.0f, nombred3, 0.0f, 2);
-    const std::string &nombred4 = "assets/modelos/mesas.obj";
+    const std::string &nombred4 = "assets/modelos/mesaTaberna.obj";
     MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 2.0f, nombred4, 0.0f, 2);
     const std::string &nombred5 = "assets/modelos/poker.obj";
     MotorDeJuegoPropio.CargarDecoraciones(1.0f, 0.0f, 0.0f, nombred5, 0.0f, 1);
@@ -2616,8 +2616,6 @@ void ElMotorRaylib::pintarDecoraciones()
     MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, -5.0f, nombred7, 0.0f, 1);
     const std::string &nombred8 = "assets/modelos/pianola.obj";
     MotorDeJuegoPropio.CargarDecoraciones(1.0f, 0.0f, 0.0f, nombred8, 0.0f, 2);
-    const std::string &nombred9 = "assets/modelos/alfombra.obj";
-    MotorDeJuegoPropio.CargarDecoraciones(1.0f, 0.0f, 0.0f, nombred9, 0.0f, 2);
     const std::string &nombred10 = "assets/modelos/barra.obj";
     MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred10, 0.0f, 3);
     const std::string &nombred11 = "assets/modelos/musica.obj";
