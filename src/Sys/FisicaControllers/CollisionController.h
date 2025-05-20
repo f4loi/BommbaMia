@@ -21,7 +21,7 @@ class CollisionController{
         void collisionPersonajePowerUp(EntityManager &em, Entity &e, GameplaySystem &gameplaySystem, MapSystem &mapsystem);
         void empujarBomba(EntityManager &em, Entity &bomba, MiVector3 &direccionEnLaQueChoca, MapSystem &mapSystem);
 
-        void recogerPowerUp (EntityManager &em, GameplaySystem &gameplaySystem, MapSystem &mapsystem);
+        void recogerPowerUp (EntityManager &em, GameplaySystem &gameplaySystem, MapSystem &mapsystem, std::vector<Entity>& players);
 
         std::vector<MiVector3> getPosicionesCubos(MapSystem &mapSystem);
         std::vector<MiVector3> getPosicionesCubosBordes(MapSystem &mapSystem);

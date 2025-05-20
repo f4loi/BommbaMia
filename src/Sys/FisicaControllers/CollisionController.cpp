@@ -258,10 +258,13 @@ std::vector<MiVector3> CollisionController::getPosicionesCubosBordes(MapSystem &
 
 
 
-void CollisionController::recogerPowerUp(EntityManager &em, GameplaySystem &gameplaySystem, MapSystem &mapsystem){
+void CollisionController::recogerPowerUp(EntityManager &em, GameplaySystem &gameplaySystem, MapSystem &mapsystem, std::vector<Entity>& players){
     //Recoger el PLAYER el powerup
-    Entity &player = em.getEntityOfType(EntityType::PLAYER);
-    collisionPersonajePowerUp(em, player, gameplaySystem, mapsystem);
+    for(auto &player : players)
+    {
+        collisionPersonajePowerUp(em, player, gameplaySystem, mapsystem);
+    }
+    
 
     //Recoger los NPCs el powerup
     for(auto& npc : em.getEntitiesByType(EntityType::NPC)){

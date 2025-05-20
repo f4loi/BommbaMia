@@ -425,25 +425,12 @@ void Juego::iniciarIA()
 
 void Juego::iniciarTodo()
 {
-    animacion = true;
-    perdido = false;
-    compruebaJuego = true;
-    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
-
-    iniciarMap();
-    iniciarIA();
-    physics.init(em, mapSystem);
-
-    motorRaylib.iniciarMotor();
-
-    const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
-    motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
-    mapSystem.printMap();
 }
 
 void Juego::initMotorMallas()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
+    iniciarMap();
     minutosDeJuego = 3;
     contadorCuadrosJuego = 0;
     segundosIniciales = true;
@@ -536,6 +523,7 @@ void Juego::bucleJuegoUpdate()
     {
         iniciarEntidades();
         iniciarIA();
+        physics.init(em, mapSystem);
         boolEntidades = true;
     }
 
