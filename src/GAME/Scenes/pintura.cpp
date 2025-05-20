@@ -435,20 +435,13 @@ void Pintura::iniciarTodo()
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
 }
 
-void Pintura::reset()
-{
-    // Detener la música de la partida.
 
-    // Entity &musicaPartida = em.getEntityOfType(EntityType::SOUND);
-    // soundEngine->stopSound(em, musicaPartida);
-    auto musica = buscarSonido(16);
-    SoundSystem::getInstance().stopSound(em,musica);
+void Pintura::resetDespuesDePintura()
+{
     eventSystem.clear();
-    // Eliminar todas las entidades existentes.
     em.clear();
     mapSystem.resetColorMap();
 
-    // Reiniciar contadores y banderas del estado de la partida.
     minutosDePintura = 1;
     contadorCuadrosPintura = 0;
     segundosIniciales = true;
@@ -457,7 +450,7 @@ void Pintura::reset()
     animacion = true;
 
     configurarEventos();
-    // Re-inicializar la escena:
+
     animacion = true;
     perdido = false;
     compruebaPintura = true;
@@ -469,7 +462,45 @@ void Pintura::reset()
     motorRaylib.iniciarMotor();
     motorRaylib.resetAnimacion();
 
-    const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
+    const auto &mapMatrix = mapSystem.getMap();
+    motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
+    mapSystem.printMap();
+    boolEntidades = false;
+}
+
+
+void Pintura::reset()
+{
+    
+    auto musica = buscarSonido(16);
+    SoundSystem::getInstance().stopSound(em,musica);
+    eventSystem.clear();
+
+    em.clear();
+    mapSystem.resetColorMap();
+
+
+    minutosDePintura = 1;
+    contadorCuadrosPintura = 0;
+    segundosIniciales = true;
+    contadorCuadrosSegundosIniciales = 0;
+    perdido = false;
+    animacion = true;
+
+    configurarEventos();
+
+    animacion = true;
+    perdido = false;
+    compruebaPintura = true;
+    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
+
+    iniciarMap();
+    motorRaylib.getMotorDeJuego().Reset();
+    motorRaylib.ResetDibujadoDeMapa();
+    motorRaylib.iniciarMotor();
+    motorRaylib.resetAnimacion();
+
+    const auto &mapMatrix = mapSystem.getMap();
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
     mapSystem.printMap();
     boolEntidades = false;
@@ -483,7 +514,7 @@ void Pintura::buclePinturaUpdate()
 {
     if (!boolPinturaReset)
     {
-        reset();
+        resetDespuesDePintura();
         boolPinturaReset = true;
     }
 
@@ -639,6 +670,8 @@ void Pintura::comprobarEscena()
                 {
                     escenaCambiada = true;
                     reset();
+                    boolPinturaReset = false;
+                    numPlayers = 0;
                     getESM()->SetAnterior(1);
                     getESM()->cambiarEstado("Win");
                     break;
@@ -647,6 +680,8 @@ void Pintura::comprobarEscena()
                 {
                     escenaCambiada = true;
                     reset();
+                    boolPinturaReset = false;
+                    numPlayers = 0;
                     getESM()->SetAnterior(1);
                     getESM()->cambiarEstado("GameOver");
                     break;

@@ -79,6 +79,7 @@ public:
     void init3players();
     void init4players();
     void initNPCs();
+    void resetDespuesDePintura();
     Entity buscarSonido(int idSonido);
 
 
