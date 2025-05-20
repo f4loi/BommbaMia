@@ -4,37 +4,65 @@
 #include <stdexcept>
 #include <iostream>
 
-// NodoRecord almacena información temporal sobre el camino para A*
+/**
+ * @struct NodoRecord
+ * @brief Estructura auxiliar para guardar información de cada nodo durante la búsqueda A*
+ */
 struct NodoRecord {
-    Nodo* nodo;
-    Conexion* conexion;
-    double costSoFar;
-    double estimatedCost;
+    Nodo* nodo;               ///< Nodo actual
+    Conexion* conexion;       ///< Conexión previa hacia este nodo
+    double costSoFar;         ///< Costo acumulado desde el nodo inicial
+    double estimatedCost;     ///< Costo estimado total (acumulado + heurístico)
 
+    /**
+     * @brief Compara dos NodoRecord por su costo estimado
+     * @param otro NodoRecord a comparar
+     * @return true si el costo estimado actual es menor
+     */
     bool operator<(const NodoRecord& otro) const {
         return estimatedCost < otro.estimatedCost;
     }
 
+    /**
+     * @brief Verifica si dos NodoRecord son equivalentes
+     * @param otro NodoRecord a comparar
+     * @return true si son iguales en nodo, conexión y costo acumulado
+     */
     bool operator==(const NodoRecord& otro) const {
-        // Uso de && en lugar de comas para comparar correctamente todas las condiciones
         return (nodo == otro.nodo) && (conexion == otro.conexion) && (costSoFar == otro.costSoFar);
     }
 };
 
-// Clase de apoyo para almacenar los registros (record) de A*
+/**
+ * @class PathFindingList
+ * @brief Contenedor personalizado de NodoRecord para listas abierta y cerrada de A*
+ */
 class PathFindingList {
 private:
-    std::vector<NodoRecord> records;
+    std::vector<NodoRecord> records; ///< Lista de registros
 
 public:
+    /**
+     * @brief Agrega un nuevo NodoRecord a la lista
+     * @param nuevoRecord NodoRecord a agregar
+     */
     void add(NodoRecord& nuevoRecord) {
         records.push_back(nuevoRecord);
     }
 
+    /**
+     * @brief Elimina un NodoRecord de la lista
+     * @param borraRecord NodoRecord a eliminar
+     */
     void remove(NodoRecord& borraRecord) {
         records.erase(std::remove(records.begin(), records.end(), borraRecord), records.end());
     }
 
+    /**
+     * @brief Busca un NodoRecord asociado a un nodo específico
+     * @param nodo Nodo a buscar
+     * @return Puntero al NodoRecord si se encuentra, nullptr si no
+     */
     NodoRecord* find(Nodo* nodo) {
         auto it = std::find_if(records.begin(), records.end(), [nodo](const NodoRecord& record) {
             return record.nodo == nodo;
@@ -42,40 +70,64 @@ public:
         return it != records.end() ? &(*it) : nullptr;
     }
 
+    /**
+     * @brief Verifica si un nodo ya está en la lista
+     * @param nodo Nodo a verificar
+     * @return true si el nodo existe en la lista
+     */
     bool contain(Nodo* nodo) const {
         return std::any_of(records.begin(), records.end(), [nodo](const NodoRecord& record) {
             return record.nodo == nodo;
         });
     }
 
+    /**
+     * @brief Obtiene el NodoRecord con menor costo estimado
+     * @return NodoRecord con menor estimatedCost
+     */
     NodoRecord smallestElement() const {
         return *std::min_element(records.begin(), records.end());
     }
 
+    /**
+     * @brief Verifica si la lista está vacía
+     * @return true si no contiene elementos
+     */
     bool empty() const {
         return records.empty();
     }
 };
 
-std::vector<Conexion*> AStar::pathfindAStar(Grafo& grafo, Nodo* start, Nodo* goal, const Heuristics& heurisico) {
-    PathFindingList open;
-    PathFindingList closed;
+/**
+ * @brief Ejecuta el algoritmo A* para encontrar el camino más corto entre dos nodos en un grafo
+ * 
+ * @param grafo Referencia al grafo sobre el que se realiza la búsqueda
+ * @param start Nodo inicial
+ * @param goal Nodo objetivo
+ * @param heuristico Referencia a función heurística para estimar distancia restante
+ * @return std::vector<Conexion*> Camino encontrado como vector de conexiones (vacío si no hay camino)
+ */
+std::vector<Conexion*> AStar::pathfindAStar(Grafo& grafo, Nodo* start, Nodo* goal, const Heuristics& heuristico) {
+    PathFindingList open;    ///< Lista abierta: nodos por explorar
+    PathFindingList closed;  ///< Lista cerrada: nodos ya evaluados
 
+    // Inicializamos nodo de partida
     NodoRecord startRecord;
     startRecord.nodo = start;
     startRecord.conexion = nullptr;
     startRecord.costSoFar = 0;
-    startRecord.estimatedCost = heurisico.estimate(start, goal);
+    startRecord.estimatedCost = heuristico.estimate(start, goal);
 
     open.add(startRecord);
 
     NodoRecord nodoActual;
 
-    // Bucle principal de A*
-    while(!open.empty()) {
+    // Bucle principal del algoritmo A*
+    while (!open.empty()) {
         nodoActual = open.smallestElement();
-        if(nodoActual.nodo == goal) {
-            // Si llegamos al goal, salimos del bucle
+
+        // Si llegamos al objetivo, se termina la búsqueda
+        if (nodoActual.nodo == goal) {
             break;
         }
 
@@ -89,56 +141,49 @@ std::vector<Conexion*> AStar::pathfindAStar(Grafo& grafo, Nodo* start, Nodo* goa
             double heuristicoNodoFinal = 0;
 
             if (closed.contain(nodoFinal)) {
-                // Si el nodo conectado está en la lista cerrada
                 recordNodoFinal = closed.find(nodoFinal);
                 if (recordNodoFinal->costSoFar <= costeNodoFinal) continue;
-                // Si encontramos uno mejor, lo quitamos de la cerrada
+
                 closed.remove(*recordNodoFinal);
                 heuristicoNodoFinal = recordNodoFinal->estimatedCost - recordNodoFinal->costSoFar;
 
             } else if (open.contain(nodoFinal)) {
-                // Si el nodo conectado está en la lista abierta (corrección: buscar en open, no en closed)
                 recordNodoFinal = open.find(nodoFinal);
                 if (recordNodoFinal->costSoFar <= costeNodoFinal) continue;
+
                 heuristicoNodoFinal = recordNodoFinal->estimatedCost - recordNodoFinal->costSoFar;
 
             } else {
-                // Si el nodo no está ni en la abierta ni en la cerrada, creamos un nuevo record
                 recordNodoFinal = new NodoRecord();
                 recordNodoFinal->nodo = nodoFinal;
-                heuristicoNodoFinal = heurisico.estimate(nodoFinal, goal);
+                heuristicoNodoFinal = heuristico.estimate(nodoFinal, goal);
             }
 
-            // Actualizamos los valores del record
+            // Actualizamos el registro del nodo conectado
             recordNodoFinal->costSoFar = costeNodoFinal;
             recordNodoFinal->conexion = conexion;
             recordNodoFinal->estimatedCost = costeNodoFinal + heuristicoNodoFinal;
 
-            // Si el nodo no está en la lista abierta, lo añadimos
             if (!open.contain(nodoFinal)) {
                 open.add(*recordNodoFinal);
             }
         }
 
-        // Movemos nodoActual de la lista abierta a la cerrada
+        // Movemos el nodo actual a la lista cerrada
         open.remove(nodoActual);
         closed.add(nodoActual);
     }
 
-    // Si no llegamos al goal, no hay camino
+    // ! Si no se encontró camino al objetivo
     if (nodoActual.nodo != goal) return {};
 
-    // Reconstruimos el camino recorriendo los nodos desde el goal hacia atrás
+    // Reconstrucción del camino desde el objetivo hacia el inicio
     std::vector<Conexion*> camino;
     while (nodoActual.nodo != start) {
         camino.push_back(nodoActual.conexion);
         nodoActual.nodo = nodoActual.conexion->getFrom();
-        // Buscamos el record del nodo anterior en la cerrada para continuar
         NodoRecord* anterior = closed.find(nodoActual.nodo);
-        if (!anterior) {
-            // Si por alguna razón no encontramos el anterior, no hay camino válido
-            return {};
-        }
+        if (!anterior) return {};
         nodoActual = *anterior;
     }
 

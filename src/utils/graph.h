@@ -232,7 +232,7 @@ public:
     void limpiarNodos();
 
     /**
-     * @brief Actualiza la zona de influencia del grafo
+     * @brief Actualiza la zona de influencia del grafo para el estrategico tactico
      * 
      * @param x Posición X
      * @param y Posición Y
