@@ -51,10 +51,10 @@ private:
     bool animacion;
     bool pintura = false;
     // int rondasGanadasPlayer = 0;
-    int contNPC = 0;
-    int contNPC2 = 0;
-    int contNPC3 = 0;
-    int contPlayer = 0;
+    int contP1 = 0;
+    int contP2 = 0;
+    int contP3 = 0;
+    int contP4 = 0;
     bool boolEntidades = false;
     bool boolInit = false;
     std::unordered_map<int, int> rondasPorEntidad;
