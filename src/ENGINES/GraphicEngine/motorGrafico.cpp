@@ -772,42 +772,49 @@ void ElMotorRaylib::dibujaHud(float r, EntityManager &em) {
             bombita = 0;
         }
 
-        float logoScale = 0.07f;                // Escala predeterminada
         float logoRotation = 0.0f;             // Sin rotación
         MiColor fondo(255, 255, 255, 255);
         int logoX = 0;
         int logoY = 0;
 
-        int arriba = 37;
-        int abajo = 495;
-        int izquierda = 10;
-        int derecha = 1000;
-        int espacio = 70;
+
+
+        int b_Up = 27;
+        int b_Down = 525;
+        int b_Left = -285;
+        int b_Right = 970;
 
         switch (player){
             case 0:
                 //Arriba IZQ
-                DibujarTextura(fotoBanner,  -665, 17, 0.4, logoRotation, fondo); 
-                DibujarTextura(fotoPlayer,  -25, 50, 0.5, logoRotation, fondo); 
+                DibujarTextura(fotoBanner,  b_Left, b_Up, 0.3, logoRotation, fondo); 
+                DibujarTextura(fotoPlayer,  5, 50, 0.4, logoRotation, fondo); 
                 break;
             case 1:
                 //Abajo DCHA
-                DibujarTextura(fotoBanner,  1140, 475, 0.4, 180, fondo); 
-                DibujarTextura(fotoPlayer,  1170, 510, 0.5, logoRotation, fondo); 
+                DibujarTextura(fotoBanner,  b_Right, b_Down, 0.3, 180, fondo); 
+                DibujarTextura(fotoPlayer,  1170, 550, 0.4, logoRotation, fondo); 
                 break;
             case 2:
                 //Abajo IZQ
-                DibujarTextura(fotoBanner,  -665 + 210, 475, 0.4, logoRotation, fondo); 
-                DibujarTextura(fotoPlayer,  -25, 510, 0.5, logoRotation, fondo);
+                DibujarTextura(fotoBanner,  b_Left, b_Down, 0.3, logoRotation, fondo); 
+                DibujarTextura(fotoPlayer,  5, 550, 0.4, logoRotation, fondo);
                 break;
             case 3:
                 //Arriba DHCA
-                DibujarTextura(fotoBanner,  1140, 17, 0.4, 180, fondo); 
-                DibujarTextura(fotoPlayer,  1170, 50, 0.5, logoRotation, fondo);
+                DibujarTextura(fotoBanner,  b_Right, b_Up, 0.3, 180, fondo); 
+                DibujarTextura(fotoPlayer,  1170, 50, 0.4, logoRotation, fondo);
                 break;
         }
 
         //Pinta bombas----------------------
+        int arriba = 42;
+        int abajo = 541;
+        int izquierda = 45;
+        int derecha = 1040;
+        int espacio = 60;
+        float logoScale = 0.052f;                // Escala predeterminada
+
         for(int i = 0; i<bombita; i++){
             std::string nombreNumero = "assets/sprites/hud/bombaON.png";
 
