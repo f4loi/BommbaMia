@@ -37,7 +37,7 @@ public:
     float valor_sfx = 0.78;
 
 private:
-    std::unique_ptr<SoundSystem> soundSystem;
+    
     EntityManager em;
 
 };

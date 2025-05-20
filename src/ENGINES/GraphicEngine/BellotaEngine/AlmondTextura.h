@@ -60,13 +60,13 @@ public:
      */
     int getHeight();
 
-    /// ID de la textura generada por OpenGL (glGenTextures)
+    ///< ID de la textura generada por OpenGL (glGenTextures)
     unsigned int id; //(glGenTextures)
-    /// Ancho de la textura
+    ///< Ancho de la textura
     int width;
-    /// Altura de la textura
+    ///< Altura de la textura
     int height;
-    /// Número de canales de color (por ejemplo, 3 para RGB, 4 para RGBA)
+    ///< Número de canales de color (por ejemplo, 3 para RGB, 4 para RGBA)
     int nrChannels; //number of color channels
 
 private:

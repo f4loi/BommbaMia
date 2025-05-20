@@ -45,7 +45,6 @@ class SelecPersonajes : public Escena
 private:
     FisicaSystem physics;
     EntityManager em;                      // Administrador de entidades
-    std::unique_ptr<SoundSystem> soundSystem; // Motor de sonido
     bool setReset = false;                // Bandera para reiniciar el juego
     bool mouseReleased = true;            // Bandera para controlar el clic del ratón
     int contFrames = 0;

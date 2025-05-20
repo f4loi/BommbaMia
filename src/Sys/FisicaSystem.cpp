@@ -39,7 +39,7 @@ void FisicaSystem::update(EntityManager &em, InputSystem &inputSystem, GameplayS
     movementController.moverNPC(em);
 
     //Maneja las colisiones del personaje
-    collisionController.recogerPowerUp(em, gameplaySystem, *mapSystem);
+    collisionController.recogerPowerUp(em, gameplaySystem, *mapSystem, players);
     //Maneja las explosiones de la bomba
     explosionController.bombaBloqueRompible(em, *mapSystem);
     explosionController.collisionPersonajeRastroExplosion(em, *mapSystem);

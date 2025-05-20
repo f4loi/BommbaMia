@@ -32,7 +32,6 @@ public:
     void manejarClicBoton();
 
 private:
-    std::unique_ptr<SoundSystem> soundSystem;
 };
 
 #endif

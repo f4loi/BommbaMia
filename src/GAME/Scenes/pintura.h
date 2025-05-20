@@ -31,7 +31,6 @@ private:
     InputSystem inputSystem;
     MapSystem mapSystem;
     EventSystem eventSystem;
-    std::unique_ptr<SoundSystem> soundSystem;
     Scheduler scheduler;
     // Enemy enemy;
 
@@ -80,6 +79,7 @@ public:
     void init3players();
     void init4players();
     void initNPCs();
+    void resetDespuesDePintura();
     Entity buscarSonido(int idSonido);
 
 

@@ -345,10 +345,16 @@ void MovementController::moverNPC(EntityManager &em)
         if(npc.type == EntityType::NPC)
         {
             auto &fisica = em.fisicas.get(npc.fisica_key);
+            auto &render = em.renders.get(npc.render_key);
             if(fisica.esFantasma){
                 moverFocoNPC(em, npc);
             }else{
                 if(!fisica.esta_estuneado){
+                    if(render.animacion != 3){
+                        render.animacion = 3;
+                        render.animacionYaIniciada = false;
+                        render.colocandoBombaAnimacion = false;
+                    }
                     // Usamos ControlDeAcceleraccion2 para actualizar velocidades
                     // MiVector3 velocity = ControlDeAcceleraccion2(fisica);
                     // Actualizamos la posición del NPC
@@ -368,6 +374,10 @@ void MovementController::moverNPC(EntityManager &em)
                 else{
                     fisica.vx = 0.0f;
                     fisica.vz = 0.0f;
+                    if(render.animacion != 1 && render.colocandoBombaAnimacion == false){
+                        render.animacion = 1;
+                        render.animacionYaIniciada = false;
+                    }
                 }
             }
         }        

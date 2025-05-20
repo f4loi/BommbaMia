@@ -398,18 +398,114 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
     else if (e.type == EntityType::NPC)
     {
         auto &npc = em.fisicas.get(e.fisica_key);
+        auto &render = em.renders.get(e.render_key);
         if (npc.vida != 0)
         {
             if (render.cargadoEnElArbol == false)
             {
                 const std::string &nombre = render.modeloPersonaje;
-                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y-1, fisica.z, nombre);
+
+            std::string keyword = "personaje";
+            size_t pos = nombre.find(keyword);
+                // Extraemos el número justo después de "personaje"
+                pos += keyword.length();
+                std::string numeroPersonaje;
+
+                while (pos < nombre.length() && std::isdigit(nombre[pos])) {
+                    numeroPersonaje += nombre[pos];
+                    ++pos;
+                }
+            
+
+            std::vector<std::string> rutasPersonaje;
+            //rutasPersonaje.push_back(render.modeloPersonaje);
+            // Generamos rutas de animaciones IDLE
+            for (int i = 1; i <= 5; ++i) {
+                rutasPersonaje.push_back("assets/modelos/animaciones/idle/player" + numeroPersonaje + "Idle" + std::to_string(i) + ".obj");
+            }
+            render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarAnimacionesYDevuelve(fisica.x, fisica.y- 1, fisica.z, "idle", rutasPersonaje);
+            //render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+            //guardo mas animaciones
+            auto entidad = render.SusDatosEnElArbol->getEntidad();
+            render.animacion = 1;
+
+            std::vector<std::string> rutasPersonaje2;
+            for (int i = 1; i <= 5; ++i) {
+                rutasPersonaje2.push_back("assets/modelos/animaciones/correr/player" + numeroPersonaje + "Correr" + std::to_string(i) + ".obj");
+            }
+            if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+            {
+                
+                entidadAnim->cargarAnimacion("correr", rutasPersonaje2);
+            }
+            std::vector<std::string> rutasPersonaje3;
+            for (int i = 1; i <= 4; ++i) {
+                rutasPersonaje3.push_back("assets/modelos/animaciones/colocarBomba/player" + numeroPersonaje + "bomba" + std::to_string(i) + ".obj");
+            }
+            if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+            {
+                
+                entidadAnim->cargarAnimacion("colocarBombas", rutasPersonaje3);
+            }
+
                 render.cargadoEnElArbol = true;
             }
             else
             {
                 render.SusDatosEnElArbol->setTraslacion(glm::vec3(fisica.x, fisica.y-1, fisica.z));
                 render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, render.rotacion, 0.0f));
+                auto entidad = render.SusDatosEnElArbol->getEntidad();
+
+            if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+            {
+                float deltatimeanim = getFixedDeltaTime();
+                entidadAnim->actualizarAnimacion(deltatimeanim);
+            }
+            if (render.animacion == 1 && render.animacionYaIniciada == false)
+            {
+                if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+                {
+                    entidadAnim->reproducirAnimacion("idle");
+                    entidadAnim->setFPS(6.0f);
+                }
+                render.animacionYaIniciada = true;
+            }
+            if (render.animacion == 2 && render.animacionYaIniciada == false)
+            {
+                if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+                {
+                    entidadAnim->reproducirAnimacion("colocarBombas");
+                    entidadAnim->setFPS(12.0f);
+                }
+                render.animacionYaIniciada = true;
+            }
+            if (render.animacion == 3 && render.animacionYaIniciada == false)
+            {
+                if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+                {
+                    entidadAnim->reproducirAnimacion("correr");
+                    entidadAnim->setFPS(12.0f);
+                }
+                render.animacionYaIniciada = true;
+            }
+
+                    if (fisica.vx > 0)
+                    {
+                       render.rotacion = 0.0f;
+                    }
+                    if (fisica.vx < 0)
+                    {
+                        render.rotacion = 180.0f;
+                    }
+                    if (fisica.vz > 0)
+                    {
+                        render.rotacion = 90.0f;
+                    }
+                    if (fisica.vz < 0)
+                    {
+                        render.rotacion = 270.0f;
+                    }
+
             }
         }
          if (fisica.esFantasma)
@@ -2725,64 +2821,6 @@ void ElMotorRaylib::ConfigurarLuces()
                                 atenuacionCuadratica,
                                 apertura,
                                 penumbra);
-    // Luz foco (tipo 2)
-    // glm::vec3 posicion2 = glm::vec3(5.0f, 10.0f, 5.0f);   // Posición del foco
-    // glm::vec3 direccion2 = glm::vec3(0.0f, -1.0f, 0.0f);  // Dirección hacia donde apunta
-    // glm::vec3 color2 = glm::vec3(1.0f, 1.0f, 0.3f);        // Amarillo cálido potente
-
-    // float ambientStrength2 = 1.2f;     // Más fuerte que lo normal
-    // float diffuseStrength2 = 2.5f;     // Mucho más brillo directo
-    // float specularStrength2 = 1.2f;    // Reflejos más intensos
-
-    // float atenuacionConstante2 = 1.0f;
-    // float atenuacionLineal2 = 0.045f;     // Menor caída con la distancia
-    // float atenuacionCuadratica2 = 0.0075f; // Luz alcanza más lejos
-
-    // float apertura2 = cos(glm::radians(12.5f));   // Borde interior (coseno del ángulo)
-    // float penumbra2 = cos(glm::radians(17.5f));   // Suavizado de borde exterior (penumbra)
-
-    // MotorDeJuegoPropio.CrearLuz(
-    //     2,                  // tipoLuz: 2 = spotlight
-    //     posicion2,
-    //     direccion2,
-    //     color2,
-    //     ambientStrength2,
-    //     diffuseStrength2,
-    //     specularStrength2,
-    //     atenuacionConstante2,
-    //     atenuacionLineal2,
-    //     atenuacionCuadratica2,
-    //     apertura2,
-    //     penumbra2
-    // );
-
-    // // Luz puntual (tipo 1)
-    // glm::vec3 posicion1 = glm::vec3(12.0f, 10.0f, 12.0f);   // Bajamos un poco, como colgando sobre una mesa
-    // glm::vec3 direccion1 = glm::vec3(0.0f, -1.0f, 0.0f);   // No usada en puntual
-    // glm::vec3 color1 = glm::vec3(1.0f, 1.0f, 1.0f);       // Amarillo anaranjado cálido
-
-    // float ambientStrength1 = 2.6f;
-    // float diffuseStrength1 = 2.5f;
-    // float specularStrength1 = 2.3f;
-
-    // float atenuacionConstante1 = 1.0f;
-    // float atenuacionLineal1 = 0.09f;       // Atenuación media
-    // float atenuacionCuadratica1 = 0.032f;   // No tan agresiva, da más visibilidad cercana
-
-    // float apertura1 = 12.5f;    // Ignorado
-    // float penumbra1 = 17.5f;    // Ignorado
-    // MotorDeJuegoPropio.CrearLuz(1,                  // tipoLuz: 1 = puntual
-    //     posicion1,
-    //     direccion1,
-    //     color1,
-    //     ambientStrength1,
-    //     diffuseStrength1,
-    //     specularStrength1,
-    //     atenuacionConstante1,
-    //     atenuacionLineal1,
-    //     atenuacionCuadratica1,
-    //     apertura1,
-    //     penumbra1);
 }
 //--------------------nuevo cronometro--------------------//
 

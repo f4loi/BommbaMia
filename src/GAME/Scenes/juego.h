@@ -33,7 +33,7 @@ private:
     MapSystem mapSystem;
     EventSystem eventSystem;
     Scheduler scheduler;
-    std::unique_ptr<SoundSystem> soundSystem;
+    
 
     //Enemy enemy;
 
@@ -56,7 +56,7 @@ private:
     int contNPC3 = 0;
     int contPlayer = 0;
     bool boolEntidades = false;
-    bool boolInit = true;
+    bool boolInit = false;
     std::unordered_map<int, int> rondasPorEntidad;
    
     bool ganaJugador = false;

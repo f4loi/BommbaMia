@@ -6,9 +6,7 @@ Intro::Intro()
     : alpha(0.0f), fadingIn(true), logoVisible(true)
 {
     //Se crea la implementación concreta del motor de sonido (FmodSoundEngine) usando el EntityManager de esta escena.
-    soundSystem = std::make_unique<SoundSystem>(
-        std::make_unique<FmodSoundEngine>(em),
-        &em);
+    SoundSystem::getInstance(&em).init("assets/audioConfig.json");
 
         //todas las rutas de los modelos a cargar
         rutasParaCargar = {
@@ -121,7 +119,7 @@ Intro::~Intro()
 
 void Intro::iniciarIntro()
 {
-    soundSystem->init("assets/audioConfig.json");
+    
 
     Entity &musicaPartida = em.createEntity(EntityType::SOUND);
     fisicaComponent fisicaMusica{};
@@ -197,7 +195,7 @@ void Intro::bucleIntroUpdate()
         }
     }
 
-    // soundSystem->update(GetFrameTime());
+    
 }
 
 
