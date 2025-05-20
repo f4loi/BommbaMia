@@ -21,6 +21,7 @@ var structfisicaComponent =
     [ "range", "da/d45/structfisicaComponent.html#a4e54999d717c5e263d2c019fad552cd1", null ],
     [ "respawn", "da/d45/structfisicaComponent.html#a0b855e3291d10e4e66ec8f1a942233af", null ],
     [ "respawnZ", "da/d45/structfisicaComponent.html#a14608801480b8398d4ad477668881bff", null ],
+    [ "rondasGanadas", "da/d45/structfisicaComponent.html#a33e04ff203ae91b160ea6d50791c2684", null ],
     [ "siguienteBB", "da/d45/structfisicaComponent.html#ac8bc32317076e28418ec483e9082a42e", null ],
     [ "size", "da/d45/structfisicaComponent.html#ac877619485e79fa2f415d411eb606931", null ],
     [ "tiempoCarga", "da/d45/structfisicaComponent.html#a7f098bc1403a61c810074bfcafdf7034", null ],

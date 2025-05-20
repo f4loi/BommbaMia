@@ -1,0 +1,5 @@
+<map id="FmodSoundEngine::init" name="FmodSoundEngine::init">
+<area shape="rect" id="Node000001" title="Inicializa el motor de sonido." alt="" coords="5,14,177,42"/>
+<area shape="rect" id="Node000002" href="$d9/dc8/classFmodSoundEngine.html#a1e65617fc8218f8f3d241d7fa6b1e273" title="Carga todos los bancos de audio definidos en el archivo JSON." alt="" coords="225,5,420,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,25,209,25,209,30,177,30"/>
+</map>

@@ -1,0 +1,175 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bommba Mia!: Archivo de código fuente src/ENGINES/GraphicEngine/BellotaEngine/AlmondEntidadAnimacion.h</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../resize.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v0.9.0</span>
+   </div>
+  </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="../../search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(1); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('d6/d86/AlmondEntidadAnimacion_8h_source.html','../../'); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">AlmondEntidadAnimacion.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef ALMONDENTIDADANIMACION_H</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define ALMONDENTIDADANIMACION_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">//#include &quot;AlmondEntidadModelo.h&quot;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;AlmondEntidad.h&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;AlmondGestorRecursos.h&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;AlmondTextura.h&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">//includes de librerias de glm y glmatrix</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;glm/glm.hpp&gt;</span>  </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;glm/gtc/matrix_transform.hpp&gt;</span>  </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;glm/gtc/type_ptr.hpp&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;unordered_map&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">class </span><a class="code hl_class" href="../../db/ddb/classAlmondNode.html">AlmondNode</a>;</div>
+<div class="foldopen" id="foldopen00022" data-start="{" data-end="};">
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="../../d3/d28/classAlmondEntidadAnimacion.html">   22</a></span><span class="keyword">class </span><a class="code hl_function" href="../../d3/d28/classAlmondEntidadAnimacion.html#a4bb5fe48f28ca271aeffcd1b7e18c916">AlmondEntidadAnimacion</a> : <span class="keyword">public</span> <a class="code hl_class" href="../../dd/df6/classAlmondEntidad.html">AlmondEntidad</a> {</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <a class="code hl_function" href="../../d3/d28/classAlmondEntidadAnimacion.html#a4bb5fe48f28ca271aeffcd1b7e18c916">AlmondEntidadAnimacion</a>();</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <a class="code hl_function" href="../../d3/d28/classAlmondEntidadAnimacion.html#aec8cd43535203e8f60a2d4b980e6e055">~AlmondEntidadAnimacion</a>();</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d3/d28/classAlmondEntidadAnimacion.html#a3b3553f6d8a5f672dc56e4906b41dfbd">dibujar</a>(<span class="keyword">const</span> glm::mat4&amp;, <span class="keyword">const</span> glm::mat4&amp;, <span class="keyword">const</span> glm::mat4&amp;, <span class="keyword">const</span> glm::vec3&amp;, std::vector&lt;AlmondNode*&gt;) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d3/d28/classAlmondEntidadAnimacion.html#ab36a8966b44b7d1eb4a4bf199d722680">actualizarAnimacion</a>(<span class="keywordtype">float</span> deltaTime);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d3/d28/classAlmondEntidadAnimacion.html#af9129301e244132f6ef18f3beb5502d8">guardarGestor</a>(<a class="code hl_class" href="../../d7/dbd/classAlmondGestorRecursos.html">AlmondGestorRecursos</a>* gestor);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="../../d3/d28/classAlmondEntidadAnimacion.html#a966520d298c7e5e26977139c7e2cb76f">getCargado</a>();</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d3/d28/classAlmondEntidadAnimacion.html#ab475b482fd9cff9271a8d27dc8753365">cargarAnimacion</a>(<span class="keyword">const</span> std::string&amp; nombreAnim, <span class="keyword">const</span> std::vector&lt;std::string&gt;&amp; rutasFrames);</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d3/d28/classAlmondEntidadAnimacion.html#a304a51309ca9cc561a6e1678c8603e3e">reproducirAnimacion</a>(<span class="keyword">const</span> std::string&amp; nombreAnim);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d3/d28/classAlmondEntidadAnimacion.html#a71c21987808242a1ab8a9ca2f3a2d143">setFPS</a>(<span class="keywordtype">float</span> fps);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d3/d28/classAlmondEntidadAnimacion.html#a6d6121d2544b300314cf6dbda2a2c5b0">setLoop</a>(<span class="keywordtype">bool</span> loop);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    std::unordered_map&lt;std::string, std::vector&lt;AlmondMalla*&gt;&gt; animaciones;</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    std::string animacionActual;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="keywordtype">float</span> tiempoAcumulado;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <span class="keywordtype">int</span> frameActual;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <span class="keywordtype">float</span> fps;</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <span class="keywordtype">bool</span> loop;</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    <span class="keywordtype">bool</span> cargado;</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <a class="code hl_class" href="../../d7/dbd/classAlmondGestorRecursos.html">AlmondGestorRecursos</a>* gestorGuardado;</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>};</div>
+</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span> </div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclassAlmondEntidadAnimacion_html_a304a51309ca9cc561a6e1678c8603e3e"><div class="ttname"><a href="../../d3/d28/classAlmondEntidadAnimacion.html#a304a51309ca9cc561a6e1678c8603e3e">AlmondEntidadAnimacion::reproducirAnimacion</a></div><div class="ttdeci">void reproducirAnimacion(const std::string &amp;nombreAnim)</div><div class="ttdoc">Reproduce una animación si está previamente cargada.</div><div class="ttdef"><b>Definition</b> AlmondEntidadAnimacion.cpp:57</div></div>
+<div class="ttc" id="aclassAlmondEntidadAnimacion_html_a3b3553f6d8a5f672dc56e4906b41dfbd"><div class="ttname"><a href="../../d3/d28/classAlmondEntidadAnimacion.html#a3b3553f6d8a5f672dc56e4906b41dfbd">AlmondEntidadAnimacion::dibujar</a></div><div class="ttdeci">void dibujar(const glm::mat4 &amp;, const glm::mat4 &amp;, const glm::mat4 &amp;, const glm::vec3 &amp;, std::vector&lt; AlmondNode * &gt;) override</div><div class="ttdoc">Dibuja la entidad animada.</div><div class="ttdef"><b>Definition</b> AlmondEntidadAnimacion.cpp:85</div></div>
+<div class="ttc" id="aclassAlmondEntidadAnimacion_html_a4bb5fe48f28ca271aeffcd1b7e18c916"><div class="ttname"><a href="../../d3/d28/classAlmondEntidadAnimacion.html#a4bb5fe48f28ca271aeffcd1b7e18c916">AlmondEntidadAnimacion::AlmondEntidadAnimacion</a></div><div class="ttdeci">AlmondEntidadAnimacion()</div><div class="ttdoc">Constructor de la clase AlmondEntidadAnimacion.</div><div class="ttdef"><b>Definition</b> AlmondEntidadAnimacion.cpp:6</div></div>
+<div class="ttc" id="aclassAlmondEntidadAnimacion_html_a6d6121d2544b300314cf6dbda2a2c5b0"><div class="ttname"><a href="../../d3/d28/classAlmondEntidadAnimacion.html#a6d6121d2544b300314cf6dbda2a2c5b0">AlmondEntidadAnimacion::setLoop</a></div><div class="ttdeci">void setLoop(bool loop)</div><div class="ttdoc">Define si la animación debe reproducirse en bucle.</div><div class="ttdef"><b>Definition</b> AlmondEntidadAnimacion.cpp:27</div></div>
+<div class="ttc" id="aclassAlmondEntidadAnimacion_html_a71c21987808242a1ab8a9ca2f3a2d143"><div class="ttname"><a href="../../d3/d28/classAlmondEntidadAnimacion.html#a71c21987808242a1ab8a9ca2f3a2d143">AlmondEntidadAnimacion::setFPS</a></div><div class="ttdeci">void setFPS(float fps)</div><div class="ttdoc">Establece los FPS (frames por segundo) a los que se reproducirá la animación.</div><div class="ttdef"><b>Definition</b> AlmondEntidadAnimacion.cpp:23</div></div>
+<div class="ttc" id="aclassAlmondEntidadAnimacion_html_a966520d298c7e5e26977139c7e2cb76f"><div class="ttname"><a href="../../d3/d28/classAlmondEntidadAnimacion.html#a966520d298c7e5e26977139c7e2cb76f">AlmondEntidadAnimacion::getCargado</a></div><div class="ttdeci">bool getCargado()</div><div class="ttdoc">Verifica si hay una animación cargada en la entidad.</div><div class="ttdef"><b>Definition</b> AlmondEntidadAnimacion.cpp:31</div></div>
+<div class="ttc" id="aclassAlmondEntidadAnimacion_html_ab36a8966b44b7d1eb4a4bf199d722680"><div class="ttname"><a href="../../d3/d28/classAlmondEntidadAnimacion.html#ab36a8966b44b7d1eb4a4bf199d722680">AlmondEntidadAnimacion::actualizarAnimacion</a></div><div class="ttdeci">void actualizarAnimacion(float deltaTime)</div><div class="ttdoc">Actualiza el estado de la animación en función del tiempo transcurrido.</div><div class="ttdef"><b>Definition</b> AlmondEntidadAnimacion.cpp:67</div></div>
+<div class="ttc" id="aclassAlmondEntidadAnimacion_html_ab475b482fd9cff9271a8d27dc8753365"><div class="ttname"><a href="../../d3/d28/classAlmondEntidadAnimacion.html#ab475b482fd9cff9271a8d27dc8753365">AlmondEntidadAnimacion::cargarAnimacion</a></div><div class="ttdeci">void cargarAnimacion(const std::string &amp;nombreAnim, const std::vector&lt; std::string &gt; &amp;rutasFrames)</div><div class="ttdoc">Carga una animación a partir de una lista de rutas a modelos.</div><div class="ttdef"><b>Definition</b> AlmondEntidadAnimacion.cpp:35</div></div>
+<div class="ttc" id="aclassAlmondEntidadAnimacion_html_aec8cd43535203e8f60a2d4b980e6e055"><div class="ttname"><a href="../../d3/d28/classAlmondEntidadAnimacion.html#aec8cd43535203e8f60a2d4b980e6e055">AlmondEntidadAnimacion::~AlmondEntidadAnimacion</a></div><div class="ttdeci">~AlmondEntidadAnimacion()</div><div class="ttdoc">Destructor de la clase AlmondEntidadAnimacion.</div><div class="ttdef"><b>Definition</b> AlmondEntidadAnimacion.cpp:15</div></div>
+<div class="ttc" id="aclassAlmondEntidadAnimacion_html_af9129301e244132f6ef18f3beb5502d8"><div class="ttname"><a href="../../d3/d28/classAlmondEntidadAnimacion.html#af9129301e244132f6ef18f3beb5502d8">AlmondEntidadAnimacion::guardarGestor</a></div><div class="ttdeci">void guardarGestor(AlmondGestorRecursos *gestor)</div><div class="ttdoc">Guarda el puntero al gestor de recursos.</div><div class="ttdef"><b>Definition</b> AlmondEntidadAnimacion.cpp:19</div></div>
+<div class="ttc" id="aclassAlmondEntidad_html"><div class="ttname"><a href="../../dd/df6/classAlmondEntidad.html">AlmondEntidad</a></div><div class="ttdoc">Clase AlmondEntidad.</div><div class="ttdef"><b>Definition</b> AlmondEntidad.h:19</div></div>
+<div class="ttc" id="aclassAlmondGestorRecursos_html"><div class="ttname"><a href="../../d7/dbd/classAlmondGestorRecursos.html">AlmondGestorRecursos</a></div><div class="ttdoc">AlmondGestorRecursos es el gestor centralizado de recursos para el motor grafico.</div><div class="ttdef"><b>Definition</b> AlmondGestorRecursos.h:26</div></div>
+<div class="ttc" id="aclassAlmondNode_html"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html">AlmondNode</a></div><div class="ttdoc">AlmondNode Representa un nodo en una jerarquía de escena con transformaciones y una entidad asociada.</div><div class="ttdef"><b>Definition</b> AlmondNode.h:21</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="../../dir_6a6d1f8c45ac2aab2eb1e4509964805b.html">ENGINES</a></li><li class="navelem"><a class="el" href="../../dir_2fbce63539de1e70f71323639c28fa75.html">GraphicEngine</a></li><li class="navelem"><a class="el" href="../../dir_1cdf489f47a3cfb06bbee66e1fbf33bc.html">BellotaEngine</a></li><li class="navelem"><b>AlmondEntidadAnimacion.h</b></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

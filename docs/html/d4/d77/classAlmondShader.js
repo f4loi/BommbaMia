@@ -9,6 +9,5 @@ var classAlmondShader =
     [ "compilarShaders", "d4/d77/classAlmondShader.html#a4c7ef27203ba1b37a014eec7e65ddaa7", null ],
     [ "getShader", "d4/d77/classAlmondShader.html#aded14087d968da1c81fca03152a1ca56", null ],
     [ "usar", "d4/d77/classAlmondShader.html#a8346f89420b545ef95e21575d459a56e", null ],
-    [ "shaderProgram", "d4/d77/classAlmondShader.html#ab5b4788b54c3e37abfd763d5cd50e552", null ],
     [ "tipo", "d4/d77/classAlmondShader.html#a9dde232eba8bdda9adb5d2365d01ade7", null ]
 ];

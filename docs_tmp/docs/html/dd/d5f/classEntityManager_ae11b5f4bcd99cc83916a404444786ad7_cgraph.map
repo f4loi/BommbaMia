@@ -1,0 +1,7 @@
+<map id="EntityManager::forEachErase" name="EntityManager::forEachErase">
+<area shape="rect" id="Node000001" title="Aplica una función a cada entidad de un tipo específico y las elimina." alt="" coords="5,5,215,33"/>
+<area shape="rect" id="Node000002" href="$dd/d5f/classEntityManager.html#ada57b887837164077d05e667ba8d5b3f" title="Elimina una entidad." alt="" coords="263,5,461,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="215,16,247,16,247,22,215,22"/>
+<area shape="rect" id="Node000003" href="$dd/d5f/classEntityManager.html#ac4bdee989902b17996ab53b9db680805" title="Obtiene una entidad por su ID." alt="" coords="509,5,692,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="462,16,493,16,493,22,462,22"/>
+</map>

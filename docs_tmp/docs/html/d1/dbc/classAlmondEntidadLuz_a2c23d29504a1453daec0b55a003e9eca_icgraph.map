@@ -1,0 +1,5 @@
+<map id="AlmondEntidadLuz::inicializarCuboLuz" name="AlmondEntidadLuz::inicializarCuboLuz">
+<area shape="rect" id="Node000001" title="Inicializa el cubo que representa visualmente la luz." alt="" coords="254,5,467,50"/>
+<area shape="rect" id="Node000002" href="$d1/dbc/classAlmondEntidadLuz.html#ac0f55a88e7b79742a950fbabed0d87f5" title="Constructor de la clase AlmondEntidadLuz." alt="" coords="5,5,206,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="238,30,206,30,206,25,238,25"/>
+</map>

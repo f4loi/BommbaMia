@@ -111,10 +111,69 @@ $(function(){initNavTree('d2/da6/classAStar.html','../../'); initResizable(true)
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Métodos públicos estáticos</h2></td></tr>
-<tr class="memitem:a98e19ab9328d91f2b24ef5435acf9105" id="r_a98e19ab9328d91f2b24ef5435acf9105"><td class="memItemLeft" align="right" valign="top"><a id="a98e19ab9328d91f2b24ef5435acf9105" name="a98e19ab9328d91f2b24ef5435acf9105"></a>
-static std::vector&lt; <a class="el" href="../../d5/db0/classConexion.html">Conexion</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>pathfindAStar</b> (<a class="el" href="../../de/d64/classGrafo.html">Grafo</a> &amp;grafo, <a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *current, <a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *goal, const <a class="el" href="../../d6/d76/classHeuristics.html">Heuristics</a> &amp;heuristico)</td></tr>
+<tr class="memitem:a98e19ab9328d91f2b24ef5435acf9105" id="r_a98e19ab9328d91f2b24ef5435acf9105"><td class="memItemLeft" align="right" valign="top">static std::vector&lt; <a class="el" href="../../d5/db0/classConexion.html">Conexion</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a98e19ab9328d91f2b24ef5435acf9105">pathfindAStar</a> (<a class="el" href="../../de/d64/classGrafo.html">Grafo</a> &amp;grafo, <a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *current, <a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *goal, const <a class="el" href="../../d6/d76/classHeuristics.html">Heuristics</a> &amp;heuristico)</td></tr>
+<tr class="memdesc:a98e19ab9328d91f2b24ef5435acf9105"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ejecuta el algoritmo A* para encontrar el camino más corto entre dos nodos en un grafo.  <br /></td></tr>
 <tr class="separator:a98e19ab9328d91f2b24ef5435acf9105"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<h2 class="groupheader">Documentación de funciones miembro</h2>
+<a id="a98e19ab9328d91f2b24ef5435acf9105" name="a98e19ab9328d91f2b24ef5435acf9105"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98e19ab9328d91f2b24ef5435acf9105">&#9670;&#160;</a></span>pathfindAStar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="../../d5/db0/classConexion.html">Conexion</a> * &gt; AStar::pathfindAStar </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../de/d64/classGrafo.html">Grafo</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>grafo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *</td>          <td class="paramname"><span class="paramname"><em>start</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *</td>          <td class="paramname"><span class="paramname"><em>goal</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="../../d6/d76/classHeuristics.html">Heuristics</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>heuristico</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Ejecuta el algoritmo A* para encontrar el camino más corto entre dos nodos en un grafo. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">grafo</td><td>Referencia al grafo sobre el que se realiza la búsqueda </td></tr>
+    <tr><td class="paramname">start</td><td><a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> inicial </td></tr>
+    <tr><td class="paramname">goal</td><td><a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> objetivo </td></tr>
+    <tr><td class="paramname">heuristico</td><td>Referencia a función heurística para estimar distancia restante </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>std::vector&lt;Conexion*&gt; <a class="el" href="../../d4/de3/classCamino.html">Camino</a> encontrado como vector de conexiones (vacío si no hay camino) </dd></dl>
+<p>&lt; Lista abierta: nodos por explorar</p>
+<p>&lt; Lista cerrada: nodos ya evaluados</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d2/da6/classAStar_a98e19ab9328d91f2b24ef5435acf9105_cgraph.png" border="0" usemap="#ad2/da6/classAStar_a98e19ab9328d91f2b24ef5435acf9105_cgraph" alt=""/></div>
+</div>
+
+</div>
+</div>
 <hr/>La documentación de esta clase está generada de los siguientes archivos:<ul>
 <li>src/utils/<a class="el" href="../../d8/d56/astar_8h_source.html">astar.h</a></li>
 <li>src/utils/<b>astar.cpp</b></li>

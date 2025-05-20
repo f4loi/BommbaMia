@@ -109,6 +109,9 @@ $(function(){initNavTree('d7/d17/structNodoRecord.html','../../'); initResizable
   <div class="headertitle"><div class="title">Referencia de la estructura NodoRecord</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Estructura auxiliar para guardar información de cada nodo durante la búsqueda A*.  
+ <a href="#details">Más...</a></p>
 <div class="dynheader">
 Diagrama de colaboración de NodoRecord:</div>
 <div class="dyncontent">
@@ -124,28 +127,103 @@ Diagrama de colaboración de NodoRecord:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
-<tr class="memitem:a78466441efdc76ac86fbceea8f71c021" id="r_a78466441efdc76ac86fbceea8f71c021"><td class="memItemLeft" align="right" valign="top"><a id="a78466441efdc76ac86fbceea8f71c021" name="a78466441efdc76ac86fbceea8f71c021"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>operator&lt;</b> (const <a class="el" href="../../d7/d17/structNodoRecord.html">NodoRecord</a> &amp;otro) const</td></tr>
+<tr class="memitem:a78466441efdc76ac86fbceea8f71c021" id="r_a78466441efdc76ac86fbceea8f71c021"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78466441efdc76ac86fbceea8f71c021">operator&lt;</a> (const <a class="el" href="../../d7/d17/structNodoRecord.html">NodoRecord</a> &amp;otro) const</td></tr>
+<tr class="memdesc:a78466441efdc76ac86fbceea8f71c021"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compara dos <a class="el" href="../../d7/d17/structNodoRecord.html" title="Estructura auxiliar para guardar información de cada nodo durante la búsqueda A*.">NodoRecord</a> por su costo estimado.  <br /></td></tr>
 <tr class="separator:a78466441efdc76ac86fbceea8f71c021"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad0f902f2736cd2c62871c395c79abdd6" id="r_ad0f902f2736cd2c62871c395c79abdd6"><td class="memItemLeft" align="right" valign="top"><a id="ad0f902f2736cd2c62871c395c79abdd6" name="ad0f902f2736cd2c62871c395c79abdd6"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>operator==</b> (const <a class="el" href="../../d7/d17/structNodoRecord.html">NodoRecord</a> &amp;otro) const</td></tr>
+<tr class="memitem:ad0f902f2736cd2c62871c395c79abdd6" id="r_ad0f902f2736cd2c62871c395c79abdd6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0f902f2736cd2c62871c395c79abdd6">operator==</a> (const <a class="el" href="../../d7/d17/structNodoRecord.html">NodoRecord</a> &amp;otro) const</td></tr>
+<tr class="memdesc:ad0f902f2736cd2c62871c395c79abdd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica si dos <a class="el" href="../../d7/d17/structNodoRecord.html" title="Estructura auxiliar para guardar información de cada nodo durante la búsqueda A*.">NodoRecord</a> son equivalentes.  <br /></td></tr>
 <tr class="separator:ad0f902f2736cd2c62871c395c79abdd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Atributos públicos</h2></td></tr>
 <tr class="memitem:ae880b75df65af6feff21014dc91815cc" id="r_ae880b75df65af6feff21014dc91815cc"><td class="memItemLeft" align="right" valign="top"><a id="ae880b75df65af6feff21014dc91815cc" name="ae880b75df65af6feff21014dc91815cc"></a>
 <a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>nodo</b></td></tr>
+<tr class="memdesc:ae880b75df65af6feff21014dc91815cc"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> actual. <br /></td></tr>
 <tr class="separator:ae880b75df65af6feff21014dc91815cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a38fd9f67259b82ace0cbeaeae0713efc" id="r_a38fd9f67259b82ace0cbeaeae0713efc"><td class="memItemLeft" align="right" valign="top"><a id="a38fd9f67259b82ace0cbeaeae0713efc" name="a38fd9f67259b82ace0cbeaeae0713efc"></a>
 <a class="el" href="../../d5/db0/classConexion.html">Conexion</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>conexion</b></td></tr>
+<tr class="memdesc:a38fd9f67259b82ace0cbeaeae0713efc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Conexión previa hacia este nodo. <br /></td></tr>
 <tr class="separator:a38fd9f67259b82ace0cbeaeae0713efc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5b73f7bf50f13d90e2383daec822d618" id="r_a5b73f7bf50f13d90e2383daec822d618"><td class="memItemLeft" align="right" valign="top"><a id="a5b73f7bf50f13d90e2383daec822d618" name="a5b73f7bf50f13d90e2383daec822d618"></a>
 double&#160;</td><td class="memItemRight" valign="bottom"><b>costSoFar</b></td></tr>
+<tr class="memdesc:a5b73f7bf50f13d90e2383daec822d618"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costo acumulado desde el nodo inicial. <br /></td></tr>
 <tr class="separator:a5b73f7bf50f13d90e2383daec822d618"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1d6458c58be6f4e1f9bcd67a08771eec" id="r_a1d6458c58be6f4e1f9bcd67a08771eec"><td class="memItemLeft" align="right" valign="top"><a id="a1d6458c58be6f4e1f9bcd67a08771eec" name="a1d6458c58be6f4e1f9bcd67a08771eec"></a>
 double&#160;</td><td class="memItemRight" valign="bottom"><b>estimatedCost</b></td></tr>
+<tr class="memdesc:a1d6458c58be6f4e1f9bcd67a08771eec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costo estimado total (acumulado + heurístico) <br /></td></tr>
 <tr class="separator:a1d6458c58be6f4e1f9bcd67a08771eec"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Estructura auxiliar para guardar información de cada nodo durante la búsqueda A*. </p>
+</div><h2 class="groupheader">Documentación de funciones miembro</h2>
+<a id="a78466441efdc76ac86fbceea8f71c021" name="a78466441efdc76ac86fbceea8f71c021"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78466441efdc76ac86fbceea8f71c021">&#9670;&#160;</a></span>operator&lt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool NodoRecord::operator&lt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../d7/d17/structNodoRecord.html">NodoRecord</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>otro</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compara dos <a class="el" href="../../d7/d17/structNodoRecord.html" title="Estructura auxiliar para guardar información de cada nodo durante la búsqueda A*.">NodoRecord</a> por su costo estimado. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">otro</td><td><a class="el" href="../../d7/d17/structNodoRecord.html" title="Estructura auxiliar para guardar información de cada nodo durante la búsqueda A*.">NodoRecord</a> a comparar </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true si el costo estimado actual es menor </dd></dl>
+
+</div>
+</div>
+<a id="ad0f902f2736cd2c62871c395c79abdd6" name="ad0f902f2736cd2c62871c395c79abdd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0f902f2736cd2c62871c395c79abdd6">&#9670;&#160;</a></span>operator==()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool NodoRecord::operator== </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../d7/d17/structNodoRecord.html">NodoRecord</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>otro</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Verifica si dos <a class="el" href="../../d7/d17/structNodoRecord.html" title="Estructura auxiliar para guardar información de cada nodo durante la búsqueda A*.">NodoRecord</a> son equivalentes. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">otro</td><td><a class="el" href="../../d7/d17/structNodoRecord.html" title="Estructura auxiliar para guardar información de cada nodo durante la búsqueda A*.">NodoRecord</a> a comparar </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true si son iguales en nodo, conexión y costo acumulado </dd></dl>
+
+</div>
+</div>
 <hr/>La documentación de esta estructura está generada del siguiente archivo:<ul>
 <li>src/utils/<b>astar.cpp</b></li>
 </ul>

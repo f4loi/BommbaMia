@@ -1,0 +1,240 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bommba Mia!: Referencia de la estructura NodoRecord</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../resize.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v0.9.0</span>
+   </div>
+  </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="../../search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(1); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('d7/d17/structNodoRecord.html','../../'); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Métodos públicos</a> &#124;
+<a href="#pub-attribs">Atributos públicos</a> &#124;
+<a href="../../db/dec/structNodoRecord-members.html">Lista de todos los miembros</a>  </div>
+  <div class="headertitle"><div class="title">Referencia de la estructura NodoRecord</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Estructura auxiliar para guardar información de cada nodo durante la búsqueda A*.  
+ <a href="#details">Más...</a></p>
+<div class="dynheader">
+Diagrama de colaboración de NodoRecord:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d5/d01/structNodoRecord__coll__graph.png" border="0" usemap="#aNodoRecord_coll__map" alt="Collaboration graph"/></div>
+<map name="aNodoRecord_coll__map" id="aNodoRecord_coll__map">
+<area shape="rect" title=" " alt="" coords="30,98,130,126"/>
+<area shape="rect" href="../../d0/d52/classNodo.html" title=" " alt="" coords="5,5,61,33"/>
+<area shape="poly" title=" " alt="" coords="49,45,75,96,71,99,44,48"/>
+<area shape="rect" href="../../d5/db0/classConexion.html" title=" " alt="" coords="85,5,168,33"/>
+<area shape="poly" title=" " alt="" coords="115,48,89,99,84,96,110,45"/>
+</map>
+<center><span class="legend">[<a target="top" href="../../graph_legend.html">leyenda</a>]</span></center></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Métodos públicos</h2></td></tr>
+<tr class="memitem:a78466441efdc76ac86fbceea8f71c021" id="r_a78466441efdc76ac86fbceea8f71c021"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78466441efdc76ac86fbceea8f71c021">operator&lt;</a> (const <a class="el" href="../../d7/d17/structNodoRecord.html">NodoRecord</a> &amp;otro) const</td></tr>
+<tr class="memdesc:a78466441efdc76ac86fbceea8f71c021"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compara dos <a class="el" href="../../d7/d17/structNodoRecord.html" title="Estructura auxiliar para guardar información de cada nodo durante la búsqueda A*.">NodoRecord</a> por su costo estimado.  <br /></td></tr>
+<tr class="separator:a78466441efdc76ac86fbceea8f71c021"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad0f902f2736cd2c62871c395c79abdd6" id="r_ad0f902f2736cd2c62871c395c79abdd6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0f902f2736cd2c62871c395c79abdd6">operator==</a> (const <a class="el" href="../../d7/d17/structNodoRecord.html">NodoRecord</a> &amp;otro) const</td></tr>
+<tr class="memdesc:ad0f902f2736cd2c62871c395c79abdd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica si dos <a class="el" href="../../d7/d17/structNodoRecord.html" title="Estructura auxiliar para guardar información de cada nodo durante la búsqueda A*.">NodoRecord</a> son equivalentes.  <br /></td></tr>
+<tr class="separator:ad0f902f2736cd2c62871c395c79abdd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Atributos públicos</h2></td></tr>
+<tr class="memitem:ae880b75df65af6feff21014dc91815cc" id="r_ae880b75df65af6feff21014dc91815cc"><td class="memItemLeft" align="right" valign="top"><a id="ae880b75df65af6feff21014dc91815cc" name="ae880b75df65af6feff21014dc91815cc"></a>
+<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>nodo</b></td></tr>
+<tr class="memdesc:ae880b75df65af6feff21014dc91815cc"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> actual. <br /></td></tr>
+<tr class="separator:ae880b75df65af6feff21014dc91815cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a38fd9f67259b82ace0cbeaeae0713efc" id="r_a38fd9f67259b82ace0cbeaeae0713efc"><td class="memItemLeft" align="right" valign="top"><a id="a38fd9f67259b82ace0cbeaeae0713efc" name="a38fd9f67259b82ace0cbeaeae0713efc"></a>
+<a class="el" href="../../d5/db0/classConexion.html">Conexion</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>conexion</b></td></tr>
+<tr class="memdesc:a38fd9f67259b82ace0cbeaeae0713efc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Conexión previa hacia este nodo. <br /></td></tr>
+<tr class="separator:a38fd9f67259b82ace0cbeaeae0713efc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b73f7bf50f13d90e2383daec822d618" id="r_a5b73f7bf50f13d90e2383daec822d618"><td class="memItemLeft" align="right" valign="top"><a id="a5b73f7bf50f13d90e2383daec822d618" name="a5b73f7bf50f13d90e2383daec822d618"></a>
+double&#160;</td><td class="memItemRight" valign="bottom"><b>costSoFar</b></td></tr>
+<tr class="memdesc:a5b73f7bf50f13d90e2383daec822d618"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costo acumulado desde el nodo inicial. <br /></td></tr>
+<tr class="separator:a5b73f7bf50f13d90e2383daec822d618"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d6458c58be6f4e1f9bcd67a08771eec" id="r_a1d6458c58be6f4e1f9bcd67a08771eec"><td class="memItemLeft" align="right" valign="top"><a id="a1d6458c58be6f4e1f9bcd67a08771eec" name="a1d6458c58be6f4e1f9bcd67a08771eec"></a>
+double&#160;</td><td class="memItemRight" valign="bottom"><b>estimatedCost</b></td></tr>
+<tr class="memdesc:a1d6458c58be6f4e1f9bcd67a08771eec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costo estimado total (acumulado + heurístico) <br /></td></tr>
+<tr class="separator:a1d6458c58be6f4e1f9bcd67a08771eec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Estructura auxiliar para guardar información de cada nodo durante la búsqueda A*. </p>
+</div><h2 class="groupheader">Documentación de funciones miembro</h2>
+<a id="a78466441efdc76ac86fbceea8f71c021" name="a78466441efdc76ac86fbceea8f71c021"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78466441efdc76ac86fbceea8f71c021">&#9670;&#160;</a></span>operator&lt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool NodoRecord::operator&lt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../d7/d17/structNodoRecord.html">NodoRecord</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>otro</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compara dos <a class="el" href="../../d7/d17/structNodoRecord.html" title="Estructura auxiliar para guardar información de cada nodo durante la búsqueda A*.">NodoRecord</a> por su costo estimado. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">otro</td><td><a class="el" href="../../d7/d17/structNodoRecord.html" title="Estructura auxiliar para guardar información de cada nodo durante la búsqueda A*.">NodoRecord</a> a comparar </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true si el costo estimado actual es menor </dd></dl>
+
+</div>
+</div>
+<a id="ad0f902f2736cd2c62871c395c79abdd6" name="ad0f902f2736cd2c62871c395c79abdd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0f902f2736cd2c62871c395c79abdd6">&#9670;&#160;</a></span>operator==()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool NodoRecord::operator== </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../d7/d17/structNodoRecord.html">NodoRecord</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>otro</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Verifica si dos <a class="el" href="../../d7/d17/structNodoRecord.html" title="Estructura auxiliar para guardar información de cada nodo durante la búsqueda A*.">NodoRecord</a> son equivalentes. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">otro</td><td><a class="el" href="../../d7/d17/structNodoRecord.html" title="Estructura auxiliar para guardar información de cada nodo durante la búsqueda A*.">NodoRecord</a> a comparar </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true si son iguales en nodo, conexión y costo acumulado </dd></dl>
+
+</div>
+</div>
+<hr/>La documentación de esta estructura está generada del siguiente archivo:<ul>
+<li>src/utils/<b>astar.cpp</b></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="../../d7/d17/structNodoRecord.html">NodoRecord</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

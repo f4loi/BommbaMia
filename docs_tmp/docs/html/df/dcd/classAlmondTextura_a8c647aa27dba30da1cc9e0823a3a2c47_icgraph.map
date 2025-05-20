@@ -1,0 +1,9 @@
+<map id="AlmondTextura::getWidth" name="AlmondTextura::getWidth">
+<area shape="rect" id="Node000001" title="Obtiene el ancho de la textura." alt="" coords="505,36,691,64"/>
+<area shape="rect" id="Node000002" href="$d5/dcc/classBellotaEngine.html#a43eeccdae1783364b0e1e77cab4267e3" title="Obtiene el ancho y alto de la textura que le pasemos por nombre." alt="" coords="278,5,441,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="489,39,441,32,442,27,490,33"/>
+<area shape="rect" id="Node000003" href="$d5/dcc/classBellotaEngine.html#ac043236ac1343fef1878b0a0f4eb0bea" title="Pinta un sprite en pantalla con textura, posición, escala, rotación y color, en esta funcion hago el ..." alt="" coords="262,57,457,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="490,66,458,70,457,64,489,61"/>
+<area shape="rect" id="Node000004" href="$d5/dcc/classBellotaEngine.html#a37e266e221377daaccbc9ba8f1b85ae6" title="Funcion para el dibujado de textos." alt="" coords="5,57,214,102"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="246,82,214,82,214,76,246,76"/>
+</map>

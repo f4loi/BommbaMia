@@ -829,9 +829,6 @@ void ElMotorRaylib::dibujaHud(float r, EntityManager &em,int contP1,int contP2,i
                     logoY = arriba;
                     break;
             }
-
-
-
             DibujarTextura(nombreNumero,  logoX, logoY, logoScale, logoRotation, fondo); 
         }
 

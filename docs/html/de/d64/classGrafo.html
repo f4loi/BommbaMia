@@ -108,67 +108,567 @@ $(function(){initNavTree('de/d64/classGrafo.html','../../'); initResizable(true)
   <div class="headertitle"><div class="title">Referencia de la clase Grafo</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Clase <a class="el" href="../../de/d64/classGrafo.html" title="Clase Grafo.">Grafo</a>.  
+ <a href="#details">Más...</a></p>
+
+<p><code>#include &lt;<a class="el" href="../../d6/df3/graph_8h_source.html">graph.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
-<tr class="memitem:aba0cdc10af245395cbde49956079863e" id="r_aba0cdc10af245395cbde49956079863e"><td class="memItemLeft" align="right" valign="top"><a id="aba0cdc10af245395cbde49956079863e" name="aba0cdc10af245395cbde49956079863e"></a>
-<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>crearNodo</b> (int id, int posX, int posY)</td></tr>
+<tr class="memitem:a16f3fbba0de2667dfba3b657cb7e95ff" id="r_a16f3fbba0de2667dfba3b657cb7e95ff"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a16f3fbba0de2667dfba3b657cb7e95ff">~Grafo</a> ()</td></tr>
+<tr class="memdesc:a16f3fbba0de2667dfba3b657cb7e95ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor de <a class="el" href="../../de/d64/classGrafo.html" title="Clase Grafo.">Grafo</a>.  <br /></td></tr>
+<tr class="separator:a16f3fbba0de2667dfba3b657cb7e95ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aba0cdc10af245395cbde49956079863e" id="r_aba0cdc10af245395cbde49956079863e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba0cdc10af245395cbde49956079863e">crearNodo</a> (int id, int posX, int posY)</td></tr>
+<tr class="memdesc:aba0cdc10af245395cbde49956079863e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea un nuevo nodo.  <br /></td></tr>
 <tr class="separator:aba0cdc10af245395cbde49956079863e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae765c2870b429b1d43fe3f93299c34ed" id="r_ae765c2870b429b1d43fe3f93299c34ed"><td class="memItemLeft" align="right" valign="top"><a id="ae765c2870b429b1d43fe3f93299c34ed" name="ae765c2870b429b1d43fe3f93299c34ed"></a>
-std::vector&lt; <a class="el" href="../../d5/db0/classConexion.html">Conexion</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>getConexiones</b> (<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *fromNodo) const</td></tr>
+<tr class="memitem:ae765c2870b429b1d43fe3f93299c34ed" id="r_ae765c2870b429b1d43fe3f93299c34ed"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="../../d5/db0/classConexion.html">Conexion</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae765c2870b429b1d43fe3f93299c34ed">getConexiones</a> (<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *fromNodo) const</td></tr>
+<tr class="memdesc:ae765c2870b429b1d43fe3f93299c34ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene las conexiones de un nodo.  <br /></td></tr>
 <tr class="separator:ae765c2870b429b1d43fe3f93299c34ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4c1417270778522d1e34937fccdce660" id="r_a4c1417270778522d1e34937fccdce660"><td class="memItemLeft" align="right" valign="top"><a id="a4c1417270778522d1e34937fccdce660" name="a4c1417270778522d1e34937fccdce660"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>inicializar</b> (const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapaMatriz)</td></tr>
+<tr class="memitem:a4c1417270778522d1e34937fccdce660" id="r_a4c1417270778522d1e34937fccdce660"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4c1417270778522d1e34937fccdce660">inicializar</a> (const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapaMatriz)</td></tr>
+<tr class="memdesc:a4c1417270778522d1e34937fccdce660"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa el grafo desde una matriz.  <br /></td></tr>
 <tr class="separator:a4c1417270778522d1e34937fccdce660"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a83a8241949feb80c826a5170dd836134" id="r_a83a8241949feb80c826a5170dd836134"><td class="memItemLeft" align="right" valign="top"><a id="a83a8241949feb80c826a5170dd836134" name="a83a8241949feb80c826a5170dd836134"></a>
-<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>getNodoById</b> (int id) const</td></tr>
+<tr class="memitem:a83a8241949feb80c826a5170dd836134" id="r_a83a8241949feb80c826a5170dd836134"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a83a8241949feb80c826a5170dd836134">getNodoById</a> (int id) const</td></tr>
+<tr class="memdesc:a83a8241949feb80c826a5170dd836134"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve un nodo por ID.  <br /></td></tr>
 <tr class="separator:a83a8241949feb80c826a5170dd836134"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a90a3c89a6e646041584b7c43641df66b" id="r_a90a3c89a6e646041584b7c43641df66b"><td class="memItemLeft" align="right" valign="top"><a id="a90a3c89a6e646041584b7c43641df66b" name="a90a3c89a6e646041584b7c43641df66b"></a>
-<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>getNodoByPos</b> (int getX, int getY) const</td></tr>
+<tr class="memitem:a90a3c89a6e646041584b7c43641df66b" id="r_a90a3c89a6e646041584b7c43641df66b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a90a3c89a6e646041584b7c43641df66b">getNodoByPos</a> (int getX, int getY) const</td></tr>
+<tr class="memdesc:a90a3c89a6e646041584b7c43641df66b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve un nodo por su posición en la matriz.  <br /></td></tr>
 <tr class="separator:a90a3c89a6e646041584b7c43641df66b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a478448d3c5019e32ea8004d5afc02eb5" id="r_a478448d3c5019e32ea8004d5afc02eb5"><td class="memItemLeft" align="right" valign="top"><a id="a478448d3c5019e32ea8004d5afc02eb5" name="a478448d3c5019e32ea8004d5afc02eb5"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>getLastNodoId</b> () const</td></tr>
+<tr class="memitem:a478448d3c5019e32ea8004d5afc02eb5" id="r_a478448d3c5019e32ea8004d5afc02eb5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a478448d3c5019e32ea8004d5afc02eb5">getLastNodoId</a> () const</td></tr>
+<tr class="memdesc:a478448d3c5019e32ea8004d5afc02eb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene el ID del último nodo creado.  <br /></td></tr>
 <tr class="separator:a478448d3c5019e32ea8004d5afc02eb5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad253708f123e30f190123fab45034f52" id="r_ad253708f123e30f190123fab45034f52"><td class="memItemLeft" align="right" valign="top"><a id="ad253708f123e30f190123fab45034f52" name="ad253708f123e30f190123fab45034f52"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>instalarNodo</b> (int x, int y)</td></tr>
+<tr class="memitem:ad253708f123e30f190123fab45034f52" id="r_ad253708f123e30f190123fab45034f52"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad253708f123e30f190123fab45034f52">instalarNodo</a> (int x, int y)</td></tr>
+<tr class="memdesc:ad253708f123e30f190123fab45034f52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Instala un nodo en una posición específica.  <br /></td></tr>
 <tr class="separator:ad253708f123e30f190123fab45034f52"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4b4b4eaafe735bd231fefdf27be06ed3" id="r_a4b4b4eaafe735bd231fefdf27be06ed3"><td class="memItemLeft" align="right" valign="top"><a id="a4b4b4eaafe735bd231fefdf27be06ed3" name="a4b4b4eaafe735bd231fefdf27be06ed3"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>printMatrizNodos</b> () const</td></tr>
+<tr class="memdesc:a4b4b4eaafe735bd231fefdf27be06ed3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imprime la matriz de nodos. <br /></td></tr>
 <tr class="separator:a4b4b4eaafe735bd231fefdf27be06ed3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6beafeb2dd2db6597b0e8ee0bd80390a" id="r_a6beafeb2dd2db6597b0e8ee0bd80390a"><td class="memItemLeft" align="right" valign="top"><a id="a6beafeb2dd2db6597b0e8ee0bd80390a" name="a6beafeb2dd2db6597b0e8ee0bd80390a"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>printConexionesNodos</b> () const</td></tr>
+<tr class="memdesc:a6beafeb2dd2db6597b0e8ee0bd80390a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imprime las conexiones de cada nodo. <br /></td></tr>
 <tr class="separator:a6beafeb2dd2db6597b0e8ee0bd80390a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acd7151396567728ae14413b5d28aa5a9" id="r_acd7151396567728ae14413b5d28aa5a9"><td class="memItemLeft" align="right" valign="top"><a id="acd7151396567728ae14413b5d28aa5a9" name="acd7151396567728ae14413b5d28aa5a9"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>limpiarNodos</b> ()</td></tr>
+<tr class="memitem:acd7151396567728ae14413b5d28aa5a9" id="r_acd7151396567728ae14413b5d28aa5a9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd7151396567728ae14413b5d28aa5a9">limpiarNodos</a> ()</td></tr>
+<tr class="memdesc:acd7151396567728ae14413b5d28aa5a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Limpia todos los nodos del grafo.  <br /></td></tr>
 <tr class="separator:acd7151396567728ae14413b5d28aa5a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa1bfcd25aa57a13404610bb104523ee0" id="r_aa1bfcd25aa57a13404610bb104523ee0"><td class="memItemLeft" align="right" valign="top"><a id="aa1bfcd25aa57a13404610bb104523ee0" name="aa1bfcd25aa57a13404610bb104523ee0"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>actualizarZonaInfluencia</b> (int x, int y, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa, bool poner_quitar)</td></tr>
+<tr class="memitem:aa1bfcd25aa57a13404610bb104523ee0" id="r_aa1bfcd25aa57a13404610bb104523ee0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa1bfcd25aa57a13404610bb104523ee0">actualizarZonaInfluencia</a> (int x, int y, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa, bool poner_quitar)</td></tr>
+<tr class="memdesc:aa1bfcd25aa57a13404610bb104523ee0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza la zona de influencia del grafo para el estrategico tactico.  <br /></td></tr>
 <tr class="separator:aa1bfcd25aa57a13404610bb104523ee0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a16d4451ccac896cd8e0c0a8bb79a30b9" id="r_a16d4451ccac896cd8e0c0a8bb79a30b9"><td class="memItemLeft" align="right" valign="top"><a id="a16d4451ccac896cd8e0c0a8bb79a30b9" name="a16d4451ccac896cd8e0c0a8bb79a30b9"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>inicializarNidos</b> ()</td></tr>
+<tr class="memdesc:a16d4451ccac896cd8e0c0a8bb79a30b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa los nidos del grafo. <br /></td></tr>
 <tr class="separator:a16d4451ccac896cd8e0c0a8bb79a30b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8bad9d678c3d67436e4f2175018aecd8" id="r_a8bad9d678c3d67436e4f2175018aecd8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8bad9d678c3d67436e4f2175018aecd8">nodoInNido</a> (<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> &amp;nodo) const</td></tr>
+<tr class="memdesc:a8bad9d678c3d67436e4f2175018aecd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comprueba si un nodo pertenece a un nido.  <br /></td></tr>
 <tr class="separator:a8bad9d678c3d67436e4f2175018aecd8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac78d03f6170a3400c7c0f781147fb138" id="r_ac78d03f6170a3400c7c0f781147fb138"><td class="memItemLeft" align="right" valign="top"><a id="ac78d03f6170a3400c7c0f781147fb138" name="ac78d03f6170a3400c7c0f781147fb138"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>recursivaIncluirNodosEnNidos</b> (<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> &amp;nodo, int idNido)</td></tr>
+<tr class="memitem:ac78d03f6170a3400c7c0f781147fb138" id="r_ac78d03f6170a3400c7c0f781147fb138"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac78d03f6170a3400c7c0f781147fb138">recursivaIncluirNodosEnNidos</a> (<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> &amp;nodo, int idNido)</td></tr>
+<tr class="memdesc:ac78d03f6170a3400c7c0f781147fb138"><td class="mdescLeft">&#160;</td><td class="mdescRight">Incluye recursivamente nodos en un nido.  <br /></td></tr>
 <tr class="separator:ac78d03f6170a3400c7c0f781147fb138"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6fd364362690dd16b7b2b5819adc160c" id="r_a6fd364362690dd16b7b2b5819adc160c"><td class="memItemLeft" align="right" valign="top"><a id="a6fd364362690dd16b7b2b5819adc160c" name="a6fd364362690dd16b7b2b5819adc160c"></a>
-std::vector&lt; <a class="el" href="../../d0/d52/classNodo.html">Nodo</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>buscarNidoPorNodo</b> (<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *nodo) const</td></tr>
+<tr class="memitem:a6fd364362690dd16b7b2b5819adc160c" id="r_a6fd364362690dd16b7b2b5819adc160c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="../../d0/d52/classNodo.html">Nodo</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6fd364362690dd16b7b2b5819adc160c">buscarNidoPorNodo</a> (<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *nodo) const</td></tr>
+<tr class="memdesc:a6fd364362690dd16b7b2b5819adc160c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Busca el nido al que pertenece un nodo.  <br /></td></tr>
 <tr class="separator:a6fd364362690dd16b7b2b5819adc160c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a156a6e578c066dd8609a916951641b70" id="r_a156a6e578c066dd8609a916951641b70"><td class="memItemLeft" align="right" valign="top"><a id="a156a6e578c066dd8609a916951641b70" name="a156a6e578c066dd8609a916951641b70"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>buscarIdNidoPorNodo</b> (<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *nodo) const</td></tr>
+<tr class="memitem:a156a6e578c066dd8609a916951641b70" id="r_a156a6e578c066dd8609a916951641b70"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a156a6e578c066dd8609a916951641b70">buscarIdNidoPorNodo</a> (<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *nodo) const</td></tr>
+<tr class="memdesc:a156a6e578c066dd8609a916951641b70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Busca el ID del nido al que pertenece un nodo.  <br /></td></tr>
 <tr class="separator:a156a6e578c066dd8609a916951641b70"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4904c6138b685ee7edb1f3bf7a2eb4aa" id="r_a4904c6138b685ee7edb1f3bf7a2eb4aa"><td class="memItemLeft" align="right" valign="top"><a id="a4904c6138b685ee7edb1f3bf7a2eb4aa" name="a4904c6138b685ee7edb1f3bf7a2eb4aa"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>buscarIdNidoPorPos</b> (int x, int y) const</td></tr>
+<tr class="memitem:a4904c6138b685ee7edb1f3bf7a2eb4aa" id="r_a4904c6138b685ee7edb1f3bf7a2eb4aa"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4904c6138b685ee7edb1f3bf7a2eb4aa">buscarIdNidoPorPos</a> (int x, int y) const</td></tr>
+<tr class="memdesc:a4904c6138b685ee7edb1f3bf7a2eb4aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Busca el ID del nido por posición.  <br /></td></tr>
 <tr class="separator:a4904c6138b685ee7edb1f3bf7a2eb4aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:add18cc61447685bd61efb2f6030aac9f" id="r_add18cc61447685bd61efb2f6030aac9f"><td class="memItemLeft" align="right" valign="top"><a id="add18cc61447685bd61efb2f6030aac9f" name="add18cc61447685bd61efb2f6030aac9f"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>integrarNodoInNido</b> (<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> &amp;nodo)</td></tr>
+<tr class="memitem:add18cc61447685bd61efb2f6030aac9f" id="r_add18cc61447685bd61efb2f6030aac9f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add18cc61447685bd61efb2f6030aac9f">integrarNodoInNido</a> (<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> &amp;nodo)</td></tr>
+<tr class="memdesc:add18cc61447685bd61efb2f6030aac9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integra un nodo dentro de un nido existente.  <br /></td></tr>
 <tr class="separator:add18cc61447685bd61efb2f6030aac9f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afcfb6274784ae434bb2102257d3be9fd" id="r_afcfb6274784ae434bb2102257d3be9fd"><td class="memItemLeft" align="right" valign="top"><a id="afcfb6274784ae434bb2102257d3be9fd" name="afcfb6274784ae434bb2102257d3be9fd"></a>
-std::vector&lt; <a class="el" href="../../d0/d52/classNodo.html">Nodo</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>getNido</b> (int id) const</td></tr>
+<tr class="memitem:afcfb6274784ae434bb2102257d3be9fd" id="r_afcfb6274784ae434bb2102257d3be9fd"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="../../d0/d52/classNodo.html">Nodo</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afcfb6274784ae434bb2102257d3be9fd">getNido</a> (int id) const</td></tr>
+<tr class="memdesc:afcfb6274784ae434bb2102257d3be9fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve todos los nodos de un nido.  <br /></td></tr>
 <tr class="separator:afcfb6274784ae434bb2102257d3be9fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Clase <a class="el" href="../../de/d64/classGrafo.html" title="Clase Grafo.">Grafo</a>. </p>
+<p>Representa un grafo de nodos y conexiones. </p>
+</div><h2 class="groupheader">Documentación de constructores y destructores</h2>
+<a id="a16f3fbba0de2667dfba3b657cb7e95ff" name="a16f3fbba0de2667dfba3b657cb7e95ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16f3fbba0de2667dfba3b657cb7e95ff">&#9670;&#160;</a></span>~Grafo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Grafo::~Grafo </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Destructor de <a class="el" href="../../de/d64/classGrafo.html" title="Clase Grafo.">Grafo</a>. </p>
+<p>Libera la memoria de todos los nodos y conexiones. </p>
+
+</div>
+</div>
 <h2 class="groupheader">Documentación de funciones miembro</h2>
+<a id="aa1bfcd25aa57a13404610bb104523ee0" name="aa1bfcd25aa57a13404610bb104523ee0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1bfcd25aa57a13404610bb104523ee0">&#9670;&#160;</a></span>actualizarZonaInfluencia()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Grafo::actualizarZonaInfluencia </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>mapa</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>poner_quitar</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Actualiza la zona de influencia del grafo para el estrategico tactico. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>Posición X </td></tr>
+    <tr><td class="paramname">y</td><td>Posición Y </td></tr>
+    <tr><td class="paramname">mapa</td><td>Mapa de la partida </td></tr>
+    <tr><td class="paramname">poner_quitar</td><td>Si se añade o elimina la influencia </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/d64/classGrafo_aa1bfcd25aa57a13404610bb104523ee0_cgraph.png" border="0" usemap="#ade/d64/classGrafo_aa1bfcd25aa57a13404610bb104523ee0_cgraph" alt=""/></div>
+</div>
+
+</div>
+</div>
+<a id="a156a6e578c066dd8609a916951641b70" name="a156a6e578c066dd8609a916951641b70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a156a6e578c066dd8609a916951641b70">&#9670;&#160;</a></span>buscarIdNidoPorNodo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int Grafo::buscarIdNidoPorNodo </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *</td>          <td class="paramname"><span class="paramname"><em>nodo</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Busca el ID del nido al que pertenece un nodo. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">nodo</td><td><a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> a buscar </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>ID del nido </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/d64/classGrafo_a156a6e578c066dd8609a916951641b70_cgraph.png" border="0" usemap="#ade/d64/classGrafo_a156a6e578c066dd8609a916951641b70_cgraph" alt=""/></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/d64/classGrafo_a156a6e578c066dd8609a916951641b70_icgraph.png" border="0" usemap="#ade/d64/classGrafo_a156a6e578c066dd8609a916951641b70_icgraph" alt=""/></div>
+</div>
+
+</div>
+</div>
+<a id="a4904c6138b685ee7edb1f3bf7a2eb4aa" name="a4904c6138b685ee7edb1f3bf7a2eb4aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4904c6138b685ee7edb1f3bf7a2eb4aa">&#9670;&#160;</a></span>buscarIdNidoPorPos()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int Grafo::buscarIdNidoPorPos </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Busca el ID del nido por posición. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>Posición X </td></tr>
+    <tr><td class="paramname">y</td><td>Posición Y </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>ID del nido </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/d64/classGrafo_a4904c6138b685ee7edb1f3bf7a2eb4aa_cgraph.png" border="0" usemap="#ade/d64/classGrafo_a4904c6138b685ee7edb1f3bf7a2eb4aa_cgraph" alt=""/></div>
+</div>
+
+</div>
+</div>
+<a id="a6fd364362690dd16b7b2b5819adc160c" name="a6fd364362690dd16b7b2b5819adc160c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fd364362690dd16b7b2b5819adc160c">&#9670;&#160;</a></span>buscarNidoPorNodo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="../../d0/d52/classNodo.html">Nodo</a> * &gt; Grafo::buscarNidoPorNodo </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *</td>          <td class="paramname"><span class="paramname"><em>nodo</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Busca el nido al que pertenece un nodo. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">nodo</td><td><a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> a buscar </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Vector de nodos del nido </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/d64/classGrafo_a6fd364362690dd16b7b2b5819adc160c_cgraph.png" border="0" usemap="#ade/d64/classGrafo_a6fd364362690dd16b7b2b5819adc160c_cgraph" alt=""/></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/d64/classGrafo_a6fd364362690dd16b7b2b5819adc160c_icgraph.png" border="0" usemap="#ade/d64/classGrafo_a6fd364362690dd16b7b2b5819adc160c_icgraph" alt=""/></div>
+</div>
+
+</div>
+</div>
+<a id="aba0cdc10af245395cbde49956079863e" name="aba0cdc10af245395cbde49956079863e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba0cdc10af245395cbde49956079863e">&#9670;&#160;</a></span>crearNodo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d0/d52/classNodo.html">Nodo</a> * Grafo::crearNodo </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>posX</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>posY</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Crea un nuevo nodo. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Identificador del nodo </td></tr>
+    <tr><td class="paramname">posX</td><td>Posición X </td></tr>
+    <tr><td class="paramname">posY</td><td>Posición Y </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Puntero al nodo creado </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/d64/classGrafo_aba0cdc10af245395cbde49956079863e_icgraph.png" border="0" usemap="#ade/d64/classGrafo_aba0cdc10af245395cbde49956079863e_icgraph" alt=""/></div>
+</div>
+
+</div>
+</div>
+<a id="ae765c2870b429b1d43fe3f93299c34ed" name="ae765c2870b429b1d43fe3f93299c34ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae765c2870b429b1d43fe3f93299c34ed">&#9670;&#160;</a></span>getConexiones()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="../../d5/db0/classConexion.html">Conexion</a> * &gt; Grafo::getConexiones </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *</td>          <td class="paramname"><span class="paramname"><em>fromNodo</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene las conexiones de un nodo. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fromNodo</td><td><a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> desde el que se desean las conexiones </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Vector de punteros a conexiones </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/d64/classGrafo_ae765c2870b429b1d43fe3f93299c34ed_cgraph.png" border="0" usemap="#ade/d64/classGrafo_ae765c2870b429b1d43fe3f93299c34ed_cgraph" alt=""/></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/d64/classGrafo_ae765c2870b429b1d43fe3f93299c34ed_icgraph.png" border="0" usemap="#ade/d64/classGrafo_ae765c2870b429b1d43fe3f93299c34ed_icgraph" alt=""/></div>
+</div>
+
+</div>
+</div>
+<a id="a478448d3c5019e32ea8004d5afc02eb5" name="a478448d3c5019e32ea8004d5afc02eb5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a478448d3c5019e32ea8004d5afc02eb5">&#9670;&#160;</a></span>getLastNodoId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int Grafo::getLastNodoId </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene el ID del último nodo creado. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>ID del último nodo </dd></dl>
+
+</div>
+</div>
+<a id="afcfb6274784ae434bb2102257d3be9fd" name="afcfb6274784ae434bb2102257d3be9fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afcfb6274784ae434bb2102257d3be9fd">&#9670;&#160;</a></span>getNido()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="../../d0/d52/classNodo.html">Nodo</a> * &gt; Grafo::getNido </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Devuelve todos los nodos de un nido. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>ID del nido </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Vector de nodos del nido o vacío si no existen </dd></dl>
+
+</div>
+</div>
+<a id="a83a8241949feb80c826a5170dd836134" name="a83a8241949feb80c826a5170dd836134"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83a8241949feb80c826a5170dd836134">&#9670;&#160;</a></span>getNodoById()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d0/d52/classNodo.html">Nodo</a> * Grafo::getNodoById </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Devuelve un nodo por ID. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>ID del nodo </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Puntero al nodo, o nullptr si no existe </dd></dl>
+
+</div>
+</div>
+<a id="a90a3c89a6e646041584b7c43641df66b" name="a90a3c89a6e646041584b7c43641df66b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90a3c89a6e646041584b7c43641df66b">&#9670;&#160;</a></span>getNodoByPos()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d0/d52/classNodo.html">Nodo</a> * Grafo::getNodoByPos </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>getX</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>getY</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Devuelve un nodo por su posición en la matriz. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">getX</td><td>Posición X </td></tr>
+    <tr><td class="paramname">getY</td><td>Posición Y </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Puntero al nodo correspondiente </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/d64/classGrafo_a90a3c89a6e646041584b7c43641df66b_icgraph.png" border="0" usemap="#ade/d64/classGrafo_a90a3c89a6e646041584b7c43641df66b_icgraph" alt=""/></div>
+</div>
+
+</div>
+</div>
+<a id="a4c1417270778522d1e34937fccdce660" name="a4c1417270778522d1e34937fccdce660"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c1417270778522d1e34937fccdce660">&#9670;&#160;</a></span>inicializar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Grafo::inicializar </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>mapaMatriz</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa el grafo desde una matriz. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mapaMatriz</td><td>Matriz base del mapa </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/d64/classGrafo_a4c1417270778522d1e34937fccdce660_cgraph.png" border="0" usemap="#ade/d64/classGrafo_a4c1417270778522d1e34937fccdce660_cgraph" alt=""/></div>
+</div>
+
+</div>
+</div>
+<a id="ad253708f123e30f190123fab45034f52" name="ad253708f123e30f190123fab45034f52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad253708f123e30f190123fab45034f52">&#9670;&#160;</a></span>instalarNodo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Grafo::instalarNodo </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Instala un nodo en una posición específica. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>Posición X </td></tr>
+    <tr><td class="paramname">y</td><td>Posición Y </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/d64/classGrafo_ad253708f123e30f190123fab45034f52_cgraph.png" border="0" usemap="#ade/d64/classGrafo_ad253708f123e30f190123fab45034f52_cgraph" alt=""/></div>
+</div>
+
+</div>
+</div>
+<a id="add18cc61447685bd61efb2f6030aac9f" name="add18cc61447685bd61efb2f6030aac9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add18cc61447685bd61efb2f6030aac9f">&#9670;&#160;</a></span>integrarNodoInNido()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Grafo::integrarNodoInNido </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d0/d52/classNodo.html">Nodo</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>nodo</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Integra un nodo dentro de un nido existente. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">nodo</td><td><a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> a integrar </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/d64/classGrafo_add18cc61447685bd61efb2f6030aac9f_cgraph.png" border="0" usemap="#ade/d64/classGrafo_add18cc61447685bd61efb2f6030aac9f_cgraph" alt=""/></div>
+</div>
+
+</div>
+</div>
+<a id="acd7151396567728ae14413b5d28aa5a9" name="acd7151396567728ae14413b5d28aa5a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd7151396567728ae14413b5d28aa5a9">&#9670;&#160;</a></span>limpiarNodos()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Grafo::limpiarNodos </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Limpia todos los nodos del grafo. </p>
+<p>Se utiliza en el reinicio del juego para evitar nodos antiguos. </p>
+
+</div>
+</div>
 <a id="a8bad9d678c3d67436e4f2175018aecd8" name="a8bad9d678c3d67436e4f2175018aecd8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8bad9d678c3d67436e4f2175018aecd8">&#9670;&#160;</a></span>nodoInNido()</h2>
 
@@ -183,15 +683,65 @@ std::vector&lt; <a class="el" href="../../d0/d52/classNodo.html">Nodo</a> * &gt;
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Comprueba si un nodo pertenece a un nido. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">nodo</td><td></td></tr>
+    <tr><td class="paramname">nodo</td><td><a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> a verificar </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Devuelve</dt><dd>true </dd>
-<dd>
-false </dd></dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true si pertenece a un nido, false en caso contrario </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/d64/classGrafo_a8bad9d678c3d67436e4f2175018aecd8_cgraph.png" border="0" usemap="#ade/d64/classGrafo_a8bad9d678c3d67436e4f2175018aecd8_cgraph" alt=""/></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/d64/classGrafo_a8bad9d678c3d67436e4f2175018aecd8_icgraph.png" border="0" usemap="#ade/d64/classGrafo_a8bad9d678c3d67436e4f2175018aecd8_icgraph" alt=""/></div>
+</div>
+
+</div>
+</div>
+<a id="ac78d03f6170a3400c7c0f781147fb138" name="ac78d03f6170a3400c7c0f781147fb138"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac78d03f6170a3400c7c0f781147fb138">&#9670;&#160;</a></span>recursivaIncluirNodosEnNidos()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Grafo::recursivaIncluirNodosEnNidos </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d0/d52/classNodo.html">Nodo</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>nodo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>idNido</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Incluye recursivamente nodos en un nido. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">nodo</td><td><a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> raíz </td></tr>
+    <tr><td class="paramname">idNido</td><td>ID del nido al que se añadirá </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/d64/classGrafo_ac78d03f6170a3400c7c0f781147fb138_cgraph.png" border="0" usemap="#ade/d64/classGrafo_ac78d03f6170a3400c7c0f781147fb138_cgraph" alt=""/></div>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../de/d64/classGrafo_ac78d03f6170a3400c7c0f781147fb138_icgraph.png" border="0" usemap="#ade/d64/classGrafo_ac78d03f6170a3400c7c0f781147fb138_icgraph" alt=""/></div>
+</div>
 
 </div>
 </div>

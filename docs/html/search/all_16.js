@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['z_0',['z',['../da/d45/structfisicaComponent.html#abae7734be43e39bc0b7f6b2a66b10177',1,'fisicaComponent']]]
+  ['y_0',['y',['../d5/de0/classMiVector2.html#a8d189fa340306126fea597388fb4865b',1,'MiVector2']]]
 ];

@@ -116,28 +116,35 @@ $(function(){initNavTree('db/dec/RenderComponent_8h_source.html','../../'); init
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="../../dd/d0f/structrenderComponent.html#aad2da52608a8f4c4052b90a254812570">   14</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="../../dd/d0f/structrenderComponent.html#aad2da52608a8f4c4052b90a254812570">size</a>{2.0f};         </div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="../../dd/d0f/structrenderComponent.html#ab3660dde7e975359cbe4bdae76f2b450">   15</a></span>    <a class="code hl_class" href="../../d8/dfc/classMiColor.html">MiColor</a> <a class="code hl_variable" href="../../dd/d0f/structrenderComponent.html#ab3660dde7e975359cbe4bdae76f2b450">color</a>{255, 255, 255, 255}; </div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <span class="keywordtype">float</span> rotacion{0.0f};</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    AlmondNode* SusDatosEnElArbol{<span class="keyword">nullptr</span>}; <span class="comment">//contiene la direccion al nodo del arbol que representa esta entidad</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="comment">//BOTONES</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keywordtype">int</span> x{}, y{}, ancho{}, largo{};</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    std::string pathSprite;</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keywordtype">bool</span> isHovered{<span class="keyword">false</span>};</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keywordtype">bool</span> cargadoEnElArbol{<span class="keyword">false</span>}; <span class="comment">//guardo un bool para saber si el nodo ya esta guardado en el arbol</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keywordtype">bool</span> explosionaelrender{<span class="keyword">false</span>};</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keywordtype">bool</span> isRendering{<span class="keyword">false</span>};</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="comment">//modo foco</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    AlmondNode* TieneFoco{<span class="keyword">nullptr</span>};</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keywordtype">bool</span> cargadoEnElArbolFoco{<span class="keyword">false</span>};</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>};</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="../../dd/d0f/structrenderComponent.html#a2df73dbf578e8549725bc3d4a9640fdb">   17</a></span>    std::string <a class="code hl_variable" href="../../dd/d0f/structrenderComponent.html#a2df73dbf578e8549725bc3d4a9640fdb">modeloPersonaje</a>;    </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <a class="code hl_class" href="../../db/ddb/classAlmondNode.html">AlmondNode</a>* SusDatosEnElArbol{<span class="keyword">nullptr</span>}; <span class="comment">//contiene la direccion al nodo del arbol que representa esta entidad</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="comment">//BOTONES</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keywordtype">int</span> x{}, y{}, ancho{}, largo{};</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    std::string pathSprite;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keywordtype">bool</span> isHovered{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keywordtype">bool</span> cargadoEnElArbol{<span class="keyword">false</span>}; <span class="comment">//guardo un bool para saber si el nodo ya esta guardado en el arbol</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keywordtype">bool</span> explosionaelrender{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordtype">bool</span> isRendering{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="comment">//modo foco</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    AlmondNode* TieneFoco{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordtype">bool</span> cargadoEnElArbolFoco{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="../../dd/d0f/structrenderComponent.html#ab944765649e96514aeed7ffca5d58d19">   33</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../dd/d0f/structrenderComponent.html#ab944765649e96514aeed7ffca5d58d19">animacion</a>{0}; </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordtype">bool</span> animacionYaIniciada{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keywordtype">bool</span> colocandoBombaAnimacion{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>};</div>
 </div>
-<div class="ttc" id="aclassMiColor_html"><div class="ttname"><a href="../../d8/dfc/classMiColor.html">MiColor</a></div><div class="ttdef"><b>Definition</b> miColor.h:7</div></div>
+<div class="ttc" id="aclassAlmondNode_html"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html">AlmondNode</a></div><div class="ttdoc">AlmondNode Representa un nodo en una jerarquía de escena con transformaciones y una entidad asociada.</div><div class="ttdef"><b>Definition</b> AlmondNode.h:21</div></div>
+<div class="ttc" id="aclassMiColor_html"><div class="ttname"><a href="../../d8/dfc/classMiColor.html">MiColor</a></div><div class="ttdoc">MiColor clase para representar colores utilizando el modelo RGBA (Rojo, Verde, Azul,...</div><div class="ttdef"><b>Definition</b> miColor.h:11</div></div>
 <div class="ttc" id="astructrenderComponent_html"><div class="ttname"><a href="../../dd/d0f/structrenderComponent.html">renderComponent</a></div><div class="ttdoc">Componente de renderizado.</div><div class="ttdef"><b>Definition</b> RenderComponent.h:13</div></div>
+<div class="ttc" id="astructrenderComponent_html_a2df73dbf578e8549725bc3d4a9640fdb"><div class="ttname"><a href="../../dd/d0f/structrenderComponent.html#a2df73dbf578e8549725bc3d4a9640fdb">renderComponent::modeloPersonaje</a></div><div class="ttdeci">std::string modeloPersonaje</div><div class="ttdoc">Ruta al modelo del personaje.</div><div class="ttdef"><b>Definition</b> RenderComponent.h:17</div></div>
 <div class="ttc" id="astructrenderComponent_html_aad2da52608a8f4c4052b90a254812570"><div class="ttname"><a href="../../dd/d0f/structrenderComponent.html#aad2da52608a8f4c4052b90a254812570">renderComponent::size</a></div><div class="ttdeci">float size</div><div class="ttdoc">Tamaño del cubo o esfera que representa la entidad.</div><div class="ttdef"><b>Definition</b> RenderComponent.h:14</div></div>
 <div class="ttc" id="astructrenderComponent_html_ab3660dde7e975359cbe4bdae76f2b450"><div class="ttname"><a href="../../dd/d0f/structrenderComponent.html#ab3660dde7e975359cbe4bdae76f2b450">renderComponent::color</a></div><div class="ttdeci">MiColor color</div><div class="ttdoc">Color del objeto, definido en formato RGBA.</div><div class="ttdef"><b>Definition</b> RenderComponent.h:15</div></div>
+<div class="ttc" id="astructrenderComponent_html_ab944765649e96514aeed7ffca5d58d19"><div class="ttname"><a href="../../dd/d0f/structrenderComponent.html#ab944765649e96514aeed7ffca5d58d19">renderComponent::animacion</a></div><div class="ttdeci">int animacion</div><div class="ttdoc">Elnumero de la animacion que esta activa.</div><div class="ttdef"><b>Definition</b> RenderComponent.h:33</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

@@ -1,0 +1,21 @@
+<map id="AlmondParticula::AlmondParticula" name="AlmondParticula::AlmondParticula">
+<area shape="rect" id="Node000001" title="Constructor parametrizado." alt="" coords="5,213,247,241"/>
+<area shape="rect" id="Node000002" href="$df/d73/classAlmondParticula.html#a60bb566cde10dc5972881a4db59eac2f" title="Configura la partícula: buffers, atributos, shaders." alt="" coords="304,5,504,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,211,158,177,194,131,240,84,293,44,306,37,308,42,296,48,243,88,198,135,162,180,138,214"/>
+<area shape="rect" id="Node000003" href="$df/d73/classAlmondParticula.html#a6d474ab08982258ab23db2cfb471607b" title="Asigna el ángulo de rotación." alt="" coords="304,57,504,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="140,211,203,155,246,123,293,95,311,88,313,93,296,100,249,127,206,159,143,215"/>
+<area shape="rect" id="Node000004" href="$df/d73/classAlmondParticula.html#a76d29e675a1981d9ce9f2eed3efcd874" title="Asigna un nuevo color." alt="" coords="309,109,498,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="153,211,216,179,294,147,321,139,322,144,296,152,218,184,155,215"/>
+<area shape="rect" id="Node000005" href="$df/d73/classAlmondParticula.html#a5919baef8f34ffdf4668870c4361f44a" title="Asigna una nueva posición." alt="" coords="299,161,508,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="203,210,310,190,311,195,204,215"/>
+<area shape="rect" id="Node000006" href="$df/d73/classAlmondParticula.html#a68a8fe132bc2fcce12a9a74e7285fecc" title="Asigna un nuevo tamaño." alt="" coords="297,213,511,241"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="247,224,281,224,281,230,247,230"/>
+<area shape="rect" id="Node000007" href="$df/d73/classAlmondParticula.html#affcedde5385f25ff5a1a739bab901700" title="Asigna el tipo de partícula." alt="" coords="312,265,496,310"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="194,239,298,262,297,267,193,244"/>
+<area shape="rect" id="Node000008" href="$df/d73/classAlmondParticula.html#ad3d2194507e19824243b08b17fdd8893" title="Asigna una nueva velocidad." alt="" coords="295,333,513,361"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="149,239,213,279,296,319,315,326,313,331,294,324,211,283,147,244"/>
+<area shape="rect" id="Node000009" href="$df/d73/classAlmondParticula.html#ad11182780381bedd69d5f7f1a3f28234" title="Asigna nuevos vértices." alt="" coords="300,385,508,413"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="141,240,203,303,247,339,296,370,312,377,310,382,293,375,244,344,200,307,138,244"/>
+<area shape="rect" id="Node000010" href="$df/d73/classAlmondParticula.html#adb7f1b0d6418fa932012fb4bd25d164b" title="Asigna una nueva vida." alt="" coords="312,437,496,465"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="137,240,160,277,195,327,241,379,268,402,296,422,308,429,306,433,293,427,264,406,238,382,191,330,155,280,133,243"/>
+</map>

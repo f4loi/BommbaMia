@@ -12,6 +12,7 @@ var classBellotaEngine =
     [ "CargarPersonajesYDevuelve", "d5/dcc/classBellotaEngine.html#af3af88cde98a78021cc5763297a9fc39", null ],
     [ "CargarPintura", "d5/dcc/classBellotaEngine.html#af5e80afd4478f778d29dae4218639a56", null ],
     [ "CargarPW", "d5/dcc/classBellotaEngine.html#a5e25ec0fbb2ce27e5376ab09a76f2b56", null ],
+    [ "cerrarJuego", "d5/dcc/classBellotaEngine.html#a1113caad772dbff8233334246ba092be", null ],
     [ "configurarOpenGL", "d5/dcc/classBellotaEngine.html#a2623c0d85f187b0927614743de2bd127", null ],
     [ "CrearArbolDeJuego", "d5/dcc/classBellotaEngine.html#a57ab865a6fac844dc0b5b03425ee87d7", null ],
     [ "CrearCamara", "d5/dcc/classBellotaEngine.html#a05ad6494733bc76814f339cd789b3de1", null ],

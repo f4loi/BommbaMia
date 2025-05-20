@@ -8,7 +8,5 @@ var classAlmondTextura =
     [ "getId", "df/dcd/classAlmondTextura.html#ae7b7b1bf8c2e2f8e59744474d2d8478c", null ],
     [ "getWidth", "df/dcd/classAlmondTextura.html#a8c647aa27dba30da1cc9e0823a3a2c47", null ],
     [ "height", "df/dcd/classAlmondTextura.html#aeaa25b0640d020ed3a0efa93ce4392d6", null ],
-    [ "id", "df/dcd/classAlmondTextura.html#a464136894ca35c9250b58b5800468a67", null ],
-    [ "nrChannels", "df/dcd/classAlmondTextura.html#ad7c9d5918b996e757f70b8fda3538e6e", null ],
     [ "width", "df/dcd/classAlmondTextura.html#ab4e0e7d3c37bd4e3ee59f974c3aa60e8", null ]
 ];

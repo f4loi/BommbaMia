@@ -8,7 +8,10 @@ var searchData=
   ['bombsystem_5',['BombSystem',['../df/d4d/classBombSystem.html',1,'']]],
   ['boundingbox_6',['BoundingBOX',['../d2/d4a/structBoundingBOX.html',1,'']]],
   ['boundingbox_7',['boundingBox',['../da/d45/structfisicaComponent.html#a767e8f3673ac6f52bb719200ce6ba405',1,'fisicaComponent']]],
-  ['button_5fkey_8',['button_key',['../d3/db3/structEntity.html#a6ca5f4b5afd7d41dd19e57598a2e35bb',1,'Entity']]],
-  ['buttoncomponent_9',['buttonComponent',['../df/d5c/structbuttonComponent.html',1,'']]],
-  ['buttons_10',['buttons',['../dd/d5f/classEntityManager.html#a210992d57b909fc54f386b77e1ca8bd3',1,'EntityManager']]]
+  ['buscaridnidopornodo_8',['buscarIdNidoPorNodo',['../de/d64/classGrafo.html#a156a6e578c066dd8609a916951641b70',1,'Grafo']]],
+  ['buscaridnidoporpos_9',['buscarIdNidoPorPos',['../de/d64/classGrafo.html#a4904c6138b685ee7edb1f3bf7a2eb4aa',1,'Grafo']]],
+  ['buscarnidopornodo_10',['buscarNidoPorNodo',['../de/d64/classGrafo.html#a6fd364362690dd16b7b2b5819adc160c',1,'Grafo']]],
+  ['button_5fkey_11',['button_key',['../d3/db3/structEntity.html#a6ca5f4b5afd7d41dd19e57598a2e35bb',1,'Entity']]],
+  ['buttoncomponent_12',['buttonComponent',['../df/d5c/structbuttonComponent.html',1,'']]],
+  ['buttons_13',['buttons',['../dd/d5f/classEntityManager.html#a210992d57b909fc54f386b77e1ca8bd3',1,'EntityManager']]]
 ];

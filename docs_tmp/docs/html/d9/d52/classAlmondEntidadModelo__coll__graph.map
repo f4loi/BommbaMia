@@ -1,0 +1,7 @@
+<map id="AlmondEntidadModelo" name="AlmondEntidadModelo">
+<area shape="rect" id="Node000001" title="Clase AlmondEntidadModelo." alt="" coords="67,98,235,126"/>
+<area shape="rect" id="Node000002" href="$dd/df6/classAlmondEntidad.html" title="Clase AlmondEntidad." alt="" coords="5,5,126,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,42,141,96,137,99,86,46"/>
+<area shape="rect" id="Node000003" href="$d7/dbd/classAlmondGestorRecursos.html" title="AlmondGestorRecursos es el gestor centralizado de recursos para el motor grafico." alt="" coords="150,5,323,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="216,46,165,99,161,96,212,42"/>
+</map>

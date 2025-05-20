@@ -9,5 +9,7 @@ var searchData=
   ['chocaz_6',['chocaZ',['../da/d45/structfisicaComponent.html#af83ca82e9b9a3ceb7fa172ace928a41b',1,'fisicaComponent']]],
   ['collectedpowerups_7',['collectedPowerUps',['../d6/d54/structpowerUpComponent.html#a97b606afef61736c6683b2cd72eecd8f',1,'powerUpComponent']]],
   ['color_8',['color',['../dd/d0f/structrenderComponent.html#ab3660dde7e975359cbe4bdae76f2b450',1,'renderComponent']]],
-  ['contadorsegundos_9',['ContadorSegundos',['../d3/da8/structbombaComponent.html#ae8243f53dd71eb438f535eaaeae9a7de',1,'bombaComponent']]]
+  ['conexion_9',['conexion',['../d7/d17/structNodoRecord.html#a38fd9f67259b82ace0cbeaeae0713efc',1,'NodoRecord']]],
+  ['contadorsegundos_10',['ContadorSegundos',['../d3/da8/structbombaComponent.html#ae8243f53dd71eb438f535eaaeae9a7de',1,'bombaComponent']]],
+  ['costsofar_11',['costSoFar',['../d7/d17/structNodoRecord.html#a5b73f7bf50f13d90e2383daec822d618',1,'NodoRecord']]]
 ];

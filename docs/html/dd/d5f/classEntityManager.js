@@ -8,6 +8,7 @@ var classEntityManager =
     [ "eraseEntity", "dd/d5f/classEntityManager.html#ada57b887837164077d05e667ba8d5b3f", null ],
     [ "forEach", "dd/d5f/classEntityManager.html#abcfb5781f75779387f35bac80d78af32", null ],
     [ "forEachErase", "dd/d5f/classEntityManager.html#ae11b5f4bcd99cc83916a404444786ad7", null ],
+    [ "getAllEntitiesInGame", "dd/d5f/classEntityManager.html#ac62f1107f287028debc62738faa6605d", null ],
     [ "getEntities", "dd/d5f/classEntityManager.html#a6106ec86c3c703f8885e53d0cde23688", null ],
     [ "getEntitiesByType", "dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129", null ],
     [ "getEntitiesByTypePunteros", "dd/d5f/classEntityManager.html#a133c2417009c7ca66869baee0e1ba751", null ],
