@@ -417,22 +417,7 @@ void Pintura::iniciarIA()
 
 void Pintura::iniciarTodo()
 {
-    animacion = true;
-    perdido = false;
-    compruebaPintura = true;
-    ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
-
-    iniciarMap();
-    physics.init(em, mapSystem);
-
-    bombSystem.saveIaSystem(iaSystem);
-
-    motorRaylib.iniciarMotor();
-
-    // soundEngine->init("src/utils/audioConfig.json"); // Inicializar soundEngine con un archivo JSON
-
-    const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
-    motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
+   
 }
 
 
@@ -441,7 +426,7 @@ void Pintura::resetDespuesDePintura()
     eventSystem.clear();
     em.clear();
     mapSystem.resetColorMap();
-
+    iniciarMap();
     minutosDePintura = 1;
     contadorCuadrosPintura = 0;
     segundosIniciales = true;
@@ -456,7 +441,7 @@ void Pintura::resetDespuesDePintura()
     compruebaPintura = true;
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
 
-    iniciarMap();
+    
     motorRaylib.getMotorDeJuego().Reset();
     motorRaylib.ResetDibujadoDeMapa();
     motorRaylib.iniciarMotor();
@@ -464,7 +449,7 @@ void Pintura::resetDespuesDePintura()
 
     const auto &mapMatrix = mapSystem.getMap();
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
-    mapSystem.printMap();
+    //mapSystem.printMap();
     boolEntidades = false;
 }
 
@@ -489,8 +474,6 @@ void Pintura::reset()
 
     configurarEventos();
 
-    animacion = true;
-    perdido = false;
     compruebaPintura = true;
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
 
@@ -522,6 +505,8 @@ void Pintura::buclePinturaUpdate()
     {
         iniciarEntidades();
         iniciarIA();
+        physics.init(em, mapSystem);
+        bombSystem.saveIaSystem(iaSystem);
         auto players = em.getEntitiesByType(EntityType::PLAYER);
         auto npcs = em.getEntitiesByType(EntityType::NPC);
         std::vector<Entity> todos;
