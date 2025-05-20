@@ -47,10 +47,10 @@ private:
     bool perdido;
     bool animacion;
     bool pintura = true;
-    int contPlayer = 0;
-    int contNpc = 0;
-    int contNpc2 = 0;
-    int contNpc3 = 0;
+    int contP1 = 0;
+    int contP2 = 0;
+    int contP3 = 0;
+    int contP4 = 0;
     bool boolEntidades = false;
     bool boolPinturaReset = false;
 
