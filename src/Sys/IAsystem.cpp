@@ -55,6 +55,7 @@ Nodo *IASystem::obtenerNodoPorId(int id) const {
     OUTPUT -> Ninguno
 */
 void IASystem::crearUtility(EntityManager& em, Entity& entidad){
+    
     auto &iaComponent = em.ia.get(entidad.ia_key);
 
     iaComponent.root            = std::make_shared<Root>();
@@ -65,9 +66,19 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     iaComponent.Atacar          = std::make_shared<Atacar>();
     iaComponent.RecogerPowerup  = std::make_shared<RecogerPowerup>();
 
-    iaComponent.moverNPC        = std::make_shared<MoverNPC>();
-    iaComponent.colocarBomba    = std::make_shared<ColocarBomba>();
-    iaComponent.crearCamino     = std::make_shared<CrearCamino>();
+    iaComponent.moverNPCAtacar        = std::make_shared<MoverNPC>();
+    iaComponent.colocarBombaAtacar    = std::make_shared<ColocarBomba>();
+    iaComponent.crearCaminoAtacar     = std::make_shared<CrearCamino>();
+
+    iaComponent.moverNPCCamino        = std::make_shared<MoverNPC>();
+    iaComponent.colocarBombaCamino    = std::make_shared<ColocarBomba>();
+    iaComponent.crearCaminoCamino     = std::make_shared<CrearCamino>();
+
+    iaComponent.moverNPCHuir        = std::make_shared<MoverNPC>();
+    iaComponent.crearCaminoHuir     = std::make_shared<CrearCamino>();
+
+    iaComponent.moverNPCPw        = std::make_shared<MoverNPC>();
+    iaComponent.crearCaminoPw     = std::make_shared<CrearCamino>();
 
     iaComponent.pararNPC     = std::make_shared<PararNPC>();
 
@@ -77,19 +88,19 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     iaComponent.root->addChild(iaComponent.Atacar);
     iaComponent.root->addChild(iaComponent.RecogerPowerup);
 
-    iaComponent.Huir->addChild(iaComponent.crearCamino);
-    iaComponent.Huir->addChild(iaComponent.moverNPC);
+    iaComponent.Huir->addChild(iaComponent.crearCaminoHuir);
+    iaComponent.Huir->addChild(iaComponent.moverNPCHuir);
 
-    iaComponent.Camino->addChild(iaComponent.crearCamino);
-    iaComponent.Camino->addChild(iaComponent.moverNPC);
-    iaComponent.Camino->addChild(iaComponent.colocarBomba);
+    iaComponent.Camino->addChild(iaComponent.crearCaminoCamino);
+    iaComponent.Camino->addChild(iaComponent.moverNPCCamino);
+    iaComponent.Camino->addChild(iaComponent.colocarBombaCamino);
 
-    iaComponent.Atacar->addChild(iaComponent.crearCamino);
-    iaComponent.Atacar->addChild(iaComponent.moverNPC);
-    iaComponent.Atacar->addChild(iaComponent.colocarBomba);
+    iaComponent.Atacar->addChild(iaComponent.crearCaminoAtacar);
+    iaComponent.Atacar->addChild(iaComponent.moverNPCAtacar);
+    iaComponent.Atacar->addChild(iaComponent.colocarBombaAtacar);
 
-    iaComponent.RecogerPowerup->addChild(iaComponent.crearCamino);
-    iaComponent.RecogerPowerup->addChild(iaComponent.moverNPC);
+    iaComponent.RecogerPowerup->addChild(iaComponent.crearCaminoPw);
+    iaComponent.RecogerPowerup->addChild(iaComponent.moverNPCPw);
 
     iaComponent.Wait->addChild(iaComponent.pararNPC);
     
@@ -147,7 +158,7 @@ void IASystem::crearUtilityPintura(EntityManager& em, Entity& entidad){
     iaComponent.WaitPintura->addChild(iaComponent.pararNPC);
 }
 
-// ============================================================================================================0
+// ============================================================================================================
 
 void IASystem::ejecutarIASlice(EntityManager &em, Entity &entidad,  std::vector<std::vector<int>> &mapa, BombSystem &bombsystem, MapSystem &mapsystem, float tiempoMaximo) {
     auto start = std::chrono::high_resolution_clock::now();
@@ -175,7 +186,7 @@ bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vecto
 
 
     auto start = std::chrono::high_resolution_clock::now();
-    auto end = start + std::chrono::milliseconds(500000);
+    auto end = start + std::chrono::milliseconds(50);
 
     if (iaComponent.sliceStep == 0) {
         // Paso 0: Actualizar variables de utilidad.
@@ -670,28 +681,11 @@ float IASystem::puntosDestruccionCruz(int x, int y, const std::vector<std::vecto
     for (int i = 0; i < rango; i++) {
         for (int j = 0; j < 4; j++) {
             switch (j) {
-                case 0:
-                    xx = x-i;
-                    yy = y;
-                    break;
-
-                case 1:
-                    xx = x;
-                    yy = y+i;
-                    break;
-
-                case 2:
-                    xx = x+i;
-                    yy = y;
-                    break;
-
-                case 3:
-                    xx = x;
-                    yy = y-i;
-                    break;
-                
-                default:
-                    break;
+                case 0: xx = x-i; yy = y; break;
+                case 1: xx = x; yy = y+i; break;
+                case 2: xx = x+i; yy = y; break;
+                case 3: xx = x; yy = y-i; break;
+                default:                  break;
             }
             if (Up_Right_Down_Left[j] != 1 && Up_Right_Down_Left[j] != 3 && (enRangoMapa(xx,yy))) {
                 if (mapa[xx][yy] == SOLIDO) {
@@ -772,28 +766,11 @@ float IASystem::puntosSeguridadCasilla(int x, int y, const std::vector<std::vect
                 for (int i = 1; i <= rango; i++) {
                     for (int j = 0; j < 4; j++) {
                         switch (j) {
-                            case 0:
-                                xx = x-i;
-                                yy = y;
-                                break;
-
-                            case 1:
-                                xx = x;
-                                yy = y+i;
-                                break;
-
-                            case 2:
-                                xx = x+i;
-                                yy = y;
-                                break;
-
-                            case 3:
-                                xx = x;
-                                yy = y-i;
-                                break;
-                            
-                            default:
-                                break;
+                            case 0: xx = x-i; yy = y; break;
+                            case 1: xx = x; yy = y+i; break;
+                            case 2: xx = x+i; yy = y; break;
+                            case 3: xx = x; yy = y-i; break;
+                            default:                  break;
                         }
                         if (Up_Right_Down_Left[j] != 1 && Up_Right_Down_Left[j] != 2 && (enRangoMapa(xx,yy))) {
                             if (mapa[xx][yy] == 1) {
@@ -915,28 +892,11 @@ float IASystem::puntosColorear(int x, int y, const std::vector<std::vector<int>>
     for (int i = 1; i <= rango; i++) {
         for (int j = 0; j < 4; j++) {
             switch (j) {
-                case 0:
-                    xx = x-i;
-                    yy = y;
-                    break;
-
-                case 1:
-                    xx = x;
-                    yy = y+i;
-                    break;
-
-                case 2:
-                    xx = x+i;
-                    yy = y;
-                    break;
-
-                case 3:
-                    xx = x;
-                    yy = y-i;
-                    break;
-                
-                default:
-                    break;
+                case 0: xx = x-i; yy = y; break;
+                case 1: xx = x; yy = y+i; break;
+                case 2: xx = x+i; yy = y; break;
+                case 3: xx = x; yy = y-i; break;
+                default:                  break;
             }
 
             if (Up_Right_Down_Left[j] != 1 && Up_Right_Down_Left[j] != 2 && (enRangoMapa(xx,yy))) {
@@ -996,19 +956,22 @@ int IASystem::takeFocoTarget(float x, float y, EntityManager& em, Entity& entida
     std::vector<std::pair<int,float>> distancia;
     int contador = 0;
 
-    std::vector<fisicaComponent> fisicasjoder;
+    // std::vector<fisicaComponent> fisicasjoder;
 
     auto enemigos = em.getEnemies(entidad);
     for(auto& e : enemigos) {
         auto &fisicaComponent = em.fisicas.get(e.fisica_key);
-        fisicasjoder.push_back(fisicaComponent);
-        if(!fisicaComponent.esFantasma){
+        // fisicasjoder.push_back(fisicaComponent);
+
+        if(!fisicaComponent.esFantasma && e.getId() != focoId){
             distancia.push_back({contador,distanciaNormalizada(x,y,fisicaComponent.x,fisicaComponent.z)});
-            contador++;
-            if(e.getId() == focoId){
-                distancia.back().second *= pesado;
-            }
+            
+
+            // if(e.getId() == focoId){
+            //     distancia.back().second *= pesado;
+            // }
         }
+        contador++;
     }
     
     float auxPuntos = 999.0f;
@@ -1022,6 +985,7 @@ int IASystem::takeFocoTarget(float x, float y, EntityManager& em, Entity& entida
 
     return enemigos[pos].getId();
 }
+
 
 void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
     auto &iaComponent = em.ia.get(entidad.ia_key);
@@ -1038,7 +1002,7 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
     auto &fisicaComponentEnemigo = em.fisicas.get(enemigo.fisica_key);
 
     if(fisicaComponentEnemigo.esFantasma){
-        takeFocoTarget(fisicaComponent.x, fisicaComponent.z, em, entidad, 1);
+        iaComponent.idFocoTarget = takeFocoTarget(fisicaComponent.x, fisicaComponent.z, em, entidad, 1);
         for(auto& e : em.getEnemies(entidad)) {
             if(e.getId() == iaComponent.idFocoTarget){
                 enemigo = e;
@@ -1075,6 +1039,7 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
         iaComponent.inPositionToFlash = false;
     }
 }
+
 
 float IASystem::distanciaNormalizada(float x1, float y1, float x2, float y2) {
     float d_max = 17.0;

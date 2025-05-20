@@ -582,7 +582,6 @@ void Juego::bucleJuegoUpdate()
     comprobarJugadores();
     comprobarEscena(em);
 
-    
     SoundSystem::getInstance().update();
 }
 
@@ -591,7 +590,7 @@ void Juego::bucleJuegoRender()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.empezarEscena();
-    motorRaylib.gameRender(em, seleccionActual, tiempoRestante, mapSystem, contadorCuadrosSegundosIniciales, physics, perdido, animacion, pintura);
+    motorRaylib.gameRender(em, seleccionActual, tiempoRestante, mapSystem, contadorCuadrosSegundosIniciales, physics, perdido, animacion, pintura, contP1, contP2, contP3, contP4);
     motorRaylib.acabarEscena();
 }
 
@@ -684,6 +683,10 @@ void Juego::comprobarEscena(EntityManager &em)
         {
             if (p.type == EntityType::PLAYER)
             {
+                contP1 = 0;
+                contP2 = 0;
+                contP3 = 0;
+                contP4 = 0;
                 numPlayers = 0;
                 boolInit = false;
                 debeResetearModo = true;
@@ -692,6 +695,10 @@ void Juego::comprobarEscena(EntityManager &em)
             }
             else if (p.type == EntityType::NPC)
             {
+                contP1 = 0;
+                contP2 = 0;
+                contP3 = 0;
+                contP4 = 0;
                 numPlayers = 0;
                 boolInit = false;
                 debeResetearModo = true;
@@ -703,7 +710,24 @@ void Juego::comprobarEscena(EntityManager &em)
 
     if (vivos.size() == 1)
     {
+
         rondasPorEntidad[vivos[0].id]++;
+        if (vivos[0].id == players[0].getId())
+        {
+            contP1++;
+        }
+        if (vivos[0].id == players[1].getId())
+        {
+            contP2++;
+        }
+        if (vivos[0].id == players[2].getId())
+        {
+            contP3++;
+        }
+        if (vivos[0].id == players[3].getId())
+        {
+            contP4++;
+        }
         debeResetear = true;
     }
 

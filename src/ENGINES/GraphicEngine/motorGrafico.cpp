@@ -741,75 +741,75 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em, const std::vecto
     OUTPUTS -> NO
     */
 
-void ElMotorRaylib::dibujaHud(float r, EntityManager &em) {
-    // const std::string &nombre = "assets/sprites/bombaHUD.png";
-    // int logoX = 10;            // Centrado horizontalmente
-    // int logoY = 82;            // Posición vertical
-    // float logoScale = 1.0f;    // Escala predeterminada
-    // float logoRotation = 0.0f; // Sin rotación
-    // MiColor fondo(255, 255, 255, 255);
-
-    // DibujarTextura(nombre, logoX, logoY, logoScale, logoRotation, fondo);
-
+void ElMotorRaylib::dibujaHud(float r, EntityManager &em,int contP1,int contP2,int contP3,int contP4) {
     int player = 0;
     std::string fotoBanner = "assets/sprites/hud/banner.png";
     
-    auto jugadores = em.getAllEntitiesInGame();
     // em.forEach(EntityType::PLAYER, [this, &em](const Entity &e) {
-    for(auto& e : jugadores){
+    for(auto& e : em.getAllEntitiesInGame()){
 
         std::string fotoPlayer = "assets/sprites/hud/player" + std::to_string(player) + ".png";
-
 
         //Pintar Bombas
         auto &fisica = em.fisicas.get(e.fisica_key);
         auto &bomb = em.bombs.get(e.bomb_key); 
-        //DibujarRectangulo(10, 60, 200, 22, MY_LIGHTGRAY);
-        //DibujarRectangulo(10, 60, static_cast<int>(fisica.vida), 22, MY_MAROON); 
 
         int bombita = bomb.maxBombs - bomb.bombsPlaced;
         if(bombita < 0){
             bombita = 0;
         }
 
-        float logoScale = 0.07f;                // Escala predeterminada
         float logoRotation = 0.0f;             // Sin rotación
         MiColor fondo(255, 255, 255, 255);
         int logoX = 0;
         int logoY = 0;
 
-        int arriba = 37;
-        int abajo = 495;
-        int izquierda = 10;
-        int derecha = 1000;
-        int espacio = 70;
+
+
+        int b_Up = 27;
+        int b_Down = 525;
+        int b_Left = -285;
+        int b_Right = 970;
+        int win = 0;
 
         switch (player){
             case 0:
                 //Arriba IZQ
-                DibujarTextura(fotoBanner,  -665, 17, 0.4, logoRotation, fondo); 
-                DibujarTextura(fotoPlayer,  -25, 50, 0.5, logoRotation, fondo); 
+                DibujarTextura(fotoBanner,  b_Left, b_Up, 0.3, logoRotation, fondo); 
+                DibujarTextura(fotoPlayer,  5, 50, 0.4, logoRotation, fondo); 
+                win = contP1;
+
                 break;
             case 1:
                 //Abajo DCHA
-                DibujarTextura(fotoBanner,  1140, 475, 0.4, 180, fondo); 
-                DibujarTextura(fotoPlayer,  1170, 510, 0.5, logoRotation, fondo); 
+                DibujarTextura(fotoBanner,  b_Right, b_Down, 0.3, 180, fondo); 
+                DibujarTextura(fotoPlayer,  1170, 550, 0.4, logoRotation, fondo); 
+                win = contP2;
                 break;
             case 2:
                 //Abajo IZQ
-                DibujarTextura(fotoBanner,  -665 + 210, 475, 0.4, logoRotation, fondo); 
-                DibujarTextura(fotoPlayer,  -25, 510, 0.5, logoRotation, fondo);
+                DibujarTextura(fotoBanner,  b_Left, b_Down, 0.3, logoRotation, fondo); 
+                DibujarTextura(fotoPlayer,  5, 550, 0.4, logoRotation, fondo);
+                win = contP3;
                 break;
             case 3:
                 //Arriba DHCA
-                DibujarTextura(fotoBanner,  1140, 17, 0.4, 180, fondo); 
-                DibujarTextura(fotoPlayer,  1170, 50, 0.5, logoRotation, fondo);
+                DibujarTextura(fotoBanner,  b_Right, b_Up, 0.3, 180, fondo); 
+                DibujarTextura(fotoPlayer,  1170, 50, 0.4, logoRotation, fondo);
+                win = contP4;
                 break;
         }
 
         //Pinta bombas----------------------
-        for(int i = 0; i<bombita; i++){
-            std::string nombreNumero = "assets/sprites/hud/bombaON.png";
+        int arriba = 42;
+        int abajo = 541;
+        int izquierda = 45;
+        int derecha = 1040;
+        int espacio = 60;
+        float logoScale = 0.052f;                // Escala predeterminada
+
+        for(int i = win; i<3; i++){
+            std::string nombreNumero = "assets/sprites/hud/bombaOFF.png";
 
             switch (player){
                 case 0:
@@ -836,8 +836,8 @@ void ElMotorRaylib::dibujaHud(float r, EntityManager &em) {
         }
 
         //Pinta papeles
-        for(int i = bombita; i<bomb.maxBombs; i++){
-            std::string nombreNumero = "assets/sprites/hud/bombaOFF.png";
+        for(int i = 0; i<win; i++){
+            std::string nombreNumero = "assets/sprites/hud/bombaON.png";
 
             switch (player){
                 case 0:
@@ -880,7 +880,12 @@ void ElMotorRaylib::gameRender(EntityManager &em,
                                const FisicaSystem &physics,
                                bool perdido,
                                bool &animacion,
-                               bool pintura)
+                               bool pintura,
+                               int contP1,
+                               int contP2,
+                               int contP3,
+                               int contP4
+                               )
 {
     seleccionBool = false;
     // Renderizar el contenido del juego con Raylib
@@ -1012,7 +1017,7 @@ void ElMotorRaylib::gameRender(EntityManager &em,
 
     // 6) UI y HUD
     ImGuiRendeUI(em, mapMatrix, physics);
-    dibujaHud(r, em);
+    dibujaHud(r, em,contP1,contP2,contP3,contP4);
     //dibujaBarraMoveOrDie(em);
     dibujaTiempoInicial(contadorCuadrosSegundosIniciales, animacion);
     if(!pintura){
@@ -2601,7 +2606,7 @@ void ElMotorRaylib::pintarDecoraciones()
     MotorDeJuegoPropio.CargarDecoraciones(1.0f, 0.0f, 0.0f, nombred2, 0.0f, 1);
     const std::string &nombred3 = "assets/modelos/sillasNormales.obj";
     MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 2.0f, nombred3, 0.0f, 2);
-    const std::string &nombred4 = "assets/modelos/mesas.obj";
+    const std::string &nombred4 = "assets/modelos/mesaTaberna.obj";
     MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 2.0f, nombred4, 0.0f, 2);
     const std::string &nombred5 = "assets/modelos/poker.obj";
     MotorDeJuegoPropio.CargarDecoraciones(1.0f, 0.0f, 0.0f, nombred5, 0.0f, 1);
@@ -2611,8 +2616,6 @@ void ElMotorRaylib::pintarDecoraciones()
     MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, -5.0f, nombred7, 0.0f, 1);
     const std::string &nombred8 = "assets/modelos/pianola.obj";
     MotorDeJuegoPropio.CargarDecoraciones(1.0f, 0.0f, 0.0f, nombred8, 0.0f, 2);
-    const std::string &nombred9 = "assets/modelos/alfombra.obj";
-    MotorDeJuegoPropio.CargarDecoraciones(1.0f, 0.0f, 0.0f, nombred9, 0.0f, 2);
     const std::string &nombred10 = "assets/modelos/barra.obj";
     MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred10, 0.0f, 3);
     const std::string &nombred11 = "assets/modelos/musica.obj";
