@@ -796,30 +796,6 @@ float IASystem::puntosSeguridadCasilla(int x, int y, const std::vector<std::vect
     }
 
     return peligroTotal;
-    
-
-    // int radio = 4;
-    // float sumaBombas = 0.0f;
-    // float sumaFuegos = 0.0f;
-    // float alpha = 2.0f;
-    // float beta = 10.0f;
-
-    // for(int w=0;w<radio;w++) {
-    //     for(int i=x-w;i<=x+w;i++) {
-    //         for(int j=y-w;j<=y+w;j++) {
-    //             if(enRangoMapa(i,j)){
-    //                 if(i==x-w || i==x+w || j==y-w || j==y+w){
-    //                     if(mapa[i][j] == BOMBA) {//BOMBA
-    //                         sumaBombas += 1.0 / (1 + w);
-    //                     } else if (mapa[i][j] == FUEGO) {//FUEGO
-    //                         sumaFuegos += 1.0 / pow(1 + w, 2);
-    //                     }
-    //                 }
-    //             }
-    //         }
-    //     }
-    // }
-    // return 1 - exp(-(alpha * sumaBombas + beta * sumaFuegos));
 }
 
 bool IASystem::puntosPowerUp(int x, int y, const std::vector<std::vector<int>>& mapa) {
@@ -955,21 +931,13 @@ int IASystem::takeFocoTarget(float x, float y, EntityManager& em, Entity& entida
     auto &focoId = em.ia.get(entidad.ia_key).idFocoTarget;
     std::vector<std::pair<int,float>> distancia;
     int contador = 0;
-
-    // std::vector<fisicaComponent> fisicasjoder;
-
     auto enemigos = em.getEnemies(entidad);
+    
     for(auto& e : enemigos) {
         auto &fisicaComponent = em.fisicas.get(e.fisica_key);
-        // fisicasjoder.push_back(fisicaComponent);
-
         if(!fisicaComponent.esFantasma && e.getId() != focoId){
             distancia.push_back({contador,distanciaNormalizada(x,y,fisicaComponent.x,fisicaComponent.z)});
-            
-
-            // if(e.getId() == focoId){
-            //     distancia.back().second *= pesado;
-            // }
+            // if(e.getId() == focoId){distancia.back().second *= pesado;}
         }
         contador++;
     }
@@ -1009,7 +977,7 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
                 break;
             }
         }
-        auto &fisicaComponentEnemigo = em.fisicas.get(enemigo.fisica_key);
+        fisicaComponentEnemigo = em.fisicas.get(enemigo.fisica_key);
     }
 
     float distanciaX = fisicaComponentEnemigo.x - fisicaComponent.x;
