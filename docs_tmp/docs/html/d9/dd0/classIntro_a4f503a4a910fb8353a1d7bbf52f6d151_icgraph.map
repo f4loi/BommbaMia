@@ -1,0 +1,5 @@
+<map id="Intro::iniciarIntro" name="Intro::iniciarIntro">
+<area shape="rect" id="Node000001" title="Inicializa las variables y estados de la intro." alt="" coords="134,5,263,33"/>
+<area shape="rect" id="Node000002" href="$d9/dd0/classIntro.html#a6cd7999f2d0605fb7786c973ece17a3b" title="Implementación del método virtual de Escena para inicialización." alt="" coords="5,5,86,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,22,86,22,86,16,118,16"/>
+</map>

@@ -25,6 +25,7 @@
 var NAVTREE =
 [
   [ "Bommba Mia!", "index.html", [
+    [ "Lista de obsoletos", "da/d58/deprecated.html", null ],
     [ "Clases", "annotated.html", [
       [ "Lista de clases", "annotated.html", "annotated_dup" ],
       [ "Índice de clases", "classes.html", null ],
@@ -36,7 +37,11 @@ var NAVTREE =
       ] ]
     ] ],
     [ "Archivos", "files.html", [
-      [ "Lista de archivos", "files.html", "files_dup" ]
+      [ "Lista de archivos", "files.html", "files_dup" ],
+      [ "Miembros de los archivos", "globals.html", [
+        [ "Todos", "globals.html", null ],
+        [ "Enumeraciones", "globals_enum.html", null ]
+      ] ]
     ] ]
   ] ]
 ];
@@ -44,8 +49,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"d5/dcc/classBellotaEngine.html#a658316b77b9d0ac2c97c8efdb9373e17",
-"db/ddb/classAlmondNode.html#ab0428efeafc012b9a959675cbad16228"
+"d5/dcc/classBellotaEngine.html#a27b463f137e0ccc2c34759d920a3a710",
+"da/d45/structfisicaComponent.html#a2938bdc9dd8f0eaad7a21bdc25fbc815",
+"df/d4d/classBombSystem.html"
 ];
 
 var SYNCONMSG = 'pulsar para deshabilitar sincronización';

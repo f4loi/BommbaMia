@@ -1,0 +1,5 @@
+<map id="GameOver::iniciarGameOver" name="GameOver::iniciarGameOver">
+<area shape="rect" id="Node000001" title="Inicializa las variables y estados de la escena Game Over." alt="" coords="174,5,383,33"/>
+<area shape="rect" id="Node000002" href="$dc/d53/classGameOver.html#aca124f05d184c890b6c9678236c7e27c" title="Implementación del método virtual de Escena para inicialización." alt="" coords="5,5,126,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,22,126,22,126,16,158,16"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="Win::init" name="Win::init">
+<area shape="rect" id="Node000001" title="Inicializa la escena de victoria (sobrescribe Escena::init)." alt="" coords="5,14,81,42"/>
+<area shape="rect" id="Node000002" href="$df/d80/classWin.html#a735437c05cd355ad8414ef6aa9f0cac4" title="Inicializa las variables y entidades del menú de victoria." alt="" coords="129,14,248,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="81,25,113,25,113,30,81,30"/>
+<area shape="rect" id="Node000003" href="$d4/dc4/structsoundComponent.html#ad952a68c84bea764b49213935d8f3c04" title="Agrega un nuevo evento de sonido al componente." alt="" coords="296,5,503,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="248,25,280,25,280,30,248,30"/>
+</map>

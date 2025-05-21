@@ -1,0 +1,7 @@
+<map id="Intro::render" name="Intro::render">
+<area shape="rect" id="Node000001" title="Implementación del método virtual de Escena para renderizado." alt="" coords="5,5,107,33"/>
+<area shape="rect" id="Node000002" href="$d9/dd0/classIntro.html#a585e6bfec7eb16e66dbb1d5f0856f50b" title="Renderiza la escena de introducción." alt="" coords="155,5,325,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,16,139,16,139,22,107,22"/>
+<area shape="rect" id="Node000003" href="$d5/dcc/classBellotaEngine.html#aafee49bcf7483366c6447760729a5b54" title="Limpia la pantalla con un color específico." alt="" coords="373,5,590,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="325,16,357,16,357,22,325,22"/>
+</map>

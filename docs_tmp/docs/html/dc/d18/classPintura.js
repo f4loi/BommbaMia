@@ -1,0 +1,27 @@
+var classPintura =
+[
+    [ "Pintura", "dc/d18/classPintura.html#afc8026550f02dbf125fa8d333e8432bb", null ],
+    [ "~Pintura", "dc/d18/classPintura.html#aa3be5b0915fc75f8cbbb21ae264966f3", null ],
+    [ "buclePinturaRender", "dc/d18/classPintura.html#af394986602bc444e4be8dccfd3f54b02", null ],
+    [ "buclePinturaUpdate", "dc/d18/classPintura.html#a487ca07d018dc57f85d412269c60c200", null ],
+    [ "buscarSonido", "dc/d18/classPintura.html#a469fcf8212985be9aef066d061a67ee5", null ],
+    [ "comprobarEscena", "dc/d18/classPintura.html#af87aeffd7a6ba10155d6f2ccbbc43abc", null ],
+    [ "configurarEventos", "dc/d18/classPintura.html#a2d2aa7553c7de4fac05f05408eedd99d", null ],
+    [ "game", "dc/d18/classPintura.html#a7358755e2e1ea2697ed4eb72703d8563", null ],
+    [ "getTiempo", "dc/d18/classPintura.html#ac0c64ea6a897fe855f076f26be73d203", null ],
+    [ "iniciarEntidades", "dc/d18/classPintura.html#aee2b4f49420015a9cab85a2b15b78a15", null ],
+    [ "iniciarIA", "dc/d18/classPintura.html#a96d0a91ba72cc97ff0d5df15f45d3b1a", null ],
+    [ "iniciarMap", "dc/d18/classPintura.html#a11fe1c43ccf161fff1316722c1499bf0", null ],
+    [ "iniciarTodo", "dc/d18/classPintura.html#a90956f21814d5633030295040f03721c", null ],
+    [ "init", "dc/d18/classPintura.html#a2f26cabb4352cf8891183d847659be35", null ],
+    [ "init1player", "dc/d18/classPintura.html#a341c9252815c35782afc0ddda714ea2a", null ],
+    [ "init2players", "dc/d18/classPintura.html#a54d41a8996b08a2e409020646e27dd0d", null ],
+    [ "init3players", "dc/d18/classPintura.html#a82dfda34d3d29c0383fd7ab5f44cc1b0", null ],
+    [ "init4players", "dc/d18/classPintura.html#a0ca4784eccdfcbf513b67a4252cd6538", null ],
+    [ "initNPCs", "dc/d18/classPintura.html#a2cf25ad50cac67c3f11a5da3762b383d", null ],
+    [ "render", "dc/d18/classPintura.html#a4a2882563870802222283bfd107e97ac", null ],
+    [ "reset", "dc/d18/classPintura.html#a68c3c1b9d1310467b003da53a212815b", null ],
+    [ "resetDespuesDePintura", "dc/d18/classPintura.html#ab0a1a3978a3a74723f04f82827287858", null ],
+    [ "setGanador", "dc/d18/classPintura.html#ab05dd9aa742afc14328f613b36c65f1d", null ],
+    [ "update", "dc/d18/classPintura.html#ab540044881c291826aff5745d2523e2a", null ]
+];

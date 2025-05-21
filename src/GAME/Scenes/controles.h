@@ -7,52 +7,63 @@
 #include "../../Sys/FisicaSystem.h"
 #include "../../Sys/SoundSystem.h"
 
+/**
+ * @brief Escena para el menú de controles.
+ * 
+ * Gestiona la interfaz y lógica para mostrar y modificar controles dentro del juego.
+ */
 class Controles : public Escena
 {
 public:
-    Controles();  // Constructor para inicializar el estado del juego
-    ~Controles(); // Destructor para limpiar los recursos
+    /**
+     * @brief Constructor por defecto.
+     */
+    Controles();
 
-    /*
-        Método: iniciarWin
-        -------------
-        INICIALIZA LAS VARIABLES DEL MENU
-    */
-    void iniciarControles(); // Método para iniciar el juego
+    /**
+     * @brief Destructor.
+     */
+    ~Controles();
 
-    /*
-        Método: bucleWinUpdate
-        -------------
-        Contiene todas las funciones que actualizan el Win
-    */
-    void bucleControlesUpdate(); // Método para actualizar la escena
+    /**
+     * @brief Inicializa las variables y el estado del menú de controles.
+     */
+    void iniciarControles();
 
-    /*
-        Método: bucleWinRender
-        -------------
-        COntiene todas las funciones de render del Win
-    */
-    void bucleControlesRender(); // Método para renderizar la escena
+    /**
+     * @brief Actualiza la lógica y eventos del menú de controles.
+     */
+    void bucleControlesUpdate();
 
-    // CLASES VIRTUALES DE LA CLASE ESCENA SOBREESCRITAS
+    /**
+     * @brief Renderiza la escena del menú de controles.
+     */
+    void bucleControlesRender();
 
+    /// @name Métodos sobrescritos de Escena
+    /// @{
     void init() override
     {
         iniciarControles();
-    };
+    }
+
     void update() override
     {
         bucleControlesUpdate();
-    };
+    }
+
     void render() override
     {
         bucleControlesRender();
-    };
+    }
+    /// @}
 
+    /**
+     * @brief Maneja las acciones derivadas de clics en botones del menú.
+     */
     void manejarClicBoton();
 
 private:
-    EntityManager em;
-    FisicaSystem physics;
-    
+    EntityManager em;   ///< Gestor de entidades para la escena.
+    FisicaSystem physics; ///< Sistema de físicas (por ejemplo para botones).
 };

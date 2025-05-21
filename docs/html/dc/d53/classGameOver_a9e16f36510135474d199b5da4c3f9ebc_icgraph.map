@@ -1,0 +1,5 @@
+<map id="GameOver::bucleGameOverRender" name="GameOver::bucleGameOverRender">
+<area shape="rect" id="Node000001" title="Renderiza la escena Game Over." alt="" coords="195,5,445,33"/>
+<area shape="rect" id="Node000002" href="$dc/d53/classGameOver.html#aa14a67db1222028a9af82a9f05842b24" title="Implementación del método virtual de Escena para renderizado." alt="" coords="5,5,147,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,22,147,22,147,16,179,16"/>
+</map>

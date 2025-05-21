@@ -1,0 +1,5 @@
+<map id="Pintura::render" name="Pintura::render">
+<area shape="rect" id="Node000001" title="Renderiza la escena en cada frame." alt="" coords="5,5,123,33"/>
+<area shape="rect" id="Node000002" href="$dc/d18/classPintura.html#af394986602bc444e4be8dccfd3f54b02" title="Renderiza la escena cada frame." alt="" coords="171,5,373,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,16,155,16,155,22,123,22"/>
+</map>

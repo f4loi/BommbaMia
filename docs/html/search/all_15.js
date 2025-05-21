@@ -2,6 +2,6 @@ var searchData=
 [
   ['wait_0',['Wait',['../d7/dee/classWait.html',1,'']]],
   ['width_1',['width',['../df/dcd/classAlmondTextura.html#ab4e0e7d3c37bd4e3ee59f974c3aa60e8',1,'AlmondTextura']]],
-  ['win_2',['Win',['../df/d80/classWin.html',1,'']]],
+  ['win_2',['Win',['../df/d80/classWin.html',1,'Win'],['../df/d80/classWin.html#a1e8c6ff6a984042627195943793465ff',1,'Win::Win()']]],
   ['window_3',['window',['../d5/dcc/classBellotaEngine.html#a1a461ef26dfb3ad4a35d22cef6b48968',1,'BellotaEngine']]]
 ];

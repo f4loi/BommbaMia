@@ -1,0 +1,5 @@
+<map id="Seleccion::init" name="Seleccion::init">
+<area shape="rect" id="Node000001" title="Inicialización general de la escena. Invoca iniciarSeleccion para preparar el estado inicial." alt="" coords="5,5,118,33"/>
+<area shape="rect" id="Node000002" href="$d8/d51/classSeleccion.html#ade8d53e37af298d8c67a4d259d0217ba" title="Inicializa las variables y recursos necesarios para la escena de selección." alt="" coords="166,5,359,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,16,150,16,150,22,118,22"/>
+</map>

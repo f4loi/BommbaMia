@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['operator_3c_0',['operator&lt;',['../d7/d17/structNodoRecord.html#a78466441efdc76ac86fbceea8f71c021',1,'NodoRecord']]],
-  ['operator_3d_3d_1',['operator==',['../d7/d17/structNodoRecord.html#ad0f902f2736cd2c62871c395c79abdd6',1,'NodoRecord']]]
+  ['nodo_0',['Nodo',['../d0/d52/classNodo.html#a0ffc05f5c93d2c44ecfbf40057d4bd59',1,'Nodo']]],
+  ['nodoinnido_1',['nodoInNido',['../de/d64/classGrafo.html#a8bad9d678c3d67436e4f2175018aecd8',1,'Grafo']]]
 ];

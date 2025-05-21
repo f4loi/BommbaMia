@@ -1,0 +1,5 @@
+<map id="Win::bucleWinUpdate" name="Win::bucleWinUpdate">
+<area shape="rect" id="Node000001" title="Actualiza la lógica interna del menú de victoria." alt="" coords="153,5,314,33"/>
+<area shape="rect" id="Node000002" href="$df/d80/classWin.html#abcab10a158b77291067587cf0b435f11" title="Actualiza la escena de victoria (sobrescribe Escena::update)." alt="" coords="5,5,105,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,22,105,22,105,16,137,16"/>
+</map>
