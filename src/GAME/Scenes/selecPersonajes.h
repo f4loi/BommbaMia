@@ -5,6 +5,7 @@
 #include "../../ENGINES/AlmondSE/AlmondSE.h"          // Interfaz AlmondSE
 #include "../../Sys/SoundSystem.h"
 #include "../../Sys/FisicaSystem.h"
+#include "../../Sys/InputSystem.h"
 
 
 extern int numPlayers;
@@ -45,6 +46,8 @@ class SelecPersonajes : public Escena
 private:
     FisicaSystem physics;
     EntityManager em;                      // Administrador de entidades
+    InputSystem inputSystem;               // Sistema de entrada
+
     bool setReset = false;                // Bandera para reiniciar el juego
     bool mouseReleased = true;            // Bandera para controlar el clic del ratón
     int contFrames = 0;

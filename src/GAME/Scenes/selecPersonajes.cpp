@@ -284,56 +284,69 @@ void SelecPersonajes::manejarClicBoton()
     // Obtener todos los botones
     auto botones = em.getEntitiesByType(EntityType::BUTTON);
 
+    int maxPlayers = inputSystem.contarMandosConectados();
+    if (maxPlayers == 0)
+    {
+        maxPlayers = 1;
+    }
     for (auto &boton : botones)
     {
         auto &botonCMP = em.buttons.get(boton.button_key);
 
-        if(botonCMP.id == 1 && boolClickPinta==false){
+        if (botonCMP.id == 1 && boolClickPinta == false)
+        {
             botonCMP.pathSprite = "assets/sprites/personaje1.png";
         }
-        else if(botonCMP.id == 2 && boolClickPinta2==false){
+        else if (botonCMP.id == 2 && boolClickPinta2 == false)
+        {
             botonCMP.pathSprite = "assets/sprites/personaje2.png";
         }
-        else if(botonCMP.id == 3 && boolClickPinta3==false){
+        else if (botonCMP.id == 3 && boolClickPinta3 == false)
+        {
             botonCMP.pathSprite = "assets/sprites/personaje3.png";
         }
-        else if(botonCMP.id == 4 && boolClickPinta4==false){
+        else if (botonCMP.id == 4 && boolClickPinta4 == false)
+        {
             botonCMP.pathSprite = "assets/sprites/personaje4.png";
-        }   
+        }
 
         // Verificar si el ratón está sobre el botón
-        botonCMP.isHovered = motorRaylib.IsMouseOver(
-            botonCMP.x, botonCMP.y, botonCMP.ancho, botonCMP.largo, botonCMP.pathSprite);
+        botonCMP.isHovered = motorRaylib.IsMouseOver(botonCMP.x, botonCMP.y, botonCMP.ancho, botonCMP.largo, botonCMP.pathSprite);
 
         if (botonCMP.isHovered)
         {
-            if(botonCMP.id != 1 && botonCMP.id != 2 && botonCMP.id != 3 && botonCMP.id != 4)
+            if (botonCMP.id != 1 && botonCMP.id != 2 && botonCMP.id != 3 && botonCMP.id != 4)
             {
                 botonCMP.pathSprite = botonCMP.pathHovered;
-            }             
+            }
 
             // Detectar el momento del clic
             if (motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT) && mouseReleased && contFrames == 30)
             {
-                mouseReleased = false; // Marcar que el botón ha sido presionado
+                mouseReleased = false;
 
-                // Cada rama mantiene su lógica de toggle, pero ajustamos numPlayers
                 if (botonCMP.id == 1)
                 {
                     Entity sonido = buscarSonido(3);
                     SoundSystem::getInstance().playSoundEffect(em, sonido);
-                    
-                    if (!boolClickPinta)
+
+                    if (boolClickPinta)
                     {
-                        botonCMP.pathSprite = "assets/sprites/personaje1Hover.png";
-                        boolClickPinta = true;
-                        ++numPlayers; // sumamos uno al mostrar
+                        // Deseleccionar siempre
+                        botonCMP.pathSprite = "assets/sprites/personaje1.png";
+                        boolClickPinta = false;
+                        --numPlayers;
                     }
                     else
                     {
-                        botonCMP.pathSprite = "assets/sprites/personaje1.png";
-                        boolClickPinta = false;
-                        --numPlayers; // restamos uno al ocultar
+                        // Seleccionar solo si hay espacio
+                        if (numPlayers < maxPlayers)
+                        {
+                            botonCMP.pathSprite = "assets/sprites/personaje1Hover.png";
+                            boolClickPinta = true;
+                            ++numPlayers;
+                        }
+                        // else: opcionalmente, aquí feedback si quieres
                     }
                 }
                 else if (botonCMP.id == 2)
@@ -341,36 +354,41 @@ void SelecPersonajes::manejarClicBoton()
                     Entity sonido = buscarSonido(4);
                     SoundSystem::getInstance().playSoundEffect(em, sonido);
 
-                    if (!boolClickPinta2)
-                    {
-                        botonCMP.pathSprite = "assets/sprites/personaje2Hover.png";
-                       
-                        boolClickPinta2 = true;
-                        ++numPlayers;
-                    }
-                    else
+                    if (boolClickPinta2)
                     {
                         botonCMP.pathSprite = "assets/sprites/personaje2.png";
                         boolClickPinta2 = false;
                         --numPlayers;
+                    }
+                    else
+                    {
+                        if (numPlayers < maxPlayers)
+                        {
+                            botonCMP.pathSprite = "assets/sprites/personaje2Hover.png";
+                            boolClickPinta2 = true;
+                            ++numPlayers;
+                        }
                     }
                 }
                 else if (botonCMP.id == 3)
                 {
                     Entity sonido = buscarSonido(5);
                     SoundSystem::getInstance().playSoundEffect(em, sonido);
-                    if (!boolClickPinta3)
-                    {
-                        botonCMP.pathSprite = "assets/sprites/personaje3Hover.png";
-                       
-                        boolClickPinta3 = true;
-                        ++numPlayers;
-                    }
-                    else
+
+                    if (boolClickPinta3)
                     {
                         botonCMP.pathSprite = "assets/sprites/personaje3.png";
                         boolClickPinta3 = false;
                         --numPlayers;
+                    }
+                    else
+                    {
+                        if (numPlayers < maxPlayers)
+                        {
+                            botonCMP.pathSprite = "assets/sprites/personaje3Hover.png";
+                            boolClickPinta3 = true;
+                            ++numPlayers;
+                        }
                     }
                 }
                 else if (botonCMP.id == 4)
@@ -378,19 +396,23 @@ void SelecPersonajes::manejarClicBoton()
                     Entity sonido = buscarSonido(6);
                     SoundSystem::getInstance().playSoundEffect(em, sonido);
 
-                    if (!boolClickPinta4)
-                    {
-                        botonCMP.pathSprite = "assets/sprites/personaje4Hover.png";
-                        boolClickPinta4 = true;
-                        ++numPlayers;
-                    }
-                    else
+                    if (boolClickPinta4)
                     {
                         botonCMP.pathSprite = "assets/sprites/personaje4.png";
                         boolClickPinta4 = false;
                         --numPlayers;
                     }
+                    else
+                    {
+                        if (numPlayers < maxPlayers)
+                        {
+                            botonCMP.pathSprite = "assets/sprites/personaje4Hover.png";
+                            boolClickPinta4 = true;
+                            ++numPlayers;
+                        }
+                    }
                 }
+
                 else if (botonCMP.id == 5)
                 {
                     Entity sonido = buscarSonido(7);
@@ -423,7 +445,7 @@ void SelecPersonajes::manejarClicBoton()
                     this->getESM()->SetAnterior(0);
                     this->getESM()->cambiarEstado("Pintura");
                 }
-                else if(botonCMP.id == 7)
+                else if (botonCMP.id == 7)
                 {
                     Entity sonido = buscarSonido(9);
                     SoundSystem::getInstance().playSoundEffect(em, sonido);
@@ -439,7 +461,7 @@ void SelecPersonajes::manejarClicBoton()
                 mouseReleased = true; // Permitir que el botón sea presionado nuevamente
             }
         }
-        else if(botonCMP.id != 1 && botonCMP.id != 2 && botonCMP.id != 3 && botonCMP.id != 4)
+        else if (botonCMP.id != 1 && botonCMP.id != 2 && botonCMP.id != 3 && botonCMP.id != 4)
         {
             botonCMP.pathSprite = botonCMP.auxiliarArenderear;
         }
@@ -455,7 +477,6 @@ void SelecPersonajes::manejarClicBoton()
         // std::cout << "NumPlayers: " << numPlayers << std::endl;
     }
 }
-
 Entity SelecPersonajes::buscarSonido(int idSonido)
 {
     auto sonidos = em.getEntitiesByType(EntityType::SOUND);
@@ -490,5 +511,5 @@ void SelecPersonajes::reset()
 {
     em.forEachErase(EntityType::PLAYER);
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-   // motorRaylib.setSeleccionbool(false);
+    // motorRaylib.setSeleccionbool(false);
 }

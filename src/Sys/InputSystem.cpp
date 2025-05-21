@@ -156,3 +156,18 @@ const std::unordered_map<std::string, bool> &InputSystem::getInputMap(Entity &pl
 {
     return inputMaps.at(player.getId());  // Accedemos al inputMap de cada jugador
 }
+
+
+
+int InputSystem::contarMandosConectados() const
+{
+    int count = 0;
+    for (int jid = GLFW_JOYSTICK_1; jid <= GLFW_JOYSTICK_LAST; ++jid)
+    {
+        if (glfwJoystickPresent(jid))
+        {
+            count++;
+        }
+    }
+    return count;
+}

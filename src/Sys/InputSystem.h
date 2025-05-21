@@ -16,6 +16,8 @@ public:
 
     void actualizarInputMap(Entity &player);
     const std::unordered_map<std::string, bool> &getInputMap(Entity &player) const;
+    int contarMandosConectados() const;
+    
 
 private:
     std::unordered_map<unsigned int, std::unordered_map<std::string, bool>> inputMaps;
