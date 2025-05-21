@@ -1,17 +1,29 @@
+/**
+ * @file EntityManager.h
+ * @brief Declaración de la clase EntityManager, responsable de gestionar entidades y sus componentes en el juego.
+ * 
+ * Este archivo define la clase EntityManager, la cual administra la creación, destrucción y manipulación de entidades,
+ * incluyendo la asociación de diversos tipos de componentes como física, render, IA, etc. Forma parte central del sistema ECS.
+ * 
+ * @author AlmondStudio
+ * @date 2025-05-21
+ * @version 1.0
+ */
 #pragma once
 
 #include "../CMP/Entity.h"
-#include "../utils/slotmap.hpp" // Incluye la estructura de Slotmap para gestionar componentes
+#include "../utils/slotmap.hpp"
 #include <vector>
-#include <functional> // Permite usar std::function para aplicar funciones a entidades
+#include <functional>
 #include "../utils/miVector2.h"
 #include "../utils/miVector3.h"
 
 /**
- * @brief Clase EntityManager
- *
- * Esta clase actúa como un gestor centralizado para las entidades del juego y sus componentes.
- * Es responsable de crear, gestionar y eliminar entidades, así como de asociarles componentes.
+ * @class EntityManager
+ * @brief Gestor de entidades del motor de juego ECS.
+ * 
+ * Administra la creación, actualización y eliminación de entidades en el juego, además de manejar sus componentes
+ * asociados mediante estructuras tipo slotmap.
  */
 class EntityManager
 {
@@ -147,13 +159,17 @@ public:
     std::vector<Entity> getEnemies(Entity& entidad);
     const std::vector<Entity> getBombs();
 
-
+    /**
+     * @brief Elimina todas las entidades de cierto tipo.
+     * 
+     * @param tipo Tipo de entidad.
+     */
     void forEachErase(EntityType tipo);
 
     /**
      * @brief Te busca todos las entidades de la partida
      *  
-     * 
+     * @return Vector con todas las entidades en juego.
      */
     std::vector<Entity> getAllEntitiesInGame();
 
