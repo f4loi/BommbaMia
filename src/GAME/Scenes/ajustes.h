@@ -70,6 +70,6 @@ private:
     bool mouseReleased = true; ///< Estado del botón del mouse para evitar múltiples triggers por clic.
 
     // Valores actuales de volumen, en rango [0.0, 1.0].
-    float valor_musica = 0.3f;
-    float valor_sfx = 0.3f;
+    float valor_musica = 1.0f;
+    float valor_sfx = 1.0f;
 };

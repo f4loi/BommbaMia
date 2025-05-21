@@ -20,13 +20,13 @@ void Ajustes::iniciarAjustes()
     soundComponent soundBoton3;
     SoundEvent se4;
     se4.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se4.soundId = 1; // ID del sonido
+    se4.soundId = 1;                               // ID del sonido
     soundBoton3.addSoundEvent(se4);
     powerUpComponent powerBloqueBoton3{};
     bombaComponent bombaBoton3{};
     iaComponent botontieneBT3{false};
     buttonComponent buttonBoton3{
-        1, 0, 570, 200, 100, "assets/sprites/salir.png", "assets/sprites/salirHover.png", "assets/sprites/salir.png", false};
+        1, 0, 100, 600, 100, "assets/sprites/win.png", "assets/sprites/winHover.png", "assets/sprites/win.png", false};
     em.createEntityComponents(salir, fisicaBoton3, renderBoton3, powerBloqueBoton3, soundBoton3, bombaBoton3, botontieneBT3, buttonBoton3);
 
     Entity &subirVol = em.createEntity(EntityType::BUTTON);
@@ -36,13 +36,13 @@ void Ajustes::iniciarAjustes()
     soundComponent soundBoton4;
     SoundEvent se5;
     se5.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se5.soundId = 2; // ID del sonido
+    se5.soundId = 2;                               // ID del sonido
     soundBoton4.addSoundEvent(se5);
     powerUpComponent powerBloqueBoton4{};
     bombaComponent bombaBoton4{};
     iaComponent botontieneBT4{false};
     buttonComponent buttonBoton4{
-        2, 0, 340, 200, 100, "assets/sprites/opciones.png", "assets/sprites/opcionesHover.png", "assets/sprites/opciones.png", false};
+        2, 400, 340, 200, 100, "assets/sprites/atras.png", "assets/sprites/atrasHover.png", "assets/sprites/atras.png", false};
     em.createEntityComponents(subirVol, fisicaBoton4, renderBoton4, powerBloqueBoton4, soundBoton4, bombaBoton4, botontieneBT4, buttonBoton4);
 
     Entity &bajarVol = em.createEntity(EntityType::BUTTON);
@@ -51,14 +51,14 @@ void Ajustes::iniciarAjustes()
     renderComponent renderBoton5{0, colorPersonalizado6};
     soundComponent soundBoton5;
     SoundEvent se6;
-    se6.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se6.soundId = 3; // ID del sonido
+    se6.eventPath = "event:/PowerUps/RecogerItem"; 
+    se6.soundId = 3;                               
     soundBoton5.addSoundEvent(se6);
     powerUpComponent powerBloqueBoton5{};
     bombaComponent bombaBoton5{};
     iaComponent botontieneBT5{false};
     buttonComponent buttonBoton5{
-        3, 0, 455, 200, 100, "assets/sprites/gameOver.png", "assets/sprites/gameOverHover.png", "assets/sprites/gameOver.png", false};
+        3, 600, 340, 200, 100, "assets/sprites/atras.png", "assets/sprites/atrasHover.png", "assets/sprites/atras.png", false};
     em.createEntityComponents(bajarVol, fisicaBoton5, renderBoton5, powerBloqueBoton5, soundBoton5, bombaBoton5, botontieneBT5, buttonBoton5);
 
     Entity &subirVol2 = em.createEntity(EntityType::BUTTON);
@@ -68,13 +68,13 @@ void Ajustes::iniciarAjustes()
     soundComponent soundBoton6;
     SoundEvent se7;
     se7.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se7.soundId = 4; // ID del sonido
+    se7.soundId = 4;                               // ID del sonido
     soundBoton6.addSoundEvent(se7);
     powerUpComponent powerBloqueBoton6{};
     bombaComponent bombaBoton6{};
     iaComponent botontieneBT6{false};
     buttonComponent buttonBoton6{
-        4, 0, 340, 200, 100, "assets/sprites/subirVolumen.png", "assets/sprites/subirVolumenHover.png", "assets/sprites/subirVolumen.png", false};
+        4, 800, 640, 200, 100, "assets/sprites/atras2.png", "assets/sprites/atrasHover2.png", "assets/sprites/atras2.png", false};
     em.createEntityComponents(subirVol2, fisicaBoton6, renderBoton6, powerBloqueBoton6, soundBoton6, bombaBoton6, botontieneBT6, buttonBoton6);
 
     Entity &bajarVol2 = em.createEntity(EntityType::BUTTON);
@@ -84,13 +84,13 @@ void Ajustes::iniciarAjustes()
     soundComponent soundBoton7;
     SoundEvent se8;
     se8.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se8.soundId = 5; // ID del sonido
+    se8.soundId = 5;                               // ID del sonido
     soundBoton7.addSoundEvent(se8);
     powerUpComponent powerBloqueBoton7{};
     bombaComponent bombaBoton7{};
     iaComponent botontieneBT7{false};
     buttonComponent buttonBoton7{
-        5, 0, 455, 200, 100, "assets/sprites/bajarVolumen.png", "assets/sprites/bajarVolumenHover.png", "assets/sprites/bajarVolumen.png", false};
+        5, 1000, 640, 200, 100, "assets/sprites/atras.png", "assets/sprites/atrasHover.png", "assets/sprites/atras.png", false};
     em.createEntityComponents(bajarVol2, fisicaBoton7, renderBoton7, powerBloqueBoton7, soundBoton7, bombaBoton7, botontieneBT7, buttonBoton7);
 }
 
@@ -113,8 +113,6 @@ void Ajustes::bucleAjustesRender()
     // Finaliza la escena
     motorRaylib.acabarEscena();
 }
-
-
 
 void Ajustes::manejarClicBoton()
 {
@@ -145,10 +143,9 @@ void Ajustes::manejarClicBoton()
                 {
                     valor_musica += 0.05f;
 
-                    
                     if (valor_musica > 1.0f)
                         valor_musica = 1.0f;
-                
+
                     // Aplicar nuevo volumen
                     SoundSystem::getInstance().setBusVolume("bus:/Music", valor_musica);
                 }
@@ -161,6 +158,28 @@ void Ajustes::manejarClicBoton()
 
                     // Aplicar nuevo volumen
                     SoundSystem::getInstance().setBusVolume("bus:/Music", valor_musica);
+                }
+                else if (botonCMP.id == 4)
+                {
+                    // Aquí puedes agregar la lógica para el botón de subir volumen
+                    valor_sfx = 0.05f;
+
+                    if (valor_sfx > 1.0f)
+                        valor_sfx = 1.0f;
+
+                    // Aplicar nuevo volumen
+                    SoundSystem::getInstance().setBusVolume("bus:/Sfx", valor_sfx);
+                }
+                else if (botonCMP.id == 5)
+                {
+                    // Aquí puedes agregar la lógica para el botón de bajar volumen
+                    valor_sfx -= 0.05f;
+
+                    if (valor_sfx < 0.0f)
+                        valor_sfx = 0.0f;
+
+                    // Aplicar nuevo volumen
+                    SoundSystem::getInstance().setBusVolume("bus:/Music", valor_sfx);
                 }
             }
         }
