@@ -6,5 +6,10 @@ var searchData=
   ['mivector2_3',['MiVector2',['../d5/de0/classMiVector2.html#a4df33ed12bfded2be3565040386f1830',1,'MiVector2::MiVector2()'],['../d5/de0/classMiVector2.html#a285f4096a1c69ef68ae85b8804622c6d',1,'MiVector2::MiVector2(float xx, float yy)']]],
   ['mivector3_4',['MiVector3',['../dd/dd4/classMiVector3.html#aa45bb87c4915f7c77cfc32954903d544',1,'MiVector3::MiVector3()'],['../dd/dd4/classMiVector3.html#a2503183394dc0e8cedc39877a46c575f',1,'MiVector3::MiVector3(float xx, float yy, float zz)']]],
   ['modificarcamara_5',['ModificarCamara',['../d5/dcc/classBellotaEngine.html#ae10807665e89693041b2be92f70716cd',1,'BellotaEngine']]],
-  ['motorenfuncionamiento_6',['motorEnFuncionamiento',['../d5/dcc/classBellotaEngine.html#a035dc8f62f446989720f033b816588bc',1,'BellotaEngine']]]
+  ['motorenfuncionamiento_6',['motorEnFuncionamiento',['../d5/dcc/classBellotaEngine.html#a035dc8f62f446989720f033b816588bc',1,'BellotaEngine']]],
+  ['moverentity_7',['moverEntity',['../d0/d78/classMovementController.html#a69f50bab2db4f8af8224224e11dfd103',1,'MovementController']]],
+  ['moverentityporteclado_8',['moverEntityPorTeclado',['../d0/d78/classMovementController.html#a633c1f1d76294f37fe02a8a04d728790',1,'MovementController']]],
+  ['moverfoco_9',['moverFoco',['../d0/d78/classMovementController.html#ab9b48898f8d2f869b9eee20b47420232',1,'MovementController']]],
+  ['moverfoconpc_10',['moverFocoNPC',['../d0/d78/classMovementController.html#a245c7b574aad2a6b66e2c06046fcd584',1,'MovementController']]],
+  ['movernpc_11',['moverNPC',['../d0/d78/classMovementController.html#af227c08e2760a31d02524885deb9596b',1,'MovementController']]]
 ];

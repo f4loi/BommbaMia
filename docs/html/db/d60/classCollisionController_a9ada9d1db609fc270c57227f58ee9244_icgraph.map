@@ -1,0 +1,5 @@
+<map id="CollisionController::collisionConBordes" name="CollisionController::collisionConBordes">
+<area shape="rect" id="Node000001" title="Verifica si el jugador colisiona con los bordes del mapa." alt="" coords="209,5,362,50"/>
+<area shape="rect" id="Node000002" href="$d0/d78/classMovementController.html#ab9b48898f8d2f869b9eee20b47420232" title="Mueve el foco o entidad actualizando velocidades y posiciones con input." alt="" coords="5,5,161,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="193,30,161,30,161,25,193,25"/>
+</map>

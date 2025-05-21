@@ -1,0 +1,47 @@
+<map id="EntityManager::getEntitiesByType" name="EntityManager::getEntitiesByType">
+<area shape="rect" id="Node000001" title="Devuelve todas las entidades de un tipo específico." alt="" coords="1228,371,1422,416"/>
+<area shape="rect" id="Node000002" href="$dc/d4d/classFisicaSystem.html#a871f452ee33c82c80e39b8b6841ffda0" title="Actualiza el estado de estuneo de los NPCs." alt="" coords="971,487,1150,532"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1278,426,1232,453,1181,477,1149,489,1148,484,1179,472,1229,448,1275,422"/>
+<area shape="rect" id="Node000004" href="$d4/d06/classExplosionController.html#a27d07fccdf7d299958fb82f45e4acd62" title="Actualiza los rastros de explosión, eliminando aquellos cuya duración ha expirado." alt="" coords="961,74,1160,118"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1310,357,1291,308,1263,249,1226,190,1203,163,1178,139,1149,121,1152,116,1182,135,1207,160,1230,187,1268,247,1296,306,1315,355"/>
+<area shape="rect" id="Node000005" href="$d4/d06/classExplosionController.html#a5afd698dcef8d681a33d669688c600fb" title="Maneja la explosión de una bomba y su efecto en bloques destructibles." alt="" coords="500,74,681,118"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1318,356,1307,289,1283,207,1264,166,1241,127,1213,92,1178,63,1146,45,1113,31,1041,13,967,8,892,12,820,24,753,40,647,76,645,70,752,35,819,19,891,7,967,3,1042,8,1114,26,1149,40,1182,59,1217,88,1246,124,1269,163,1288,205,1312,288,1323,355"/>
+<area shape="rect" id="Node000006" href="$d4/d06/classExplosionController.html#a4c67cf54a90f1026efcbdd004d21c715" title="Calcula los bloques afectados por la explosión de una bomba." alt="" coords="737,134,885,178"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="1308,358,1289,315,1261,267,1225,220,1203,200,1179,184,1143,167,1106,155,1028,142,952,140,886,146,886,140,952,135,1028,136,1107,149,1145,162,1181,179,1206,196,1228,216,1266,264,1294,313,1313,355"/>
+<area shape="rect" id="Node000007" href="$d4/d06/classExplosionController.html#a9ef15d6a58509e8106e160d1c0369011" title="Verifica si la explosión alcanza otra bomba." alt="" coords="953,194,1168,238"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="1296,361,1245,305,1213,277,1179,253,1155,241,1157,236,1181,248,1217,273,1249,301,1300,357"/>
+<area shape="rect" id="Node000008" href="$d4/d06/classExplosionController.html#a1ee1054679aa7f79853a2ccf1281eb73" title="Verifica si una explosión alcanza a un personaje o un rastro de fuego." alt="" coords="941,332,1180,377"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="1212,380,1180,375,1181,370,1213,374"/>
+<area shape="rect" id="Node000009" href="$d4/d06/classExplosionController.html#a63efceb9238ec80129ac728f7638e22a" title="Verifica colisiones entre personajes (jugador o NPC) y rastros de explosión." alt="" coords="966,401,1155,463"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="1213,412,1156,421,1155,415,1212,407"/>
+<area shape="rect" id="Node000010" href="$dc/d4d/classFisicaSystem.html#a9ba99b0362ca615899e1012d41f25393" title="Comprueba si un foco ha estuneado a un NPC." alt="" coords="942,263,1179,308"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="1269,366,1179,322,1146,311,1148,306,1181,318,1272,361"/>
+<area shape="rect" id="Node000011" href="$db/d60/classCollisionController.html#addb080e30543206bb3656a1b73049853" title="Verifica si una bounding box colisiona con bloques destruibles." alt="" coords="985,556,1136,601"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="1301,430,1251,489,1218,520,1181,546,1137,566,1135,561,1179,542,1214,516,1247,486,1297,426"/>
+<area shape="rect" id="Node000017" href="$db/d60/classCollisionController.html#aa94614e8ab622e42f58e36e5d0e6cef3" title="Empuja la bomba en una dirección hasta que colisiona." alt="" coords="990,626,1131,670"/>
+<area shape="poly" id="edge21_Node000001_Node000017" title=" " alt="" coords="1312,431,1292,474,1263,524,1227,573,1182,615,1158,629,1132,639,1130,634,1156,624,1178,611,1223,570,1259,521,1287,471,1307,429"/>
+<area shape="rect" id="Node000019" href="$dc/d4d/classFisicaSystem.html#a12f146e2eddd6e93205e75178b1bd243" title="Devuelve todos los rastros de explosión activos en el juego." alt="" coords="961,695,1160,740"/>
+<area shape="poly" id="edge24_Node000001_Node000019" title=" " alt="" coords="1318,431,1302,487,1274,556,1235,625,1210,657,1182,685,1162,698,1159,693,1178,681,1206,653,1231,622,1270,553,1297,486,1313,430"/>
+<area shape="rect" id="Node000020" href="$db/d60/classCollisionController.html#a8e8bd3c55c40115a5cd7d93f31bda1b1" title="Verifica colisiones de personajes con power&#45;ups y llama a las funciones para que se le aplique." alt="" coords="990,764,1131,809"/>
+<area shape="poly" id="edge25_Node000001_Node000020" title=" " alt="" coords="1322,431,1310,500,1285,587,1266,632,1243,677,1215,718,1182,754,1158,770,1132,780,1131,775,1156,765,1178,750,1211,714,1239,674,1261,630,1279,585,1304,499,1317,431"/>
+<area shape="rect" id="Node000003" href="$dc/d4d/classFisicaSystem.html#ab243d0b024f2075f8d1616f49a5e2c4f" title="Actualiza todas las físicas." alt="" coords="731,362,891,390"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="955,484,939,477,905,457,873,434,825,392,829,388,877,430,908,452,942,472,957,479"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="721,134,675,122,676,116,723,129"/>
+<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="950,192,885,176,886,171,951,187"/>
+<area shape="poly" id="edge12_Node000010_Node000003" title=" " alt="" coords="962,315,942,322,844,364,841,359,940,317,960,310"/>
+<area shape="rect" id="Node000012" href="$db/d60/classCollisionController.html#afb6fc330b42f05c8c607d94086b805f2" title="Verifica si una bounding box colisiona con bloques del mapa (bloques destruibles, indetsruibles y bom..." alt="" coords="731,506,891,550"/>
+<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="969,563,891,547,892,542,970,558"/>
+<area shape="rect" id="Node000013" href="$db/d60/classCollisionController.html#a3f2ec28450687559edeaa7a27984b49f" title="Verifica si una entidad colisiona con bloques (bloques destruibles, indetsruibles y bombas) del mapa." alt="" coords="510,595,671,640"/>
+<area shape="poly" id="edge15_Node000011_Node000013" title=" " alt="" coords="970,589,671,613,671,608,970,583"/>
+<area shape="rect" id="Node000014" href="$d0/d78/classMovementController.html#a93e94e03403a3931128bef20ada610f2" title="Ajusta el movimiento lateral del Player cuando choca (divide la siguienteBB en mitades izquierda/dere..." alt="" coords="235,535,450,580"/>
+<area shape="poly" id="edge16_Node000013_Node000014" title=" " alt="" coords="494,597,437,583,438,578,496,592"/>
+<area shape="rect" id="Node000015" href="$d0/d78/classMovementController.html#a633c1f1d76294f37fe02a8a04d728790" title="Mueve al Player por teclado (Arriba, abajo, izquierda, derecha)" alt="" coords="5,595,185,640"/>
+<area shape="poly" id="edge20_Node000013_Node000015" title=" " alt="" coords="495,620,185,620,185,615,495,615"/>
+<area shape="rect" id="Node000016" href="$d0/d78/classMovementController.html#a8ccbb46d8295eb3e2a5fc407104b11c3" title="Ajusta el movimiento vertical del Player cuando choca (divide la siguienteBB en mitades arriba/abajo)..." alt="" coords="233,655,452,700"/>
+<area shape="poly" id="edge18_Node000013_Node000016" title=" " alt="" coords="496,643,438,657,437,652,494,638"/>
+<area shape="poly" id="edge17_Node000014_Node000015" title=" " alt="" coords="234,586,186,598,184,593,232,581"/>
+<area shape="poly" id="edge19_Node000016_Node000015" title=" " alt="" coords="232,653,184,642,186,636,234,648"/>
+<area shape="rect" id="Node000018" href="$db/d60/classCollisionController.html#ae41e9f7d359a8145af7db2b552da094b" title="Verifica si hay colisión entre jugador y bombas." alt="" coords="729,626,893,670"/>
+<area shape="poly" id="edge22_Node000017_Node000018" title=" " alt="" coords="974,651,893,651,893,645,974,645"/>
+<area shape="poly" id="edge23_Node000018_Node000013" title=" " alt="" coords="714,637,671,631,672,626,715,632"/>
+</map>

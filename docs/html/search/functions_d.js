@@ -14,5 +14,6 @@ var searchData=
   ['printconexionesnodos_11',['printConexionesNodos',['../de/d64/classGrafo.html#a6beafeb2dd2db6597b0e8ee0bd80390a',1,'Grafo']]],
   ['printmatriznodos_12',['printMatrizNodos',['../de/d64/classGrafo.html#a4b4b4eaafe735bd231fefdf27be06ed3',1,'Grafo']]],
   ['probarpowerup_13',['probarPowerUp',['../db/d46/classJuego.html#a4a529c53c2dc78b8d9262def3a6722cc',1,'Juego']]],
-  ['propagaractualizacion_14',['propagarActualizacion',['../db/ddb/classAlmondNode.html#af851a8ec8f806f88cb8e531b5c074123',1,'AlmondNode']]]
+  ['procesarpowerup_14',['procesarPowerUp',['../d4/d06/classExplosionController.html#ad4c9f5e3358361d9f0a687d50c651170',1,'ExplosionController']]],
+  ['propagaractualizacion_15',['propagarActualizacion',['../db/ddb/classAlmondNode.html#af851a8ec8f806f88cb8e531b5c074123',1,'AlmondNode']]]
 ];

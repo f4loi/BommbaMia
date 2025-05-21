@@ -111,11 +111,14 @@ $(function(){initNavTree('dc/d4d/classFisicaSystem.html','../../'); initResizabl
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
+<tr class="memitem:af53dea22c47a0447fb06cd187fa4c6b7" id="r_af53dea22c47a0447fb06cd187fa4c6b7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af53dea22c47a0447fb06cd187fa4c6b7">FisicaSystem</a> ()</td></tr>
+<tr class="memdesc:af53dea22c47a0447fb06cd187fa4c6b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor del sistema de física.  <br /></td></tr>
+<tr class="separator:af53dea22c47a0447fb06cd187fa4c6b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a819c15fa3782d96162831ee39f4a3b37" id="r_a819c15fa3782d96162831ee39f4a3b37"><td class="memItemLeft" align="right" valign="top"><a id="a819c15fa3782d96162831ee39f4a3b37" name="a819c15fa3782d96162831ee39f4a3b37"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>init</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem)</td></tr>
 <tr class="separator:a819c15fa3782d96162831ee39f4a3b37"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab243d0b024f2075f8d1616f49a5e2c4f" id="r_ab243d0b024f2075f8d1616f49a5e2c4f"><td class="memItemLeft" align="right" valign="top"><a id="ab243d0b024f2075f8d1616f49a5e2c4f" name="ab243d0b024f2075f8d1616f49a5e2c4f"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>update</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d1/d94/classInputSystem.html">InputSystem</a> &amp;inputSystem, <a class="el" href="../../d2/d3b/classGameplaySystem.html">GameplaySystem</a> &amp;gameplaySystem, std::vector&lt; <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &gt; &amp;players)</td></tr>
+<tr class="memitem:ab243d0b024f2075f8d1616f49a5e2c4f" id="r_ab243d0b024f2075f8d1616f49a5e2c4f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab243d0b024f2075f8d1616f49a5e2c4f">update</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d1/d94/classInputSystem.html">InputSystem</a> &amp;inputSystem, <a class="el" href="../../d2/d3b/classGameplaySystem.html">GameplaySystem</a> &amp;gameplaySystem, std::vector&lt; <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &gt; &amp;players)</td></tr>
+<tr class="memdesc:ab243d0b024f2075f8d1616f49a5e2c4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza todas las físicas.  <br /></td></tr>
 <tr class="separator:ab243d0b024f2075f8d1616f49a5e2c4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1cf503e784acaa9edd5bba14b2bc1001" id="r_a1cf503e784acaa9edd5bba14b2bc1001"><td class="memItemLeft" align="right" valign="top"><a id="a1cf503e784acaa9edd5bba14b2bc1001" name="a1cf503e784acaa9edd5bba14b2bc1001"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>bombaBloqueRompible</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem)</td></tr>
@@ -126,28 +129,326 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>calcularExplosionConB
 <tr class="memitem:a065c9bcc7cf5934bde530662e10e84fd" id="r_a065c9bcc7cf5934bde530662e10e84fd"><td class="memItemLeft" align="right" valign="top"><a id="a065c9bcc7cf5934bde530662e10e84fd" name="a065c9bcc7cf5934bde530662e10e84fd"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>calcularExplosionConPersonajes</b> (int checkX, int checkZ, <a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, float tileSize)</td></tr>
 <tr class="separator:a065c9bcc7cf5934bde530662e10e84fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab9f41d91e965d4cfc103cd2885a797b3" id="r_ab9f41d91e965d4cfc103cd2885a797b3"><td class="memItemLeft" align="right" valign="top"><a id="ab9f41d91e965d4cfc103cd2885a797b3" name="ab9f41d91e965d4cfc103cd2885a797b3"></a>
-std::vector&lt; <a class="el" href="../../dd/dd4/classMiVector3.html">MiVector3</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>getPosicionesCubos</b> (<a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem)</td></tr>
+<tr class="memitem:ab9f41d91e965d4cfc103cd2885a797b3" id="r_ab9f41d91e965d4cfc103cd2885a797b3"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="../../dd/dd4/classMiVector3.html">MiVector3</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9f41d91e965d4cfc103cd2885a797b3">getPosicionesCubos</a> (<a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem)</td></tr>
+<tr class="memdesc:ab9f41d91e965d4cfc103cd2885a797b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene las posiciones de los cubos irrompibles del mapa.  <br /></td></tr>
 <tr class="separator:ab9f41d91e965d4cfc103cd2885a797b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1b7f8cff18e53da6a39966e16ff2de7c" id="r_a1b7f8cff18e53da6a39966e16ff2de7c"><td class="memItemLeft" align="right" valign="top"><a id="a1b7f8cff18e53da6a39966e16ff2de7c" name="a1b7f8cff18e53da6a39966e16ff2de7c"></a>
-std::vector&lt; <a class="el" href="../../dd/dd4/classMiVector3.html">MiVector3</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>getGridCoordinates</b> ()</td></tr>
+<tr class="memitem:a1b7f8cff18e53da6a39966e16ff2de7c" id="r_a1b7f8cff18e53da6a39966e16ff2de7c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="../../dd/dd4/classMiVector3.html">MiVector3</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b7f8cff18e53da6a39966e16ff2de7c">getGridCoordinates</a> ()</td></tr>
+<tr class="memdesc:a1b7f8cff18e53da6a39966e16ff2de7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Genera las coordenadas de toda la cuadrícula del mapa.  <br /></td></tr>
 <tr class="separator:a1b7f8cff18e53da6a39966e16ff2de7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a12f146e2eddd6e93205e75178b1bd243" id="r_a12f146e2eddd6e93205e75178b1bd243"><td class="memItemLeft" align="right" valign="top"><a id="a12f146e2eddd6e93205e75178b1bd243" name="a12f146e2eddd6e93205e75178b1bd243"></a>
-std::vector&lt; <a class="el" href="../../d1/d8c/structExplosionRastro.html">ExplosionRastro</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>getExplosionRastros</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em)</td></tr>
+<tr class="memitem:a12f146e2eddd6e93205e75178b1bd243" id="r_a12f146e2eddd6e93205e75178b1bd243"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="../../d1/d8c/structExplosionRastro.html">ExplosionRastro</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a12f146e2eddd6e93205e75178b1bd243">getExplosionRastros</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em)</td></tr>
+<tr class="memdesc:a12f146e2eddd6e93205e75178b1bd243"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve todos los rastros de explosión activos en el juego.  <br /></td></tr>
 <tr class="separator:a12f146e2eddd6e93205e75178b1bd243"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9ba99b0362ca615899e1012d41f25393" id="r_a9ba99b0362ca615899e1012d41f25393"><td class="memItemLeft" align="right" valign="top"><a id="a9ba99b0362ca615899e1012d41f25393" name="a9ba99b0362ca615899e1012d41f25393"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>comprobarColisionEstuneo</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;e)</td></tr>
+<tr class="memitem:a9ba99b0362ca615899e1012d41f25393" id="r_a9ba99b0362ca615899e1012d41f25393"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ba99b0362ca615899e1012d41f25393">comprobarColisionEstuneo</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;e)</td></tr>
+<tr class="memdesc:a9ba99b0362ca615899e1012d41f25393"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comprueba si un foco ha estuneado a un NPC.  <br /></td></tr>
 <tr class="separator:a9ba99b0362ca615899e1012d41f25393"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a871f452ee33c82c80e39b8b6841ffda0" id="r_a871f452ee33c82c80e39b8b6841ffda0"><td class="memItemLeft" align="right" valign="top"><a id="a871f452ee33c82c80e39b8b6841ffda0" name="a871f452ee33c82c80e39b8b6841ffda0"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>actualizarEstuneo</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, float deltaTime)</td></tr>
+<tr class="memitem:a871f452ee33c82c80e39b8b6841ffda0" id="r_a871f452ee33c82c80e39b8b6841ffda0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a871f452ee33c82c80e39b8b6841ffda0">actualizarEstuneo</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, float deltaTime)</td></tr>
+<tr class="memdesc:a871f452ee33c82c80e39b8b6841ffda0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza el estado de estuneo de los NPCs.  <br /></td></tr>
 <tr class="separator:a871f452ee33c82c80e39b8b6841ffda0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a24c4cc03ff4850a9b0595ff7cca293c6" id="r_a24c4cc03ff4850a9b0595ff7cca293c6"><td class="memItemLeft" align="right" valign="top"><a id="a24c4cc03ff4850a9b0595ff7cca293c6" name="a24c4cc03ff4850a9b0595ff7cca293c6"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>saveIaSystem</b> (<a class="el" href="../../d0/df8/classIASystem.html">IASystem</a> &amp;iaSystem)</td></tr>
+<tr class="memitem:a24c4cc03ff4850a9b0595ff7cca293c6" id="r_a24c4cc03ff4850a9b0595ff7cca293c6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24c4cc03ff4850a9b0595ff7cca293c6">saveIaSystem</a> (<a class="el" href="../../d0/df8/classIASystem.html">IASystem</a> &amp;iaSystem)</td></tr>
+<tr class="memdesc:a24c4cc03ff4850a9b0595ff7cca293c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guarda una referencia al sistema de IA.  <br /></td></tr>
 <tr class="separator:a24c4cc03ff4850a9b0595ff7cca293c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<h2 class="groupheader">Documentación de constructores y destructores</h2>
+<a id="af53dea22c47a0447fb06cd187fa4c6b7" name="af53dea22c47a0447fb06cd187fa4c6b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af53dea22c47a0447fb06cd187fa4c6b7">&#9670;&#160;</a></span>FisicaSystem()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">FisicaSystem::FisicaSystem </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Constructor del sistema de física. </p>
+<p>Inicializa los controladores de movimiento, colisión y explosión. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Documentación de funciones miembro</h2>
+<a id="a871f452ee33c82c80e39b8b6841ffda0" name="a871f452ee33c82c80e39b8b6841ffda0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a871f452ee33c82c80e39b8b6841ffda0">&#9670;&#160;</a></span>actualizarEstuneo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void FisicaSystem::actualizarEstuneo </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>tiempo</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Actualiza el estado de estuneo de los NPCs. </p>
+<p>Si un NPC está estuneado, incrementa su tiempo hasta que alcanza mas de 1.5 segundos y se desestunea.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </td></tr>
+    <tr><td class="paramname">tiempo</td><td>Delta de tiempo fijo del motor gráfico. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/d4d/classFisicaSystem_a871f452ee33c82c80e39b8b6841ffda0_cgraph.png" border="0" usemap="#adc/d4d/classFisicaSystem_a871f452ee33c82c80e39b8b6841ffda0_cgraph" alt=""/></div>
+<map name="adc/d4d/classFisicaSystem_a871f452ee33c82c80e39b8b6841ffda0_cgraph" id="adc/d4d/classFisicaSystem_a871f452ee33c82c80e39b8b6841ffda0_cgraph">
+<area shape="rect" title="Actualiza el estado de estuneo de los NPCs." alt="" coords="5,5,185,50"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="233,5,427,50"/>
+<area shape="poly" title=" " alt="" coords="185,25,217,25,217,30,185,30"/>
+</map>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/d4d/classFisicaSystem_a871f452ee33c82c80e39b8b6841ffda0_icgraph.png" border="0" usemap="#adc/d4d/classFisicaSystem_a871f452ee33c82c80e39b8b6841ffda0_icgraph" alt=""/></div>
+<map name="adc/d4d/classFisicaSystem_a871f452ee33c82c80e39b8b6841ffda0_icgraph" id="adc/d4d/classFisicaSystem_a871f452ee33c82c80e39b8b6841ffda0_icgraph">
+<area shape="rect" title="Actualiza el estado de estuneo de los NPCs." alt="" coords="214,5,393,50"/>
+<area shape="rect" href="../../dc/d4d/classFisicaSystem.html#ab243d0b024f2075f8d1616f49a5e2c4f" title="Actualiza todas las físicas." alt="" coords="5,14,166,42"/>
+<area shape="poly" title=" " alt="" coords="198,30,166,30,166,25,198,25"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a9ba99b0362ca615899e1012d41f25393" name="a9ba99b0362ca615899e1012d41f25393"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ba99b0362ca615899e1012d41f25393">&#9670;&#160;</a></span>comprobarColisionEstuneo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void FisicaSystem::comprobarColisionEstuneo </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>e</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comprueba si un foco ha estuneado a un NPC. </p>
+<p>Verifica colisión entre el foco y los NPCs para aplicar el estado de estuneo.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </td></tr>
+    <tr><td class="paramname">e</td><td>Jugador. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/d4d/classFisicaSystem_a9ba99b0362ca615899e1012d41f25393_cgraph.png" border="0" usemap="#adc/d4d/classFisicaSystem_a9ba99b0362ca615899e1012d41f25393_cgraph" alt=""/></div>
+<map name="adc/d4d/classFisicaSystem_a9ba99b0362ca615899e1012d41f25393_cgraph" id="adc/d4d/classFisicaSystem_a9ba99b0362ca615899e1012d41f25393_cgraph">
+<area shape="rect" title="Comprueba si un foco ha estuneado a un NPC." alt="" coords="5,5,243,50"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="291,5,485,50"/>
+<area shape="poly" title=" " alt="" coords="243,25,275,25,275,30,243,30"/>
+</map>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/d4d/classFisicaSystem_a9ba99b0362ca615899e1012d41f25393_icgraph.png" border="0" usemap="#adc/d4d/classFisicaSystem_a9ba99b0362ca615899e1012d41f25393_icgraph" alt=""/></div>
+<map name="adc/d4d/classFisicaSystem_a9ba99b0362ca615899e1012d41f25393_icgraph" id="adc/d4d/classFisicaSystem_a9ba99b0362ca615899e1012d41f25393_icgraph">
+<area shape="rect" title="Comprueba si un foco ha estuneado a un NPC." alt="" coords="214,5,451,50"/>
+<area shape="rect" href="../../dc/d4d/classFisicaSystem.html#ab243d0b024f2075f8d1616f49a5e2c4f" title="Actualiza todas las físicas." alt="" coords="5,14,166,42"/>
+<area shape="poly" title=" " alt="" coords="198,30,166,30,166,25,198,25"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a12f146e2eddd6e93205e75178b1bd243" name="a12f146e2eddd6e93205e75178b1bd243"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12f146e2eddd6e93205e75178b1bd243">&#9670;&#160;</a></span>getExplosionRastros()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="../../d1/d8c/structExplosionRastro.html">ExplosionRastro</a> &gt; FisicaSystem::getExplosionRastros </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Devuelve todos los rastros de explosión activos en el juego. </p>
+<p>Recorre las bombas activas y recolecta sus rastros de explosión actuales.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Vector con todos los rastros de explosión del juego. </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/d4d/classFisicaSystem_a12f146e2eddd6e93205e75178b1bd243_cgraph.png" border="0" usemap="#adc/d4d/classFisicaSystem_a12f146e2eddd6e93205e75178b1bd243_cgraph" alt=""/></div>
+<map name="adc/d4d/classFisicaSystem_a12f146e2eddd6e93205e75178b1bd243_cgraph" id="adc/d4d/classFisicaSystem_a12f146e2eddd6e93205e75178b1bd243_cgraph">
+<area shape="rect" title="Devuelve todos los rastros de explosión activos en el juego." alt="" coords="5,5,205,50"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="253,5,447,50"/>
+<area shape="poly" title=" " alt="" coords="205,25,237,25,237,30,205,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a1b7f8cff18e53da6a39966e16ff2de7c" name="a1b7f8cff18e53da6a39966e16ff2de7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b7f8cff18e53da6a39966e16ff2de7c">&#9670;&#160;</a></span>getGridCoordinates()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="../../dd/dd4/classMiVector3.html">MiVector3</a> &gt; FisicaSystem::getGridCoordinates </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Genera las coordenadas de toda la cuadrícula del mapa. </p>
+<p>Crea un vector con la posición centrada de cada tile del mapa.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>Vector de posiciones que representan los centros de los tiles. </dd></dl>
+
+</div>
+</div>
+<a id="ab9f41d91e965d4cfc103cd2885a797b3" name="ab9f41d91e965d4cfc103cd2885a797b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9f41d91e965d4cfc103cd2885a797b3">&#9670;&#160;</a></span>getPosicionesCubos()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="../../dd/dd4/classMiVector3.html">MiVector3</a> &gt; FisicaSystem::getPosicionesCubos </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>mapSystem</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene las posiciones de los cubos irrompibles del mapa. </p>
+<p>Recorre la matriz del mapa para identificar los bloques no destructibles.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mapSystem</td><td>Referencia al sistema de mapa. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Vector con las posiciones de los cubos. </dd></dl>
+<p>&lt;Recorro la matriz para obtener posiciones de cubos (valor 1)</p>
+<p>&lt;filas</p>
+<p>&lt;columnas</p>
+<p>&lt;si el cubo es un cubo no destruible</p>
+
+</div>
+</div>
+<a id="a24c4cc03ff4850a9b0595ff7cca293c6" name="a24c4cc03ff4850a9b0595ff7cca293c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24c4cc03ff4850a9b0595ff7cca293c6">&#9670;&#160;</a></span>saveIaSystem()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void FisicaSystem::saveIaSystem </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d0/df8/classIASystem.html">IASystem</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>iaSystem</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Guarda una referencia al sistema de IA. </p>
+<p>Permite a los controladores acceder al sistema de IA para tomar decisiones durante explosiones y colisiones.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">iaSystem</td><td>Referencia al sistema de IA. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ab243d0b024f2075f8d1616f49a5e2c4f" name="ab243d0b024f2075f8d1616f49a5e2c4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab243d0b024f2075f8d1616f49a5e2c4f">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void FisicaSystem::update </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d1/d94/classInputSystem.html">InputSystem</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>inputSystem</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d2/d3b/classGameplaySystem.html">GameplaySystem</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>gameplaySystem</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>players</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Actualiza todas las físicas. </p>
+<p>Se encarga del movimiento de jugadores y NPCs, detección de colisiones, activación de explosiones...</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </td></tr>
+    <tr><td class="paramname">inputSystem</td><td>Sistema de entrada. </td></tr>
+    <tr><td class="paramname">gameplaySystem</td><td>Sistema de lógica del gameplay. </td></tr>
+    <tr><td class="paramname">players</td><td>Vector con los jugadores (players) activos. </td></tr>
+  </table>
+  </dd>
+</dl>
+<p>&lt; mover al player</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/d4d/classFisicaSystem_ab243d0b024f2075f8d1616f49a5e2c4f_cgraph.png" border="0" usemap="#adc/d4d/classFisicaSystem_ab243d0b024f2075f8d1616f49a5e2c4f_cgraph" alt=""/></div>
+<map name="adc/d4d/classFisicaSystem_ab243d0b024f2075f8d1616f49a5e2c4f_cgraph" id="adc/d4d/classFisicaSystem_ab243d0b024f2075f8d1616f49a5e2c4f_cgraph">
+<area shape="rect" title="Actualiza todas las físicas." alt="" coords="5,48,166,76"/>
+<area shape="rect" href="../../dc/d4d/classFisicaSystem.html#a871f452ee33c82c80e39b8b6841ffda0" title="Actualiza el estado de estuneo de los NPCs." alt="" coords="243,5,422,50"/>
+<area shape="poly" title=" " alt="" coords="166,48,227,40,228,45,166,54"/>
+<area shape="rect" href="../../dc/d4d/classFisicaSystem.html#a9ba99b0362ca615899e1012d41f25393" title="Comprueba si un foco ha estuneado a un NPC." alt="" coords="214,75,451,119"/>
+<area shape="poly" title=" " alt="" coords="166,71,199,76,198,81,166,76"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="499,40,693,85"/>
+<area shape="poly" title=" " alt="" coords="423,37,484,45,484,50,422,42"/>
+<area shape="poly" title=" " alt="" coords="451,79,483,74,484,80,452,84"/>
+</map>
+</div>
+
+</div>
+</div>
 <hr/>La documentación de esta clase está generada de los siguientes archivos:<ul>
 <li>src/Sys/<a class="el" href="../../d9/dca/FisicaSystem_8h_source.html">FisicaSystem.h</a></li>
-<li>src/Sys/<b>FisicaSystem.cpp</b></li>
+<li>src/Sys/<a class="el" href="../../da/d78/FisicaSystem_8cpp.html">FisicaSystem.cpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

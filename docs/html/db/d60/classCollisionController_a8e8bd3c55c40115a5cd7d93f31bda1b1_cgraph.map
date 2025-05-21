@@ -1,0 +1,24 @@
+<map id="CollisionController::recogerPowerUp" name="CollisionController::recogerPowerUp">
+<area shape="rect" id="Node000001" title="Verifica colisiones de personajes con power&#45;ups y llama a las funciones para que se le aplique." alt="" coords="5,127,147,171"/>
+<area shape="rect" id="Node000002" href="$db/d60/classCollisionController.html#ab98a10ecafcc3707d8e4825fd3a64cfe" title="Verifica y aplica colisión de personaje con power&#45;ups." alt="" coords="195,92,400,137"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,135,179,130,180,135,148,141"/>
+<area shape="rect" id="Node000011" href="$dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="200,161,394,206"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="148,157,185,163,184,169,147,163"/>
+<area shape="rect" id="Node000003" href="$db/d60/classCollisionController.html#ac7f265e3e03df6cd5a2ad9b5d479ba30" title="Verifica si dos bounding boxes están colisionando." alt="" coords="486,5,648,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="362,89,447,60,471,52,472,58,449,65,363,94"/>
+<area shape="rect" id="Node000004" href="$d5/dcc/classBellotaEngine.html#a8bbbd11b8abc2c498c820795547bee6a" title="Elimina un nodo de la escena ademas usa las funciones de la clase nodo y elimina los hijos de este no..." alt="" coords="448,74,685,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="400,101,432,98,433,104,401,107"/>
+<area shape="rect" id="Node000008" href="$dd/d5f/classEntityManager.html#ada57b887837164077d05e667ba8d5b3f" title="Elimina una entidad." alt="" coords="468,126,666,154"/>
+<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="401,121,452,126,452,132,400,127"/>
+<area shape="rect" id="Node000010" href="$dd/d5f/classEntityManager.html#a6106ec86c3c703f8885e53d0cde23688" title="Devuelve todas las entidades." alt="" coords="470,178,664,206"/>
+<area shape="poly" id="edge10_Node000002_Node000010" title=" " alt="" coords="367,135,449,162,482,171,481,176,447,168,365,140"/>
+<area shape="rect" id="Node000005" href="$db/ddb/classAlmondNode.html#a295df1ab613a860187eaa46e72d4296f" title="Obtiene el nodo padre." alt="" coords="740,22,910,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="639,71,737,51,738,56,640,76"/>
+<area shape="rect" id="Node000007" href="$db/ddb/classAlmondNode.html#a515a7d6d077163014e98dec34be02be4" title="Quita un hijo del nodo." alt="" coords="736,74,914,102"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="686,85,721,85,721,90,686,90"/>
+<area shape="rect" id="Node000006" href="$db/ddb/classAlmondNode.html#a4c35736be731a11bcb90bbd991c8d678" title="Constructor por defecto." alt="" coords="965,48,1162,76"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="911,43,949,47,949,52,910,48"/>
+<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="914,76,949,72,950,77,914,81"/>
+<area shape="rect" id="Node000009" href="$dd/d5f/classEntityManager.html#ac4bdee989902b17996ab53b9db680805" title="Obtiene una entidad por su ID." alt="" coords="733,126,917,154"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="666,137,717,137,717,142,666,142"/>
+</map>

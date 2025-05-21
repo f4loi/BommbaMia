@@ -1,5 +1,7 @@
 <map id="Nodo::addConexion" name="Nodo::addConexion">
-<area shape="rect" id="Node000001" title="Añade una conexión saliente." alt="" coords="202,5,350,33"/>
-<area shape="rect" id="Node000002" href="$de/d64/classGrafo.html#ad253708f123e30f190123fab45034f52" title="Instala un nodo en una posición específica." alt="" coords="5,5,154,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,22,154,22,154,16,186,16"/>
+<area shape="rect" id="Node000001" title="Añade una conexión saliente." alt="" coords="256,32,404,60"/>
+<area shape="rect" id="Node000002" href="$d0/df8/classIASystem.html#a54fe1c799f544d3dd5b55b7bdd47461c" title="Agregar Conexion Engancha el nodo Desde al nodo Hacia y a la inversa con el coste especificado." alt="" coords="5,5,208,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="240,38,208,34,208,29,240,32"/>
+<area shape="rect" id="Node000003" href="$de/d64/classGrafo.html#ad253708f123e30f190123fab45034f52" title="Instala un nodo en una posición específica." alt="" coords="32,57,181,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="241,59,181,65,181,60,240,53"/>
 </map>

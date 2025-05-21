@@ -25,6 +25,7 @@
 var NAVTREE =
 [
   [ "Bommba Mia!", "index.html", [
+    [ "Bombma Mia! v0.9.0 — Documentación Técnica", "index.html", "index" ],
     [ "Lista de obsoletos", "da/d58/deprecated.html", null ],
     [ "Clases", "annotated.html", [
       [ "Lista de clases", "annotated.html", "annotated_dup" ],
@@ -49,9 +50,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"d5/dcc/classBellotaEngine.html#a27b463f137e0ccc2c34759d920a3a710",
-"da/d45/structfisicaComponent.html#a2938bdc9dd8f0eaad7a21bdc25fbc815",
-"df/d4d/classBombSystem.html"
+"d5/d47/utility_8h_source.html",
+"d9/dc8/classFmodSoundEngine.html#aa8828cd35966dc3f9b1d0924423e9706",
+"dd/d5f/classEntityManager.html#ae11b5f4bcd99cc83916a404444786ad7"
 ];
 
 var SYNCONMSG = 'pulsar para deshabilitar sincronización';

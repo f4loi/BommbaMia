@@ -1,0 +1,7 @@
+<map id="ExplosionController::procesarPowerUp" name="ExplosionController::procesarPowerUp">
+<area shape="rect" id="Node000001" title="Procesa la aparición de un power&#45;up tras la destrucción de un bloque." alt="" coords="5,28,154,72"/>
+<area shape="rect" id="Node000002" href="$dd/d5f/classEntityManager.html#a959581d07ed086abc2d9547f443b5a3b" title="Crea una nueva entidad." alt="" coords="202,5,405,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,37,186,33,186,38,154,42"/>
+<area shape="rect" id="Node000003" href="$dd/d5f/classEntityManager.html#a960984a2dad638a8745a24328ebb7c56" title="Asocia componentes a una entidad." alt="" coords="202,57,405,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="154,57,186,61,186,66,154,62"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="CollisionController::irrompibleCollision" name="CollisionController::irrompibleCollision">
+<area shape="rect" id="Node000001" title="Verifica si una bounding box colisiona con bloques irrompibles." alt="" coords="5,40,158,85"/>
+<area shape="rect" id="Node000002" href="$db/d60/classCollisionController.html#ac7f265e3e03df6cd5a2ad9b5d479ba30" title="Verifica si dos bounding boxes están colisionando." alt="" coords="206,5,368,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,47,190,41,191,47,159,52"/>
+<area shape="rect" id="Node000003" href="$db/d60/classCollisionController.html#adafbf931f4cfa1c1f6ebabda064b96d2" title="Obtiene las posiciones de los cubos irrompibles del mapa." alt="" coords="207,75,366,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="159,73,192,78,191,84,158,78"/>
+</map>

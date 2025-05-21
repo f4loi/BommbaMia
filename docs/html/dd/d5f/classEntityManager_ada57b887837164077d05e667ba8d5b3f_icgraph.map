@@ -1,5 +1,11 @@
 <map id="EntityManager::eraseEntity" name="EntityManager::eraseEntity">
-<area shape="rect" id="Node000001" title="Elimina una entidad." alt="" coords="263,5,461,33"/>
-<area shape="rect" id="Node000002" href="$dd/d5f/classEntityManager.html#ae11b5f4bcd99cc83916a404444786ad7" title="Elimina todas las entidades de cierto tipo." alt="" coords="5,5,215,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="247,22,215,22,215,16,247,16"/>
+<area shape="rect" id="Node000001" title="Elimina una entidad." alt="" coords="452,83,650,111"/>
+<area shape="rect" id="Node000002" href="$d4/d06/classExplosionController.html#a5afd698dcef8d681a33d669688c600fb" title="Maneja la explosión de una bomba y su efecto en bloques destructibles." alt="" coords="209,5,390,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="483,81,382,53,384,48,484,76"/>
+<area shape="rect" id="Node000003" href="$db/d60/classCollisionController.html#ab98a10ecafcc3707d8e4825fd3a64cfe" title="Verifica y aplica colisión de personaje con power&#45;ups." alt="" coords="197,75,402,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="436,100,403,100,403,94,436,94"/>
+<area shape="rect" id="Node000005" href="$dd/d5f/classEntityManager.html#ae11b5f4bcd99cc83916a404444786ad7" title="Elimina todas las entidades de cierto tipo." alt="" coords="195,143,404,171"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="476,118,361,145,360,140,475,112"/>
+<area shape="rect" id="Node000004" href="$db/d60/classCollisionController.html#a8e8bd3c55c40115a5cd7d93f31bda1b1" title="Verifica colisiones de personajes con power&#45;ups y llama a las funciones para que se le aplique." alt="" coords="5,75,147,119"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="181,100,147,100,147,94,181,94"/>
 </map>

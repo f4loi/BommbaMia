@@ -1,0 +1,5 @@
+<map id="FisicaSystem::actualizarEstuneo" name="FisicaSystem::actualizarEstuneo">
+<area shape="rect" id="Node000001" title="Actualiza el estado de estuneo de los NPCs." alt="" coords="214,5,393,50"/>
+<area shape="rect" id="Node000002" href="$dc/d4d/classFisicaSystem.html#ab243d0b024f2075f8d1616f49a5e2c4f" title="Actualiza todas las físicas." alt="" coords="5,14,166,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,30,166,30,166,25,198,25"/>
+</map>
