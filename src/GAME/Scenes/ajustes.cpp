@@ -97,6 +97,7 @@ void Ajustes::iniciarAjustes()
 void Ajustes::bucleAjustesUpdate()
 {
     manejarClicBoton();
+    SoundSystem::getInstance().update();
 }
 
 void Ajustes::bucleAjustesRender()
