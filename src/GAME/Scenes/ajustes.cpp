@@ -114,14 +114,7 @@ void Ajustes::bucleAjustesRender()
     motorRaylib.acabarEscena();
 }
 
-void Ajustes::volumenMusica()
-{
-    SoundSystem::getInstance();
-}
 
-void Ajustes::volumenSFX()
-{
-}
 
 void Ajustes::manejarClicBoton()
 {
