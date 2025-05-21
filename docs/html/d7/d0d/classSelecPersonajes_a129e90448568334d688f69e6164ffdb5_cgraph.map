@@ -1,0 +1,25 @@
+<map id="SelecPersonajes::update" name="SelecPersonajes::update">
+<area shape="rect" id="Node000001" title="Lógica de actualización de la escena." alt="" coords="5,107,186,134"/>
+<area shape="rect" id="Node000002" href="$d7/d0d/classSelecPersonajes.html#a89d5fe7dd619cf1a44f590e2223eede6" title="Actualiza la lógica interna de la escena cada frame." alt="" coords="234,98,439,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,118,218,118,218,123,186,123"/>
+<area shape="rect" id="Node000003" href="$d7/d0d/classSelecPersonajes.html#a175d6e58802782cc9a9b3a08a7c930fe" title="Inicializa los bancos de personajes disponibles." alt="" coords="499,24,702,52"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="393,95,486,62,517,53,519,58,488,67,395,100"/>
+<area shape="rect" id="Node000004" href="$d7/d0d/classSelecPersonajes.html#aa75303ac06f7284cac413d6537a847da" title="Inicializa los personajes seleccionables." alt="" coords="487,76,714,104"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="439,106,471,102,472,107,440,111"/>
+<area shape="rect" id="Node000005" href="$d7/d0d/classSelecPersonajes.html#af378a94c7c862a38021b283b0b9197ee" title="Maneja los clics en los botones del menú." alt="" coords="506,128,695,172"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="440,129,490,135,490,140,439,135"/>
+<area shape="rect" id="Node000011" href="$d5/dcc/classBellotaEngine.html#a650abd6b516212a0ae96af944632df77" title="Elimina las camaras, luces, nodos y despues inicializa otra vez el arbol con la estructura basica." alt="" coords="522,221,679,249"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="391,141,554,212,552,217,389,146"/>
+<area shape="rect" id="Node000006" href="$d7/d0d/classSelecPersonajes.html#a1f4cc8db7d05e49abe3a4eb43dc48729" title="Busca una entidad de sonido mediante su ID." alt="" coords="762,5,985,33"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="693,125,713,113,728,97,736,79,744,61,761,44,771,38,774,42,764,48,748,64,741,81,732,99,716,117,696,129"/>
+<area shape="rect" id="Node000007" href="$d5/d9e/classSceneManager.html#a3eaae19afa9964c4b35532084b6bef92" title="Cambia la escena activa según el nombre recibido." alt="" coords="762,57,985,85"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="677,124,713,113,762,95,792,87,793,92,763,100,715,118,679,130"/>
+<area shape="rect" id="Node000008" href="$df/db9/classEscena.html#a163f70be6f07a542c81d0cd4d196e1d4" title="Obtiene el puntero al gestor de escenas." alt="" coords="811,109,936,137"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="695,138,795,128,796,133,696,143"/>
+<area shape="rect" id="Node000009" href="$d7/d0d/classSelecPersonajes.html#a064b3af3c4e96e4488831f51c29b94b6" title="Reinicia el estado interno de la escena." alt="" coords="789,161,958,189"/>
+<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="696,156,774,163,774,169,695,161"/>
+<area shape="rect" id="Node000010" href="$d5/d9e/classSceneManager.html#afbbc5661eb9e986d9d74a71964a7f63a" title="Establece el estado anterior." alt="" coords="774,213,973,241"/>
+<area shape="poly" id="edge9_Node000005_Node000010" title=" " alt="" coords="672,170,763,198,795,206,794,212,762,203,670,175"/>
+<area shape="rect" id="Node000012" href="$d5/dcc/classBellotaEngine.html#a57ab865a6fac844dc0b5b03425ee87d7" title="Crea el árbol jerárquico de nodos de juego inicial." alt="" coords="779,265,968,310"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="678,247,765,264,763,269,677,252"/>
+</map>

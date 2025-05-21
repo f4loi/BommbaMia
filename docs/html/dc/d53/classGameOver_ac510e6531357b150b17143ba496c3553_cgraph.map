@@ -1,0 +1,9 @@
+<map id="GameOver::manejarClicBoton" name="GameOver::manejarClicBoton">
+<area shape="rect" id="Node000001" title="Maneja la interacción con los botones en la escena." alt="" coords="5,57,221,85"/>
+<area shape="rect" id="Node000002" href="$d5/d9e/classSceneManager.html#a3eaae19afa9964c4b35532084b6bef92" title="Cambia la escena activa según el nombre recibido." alt="" coords="269,5,491,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,54,289,34,290,39,188,59"/>
+<area shape="rect" id="Node000003" href="$df/db9/classEscena.html#a163f70be6f07a542c81d0cd4d196e1d4" title="Obtiene el puntero al gestor de escenas." alt="" coords="318,57,442,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="221,68,302,68,302,74,221,74"/>
+<area shape="rect" id="Node000004" href="$d5/d9e/classSceneManager.html#afbbc5661eb9e986d9d74a71964a7f63a" title="Establece el estado anterior." alt="" coords="281,109,479,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="188,83,290,103,289,108,187,88"/>
+</map>

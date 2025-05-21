@@ -1,0 +1,7 @@
+<map id="Grafo::instalarNodo" name="Grafo::instalarNodo">
+<area shape="rect" id="Node000001" title="Instala un nodo en una posición específica." alt="" coords="5,5,154,33"/>
+<area shape="rect" id="Node000002" href="$d0/d52/classNodo.html#aedb53b215998ec954f16e366ce8342bd" title="Añade una conexión saliente." alt="" coords="202,5,350,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,16,186,16,186,22,154,22"/>
+<area shape="rect" id="Node000003" href="$d0/d52/classNodo.html#a0ffc05f5c93d2c44ecfbf40057d4bd59" title="Constructor de Nodo." alt="" coords="398,5,495,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="350,16,382,16,382,22,350,22"/>
+</map>

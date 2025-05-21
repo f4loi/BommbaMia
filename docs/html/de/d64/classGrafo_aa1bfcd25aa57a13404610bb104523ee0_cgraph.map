@@ -1,0 +1,9 @@
+<map id="Grafo::actualizarZonaInfluencia" name="Grafo::actualizarZonaInfluencia">
+<area shape="rect" id="Node000001" title="Actualiza la zona de influencia del grafo para el estrategico tactico." alt="" coords="5,57,231,85"/>
+<area shape="rect" id="Node000002" href="$d0/d52/classNodo.html#ae21bcd948e2bec3529d79fb236a47a17" title="Devuelve todas las conexiones salientes." alt="" coords="279,5,439,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,54,276,34,277,39,186,59"/>
+<area shape="rect" id="Node000003" href="$d0/d52/classNodo.html#a245cf4e68fcc9d2df4998e49770c8452" title="Obtiene el ID del nodo." alt="" coords="311,57,407,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="231,68,295,68,295,74,231,74"/>
+<area shape="rect" id="Node000004" href="$de/d64/classGrafo.html#a90a3c89a6e646041584b7c43641df66b" title="Devuelve un nodo por su posición en la matriz." alt="" coords="279,109,439,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="186,83,277,103,276,108,185,88"/>
+</map>

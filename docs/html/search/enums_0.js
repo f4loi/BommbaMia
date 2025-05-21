@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['bjdata_5fversion_5ft_0',['bjdata_version_t',['../dd/d39/namespacedetail.html#ae785f1c6c99c714463b625da13a75dad',1,'detail']]]
+  ['entitytype_0',['EntityType',['../d4/da0/Entity_8h.html#ad79a57ed3105eb60d991a1aeb4a9dc44',1,'Entity.h']]]
 ];

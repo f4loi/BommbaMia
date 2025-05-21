@@ -1,0 +1,5 @@
+<map id="Seleccion::render" name="Seleccion::render">
+<area shape="rect" id="Node000001" title="Renderizado por frame de la escena. Llama al método que maneja el dibujo en pantalla." alt="" coords="5,14,139,42"/>
+<area shape="rect" id="Node000002" href="$d8/d51/classSeleccion.html#a776308b9090b52cc30cb268fcca4cf70" title="Renderiza la escena de selección. Dibuja los elementos visuales en pantalla cada frame." alt="" coords="187,5,375,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="139,25,171,25,171,30,139,30"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="Grafo::getNodoByPos" name="Grafo::getNodoByPos">
+<area shape="rect" id="Node000001" title="Devuelve un nodo por su posición en la matriz." alt="" coords="279,32,439,60"/>
+<area shape="rect" id="Node000002" href="$de/d64/classGrafo.html#aa1bfcd25aa57a13404610bb104523ee0" title="Actualiza la zona de influencia del grafo para el estrategico tactico." alt="" coords="5,5,231,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="263,38,231,34,231,29,263,33"/>
+<area shape="rect" id="Node000003" href="$de/d64/classGrafo.html#a4904c6138b685ee7edb1f3bf7a2eb4aa" title="Busca el ID del nido por posición." alt="" coords="21,57,215,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="264,58,216,64,215,58,263,53"/>
+</map>

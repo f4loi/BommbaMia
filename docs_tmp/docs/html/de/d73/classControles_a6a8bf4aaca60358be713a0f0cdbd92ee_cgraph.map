@@ -1,0 +1,7 @@
+<map id="Controles::render" name="Controles::render">
+<area shape="rect" id="Node000001" title="Renderiza la escena." alt="" coords="5,14,139,42"/>
+<area shape="rect" id="Node000002" href="$de/d73/classControles.html#acb07303cabfe33c51c37cc2e0b2fa41e" title="Renderiza la escena del menú de controles." alt="" coords="187,5,375,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="139,25,171,25,171,30,139,30"/>
+<area shape="rect" id="Node000003" href="$d5/dcc/classBellotaEngine.html#aafee49bcf7483366c6447760729a5b54" title="Limpia la pantalla con un color específico." alt="" coords="423,14,640,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="376,25,407,25,407,30,376,30"/>
+</map>

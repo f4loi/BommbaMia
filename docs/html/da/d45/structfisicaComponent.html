@@ -110,7 +110,7 @@ $(function(){initNavTree('da/d45/structfisicaComponent.html','../../'); initResi
 </div><!--header-->
 <div class="contents">
 
-<p>Componente de física.  
+<p>Componente que contiene los datos físicos de una entidad.  
  <a href="#details">Más...</a></p>
 
 <p><code>#include &lt;<a class="el" href="../../d4/dba/FisicaComponent_8h_source.html">FisicaComponent.h</a>&gt;</code></p>
@@ -119,10 +119,10 @@ Diagrama de colaboración de fisicaComponent:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d4/dde/structfisicaComponent__coll__graph.png" border="0" usemap="#afisicaComponent_coll__map" alt="Collaboration graph"/></div>
 <map name="afisicaComponent_coll__map" id="afisicaComponent_coll__map">
-<area shape="rect" title="Componente de física." alt="" coords="5,225,136,252"/>
-<area shape="rect" href="../../dd/dd4/classMiVector3.html" title=" " alt="" coords="27,5,114,33"/>
+<area shape="rect" title="Componente que contiene los datos físicos de una entidad." alt="" coords="5,225,136,252"/>
+<area shape="rect" href="../../dd/dd4/classMiVector3.html" title="MiVector3 representa un vector tridimensional con componentes en X, Y y Z." alt="" coords="27,5,114,33"/>
 <area shape="poly" title=" " alt="" coords="70,49,64,115,66,176,71,224,66,225,61,176,59,115,65,48"/>
-<area shape="rect" href="../../d2/d4a/structBoundingBOX.html" title="Representa un BoundingBox (caja delimitadora) en 3D." alt="" coords="103,115,214,143"/>
+<area shape="rect" href="../../d2/d4a/structBoundingBOX.html" title="Representa una caja delimitadora (Bounding Box) en el espacio 3D." alt="" coords="103,115,214,143"/>
 <area shape="poly" title=" " alt="" coords="93,44,150,113,146,117,89,47"/>
 <area shape="poly" title=" " alt="" coords="140,157,83,226,79,223,136,153"/>
 </map>
@@ -131,10 +131,10 @@ Diagrama de colaboración de fisicaComponent:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
 <tr class="memitem:a2938bdc9dd8f0eaad7a21bdc25fbc815" id="r_a2938bdc9dd8f0eaad7a21bdc25fbc815"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2938bdc9dd8f0eaad7a21bdc25fbc815">updateBoundingBox</a> ()</td></tr>
-<tr class="memdesc:a2938bdc9dd8f0eaad7a21bdc25fbc815"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza el BoundingBox.  <br /></td></tr>
+<tr class="memdesc:a2938bdc9dd8f0eaad7a21bdc25fbc815"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza la caja delimitadora (boundingBox) actual.  <br /></td></tr>
 <tr class="separator:a2938bdc9dd8f0eaad7a21bdc25fbc815"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a47e87ec76baa77bb21d1f2460a7d88df" id="r_a47e87ec76baa77bb21d1f2460a7d88df"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a47e87ec76baa77bb21d1f2460a7d88df">updateSiguienteBB</a> ()</td></tr>
-<tr class="memdesc:a47e87ec76baa77bb21d1f2460a7d88df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza el siguiente BoundingBox.  <br /></td></tr>
+<tr class="memdesc:a47e87ec76baa77bb21d1f2460a7d88df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza la caja delimitadora futura (siguienteBB).  <br /></td></tr>
 <tr class="separator:a47e87ec76baa77bb21d1f2460a7d88df"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -147,7 +147,7 @@ float&#160;</td><td class="memItemRight" valign="bottom"><b>y</b> {}</td></tr>
 <tr class="separator:ad5e0f46ba03c73ab472429ef8ed967c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abae7734be43e39bc0b7f6b2a66b10177" id="r_abae7734be43e39bc0b7f6b2a66b10177"><td class="memItemLeft" align="right" valign="top"><a id="abae7734be43e39bc0b7f6b2a66b10177" name="abae7734be43e39bc0b7f6b2a66b10177"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>z</b> {}</td></tr>
-<tr class="memdesc:abae7734be43e39bc0b7f6b2a66b10177"><td class="mdescLeft">&#160;</td><td class="mdescRight">Posición actual en el espacio tridimensional. <br /></td></tr>
+<tr class="memdesc:abae7734be43e39bc0b7f6b2a66b10177"><td class="mdescLeft">&#160;</td><td class="mdescRight">Posición actual. <br /></td></tr>
 <tr class="separator:abae7734be43e39bc0b7f6b2a66b10177"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1d5de78148eb0bca646e898ac4517c03" id="r_a1d5de78148eb0bca646e898ac4517c03"><td class="memItemLeft" align="right" valign="top"><a id="a1d5de78148eb0bca646e898ac4517c03" name="a1d5de78148eb0bca646e898ac4517c03"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>nextX</b> {x}</td></tr>
@@ -161,11 +161,11 @@ float&#160;</td><td class="memItemRight" valign="bottom"><b>nextZ</b> {<a class=
 <tr class="separator:a8989474568b3a14bdb757fc1b0eef575"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adaf9fd19f7d529fc5896cd6ec6e6d3ac" id="r_adaf9fd19f7d529fc5896cd6ec6e6d3ac"><td class="memItemLeft" align="right" valign="top"><a id="adaf9fd19f7d529fc5896cd6ec6e6d3ac" name="adaf9fd19f7d529fc5896cd6ec6e6d3ac"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>tileX</b> {static_cast&lt;int&gt;(x / 2)}</td></tr>
-<tr class="memdesc:adaf9fd19f7d529fc5896cd6ec6e6d3ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coordenada de la cuadrícula en X. <br /></td></tr>
+<tr class="memdesc:adaf9fd19f7d529fc5896cd6ec6e6d3ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Posición X en la cuadrícula. <br /></td></tr>
 <tr class="separator:adaf9fd19f7d529fc5896cd6ec6e6d3ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0cedfe77e78495031c76954499a036a1" id="r_a0cedfe77e78495031c76954499a036a1"><td class="memItemLeft" align="right" valign="top"><a id="a0cedfe77e78495031c76954499a036a1" name="a0cedfe77e78495031c76954499a036a1"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>tileZ</b> {static_cast&lt;int&gt;(<a class="el" href="#abae7734be43e39bc0b7f6b2a66b10177">z</a> / 2)}</td></tr>
-<tr class="memdesc:a0cedfe77e78495031c76954499a036a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coordenada de la cuadrícula en Z. <br /></td></tr>
+<tr class="memdesc:a0cedfe77e78495031c76954499a036a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Posición Z en la cuadrícula. <br /></td></tr>
 <tr class="separator:a0cedfe77e78495031c76954499a036a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2f6e49d129a3e4cac65e3a8c3a3ba98b" id="r_a2f6e49d129a3e4cac65e3a8c3a3ba98b"><td class="memItemLeft" align="right" valign="top"><a id="a2f6e49d129a3e4cac65e3a8c3a3ba98b" name="a2f6e49d129a3e4cac65e3a8c3a3ba98b"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>prev_tileX</b> {}</td></tr>
@@ -175,7 +175,7 @@ float&#160;</td><td class="memItemRight" valign="bottom"><b>prev_tileY</b> {}</t
 <tr class="separator:ad49432fdb043e5b75c808d74afee2a9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2a47c06b748dbaf9668b5a8bde651a1e" id="r_a2a47c06b748dbaf9668b5a8bde651a1e"><td class="memItemLeft" align="right" valign="top"><a id="a2a47c06b748dbaf9668b5a8bde651a1e" name="a2a47c06b748dbaf9668b5a8bde651a1e"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>prev_tileZ</b> {}</td></tr>
-<tr class="memdesc:a2a47c06b748dbaf9668b5a8bde651a1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Posición anterior, útil para detectar cambios o aplicar lógica de movimiento. <br /></td></tr>
+<tr class="memdesc:a2a47c06b748dbaf9668b5a8bde651a1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Posición anterior para detección de cambios. <br /></td></tr>
 <tr class="separator:a2a47c06b748dbaf9668b5a8bde651a1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac9309f95b75b213a05166cd5888c10ab" id="r_ac9309f95b75b213a05166cd5888c10ab"><td class="memItemLeft" align="right" valign="top"><a id="ac9309f95b75b213a05166cd5888c10ab" name="ac9309f95b75b213a05166cd5888c10ab"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>vx</b> {0.0f}</td></tr>
@@ -185,14 +185,14 @@ float&#160;</td><td class="memItemRight" valign="bottom"><b>vy</b> {}</td></tr>
 <tr class="separator:ad309082070fcf1b787eee901db3f14ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a280534c0233235e86460e1e52b9a4a04" id="r_a280534c0233235e86460e1e52b9a4a04"><td class="memItemLeft" align="right" valign="top"><a id="a280534c0233235e86460e1e52b9a4a04" name="a280534c0233235e86460e1e52b9a4a04"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>vz</b> {0.0f}</td></tr>
-<tr class="memdesc:a280534c0233235e86460e1e52b9a4a04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velocidad en los ejes X, Y y Z. <br /></td></tr>
+<tr class="memdesc:a280534c0233235e86460e1e52b9a4a04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velocidades actuales en cada eje. <br /></td></tr>
 <tr class="separator:a280534c0233235e86460e1e52b9a4a04"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abc8e252bf5cb5750538695d17ac7170c" id="r_abc8e252bf5cb5750538695d17ac7170c"><td class="memItemLeft" align="right" valign="top"><a id="abc8e252bf5cb5750538695d17ac7170c" name="abc8e252bf5cb5750538695d17ac7170c"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>ax</b> {0.01f}</td></tr>
 <tr class="separator:abc8e252bf5cb5750538695d17ac7170c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aded8d98c54328d76fea20a5ca3a2ccf8" id="r_aded8d98c54328d76fea20a5ca3a2ccf8"><td class="memItemLeft" align="right" valign="top"><a id="aded8d98c54328d76fea20a5ca3a2ccf8" name="aded8d98c54328d76fea20a5ca3a2ccf8"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>az</b> {0.01f}</td></tr>
-<tr class="memdesc:aded8d98c54328d76fea20a5ca3a2ccf8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aceleración en los ejes X y Z (Y suele ser constante o controlada por gravedad). <br /></td></tr>
+<tr class="memdesc:aded8d98c54328d76fea20a5ca3a2ccf8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aceleraciones en X y Z. <br /></td></tr>
 <tr class="separator:aded8d98c54328d76fea20a5ca3a2ccf8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a98099940f2b693e9483ac3c08ac11807" id="r_a98099940f2b693e9483ac3c08ac11807"><td class="memItemLeft" align="right" valign="top"><a id="a98099940f2b693e9483ac3c08ac11807" name="a98099940f2b693e9483ac3c08ac11807"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>maxSpeed</b> {0.12f}</td></tr>
@@ -200,49 +200,51 @@ float&#160;</td><td class="memItemRight" valign="bottom"><b>maxSpeed</b> {0.12f}
 <tr class="separator:a98099940f2b693e9483ac3c08ac11807"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a09c655f338aa445b730319f4fa82583f" id="r_a09c655f338aa445b730319f4fa82583f"><td class="memItemLeft" align="right" valign="top"><a id="a09c655f338aa445b730319f4fa82583f" name="a09c655f338aa445b730319f4fa82583f"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>delay</b> {0.5f}</td></tr>
-<tr class="memdesc:a09c655f338aa445b730319f4fa82583f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tiempo de retraso entre ciertas acciones, como colocar bombas. <br /></td></tr>
+<tr class="memdesc:a09c655f338aa445b730319f4fa82583f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delay entre acciones (como colocar bombas). <br /></td></tr>
 <tr class="separator:a09c655f338aa445b730319f4fa82583f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5c76c3b7f3cdcde89ba5755859bbd4db" id="r_a5c76c3b7f3cdcde89ba5755859bbd4db"><td class="memItemLeft" align="right" valign="top"><a id="a5c76c3b7f3cdcde89ba5755859bbd4db" name="a5c76c3b7f3cdcde89ba5755859bbd4db"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>vida</b> {200}</td></tr>
-<tr class="memdesc:a5c76c3b7f3cdcde89ba5755859bbd4db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vida de la entidad (puede decrecer con daño o tiempo). <br /></td></tr>
+<tr class="memdesc:a5c76c3b7f3cdcde89ba5755859bbd4db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vida de la entidad. <br /></td></tr>
 <tr class="separator:a5c76c3b7f3cdcde89ba5755859bbd4db"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4e54999d717c5e263d2c019fad552cd1" id="r_a4e54999d717c5e263d2c019fad552cd1"><td class="memItemLeft" align="right" valign="top"><a id="a4e54999d717c5e263d2c019fad552cd1" name="a4e54999d717c5e263d2c019fad552cd1"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>range</b> {3}</td></tr>
-<tr class="memdesc:a4e54999d717c5e263d2c019fad552cd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rango de explosión de las bombas colocadas por la entidad. <br /></td></tr>
+<tr class="memdesc:a4e54999d717c5e263d2c019fad552cd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rango de las bombas colocadas. <br /></td></tr>
 <tr class="separator:a4e54999d717c5e263d2c019fad552cd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abcaf08242c06057b3630741fe1f4dccc" id="r_abcaf08242c06057b3630741fe1f4dccc"><td class="memItemLeft" align="right" valign="top"><a id="abcaf08242c06057b3630741fe1f4dccc" name="abcaf08242c06057b3630741fe1f4dccc"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>maxBombs</b> {3}</td></tr>
-<tr class="memdesc:abcaf08242c06057b3630741fe1f4dccc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Máximo de bombas que la entidad puede colocar simultáneamente. <br /></td></tr>
+<tr class="memdesc:abcaf08242c06057b3630741fe1f4dccc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Máximo de bombas colocables simultáneamente. <br /></td></tr>
 <tr class="separator:abcaf08242c06057b3630741fe1f4dccc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a617f3067c68952058be724b3bcbf420b" id="r_a617f3067c68952058be724b3bcbf420b"><td class="memItemLeft" align="right" valign="top"><a id="a617f3067c68952058be724b3bcbf420b" name="a617f3067c68952058be724b3bcbf420b"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>encimaBomba</b> {false}</td></tr>
-<tr class="memdesc:a617f3067c68952058be724b3bcbf420b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica si la entidad se encuentra sobre una bomba. <br /></td></tr>
+<tr class="memdesc:a617f3067c68952058be724b3bcbf420b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Si está sobre una bomba. <br /></td></tr>
 <tr class="separator:a617f3067c68952058be724b3bcbf420b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adf3f6e396eb778603572fb484f5d024c" id="r_adf3f6e396eb778603572fb484f5d024c"><td class="memItemLeft" align="right" valign="top"><a id="adf3f6e396eb778603572fb484f5d024c" name="adf3f6e396eb778603572fb484f5d024c"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>chocadoConBomba</b> {false}</td></tr>
-<tr class="memdesc:adf3f6e396eb778603572fb484f5d024c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica si la entidad está chocando con una bomba. <br /></td></tr>
+<tr class="memdesc:adf3f6e396eb778603572fb484f5d024c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Si colisiona con una bomba. <br /></td></tr>
 <tr class="separator:adf3f6e396eb778603572fb484f5d024c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae2b5d4012fa03e8beb63ca766afb9c94" id="r_ae2b5d4012fa03e8beb63ca766afb9c94"><td class="memItemLeft" align="right" valign="top"><a id="ae2b5d4012fa03e8beb63ca766afb9c94" name="ae2b5d4012fa03e8beb63ca766afb9c94"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>esFantasma</b> {false}</td></tr>
-<tr class="memdesc:ae2b5d4012fa03e8beb63ca766afb9c94"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica si la entidad se comporta como un "fantasma" (sin colisiones, por ejemplo). <br /></td></tr>
+<tr class="memdesc:ae2b5d4012fa03e8beb63ca766afb9c94"><td class="mdescLeft">&#160;</td><td class="mdescRight">Si atraviesa objetos. <br /></td></tr>
 <tr class="separator:ae2b5d4012fa03e8beb63ca766afb9c94"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad59a72b91d55182e97efd5f6348d3b64" id="r_ad59a72b91d55182e97efd5f6348d3b64"><td class="memItemLeft" align="right" valign="top"><a id="ad59a72b91d55182e97efd5f6348d3b64" name="ad59a72b91d55182e97efd5f6348d3b64"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>cargaCompletada</b> {false}</td></tr>
-<tr class="memdesc:ad59a72b91d55182e97efd5f6348d3b64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica si la carga de algún recurso ha finalizado. <br /></td></tr>
+<tr class="memdesc:ad59a72b91d55182e97efd5f6348d3b64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica si finalizó una carga. <br /></td></tr>
 <tr class="separator:ad59a72b91d55182e97efd5f6348d3b64"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7f098bc1403a61c810074bfcafdf7034" id="r_a7f098bc1403a61c810074bfcafdf7034"><td class="memItemLeft" align="right" valign="top"><a id="a7f098bc1403a61c810074bfcafdf7034" name="a7f098bc1403a61c810074bfcafdf7034"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>tiempoCarga</b> {0.0f}</td></tr>
-<tr class="memdesc:a7f098bc1403a61c810074bfcafdf7034"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tiempo acumulado en la carga. <br /></td></tr>
+<tr class="memdesc:a7f098bc1403a61c810074bfcafdf7034"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tiempo acumulado de carga. <br /></td></tr>
 <tr class="separator:a7f098bc1403a61c810074bfcafdf7034"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7f36f63b62102c6121207f9a87b507dc" id="r_a7f36f63b62102c6121207f9a87b507dc"><td class="memItemLeft" align="right" valign="top"><a id="a7f36f63b62102c6121207f9a87b507dc" name="a7f36f63b62102c6121207f9a87b507dc"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>estuneo</b> {false}</td></tr>
-<tr class="memdesc:a7f36f63b62102c6121207f9a87b507dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica si la entidad está estuneada. <br /></td></tr>
+<tr class="memdesc:a7f36f63b62102c6121207f9a87b507dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Si puede estunear. <br /></td></tr>
 <tr class="separator:a7f36f63b62102c6121207f9a87b507dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0c619577fb14779aa43d2af9b476c329" id="r_a0c619577fb14779aa43d2af9b476c329"><td class="memItemLeft" align="right" valign="top"><a id="a0c619577fb14779aa43d2af9b476c329" name="a0c619577fb14779aa43d2af9b476c329"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>esta_estuneado</b> {false}</td></tr>
+<tr class="memdesc:a0c619577fb14779aa43d2af9b476c329"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estado actual de aturdimiento. <br /></td></tr>
 <tr class="separator:a0c619577fb14779aa43d2af9b476c329"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af7d3971da89f3fe3d33416e4e23e5ccd" id="r_af7d3971da89f3fe3d33416e4e23e5ccd"><td class="memItemLeft" align="right" valign="top"><a id="af7d3971da89f3fe3d33416e4e23e5ccd" name="af7d3971da89f3fe3d33416e4e23e5ccd"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>tiempoEstuneado</b> {0.0f}</td></tr>
+<tr class="memdesc:af7d3971da89f3fe3d33416e4e23e5ccd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tiempo restante de aturdimiento. <br /></td></tr>
 <tr class="separator:af7d3971da89f3fe3d33416e4e23e5ccd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac95e58d56fba2de6bfbf6ddbca1b585f" id="r_ac95e58d56fba2de6bfbf6ddbca1b585f"><td class="memItemLeft" align="right" valign="top"><a id="ac95e58d56fba2de6bfbf6ddbca1b585f" name="ac95e58d56fba2de6bfbf6ddbca1b585f"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>moverArriba</b> {false}</td></tr>
@@ -258,11 +260,11 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>moverIzquierda</b> {f
 <tr class="separator:a3fad90669384dff2073c288f1068550d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6c54501389de20d5e951ed1cb779d962" id="r_a6c54501389de20d5e951ed1cb779d962"><td class="memItemLeft" align="right" valign="top"><a id="a6c54501389de20d5e951ed1cb779d962" name="a6c54501389de20d5e951ed1cb779d962"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>estaMuerto</b> {false}</td></tr>
-<tr class="memdesc:a6c54501389de20d5e951ed1cb779d962"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica si la entidad está muerta. <br /></td></tr>
+<tr class="memdesc:a6c54501389de20d5e951ed1cb779d962"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica si la entidad ha muerto. <br /></td></tr>
 <tr class="separator:a6c54501389de20d5e951ed1cb779d962"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0b855e3291d10e4e66ec8f1a942233af" id="r_a0b855e3291d10e4e66ec8f1a942233af"><td class="memItemLeft" align="right" valign="top"><a id="a0b855e3291d10e4e66ec8f1a942233af" name="a0b855e3291d10e4e66ec8f1a942233af"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>respawn</b> {3.0f}</td></tr>
-<tr class="memdesc:a0b855e3291d10e4e66ec8f1a942233af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tiempo de respawn en segundos. <br /></td></tr>
+<tr class="memdesc:a0b855e3291d10e4e66ec8f1a942233af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tiempo antes de reaparecer. <br /></td></tr>
 <tr class="separator:a0b855e3291d10e4e66ec8f1a942233af"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aff34d42cdf3df7a43bc42a412cfe5240" id="r_aff34d42cdf3df7a43bc42a412cfe5240"><td class="memItemLeft" align="right" valign="top"><a id="aff34d42cdf3df7a43bc42a412cfe5240" name="aff34d42cdf3df7a43bc42a412cfe5240"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>respawnX</b> {x}</td></tr>
@@ -276,39 +278,40 @@ float&#160;</td><td class="memItemRight" valign="bottom"><b>respawnZ</b> {<a cla
 <tr class="separator:a14608801480b8398d4ad477668881bff"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a05d9af1410cedf39771299f61ebef61f" id="r_a05d9af1410cedf39771299f61ebef61f"><td class="memItemLeft" align="right" valign="top"><a id="a05d9af1410cedf39771299f61ebef61f" name="a05d9af1410cedf39771299f61ebef61f"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>gana</b> {}</td></tr>
+<tr class="memdesc:a05d9af1410cedf39771299f61ebef61f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica si esta entidad ha ganado una ronda. <br /></td></tr>
 <tr class="separator:a05d9af1410cedf39771299f61ebef61f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afe58df90587f0cf46a2f06e80fb000b8" id="r_afe58df90587f0cf46a2f06e80fb000b8"><td class="memItemLeft" align="right" valign="top"><a id="afe58df90587f0cf46a2f06e80fb000b8" name="afe58df90587f0cf46a2f06e80fb000b8"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>chocaX</b> {false}</td></tr>
-<tr class="memdesc:afe58df90587f0cf46a2f06e80fb000b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica colisión en el eje X. <br /></td></tr>
+<tr class="memdesc:afe58df90587f0cf46a2f06e80fb000b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Colisión en eje X. <br /></td></tr>
 <tr class="separator:afe58df90587f0cf46a2f06e80fb000b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af83ca82e9b9a3ceb7fa172ace928a41b" id="r_af83ca82e9b9a3ceb7fa172ace928a41b"><td class="memItemLeft" align="right" valign="top"><a id="af83ca82e9b9a3ceb7fa172ace928a41b" name="af83ca82e9b9a3ceb7fa172ace928a41b"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>chocaZ</b> {false}</td></tr>
-<tr class="memdesc:af83ca82e9b9a3ceb7fa172ace928a41b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica colisión en el eje Z. <br /></td></tr>
+<tr class="memdesc:af83ca82e9b9a3ceb7fa172ace928a41b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Colisión en eje Z. <br /></td></tr>
 <tr class="separator:af83ca82e9b9a3ceb7fa172ace928a41b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a77bb636fb792b9e243745b99571f454b" id="r_a77bb636fb792b9e243745b99571f454b"><td class="memItemLeft" align="right" valign="top"><a id="a77bb636fb792b9e243745b99571f454b" name="a77bb636fb792b9e243745b99571f454b"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>canPushBombs</b> {false}</td></tr>
-<tr class="memdesc:a77bb636fb792b9e243745b99571f454b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica si la entidad puede empujar bombas. <br /></td></tr>
+<tr class="memdesc:a77bb636fb792b9e243745b99571f454b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Si puede empujar bombas. <br /></td></tr>
 <tr class="separator:a77bb636fb792b9e243745b99571f454b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a33e04ff203ae91b160ea6d50791c2684" id="r_a33e04ff203ae91b160ea6d50791c2684"><td class="memItemLeft" align="right" valign="top"><a id="a33e04ff203ae91b160ea6d50791c2684" name="a33e04ff203ae91b160ea6d50791c2684"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>rondasGanadas</b> {0}</td></tr>
-<tr class="memdesc:a33e04ff203ae91b160ea6d50791c2684"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contador de rondas ganadas por la entidad. <br /></td></tr>
+<tr class="memdesc:a33e04ff203ae91b160ea6d50791c2684"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rondas ganadas por la entidad. <br /></td></tr>
 <tr class="separator:a33e04ff203ae91b160ea6d50791c2684"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac877619485e79fa2f415d411eb606931" id="r_ac877619485e79fa2f415d411eb606931"><td class="memItemLeft" align="right" valign="top"><a id="ac877619485e79fa2f415d411eb606931" name="ac877619485e79fa2f415d411eb606931"></a>
 <a class="el" href="../../dd/dd4/classMiVector3.html">MiVector3</a>&#160;</td><td class="memItemRight" valign="bottom"><b>size</b> {2.0f, 2.0f, 2.0f}</td></tr>
-<tr class="memdesc:ac877619485e79fa2f415d411eb606931"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tamaño del objeto en el espacio tridimensional. <br /></td></tr>
+<tr class="memdesc:ac877619485e79fa2f415d411eb606931"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tamaño de la entidad. <br /></td></tr>
 <tr class="separator:ac877619485e79fa2f415d411eb606931"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a767e8f3673ac6f52bb719200ce6ba405" id="r_a767e8f3673ac6f52bb719200ce6ba405"><td class="memItemLeft" align="right" valign="top"><a id="a767e8f3673ac6f52bb719200ce6ba405" name="a767e8f3673ac6f52bb719200ce6ba405"></a>
 <a class="el" href="../../d2/d4a/structBoundingBOX.html">BoundingBOX</a>&#160;</td><td class="memItemRight" valign="bottom"><b>boundingBox</b></td></tr>
-<tr class="memdesc:a767e8f3673ac6f52bb719200ce6ba405"><td class="mdescLeft">&#160;</td><td class="mdescRight">Caja delimitadora para detectar colisiones. <br /></td></tr>
+<tr class="memdesc:a767e8f3673ac6f52bb719200ce6ba405"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bounding Box actual. <br /></td></tr>
 <tr class="separator:a767e8f3673ac6f52bb719200ce6ba405"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac8bc32317076e28418ec483e9082a42e" id="r_ac8bc32317076e28418ec483e9082a42e"><td class="memItemLeft" align="right" valign="top"><a id="ac8bc32317076e28418ec483e9082a42e" name="ac8bc32317076e28418ec483e9082a42e"></a>
 <a class="el" href="../../d2/d4a/structBoundingBOX.html">BoundingBOX</a>&#160;</td><td class="memItemRight" valign="bottom"><b>siguienteBB</b></td></tr>
-<tr class="memdesc:ac8bc32317076e28418ec483e9082a42e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Caja delimitadora para la posición futura. <br /></td></tr>
+<tr class="memdesc:ac8bc32317076e28418ec483e9082a42e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bounding Box futuro (para movimiento anticipado). <br /></td></tr>
 <tr class="separator:ac8bc32317076e28418ec483e9082a42e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
-<div class="textblock"><p>Componente de física. </p>
-<p>Este componente se utiliza para representar la posición, velocidad, aceleración y otros aspectos físicos de una entidad, incluyendo la gestión de colisiones y propiedades relacionadas con bombas. </p>
+<div class="textblock"><p>Componente que contiene los datos físicos de una entidad. </p>
+<p>Este componente gestiona la posición, velocidad, colisiones, estado físico y otros atributos necesarios para simular el movimiento y comportamiento dinámico de una entidad en el mundo del juego. </p>
 </div><h2 class="groupheader">Documentación de funciones miembro</h2>
 <a id="a2938bdc9dd8f0eaad7a21bdc25fbc815" name="a2938bdc9dd8f0eaad7a21bdc25fbc815"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2938bdc9dd8f0eaad7a21bdc25fbc815">&#9670;&#160;</a></span>updateBoundingBox()</h2>
@@ -333,8 +336,8 @@ int&#160;</td><td class="memItemRight" valign="bottom"><b>rondasGanadas</b> {0}<
 </table>
 </div><div class="memdoc">
 
-<p>Actualiza el BoundingBox. </p>
-<p>Calcula y actualiza las coordenadas mínimas y máximas del boundingBox, reduciendo su tamaño en función de un factor para ajustarlo a la entidad. </p>
+<p>Actualiza la caja delimitadora (boundingBox) actual. </p>
+<p>Esta función recalcula el volumen de colisión a partir de la posición actual, reduciéndolo con un factor para evitar colisiones indeseadas. </p>
 
 </div>
 </div>
@@ -361,8 +364,8 @@ int&#160;</td><td class="memItemRight" valign="bottom"><b>rondasGanadas</b> {0}<
 </table>
 </div><div class="memdoc">
 
-<p>Actualiza el siguiente BoundingBox. </p>
-<p>Calcula y actualiza las coordenadas mínimas y máximas de la siguienteBB, basándose en las posiciones futuras (nextX, nextY, nextZ) de la entidad. </p>
+<p>Actualiza la caja delimitadora futura (siguienteBB). </p>
+<p>Se basa en la posición prevista (nextX, nextY, nextZ) para anticipar colisiones. </p>
 
 </div>
 </div>

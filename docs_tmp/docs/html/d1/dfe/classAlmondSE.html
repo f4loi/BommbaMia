@@ -108,18 +108,13 @@ $(function(){initNavTree('d1/dfe/classAlmondSE.html','../../'); initResizable(tr
   <div class="headertitle"><div class="title">Referencia de la clase AlmondSE<span class="mlabels"><span class="mlabel abstract">abstract</span></span></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Interfaz para la fachada del motor de sonido.  
- <a href="#details">Más...</a></p>
-
-<p><code>#include &lt;<a class="el" href="../../d3/d29/AlmondSE_8h_source.html">AlmondSE.h</a>&gt;</code></p>
 <div class="dynheader">
 Diagrama de herencia de AlmondSE</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d1/df1/classAlmondSE__inherit__graph.png" border="0" usemap="#aAlmondSE_inherit__map" alt="Inheritance graph"/></div>
 <map name="aAlmondSE_inherit__map" id="aAlmondSE_inherit__map">
-<area shape="rect" title="Interfaz para la fachada del motor de sonido." alt="" coords="33,5,120,33"/>
-<area shape="rect" href="../../d9/dc8/classFmodSoundEngine.html" title=" " alt="" coords="5,81,148,109"/>
+<area shape="rect" title=" " alt="" coords="33,5,120,33"/>
+<area shape="rect" href="../../d9/dc8/classFmodSoundEngine.html" title="Implementación del motor de sonido usando FMOD." alt="" coords="5,81,148,109"/>
 <area shape="poly" title=" " alt="" coords="79,49,79,81,74,81,74,49"/>
 </map>
 <center><span class="legend">[<a target="top" href="../../graph_legend.html">leyenda</a>]</span></center></div>
@@ -182,10 +177,7 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~AlmondSE</b> ()=d
 <tr class="memdesc:a0f2b789e52f074b7b1d4e9c05a6e424d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reproduce un efecto de sonido asociado a una entidad.  <br /></td></tr>
 <tr class="separator:a0f2b789e52f074b7b1d4e9c05a6e424d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
-<div class="textblock"><p>Interfaz para la fachada del motor de sonido. </p>
-<p>Define las operaciones básicas que debe implementar cualquier motor de sonido, permitiendo inicializar, detener, reproducir, pausar y actualizar sonidos, así como gestionar la carga y descarga de bancos de audio. </p>
-</div><h2 class="groupheader">Documentación de funciones miembro</h2>
+<h2 class="groupheader">Documentación de funciones miembro</h2>
 <a id="a1fa24412c12945aefc967f47500bc8f4" name="a1fa24412c12945aefc967f47500bc8f4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1fa24412c12945aefc967f47500bc8f4">&#9670;&#160;</a></span>init()</h2>
 
@@ -333,7 +325,7 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~AlmondSE</b> ()=d
 <p>Pausa o reanuda el sonido asociado a una entidad. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Clase EntityManager.">EntityManager</a>. </td></tr>
+    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </td></tr>
     <tr><td class="paramname">entity</td><td>Entidad que contiene el componente de sonido. </td></tr>
     <tr><td class="paramname">pause</td><td>Si es true, pausa el sonido; si es false, lo reanuda. </td></tr>
   </table>
@@ -374,7 +366,7 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~AlmondSE</b> ()=d
 <p>Reproduce la música de fondo asociada a una entidad. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Clase EntityManager.">EntityManager</a>. </td></tr>
+    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </td></tr>
     <tr><td class="paramname">entity</td><td>Entidad que contiene el componente de sonido. </td></tr>
   </table>
   </dd>
@@ -415,7 +407,7 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~AlmondSE</b> ()=d
 <p>Utiliza la información del componente de sonido de la entidad para reproducir el evento correspondiente.</p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Clase EntityManager.">EntityManager</a>. </td></tr>
+    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </td></tr>
     <tr><td class="paramname">entity</td><td>Entidad que contiene el componente de sonido. </td></tr>
   </table>
   </dd>
@@ -455,7 +447,7 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~AlmondSE</b> ()=d
 <p>Reproduce un efecto de sonido asociado a una entidad. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Clase EntityManager.">EntityManager</a>. </td></tr>
+    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </td></tr>
     <tr><td class="paramname">entity</td><td>Entidad que contiene el componente de sonido. </td></tr>
   </table>
   </dd>
@@ -497,7 +489,7 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~AlmondSE</b> ()=d
   </dd>
 </dl>
 
-<p>Implementado en <a class="el" href="../../d9/dc8/classFmodSoundEngine.html#acfcf99fc7a3434c7362a7e3388e6804e">FmodSoundEngine</a>.</p>
+<p>Implementado en <a class="el" href="../../d9/dc8/classFmodSoundEngine.html#a5f8a31e58c80e3c0e626aacd7f573cf3">FmodSoundEngine</a>.</p>
 
 </div>
 </div>
@@ -596,7 +588,7 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~AlmondSE</b> ()=d
 <p>Detiene todos los sonidos. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Clase EntityManager.">EntityManager</a>. </td></tr>
+    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </td></tr>
     <tr><td class="paramname">entity</td><td>Entidad que contiene el componente de sonido. </td></tr>
   </table>
   </dd>
@@ -636,7 +628,7 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~AlmondSE</b> ()=d
 <p>Detiene el sonido asociado a una entidad. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Clase EntityManager.">EntityManager</a>. </td></tr>
+    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </td></tr>
     <tr><td class="paramname">entity</td><td>Entidad que contiene el componente de sonido. </td></tr>
   </table>
   </dd>
@@ -676,7 +668,7 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~AlmondSE</b> ()=d
 <p>Detiene un sonido específico por su ID. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Clase EntityManager.">EntityManager</a>. </td></tr>
+    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </td></tr>
     <tr><td class="paramname">entityId</td><td>ID de la entidad cuyo sonido se desea detener. </td></tr>
   </table>
   </dd>
@@ -817,7 +809,7 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~AlmondSE</b> ()=d
 <p>Por ejemplo, puede actualizar la posición o la intensidad de un sonido.</p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Clase EntityManager.">EntityManager</a>. </td></tr>
+    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </td></tr>
     <tr><td class="paramname">entity</td><td>Entidad que contiene el componente de sonido. </td></tr>
   </table>
   </dd>

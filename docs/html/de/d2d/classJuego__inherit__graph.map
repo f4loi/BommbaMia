@@ -1,5 +1,5 @@
 <map id="Juego" name="Juego">
-<area shape="rect" id="Node000001" title=" " alt="" coords="10,81,68,109"/>
-<area shape="rect" id="Node000002" href="$df/db9/classEscena.html" title=" " alt="" coords="5,5,73,33"/>
+<area shape="rect" id="Node000001" title="Clase principal que representa la escena del juego." alt="" coords="10,81,68,109"/>
+<area shape="rect" id="Node000002" href="$df/db9/classEscena.html" title="Clase base abstracta para una escena del juego." alt="" coords="5,5,73,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="42,49,42,81,36,81,36,49"/>
 </map>

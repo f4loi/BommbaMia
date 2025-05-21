@@ -1,0 +1,11 @@
+<map id="GameOver::bucleGameOverUpdate" name="GameOver::bucleGameOverUpdate">
+<area shape="rect" id="Node000001" title="Actualiza la lógica de la escena Game Over." alt="" coords="5,57,257,85"/>
+<area shape="rect" id="Node000002" href="$dc/d53/classGameOver.html#ac510e6531357b150b17143ba496c3553" title="Maneja la interacción con los botones en la escena." alt="" coords="305,57,520,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="257,68,289,68,289,74,257,74"/>
+<area shape="rect" id="Node000003" href="$d5/d9e/classSceneManager.html#a3eaae19afa9964c4b35532084b6bef92" title="Cambia la escena activa según el nombre recibido." alt="" coords="568,5,790,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="487,54,589,34,590,39,488,59"/>
+<area shape="rect" id="Node000004" href="$df/db9/classEscena.html#a163f70be6f07a542c81d0cd4d196e1d4" title="Obtiene el puntero al gestor de escenas." alt="" coords="617,57,741,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="520,68,601,68,601,74,520,74"/>
+<area shape="rect" id="Node000005" href="$d5/d9e/classSceneManager.html#afbbc5661eb9e986d9d74a71964a7f63a" title="Establece el estado anterior." alt="" coords="580,109,778,137"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="488,83,590,103,589,108,487,88"/>
+</map>

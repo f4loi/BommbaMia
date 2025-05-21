@@ -1,0 +1,5 @@
+<map id="Win::bucleWinRender" name="Win::bucleWinRender">
+<area shape="rect" id="Node000001" title="Renderiza todos los elementos visuales del menú de victoria." alt="" coords="150,5,310,33"/>
+<area shape="rect" id="Node000002" href="$df/d80/classWin.html#ab69f2cac2cabd30edb42db0216a07b77" title="Renderiza la escena de victoria (sobrescribe Escena::render)." alt="" coords="5,5,102,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,22,102,22,102,16,134,16"/>
+</map>
