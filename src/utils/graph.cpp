@@ -261,7 +261,7 @@ void Grafo::printConexionesNodos() const {
             if (matrizIdNodos[i][j] == nullptr) std::cout << "(N) ";
             //else std::cout << matrizIdNodos[i][j]->getId() << " ";
         }
-        std::cout << "\n";
+        // std::cout << "\n";
     }
 
     for (int i = 0; i < filas; i++) {
@@ -306,7 +306,7 @@ void Grafo::limpiarNodos() {
 void Grafo::actualizarZonaInfluencia(int x, int y, const std::vector<std::vector<int>>& mapa, bool poner_quitar) {
     Nodo* nodo = getNodoByPos(x, y);
     if (nodo == nullptr) {
-        std::cerr << "Error: No se encontró un nodo en la posición (" << x << ", " << y << ").\n";
+        // std::cerr << "Error: No se encontró un nodo en la posición (" << x << ", " << y << ").\n";
         return;
     }
 

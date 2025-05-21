@@ -391,24 +391,27 @@ void BellotaEngine::RecorrerArbolDeJuego() {
     float fov;
 
     // Necesito pasar la matriz vista y proyección, por lo que las cojo del vector de cámaras
-    auto entidad = camaras[0]->getEntidad();
-    if (entidad) {
-        // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
-        //           << ", Dirección de la entidad: " << entidad << std::endl;
-    } else {
-        std::cerr << "Entidad es nula." << std::endl;
-    }
+    if(camaras.size()>0){
+        auto entidad = camaras[0]->getEntidad();
+        if (entidad) {
+            // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
+            //           << ", Dirección de la entidad: " << entidad << std::endl;
+        } else {
+            std::cerr << "Entidad es nula." << std::endl;
+        }
 
-    if (auto* entidadCamara = dynamic_cast<AlmondEntidadCamara*>(entidad)) {
-        // Calculamos la matriz de vista usando lookAt y las variables de la cámara
-        view = entidadCamara->getMatrizDeVista();
-        projection = entidadCamara->getMatrizDeProjection();
-        camaraposition = entidadCamara->getPosicion();
-        camTarget = entidadCamara->getTarget();
-        fov = entidadCamara->getFov();
-    } else {
-        std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadCamara." << std::endl;
+        if (auto* entidadCamara = dynamic_cast<AlmondEntidadCamara*>(entidad)) {
+            // Calculamos la matriz de vista usando lookAt y las variables de la cámara
+            view = entidadCamara->getMatrizDeVista();
+            projection = entidadCamara->getMatrizDeProjection();
+            camaraposition = entidadCamara->getPosicion();
+            camTarget = entidadCamara->getTarget();
+            fov = entidadCamara->getFov();
+        } else {
+            std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadCamara." << std::endl;
+        }
     }
+    
 
    
     // Activar backface culling
