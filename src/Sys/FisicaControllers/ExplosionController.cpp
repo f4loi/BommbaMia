@@ -240,9 +240,7 @@ std::vector<Entity> ExplosionController::calcularExplosion(EntityManager &em, fi
 
     float tileSize = 2.0f;
     int range = bombaComp.expRange;
-
-    //Añado el tile donde coloco la bomba a la lista de explosionRastros.
-    bombaComp.explosionRastros.push_back({bombaComp.explosionDuration, bomba.tileX, bomba.tileZ});
+    
 
     std::vector<std::pair<int, int>> direcciones = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 

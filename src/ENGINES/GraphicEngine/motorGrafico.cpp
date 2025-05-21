@@ -346,6 +346,8 @@ void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const Fisi
             }
             //voy generando humo por cada frame mientras sigue la bomba sin explotar
             generarHumo(glm::vec3(fisica.x + 0.5f, 2.0f, fisica.z), 3); // emite 10 partículas desde el origen
+            render.SusDatosEnElArbol->setTraslacion(glm::vec3(fisica.x, fisica.y -2, fisica.z));
+
         }
         else
         {

@@ -72,6 +72,7 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em, MapSystem 
             iaSystemPtr->getGrafo().actualizarZonaInfluencia(gridZ,gridX,mapSystem.getMap(), true);
             // Actualizar el mapa con las coordenadas de la celda donde se coloca la bomba
             mapSystem.setTile(gridX, gridZ, BOMBA);
+            bombaCMP.explosionRastros.push_back({bombaCMP.explosionDuration, fisicaBomba.tileX, fisicaBomba.tileZ});
         }
     }
 }

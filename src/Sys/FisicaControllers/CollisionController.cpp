@@ -336,6 +336,9 @@ void CollisionController::empujarBomba(EntityManager &em, Entity &bomba, MiVecto
     int ultimoTileX = (int)(round(bombaFisica.x / tileSize));
     int ultimoTileZ = (int)(round(bombaFisica.z / tileSize));
 
+    int tileOriginalX = ultimoTileX;
+    int tileOriginalZ = ultimoTileZ;
+
     while (stepCount < maxSteps)
     {
         stepCount++;
@@ -393,7 +396,16 @@ void CollisionController::empujarBomba(EntityManager &em, Entity &bomba, MiVecto
         ultimoTileZ = nuevoTileZ;
     }
 
-    bombComp.TX = ultimoTileX;
-    bombComp.TZ = ultimoTileZ;
-    bombComp.empujada = true;
+    bombaFisica.x = ultimoTileX * tileSize;
+    bombaFisica.z = ultimoTileZ * tileSize;
+    bombaFisica.updateBoundingBox();
+
+
+    bombaFisica.tileX = (int)(round(bombaFisica.x / tileSize));
+    bombaFisica.tileZ = (int)(round(bombaFisica.z / tileSize));
+
+
+    mapSystem.setTile( bombaFisica.tileX, bombaFisica.tileZ, 7);
+    mapSystem.setTile(tileOriginalX, tileOriginalZ, 0);
+
 }
