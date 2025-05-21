@@ -1,0 +1,9 @@
+<map id="CollisionController::destruibleCollision" name="CollisionController::destruibleCollision">
+<area shape="rect" id="Node000001" title="Verifica si una bounding box colisiona con bloques destruibles." alt="" coords="5,75,156,119"/>
+<area shape="rect" id="Node000002" href="$db/d60/classCollisionController.html#ac7f265e3e03df6cd5a2ad9b5d479ba30" title="Verifica si dos bounding boxes están colisionando." alt="" coords="257,5,420,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,73,203,60,241,49,243,55,204,65,157,78"/>
+<area shape="rect" id="Node000003" href="$dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="241,75,436,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="156,94,225,94,225,100,156,100"/>
+<area shape="rect" id="Node000004" href="$da/d45/structfisicaComponent.html#a2938bdc9dd8f0eaad7a21bdc25fbc815" title="Actualiza la caja delimitadora (boundingBox) actual." alt="" coords="204,143,473,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="157,117,204,129,240,137,239,142,203,134,156,122"/>
+</map>

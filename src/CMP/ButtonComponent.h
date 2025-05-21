@@ -1,21 +1,28 @@
 #pragma once
 #include <string>
 /**
- * @brief Componente para botones.
+ * @file buttonComponent.h
+ * @brief Define los componentes para los botones del juego.
+ */
+
+/**
+ * @struct buttonComponent
+ * @brief Componente para representar un botón.
  *
- * 
- * Este componente se utiliza para definir la apariencia visual de un botón
- * en pantalla, especificando su tamaño, posición y textura.
  */
 struct buttonComponent
 {
-    //BOTONES
-    int id{0};
-    float x{200}, y{200}, ancho{200}, largo{200};
-    std::string pathSprite;
-    std::string pathHovered;
-    std::string auxiliarArenderear;
-    bool isHovered{false};
+    int id{0};                      ///< Identificador único del botón.
+    float x{200};                   ///< Posición X del botón en pantalla (coordenadas absolutas).
+    float y{200};                   ///< Posición Y del botón en pantalla.
+    float ancho{200};              ///< Ancho del botón (en píxeles o unidades del motor).
+    float largo{200};              ///< Alto o largo del botón.
+    
+    std::string pathSprite;        ///< Ruta del sprite principal del botón (estado normal).
+    std::string pathHovered;       ///< Ruta del sprite para el estado 'hovered'.
+    std::string auxiliarArenderear;///< Sprite auxiliar para renderizar.
+
+    bool isHovered{false};         ///< Indica si el botón está siendo señalado por el cursor.
     
 
 };

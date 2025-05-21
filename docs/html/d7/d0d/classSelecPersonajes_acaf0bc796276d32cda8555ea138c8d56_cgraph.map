@@ -1,0 +1,26 @@
+<map id="SelecPersonajes::render" name="SelecPersonajes::render">
+<area shape="rect" id="Node000001" title="Renderizado de la escena." alt="" coords="5,84,183,112"/>
+<area shape="rect" id="Node000002" href="$d7/d0d/classSelecPersonajes.html#aebe294b48c6c0e172d73d9e5d525d1d2" title="Renderiza los elementos visuales de la escena." alt="" coords="231,76,436,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,95,215,95,215,100,183,100"/>
+<area shape="rect" id="Node000003" href="$d0/d4c/classElMotorRaylib.html#a280c53108348d5b6d9a4718d5d073be9" title="Finaliza el proceso de renderizado de una escena." alt="" coords="490,5,701,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="395,72,483,43,514,35,516,40,485,48,397,77"/>
+<area shape="rect" id="Node000004" href="$d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="499,57,692,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="436,85,484,80,484,85,437,90"/>
+<area shape="rect" id="Node000005" href="$d0/d4c/classElMotorRaylib.html#a9554ed554d42d9c8b135a8848c1c2cb1" title="Inicia el proceso de renderizado de una escena y limpia el fondo." alt="" coords="484,109,707,137"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="437,105,469,108,468,114,436,110"/>
+<area shape="rect" id="Node000006" href="$d0/d4c/classElMotorRaylib.html#a79e5a4cadbdf263425421a4da42357a3" title="Renderiza la pantalla de selección de personajes." alt="" coords="504,161,687,206"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="402,118,485,146,507,153,505,158,483,151,400,123"/>
+<area shape="rect" id="Node000007" href="$d0/d4c/classElMotorRaylib.html#a1828280124455421b7fc0bb249ccb58f" title="Inicializa y añade las entidades a dibujar al motor grafico (jugador, bomba, bloque destructible etc...." alt="" coords="758,115,968,142"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="687,162,776,143,777,149,688,167"/>
+<area shape="rect" id="Node000011" href="$d0/d4c/classElMotorRaylib.html#a72aa86ef86ef42f74dcb7feb03793bbc" title="Devuelve el deltaTime fijo para cálculos constantes." alt="" coords="1019,172,1262,200"/>
+<area shape="poly" id="edge12_Node000006_Node000011" title=" " alt="" coords="687,181,1003,182,1003,188,687,186"/>
+<area shape="rect" id="Node000012" href="$d0/d4c/classElMotorRaylib.html#af7d5ab047925154f8091d9eebd8b3504" title="Dibuja una textura 2D con nombre específico.Pinta sprites como en el hud." alt="" coords="755,220,971,248"/>
+<area shape="poly" id="edge11_Node000006_Node000012" title=" " alt="" coords="688,198,772,214,771,219,687,203"/>
+<area shape="rect" id="Node000008" href="$d0/d4c/classElMotorRaylib.html#ac71d6c0e3d562610252a7e8a72007221" title="Inicializa las partículas que indiquemos como particulas de humo." alt="" coords="1036,52,1245,80"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="922,111,1018,89,1053,81,1055,86,1019,94,923,117"/>
+<area shape="rect" id="Node000009" href="$dc/d4d/classFisicaSystem.html#a12f146e2eddd6e93205e75178b1bd243" title="Devuelve todos los rastros de explosión activos en el juego." alt="" coords="1041,104,1240,148"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="968,125,1025,124,1025,130,968,130"/>
+<area shape="poly" id="edge10_Node000007_Node000011" title=" " alt="" coords="934,140,1056,166,1055,171,933,146"/>
+<area shape="rect" id="Node000010" href="$dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="1310,104,1504,148"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="1240,123,1294,123,1294,128,1240,128"/>
+</map>

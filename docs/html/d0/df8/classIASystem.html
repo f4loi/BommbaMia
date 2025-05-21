@@ -111,29 +111,31 @@ $(function(){initNavTree('d0/df8/classIASystem.html','../../'); initResizable(tr
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
-<tr class="memitem:aa8631eb1059093ebaf370384e6807767" id="r_aa8631eb1059093ebaf370384e6807767"><td class="memItemLeft" align="right" valign="top"><a id="aa8631eb1059093ebaf370384e6807767" name="aa8631eb1059093ebaf370384e6807767"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>init</b> (const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapSystem)</td></tr>
+<tr class="memitem:aa8631eb1059093ebaf370384e6807767" id="r_aa8631eb1059093ebaf370384e6807767"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8631eb1059093ebaf370384e6807767">init</a> (const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapSystem)</td></tr>
+<tr class="memdesc:aa8631eb1059093ebaf370384e6807767"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa la Inteligencia Artificial Limpia los nodos el grafo residuales, en caso de hayan Inicializa los nodos del grafo para A*, con el mapSystem Guarda las filas y columnas de la matriz del grado.  <br /></td></tr>
 <tr class="separator:aa8631eb1059093ebaf370384e6807767"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a06199f95c7bd5b434bc530567db3a26e" id="r_a06199f95c7bd5b434bc530567db3a26e"><td class="memItemLeft" align="right" valign="top"><a id="a06199f95c7bd5b434bc530567db3a26e" name="a06199f95c7bd5b434bc530567db3a26e"></a>
-<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>agregarNodo</b> (int x, int y)</td></tr>
+<tr class="memitem:a06199f95c7bd5b434bc530567db3a26e" id="r_a06199f95c7bd5b434bc530567db3a26e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06199f95c7bd5b434bc530567db3a26e">agregarNodo</a> (int x, int y)</td></tr>
+<tr class="memdesc:a06199f95c7bd5b434bc530567db3a26e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Agregar <a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> Crea y agrega un nodo al grafo ya existente, ademas lo conecta al resto de nodos y lo agrega al nido correspondiente.  <br /></td></tr>
 <tr class="separator:a06199f95c7bd5b434bc530567db3a26e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7603aafb66db59442ef907ce64847599" id="r_a7603aafb66db59442ef907ce64847599"><td class="memItemLeft" align="right" valign="top"><a id="a7603aafb66db59442ef907ce64847599" name="a7603aafb66db59442ef907ce64847599"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>agregarNodoANido</b> (int x, int y)</td></tr>
+<tr class="memitem:a7603aafb66db59442ef907ce64847599" id="r_a7603aafb66db59442ef907ce64847599"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7603aafb66db59442ef907ce64847599">agregarNodoANido</a> (int x, int y)</td></tr>
+<tr class="memdesc:a7603aafb66db59442ef907ce64847599"><td class="mdescLeft">&#160;</td><td class="mdescRight">Agregar <a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> a Nido Conecta el nodo a un niddo segun sus conexiones.  <br /></td></tr>
 <tr class="separator:a7603aafb66db59442ef907ce64847599"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a54fe1c799f544d3dd5b55b7bdd47461c" id="r_a54fe1c799f544d3dd5b55b7bdd47461c"><td class="memItemLeft" align="right" valign="top"><a id="a54fe1c799f544d3dd5b55b7bdd47461c" name="a54fe1c799f544d3dd5b55b7bdd47461c"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>agregarConexion</b> (int idDesde, int idHacia, double coste)</td></tr>
+<tr class="memitem:a54fe1c799f544d3dd5b55b7bdd47461c" id="r_a54fe1c799f544d3dd5b55b7bdd47461c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a54fe1c799f544d3dd5b55b7bdd47461c">agregarConexion</a> (int idDesde, int idHacia, double coste)</td></tr>
+<tr class="memdesc:a54fe1c799f544d3dd5b55b7bdd47461c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Agregar <a class="el" href="../../d5/db0/classConexion.html" title="Clase Conexion.">Conexion</a> Engancha el nodo Desde al nodo Hacia y a la inversa con el coste especificado.  <br /></td></tr>
 <tr class="separator:a54fe1c799f544d3dd5b55b7bdd47461c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a851644d6d8066bc8b71b5db98e262463" id="r_a851644d6d8066bc8b71b5db98e262463"><td class="memItemLeft" align="right" valign="top"><a id="a851644d6d8066bc8b71b5db98e262463" name="a851644d6d8066bc8b71b5db98e262463"></a>
-<a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>obtenerNodoPorId</b> (int id) const</td></tr>
+<tr class="memitem:a851644d6d8066bc8b71b5db98e262463" id="r_a851644d6d8066bc8b71b5db98e262463"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d0/d52/classNodo.html">Nodo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a851644d6d8066bc8b71b5db98e262463">obtenerNodoPorId</a> (int id) const</td></tr>
+<tr class="memdesc:a851644d6d8066bc8b71b5db98e262463"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtner nodo por ID Recibe una id y devuelve el nodo en el grafo.  <br /></td></tr>
 <tr class="separator:a851644d6d8066bc8b71b5db98e262463"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a93b065046f0296d1e54c40e48cfa458d" id="r_a93b065046f0296d1e54c40e48cfa458d"><td class="memItemLeft" align="right" valign="top"><a id="a93b065046f0296d1e54c40e48cfa458d" name="a93b065046f0296d1e54c40e48cfa458d"></a>
 <a class="el" href="../../de/d64/classGrafo.html">Grafo</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>getGrafo</b> ()</td></tr>
 <tr class="separator:a93b065046f0296d1e54c40e48cfa458d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aacd004d4fa57d2a550912e9460d884eb" id="r_aacd004d4fa57d2a550912e9460d884eb"><td class="memItemLeft" align="right" valign="top"><a id="aacd004d4fa57d2a550912e9460d884eb" name="aacd004d4fa57d2a550912e9460d884eb"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>crearUtility</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;)</td></tr>
+<tr class="memdesc:aacd004d4fa57d2a550912e9460d884eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">JUAN. <br /></td></tr>
 <tr class="separator:aacd004d4fa57d2a550912e9460d884eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4d06312863c6586e6b3d8fc8cada3b9e" id="r_a4d06312863c6586e6b3d8fc8cada3b9e"><td class="memItemLeft" align="right" valign="top"><a id="a4d06312863c6586e6b3d8fc8cada3b9e" name="a4d06312863c6586e6b3d8fc8cada3b9e"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>crearUtilityPintura</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;)</td></tr>
+<tr class="memdesc:a4d06312863c6586e6b3d8fc8cada3b9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">JUAN. <br /></td></tr>
 <tr class="separator:a4d06312863c6586e6b3d8fc8cada3b9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2646beb2c8355dfc3da5a8a3d18775ce" id="r_a2646beb2c8355dfc3da5a8a3d18775ce"><td class="memItemLeft" align="right" valign="top"><a id="a2646beb2c8355dfc3da5a8a3d18775ce" name="a2646beb2c8355dfc3da5a8a3d18775ce"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>casillaAtravesable</b> (int x, int y, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa)</td></tr>
@@ -147,8 +149,8 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>bloqueRRompible</b> (
 <tr class="memitem:a7375b5cb265874073b8556517252b132" id="r_a7375b5cb265874073b8556517252b132"><td class="memItemLeft" align="right" valign="top"><a id="a7375b5cb265874073b8556517252b132" name="a7375b5cb265874073b8556517252b132"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>generarNumeroAleatorio</b> (int min, int max)</td></tr>
 <tr class="separator:a7375b5cb265874073b8556517252b132"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a03adcfb7e1ae9352fa7e045597d4ccbb" id="r_a03adcfb7e1ae9352fa7e045597d4ccbb"><td class="memItemLeft" align="right" valign="top"><a id="a03adcfb7e1ae9352fa7e045597d4ccbb" name="a03adcfb7e1ae9352fa7e045597d4ccbb"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>actualizarCamino</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad)</td></tr>
+<tr class="memitem:a03adcfb7e1ae9352fa7e045597d4ccbb" id="r_a03adcfb7e1ae9352fa7e045597d4ccbb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a03adcfb7e1ae9352fa7e045597d4ccbb">actualizarCamino</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad)</td></tr>
+<tr class="memdesc:a03adcfb7e1ae9352fa7e045597d4ccbb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualizar <a class="el" href="../../d4/de3/classCamino.html">Camino</a> Recoge el camino de la entidad y va actualizado su posicion respecto al siguiente nodo en el camino Calcula su velocidada y la mete en el componente de fisicas del npc.  <br /></td></tr>
 <tr class="separator:a03adcfb7e1ae9352fa7e045597d4ccbb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6f9c4472ec2b8f06ddc02ae248fff5f7" id="r_a6f9c4472ec2b8f06ddc02ae248fff5f7"><td class="memItemLeft" align="right" valign="top"><a id="a6f9c4472ec2b8f06ddc02ae248fff5f7" name="a6f9c4472ec2b8f06ddc02ae248fff5f7"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>update</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em)</td></tr>
@@ -158,15 +160,19 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>isOnTileEnemy</b> (fl
 <tr class="separator:a5dde17cb3b993caa87c1e3809976f770"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9730048e7d7487779077896cb7d7aa2c" id="r_a9730048e7d7487779077896cb7d7aa2c"><td class="memItemLeft" align="right" valign="top"><a id="a9730048e7d7487779077896cb7d7aa2c" name="a9730048e7d7487779077896cb7d7aa2c"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>ejecutarIASlice</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad, std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa, <a class="el" href="../../df/d4d/classBombSystem.html">BombSystem</a> &amp;bombsystem, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapsystem, float tiempoMaximo)</td></tr>
+<tr class="memdesc:a9730048e7d7487779077896cb7d7aa2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">MANU. <br /></td></tr>
 <tr class="separator:a9730048e7d7487779077896cb7d7aa2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a96cab227a1a8b50d36bb880f8d554c26" id="r_a96cab227a1a8b50d36bb880f8d554c26"><td class="memItemLeft" align="right" valign="top"><a id="a96cab227a1a8b50d36bb880f8d554c26" name="a96cab227a1a8b50d36bb880f8d554c26"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>iaStep</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad, std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa, <a class="el" href="../../df/d4d/classBombSystem.html">BombSystem</a> &amp;bombsystem, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapsystem)</td></tr>
+<tr class="memdesc:a96cab227a1a8b50d36bb880f8d554c26"><td class="mdescLeft">&#160;</td><td class="mdescRight">MANU. <br /></td></tr>
 <tr class="separator:a96cab227a1a8b50d36bb880f8d554c26"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a53d2bb061b9f86d5e58f1b22445c35ee" id="r_a53d2bb061b9f86d5e58f1b22445c35ee"><td class="memItemLeft" align="right" valign="top"><a id="a53d2bb061b9f86d5e58f1b22445c35ee" name="a53d2bb061b9f86d5e58f1b22445c35ee"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>iaStepPintura</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad, std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa, <a class="el" href="../../df/d4d/classBombSystem.html">BombSystem</a> &amp;bombsystem, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapsystem)</td></tr>
+<tr class="memdesc:a53d2bb061b9f86d5e58f1b22445c35ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">MANU. <br /></td></tr>
 <tr class="separator:a53d2bb061b9f86d5e58f1b22445c35ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6ccb266b1f7a28409129e7891034dc18" id="r_a6ccb266b1f7a28409129e7891034dc18"><td class="memItemLeft" align="right" valign="top"><a id="a6ccb266b1f7a28409129e7891034dc18" name="a6ccb266b1f7a28409129e7891034dc18"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>ejecutarIASlicePintura</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad, std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa, <a class="el" href="../../df/d4d/classBombSystem.html">BombSystem</a> &amp;bombsystem, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapsystem, float tiempoMaximo)</td></tr>
+<tr class="memdesc:a6ccb266b1f7a28409129e7891034dc18"><td class="mdescLeft">&#160;</td><td class="mdescRight">MANU. <br /></td></tr>
 <tr class="separator:a6ccb266b1f7a28409129e7891034dc18"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a570a6abe36cc9c7305eb45caed8d0c90" id="r_a570a6abe36cc9c7305eb45caed8d0c90"><td class="memItemLeft" align="right" valign="top"><a id="a570a6abe36cc9c7305eb45caed8d0c90" name="a570a6abe36cc9c7305eb45caed8d0c90"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>enemigosCercanos</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad) const</td></tr>
@@ -235,6 +241,218 @@ float&#160;</td><td class="memItemRight" valign="bottom"><b>calculoFuegoCercano<
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>casillaEstaRodeada</b> (int x, int y, std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa)</td></tr>
 <tr class="separator:a518287702c5fe7f5c77d3b28fc953f45"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<h2 class="groupheader">Documentación de funciones miembro</h2>
+<a id="a03adcfb7e1ae9352fa7e045597d4ccbb" name="a03adcfb7e1ae9352fa7e045597d4ccbb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03adcfb7e1ae9352fa7e045597d4ccbb">&#9670;&#160;</a></span>actualizarCamino()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IASystem::actualizarCamino </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>entidad</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Actualizar <a class="el" href="../../d4/de3/classCamino.html">Camino</a> Recoge el camino de la entidad y va actualizado su posicion respecto al siguiente nodo en el camino Calcula su velocidada y la mete en el componente de fisicas del npc. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td></td></tr>
+    <tr><td class="paramname">entidad</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Si el camino esta vacio se pone velocidad a 0 y return.</p>
+
+</div>
+</div>
+<a id="a54fe1c799f544d3dd5b55b7bdd47461c" name="a54fe1c799f544d3dd5b55b7bdd47461c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54fe1c799f544d3dd5b55b7bdd47461c">&#9670;&#160;</a></span>agregarConexion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IASystem::agregarConexion </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>idDesde</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>idHacia</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>coste</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Agregar <a class="el" href="../../d5/db0/classConexion.html" title="Clase Conexion.">Conexion</a> Engancha el nodo Desde al nodo Hacia y a la inversa con el coste especificado. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">idDesde</td><td></td></tr>
+    <tr><td class="paramname">idHacia</td><td></td></tr>
+    <tr><td class="paramname">coste</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/df8/classIASystem_a54fe1c799f544d3dd5b55b7bdd47461c_cgraph.png" border="0" usemap="#ad0/df8/classIASystem_a54fe1c799f544d3dd5b55b7bdd47461c_cgraph" alt=""/></div>
+<map name="ad0/df8/classIASystem_a54fe1c799f544d3dd5b55b7bdd47461c_cgraph" id="ad0/df8/classIASystem_a54fe1c799f544d3dd5b55b7bdd47461c_cgraph">
+<area shape="rect" title="Agregar Conexion Engancha el nodo Desde al nodo Hacia y a la inversa con el coste especificado." alt="" coords="5,5,208,33"/>
+<area shape="rect" href="../../d0/d52/classNodo.html#aedb53b215998ec954f16e366ce8342bd" title="Añade una conexión saliente." alt="" coords="256,5,404,33"/>
+<area shape="poly" title=" " alt="" coords="208,16,240,16,240,22,208,22"/>
+<area shape="rect" href="../../d0/d52/classNodo.html#a0ffc05f5c93d2c44ecfbf40057d4bd59" title="Constructor de Nodo." alt="" coords="452,5,549,33"/>
+<area shape="poly" title=" " alt="" coords="404,16,436,16,436,22,404,22"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a06199f95c7bd5b434bc530567db3a26e" name="a06199f95c7bd5b434bc530567db3a26e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06199f95c7bd5b434bc530567db3a26e">&#9670;&#160;</a></span>agregarNodo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d0/d52/classNodo.html">Nodo</a> * IASystem::agregarNodo </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Agregar <a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> Crea y agrega un nodo al grafo ya existente, ademas lo conecta al resto de nodos y lo agrega al nido correspondiente. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td></td></tr>
+    <tr><td class="paramname">y</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Nodo* </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/df8/classIASystem_a06199f95c7bd5b434bc530567db3a26e_cgraph.png" border="0" usemap="#ad0/df8/classIASystem_a06199f95c7bd5b434bc530567db3a26e_cgraph" alt=""/></div>
+<map name="ad0/df8/classIASystem_a06199f95c7bd5b434bc530567db3a26e_cgraph" id="ad0/df8/classIASystem_a06199f95c7bd5b434bc530567db3a26e_cgraph">
+<area shape="rect" title="Agregar Nodo Crea y agrega un nodo al grafo ya existente, ademas lo conecta al resto de nodos y lo ag..." alt="" coords="5,5,181,33"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a7603aafb66db59442ef907ce64847599" title="Agregar Nodo a Nido Conecta el nodo a un niddo segun sus conexiones." alt="" coords="229,5,443,33"/>
+<area shape="poly" title=" " alt="" coords="181,16,213,16,213,22,181,22"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a7603aafb66db59442ef907ce64847599" name="a7603aafb66db59442ef907ce64847599"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7603aafb66db59442ef907ce64847599">&#9670;&#160;</a></span>agregarNodoANido()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IASystem::agregarNodoANido </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Agregar <a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> a Nido Conecta el nodo a un niddo segun sus conexiones. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td></td></tr>
+    <tr><td class="paramname">y</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/df8/classIASystem_a7603aafb66db59442ef907ce64847599_icgraph.png" border="0" usemap="#ad0/df8/classIASystem_a7603aafb66db59442ef907ce64847599_icgraph" alt=""/></div>
+<map name="ad0/df8/classIASystem_a7603aafb66db59442ef907ce64847599_icgraph" id="ad0/df8/classIASystem_a7603aafb66db59442ef907ce64847599_icgraph">
+<area shape="rect" title="Agregar Nodo a Nido Conecta el nodo a un niddo segun sus conexiones." alt="" coords="229,5,443,33"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a06199f95c7bd5b434bc530567db3a26e" title="Agregar Nodo Crea y agrega un nodo al grafo ya existente, ademas lo conecta al resto de nodos y lo ag..." alt="" coords="5,5,181,33"/>
+<area shape="poly" title=" " alt="" coords="213,22,181,22,181,16,213,16"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="aa8631eb1059093ebaf370384e6807767" name="aa8631eb1059093ebaf370384e6807767"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8631eb1059093ebaf370384e6807767">&#9670;&#160;</a></span>init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IASystem::init </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>mapSystem</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa la Inteligencia Artificial Limpia los nodos el grafo residuales, en caso de hayan Inicializa los nodos del grafo para A*, con el mapSystem Guarda las filas y columnas de la matriz del grado. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mapSystem</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a851644d6d8066bc8b71b5db98e262463" name="a851644d6d8066bc8b71b5db98e262463"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a851644d6d8066bc8b71b5db98e262463">&#9670;&#160;</a></span>obtenerNodoPorId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d0/d52/classNodo.html">Nodo</a> * IASystem::obtenerNodoPorId </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtner nodo por ID Recibe una id y devuelve el nodo en el grafo. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Nodo* </dd></dl>
+
+</div>
+</div>
 <hr/>La documentación de esta clase está generada de los siguientes archivos:<ul>
 <li>src/Sys/<a class="el" href="../../d0/df1/IAsystem_8h_source.html">IAsystem.h</a></li>
 <li>src/Sys/<b>IAsystem.cpp</b></li>

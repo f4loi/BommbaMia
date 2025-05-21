@@ -1,0 +1,45 @@
+<map id="SelecPersonajes::update" name="SelecPersonajes::update">
+<area shape="rect" id="Node000001" title="Lógica de actualización de la escena." alt="" coords="5,220,186,248"/>
+<area shape="rect" id="Node000002" href="$d7/d0d/classSelecPersonajes.html#a89d5fe7dd619cf1a44f590e2223eede6" title="Actualiza la lógica interna de la escena cada frame." alt="" coords="234,212,439,257"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,232,218,232,218,237,186,237"/>
+<area shape="rect" id="Node000003" href="$d0/d4c/classElMotorRaylib.html#ab6ca8a9e80b33177f6f71af9bdab6787" title="Configura las luces que usamos y las crea en el motor grafico en la escena." alt="" coords="507,5,694,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="351,210,405,140,443,101,485,67,507,54,510,59,489,71,447,105,409,144,355,213"/>
+<area shape="rect" id="Node000004" href="$d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="1049,128,1242,156"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="355,210,409,157,446,130,486,111,566,89,650,77,734,73,816,77,895,85,967,96,1081,121,1080,127,966,101,894,90,816,82,734,79,650,82,567,94,488,115,448,135,413,161,358,213"/>
+<area shape="rect" id="Node000005" href="$d0/d4c/classElMotorRaylib.html#a63157c3e2dbcfabda8b16fbbdaf333f4" title="Devuelve una referencia al motor de juego (BellotaEngine)." alt="" coords="502,125,699,170"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="401,209,486,180,508,173,510,178,488,185,403,214"/>
+<area shape="rect" id="Node000006" href="$d7/d0d/classSelecPersonajes.html#a175d6e58802782cc9a9b3a08a7c930fe" title="Inicializa los bancos de personajes disponibles." alt="" coords="499,194,702,222"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="439,221,483,217,484,222,440,227"/>
+<area shape="rect" id="Node000007" href="$d0/d4c/classElMotorRaylib.html#a8036f4383167945197d5e56e8fc2649e" title="Inicializa la cámara y la crea en el motor grafico." alt="" coords="504,246,697,274"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="440,242,489,246,489,252,439,247"/>
+<area shape="rect" id="Node000008" href="$d7/d0d/classSelecPersonajes.html#aa75303ac06f7284cac413d6537a847da" title="Inicializa los personajes seleccionables." alt="" coords="487,298,714,326"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="402,255,488,282,520,291,518,296,486,288,400,260"/>
+<area shape="rect" id="Node000009" href="$d7/d0d/classSelecPersonajes.html#af378a94c7c862a38021b283b0b9197ee" title="Maneja los clics en los botones del menú." alt="" coords="506,349,695,394"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="367,255,421,295,488,335,502,341,500,346,486,339,418,300,364,259"/>
+<area shape="rect" id="Node000020" href="$d5/dcc/classBellotaEngine.html#a650abd6b516212a0ae96af944632df77" title="Elimina las camaras, luces, nodos y despues inicializa otra vez el arbol con la estructura basica." alt="" coords="522,491,679,519"/>
+<area shape="poly" id="edge21_Node000002_Node000020" title=" " alt="" coords="358,255,415,323,489,404,572,479,568,483,485,408,411,327,354,259"/>
+<area shape="poly" id="edge12_Node000009_Node000004" title=" " alt="" coords="694,349,712,335,727,314,734,293,733,250,732,228,734,206,743,185,761,166,796,142,835,126,877,116,919,111,1002,112,1074,122,1073,127,1001,117,919,116,878,121,837,131,799,147,764,170,747,188,739,208,738,228,739,250,739,294,732,317,716,339,697,353"/>
+<area shape="rect" id="Node000010" href="$d0/d4c/classElMotorRaylib.html#a495895395e16657e347e67bb99d29bc0" title="Verifica si un botón del mouse está siendo presionado." alt="" coords="773,180,974,225"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="694,347,713,335,723,323,730,311,736,286,742,261,749,248,761,235,765,231,768,235,764,239,753,251,747,263,741,288,735,313,728,326,716,339,697,352"/>
+<area shape="rect" id="Node000011" href="$d7/d0d/classSelecPersonajes.html#a1f4cc8db7d05e49abe3a4eb43dc48729" title="Busca una entidad de sonido mediante su ID." alt="" coords="762,248,985,276"/>
+<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="690,346,713,335,727,323,736,311,745,299,761,287,775,280,778,285,764,291,749,302,740,314,731,327,716,339,692,351"/>
+<area shape="rect" id="Node000012" href="$d5/d9e/classSceneManager.html#a3eaae19afa9964c4b35532084b6bef92" title="Cambia la escena activa según el nombre recibido." alt="" coords="762,300,985,328"/>
+<area shape="poly" id="edge11_Node000009_Node000012" title=" " alt="" coords="695,349,789,329,790,334,696,354"/>
+<area shape="rect" id="Node000013" href="$df/db9/classEscena.html#a163f70be6f07a542c81d0cd4d196e1d4" title="Obtiene el puntero al gestor de escenas." alt="" coords="811,352,936,380"/>
+<area shape="poly" id="edge13_Node000009_Node000013" title=" " alt="" coords="696,367,795,365,796,371,696,372"/>
+<area shape="rect" id="Node000014" href="$d0/d4c/classElMotorRaylib.html#a66c378e5e08b7fee413b583a883c179e" title="Verifica si el mouse está sobre una región rectangular." alt="" coords="771,456,976,484"/>
+<area shape="poly" id="edge14_Node000009_Node000014" title=" " alt="" coords="648,392,703,417,763,441,790,450,789,455,761,446,701,422,646,397"/>
+<area shape="rect" id="Node000018" href="$d7/d0d/classSelecPersonajes.html#a064b3af3c4e96e4488831f51c29b94b6" title="Reinicia el estado interno de la escena." alt="" coords="789,404,958,432"/>
+<area shape="poly" id="edge18_Node000009_Node000018" title=" " alt="" coords="696,385,775,399,774,404,695,390"/>
+<area shape="rect" id="Node000019" href="$d5/d9e/classSceneManager.html#afbbc5661eb9e986d9d74a71964a7f63a" title="Establece el estado anterior." alt="" coords="774,508,973,536"/>
+<area shape="poly" id="edge20_Node000009_Node000019" title=" " alt="" coords="627,392,686,444,723,470,764,493,782,501,780,506,761,498,721,475,682,448,623,397"/>
+<area shape="rect" id="Node000015" href="$d0/d4c/classElMotorRaylib.html#a2830f307cc7476662c14613906a9e3dd" title="Obtiene la posición actual del mouse y hace calculos segun el tamaño de la pantalla." alt="" coords="1033,448,1259,493"/>
+<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="977,468,1017,468,1017,473,977,473"/>
+<area shape="rect" id="Node000016" href="$d0/d4c/classElMotorRaylib.html#ab69bef7a59eee5be0c16322fdf3ae7c3" title="Obtiene la altura de la pantalla." alt="" coords="1314,413,1496,458"/>
+<area shape="poly" id="edge16_Node000015_Node000016" title=" " alt="" coords="1259,453,1298,447,1299,453,1260,458"/>
+<area shape="rect" id="Node000017" href="$d0/d4c/classElMotorRaylib.html#ad1a59a3d7da76c98852f65c5fb307e3d" title="Obtiene el ancho de la pantalla." alt="" coords="1307,483,1503,527"/>
+<area shape="poly" id="edge17_Node000015_Node000017" title=" " alt="" coords="1260,483,1292,487,1291,492,1259,488"/>
+<area shape="poly" id="edge19_Node000018_Node000004" title=" " alt="" coords="957,403,983,389,1012,366,1037,339,1080,278,1112,218,1132,169,1137,171,1117,220,1085,281,1041,342,1015,370,986,394,959,408"/>
+<area shape="rect" id="Node000021" href="$d5/dcc/classBellotaEngine.html#a57ab865a6fac844dc0b5b03425ee87d7" title="Crea el árbol jerárquico de nodos de juego inicial." alt="" coords="779,560,968,605"/>
+<area shape="poly" id="edge22_Node000020_Node000021" title=" " alt="" coords="653,517,778,553,777,558,651,522"/>
+</map>

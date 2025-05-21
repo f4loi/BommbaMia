@@ -1,0 +1,10 @@
+<map id="Menu::init" name="Menu::init">
+<area shape="rect" id="Node000001" title="Método virtual sobrescrito de Escena. Inicializa la escena cuando se carga." alt="" coords="5,14,92,42"/>
+<area shape="rect" id="Node000002" href="$d8/ddb/classMenu.html#ae05c2f7fddf96ef9b612ee4c4bf12fcf" title="Inicializa las variables y estados necesarios para el menú. Se llama al cargar esta escena." alt="" coords="140,14,281,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,25,124,25,124,30,92,30"/>
+<area shape="rect" id="Node000003" href="$d4/dc4/structsoundComponent.html#ad952a68c84bea764b49213935d8f3c04" title="Agrega un nuevo evento de sonido al componente." alt="" coords="514,5,722,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="281,25,499,25,499,30,281,30"/>
+<area shape="rect" id="Node000004" href="$d8/ddb/classMenu.html#a3aa4d3c0964715fb1c0cd101e7995b4d" title="Inicializa los sonidos asociados al menú. Carga y prepara efectos o música de fondo." alt="" coords="329,39,466,67"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="282,35,314,39,313,44,281,40"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="466,42,499,39,499,44,467,48"/>
+</map>

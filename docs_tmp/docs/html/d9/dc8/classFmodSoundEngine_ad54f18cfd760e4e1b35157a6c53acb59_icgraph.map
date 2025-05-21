@@ -1,0 +1,9 @@
+<map id="FmodSoundEngine::loadBank" name="FmodSoundEngine::loadBank">
+<area shape="rect" id="Node000001" title="Carga un banco de sonido desde un archivo." alt="" coords="491,48,702,76"/>
+<area shape="rect" id="Node000002" href="$d9/dc8/classFmodSoundEngine.html#a1e65617fc8218f8f3d241d7fa6b1e273" title="Carga todos los bancos definidos en un archivo JSON." alt="" coords="236,5,432,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="475,49,432,43,432,38,476,44"/>
+<area shape="rect" id="Node000004" href="$d9/dc8/classFmodSoundEngine.html#aa5dabd3c5b9f4f9b337c46c7a12447df" title="Carga bancos de sonido específicos para una escena leyendo un archivo JSON." alt="" coords="225,75,443,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="476,81,444,85,443,80,475,76"/>
+<area shape="rect" id="Node000003" href="$d9/dc8/classFmodSoundEngine.html#a9ca095c80bd035b8ce09e370aa3ef1bc" title="Inicializa el sistema FMOD y carga configuración." alt="" coords="5,14,177,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="220,30,177,30,177,25,220,25"/>
+</map>

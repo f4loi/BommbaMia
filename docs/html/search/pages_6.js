@@ -1,0 +1,4 @@
+var searchData=
+[
+  ['obsoletos_0',['Lista de obsoletos',['../da/d58/deprecated.html',1,'']]]
+];

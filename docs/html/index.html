@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.13.2"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Bommba Mia!: Página principal</title>
+<title>Bommba Mia!: Bombma Mia! v0.9.0 — Documentación Técnica</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -101,10 +101,62 @@ $(function(){initNavTree('index.html',''); initResizable(true); });
 </div>
 </div>
 
-<div class="header">
-  <div class="headertitle"><div class="title">Documentación de Bommba Mia!</div></div>
+<div><div class="header">
+  <div class="headertitle"><div class="title">Bombma Mia! v0.9.0 — Documentación Técnica </div></div>
 </div><!--header-->
 <div class="contents">
+<div class="textblock"><p><a class="anchor" id="md_readme"></a></p>
+<p>¡Bienvenido a la documentación oficial del videojuego <b>Bombma Mia!</b>, una experiencia multijugador explosiva desarrollada con un motor gráfico propio basado en <b>Raylib</b>, un sistema ECS personalizado y lógica modular orientada a sistemas.</p>
+<hr  />
+<h1><a class="anchor" id="autotoc_md2"></a>
+🎮 ¿Qué es Bombma Mia?</h1>
+<p><em>Bombma Mia</em> es un videojuego competitivo inspirado en mecánicas clásicas de colocación de bombas, con soporte para múltiples jugadores y un enfoque en estrategia dinámica, IA y física interactiva.</p>
+<hr  />
+<h1><a class="anchor" id="autotoc_md4"></a>
+🧠 Arquitectura del Proyecto</h1>
+<p>El proyecto sigue una arquitectura modular basada en un sistema <b>ECS (Entity-Component-System)</b>. Esto permite separar de forma clara los datos (componentes), la lógica (sistemas) y los objetos del mundo (entidades).</p>
+<h2><a class="anchor" id="autotoc_md5"></a>
+Estructura de carpetas</h2>
+<p>src/ ├── ENGINES/ # Motores gráficos y de sonido ├── GAME/ # Escenas del juego (menú, intro, selección, etc.) ├── Sys/ # Sistemas del ECS (física, IA, eventos, etc.) ├── utils/ # Utilidades: cronómetros, scheduler, IA manager...</p>
+<hr  />
+<h1><a class="anchor" id="autotoc_md7"></a>
+🔧 Sistemas Principales</h1>
+<ul>
+<li><b>Motor Gráfico (<a class="el" href="d0/d4c/classElMotorRaylib.html" title="ElMotorRaylib es la clase fachada entre el motor grafico y nuestro juego.">ElMotorRaylib</a>)</b>: Renderizado 2D con Raylib, sprites, transiciones, efectos visuales.</li>
+<li><b>Motor de Sonido (<a class="el" href="d1/dfe/classAlmondSE.html">AlmondSE</a>)</b>: Manejo de efectos, música y ambientación.</li>
+<li><b>Sistemas ECS</b>:<ul>
+<li><code><a class="el" href="d1/d94/classInputSystem.html">InputSystem</a></code>: Control de jugadores</li>
+<li><code><a class="el" href="d2/d3b/classGameplaySystem.html">GameplaySystem</a></code>: Lógica de juego</li>
+<li><code><a class="el" href="d3/d88/classRenderSystem.html">RenderSystem</a></code>: Dibujado de entidades</li>
+<li><code><a class="el" href="df/d4d/classBombSystem.html">BombSystem</a></code>: Lógica de bombas y explosiones</li>
+<li><code><a class="el" href="d0/df8/classIASystem.html">IASystem</a></code>: Comportamiento de NPCs</li>
+<li><code><a class="el" href="d1/d30/classEventSystem.html">EventSystem</a></code>: Gestión de eventos</li>
+</ul>
+</li>
+</ul>
+<hr  />
+<h1><a class="anchor" id="autotoc_md9"></a>
+📚 Escenas Implementadas</h1>
+<ul>
+<li><code><a class="el" href="d9/dd0/classIntro.html" title="&lt; Motor gráfico">Intro</a></code>: Pantalla de presentación</li>
+<li><code><a class="el" href="d8/ddb/classMenu.html" title="Clase que representa el menú principal del juego.">Menu</a></code>: Menú principal interactivo</li>
+<li><code><a class="el" href="d8/d51/classSeleccion.html" title="Clase que representa la escena de selección dentro del juego.">Seleccion</a></code>: Selección de modo y jugadores</li>
+<li><code><a class="el" href="d7/d0d/classSelecPersonajes.html" title="Clase que representa la escena de selección de personajes.">SelecPersonajes</a></code>: Selección de personajes por jugador</li>
+<li><code><a class="el" href="db/d46/classJuego.html" title="Clase principal que representa la escena del juego.">Juego</a></code>: Modo competitivo clásico</li>
+<li><code><a class="el" href="dc/d18/classPintura.html" title="Clase que representa la escena de &quot;Pintura&quot; en el juego.">Pintura</a></code>: Modo de juego alternativo</li>
+<li><code><a class="el" href="df/d80/classWin.html" title="Clase que representa la escena de victoria del juego.">Win</a></code> / <code><a class="el" href="dc/d53/classGameOver.html" title="&lt; Motor gráfico">GameOver</a></code>: Pantallas de resultado</li>
+</ul>
+<hr  />
+<h1><a class="anchor" id="autotoc_md11"></a>
+🛠 Tecnologías Utilizadas</h1>
+<ul>
+<li><b>C++17</b></li>
+<li><b>Raylib</b></li>
+<li><b>Doxygen</b></li>
+<li><b><a class="el" href="d1/dfe/classAlmondSE.html">AlmondSE</a></b> (sistema propio de sonido)</li>
+<li>Arquitectura ECS personalizada </li>
+</ul>
+</div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->
 </div><!-- doc-content -->

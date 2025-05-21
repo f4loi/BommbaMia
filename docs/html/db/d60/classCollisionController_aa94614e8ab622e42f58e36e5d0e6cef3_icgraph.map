@@ -1,0 +1,15 @@
+<map id="CollisionController::empujarBomba" name="CollisionController::empujarBomba">
+<area shape="rect" id="Node000001" title="Empuja la bomba en una dirección hasta que colisiona." alt="" coords="920,65,1061,110"/>
+<area shape="rect" id="Node000002" href="$db/d60/classCollisionController.html#ae41e9f7d359a8145af7db2b552da094b" title="Verifica si hay colisión entre jugador y bombas." alt="" coords="708,65,872,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="904,90,872,90,872,85,904,85"/>
+<area shape="rect" id="Node000003" href="$db/d60/classCollisionController.html#a3f2ec28450687559edeaa7a27984b49f" title="Verifica si una entidad colisiona con bloques (bloques destruibles, indetsruibles y bombas) del mapa." alt="" coords="500,65,660,110"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="693,90,661,90,661,85,693,85"/>
+<area shape="rect" id="Node000004" href="$d0/d78/classMovementController.html#a93e94e03403a3931128bef20ada610f2" title="Ajusta el movimiento lateral del Player cuando choca (divide la siguienteBB en mitades izquierda/dere..." alt="" coords="235,5,450,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="485,66,433,53,434,48,486,61"/>
+<area shape="rect" id="Node000005" href="$d0/d78/classMovementController.html#a633c1f1d76294f37fe02a8a04d728790" title="Mueve al Player por teclado (Arriba, abajo, izquierda, derecha)" alt="" coords="5,65,185,110"/>
+<area shape="poly" id="edge7_Node000003_Node000005" title=" " alt="" coords="485,90,185,90,185,85,485,85"/>
+<area shape="rect" id="Node000006" href="$d0/d78/classMovementController.html#a8ccbb46d8295eb3e2a5fc407104b11c3" title="Ajusta el movimiento vertical del Player cuando choca (divide la siguienteBB en mitades arriba/abajo)..." alt="" coords="233,125,452,170"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="486,114,434,127,433,122,485,109"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="234,57,186,69,184,63,232,52"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="232,124,184,112,186,107,234,119"/>
+</map>

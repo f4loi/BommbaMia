@@ -1,0 +1,13 @@
+<map id="Ajustes::update" name="Ajustes::update">
+<area shape="rect" id="Node000001" title="Actualiza la lógica de la escena." alt="" coords="5,57,128,85"/>
+<area shape="rect" id="Node000002" href="$d6/d29/classAjustes.html#a114815fd5d67d99d70352be8575036ba" title="Actualiza el estado del menú de ajustes (input, lógica, etc.)." alt="" coords="176,57,383,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="128,68,160,68,160,74,128,74"/>
+<area shape="rect" id="Node000003" href="$d6/d29/classAjustes.html#a99c5d5c745fc4b550835bf94302a006e" title="Maneja las acciones derivadas de clics en botones del menú." alt="" coords="431,57,624,85"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="383,68,416,68,416,74,383,74"/>
+<area shape="rect" id="Node000004" href="$d5/d9e/classSceneManager.html#a3eaae19afa9964c4b35532084b6bef92" title="Cambia la escena activa según el nombre recibido." alt="" coords="672,5,895,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="599,54,696,34,697,39,600,59"/>
+<area shape="rect" id="Node000005" href="$df/db9/classEscena.html#a163f70be6f07a542c81d0cd4d196e1d4" title="Obtiene el puntero al gestor de escenas." alt="" coords="721,57,846,85"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="625,68,706,68,706,74,625,74"/>
+<area shape="rect" id="Node000006" href="$d5/d9e/classSceneManager.html#afbbc5661eb9e986d9d74a71964a7f63a" title="Establece el estado anterior." alt="" coords="684,109,883,137"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="600,83,697,103,696,108,599,88"/>
+</map>

@@ -1,0 +1,19 @@
+<map id="Grafo::inicializar" name="Grafo::inicializar">
+<area shape="rect" id="Node000001" title="Inicializa el grafo desde una matriz." alt="" coords="5,57,134,85"/>
+<area shape="rect" id="Node000002" href="$de/d64/classGrafo.html#aba0cdc10af245395cbde49956079863e" title="Crea un nuevo nodo." alt="" coords="204,5,336,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="125,54,199,35,200,40,127,59"/>
+<area shape="rect" id="Node000003" href="$de/d64/classGrafo.html#a16d4451ccac896cd8e0c0a8bb79a30b9" title="Inicializa los nidos del grafo." alt="" coords="188,57,353,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="134,68,172,68,172,74,134,74"/>
+<area shape="rect" id="Node000008" href="$de/d64/classGrafo.html#a4b4b4eaafe735bd231fefdf27be06ed3" title="Imprime la matriz de nodos." alt="" coords="182,109,359,137"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="127,83,200,102,199,107,125,88"/>
+<area shape="rect" id="Node000004" href="$de/d64/classGrafo.html#a8bad9d678c3d67436e4f2175018aecd8" title="Comprueba si un nodo pertenece a un nido." alt="" coords="672,32,811,60"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="353,58,407,53,538,46,657,43,657,49,538,51,407,58,354,63"/>
+<area shape="rect" id="Node000006" href="$de/d64/classGrafo.html#ac78d03f6170a3400c7c0f781147fb138" title="Incluye recursivamente nodos en un nido." alt="" coords="407,92,613,136"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="352,83,392,90,391,95,351,88"/>
+<area shape="rect" id="Node000005" href="$d0/d52/classNodo.html#a245cf4e68fcc9d2df4998e49770c8452" title="Obtiene el ID del nodo." alt="" coords="870,32,966,60"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="811,43,854,43,854,48,811,48"/>
+<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="588,88,676,62,678,67,589,94"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="466,91,465,81,472,72,487,67,510,65,535,67,550,74,548,79,534,73,510,70,489,72,475,77,470,83,471,91"/>
+<area shape="rect" id="Node000007" href="$d0/d52/classNodo.html#ae21bcd948e2bec3529d79fb236a47a17" title="Devuelve todas las conexiones salientes." alt="" coords="661,100,822,128"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="614,111,646,111,646,116,614,116"/>
+</map>

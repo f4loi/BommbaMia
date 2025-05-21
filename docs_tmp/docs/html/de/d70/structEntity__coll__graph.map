@@ -1,5 +1,5 @@
 <map id="Entity" name="Entity">
-<area shape="rect" id="Node000001" title="Estructura que representa una entidad en el juego." alt="" coords="373,222,432,250"/>
+<area shape="rect" id="Node000001" title="Representa una entidad dentro del sistema ECS." alt="" coords="373,222,432,250"/>
 <area shape="rect" id="Node000002" href="$d3/d09/structSlotmap.html" title=" " alt="" coords="17,5,221,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="236,42,297,65,325,81,351,102,373,131,388,164,402,221,397,222,383,166,368,133,347,106,322,86,294,70,235,47"/>
 <area shape="rect" id="Node000003" href="$d3/d09/structSlotmap.html" title=" " alt="" coords="13,75,225,119"/>

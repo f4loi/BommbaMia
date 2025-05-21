@@ -1,0 +1,7 @@
+<map id="ElMotorRaylib::opcionesRender" name="ElMotorRaylib::opcionesRender">
+<area shape="rect" id="Node000001" title="Renderiza el menú de opciones." alt="" coords="427,5,651,33"/>
+<area shape="rect" id="Node000002" href="$d6/d29/classAjustes.html#ad00b5dfa429194b458487d970184ec96" title="Renderiza el menú de ajustes en pantalla." alt="" coords="173,5,379,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="411,22,379,22,379,16,411,16"/>
+<area shape="rect" id="Node000003" href="$d6/d29/classAjustes.html#a740ca35ca8927bdbd81d332861047d13" title="Renderiza la escena." alt="" coords="5,5,125,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="157,22,125,22,125,16,157,16"/>
+</map>

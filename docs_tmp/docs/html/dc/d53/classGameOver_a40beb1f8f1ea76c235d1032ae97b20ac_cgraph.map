@@ -1,0 +1,5 @@
+<map id="GameOver::iniciarGameOver" name="GameOver::iniciarGameOver">
+<area shape="rect" id="Node000001" title="Inicializa las variables y estados de la escena Game Over." alt="" coords="5,14,215,42"/>
+<area shape="rect" id="Node000002" href="$d4/dc4/structsoundComponent.html#ad952a68c84bea764b49213935d8f3c04" title="Agrega un nuevo evento de sonido al componente." alt="" coords="263,5,470,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="215,25,247,25,247,30,215,30"/>
+</map>

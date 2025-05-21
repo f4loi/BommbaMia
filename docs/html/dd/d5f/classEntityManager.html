@@ -110,7 +110,7 @@ $(function(){initNavTree('dd/d5f/classEntityManager.html','../../'); initResizab
 </div><!--header-->
 <div class="contents">
 
-<p>Clase <a class="el" href="../../dd/d5f/classEntityManager.html" title="Clase EntityManager.">EntityManager</a>.  
+<p>Gestor de entidades del motor de juego ECS.  
  <a href="#details">Más...</a></p>
 
 <p><code>#include &lt;<a class="el" href="../../da/d37/EntityManager_8h_source.html">EntityManager.h</a>&gt;</code></p>
@@ -119,7 +119,7 @@ Diagrama de colaboración de EntityManager:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../df/d6e/classEntityManager__coll__graph.png" border="0" usemap="#aEntityManager_coll__map" alt="Collaboration graph"/></div>
 <map name="aEntityManager_coll__map" id="aEntityManager_coll__map">
-<area shape="rect" title="Clase EntityManager." alt="" coords="350,222,466,250"/>
+<area shape="rect" title="Gestor de entidades del motor de juego ECS." alt="" coords="350,222,466,250"/>
 <area shape="rect" href="../../d3/d09/structSlotmap.html" title=" " alt="" coords="17,5,221,50"/>
 <area shape="poly" title=" " alt="" coords="218,53,275,80,303,97,327,118,351,144,372,172,401,220,397,223,368,175,347,147,324,122,300,102,273,85,216,58"/>
 <area shape="rect" href="../../d3/d09/structSlotmap.html" title=" " alt="" coords="13,75,225,119"/>
@@ -140,9 +140,9 @@ Diagrama de colaboración de EntityManager:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
 <tr class="memitem:af388badd637708c1a3e0e05b3b8ac674" id="r_af388badd637708c1a3e0e05b3b8ac674"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af388badd637708c1a3e0e05b3b8ac674">EntityManager</a> (std::size_t defaultSize=100)</td></tr>
-<tr class="memdesc:af388badd637708c1a3e0e05b3b8ac674"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor de <a class="el" href="../../dd/d5f/classEntityManager.html" title="Clase EntityManager.">EntityManager</a>.  <br /></td></tr>
+<tr class="memdesc:af388badd637708c1a3e0e05b3b8ac674"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor de <a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>.  <br /></td></tr>
 <tr class="separator:af388badd637708c1a3e0e05b3b8ac674"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a959581d07ed086abc2d9547f443b5a3b" id="r_a959581d07ed086abc2d9547f443b5a3b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a959581d07ed086abc2d9547f443b5a3b">createEntity</a> (EntityType type)</td></tr>
+<tr class="memitem:a959581d07ed086abc2d9547f443b5a3b" id="r_a959581d07ed086abc2d9547f443b5a3b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a959581d07ed086abc2d9547f443b5a3b">createEntity</a> (<a class="el" href="../../d4/da0/Entity_8h.html#ad79a57ed3105eb60d991a1aeb4a9dc44">EntityType</a> type)</td></tr>
 <tr class="memdesc:a959581d07ed086abc2d9547f443b5a3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea una nueva entidad.  <br /></td></tr>
 <tr class="separator:a959581d07ed086abc2d9547f443b5a3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a960984a2dad638a8745a24328ebb7c56" id="r_a960984a2dad638a8745a24328ebb7c56"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a960984a2dad638a8745a24328ebb7c56">createEntityComponents</a> (<a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entity, const <a class="el" href="../../da/d45/structfisicaComponent.html">fisicaComponent</a> &amp;fisica, const <a class="el" href="../../dd/d0f/structrenderComponent.html">renderComponent</a> &amp;render, const <a class="el" href="../../d6/d54/structpowerUpComponent.html">powerUpComponent</a> &amp;powerUp, const <a class="el" href="../../d4/dc4/structsoundComponent.html">soundComponent</a> &amp;sound, const <a class="el" href="../../d3/da8/structbombaComponent.html">bombaComponent</a> &amp;bomba, const <a class="el" href="../../d9/d44/structiaComponent.html">iaComponent</a> &amp;, const <a class="el" href="../../df/d5c/structbuttonComponent.html">buttonComponent</a> &amp;button)</td></tr>
@@ -157,19 +157,19 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:a6106ec86c3c703f8885e53d0cde23688" id="r_a6106ec86c3c703f8885e53d0cde23688"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6106ec86c3c703f8885e53d0cde23688">getEntities</a> ()</td></tr>
 <tr class="memdesc:a6106ec86c3c703f8885e53d0cde23688"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve todas las entidades.  <br /></td></tr>
 <tr class="separator:a6106ec86c3c703f8885e53d0cde23688"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abcfb5781f75779387f35bac80d78af32" id="r_abcfb5781f75779387f35bac80d78af32"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abcfb5781f75779387f35bac80d78af32">forEach</a> (EntityType tipo, std::function&lt; void(<a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;)&gt; func)</td></tr>
+<tr class="memitem:abcfb5781f75779387f35bac80d78af32" id="r_abcfb5781f75779387f35bac80d78af32"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abcfb5781f75779387f35bac80d78af32">forEach</a> (<a class="el" href="../../d4/da0/Entity_8h.html#ad79a57ed3105eb60d991a1aeb4a9dc44">EntityType</a> tipo, std::function&lt; void(<a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;)&gt; func)</td></tr>
 <tr class="memdesc:abcfb5781f75779387f35bac80d78af32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aplica una función a cada entidad de un tipo específico.  <br /></td></tr>
 <tr class="separator:abcfb5781f75779387f35bac80d78af32"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab30f05366d105789d1a516d26e9cdb2d" id="r_ab30f05366d105789d1a516d26e9cdb2d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab30f05366d105789d1a516d26e9cdb2d">getEntityOfType</a> (EntityType tipo)</td></tr>
+<tr class="memitem:ab30f05366d105789d1a516d26e9cdb2d" id="r_ab30f05366d105789d1a516d26e9cdb2d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab30f05366d105789d1a516d26e9cdb2d">getEntityOfType</a> (<a class="el" href="../../d4/da0/Entity_8h.html#ad79a57ed3105eb60d991a1aeb4a9dc44">EntityType</a> tipo)</td></tr>
 <tr class="memdesc:ab30f05366d105789d1a516d26e9cdb2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene la primera entidad de un tipo específico.  <br /></td></tr>
 <tr class="separator:ab30f05366d105789d1a516d26e9cdb2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a18bcc6ad97b152f5a132f26bebdf82ce" id="r_a18bcc6ad97b152f5a132f26bebdf82ce"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a18bcc6ad97b152f5a132f26bebdf82ce">getPinturaId</a> (int entityId)</td></tr>
 <tr class="memdesc:a18bcc6ad97b152f5a132f26bebdf82ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Te devuelve el numero con el cual esta pintando el modo pintura esa partida una entidad.  <br /></td></tr>
 <tr class="separator:a18bcc6ad97b152f5a132f26bebdf82ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" id="r_a0ff6a4d59d9c6e7bf8d08e1ef1cc2129"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129">getEntitiesByType</a> (EntityType tipo)</td></tr>
+<tr class="memitem:a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" id="r_a0ff6a4d59d9c6e7bf8d08e1ef1cc2129"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129">getEntitiesByType</a> (<a class="el" href="../../d4/da0/Entity_8h.html#ad79a57ed3105eb60d991a1aeb4a9dc44">EntityType</a> tipo)</td></tr>
 <tr class="memdesc:a0ff6a4d59d9c6e7bf8d08e1ef1cc2129"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve todas las entidades de un tipo específico.  <br /></td></tr>
 <tr class="separator:a0ff6a4d59d9c6e7bf8d08e1ef1cc2129"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a133c2417009c7ca66869baee0e1ba751" id="r_a133c2417009c7ca66869baee0e1ba751"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="../../d3/db3/structEntity.html">Entity</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a133c2417009c7ca66869baee0e1ba751">getEntitiesByTypePunteros</a> (EntityType tipo)</td></tr>
+<tr class="memitem:a133c2417009c7ca66869baee0e1ba751" id="r_a133c2417009c7ca66869baee0e1ba751"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="../../d3/db3/structEntity.html">Entity</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a133c2417009c7ca66869baee0e1ba751">getEntitiesByTypePunteros</a> (<a class="el" href="../../d4/da0/Entity_8h.html#ad79a57ed3105eb60d991a1aeb4a9dc44">EntityType</a> tipo)</td></tr>
 <tr class="memdesc:a133c2417009c7ca66869baee0e1ba751"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene punteros a todas las entidades de un tipo específico.  <br /></td></tr>
 <tr class="separator:a133c2417009c7ca66869baee0e1ba751"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac4bdee989902b17996ab53b9db680805" id="r_ac4bdee989902b17996ab53b9db680805"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac4bdee989902b17996ab53b9db680805">getEntity</a> (int entityId)</td></tr>
@@ -187,8 +187,8 @@ std::vector&lt; <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &
 <tr class="memitem:aa28bee645fade7cf75af57d26f2a2286" id="r_aa28bee645fade7cf75af57d26f2a2286"><td class="memItemLeft" align="right" valign="top"><a id="aa28bee645fade7cf75af57d26f2a2286" name="aa28bee645fade7cf75af57d26f2a2286"></a>
 const std::vector&lt; <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>getBombs</b> ()</td></tr>
 <tr class="separator:aa28bee645fade7cf75af57d26f2a2286"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae11b5f4bcd99cc83916a404444786ad7" id="r_ae11b5f4bcd99cc83916a404444786ad7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae11b5f4bcd99cc83916a404444786ad7">forEachErase</a> (EntityType tipo)</td></tr>
-<tr class="memdesc:ae11b5f4bcd99cc83916a404444786ad7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aplica una función a cada entidad de un tipo específico y las elimina.  <br /></td></tr>
+<tr class="memitem:ae11b5f4bcd99cc83916a404444786ad7" id="r_ae11b5f4bcd99cc83916a404444786ad7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae11b5f4bcd99cc83916a404444786ad7">forEachErase</a> (<a class="el" href="../../d4/da0/Entity_8h.html#ad79a57ed3105eb60d991a1aeb4a9dc44">EntityType</a> tipo)</td></tr>
+<tr class="memdesc:ae11b5f4bcd99cc83916a404444786ad7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina todas las entidades de cierto tipo.  <br /></td></tr>
 <tr class="separator:ae11b5f4bcd99cc83916a404444786ad7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac62f1107f287028debc62738faa6605d" id="r_ac62f1107f287028debc62738faa6605d"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac62f1107f287028debc62738faa6605d">getAllEntitiesInGame</a> ()</td></tr>
 <tr class="memdesc:ac62f1107f287028debc62738faa6605d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Te busca todos las entidades de la partida.  <br /></td></tr>
@@ -226,8 +226,8 @@ Atributos públicos</h2></td></tr>
 <tr class="separator:a210992d57b909fc54f386b77e1ca8bd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
-<div class="textblock"><p>Clase <a class="el" href="../../dd/d5f/classEntityManager.html" title="Clase EntityManager.">EntityManager</a>. </p>
-<p>Esta clase actúa como un gestor centralizado para las entidades del juego y sus componentes. Es responsable de crear, gestionar y eliminar entidades, así como de asociarles componentes. </p>
+<div class="textblock"><p>Gestor de entidades del motor de juego ECS. </p>
+<p>Administra la creación, actualización y eliminación de entidades en el juego, además de manejar sus componentes asociados mediante estructuras tipo slotmap. </p>
 </div><h2 class="groupheader">Documentación de constructores y destructores</h2>
 <a id="af388badd637708c1a3e0e05b3b8ac674" name="af388badd637708c1a3e0e05b3b8ac674"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af388badd637708c1a3e0e05b3b8ac674">&#9670;&#160;</a></span>EntityManager()</h2>
@@ -244,19 +244,11 @@ Atributos públicos</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Constructor de <a class="el" href="../../dd/d5f/classEntityManager.html" title="Clase EntityManager.">EntityManager</a>. </p>
-<p>Constructor de la clase <a class="el" href="../../dd/d5f/classEntityManager.html" title="Clase EntityManager.">EntityManager</a>.</p>
+<p>Constructor de <a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </p>
 <p>Inicializa el gestor de entidades con un tamaño inicial predeterminado.</p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">defaultSize</td><td>Tamaño inicial para la reserva de espacio en el vector de entidades (por defecto 100).</td></tr>
-  </table>
-  </dd>
-</dl>
-<p>Inicializa la lista de entidades y reserva espacio para evitar múltiples realocaciones.</p>
-<dl class="params"><dt>Parámetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">defaultSize</td><td>Tamaño inicial para la reserva de la lista de entidades. </td></tr>
+    <tr><td class="paramname">defaultSize</td><td>Tamaño inicial para la reserva de espacio en el vector de entidades (por defecto 100). </td></tr>
   </table>
   </dd>
 </dl>
@@ -280,9 +272,7 @@ Atributos públicos</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Elimina todas las entidades y componentes. </p>
-<p>Elimina todas las entidades y sus componentes asociados.</p>
-<p>Borra todas las entidades y sus componentes asociados, y reinicia el contador de IDs.</p>
-<p>Borra todas las entidades y reinicia el contador de IDs para nuevas entidades. </p>
+<p>Borra todas las entidades y sus componentes asociados, y reinicia el contador de IDs. </p>
 
 </div>
 </div>
@@ -295,7 +285,7 @@ Atributos públicos</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp; EntityManager::createEntity </td>
           <td>(</td>
-          <td class="paramtype">EntityType</td>          <td class="paramname"><span class="paramname"><em>type</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="../../d4/da0/Entity_8h.html#ad79a57ed3105eb60d991a1aeb4a9dc44">EntityType</a></td>          <td class="paramname"><span class="paramname"><em>type</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -309,15 +299,19 @@ Atributos públicos</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Devuelve</dt><dd>Referencia a la entidad recién creada.</dd></dl>
-<p>Crea y configura una entidad asignándole un identificador único y el tipo especificado.</p>
-<dl class="params"><dt>Parámetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">type</td><td>Tipo de la entidad. </td></tr>
-  </table>
-  </dd>
-</dl>
 <dl class="section return"><dt>Devuelve</dt><dd>Referencia a la entidad recién creada. </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dd/d5f/classEntityManager_a959581d07ed086abc2d9547f443b5a3b_icgraph.png" border="0" usemap="#add/d5f/classEntityManager_a959581d07ed086abc2d9547f443b5a3b_icgraph" alt=""/></div>
+<map name="add/d5f/classEntityManager_a959581d07ed086abc2d9547f443b5a3b_icgraph" id="add/d5f/classEntityManager_a959581d07ed086abc2d9547f443b5a3b_icgraph">
+<area shape="rect" title="Crea una nueva entidad." alt="" coords="431,14,634,42"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#ad4c9f5e3358361d9f0a687d50c651170" title="Procesa la aparición de un power&#45;up tras la destrucción de un bloque." alt="" coords="235,5,383,50"/>
+<area shape="poly" title=" " alt="" coords="415,30,383,30,383,25,415,25"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#a5afd698dcef8d681a33d669688c600fb" title="Maneja la explosión de una bomba y su efecto en bloques destructibles." alt="" coords="5,5,187,50"/>
+<area shape="poly" title=" " alt="" coords="219,30,187,30,187,25,219,25"/>
+</map>
+</div>
 
 </div>
 </div>
@@ -380,23 +374,22 @@ Atributos públicos</h2></td></tr>
     <tr><td class="paramname">powerUp</td><td>Componente de power-up. </td></tr>
     <tr><td class="paramname">sound</td><td>Componente de sonido. </td></tr>
     <tr><td class="paramname">bomba</td><td>Componente de bomba. </td></tr>
-    <tr><td class="paramname">ia</td><td>Componente de IA.</td></tr>
+    <tr><td class="paramname">ia</td><td>Componente de IA. </td></tr>
   </table>
   </dd>
 </dl>
-<p>Vincula los componentes de física, renderizado, power-up, sonido, bomba e IA a la entidad, asignando claves únicas para cada componente.</p>
-<dl class="params"><dt>Parámetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">entity</td><td>Referencia a la entidad a la que se asignarán los componentes. </td></tr>
-    <tr><td class="paramname">fisica</td><td>Componente de física. </td></tr>
-    <tr><td class="paramname">render</td><td>Componente de renderizado. </td></tr>
-    <tr><td class="paramname">powerUp</td><td>Componente de power-up. </td></tr>
-    <tr><td class="paramname">sound</td><td>Componente de sonido. </td></tr>
-    <tr><td class="paramname">bomba</td><td>Componente de bomba. </td></tr>
-    <tr><td class="paramname">bt</td><td>Componente de IA. </td></tr>
-  </table>
-  </dd>
-</dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dd/d5f/classEntityManager_a960984a2dad638a8745a24328ebb7c56_icgraph.png" border="0" usemap="#add/d5f/classEntityManager_a960984a2dad638a8745a24328ebb7c56_icgraph" alt=""/></div>
+<map name="add/d5f/classEntityManager_a960984a2dad638a8745a24328ebb7c56_icgraph" id="add/d5f/classEntityManager_a960984a2dad638a8745a24328ebb7c56_icgraph">
+<area shape="rect" title="Asocia componentes a una entidad." alt="" coords="431,5,634,50"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#ad4c9f5e3358361d9f0a687d50c651170" title="Procesa la aparición de un power&#45;up tras la destrucción de un bloque." alt="" coords="235,5,383,50"/>
+<area shape="poly" title=" " alt="" coords="415,30,383,30,383,25,415,25"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#a5afd698dcef8d681a33d669688c600fb" title="Maneja la explosión de una bomba y su efecto en bloques destructibles." alt="" coords="5,5,187,50"/>
+<area shape="poly" title=" " alt="" coords="219,30,187,30,187,25,219,25"/>
+</map>
+</div>
 
 </div>
 </div>
@@ -436,15 +429,7 @@ Atributos públicos</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Elimina una entidad. </p>
-<p>Elimina una entidad y sus componentes asociados.</p>
 <p>Elimina una entidad específica junto con todos sus componentes asociados.</p>
-<dl class="params"><dt>Parámetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">entityId</td><td>Identificador único de la entidad a eliminar.</td></tr>
-  </table>
-  </dd>
-</dl>
-<p>Busca la entidad por su identificador único y, si se encuentra, elimina todos sus componentes válidos (física, renderizado, power-up, sonido, bomba, IA) y la remueve del vector de entidades.</p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
     <tr><td class="paramname">entityId</td><td>Identificador único de la entidad a eliminar. </td></tr>
@@ -466,9 +451,15 @@ Gráfico de llamadas a esta función:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dd/d5f/classEntityManager_ada57b887837164077d05e667ba8d5b3f_icgraph.png" border="0" usemap="#add/d5f/classEntityManager_ada57b887837164077d05e667ba8d5b3f_icgraph" alt=""/></div>
 <map name="add/d5f/classEntityManager_ada57b887837164077d05e667ba8d5b3f_icgraph" id="add/d5f/classEntityManager_ada57b887837164077d05e667ba8d5b3f_icgraph">
-<area shape="rect" title="Elimina una entidad." alt="" coords="263,5,461,33"/>
-<area shape="rect" href="../../dd/d5f/classEntityManager.html#ae11b5f4bcd99cc83916a404444786ad7" title="Aplica una función a cada entidad de un tipo específico y las elimina." alt="" coords="5,5,215,33"/>
-<area shape="poly" title=" " alt="" coords="247,22,215,22,215,16,247,16"/>
+<area shape="rect" title="Elimina una entidad." alt="" coords="452,83,650,111"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#a5afd698dcef8d681a33d669688c600fb" title="Maneja la explosión de una bomba y su efecto en bloques destructibles." alt="" coords="209,5,390,50"/>
+<area shape="poly" title=" " alt="" coords="483,81,382,53,384,48,484,76"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#ab98a10ecafcc3707d8e4825fd3a64cfe" title="Verifica y aplica colisión de personaje con power&#45;ups." alt="" coords="197,75,402,119"/>
+<area shape="poly" title=" " alt="" coords="436,100,403,100,403,94,436,94"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#ae11b5f4bcd99cc83916a404444786ad7" title="Elimina todas las entidades de cierto tipo." alt="" coords="195,143,404,171"/>
+<area shape="poly" title=" " alt="" coords="476,118,361,145,360,140,475,112"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a8e8bd3c55c40115a5cd7d93f31bda1b1" title="Verifica colisiones de personajes con power&#45;ups y llama a las funciones para que se le aplique." alt="" coords="5,75,147,119"/>
+<area shape="poly" title=" " alt="" coords="181,100,147,100,147,94,181,94"/>
 </map>
 </div>
 
@@ -483,7 +474,7 @@ Gráfico de llamadas a esta función:</div>
         <tr>
           <td class="memname">void EntityManager::forEach </td>
           <td>(</td>
-          <td class="paramtype">EntityType</td>          <td class="paramname"><span class="paramname"><em>tipo</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d4/da0/Entity_8h.html#ad79a57ed3105eb60d991a1aeb4a9dc44">EntityType</a></td>          <td class="paramname"><span class="paramname"><em>tipo</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -514,18 +505,16 @@ Gráfico de llamadas a esta función:</div>
         <tr>
           <td class="memname">void EntityManager::forEachErase </td>
           <td>(</td>
-          <td class="paramtype">EntityType</td>          <td class="paramname"><span class="paramname"><em>tipo</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="../../d4/da0/Entity_8h.html#ad79a57ed3105eb60d991a1aeb4a9dc44">EntityType</a></td>          <td class="paramname"><span class="paramname"><em>tipo</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Aplica una función a cada entidad de un tipo específico y las elimina. </p>
-<p>Itera sobre todas las entidades y, si coinciden con el tipo especificado, aplica la función dada y luego elimina la entidad.</p>
+<p>Elimina todas las entidades de cierto tipo. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">tipo</td><td>Tipo de entidad a filtrar. </td></tr>
-    <tr><td class="paramname">func</td><td>Función a aplicar a cada entidad filtrada. </td></tr>
+    <tr><td class="paramname">tipo</td><td>Tipo de entidad. </td></tr>
   </table>
   </dd>
 </dl>
@@ -534,7 +523,7 @@ Gráfico de llamadas de esta función:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dd/d5f/classEntityManager_ae11b5f4bcd99cc83916a404444786ad7_cgraph.png" border="0" usemap="#add/d5f/classEntityManager_ae11b5f4bcd99cc83916a404444786ad7_cgraph" alt=""/></div>
 <map name="add/d5f/classEntityManager_ae11b5f4bcd99cc83916a404444786ad7_cgraph" id="add/d5f/classEntityManager_ae11b5f4bcd99cc83916a404444786ad7_cgraph">
-<area shape="rect" title="Aplica una función a cada entidad de un tipo específico y las elimina." alt="" coords="5,5,215,33"/>
+<area shape="rect" title="Elimina todas las entidades de cierto tipo." alt="" coords="5,5,215,33"/>
 <area shape="rect" href="../../dd/d5f/classEntityManager.html#ada57b887837164077d05e667ba8d5b3f" title="Elimina una entidad." alt="" coords="263,5,461,33"/>
 <area shape="poly" title=" " alt="" coords="215,16,247,16,247,22,215,22"/>
 <area shape="rect" href="../../dd/d5f/classEntityManager.html#ac4bdee989902b17996ab53b9db680805" title="Obtiene una entidad por su ID." alt="" coords="509,5,692,33"/>
@@ -560,8 +549,7 @@ Gráfico de llamadas de esta función:</div>
 </div><div class="memdoc">
 
 <p>Te busca todos las entidades de la partida. </p>
-<p>Devuelve todas las entidades de la partida.</p>
-<dl class="section return"><dt>Devuelve</dt><dd>Vector con todas las entidades activas en el juego. </dd></dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Vector con todas las entidades en juego. </dd></dl>
 
 </div>
 </div>
@@ -581,9 +569,35 @@ Gráfico de llamadas de esta función:</div>
 </div><div class="memdoc">
 
 <p>Devuelve todas las entidades. </p>
-<dl class="section return"><dt>Devuelve</dt><dd>Vector que contiene todas las entidades.</dd>
-<dd>
-Un vector con todas las entidades almacenadas. </dd></dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Vector que contiene todas las entidades. </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dd/d5f/classEntityManager_a6106ec86c3c703f8885e53d0cde23688_icgraph.png" border="0" usemap="#add/d5f/classEntityManager_a6106ec86c3c703f8885e53d0cde23688_icgraph" alt=""/></div>
+<map name="add/d5f/classEntityManager_a6106ec86c3c703f8885e53d0cde23688_icgraph" id="add/d5f/classEntityManager_a6106ec86c3c703f8885e53d0cde23688_icgraph">
+<area shape="rect" title="Devuelve todas las entidades." alt="" coords="962,182,1156,210"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#ae41e9f7d359a8145af7db2b552da094b" title="Verifica si hay colisión entre jugador y bombas." alt="" coords="729,65,893,110"/>
+<area shape="poly" title=" " alt="" coords="1017,176,913,125,883,113,885,108,915,120,1020,172"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#ab98a10ecafcc3707d8e4825fd3a64cfe" title="Verifica y aplica colisión de personaje con power&#45;ups." alt="" coords="708,135,914,179"/>
+<area shape="poly" title=" " alt="" coords="951,182,914,176,915,170,951,176"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#a63efceb9238ec80129ac728f7638e22a" title="Verifica colisiones entre personajes (jugador o NPC) y rastros de explosión." alt="" coords="716,204,906,265"/>
+<area shape="poly" title=" " alt="" coords="952,215,907,222,906,217,951,210"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#af227c08e2760a31d02524885deb9596b" title="Actualiza la posición del NPC basándose en las velocidades." alt="" coords="733,289,889,334"/>
+<area shape="poly" title=" " alt="" coords="1024,220,973,250,915,279,885,291,883,286,913,275,970,245,1021,216"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a3f2ec28450687559edeaa7a27984b49f" title="Verifica si una entidad colisiona con bloques (bloques destruibles, indetsruibles y bombas) del mapa." alt="" coords="500,65,660,110"/>
+<area shape="poly" title=" " alt="" coords="714,90,661,90,661,85,714,85"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a93e94e03403a3931128bef20ada610f2" title="Ajusta el movimiento lateral del Player cuando choca (divide la siguienteBB en mitades izquierda/dere..." alt="" coords="235,5,450,50"/>
+<area shape="poly" title=" " alt="" coords="485,66,433,53,434,48,486,61"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a633c1f1d76294f37fe02a8a04d728790" title="Mueve al Player por teclado (Arriba, abajo, izquierda, derecha)" alt="" coords="5,65,185,110"/>
+<area shape="poly" title=" " alt="" coords="485,90,185,90,185,85,485,85"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a8ccbb46d8295eb3e2a5fc407104b11c3" title="Ajusta el movimiento vertical del Player cuando choca (divide la siguienteBB en mitades arriba/abajo)..." alt="" coords="233,125,452,170"/>
+<area shape="poly" title=" " alt="" coords="486,114,434,127,433,122,485,109"/>
+<area shape="poly" title=" " alt="" coords="234,57,186,69,184,63,232,52"/>
+<area shape="poly" title=" " alt="" coords="232,124,184,112,186,107,234,119"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a8e8bd3c55c40115a5cd7d93f31bda1b1" title="Verifica colisiones de personajes con power&#45;ups y llama a las funciones para que se le aplique." alt="" coords="510,135,651,179"/>
+<area shape="poly" title=" " alt="" coords="693,160,651,160,651,154,693,154"/>
+</map>
+</div>
 
 </div>
 </div>
@@ -596,22 +610,13 @@ Un vector con todas las entidades almacenadas. </dd></dl>
         <tr>
           <td class="memname">std::vector&lt; <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &gt; EntityManager::getEntitiesByType </td>
           <td>(</td>
-          <td class="paramtype">EntityType</td>          <td class="paramname"><span class="paramname"><em>tipo</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="../../d4/da0/Entity_8h.html#ad79a57ed3105eb60d991a1aeb4a9dc44">EntityType</a></td>          <td class="paramname"><span class="paramname"><em>tipo</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Devuelve todas las entidades de un tipo específico. </p>
-<p>Obtiene todas las entidades de un tipo específico.</p>
-<dl class="params"><dt>Parámetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">tipo</td><td>Tipo de entidad a buscar. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Devuelve</dt><dd>Vector con todas las entidades del tipo especificado.</dd></dl>
-<p>Filtra y devuelve un vector con todas las entidades que tengan el tipo especificado.</p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
     <tr><td class="paramname">tipo</td><td>Tipo de entidad a buscar. </td></tr>
@@ -619,6 +624,98 @@ Un vector con todas las entidades almacenadas. </dd></dl>
   </dd>
 </dl>
 <dl class="section return"><dt>Devuelve</dt><dd>Vector con todas las entidades del tipo especificado. </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dd/d5f/classEntityManager_a0ff6a4d59d9c6e7bf8d08e1ef1cc2129_icgraph.png" border="0" usemap="#add/d5f/classEntityManager_a0ff6a4d59d9c6e7bf8d08e1ef1cc2129_icgraph" alt=""/></div>
+<map name="add/d5f/classEntityManager_a0ff6a4d59d9c6e7bf8d08e1ef1cc2129_icgraph" id="add/d5f/classEntityManager_a0ff6a4d59d9c6e7bf8d08e1ef1cc2129_icgraph">
+<area shape="rect" title="Devuelve todas las entidades de un tipo específico." alt="" coords="1358,369,1552,413"/>
+<area shape="rect" href="../../dc/d4d/classFisicaSystem.html#a871f452ee33c82c80e39b8b6841ffda0" title="Actualiza el estado de estuneo de los NPCs." alt="" coords="1101,191,1280,236"/>
+<area shape="poly" title=" " alt="" coords="1426,358,1375,303,1343,275,1309,251,1279,237,1281,232,1311,246,1347,271,1379,299,1430,355"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#a27d07fccdf7d299958fb82f45e4acd62" title="Actualiza los rastros de explosión, eliminando aquellos cuya duración ha expirado." alt="" coords="1091,53,1290,97"/>
+<area shape="poly" title=" " alt="" coords="1442,354,1425,300,1398,234,1360,168,1336,138,1308,112,1288,99,1291,94,1312,108,1340,135,1364,165,1403,232,1431,298,1447,353"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#a5afd698dcef8d681a33d669688c600fb" title="Maneja la explosión de una bomba y su efecto en bloques destructibles." alt="" coords="558,294,739,339"/>
+<area shape="poly" title=" " alt="" coords="1414,425,1366,453,1311,475,1244,489,1191,492,1137,487,1070,475,962,449,857,413,764,374,694,342,696,337,766,370,858,408,963,443,1071,470,1138,481,1191,487,1244,484,1309,470,1364,448,1411,420"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#a4c67cf54a90f1026efcbdd004d21c715" title="Calcula los bloques afectados por la explosión de una bomba." alt="" coords="844,122,992,167"/>
+<area shape="poly" title=" " alt="" coords="1449,354,1439,283,1416,196,1397,152,1374,110,1344,73,1308,43,1277,25,1249,14,1222,9,1196,9,1139,21,1072,43,1034,59,999,80,944,124,941,120,996,75,1032,54,1070,38,1138,16,1195,4,1222,3,1250,8,1280,20,1312,38,1348,69,1378,107,1402,150,1421,195,1444,282,1454,353"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#a9ef15d6a58509e8106e160d1c0369011" title="Verifica si la explosión alcanza otra bomba." alt="" coords="1083,122,1298,167"/>
+<area shape="poly" title=" " alt="" coords="1436,356,1416,315,1388,268,1352,221,1308,181,1288,169,1291,165,1312,177,1356,217,1392,265,1421,313,1441,354"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#a1ee1054679aa7f79853a2ccf1281eb73" title="Verifica si una explosión alcanza a un personaje o un rastro de fuego." alt="" coords="1071,330,1310,375"/>
+<area shape="poly" title=" " alt="" coords="1342,377,1310,373,1311,367,1343,372"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#a63efceb9238ec80129ac728f7638e22a" title="Verifica colisiones entre personajes (jugador o NPC) y rastros de explosión." alt="" coords="1096,399,1285,461"/>
+<area shape="poly" title=" " alt="" coords="1343,410,1286,419,1285,413,1342,405"/>
+<area shape="rect" href="../../dc/d4d/classFisicaSystem.html#a9ba99b0362ca615899e1012d41f25393" title="Comprueba si un foco ha estuneado a un NPC." alt="" coords="1072,261,1309,305"/>
+<area shape="poly" title=" " alt="" coords="1399,363,1309,320,1276,309,1278,303,1311,315,1402,358"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#addb080e30543206bb3656a1b73049853" title="Verifica si una bounding box colisiona con bloques destruibles." alt="" coords="1115,605,1266,649"/>
+<area shape="poly" title=" " alt="" coords="1440,428,1419,467,1390,512,1354,557,1312,595,1290,607,1267,616,1265,611,1288,602,1308,590,1350,553,1386,509,1414,465,1435,426"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#aa94614e8ab622e42f58e36e5d0e6cef3" title="Empuja la bomba en una dirección hasta que colisiona." alt="" coords="1120,535,1261,580"/>
+<area shape="poly" title=" " alt="" coords="1424,427,1374,474,1311,519,1262,541,1260,536,1309,514,1370,470,1421,423"/>
+<area shape="rect" href="../../dc/d4d/classFisicaSystem.html#a12f146e2eddd6e93205e75178b1bd243" title="Devuelve todos los rastros de explosión activos en el juego." alt="" coords="1091,674,1290,719"/>
+<area shape="poly" title=" " alt="" coords="1447,429,1429,482,1402,545,1363,609,1339,638,1312,664,1292,677,1289,672,1308,660,1335,635,1358,606,1397,543,1424,480,1442,428"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a8e8bd3c55c40115a5cd7d93f31bda1b1" title="Verifica colisiones de personajes con power&#45;ups y llama a las funciones para que se le aplique." alt="" coords="1120,743,1261,788"/>
+<area shape="poly" title=" " alt="" coords="1451,429,1437,495,1412,576,1394,619,1371,661,1344,699,1312,733,1288,749,1262,759,1260,754,1286,744,1308,729,1340,696,1367,658,1389,617,1407,575,1432,493,1446,428"/>
+<area shape="rect" href="../../dc/d4d/classFisicaSystem.html#ab243d0b024f2075f8d1616f49a5e2c4f" title="Actualiza todas las físicas." alt="" coords="838,235,998,262"/>
+<area shape="poly" title=" " alt="" coords="1086,230,999,241,998,236,1085,224"/>
+<area shape="poly" title=" " alt="" coords="870,178,687,296,684,291,867,173"/>
+<area shape="poly" title=" " alt="" coords="1068,147,993,147,993,142,1068,142"/>
+<area shape="poly" title=" " alt="" coords="1056,269,998,261,999,256,1056,263"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#afb6fc330b42f05c8c607d94086b805f2" title="Verifica si una bounding box colisiona con bloques del mapa (bloques destruibles, indetsruibles y bom..." alt="" coords="838,605,998,649"/>
+<area shape="poly" title=" " alt="" coords="1099,630,999,630,999,624,1099,624"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a3f2ec28450687559edeaa7a27984b49f" title="Verifica si una entidad colisiona con bloques (bloques destruibles, indetsruibles y bombas) del mapa." alt="" coords="568,535,728,580"/>
+<area shape="poly" title=" " alt="" coords="1100,652,1023,664,916,680,870,679,812,664,796,656,786,646,764,624,694,583,697,578,767,620,790,642,800,652,814,659,870,674,916,675,1022,659,1099,647"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a93e94e03403a3931128bef20ada610f2" title="Ajusta el movimiento lateral del Player cuando choca (divide la siguienteBB en mitades izquierda/dere..." alt="" coords="250,445,466,489"/>
+<area shape="poly" title=" " alt="" coords="558,533,431,493,433,487,560,528"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a633c1f1d76294f37fe02a8a04d728790" title="Mueve al Player por teclado (Arriba, abajo, izquierda, derecha)" alt="" coords="5,505,185,549"/>
+<area shape="poly" title=" " alt="" coords="552,555,185,535,185,529,553,550"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a8ccbb46d8295eb3e2a5fc407104b11c3" title="Ajusta el movimiento vertical del Player cuando choca (divide la siguienteBB en mitades arriba/abajo)..." alt="" coords="248,565,468,609"/>
+<area shape="poly" title=" " alt="" coords="553,570,468,579,468,573,552,565"/>
+<area shape="poly" title=" " alt="" coords="243,496,186,509,185,504,242,491"/>
+<area shape="poly" title=" " alt="" coords="242,563,185,550,186,545,243,558"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#ae41e9f7d359a8145af7db2b552da094b" title="Verifica si hay colisión entre jugador y bombas." alt="" coords="836,535,1000,580"/>
+<area shape="poly" title=" " alt="" coords="1104,560,1000,560,1000,555,1104,555"/>
+<area shape="poly" title=" " alt="" coords="821,560,729,560,729,555,821,555"/>
+<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#a1828280124455421b7fc0bb249ccb58f" title="Inicializa y añade las entidades a dibujar al motor grafico (jugador, bomba, bloque destructible etc...." alt="" coords="813,792,1023,820"/>
+<area shape="poly" title=" " alt="" coords="1091,727,1072,734,1003,764,946,794,944,789,1001,759,1070,729,1089,722"/>
+<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#a183e24855186dd62b72913274eab76be" title="Renderiza el menú de controles del juego." alt="" coords="558,754,738,799"/>
+<area shape="poly" title=" " alt="" coords="798,795,739,789,739,784,798,790"/>
+<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#a153fa64a90c018435814133e939e2e8e" title="Renderiza la pantalla de derrota." alt="" coords="531,823,765,850"/>
+<area shape="poly" title=" " alt="" coords="798,822,766,826,766,820,798,817"/>
+<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#ab560a86ca378741c2eee692ff35e2ecc" title="Inicializa todos los elementos del juego, incluyendo mapa, entidades, HUD y efectos visuales...." alt="" coords="546,875,750,902"/>
+<area shape="poly" title=" " alt="" coords="868,828,766,864,720,876,718,871,765,859,867,823"/>
+<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#a95efb4efa9c5d1392232906188cbf1a7" title="Renderiza el menú principal del juego." alt="" coords="546,927,750,954"/>
+<area shape="poly" title=" " alt="" coords="891,832,836,875,802,897,766,916,731,929,730,924,764,911,799,893,833,871,888,828"/>
+<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#ae714dac8d54b477a13c57530b421dbce" title="Renderiza el menú de opciones." alt="" coords="536,979,760,1006"/>
+<area shape="poly" title=" " alt="" coords="901,834,847,902,809,938,767,968,739,980,737,975,764,963,806,934,843,898,897,831"/>
+<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#a79e5a4cadbdf263425421a4da42357a3" title="Renderiza la pantalla de selección de personajes." alt="" coords="557,634,739,679"/>
+<area shape="poly" title=" " alt="" coords="889,783,834,738,764,693,737,682,739,677,767,689,837,734,892,779"/>
+<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#ab985eecd9d8a79ff263dad759797347a" title="Renderiza la pantalla de victoria." alt="" coords="554,703,743,730"/>
+<area shape="poly" title=" " alt="" coords="872,787,821,765,765,744,725,733,726,728,766,739,823,760,875,782"/>
+<area shape="rect" href="../../de/d73/classControles.html#acb07303cabfe33c51c37cc2e0b2fa41e" title="Renderiza la escena del menú de controles." alt="" coords="264,754,452,799"/>
+<area shape="poly" title=" " alt="" coords="542,779,453,779,453,774,542,774"/>
+<area shape="rect" href="../../de/d73/classControles.html#a6a8bf4aaca60358be713a0f0cdbd92ee" title="Renderiza la escena." alt="" coords="28,763,162,790"/>
+<area shape="poly" title=" " alt="" coords="248,779,162,779,162,774,248,774"/>
+<area shape="rect" href="../../dc/d53/classGameOver.html#a9e16f36510135474d199b5da4c3f9ebc" title="Renderiza la escena Game Over." alt="" coords="233,823,483,850"/>
+<area shape="poly" title=" " alt="" coords="516,839,483,839,483,834,516,834"/>
+<area shape="rect" href="../../dc/d53/classGameOver.html#aa14a67db1222028a9af82a9f05842b24" title="Implementación del método virtual de Escena para renderizado." alt="" coords="24,823,166,850"/>
+<area shape="poly" title=" " alt="" coords="217,839,166,839,166,834,217,834"/>
+<area shape="rect" href="../../d8/ddb/classMenu.html#acd82265d8fe0b4b6e1bae1439794d258" title="Renderiza todos los elementos visuales del menú. Se llama en cada frame después de la actualización." alt="" coords="267,927,449,954"/>
+<area shape="poly" title=" " alt="" coords="531,943,450,943,450,938,531,938"/>
+<area shape="rect" href="../../d8/ddb/classMenu.html#adc427e240092c292e74648d25be9c912" title="Método virtual sobrescrito de Escena. Renderiza el menú en cada frame." alt="" coords="41,927,149,954"/>
+<area shape="poly" title=" " alt="" coords="251,943,149,943,149,938,251,938"/>
+<area shape="rect" href="../../d6/d29/classAjustes.html#ad00b5dfa429194b458487d970184ec96" title="Renderiza el menú de ajustes en pantalla." alt="" coords="255,979,461,1006"/>
+<area shape="poly" title=" " alt="" coords="521,995,462,995,462,990,521,990"/>
+<area shape="rect" href="../../d6/d29/classAjustes.html#a740ca35ca8927bdbd81d332861047d13" title="Renderiza la escena." alt="" coords="35,979,155,1006"/>
+<area shape="poly" title=" " alt="" coords="239,995,155,995,155,990,239,990"/>
+<area shape="rect" href="../../d7/d0d/classSelecPersonajes.html#aebe294b48c6c0e172d73d9e5d525d1d2" title="Renderiza los elementos visuales de la escena." alt="" coords="255,634,460,679"/>
+<area shape="poly" title=" " alt="" coords="541,659,461,659,461,654,541,654"/>
+<area shape="rect" href="../../d7/d0d/classSelecPersonajes.html#acaf0bc796276d32cda8555ea138c8d56" title="Renderizado de la escena." alt="" coords="6,643,184,670"/>
+<area shape="poly" title=" " alt="" coords="240,659,184,659,184,654,240,654"/>
+<area shape="rect" href="../../df/d80/classWin.html#a62c108598af547d0cc172b47799f4cb2" title="Renderiza todos los elementos visuales del menú de victoria." alt="" coords="278,703,438,730"/>
+<area shape="poly" title=" " alt="" coords="538,719,438,719,438,714,538,714"/>
+<area shape="rect" href="../../df/d80/classWin.html#ab69f2cac2cabd30edb42db0216a07b77" title="Renderiza la escena de victoria (sobrescribe Escena::render)." alt="" coords="47,703,143,730"/>
+<area shape="poly" title=" " alt="" coords="262,719,144,719,144,714,262,714"/>
+</map>
+</div>
 
 </div>
 </div>
@@ -631,7 +728,7 @@ Un vector con todas las entidades almacenadas. </dd></dl>
         <tr>
           <td class="memname">std::vector&lt; <a class="el" href="../../d3/db3/structEntity.html">Entity</a> * &gt; EntityManager::getEntitiesByTypePunteros </td>
           <td>(</td>
-          <td class="paramtype">EntityType</td>          <td class="paramname"><span class="paramname"><em>tipo</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="../../d4/da0/Entity_8h.html#ad79a57ed3105eb60d991a1aeb4a9dc44">EntityType</a></td>          <td class="paramname"><span class="paramname"><em>tipo</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -664,7 +761,6 @@ Un vector con todas las entidades almacenadas. </dd></dl>
 </div><div class="memdoc">
 
 <p>Obtiene una entidad por su ID. </p>
-<p>Obtiene una entidad basada en su identificador único.</p>
 <p>Devuelve la entidad que coincide con el identificador único dado.</p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
@@ -675,21 +771,7 @@ Un vector con todas las entidades almacenadas. </dd></dl>
 <dl class="section return"><dt>Devuelve</dt><dd>Referencia a la entidad encontrada. </dd></dl>
 <dl class="exception"><dt>Excepciones</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">std::runtime_error</td><td>Si no se encuentra ninguna entidad con el ID especificado.</td></tr>
-  </table>
-  </dd>
-</dl>
-<p>Busca y devuelve la entidad que coincida con el identificador dado.</p>
-<dl class="params"><dt>Parámetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">entityId</td><td>Identificador único de la entidad. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Devuelve</dt><dd>Referencia a la entidad encontrada. </dd></dl>
-<dl class="exception"><dt>Excepciones</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname">std::runtime_error</td><td>si no se encuentra la entidad. </td></tr>
+    <tr><td class="paramname">std::runtime_error</td><td>Si no se encuentra ninguna entidad con el ID especificado. </td></tr>
   </table>
   </dd>
 </dl>
@@ -698,15 +780,36 @@ Gráfico de llamadas a esta función:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dd/d5f/classEntityManager_ac4bdee989902b17996ab53b9db680805_icgraph.png" border="0" usemap="#add/d5f/classEntityManager_ac4bdee989902b17996ab53b9db680805_icgraph" alt=""/></div>
 <map name="add/d5f/classEntityManager_ac4bdee989902b17996ab53b9db680805_icgraph" id="add/d5f/classEntityManager_ac4bdee989902b17996ab53b9db680805_icgraph">
-<area shape="rect" title="Obtiene una entidad por su ID." alt="" coords="558,57,741,85"/>
-<area shape="rect" href="../../dd/d5f/classEntityManager.html#ada57b887837164077d05e667ba8d5b3f" title="Elimina una entidad." alt="" coords="287,5,486,33"/>
-<area shape="poly" title=" " alt="" coords="561,56,460,36,461,31,562,51"/>
-<area shape="rect" href="../../dd/d5f/classEntityManager.html#a18bcc6ad97b152f5a132f26bebdf82ce" title="Te devuelve el numero con el cual esta pintando el modo pintura esa partida una entidad." alt="" coords="285,57,488,85"/>
-<area shape="poly" title=" " alt="" coords="543,74,488,74,488,68,543,68"/>
-<area shape="rect" href="../../d9/dc8/classFmodSoundEngine.html#aa8828cd35966dc3f9b1d0924423e9706" title="Detiene un sonido específico por su ID." alt="" coords="263,109,510,137"/>
-<area shape="poly" title=" " alt="" coords="562,91,461,111,460,106,561,86"/>
-<area shape="rect" href="../../dd/d5f/classEntityManager.html#ae11b5f4bcd99cc83916a404444786ad7" title="Aplica una función a cada entidad de un tipo específico y las elimina." alt="" coords="5,5,215,33"/>
-<area shape="poly" title=" " alt="" coords="272,22,215,22,215,16,272,16"/>
+<area shape="rect" title="Obtiene una entidad por su ID." alt="" coords="1053,203,1236,231"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#ae41e9f7d359a8145af7db2b552da094b" title="Verifica si hay colisión entre jugador y bombas." alt="" coords="799,65,963,110"/>
+<area shape="poly" title=" " alt="" coords="1113,195,1063,159,1004,125,962,109,964,104,1006,120,1066,155,1116,191"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#a4c67cf54a90f1026efcbdd004d21c715" title="Calcula los bloques afectados por la explosión de una bomba." alt="" coords="807,135,955,179"/>
+<area shape="poly" title=" " alt="" coords="1065,202,955,177,956,171,1067,197"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#ada57b887837164077d05e667ba8d5b3f" title="Elimina una entidad." alt="" coords="782,203,980,231"/>
+<area shape="poly" title=" " alt="" coords="1037,220,981,220,981,214,1037,214"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#a18bcc6ad97b152f5a132f26bebdf82ce" title="Te devuelve el numero con el cual esta pintando el modo pintura esa partida una entidad." alt="" coords="779,255,983,283"/>
+<area shape="poly" title=" " alt="" coords="1056,237,956,257,954,252,1055,232"/>
+<area shape="rect" href="../../d9/dc8/classFmodSoundEngine.html#aa8828cd35966dc3f9b1d0924423e9706" title="Detiene el sonido de una entidad específica por su ID." alt="" coords="757,307,1005,335"/>
+<area shape="poly" title=" " alt="" coords="1111,242,1062,270,1006,297,965,309,963,304,1004,292,1060,266,1108,237"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a3f2ec28450687559edeaa7a27984b49f" title="Verifica si una entidad colisiona con bloques (bloques destruibles, indetsruibles y bombas) del mapa." alt="" coords="524,65,685,110"/>
+<area shape="poly" title=" " alt="" coords="784,90,685,90,685,85,784,85"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a93e94e03403a3931128bef20ada610f2" title="Ajusta el movimiento lateral del Player cuando choca (divide la siguienteBB en mitades izquierda/dere..." alt="" coords="235,5,450,50"/>
+<area shape="poly" title=" " alt="" coords="509,69,443,53,444,48,510,63"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a633c1f1d76294f37fe02a8a04d728790" title="Mueve al Player por teclado (Arriba, abajo, izquierda, derecha)" alt="" coords="5,65,185,110"/>
+<area shape="poly" title=" " alt="" coords="509,90,185,90,185,85,509,85"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a8ccbb46d8295eb3e2a5fc407104b11c3" title="Ajusta el movimiento vertical del Player cuando choca (divide la siguienteBB en mitades arriba/abajo)..." alt="" coords="233,125,452,170"/>
+<area shape="poly" title=" " alt="" coords="510,112,444,127,443,122,509,107"/>
+<area shape="poly" title=" " alt="" coords="234,57,186,69,184,63,232,52"/>
+<area shape="poly" title=" " alt="" coords="232,124,184,112,186,107,234,119"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#a5afd698dcef8d681a33d669688c600fb" title="Maneja la explosión de una bomba y su efecto en bloques destructibles." alt="" coords="514,135,695,179"/>
+<area shape="poly" title=" " alt="" coords="791,160,696,160,696,154,791,154"/>
+<area shape="poly" title=" " alt="" coords="793,202,757,194,695,181,697,175,758,189,794,197"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#ab98a10ecafcc3707d8e4825fd3a64cfe" title="Verifica y aplica colisión de personaje con power&#45;ups." alt="" coords="502,204,707,249"/>
+<area shape="poly" title=" " alt="" coords="766,224,708,226,708,220,766,218"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#ae11b5f4bcd99cc83916a404444786ad7" title="Elimina todas las entidades de cierto tipo." alt="" coords="500,272,709,300"/>
+<area shape="poly" title=" " alt="" coords="792,237,758,246,710,264,670,274,669,269,709,258,757,241,791,232"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a8e8bd3c55c40115a5cd7d93f31bda1b1" title="Verifica colisiones de personajes con power&#45;ups y llama a las funciones para que se le aplique." alt="" coords="272,204,413,249"/>
+<area shape="poly" title=" " alt="" coords="486,229,414,229,414,224,486,224"/>
 </map>
 </div>
 
@@ -721,7 +824,7 @@ Gráfico de llamadas a esta función:</div>
         <tr>
           <td class="memname"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp; EntityManager::getEntityOfType </td>
           <td>(</td>
-          <td class="paramtype">EntityType</td>          <td class="paramname"><span class="paramname"><em>tipo</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="../../d4/da0/Entity_8h.html#ad79a57ed3105eb60d991a1aeb4a9dc44">EntityType</a></td>          <td class="paramname"><span class="paramname"><em>tipo</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -737,20 +840,7 @@ Gráfico de llamadas a esta función:</div>
 <dl class="section return"><dt>Devuelve</dt><dd>Referencia a la entidad encontrada. </dd></dl>
 <dl class="exception"><dt>Excepciones</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">std::runtime_error</td><td>Si no se encuentra ninguna entidad del tipo especificado.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="params"><dt>Parámetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">tipo</td><td>Tipo de entidad a buscar. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Devuelve</dt><dd>Referencia a la entidad encontrada. </dd></dl>
-<dl class="exception"><dt>Excepciones</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname">std::runtime_error</td><td>si no se encuentra ninguna entidad del tipo especificado. </td></tr>
+    <tr><td class="paramname">std::runtime_error</td><td>Si no se encuentra ninguna entidad del tipo especificado. </td></tr>
   </table>
   </dd>
 </dl>
@@ -773,22 +863,13 @@ Gráfico de llamadas a esta función:</div>
 </div><div class="memdoc">
 
 <p>Te devuelve el numero con el cual esta pintando el modo pintura esa partida una entidad. </p>
-<p>Obtiene el ID de pintura asociado a una entidad.</p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
     <tr><td class="paramname">entityId</td><td>id de la entidad </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Devuelve</dt><dd>int numero de la entidad asociado a la pintura</dd></dl>
-<p>Devuelve el número de la entidad asociado a la pintura en el modo pintura.</p>
-<dl class="params"><dt>Parámetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">entityId</td><td>ID de la entidad. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Devuelve</dt><dd>Número de la entidad asociado a la pintura. </dd></dl>
+<dl class="section return"><dt>Devuelve</dt><dd>int numero de la entidad asociado a la pintura </dd></dl>
 <div class="dynheader">
 Gráfico de llamadas de esta función:</div>
 <div class="dyncontent">
@@ -818,19 +899,10 @@ Gráfico de llamadas de esta función:</div>
 </div><div class="memdoc">
 
 <p>Calcula la posición en el mapa. </p>
-<p>Calcula la posición en el mapa a partir de una posición 3D.</p>
 <p>A partir de una posición 3D, calcula la posición en la cuadrícula (tile) correspondiente.</p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
     <tr><td class="paramname">position</td><td>Posición en 3D. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Devuelve</dt><dd>Posición en 2D (tile).</dd></dl>
-<p>A partir de una posición en 3D, calcula la posición en la cuadrícula (tile) correspondiente.</p>
-<dl class="params"><dt>Parámetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">position</td><td>Posición 3D. </td></tr>
   </table>
   </dd>
 </dl>

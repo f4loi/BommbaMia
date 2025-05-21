@@ -1,0 +1,5 @@
+<map id="ElMotorRaylib::animacionInicio" name="ElMotorRaylib::animacionInicio">
+<area shape="rect" id="Node000001" title="Ejecuta la animación de inicio del juego.Modifica los valores de la camara." alt="" coords="5,5,194,50"/>
+<area shape="rect" id="Node000002" href="$d0/d4c/classElMotorRaylib.html#a72aa86ef86ef42f74dcb7feb03793bbc" title="Devuelve el deltaTime fijo para cálculos constantes." alt="" coords="242,14,485,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,25,226,25,226,30,194,30"/>
+</map>

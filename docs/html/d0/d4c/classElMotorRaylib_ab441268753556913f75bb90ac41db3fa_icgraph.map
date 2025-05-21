@@ -1,0 +1,7 @@
+<map id="ElMotorRaylib::animacionInicio" name="ElMotorRaylib::animacionInicio">
+<area shape="rect" id="Node000001" title="Ejecuta la animación de inicio del juego.Modifica los valores de la camara." alt="" coords="562,5,750,50"/>
+<area shape="rect" id="Node000002" href="$d0/d4c/classElMotorRaylib.html#a22ffbd79890c2a42dfe1cf590c71bb54" title="Muestra las instrucciones con animación." alt="" coords="257,14,514,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="546,30,515,30,515,25,546,25"/>
+<area shape="rect" id="Node000003" href="$d0/d4c/classElMotorRaylib.html#ab560a86ca378741c2eee692ff35e2ecc" title="Inicializa todos los elementos del juego, incluyendo mapa, entidades, HUD y efectos visuales...." alt="" coords="5,14,209,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="241,30,209,30,209,25,241,25"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="MovementController::moverFoco" name="MovementController::moverFoco">
+<area shape="rect" id="Node000001" title="Mueve el foco o entidad actualizando velocidades y posiciones con input." alt="" coords="5,75,161,119"/>
+<area shape="rect" id="Node000002" href="$db/d60/classCollisionController.html#a9ada9d1db609fc270c57227f58ee9244" title="Verifica si el jugador colisiona con los bordes del mapa." alt="" coords="210,40,363,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,81,194,75,195,81,161,86"/>
+<area shape="rect" id="Node000005" href="$d0/d78/classMovementController.html#a69f50bab2db4f8af8224224e11dfd103" title="Actualiza la posición del Player según nextX y nextZ." alt="" coords="209,109,364,154"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="161,108,193,113,193,118,160,113"/>
+<area shape="rect" id="Node000003" href="$db/d60/classCollisionController.html#ac7f265e3e03df6cd5a2ad9b5d479ba30" title="Verifica si dos bounding boxes están colisionando." alt="" coords="433,5,595,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="363,48,417,40,418,45,364,53"/>
+<area shape="rect" id="Node000004" href="$db/d60/classCollisionController.html#a067b74b5b1768b5432ae152c51e89001" title="Obtiene posiciones de los bordes del mapa." alt="" coords="412,75,616,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="364,71,397,76,396,82,363,77"/>
+</map>

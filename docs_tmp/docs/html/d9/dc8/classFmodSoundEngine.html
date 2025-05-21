@@ -108,13 +108,18 @@ $(function(){initNavTree('d9/dc8/classFmodSoundEngine.html','../../'); initResiz
   <div class="headertitle"><div class="title">Referencia de la clase FmodSoundEngine</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Implementación del motor de sonido usando FMOD.  
+ <a href="#details">Más...</a></p>
+
+<p><code>#include &lt;<a class="el" href="../../d4/d61/FmodSoundEngine_8h_source.html">FmodSoundEngine.h</a>&gt;</code></p>
 <div class="dynheader">
 Diagrama de herencia de FmodSoundEngine</div>
 <div class="dyncontent">
 <div class="center"><img src="../../da/d29/classFmodSoundEngine__inherit__graph.png" border="0" usemap="#aFmodSoundEngine_inherit__map" alt="Inheritance graph"/></div>
 <map name="aFmodSoundEngine_inherit__map" id="aFmodSoundEngine_inherit__map">
-<area shape="rect" title=" " alt="" coords="5,81,148,109"/>
-<area shape="rect" href="../../d1/dfe/classAlmondSE.html" title="Interfaz para la fachada del motor de sonido." alt="" coords="33,5,120,33"/>
+<area shape="rect" title="Implementación del motor de sonido usando FMOD." alt="" coords="5,81,148,109"/>
+<area shape="rect" href="../../d1/dfe/classAlmondSE.html" title=" " alt="" coords="33,5,120,33"/>
 <area shape="poly" title=" " alt="" coords="79,49,79,81,74,81,74,49"/>
 </map>
 <center><span class="legend">[<a target="top" href="../../graph_legend.html">leyenda</a>]</span></center></div>
@@ -123,22 +128,25 @@ Diagrama de colaboración de FmodSoundEngine:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d8/dab/classFmodSoundEngine__coll__graph.png" border="0" usemap="#aFmodSoundEngine_coll__map" alt="Collaboration graph"/></div>
 <map name="aFmodSoundEngine_coll__map" id="aFmodSoundEngine_coll__map">
-<area shape="rect" title=" " alt="" coords="5,81,148,109"/>
-<area shape="rect" href="../../d1/dfe/classAlmondSE.html" title="Interfaz para la fachada del motor de sonido." alt="" coords="33,5,120,33"/>
+<area shape="rect" title="Implementación del motor de sonido usando FMOD." alt="" coords="5,81,148,109"/>
+<area shape="rect" href="../../d1/dfe/classAlmondSE.html" title=" " alt="" coords="33,5,120,33"/>
 <area shape="poly" title=" " alt="" coords="79,49,79,81,74,81,74,49"/>
 </map>
 <center><span class="legend">[<a target="top" href="../../graph_legend.html">leyenda</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
-<tr class="memitem:a5327624f02996c065adaa99d5630f7d1" id="r_a5327624f02996c065adaa99d5630f7d1"><td class="memItemLeft" align="right" valign="top"><a id="a5327624f02996c065adaa99d5630f7d1" name="a5327624f02996c065adaa99d5630f7d1"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>FmodSoundEngine</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;entityManager)</td></tr>
+<tr class="memitem:a5327624f02996c065adaa99d5630f7d1" id="r_a5327624f02996c065adaa99d5630f7d1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5327624f02996c065adaa99d5630f7d1">FmodSoundEngine</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;entityManager)</td></tr>
+<tr class="memdesc:a5327624f02996c065adaa99d5630f7d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor.  <br /></td></tr>
 <tr class="separator:a5327624f02996c065adaa99d5630f7d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a356876196629a1711f58814be3bf9804" id="r_a356876196629a1711f58814be3bf9804"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a356876196629a1711f58814be3bf9804">~FmodSoundEngine</a> () override</td></tr>
+<tr class="memdesc:a356876196629a1711f58814be3bf9804"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor.  <br /></td></tr>
+<tr class="separator:a356876196629a1711f58814be3bf9804"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9ca095c80bd035b8ce09e370aa3ef1bc" id="r_a9ca095c80bd035b8ce09e370aa3ef1bc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ca095c80bd035b8ce09e370aa3ef1bc">init</a> (const std::string &amp;configFilePath) override</td></tr>
-<tr class="memdesc:a9ca095c80bd035b8ce09e370aa3ef1bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa el motor de sonido.  <br /></td></tr>
+<tr class="memdesc:a9ca095c80bd035b8ce09e370aa3ef1bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa el sistema FMOD y carga configuración.  <br /></td></tr>
 <tr class="separator:a9ca095c80bd035b8ce09e370aa3ef1bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8033837fe6889d0bc2816dd061535efe" id="r_a8033837fe6889d0bc2816dd061535efe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8033837fe6889d0bc2816dd061535efe">shutdown</a> () override</td></tr>
-<tr class="memdesc:a8033837fe6889d0bc2816dd061535efe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detiene el motor de sonido.  <br /></td></tr>
+<tr class="memdesc:a8033837fe6889d0bc2816dd061535efe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finaliza el sistema FMOD y libera recursos.  <br /></td></tr>
 <tr class="separator:a8033837fe6889d0bc2816dd061535efe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab08f791140779b02bfaed5617156d0e5" id="r_ab08f791140779b02bfaed5617156d0e5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab08f791140779b02bfaed5617156d0e5">playSound</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entity) override</td></tr>
 <tr class="memdesc:ab08f791140779b02bfaed5617156d0e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reproduce el sonido asociado a una entidad.  <br /></td></tr>
@@ -150,40 +158,40 @@ Métodos públicos</h2></td></tr>
 <tr class="memdesc:ae3e5e2966b1819f6faccf29a22dccd49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pausa o reanuda el sonido asociado a una entidad.  <br /></td></tr>
 <tr class="separator:ae3e5e2966b1819f6faccf29a22dccd49"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aeb7eb2898bc2a60e37733c4fd16ec0ef" id="r_aeb7eb2898bc2a60e37733c4fd16ec0ef"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb7eb2898bc2a60e37733c4fd16ec0ef">updateSoundParameters</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entity) override</td></tr>
-<tr class="memdesc:aeb7eb2898bc2a60e37733c4fd16ec0ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza los parámetros del sonido asociado a una entidad.  <br /></td></tr>
+<tr class="memdesc:aeb7eb2898bc2a60e37733c4fd16ec0ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza parámetros dinámicos de sonido para una entidad.  <br /></td></tr>
 <tr class="separator:aeb7eb2898bc2a60e37733c4fd16ec0ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abac6f4ac2d2225b2b538ff4c03e9c66b" id="r_abac6f4ac2d2225b2b538ff4c03e9c66b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abac6f4ac2d2225b2b538ff4c03e9c66b">update</a> () override</td></tr>
-<tr class="memdesc:abac6f4ac2d2225b2b538ff4c03e9c66b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza el motor de sonido.  <br /></td></tr>
+<tr class="memdesc:abac6f4ac2d2225b2b538ff4c03e9c66b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza el sistema FMOD (debe llamarse periódicamente).  <br /></td></tr>
 <tr class="separator:abac6f4ac2d2225b2b538ff4c03e9c66b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad54f18cfd760e4e1b35157a6c53acb59" id="r_ad54f18cfd760e4e1b35157a6c53acb59"><td class="memItemLeft" align="right" valign="top"><a id="ad54f18cfd760e4e1b35157a6c53acb59" name="ad54f18cfd760e4e1b35157a6c53acb59"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>loadBank</b> (const std::string &amp;bankPath)</td></tr>
+<tr class="memitem:ad54f18cfd760e4e1b35157a6c53acb59" id="r_ad54f18cfd760e4e1b35157a6c53acb59"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad54f18cfd760e4e1b35157a6c53acb59">loadBank</a> (const std::string &amp;bankPath)</td></tr>
+<tr class="memdesc:ad54f18cfd760e4e1b35157a6c53acb59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carga un banco de sonido desde un archivo.  <br /></td></tr>
 <tr class="separator:ad54f18cfd760e4e1b35157a6c53acb59"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a45fd15a45c01427e9f866ec361bf7372" id="r_a45fd15a45c01427e9f866ec361bf7372"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a45fd15a45c01427e9f866ec361bf7372">setBusVolume</a> (const std::string &amp;busPath, float volume)</td></tr>
 <tr class="memdesc:a45fd15a45c01427e9f866ec361bf7372"><td class="mdescLeft">&#160;</td><td class="mdescRight">Establece el volumen de un bus de audio.  <br /></td></tr>
 <tr class="separator:a45fd15a45c01427e9f866ec361bf7372"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acfcf99fc7a3434c7362a7e3388e6804e" id="r_acfcf99fc7a3434c7362a7e3388e6804e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acfcf99fc7a3434c7362a7e3388e6804e">playUnaVez</a> (const std::string &amp;eventPath)</td></tr>
-<tr class="memdesc:acfcf99fc7a3434c7362a7e3388e6804e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reproduce un evento de sonido de forma única.  <br /></td></tr>
-<tr class="separator:acfcf99fc7a3434c7362a7e3388e6804e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a972e290cd335fca1b472eb05616c1a50" id="r_a972e290cd335fca1b472eb05616c1a50"><td class="memItemLeft" align="right" valign="top"><a id="a972e290cd335fca1b472eb05616c1a50" name="a972e290cd335fca1b472eb05616c1a50"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>unloadBank</b> (const std::string &amp;bankPath)</td></tr>
+<tr class="memitem:a5f8a31e58c80e3c0e626aacd7f573cf3" id="r_a5f8a31e58c80e3c0e626aacd7f573cf3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f8a31e58c80e3c0e626aacd7f573cf3">playUnaVez</a> (const std::string &amp;eventPath) override</td></tr>
+<tr class="memdesc:a5f8a31e58c80e3c0e626aacd7f573cf3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reproduce un evento de sonido único (sin seguimiento posterior).  <br /></td></tr>
+<tr class="separator:a5f8a31e58c80e3c0e626aacd7f573cf3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a972e290cd335fca1b472eb05616c1a50" id="r_a972e290cd335fca1b472eb05616c1a50"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a972e290cd335fca1b472eb05616c1a50">unloadBank</a> (const std::string &amp;bankPath)</td></tr>
+<tr class="memdesc:a972e290cd335fca1b472eb05616c1a50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Descarga un banco de sonido.  <br /></td></tr>
 <tr class="separator:a972e290cd335fca1b472eb05616c1a50"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa5dabd3c5b9f4f9b337c46c7a12447df" id="r_aa5dabd3c5b9f4f9b337c46c7a12447df"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa5dabd3c5b9f4f9b337c46c7a12447df">loadBanksForScene</a> (const std::string &amp;sceneName, const std::string &amp;jsonPath) override</td></tr>
-<tr class="memdesc:aa5dabd3c5b9f4f9b337c46c7a12447df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carga los bancos de audio para una escena específica.  <br /></td></tr>
+<tr class="memdesc:aa5dabd3c5b9f4f9b337c46c7a12447df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carga bancos de sonido específicos para una escena leyendo un archivo JSON.  <br /></td></tr>
 <tr class="separator:aa5dabd3c5b9f4f9b337c46c7a12447df"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afe3cf1de118dccf853c0a9c680f05317" id="r_afe3cf1de118dccf853c0a9c680f05317"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afe3cf1de118dccf853c0a9c680f05317">unloadBanksForScene</a> (const std::string &amp;sceneName, const std::string &amp;jsonPath) override</td></tr>
-<tr class="memdesc:afe3cf1de118dccf853c0a9c680f05317"><td class="mdescLeft">&#160;</td><td class="mdescRight">Descarga los bancos de audio para una escena específica.  <br /></td></tr>
+<tr class="memdesc:afe3cf1de118dccf853c0a9c680f05317"><td class="mdescLeft">&#160;</td><td class="mdescRight">Descarga bancos de sonido de una escena leyendo un archivo JSON.  <br /></td></tr>
 <tr class="separator:afe3cf1de118dccf853c0a9c680f05317"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1e65617fc8218f8f3d241d7fa6b1e273" id="r_a1e65617fc8218f8f3d241d7fa6b1e273"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1e65617fc8218f8f3d241d7fa6b1e273">loadAllBanks</a> (const std::string &amp;jsonPath)</td></tr>
-<tr class="memdesc:a1e65617fc8218f8f3d241d7fa6b1e273"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carga todos los bancos de audio definidos en el archivo JSON.  <br /></td></tr>
+<tr class="memdesc:a1e65617fc8218f8f3d241d7fa6b1e273"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carga todos los bancos definidos en un archivo JSON.  <br /></td></tr>
 <tr class="separator:a1e65617fc8218f8f3d241d7fa6b1e273"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3284066622dee608559f480bf1abf180" id="r_a3284066622dee608559f480bf1abf180"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3284066622dee608559f480bf1abf180">unloadAllBanks</a> ()</td></tr>
-<tr class="memdesc:a3284066622dee608559f480bf1abf180"><td class="mdescLeft">&#160;</td><td class="mdescRight">Descarga todos los bancos de audio cargados.  <br /></td></tr>
+<tr class="memdesc:a3284066622dee608559f480bf1abf180"><td class="mdescLeft">&#160;</td><td class="mdescRight">Descarga todos los bancos actualmente cargados.  <br /></td></tr>
 <tr class="separator:a3284066622dee608559f480bf1abf180"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aef82eb885065637edab09ca7515a21df" id="r_aef82eb885065637edab09ca7515a21df"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef82eb885065637edab09ca7515a21df">stopAllSounds</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em)</td></tr>
-<tr class="memdesc:aef82eb885065637edab09ca7515a21df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detiene todos los sonidos.  <br /></td></tr>
+<tr class="memdesc:aef82eb885065637edab09ca7515a21df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detiene todos los sonidos activos.  <br /></td></tr>
 <tr class="separator:aef82eb885065637edab09ca7515a21df"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa8828cd35966dc3f9b1d0924423e9706" id="r_aa8828cd35966dc3f9b1d0924423e9706"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8828cd35966dc3f9b1d0924423e9706">stopSoundById</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, int entityId)</td></tr>
-<tr class="memdesc:aa8828cd35966dc3f9b1d0924423e9706"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detiene un sonido específico por su ID.  <br /></td></tr>
+<tr class="memdesc:aa8828cd35966dc3f9b1d0924423e9706"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detiene el sonido de una entidad específica por su ID.  <br /></td></tr>
 <tr class="separator:aa8828cd35966dc3f9b1d0924423e9706"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad88bac913b00f5e205391b7904f7183d" id="r_ad88bac913b00f5e205391b7904f7183d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad88bac913b00f5e205391b7904f7183d">playMusicaFondo</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entity)</td></tr>
 <tr class="memdesc:ad88bac913b00f5e205391b7904f7183d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reproduce la música de fondo asociada a una entidad.  <br /></td></tr>
@@ -197,6 +205,81 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~AlmondSE</b> ()=d
 <tr class="memdesc:a17d9674ce85103dc4e769d3663caf27a inherit pub_methods_classAlmondSE"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor virtual por defecto. <br /></td></tr>
 <tr class="separator:a17d9674ce85103dc4e769d3663caf27a inherit pub_methods_classAlmondSE"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación del motor de sonido usando FMOD. </p>
+<p>Esta clase implementa la interfaz <a class="el" href="../../d1/dfe/classAlmondSE.html">AlmondSE</a>, integrando FMOD Studio para la gestión de eventos de audio, bancos de sonido, reproducción, control y actualización dinámica. </p>
+</div><h2 class="groupheader">Documentación de constructores y destructores</h2>
+<a id="a5327624f02996c065adaa99d5630f7d1" name="a5327624f02996c065adaa99d5630f7d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5327624f02996c065adaa99d5630f7d1">&#9670;&#160;</a></span>FmodSoundEngine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">FmodSoundEngine::FmodSoundEngine </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>entityManager</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructor. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">entityManager</td><td>Referencia al administrador de entidades. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a356876196629a1711f58814be3bf9804" name="a356876196629a1711f58814be3bf9804"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a356876196629a1711f58814be3bf9804">&#9670;&#160;</a></span>~FmodSoundEngine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">FmodSoundEngine::~FmodSoundEngine </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Destructor. </p>
+<p>Libera los recursos asociados a FMOD. </p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d9/dc8/classFmodSoundEngine_a356876196629a1711f58814be3bf9804_cgraph.png" border="0" usemap="#ad9/dc8/classFmodSoundEngine_a356876196629a1711f58814be3bf9804_cgraph" alt=""/></div>
+<map name="ad9/dc8/classFmodSoundEngine_a356876196629a1711f58814be3bf9804_cgraph" id="ad9/dc8/classFmodSoundEngine_a356876196629a1711f58814be3bf9804_cgraph">
+<area shape="rect" title="Destructor." alt="" coords="5,5,244,50"/>
+<area shape="rect" href="../../d9/dc8/classFmodSoundEngine.html#a8033837fe6889d0bc2816dd061535efe" title="Finaliza el sistema FMOD y libera recursos." alt="" coords="292,14,505,42"/>
+<area shape="poly" title=" " alt="" coords="244,25,276,25,276,30,244,30"/>
+</map>
+</div>
+
+</div>
+</div>
 <h2 class="groupheader">Documentación de funciones miembro</h2>
 <a id="a9ca095c80bd035b8ce09e370aa3ef1bc" name="a9ca095c80bd035b8ce09e370aa3ef1bc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9ca095c80bd035b8ce09e370aa3ef1bc">&#9670;&#160;</a></span>init()</h2>
@@ -221,11 +304,10 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~AlmondSE</b> ()=d
 </table>
 </div><div class="memdoc">
 
-<p>Inicializa el motor de sonido. </p>
-<p>Lee la configuración desde el archivo especificado.</p>
+<p>Inicializa el sistema FMOD y carga configuración. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">configFilePath</td><td>Ruta del archivo de configuración. </td></tr>
+    <tr><td class="paramname">configFilePath</td><td>Ruta al archivo de configuración. </td></tr>
   </table>
   </dd>
 </dl>
@@ -236,9 +318,11 @@ Gráfico de llamadas de esta función:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d9/dc8/classFmodSoundEngine_a9ca095c80bd035b8ce09e370aa3ef1bc_cgraph.png" border="0" usemap="#ad9/dc8/classFmodSoundEngine_a9ca095c80bd035b8ce09e370aa3ef1bc_cgraph" alt=""/></div>
 <map name="ad9/dc8/classFmodSoundEngine_a9ca095c80bd035b8ce09e370aa3ef1bc_cgraph" id="ad9/dc8/classFmodSoundEngine_a9ca095c80bd035b8ce09e370aa3ef1bc_cgraph">
-<area shape="rect" title="Inicializa el motor de sonido." alt="" coords="5,14,177,42"/>
-<area shape="rect" href="../../d9/dc8/classFmodSoundEngine.html#a1e65617fc8218f8f3d241d7fa6b1e273" title="Carga todos los bancos de audio definidos en el archivo JSON." alt="" coords="225,5,420,50"/>
+<area shape="rect" title="Inicializa el sistema FMOD y carga configuración." alt="" coords="5,14,177,42"/>
+<area shape="rect" href="../../d9/dc8/classFmodSoundEngine.html#a1e65617fc8218f8f3d241d7fa6b1e273" title="Carga todos los bancos definidos en un archivo JSON." alt="" coords="225,5,420,50"/>
 <area shape="poly" title=" " alt="" coords="177,25,209,25,209,30,177,30"/>
+<area shape="rect" href="../../d9/dc8/classFmodSoundEngine.html#ad54f18cfd760e4e1b35157a6c53acb59" title="Carga un banco de sonido desde un archivo." alt="" coords="468,14,679,42"/>
+<area shape="poly" title=" " alt="" coords="421,25,452,25,452,30,421,30"/>
 </map>
 </div>
 
@@ -267,23 +351,72 @@ Gráfico de llamadas de esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Carga todos los bancos de audio definidos en el archivo JSON. </p>
+<p>Carga todos los bancos definidos en un archivo JSON. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">jsonPath</td><td>Ruta del archivo JSON con la configuración de bancos. </td></tr>
+    <tr><td class="paramname">jsonPath</td><td>Ruta al archivo JSON. </td></tr>
   </table>
   </dd>
 </dl>
 
 <p>Implementa <a class="el" href="../../d1/dfe/classAlmondSE.html#ab99dd03fc335047be3480c4a0b91ec77">AlmondSE</a>.</p>
 <div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d9/dc8/classFmodSoundEngine_a1e65617fc8218f8f3d241d7fa6b1e273_cgraph.png" border="0" usemap="#ad9/dc8/classFmodSoundEngine_a1e65617fc8218f8f3d241d7fa6b1e273_cgraph" alt=""/></div>
+<map name="ad9/dc8/classFmodSoundEngine_a1e65617fc8218f8f3d241d7fa6b1e273_cgraph" id="ad9/dc8/classFmodSoundEngine_a1e65617fc8218f8f3d241d7fa6b1e273_cgraph">
+<area shape="rect" title="Carga todos los bancos definidos en un archivo JSON." alt="" coords="5,5,201,50"/>
+<area shape="rect" href="../../d9/dc8/classFmodSoundEngine.html#ad54f18cfd760e4e1b35157a6c53acb59" title="Carga un banco de sonido desde un archivo." alt="" coords="249,14,460,42"/>
+<area shape="poly" title=" " alt="" coords="201,25,233,25,233,30,201,30"/>
+</map>
+</div>
+<div class="dynheader">
 Gráfico de llamadas a esta función:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d9/dc8/classFmodSoundEngine_a1e65617fc8218f8f3d241d7fa6b1e273_icgraph.png" border="0" usemap="#ad9/dc8/classFmodSoundEngine_a1e65617fc8218f8f3d241d7fa6b1e273_icgraph" alt=""/></div>
 <map name="ad9/dc8/classFmodSoundEngine_a1e65617fc8218f8f3d241d7fa6b1e273_icgraph" id="ad9/dc8/classFmodSoundEngine_a1e65617fc8218f8f3d241d7fa6b1e273_icgraph">
-<area shape="rect" title="Carga todos los bancos de audio definidos en el archivo JSON." alt="" coords="225,5,420,50"/>
-<area shape="rect" href="../../d9/dc8/classFmodSoundEngine.html#a9ca095c80bd035b8ce09e370aa3ef1bc" title="Inicializa el motor de sonido." alt="" coords="5,14,177,42"/>
+<area shape="rect" title="Carga todos los bancos definidos en un archivo JSON." alt="" coords="225,5,420,50"/>
+<area shape="rect" href="../../d9/dc8/classFmodSoundEngine.html#a9ca095c80bd035b8ce09e370aa3ef1bc" title="Inicializa el sistema FMOD y carga configuración." alt="" coords="5,14,177,42"/>
 <area shape="poly" title=" " alt="" coords="209,30,177,30,177,25,209,25"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ad54f18cfd760e4e1b35157a6c53acb59" name="ad54f18cfd760e4e1b35157a6c53acb59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad54f18cfd760e4e1b35157a6c53acb59">&#9670;&#160;</a></span>loadBank()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void FmodSoundEngine::loadBank </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>bankPath</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Carga un banco de sonido desde un archivo. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bankPath</td><td>Ruta del banco de sonido a cargar. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d9/dc8/classFmodSoundEngine_ad54f18cfd760e4e1b35157a6c53acb59_icgraph.png" border="0" usemap="#ad9/dc8/classFmodSoundEngine_ad54f18cfd760e4e1b35157a6c53acb59_icgraph" alt=""/></div>
+<map name="ad9/dc8/classFmodSoundEngine_ad54f18cfd760e4e1b35157a6c53acb59_icgraph" id="ad9/dc8/classFmodSoundEngine_ad54f18cfd760e4e1b35157a6c53acb59_icgraph">
+<area shape="rect" title="Carga un banco de sonido desde un archivo." alt="" coords="491,48,702,76"/>
+<area shape="rect" href="../../d9/dc8/classFmodSoundEngine.html#a1e65617fc8218f8f3d241d7fa6b1e273" title="Carga todos los bancos definidos en un archivo JSON." alt="" coords="236,5,432,50"/>
+<area shape="poly" title=" " alt="" coords="475,49,432,43,432,38,476,44"/>
+<area shape="rect" href="../../d9/dc8/classFmodSoundEngine.html#aa5dabd3c5b9f4f9b337c46c7a12447df" title="Carga bancos de sonido específicos para una escena leyendo un archivo JSON." alt="" coords="225,75,443,119"/>
+<area shape="poly" title=" " alt="" coords="476,81,444,85,443,80,475,76"/>
+<area shape="rect" href="../../d9/dc8/classFmodSoundEngine.html#a9ca095c80bd035b8ce09e370aa3ef1bc" title="Inicializa el sistema FMOD y carga configuración." alt="" coords="5,14,177,42"/>
+<area shape="poly" title=" " alt="" coords="220,30,177,30,177,25,220,25"/>
 </map>
 </div>
 
@@ -316,17 +449,26 @@ Gráfico de llamadas a esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Carga los bancos de audio para una escena específica. </p>
-<p>Lee la configuración del JSON y carga los bancos definidos para la escena.</p>
+<p>Carga bancos de sonido específicos para una escena leyendo un archivo JSON. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
     <tr><td class="paramname">sceneName</td><td>Nombre de la escena. </td></tr>
-    <tr><td class="paramname">jsonPath</td><td>Ruta del archivo JSON con la configuración de bancos. </td></tr>
+    <tr><td class="paramname">jsonPath</td><td>Ruta al JSON con la configuración de bancos. </td></tr>
   </table>
   </dd>
 </dl>
 
 <p>Implementa <a class="el" href="../../d1/dfe/classAlmondSE.html#af6837666a81c4b0171681e8311726e0d">AlmondSE</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d9/dc8/classFmodSoundEngine_aa5dabd3c5b9f4f9b337c46c7a12447df_cgraph.png" border="0" usemap="#ad9/dc8/classFmodSoundEngine_aa5dabd3c5b9f4f9b337c46c7a12447df_cgraph" alt=""/></div>
+<map name="ad9/dc8/classFmodSoundEngine_aa5dabd3c5b9f4f9b337c46c7a12447df_cgraph" id="ad9/dc8/classFmodSoundEngine_aa5dabd3c5b9f4f9b337c46c7a12447df_cgraph">
+<area shape="rect" title="Carga bancos de sonido específicos para una escena leyendo un archivo JSON." alt="" coords="5,5,224,50"/>
+<area shape="rect" href="../../d9/dc8/classFmodSoundEngine.html#ad54f18cfd760e4e1b35157a6c53acb59" title="Carga un banco de sonido desde un archivo." alt="" coords="272,14,483,42"/>
+<area shape="poly" title=" " alt="" coords="224,25,256,25,256,30,224,30"/>
+</map>
+</div>
 
 </div>
 </div>
@@ -365,9 +507,9 @@ Gráfico de llamadas a esta función:</div>
 <p>Pausa o reanuda el sonido asociado a una entidad. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Clase EntityManager.">EntityManager</a>. </td></tr>
-    <tr><td class="paramname">entity</td><td>Entidad que contiene el componente de sonido. </td></tr>
-    <tr><td class="paramname">pause</td><td>Si es true, pausa el sonido; si es false, lo reanuda. </td></tr>
+    <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a> que contiene la entidad. </td></tr>
+    <tr><td class="paramname">entity</td><td>Entidad cuyo sonido será pausado o reanudado. </td></tr>
+    <tr><td class="paramname">pause</td><td>True para pausar, false para reanudar. </td></tr>
   </table>
   </dd>
 </dl>
@@ -406,8 +548,8 @@ Gráfico de llamadas a esta función:</div>
 <p>Reproduce la música de fondo asociada a una entidad. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Clase EntityManager.">EntityManager</a>. </td></tr>
-    <tr><td class="paramname">entity</td><td>Entidad que contiene el componente de sonido. </td></tr>
+    <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a> que contiene la entidad. </td></tr>
+    <tr><td class="paramname">entity</td><td>Entidad con música de fondo. </td></tr>
   </table>
   </dd>
 </dl>
@@ -444,11 +586,10 @@ Gráfico de llamadas a esta función:</div>
 </div><div class="memdoc">
 
 <p>Reproduce el sonido asociado a una entidad. </p>
-<p>Utiliza la información del componente de sonido de la entidad para reproducir el evento correspondiente.</p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Clase EntityManager.">EntityManager</a>. </td></tr>
-    <tr><td class="paramname">entity</td><td>Entidad que contiene el componente de sonido. </td></tr>
+    <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a> que contiene la entidad. </td></tr>
+    <tr><td class="paramname">entity</td><td>Entidad cuyo sonido será reproducido. </td></tr>
   </table>
   </dd>
 </dl>
@@ -487,8 +628,8 @@ Gráfico de llamadas a esta función:</div>
 <p>Reproduce un efecto de sonido asociado a una entidad. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Clase EntityManager.">EntityManager</a>. </td></tr>
-    <tr><td class="paramname">entity</td><td>Entidad que contiene el componente de sonido. </td></tr>
+    <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a> que contiene la entidad. </td></tr>
+    <tr><td class="paramname">entity</td><td>Entidad con efecto de sonido. </td></tr>
   </table>
   </dd>
 </dl>
@@ -497,8 +638,8 @@ Gráfico de llamadas a esta función:</div>
 
 </div>
 </div>
-<a id="acfcf99fc7a3434c7362a7e3388e6804e" name="acfcf99fc7a3434c7362a7e3388e6804e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acfcf99fc7a3434c7362a7e3388e6804e">&#9670;&#160;</a></span>playUnaVez()</h2>
+<a id="a5f8a31e58c80e3c0e626aacd7f573cf3" name="a5f8a31e58c80e3c0e626aacd7f573cf3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f8a31e58c80e3c0e626aacd7f573cf3">&#9670;&#160;</a></span>playUnaVez()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -515,13 +656,12 @@ Gráfico de llamadas a esta función:</div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Reproduce un evento de sonido de forma única. </p>
-<p>Este método se utiliza para reproducir un sonido que no se mantendrá activo, sino que se reproducirá una única vez.</p>
+<p>Reproduce un evento de sonido único (sin seguimiento posterior). </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
     <tr><td class="paramname">eventPath</td><td>Ruta del evento de FMOD. </td></tr>
@@ -563,8 +703,8 @@ Gráfico de llamadas a esta función:</div>
 <p>Establece el volumen de un bus de audio. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">busPath</td><td>Ruta del bus. </td></tr>
-    <tr><td class="paramname">volume</td><td>Volumen a establecer (por ejemplo, de 0.0f a 1.0f). </td></tr>
+    <tr><td class="paramname">busPath</td><td>Ruta del bus en FMOD. </td></tr>
+    <tr><td class="paramname">volume</td><td>Volumen (0.0f a 1.0f). </td></tr>
   </table>
   </dd>
 </dl>
@@ -596,9 +736,19 @@ Gráfico de llamadas a esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Detiene el motor de sonido. </p>
+<p>Finaliza el sistema FMOD y libera recursos. </p>
 
 <p>Implementa <a class="el" href="../../d1/dfe/classAlmondSE.html#a629d6606e6670a63f39521a72db74577">AlmondSE</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d9/dc8/classFmodSoundEngine_a8033837fe6889d0bc2816dd061535efe_icgraph.png" border="0" usemap="#ad9/dc8/classFmodSoundEngine_a8033837fe6889d0bc2816dd061535efe_icgraph" alt=""/></div>
+<map name="ad9/dc8/classFmodSoundEngine_a8033837fe6889d0bc2816dd061535efe_icgraph" id="ad9/dc8/classFmodSoundEngine_a8033837fe6889d0bc2816dd061535efe_icgraph">
+<area shape="rect" title="Finaliza el sistema FMOD y libera recursos." alt="" coords="292,14,505,42"/>
+<area shape="rect" href="../../d9/dc8/classFmodSoundEngine.html#a356876196629a1711f58814be3bf9804" title="Destructor." alt="" coords="5,5,244,50"/>
+<area shape="poly" title=" " alt="" coords="276,30,244,30,244,25,276,25"/>
+</map>
+</div>
 
 </div>
 </div>
@@ -625,11 +775,10 @@ Gráfico de llamadas a esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Detiene todos los sonidos. </p>
+<p>Detiene todos los sonidos activos. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Clase EntityManager.">EntityManager</a>. </td></tr>
-    <tr><td class="paramname">entity</td><td>Entidad que contiene el componente de sonido. </td></tr>
+    <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a> que contiene las entidades. </td></tr>
   </table>
   </dd>
 </dl>
@@ -668,8 +817,8 @@ Gráfico de llamadas a esta función:</div>
 <p>Detiene el sonido asociado a una entidad. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Clase EntityManager.">EntityManager</a>. </td></tr>
-    <tr><td class="paramname">entity</td><td>Entidad que contiene el componente de sonido. </td></tr>
+    <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a> que contiene la entidad. </td></tr>
+    <tr><td class="paramname">entity</td><td>Entidad cuyo sonido será detenido. </td></tr>
   </table>
   </dd>
 </dl>
@@ -705,11 +854,11 @@ Gráfico de llamadas a esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Detiene un sonido específico por su ID. </p>
+<p>Detiene el sonido de una entidad específica por su ID. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Clase EntityManager.">EntityManager</a>. </td></tr>
-    <tr><td class="paramname">entityId</td><td>ID de la entidad cuyo sonido se desea detener. </td></tr>
+    <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a> que contiene las entidades. </td></tr>
+    <tr><td class="paramname">entityId</td><td>ID de la entidad cuyo sonido será detenido. </td></tr>
   </table>
   </dd>
 </dl>
@@ -720,7 +869,7 @@ Gráfico de llamadas de esta función:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d9/dc8/classFmodSoundEngine_aa8828cd35966dc3f9b1d0924423e9706_cgraph.png" border="0" usemap="#ad9/dc8/classFmodSoundEngine_aa8828cd35966dc3f9b1d0924423e9706_cgraph" alt=""/></div>
 <map name="ad9/dc8/classFmodSoundEngine_aa8828cd35966dc3f9b1d0924423e9706_cgraph" id="ad9/dc8/classFmodSoundEngine_aa8828cd35966dc3f9b1d0924423e9706_cgraph">
-<area shape="rect" title="Detiene un sonido específico por su ID." alt="" coords="5,5,253,33"/>
+<area shape="rect" title="Detiene el sonido de una entidad específica por su ID." alt="" coords="5,5,253,33"/>
 <area shape="rect" href="../../dd/d5f/classEntityManager.html#ac4bdee989902b17996ab53b9db680805" title="Obtiene una entidad por su ID." alt="" coords="301,5,484,33"/>
 <area shape="poly" title=" " alt="" coords="253,16,285,16,285,22,253,22"/>
 </map>
@@ -751,9 +900,44 @@ Gráfico de llamadas de esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Descarga todos los bancos de audio cargados. </p>
+<p>Descarga todos los bancos actualmente cargados. </p>
 
 <p>Implementa <a class="el" href="../../d1/dfe/classAlmondSE.html#acd1f00f5c73f2d396cd76c032275cb4e">AlmondSE</a>.</p>
+
+</div>
+</div>
+<a id="a972e290cd335fca1b472eb05616c1a50" name="a972e290cd335fca1b472eb05616c1a50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a972e290cd335fca1b472eb05616c1a50">&#9670;&#160;</a></span>unloadBank()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void FmodSoundEngine::unloadBank </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>bankPath</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Descarga un banco de sonido. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bankPath</td><td>Ruta del banco a descargar. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d9/dc8/classFmodSoundEngine_a972e290cd335fca1b472eb05616c1a50_icgraph.png" border="0" usemap="#ad9/dc8/classFmodSoundEngine_a972e290cd335fca1b472eb05616c1a50_icgraph" alt=""/></div>
+<map name="ad9/dc8/classFmodSoundEngine_a972e290cd335fca1b472eb05616c1a50_icgraph" id="ad9/dc8/classFmodSoundEngine_a972e290cd335fca1b472eb05616c1a50_icgraph">
+<area shape="rect" title="Descarga un banco de sonido." alt="" coords="288,14,515,42"/>
+<area shape="rect" href="../../d9/dc8/classFmodSoundEngine.html#afe3cf1de118dccf853c0a9c680f05317" title="Descarga bancos de sonido de una escena leyendo un archivo JSON." alt="" coords="5,5,240,50"/>
+<area shape="poly" title=" " alt="" coords="272,30,240,30,240,25,272,25"/>
+</map>
+</div>
 
 </div>
 </div>
@@ -784,17 +968,26 @@ Gráfico de llamadas de esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Descarga los bancos de audio para una escena específica. </p>
-<p>Lee la configuración del JSON y descarga los bancos definidos para la escena.</p>
+<p>Descarga bancos de sonido de una escena leyendo un archivo JSON. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
     <tr><td class="paramname">sceneName</td><td>Nombre de la escena. </td></tr>
-    <tr><td class="paramname">jsonPath</td><td>Ruta del archivo JSON con la configuración de bancos. </td></tr>
+    <tr><td class="paramname">jsonPath</td><td>Ruta al JSON con la configuración de bancos. </td></tr>
   </table>
   </dd>
 </dl>
 
 <p>Implementa <a class="el" href="../../d1/dfe/classAlmondSE.html#a8b6e81db6a9445cabe71be49ce1f1c33">AlmondSE</a>.</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d9/dc8/classFmodSoundEngine_afe3cf1de118dccf853c0a9c680f05317_cgraph.png" border="0" usemap="#ad9/dc8/classFmodSoundEngine_afe3cf1de118dccf853c0a9c680f05317_cgraph" alt=""/></div>
+<map name="ad9/dc8/classFmodSoundEngine_afe3cf1de118dccf853c0a9c680f05317_cgraph" id="ad9/dc8/classFmodSoundEngine_afe3cf1de118dccf853c0a9c680f05317_cgraph">
+<area shape="rect" title="Descarga bancos de sonido de una escena leyendo un archivo JSON." alt="" coords="5,5,240,50"/>
+<area shape="rect" href="../../d9/dc8/classFmodSoundEngine.html#a972e290cd335fca1b472eb05616c1a50" title="Descarga un banco de sonido." alt="" coords="288,14,515,42"/>
+<area shape="poly" title=" " alt="" coords="240,25,272,25,272,30,240,30"/>
+</map>
+</div>
 
 </div>
 </div>
@@ -821,8 +1014,7 @@ Gráfico de llamadas de esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Actualiza el motor de sonido. </p>
-<p>Debe llamarse de forma regular para procesar los eventos y actualizaciones internas. </p>
+<p>Actualiza el sistema FMOD (debe llamarse periódicamente). </p>
 
 <p>Implementa <a class="el" href="../../d1/dfe/classAlmondSE.html#a4ef9c00bd792eb8d7e7a4b3161bbdcea">AlmondSE</a>.</p>
 
@@ -855,12 +1047,11 @@ Gráfico de llamadas de esta función:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Actualiza los parámetros del sonido asociado a una entidad. </p>
-<p>Por ejemplo, puede actualizar la posición o la intensidad de un sonido.</p>
+<p>Actualiza parámetros dinámicos de sonido para una entidad. </p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Clase EntityManager.">EntityManager</a>. </td></tr>
-    <tr><td class="paramname">entity</td><td>Entidad que contiene el componente de sonido. </td></tr>
+    <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a> que contiene la entidad. </td></tr>
+    <tr><td class="paramname">entity</td><td>Entidad cuyos parámetros de sonido serán actualizados. </td></tr>
   </table>
   </dd>
 </dl>

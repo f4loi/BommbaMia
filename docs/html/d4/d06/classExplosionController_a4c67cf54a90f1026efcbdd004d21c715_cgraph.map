@@ -1,0 +1,16 @@
+<map id="ExplosionController::calcularExplosion" name="ExplosionController::calcularExplosion">
+<area shape="rect" id="Node000001" title="Calcula los bloques afectados por la explosión de una bomba." alt="" coords="5,160,154,205"/>
+<area shape="rect" id="Node000002" href="$d4/d06/classExplosionController.html#a9ef15d6a58509e8106e160d1c0369011" title="Verifica si la explosión alcanza otra bomba." alt="" coords="212,5,426,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,158,142,112,170,88,200,67,224,54,227,59,203,71,173,92,146,116,102,161"/>
+<area shape="rect" id="Node000003" href="$dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="485,36,679,81"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="111,157,153,132,201,110,269,91,339,77,469,61,470,66,340,82,270,96,203,116,155,137,114,162"/>
+<area shape="rect" id="Node000004" href="$d4/d06/classExplosionController.html#ad7e801fdcd07cdbf7c3093a0c34acaba" title="Verifica si la explosión colisiona con un bloque destruible." alt="" coords="202,125,437,170"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="154,169,186,164,186,170,154,174"/>
+<area shape="rect" id="Node000005" href="$d4/d06/classExplosionController.html#acae359aff6b92ad43a091b714721bdda" title="Verifica si la explosión colisiona con un bloque irrompible." alt="" coords="202,195,437,239"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="154,190,186,195,186,200,154,196"/>
+<area shape="rect" id="Node000006" href="$dd/d5f/classEntityManager.html#ac4bdee989902b17996ab53b9db680805" title="Obtiene una entidad por su ID." alt="" coords="228,263,411,291"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="116,203,156,227,203,249,223,256,221,261,201,254,154,232,113,208"/>
+<area shape="rect" id="Node000007" href="$d4/d06/classExplosionController.html#adfd4b0068dffc2fcfefdc72d9c0762ba" title="Obtiene las posiciones de los cubos irrompibles del mapa." alt="" coords="240,315,399,359"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="100,203,144,252,172,278,203,300,227,312,224,316,200,305,169,282,140,256,96,207"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="427,38,470,43,469,48,427,43"/>
+</map>

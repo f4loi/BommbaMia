@@ -1,0 +1,30 @@
+<map id="src/ENGINES/AlmondSE/AlmondSE.h" name="src/ENGINES/AlmondSE/AlmondSE.h">
+<area shape="rect" id="Node000001" title="Interfaz abstracta para el motor de sonido del juego." alt="" coords="1168,5,1340,50"/>
+<area shape="rect" id="Node000002" href="$d4/d61/FmodSoundEngine_8h_source.html" title=" " alt="" coords="892,98,1064,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1175,58,1045,100,1043,95,1173,53"/>
+<area shape="rect" id="Node000006" href="$d7/d00/SoundSystem_8h_source.html" title=" " alt="" coords="892,191,1064,218"/>
+<area shape="poly" id="edge16_Node000001_Node000006" title=" " alt="" coords="1210,61,1078,145,1001,192,998,188,1075,140,1207,56"/>
+<area shape="rect" id="Node000010" href="$d3/d54/menu_8h_source.html" title=" " alt="" coords="1314,275,1500,302"/>
+<area shape="poly" id="edge14_Node000001_Node000010" title=" " alt="" coords="1277,62,1402,273,1397,276,1272,65"/>
+<area shape="rect" id="Node000011" href="$d7/ddb/selecPersonajes_8h_source.html" title=" " alt="" coords="1524,275,1778,302"/>
+<area shape="poly" id="edge15_Node000001_Node000011" title=" " alt="" coords="1301,56,1633,272,1630,276,1298,61"/>
+<area shape="rect" id="Node000003" href="$d4/dc2/BombSystem_8h_source.html" title=" " alt="" coords="228,191,398,218"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="877,137,399,195,398,190,876,131"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="981,158,981,190,975,190,975,158"/>
+<area shape="rect" id="Node000004" href="$d0/dff/juego_8h_source.html" title=" " alt="" coords="5,275,191,302"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="265,227,133,277,131,272,263,222"/>
+<area shape="rect" id="Node000005" href="$d8/d0c/pintura_8h_source.html" title=" " alt="" coords="215,275,410,302"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="315,234,315,275,310,275,310,234"/>
+<area shape="poly" id="edge9_Node000006_Node000004" title=" " alt="" coords="877,213,574,231,389,247,204,269,158,277,157,272,203,264,389,242,574,226,876,207"/>
+<area shape="poly" id="edge11_Node000006_Node000005" title=" " alt="" coords="877,217,667,238,422,269,377,277,376,272,422,264,666,233,876,212"/>
+<area shape="rect" id="Node000007" href="$de/db2/ajustes_8h_source.html" title=" " alt="" coords="434,275,631,302"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="889,224,642,269,601,277,600,272,642,264,889,219"/>
+<area shape="rect" id="Node000008" href="$dd/dc5/controles_8h_source.html" title=" " alt="" coords="655,275,864,302"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="930,227,795,277,793,272,928,222"/>
+<area shape="rect" id="Node000009" href="$da/d2f/intro_8h_source.html" title=" " alt="" coords="888,275,1068,302"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="981,234,981,275,975,275,975,234"/>
+<area shape="poly" id="edge10_Node000006_Node000010" title=" " alt="" coords="1065,219,1303,264,1343,272,1342,277,1301,269,1064,224"/>
+<area shape="poly" id="edge12_Node000006_Node000011" title=" " alt="" coords="1080,214,1513,264,1569,272,1568,277,1512,269,1079,219"/>
+<area shape="rect" id="Node000012" href="$d3/df6/seleccionJuego_8h.html" title="Declaración de la clase Seleccion, que representa la escena de selección dentro del juego." alt="" coords="1092,266,1290,311"/>
+<area shape="poly" id="edge13_Node000006_Node000012" title=" " alt="" coords="1027,222,1136,263,1134,268,1025,227"/>
+</map>

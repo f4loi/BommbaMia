@@ -1,0 +1,9 @@
+<map id="Pintura::setGanador" name="Pintura::setGanador">
+<area shape="rect" id="Node000001" title="Determina y retorna el jugador ganador." alt="" coords="664,5,815,33"/>
+<area shape="rect" id="Node000002" href="$dc/d18/classPintura.html#af87aeffd7a6ba10155d6f2ccbbc43abc" title="Comprueba el estado actual de la escena y eventos relacionados." alt="" coords="425,5,616,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="649,22,617,22,617,16,649,16"/>
+<area shape="rect" id="Node000003" href="$dc/d18/classPintura.html#a487ca07d018dc57f85d412269c60c200" title="Actualiza la lógica de la escena cada frame." alt="" coords="174,5,377,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="409,22,377,22,377,16,409,16"/>
+<area shape="rect" id="Node000004" href="$dc/d18/classPintura.html#ab540044881c291826aff5745d2523e2a" title="Actualiza la escena en cada frame." alt="" coords="5,5,126,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="158,22,126,22,126,16,158,16"/>
+</map>

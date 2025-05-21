@@ -1,0 +1,11 @@
+<map id="Intro::bucleIntroUpdate" name="Intro::bucleIntroUpdate">
+<area shape="rect" id="Node000001" title="Actualiza la lógica de la escena de introducción." alt="" coords="5,88,177,116"/>
+<area shape="rect" id="Node000002" href="$d5/d9e/classSceneManager.html#a3eaae19afa9964c4b35532084b6bef92" title="Cambia la escena activa según el nombre recibido." alt="" coords="225,5,447,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,85,224,43,252,35,254,40,226,48,123,90"/>
+<area shape="rect" id="Node000003" href="$df/db9/classEscena.html#a163f70be6f07a542c81d0cd4d196e1d4" title="Obtiene el puntero al gestor de escenas." alt="" coords="274,57,398,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="177,88,258,78,258,84,177,94"/>
+<area shape="rect" id="Node000004" href="$d5/dcc/classBellotaEngine.html#a09b4381987e5caf72cf785f2fa8f5740" title="Precarga los recursos de una malla 3D, esta funcion solicita los recursos al gestor para que este los..." alt="" coords="245,109,426,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="177,109,230,116,230,121,177,115"/>
+<area shape="rect" id="Node000005" href="$d5/d9e/classSceneManager.html#afbbc5661eb9e986d9d74a71964a7f63a" title="Establece el estado anterior." alt="" coords="237,177,435,205"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="119,114,167,139,226,163,248,170,246,175,224,168,165,144,116,118"/>
+</map>

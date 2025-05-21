@@ -1,0 +1,13 @@
+<map id="Intro::update" name="Intro::update">
+<area shape="rect" id="Node000001" title="Implementación del método virtual de Escena para actualización." alt="" coords="5,88,110,116"/>
+<area shape="rect" id="Node000002" href="$d9/dd0/classIntro.html#a902507b981e6337f3841259184f1815c" title="Actualiza la lógica de la escena de introducción." alt="" coords="158,88,329,116"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,99,142,99,142,104,110,104"/>
+<area shape="rect" id="Node000003" href="$d5/d9e/classSceneManager.html#a3eaae19afa9964c4b35532084b6bef92" title="Cambia la escena activa según el nombre recibido." alt="" coords="377,5,599,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="274,85,376,43,405,35,406,40,378,48,276,90"/>
+<area shape="rect" id="Node000004" href="$df/db9/classEscena.html#a163f70be6f07a542c81d0cd4d196e1d4" title="Obtiene el puntero al gestor de escenas." alt="" coords="426,57,550,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="329,88,410,78,411,84,330,94"/>
+<area shape="rect" id="Node000005" href="$d5/dcc/classBellotaEngine.html#a09b4381987e5caf72cf785f2fa8f5740" title="Precarga los recursos de una malla 3D, esta funcion solicita los recursos al gestor para que este los..." alt="" coords="398,109,579,154"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="330,109,383,116,382,121,329,115"/>
+<area shape="rect" id="Node000006" href="$d5/d9e/classSceneManager.html#afbbc5661eb9e986d9d74a71964a7f63a" title="Establece el estado anterior." alt="" coords="389,177,587,205"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="271,114,320,139,378,163,400,170,399,175,376,168,318,144,269,118"/>
+</map>

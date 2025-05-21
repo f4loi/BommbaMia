@@ -1,5 +1,5 @@
 <map id="EntityManager" name="EntityManager">
-<area shape="rect" id="Node000001" title="Clase EntityManager." alt="" coords="350,222,466,250"/>
+<area shape="rect" id="Node000001" title="Gestor de entidades del motor de juego ECS." alt="" coords="350,222,466,250"/>
 <area shape="rect" id="Node000002" href="$d3/d09/structSlotmap.html" title=" " alt="" coords="17,5,221,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="218,53,275,80,303,97,327,118,351,144,372,172,401,220,397,223,368,175,347,147,324,122,300,102,273,85,216,58"/>
 <area shape="rect" id="Node000003" href="$d3/d09/structSlotmap.html" title=" " alt="" coords="13,75,225,119"/>

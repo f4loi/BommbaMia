@@ -105,8 +105,8 @@ $(function(){initNavTree('d8/d0c/pintura_8h_source.html','../../'); initResizabl
   <div class="headertitle"><div class="title">pintura.h</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef Pintura_H</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define Pintura_H</span></div>
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef PINTURA_H</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define PINTURA_H</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;../../utils/iaManager.h&quot;</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;../../Sys/GameplaySystem.h&quot;</span></div>
@@ -124,99 +124,148 @@ $(function(){initNavTree('d8/d0c/pintura_8h_source.html','../../'); initResizabl
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">// #include &quot;../../Sys/Enemy.h&quot;</span></div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;memory&gt;</span> <span class="comment">// Para std::unique_ptr</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
-<div class="foldopen" id="foldopen00021" data-start="{" data-end="};">
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="../../dc/d18/classPintura.html">   21</a></span><span class="keyword">class </span>Pintura : <span class="keyword">public</span> <a class="code hl_class" href="../../df/db9/classEscena.html">Escena</a></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>{</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <a class="code hl_class" href="../../d0/d4c/classElMotorRaylib.html">ElMotorRaylib</a> &amp;motorRaylib;</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <a class="code hl_class" href="../../df/d4d/classBombSystem.html">BombSystem</a> bombSystem;</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <a class="code hl_class" href="../../d2/d3b/classGameplaySystem.html">GameplaySystem</a> gameplay;</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <a class="code hl_class" href="../../d3/d88/classRenderSystem.html">RenderSystem</a> renderSys;</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <a class="code hl_class" href="../../dd/d5f/classEntityManager.html">EntityManager</a> em;</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <a class="code hl_class" href="../../dc/d4d/classFisicaSystem.html">FisicaSystem</a> physics;</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <a class="code hl_class" href="../../d0/df8/classIASystem.html">IASystem</a> iaSystem;</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <a class="code hl_class" href="../../d1/d94/classInputSystem.html">InputSystem</a> inputSystem;</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <a class="code hl_class" href="../../d3/d9f/classMapSystem.html">MapSystem</a> mapSystem;</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <a class="code hl_class" href="../../d1/d30/classEventSystem.html">EventSystem</a> eventSystem;</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <a class="code hl_class" href="../../d6/df8/classScheduler.html">Scheduler</a> scheduler;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="comment">// Enemy enemy;</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keywordtype">bool</span> jugando;</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordtype">int</span> seleccionActual;</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordtype">float</span> tiempoRestante;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keywordtype">int</span> minutosDePintura;</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordtype">int</span> contadorCuadrosPintura;</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> cuadrosMaximosPintura = 10800;</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordtype">bool</span> compruebaPintura;</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keywordtype">bool</span> segundosIniciales = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordtype">int</span> contadorCuadrosSegundosIniciales = 0;</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> cuadrosSegundosIniciales = 180;</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordtype">bool</span> perdido;</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordtype">bool</span> animacion;</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordtype">bool</span> pintura = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordtype">int</span> contP1 = 0;</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordtype">int</span> contP2 = 0;</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordtype">int</span> contP3 = 0;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordtype">int</span> contP4 = 0;</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordtype">bool</span> boolEntidades = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordtype">bool</span> boolPinturaReset = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keywordtype">void</span> manejarInput();</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    Pintura(<a class="code hl_class" href="../../d0/d4c/classElMotorRaylib.html">ElMotorRaylib</a> &amp;motorRaylib);</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    ~Pintura();</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordtype">void</span> init();</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordtype">void</span> reset();</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordtype">void</span> iniciarEntidades();</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordtype">void</span> iniciarIA();</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordtype">void</span> iniciarTodo();</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keywordtype">void</span> game();</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keywordtype">void</span> buclePinturaUpdate();</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keywordtype">void</span> buclePinturaRender();</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordtype">bool</span> getTiempo();</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keywordtype">void</span> comprobarEscena();</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordtype">void</span> iniciarMap();</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keywordtype">void</span> configurarEventos();</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keywordtype">int</span> setGanador();</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keywordtype">void</span> init1player();</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordtype">void</span> init2players();</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keywordtype">void</span> init3players();</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keywordtype">void</span> init4players();</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordtype">void</span> initNPCs();</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keywordtype">void</span> resetDespuesDePintura();</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <a class="code hl_struct" href="../../d3/db3/structEntity.html">Entity</a> buscarSonido(<span class="keywordtype">int</span> idSonido);</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="comment">// Implementaciones de funciones virtuales de Escena</span></div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keywordtype">void</span> update()<span class="keyword"> override</span></div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        buclePinturaUpdate();</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    };</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordtype">void</span> render()<span class="keyword"> override</span></div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        buclePinturaRender();</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    };</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>};</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="};">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="../../dc/d18/classPintura.html">   29</a></span><span class="keyword">class </span><a class="code hl_function" href="../../dc/d18/classPintura.html#afc8026550f02dbf125fa8d333e8432bb">Pintura</a> : <span class="keyword">public</span> <a class="code hl_class" href="../../df/db9/classEscena.html">Escena</a></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>{</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <a class="code hl_class" href="../../d0/d4c/classElMotorRaylib.html">ElMotorRaylib</a> &amp;motorRaylib;   </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <a class="code hl_class" href="../../df/d4d/classBombSystem.html">BombSystem</a> bombSystem;        </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <a class="code hl_class" href="../../d2/d3b/classGameplaySystem.html">GameplaySystem</a> gameplay;      </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <a class="code hl_class" href="../../d3/d88/classRenderSystem.html">RenderSystem</a> renderSys;       </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <a class="code hl_class" href="../../dd/d5f/classEntityManager.html">EntityManager</a> em;             </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <a class="code hl_class" href="../../dc/d4d/classFisicaSystem.html">FisicaSystem</a> physics;         </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <a class="code hl_class" href="../../d0/df8/classIASystem.html">IASystem</a> iaSystem;            </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <a class="code hl_class" href="../../d1/d94/classInputSystem.html">InputSystem</a> inputSystem;      </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <a class="code hl_class" href="../../d3/d9f/classMapSystem.html">MapSystem</a> mapSystem;          </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <a class="code hl_class" href="../../d1/d30/classEventSystem.html">EventSystem</a> eventSystem;      </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <a class="code hl_class" href="../../d6/df8/classScheduler.html">Scheduler</a> scheduler;          </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="comment">// Enemy enemy; // Comentado: posible entidad enemiga para futuro uso.</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordtype">bool</span> jugando;                 </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordtype">int</span> seleccionActual;          </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordtype">float</span> tiempoRestante;         </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordtype">int</span> minutosDePintura;         </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordtype">int</span> contadorCuadrosPintura;   </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> cuadrosMaximosPintura = 10800; </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordtype">bool</span> compruebaPintura;        </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordtype">bool</span> segundosIniciales = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordtype">int</span> contadorCuadrosSegundosIniciales = 0; </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> cuadrosSegundosIniciales = 180; </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordtype">bool</span> perdido;                 </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keywordtype">bool</span> animacion;               </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordtype">bool</span> pintura = <span class="keyword">true</span>;          </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordtype">int</span> contP1 = 0;               </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordtype">int</span> contP2 = 0;               </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keywordtype">int</span> contP3 = 0;               </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordtype">int</span> contP4 = 0;               </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordtype">bool</span> boolEntidades = <span class="keyword">false</span>;   </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordtype">bool</span> boolPinturaReset = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keywordtype">void</span> manejarInput();</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <a class="code hl_function" href="../../dc/d18/classPintura.html#afc8026550f02dbf125fa8d333e8432bb">Pintura</a>(<a class="code hl_class" href="../../d0/d4c/classElMotorRaylib.html">ElMotorRaylib</a> &amp;motorRaylib);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <a class="code hl_function" href="../../dc/d18/classPintura.html#aa3be5b0915fc75f8cbbb21ae264966f3">~Pintura</a>();</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d18/classPintura.html#a2f26cabb4352cf8891183d847659be35">init</a>();</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d18/classPintura.html#a68c3c1b9d1310467b003da53a212815b">reset</a>();</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d18/classPintura.html#aee2b4f49420015a9cab85a2b15b78a15">iniciarEntidades</a>();</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d18/classPintura.html#a96d0a91ba72cc97ff0d5df15f45d3b1a">iniciarIA</a>();</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d18/classPintura.html#a90956f21814d5633030295040f03721c">iniciarTodo</a>();</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="../../dc/d18/classPintura.html#a7358755e2e1ea2697ed4eb72703d8563">  114</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d18/classPintura.html#a7358755e2e1ea2697ed4eb72703d8563">game</a>();</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d18/classPintura.html#a487ca07d018dc57f85d412269c60c200">buclePinturaUpdate</a>();</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span></div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d18/classPintura.html#af394986602bc444e4be8dccfd3f54b02">buclePinturaRender</a>();</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="../../dc/d18/classPintura.html#ac0c64ea6a897fe855f076f26be73d203">getTiempo</a>();</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span></div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d18/classPintura.html#af87aeffd7a6ba10155d6f2ccbbc43abc">comprobarEscena</a>();</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d18/classPintura.html#a11fe1c43ccf161fff1316722c1499bf0">iniciarMap</a>();</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span></div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d18/classPintura.html#a2d2aa7553c7de4fac05f05408eedd99d">configurarEventos</a>();</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="../../dc/d18/classPintura.html#ab05dd9aa742afc14328f613b36c65f1d">setGanador</a>();</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d18/classPintura.html#a341c9252815c35782afc0ddda714ea2a">init1player</a>();</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span></div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d18/classPintura.html#a54d41a8996b08a2e409020646e27dd0d">init2players</a>();</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span></div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d18/classPintura.html#a82dfda34d3d29c0383fd7ab5f44cc1b0">init3players</a>();</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span></div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d18/classPintura.html#a0ca4784eccdfcbf513b67a4252cd6538">init4players</a>();</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span></div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d18/classPintura.html#a2cf25ad50cac67c3f11a5da3762b383d">initNPCs</a>();</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span></div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d18/classPintura.html#ab0a1a3978a3a74723f04f82827287858">resetDespuesDePintura</a>();</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span></div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    <a class="code hl_struct" href="../../d3/db3/structEntity.html">Entity</a> <a class="code hl_function" href="../../dc/d18/classPintura.html#a469fcf8212985be9aef066d061a67ee5">buscarSonido</a>(<span class="keywordtype">int</span> idSonido);</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span> </div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    <span class="comment">/* Implementación de funciones virtuales de Escena */</span></div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span></div>
+<div class="foldopen" id="foldopen00199" data-start="{" data-end="}">
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno"><a class="line" href="../../dc/d18/classPintura.html#ab540044881c291826aff5745d2523e2a">  199</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d18/classPintura.html#ab540044881c291826aff5745d2523e2a">update</a>()<span class="keyword"> override</span></div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>        <a class="code hl_function" href="../../dc/d18/classPintura.html#a487ca07d018dc57f85d412269c60c200">buclePinturaUpdate</a>();</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    };</div>
 </div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span></div>
+<div class="foldopen" id="foldopen00207" data-start="{" data-end="}">
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno"><a class="line" href="../../dc/d18/classPintura.html#a4a2882563870802222283bfd107e97ac">  207</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d18/classPintura.html#a4a2882563870802222283bfd107e97ac">render</a>()<span class="keyword"> override</span></div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>        <a class="code hl_function" href="../../dc/d18/classPintura.html#af394986602bc444e4be8dccfd3f54b02">buclePinturaRender</a>();</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    };</div>
+</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>};</div>
+</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span> </div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aclassBombSystem_html"><div class="ttname"><a href="../../df/d4d/classBombSystem.html">BombSystem</a></div><div class="ttdef"><b>Definition</b> BombSystem.h:11</div></div>
-<div class="ttc" id="aclassElMotorRaylib_html"><div class="ttname"><a href="../../d0/d4c/classElMotorRaylib.html">ElMotorRaylib</a></div><div class="ttdef"><b>Definition</b> motorGrafico.h:30</div></div>
-<div class="ttc" id="aclassEntityManager_html"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html">EntityManager</a></div><div class="ttdoc">Clase EntityManager.</div><div class="ttdef"><b>Definition</b> EntityManager.h:17</div></div>
-<div class="ttc" id="aclassEscena_html"><div class="ttname"><a href="../../df/db9/classEscena.html">Escena</a></div><div class="ttdef"><b>Definition</b> escena.h:7</div></div>
+<div class="ttc" id="aclassElMotorRaylib_html"><div class="ttname"><a href="../../d0/d4c/classElMotorRaylib.html">ElMotorRaylib</a></div><div class="ttdoc">ElMotorRaylib es la clase fachada entre el motor grafico y nuestro juego.</div><div class="ttdef"><b>Definition</b> motorGrafico.h:35</div></div>
+<div class="ttc" id="aclassEntityManager_html"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html">EntityManager</a></div><div class="ttdoc">Gestor de entidades del motor de juego ECS.</div><div class="ttdef"><b>Definition</b> EntityManager.h:29</div></div>
+<div class="ttc" id="aclassEscena_html"><div class="ttname"><a href="../../df/db9/classEscena.html">Escena</a></div><div class="ttdoc">Clase base abstracta para una escena del juego.</div><div class="ttdef"><b>Definition</b> escena.h:14</div></div>
 <div class="ttc" id="aclassEventSystem_html"><div class="ttname"><a href="../../d1/d30/classEventSystem.html">EventSystem</a></div><div class="ttdef"><b>Definition</b> EventSystem.h:20</div></div>
 <div class="ttc" id="aclassFisicaSystem_html"><div class="ttname"><a href="../../dc/d4d/classFisicaSystem.html">FisicaSystem</a></div><div class="ttdef"><b>Definition</b> FisicaSystem.h:19</div></div>
 <div class="ttc" id="aclassGameplaySystem_html"><div class="ttname"><a href="../../d2/d3b/classGameplaySystem.html">GameplaySystem</a></div><div class="ttdef"><b>Definition</b> GameplaySystem.h:9</div></div>
 <div class="ttc" id="aclassIASystem_html"><div class="ttname"><a href="../../d0/df8/classIASystem.html">IASystem</a></div><div class="ttdef"><b>Definition</b> IAsystem.h:24</div></div>
 <div class="ttc" id="aclassInputSystem_html"><div class="ttname"><a href="../../d1/d94/classInputSystem.html">InputSystem</a></div><div class="ttdef"><b>Definition</b> InputSystem.h:12</div></div>
 <div class="ttc" id="aclassMapSystem_html"><div class="ttname"><a href="../../d3/d9f/classMapSystem.html">MapSystem</a></div><div class="ttdef"><b>Definition</b> MapSystem.h:8</div></div>
+<div class="ttc" id="aclassPintura_html_a0ca4784eccdfcbf513b67a4252cd6538"><div class="ttname"><a href="../../dc/d18/classPintura.html#a0ca4784eccdfcbf513b67a4252cd6538">Pintura::init4players</a></div><div class="ttdeci">void init4players()</div><div class="ttdoc">Inicializa la escena para cuatro jugadores.</div><div class="ttdef"><b>Definition</b> pintura.cpp:233</div></div>
+<div class="ttc" id="aclassPintura_html_a11fe1c43ccf161fff1316722c1499bf0"><div class="ttname"><a href="../../dc/d18/classPintura.html#a11fe1c43ccf161fff1316722c1499bf0">Pintura::iniciarMap</a></div><div class="ttdeci">void iniciarMap()</div><div class="ttdoc">Inicializa y configura el mapa para esta escena.</div><div class="ttdef"><b>Definition</b> pintura.cpp:375</div></div>
+<div class="ttc" id="aclassPintura_html_a2cf25ad50cac67c3f11a5da3762b383d"><div class="ttname"><a href="../../dc/d18/classPintura.html#a2cf25ad50cac67c3f11a5da3762b383d">Pintura::initNPCs</a></div><div class="ttdeci">void initNPCs()</div><div class="ttdoc">Inicializa los NPCs dentro de la escena.</div><div class="ttdef"><b>Definition</b> pintura.cpp:285</div></div>
+<div class="ttc" id="aclassPintura_html_a2d2aa7553c7de4fac05f05408eedd99d"><div class="ttname"><a href="../../dc/d18/classPintura.html#a2d2aa7553c7de4fac05f05408eedd99d">Pintura::configurarEventos</a></div><div class="ttdeci">void configurarEventos()</div><div class="ttdoc">Configura los eventos para la escena.</div><div class="ttdef"><b>Definition</b> pintura.cpp:47</div></div>
+<div class="ttc" id="aclassPintura_html_a2f26cabb4352cf8891183d847659be35"><div class="ttname"><a href="../../dc/d18/classPintura.html#a2f26cabb4352cf8891183d847659be35">Pintura::init</a></div><div class="ttdeci">void init()</div><div class="ttdoc">Inicializa la escena, configurando variables y sistemas.</div><div class="ttdef"><b>Definition</b> pintura.cpp:689</div></div>
+<div class="ttc" id="aclassPintura_html_a341c9252815c35782afc0ddda714ea2a"><div class="ttname"><a href="../../dc/d18/classPintura.html#a341c9252815c35782afc0ddda714ea2a">Pintura::init1player</a></div><div class="ttdeci">void init1player()</div><div class="ttdoc">Inicializa la escena para un solo jugador.</div><div class="ttdef"><b>Definition</b> pintura.cpp:71</div></div>
+<div class="ttc" id="aclassPintura_html_a469fcf8212985be9aef066d061a67ee5"><div class="ttname"><a href="../../dc/d18/classPintura.html#a469fcf8212985be9aef066d061a67ee5">Pintura::buscarSonido</a></div><div class="ttdeci">Entity buscarSonido(int idSonido)</div><div class="ttdoc">Busca y devuelve la entidad asociada a un sonido específico.</div><div class="ttdef"><b>Definition</b> pintura.cpp:723</div></div>
+<div class="ttc" id="aclassPintura_html_a487ca07d018dc57f85d412269c60c200"><div class="ttname"><a href="../../dc/d18/classPintura.html#a487ca07d018dc57f85d412269c60c200">Pintura::buclePinturaUpdate</a></div><div class="ttdeci">void buclePinturaUpdate()</div><div class="ttdoc">Actualiza la lógica de la escena cada frame.</div><div class="ttdef"><b>Definition</b> pintura.cpp:496</div></div>
+<div class="ttc" id="aclassPintura_html_a4a2882563870802222283bfd107e97ac"><div class="ttname"><a href="../../dc/d18/classPintura.html#a4a2882563870802222283bfd107e97ac">Pintura::render</a></div><div class="ttdeci">void render() override</div><div class="ttdoc">Renderiza la escena en cada frame.</div><div class="ttdef"><b>Definition</b> pintura.h:207</div></div>
+<div class="ttc" id="aclassPintura_html_a54d41a8996b08a2e409020646e27dd0d"><div class="ttname"><a href="../../dc/d18/classPintura.html#a54d41a8996b08a2e409020646e27dd0d">Pintura::init2players</a></div><div class="ttdeci">void init2players()</div><div class="ttdoc">Inicializa la escena para dos jugadores.</div><div class="ttdef"><b>Definition</b> pintura.cpp:125</div></div>
+<div class="ttc" id="aclassPintura_html_a68c3c1b9d1310467b003da53a212815b"><div class="ttname"><a href="../../dc/d18/classPintura.html#a68c3c1b9d1310467b003da53a212815b">Pintura::reset</a></div><div class="ttdeci">void reset()</div><div class="ttdoc">Reinicia el estado de la escena para comenzar de nuevo.</div><div class="ttdef"><b>Definition</b> pintura.cpp:457</div></div>
+<div class="ttc" id="aclassPintura_html_a7358755e2e1ea2697ed4eb72703d8563"><div class="ttname"><a href="../../dc/d18/classPintura.html#a7358755e2e1ea2697ed4eb72703d8563">Pintura::game</a></div><div class="ttdeci">void game()</div><div class="ttdoc">Lógica principal del modo pintura.</div></div>
+<div class="ttc" id="aclassPintura_html_a82dfda34d3d29c0383fd7ab5f44cc1b0"><div class="ttname"><a href="../../dc/d18/classPintura.html#a82dfda34d3d29c0383fd7ab5f44cc1b0">Pintura::init3players</a></div><div class="ttdeci">void init3players()</div><div class="ttdoc">Inicializa la escena para tres jugadores.</div><div class="ttdef"><b>Definition</b> pintura.cpp:179</div></div>
+<div class="ttc" id="aclassPintura_html_a90956f21814d5633030295040f03721c"><div class="ttname"><a href="../../dc/d18/classPintura.html#a90956f21814d5633030295040f03721c">Pintura::iniciarTodo</a></div><div class="ttdeci">void iniciarTodo()</div><div class="ttdoc">Inicializa todos los sistemas y elementos de la escena.</div><div class="ttdef"><b>Definition</b> pintura.cpp:418</div></div>
+<div class="ttc" id="aclassPintura_html_a96d0a91ba72cc97ff0d5df15f45d3b1a"><div class="ttname"><a href="../../dc/d18/classPintura.html#a96d0a91ba72cc97ff0d5df15f45d3b1a">Pintura::iniciarIA</a></div><div class="ttdeci">void iniciarIA()</div><div class="ttdoc">Inicializa la inteligencia artificial (IA) de la escena.</div><div class="ttdef"><b>Definition</b> pintura.cpp:383</div></div>
+<div class="ttc" id="aclassPintura_html_aa3be5b0915fc75f8cbbb21ae264966f3"><div class="ttname"><a href="../../dc/d18/classPintura.html#aa3be5b0915fc75f8cbbb21ae264966f3">Pintura::~Pintura</a></div><div class="ttdeci">~Pintura()</div><div class="ttdoc">Destructor de la escena Pintura. Libera recursos asignados.</div><div class="ttdef"><b>Definition</b> pintura.cpp:37</div></div>
+<div class="ttc" id="aclassPintura_html_ab05dd9aa742afc14328f613b36c65f1d"><div class="ttname"><a href="../../dc/d18/classPintura.html#ab05dd9aa742afc14328f613b36c65f1d">Pintura::setGanador</a></div><div class="ttdeci">int setGanador()</div><div class="ttdoc">Determina y retorna el jugador ganador.</div><div class="ttdef"><b>Definition</b> pintura.cpp:694</div></div>
+<div class="ttc" id="aclassPintura_html_ab0a1a3978a3a74723f04f82827287858"><div class="ttname"><a href="../../dc/d18/classPintura.html#ab0a1a3978a3a74723f04f82827287858">Pintura::resetDespuesDePintura</a></div><div class="ttdeci">void resetDespuesDePintura()</div><div class="ttdoc">Resetea la escena y variables después de terminar el modo pintura.</div><div class="ttdef"><b>Definition</b> pintura.cpp:424</div></div>
+<div class="ttc" id="aclassPintura_html_ab540044881c291826aff5745d2523e2a"><div class="ttname"><a href="../../dc/d18/classPintura.html#ab540044881c291826aff5745d2523e2a">Pintura::update</a></div><div class="ttdeci">void update() override</div><div class="ttdoc">Actualiza la escena en cada frame.</div><div class="ttdef"><b>Definition</b> pintura.h:199</div></div>
+<div class="ttc" id="aclassPintura_html_ac0c64ea6a897fe855f076f26be73d203"><div class="ttname"><a href="../../dc/d18/classPintura.html#ac0c64ea6a897fe855f076f26be73d203">Pintura::getTiempo</a></div><div class="ttdeci">bool getTiempo()</div><div class="ttdoc">Devuelve si queda tiempo para el modo pintura.</div><div class="ttdef"><b>Definition</b> pintura.cpp:614</div></div>
+<div class="ttc" id="aclassPintura_html_aee2b4f49420015a9cab85a2b15b78a15"><div class="ttname"><a href="../../dc/d18/classPintura.html#aee2b4f49420015a9cab85a2b15b78a15">Pintura::iniciarEntidades</a></div><div class="ttdeci">void iniciarEntidades()</div><div class="ttdoc">Inicializa las entidades dentro de la escena.</div><div class="ttdef"><b>Definition</b> pintura.cpp:337</div></div>
+<div class="ttc" id="aclassPintura_html_af394986602bc444e4be8dccfd3f54b02"><div class="ttname"><a href="../../dc/d18/classPintura.html#af394986602bc444e4be8dccfd3f54b02">Pintura::buclePinturaRender</a></div><div class="ttdeci">void buclePinturaRender()</div><div class="ttdoc">Renderiza la escena cada frame.</div><div class="ttdef"><b>Definition</b> pintura.cpp:601</div></div>
+<div class="ttc" id="aclassPintura_html_af87aeffd7a6ba10155d6f2ccbbc43abc"><div class="ttname"><a href="../../dc/d18/classPintura.html#af87aeffd7a6ba10155d6f2ccbbc43abc">Pintura::comprobarEscena</a></div><div class="ttdeci">void comprobarEscena()</div><div class="ttdoc">Comprueba el estado actual de la escena y eventos relacionados.</div><div class="ttdef"><b>Definition</b> pintura.cpp:641</div></div>
+<div class="ttc" id="aclassPintura_html_afc8026550f02dbf125fa8d333e8432bb"><div class="ttname"><a href="../../dc/d18/classPintura.html#afc8026550f02dbf125fa8d333e8432bb">Pintura::Pintura</a></div><div class="ttdeci">Pintura(ElMotorRaylib &amp;motorRaylib)</div><div class="ttdoc">Constructor de la escena Pintura.</div><div class="ttdef"><b>Definition</b> pintura.cpp:14</div></div>
 <div class="ttc" id="aclassRenderSystem_html"><div class="ttname"><a href="../../d3/d88/classRenderSystem.html">RenderSystem</a></div><div class="ttdef"><b>Definition</b> RenderSystem.h:8</div></div>
 <div class="ttc" id="aclassScheduler_html"><div class="ttname"><a href="../../d6/df8/classScheduler.html">Scheduler</a></div><div class="ttdef"><b>Definition</b> Scheduler.h:12</div></div>
-<div class="ttc" id="astructEntity_html"><div class="ttname"><a href="../../d3/db3/structEntity.html">Entity</a></div><div class="ttdoc">Estructura que representa una entidad en el juego.</div><div class="ttdef"><b>Definition</b> Entity.h:37</div></div>
+<div class="ttc" id="astructEntity_html"><div class="ttname"><a href="../../d3/db3/structEntity.html">Entity</a></div><div class="ttdoc">Representa una entidad dentro del sistema ECS.</div><div class="ttdef"><b>Definition</b> Entity.h:43</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

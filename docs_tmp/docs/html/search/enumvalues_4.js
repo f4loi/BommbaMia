@@ -1,4 +1,6 @@
 var searchData=
 [
-  ['ignore_0',['ignore',['../dd/d39/namespacedetail.html#a7c070b2bf3d61e3d8b8013f6fb18d592a567bc1d268f135496de3d5b946b691f3',1,'detail::ignore'],['../dd/d39/namespacedetail.html#abe7cfa1fd8fa706ff4392bff9d1a8298a567bc1d268f135496de3d5b946b691f3',1,'detail::ignore']]]
+  ['player_0',['PLAYER',['../d4/da0/Entity_8h.html#ad79a57ed3105eb60d991a1aeb4a9dc44a07c80e2a355d91402a00d82b1fa13855',1,'Entity.h']]],
+  ['powerup_1',['POWERUP',['../d4/da0/Entity_8h.html#ad79a57ed3105eb60d991a1aeb4a9dc44ab3e172b7afeb285bddcec5aee2be298e',1,'Entity.h']]],
+  ['push_5fbomb_2',['PUSH_BOMB',['../df/d88/PowerupComponent_8h.html#af9ebd8dbeeabe9e4ae7deff6a184fa7daa58f317de4c991fb02b88637e50e49c5',1,'PowerupComponent.h']]]
 ];

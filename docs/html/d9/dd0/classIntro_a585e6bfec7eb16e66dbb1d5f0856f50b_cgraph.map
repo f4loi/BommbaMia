@@ -1,0 +1,17 @@
+<map id="Intro::bucleIntroRender" name="Intro::bucleIntroRender">
+<area shape="rect" id="Node000001" title="Renderiza la escena de introducción." alt="" coords="5,140,176,168"/>
+<area shape="rect" id="Node000002" href="$d0/d4c/classElMotorRaylib.html#a280c53108348d5b6d9a4718d5d073be9" title="Finaliza el proceso de renderizado de una escena." alt="" coords="230,5,440,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,138,152,91,186,65,222,43,240,36,242,41,225,48,189,70,156,95,107,141"/>
+<area shape="rect" id="Node000003" href="$d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="239,57,432,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="121,137,223,95,251,87,252,92,225,100,123,142"/>
+<area shape="rect" id="Node000004" href="$d0/d4c/classElMotorRaylib.html#a9554ed554d42d9c8b135a8848c1c2cb1" title="Inicia el proceso de renderizado de una escena y limpia el fondo." alt="" coords="224,109,447,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="176,141,208,136,208,142,177,146"/>
+<area shape="rect" id="Node000005" href="$d0/d4c/classElMotorRaylib.html#a63157c3e2dbcfabda8b16fbbdaf333f4" title="Devuelve una referencia al motor de juego (BellotaEngine)." alt="" coords="237,161,434,206"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="177,161,222,167,221,172,176,167"/>
+<area shape="rect" id="Node000006" href="$d0/d4c/classElMotorRaylib.html#ab552a85a6e6defef94c0503d067d7ddd" title="Renderiza la pantalla de introducción del juego." alt="" coords="237,229,434,257"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="118,166,167,191,225,215,247,222,245,227,223,220,164,196,116,170"/>
+<area shape="rect" id="Node000008" href="$d5/dcc/classBellotaEngine.html#aafee49bcf7483366c6447760729a5b54" title="Limpia la pantalla con un color específico." alt="" coords="227,281,444,309"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="106,166,155,216,188,243,225,266,241,273,239,278,222,271,185,247,151,220,102,170"/>
+<area shape="rect" id="Node000007" href="$d0/d4c/classElMotorRaylib.html#af7d5ab047925154f8091d9eebd8b3504" title="Dibuja una textura 2D con nombre específico.Pinta sprites como en el hud." alt="" coords="495,229,710,257"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="434,240,480,240,480,246,434,246"/>
+</map>
