@@ -46,7 +46,6 @@ private:
 
     IASystem iaSystem;
 
-    // std::vector<Entity*> player  s;   
     MapSystem *mapSystem;
 
 

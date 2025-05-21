@@ -1,3 +1,15 @@
+/**
+ * @file FisicaSystem.cpp
+ * @brief Declaración de la clase FisicaSystem, encargada de gestionar la física del juego.
+ *
+ * Este archivo define la clase FisicaSystem, responsable de controlar el movimiento, colisiones, explosiones
+ * y otros aspectos físicos de las entidades del juego.
+ *
+ * @author AlmondStudio
+ * @date 2025-05-21
+ * @version 1.0
+ */
+
 #include "FisicaSystem.h"
 #include <string>
 #include <iostream>
@@ -11,15 +23,30 @@
 #include "InputSystem.h"
 
 
+/**
+ * @brief Constructor del sistema de física.
+ *
+ * Inicializa los controladores de movimiento, colisión y explosión.
+ */
 FisicaSystem::FisicaSystem() : collisionController(), movementController(), explosionController() {}
 
 void FisicaSystem::init(EntityManager &em, MapSystem &mapSystem){
     // this->players = em.getEntitiesByTypePunteros(EntityType::PLAYER);
-
     this->mapSystem = &mapSystem;
 }
 
 
+
+/**
+ * @brief Actualiza todas las físicas.
+ *
+ * Se encarga del movimiento de jugadores y NPCs, detección de colisiones, activación de explosiones...
+ *
+ * @param em EntityManager.
+ * @param inputSystem Sistema de entrada.
+ * @param gameplaySystem Sistema de lógica del gameplay.
+ * @param players Vector con los jugadores (players) activos.
+ */
 void FisicaSystem::update(EntityManager &em, InputSystem &inputSystem, GameplaySystem &gameplaySystem, std::vector<Entity>& players){
 
     for(Entity& player : players){
@@ -27,7 +54,7 @@ void FisicaSystem::update(EntityManager &em, InputSystem &inputSystem, GameplayS
         inputSystem.actualizarInputMap(player);
         const auto &inputMap = inputSystem.getInputMap(player);
         if(!fisicaPlayer.esFantasma){
-            // mover al player
+            ///< mover al player
             movementController.moverEntityPorTeclado(player, inputMap, em, collisionController, *mapSystem);
         }
         else{
@@ -35,12 +62,10 @@ void FisicaSystem::update(EntityManager &em, InputSystem &inputSystem, GameplayS
             comprobarColisionEstuneo(em, player);
         }
     }
-    //mover el npc
     movementController.moverNPC(em);
 
-    //Maneja las colisiones del personaje
     collisionController.recogerPowerUp(em, gameplaySystem, *mapSystem, players);
-    //Maneja las explosiones de la bomba
+
     explosionController.bombaBloqueRompible(em, *mapSystem);
     explosionController.collisionPersonajeRastroExplosion(em, *mapSystem);
 
@@ -52,6 +77,15 @@ void FisicaSystem::update(EntityManager &em, InputSystem &inputSystem, GameplayS
 
 }
 
+
+/**
+ * @brief Comprueba si un foco ha estuneado a un NPC.
+ *
+ * Verifica colisión entre el foco y los NPCs para aplicar el estado de estuneo.
+ *
+ * @param em EntityManager.
+ * @param e Jugador.
+ */
 void FisicaSystem::comprobarColisionEstuneo(EntityManager& em, Entity& e){
     
     auto &jugador = em.fisicas.get(e.fisica_key);
@@ -63,12 +97,18 @@ void FisicaSystem::comprobarColisionEstuneo(EntityManager& em, Entity& e){
                 fisicaNPC.tiempoEstuneado = 0.0f;
             }
         }
-        // if(fisicaNPC.esta_estuneado){
-        //     //TENGO QUE CAMBIARLO POR EL GETFRAMETIME DEL NUEVO MOTOR
-        // }
     }
 }
 
+
+/**
+ * @brief Actualiza el estado de estuneo de los NPCs.
+ *
+ * Si un NPC está estuneado, incrementa su tiempo hasta que alcanza mas de 1.5 segundos y se desestunea.
+ *
+ * @param em EntityManager.
+ * @param tiempo Delta de tiempo fijo del motor gráfico.
+ */
 void FisicaSystem::actualizarEstuneo(EntityManager& em, float tiempo){
 
     for (auto& npc : em.getEntitiesByType(EntityType::NPC)) {
@@ -86,24 +126,26 @@ void FisicaSystem::actualizarEstuneo(EntityManager& em, float tiempo){
 }
 
 
-/*
-    Obtiene las posiciones de los cubos irrompibles según la matriz (en la matriz estos bloques son el '1')
-    INPUT: MapSystem &mapSystem
-    OUTPUT: std::vector<MiVector3> (vector con las posiciones de los cubos)
-*/
+/**
+ * @brief Obtiene las posiciones de los cubos irrompibles del mapa.
+ *
+ * Recorre la matriz del mapa para identificar los bloques no destructibles.
+ *
+ * @param mapSystem Referencia al sistema de mapa.
+ * @return Vector con las posiciones de los cubos.
+ */
 std::vector<MiVector3> FisicaSystem::getPosicionesCubos(MapSystem &mapSystem){
     const auto &mapMatrix = mapSystem.getMap();
     std::vector<MiVector3> posiciones;
 
-    // Parámetros de la cuadrícula
     float tileSize = 2.0f;
 
-    // Recorrer la matriz para obtener posiciones de cubos (valor 1)
-    for (int i = 0; i < mapMatrix.size(); i++) // Filas
+    ///<Recorro la matriz para obtener posiciones de cubos (valor 1)
+    for (int i = 0; i < mapMatrix.size(); i++) ///<filas
     {
-        for (int j = 0; j < mapMatrix[i].size(); j++) // Columnas
+        for (int j = 0; j < mapMatrix[i].size(); j++) ///<columnas
         {
-            if (mapMatrix[i][j] == 1) // Solo cubos no destructibles
+            if (mapMatrix[i][j] == 1) ///<si el cubo es un cubo no destruible
             {
                 MiVector3 cubePos = {j * tileSize, 0.0f, i * tileSize};
                 posiciones.push_back(cubePos);
@@ -115,11 +157,13 @@ std::vector<MiVector3> FisicaSystem::getPosicionesCubos(MapSystem &mapSystem){
 }
 
 
-/*
-    Genera las coordenadas de la cuadrícula de tiles.
-    INPUT: nada
-    OUTPUT: std::vector<MiVector3> (coordenadas de la cuadrícula)
-*/
+/**
+ * @brief Genera las coordenadas de toda la cuadrícula del mapa.
+ *
+ * Crea un vector con la posición centrada de cada tile del mapa.
+ *
+ * @return Vector de posiciones que representan los centros de los tiles.
+ */
 std::vector<MiVector3> FisicaSystem::getGridCoordinates(){
 
     float tileSize = 2.0f;
@@ -146,6 +190,14 @@ std::vector<MiVector3> FisicaSystem::getGridCoordinates(){
 }
 
 
+/**
+ * @brief Devuelve todos los rastros de explosión activos en el juego.
+ *
+ * Recorre las bombas activas y recolecta sus rastros de explosión actuales.
+ *
+ * @param em EntityManager.
+ * @return Vector con todos los rastros de explosión del juego.
+ */
 std::vector<ExplosionRastro> FisicaSystem::getExplosionRastros(EntityManager &em){
     std::vector<ExplosionRastro> todosLosRastros;
 
@@ -159,7 +211,13 @@ std::vector<ExplosionRastro> FisicaSystem::getExplosionRastros(EntityManager &em
 }
 
 
-
+/**
+ * @brief Guarda una referencia al sistema de IA.
+ *
+ * Permite a los controladores acceder al sistema de IA para tomar decisiones durante explosiones y colisiones.
+ *
+ * @param iaSystem Referencia al sistema de IA.
+ */
 void FisicaSystem::saveIaSystem(IASystem &iaSystem)
 {
     explosionController.saveIaSystem(iaSystem);
