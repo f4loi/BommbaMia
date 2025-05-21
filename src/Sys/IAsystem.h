@@ -47,23 +47,14 @@ public:
     void crearUtilityPintura(EntityManager &, Entity &);
 
     // Funciones Utility
-    bool casillaAtravesable(int x, int y, const std::vector<std::vector<int>>& mapa);
-    bool enRangoMapa(int x, int y);
-    bool bloqueRRompible(int x, int y, const std::vector<std::vector<int>>& mapa);  
-
-    int generarNumeroAleatorio(int min, int max)
-    {
-        // Crear un generador de números aleatorios
-        static std::random_device rd;                      // Fuente de entropía
-        static std::mt19937 gen(rd());                     // Generador Mersenne Twister con semilla aleatoria
-        std::uniform_int_distribution<> distrib(min, max); // Distribución uniforme
-
-        return distrib(gen); // Devuelve un número aleatorio en el rango [min, max]
-    }
+    bool casillaAtravesable(int x, int y, const std::vector<std::vector<int>>& mapa) const;
+    bool enRangoMapa(int x, int y) const;
+    bool bloqueRompible(int x, int y, const std::vector<std::vector<int>>& mapa) const;  
 
     void actualizarCamino(EntityManager &em, Entity &entidad);
     void update(EntityManager &em);
 
+    //!---NO USE
     bool isOnTileEnemy(float position, float tileSize, float velocity);
 
     // METODOS PARA EL SCHDULER
@@ -93,20 +84,19 @@ public:
 
 
     //METODOS CALCULO OBJETIVO CAMINO
-    float puntosDestruccionCruz(int x, int y, const std::vector<std::vector<int>>& mapa);
-    float puntosAlineamientoEscape(std::pair<int, int> actual, std::pair<int, int> vecino, std::pair<int, int> velocidad);
-    float puntosSeguridadCasilla(int x, int y, const std::vector<std::vector<int>>& mapa, EntityManager& em);
-    bool puntosPowerUp(int x, int y, const std::vector<std::vector<int>>& mapa);
-    float puntosAtacarCelda(const std::pair<int,int>& objetivo,const std::pair<int,int>& player, const std::vector<std::vector<int>>& mapa, const std::array<std::pair<int,int>,3> enemigos);
-    int takeFocoTarget(float x, float y, EntityManager& em, Entity& entidad, float pesado);
-    float distanciaNormalizada(float x1, float y1, float x2, float y2);
-    void moverFocoNpc(EntityManager& em, Entity& entidad);
-    int sign(int h);
-    float puntosColorear(int x, int y, const std::vector<std::vector<int>>& mapa, const std::vector<std::vector<int>>& mapaColor, int idColor);
-    std::vector<Conexion*> valorarCasillas(int x, int y, const std::vector<std::vector<int>>& mapa, const std::vector<std::vector<int>>& mapaColores, EntityManager& em, Entity& entidad, int id);
-    bool noQuieroMorir(std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& e);
-    float calculoFuegoCercano(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa);
-    bool casillaEstaRodeada(int x, int y, std::vector<std::vector<int>>& mapa);
+    float puntosDestruccionCruz(int x, int y, const std::vector<std::vector<int>>& mapa) const;
+    float puntosAlineamientoEscape(std::pair<int, int> actual, std::pair<int, int> vecino, std::pair<int, int> velocidad) const;
+    float puntosSeguridadCasilla(int x, int y, const std::vector<std::vector<int>>& mapa, EntityManager& em) const;
+    bool puntosPowerUp(int x, int y, const std::vector<std::vector<int>>& mapa) const;
+    float puntosAtacarCelda(const std::pair<int,int>& objetivo,const std::pair<int,int>& player, const std::vector<std::vector<int>>& mapa, const std::array<std::pair<int,int>,3> enemigos) const;
+    int takeFocoTarget(float x, float y, EntityManager& em, Entity& entidad) const;
+    float distanciaNormalizada(float x1, float y1, float x2, float y2) const;
+    void moverFocoNpc(EntityManager& em, Entity& entidad) const;
+    float puntosColorear(int x, int y, const std::vector<std::vector<int>>& mapa, const std::vector<std::vector<int>>& mapaColor, int idColor) const;
+    std::vector<Conexion*> valorarCasillas(int x, int y, const std::vector<std::vector<int>>& mapa, const std::vector<std::vector<int>>& mapaColores, EntityManager& em, Entity& entidad, int id) const;
+    bool noQuieroMorir(std::vector<std::vector<int>>& mapa, EntityManager& em, Entity& e) const;
+    float calculoFuegoCercano(EntityManager& em, Entity& entidad, const std::vector<std::vector<int>>& mapa) const;
+    bool casillaEstaRodeada(int x, int y, const std::vector<std::vector<int>>& mapa) const;
 
 
 

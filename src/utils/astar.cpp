@@ -107,7 +107,7 @@ public:
  * @param heuristico Referencia a función heurística para estimar distancia restante
  * @return std::vector<Conexion*> Camino encontrado como vector de conexiones (vacío si no hay camino)
  */
-std::vector<Conexion*> AStar::pathfindAStar(Grafo& grafo, Nodo* start, Nodo* goal, const Heuristics& heuristico) {
+std::vector<Conexion*> AStar::pathfindAStar(const Grafo& grafo, Nodo* start, Nodo* goal, const Heuristics& heuristico) {
     PathFindingList open;    ///< Lista abierta: nodos por explorar
     PathFindingList closed;  ///< Lista cerrada: nodos ya evaluados
 

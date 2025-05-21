@@ -227,7 +227,7 @@ TaskStatus EscogerFoco::run(std::vector<std::vector<int>> mapa, EntityManager& e
     //std::cout<<"Escojo enemigo\n";
     auto &iaComponent = em.ia.get(e.ia_key);
     auto &fisicaComponent = em.fisicas.get(e.fisica_key);
-    iaComponent.idFocoTarget = iaSystem.takeFocoTarget(fisicaComponent.x, fisicaComponent.z, em, e, 1.1);
+    iaComponent.idFocoTarget = iaSystem.takeFocoTarget(fisicaComponent.x, fisicaComponent.z, em, e);
     return TaskStatus::SUCCESS;
 }
 
