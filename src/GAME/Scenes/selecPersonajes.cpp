@@ -413,7 +413,7 @@ void SelecPersonajes::manejarClicBoton()
                     }
                 }
 
-                else if (botonCMP.id == 5)
+                else if (botonCMP.id == 5 && numPlayers>=1)
                 {
                     Entity sonido = buscarSonido(7);
                     SoundSystem::getInstance().playSoundEffect(em, sonido);
@@ -429,7 +429,7 @@ void SelecPersonajes::manejarClicBoton()
                     this->getESM()->SetAnterior(0);
                     this->getESM()->cambiarEstado("Juego");
                 }
-                else if (botonCMP.id == 6)
+                else if (botonCMP.id == 6 && numPlayers>=1)
                 {
                     Entity sonido = buscarSonido(8);
                     SoundSystem::getInstance().playSoundEffect(em, sonido);
