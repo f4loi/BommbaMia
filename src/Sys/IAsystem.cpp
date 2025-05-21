@@ -8,9 +8,14 @@
 constexpr int K_rondas = 5;
 constexpr float K_speed = 0.10f;
 
-// Inicializa el grafo con nodos y conexiones
+/**
+ * @brief Inicializa la Inteligencia Artificial
+ * Limpia los nodos el grafo residuales, en caso de hayan
+ * Inicializa los nodos del grafo para A*, con el mapSystem
+ * Guarda las filas y columnas de la matriz del grado
+ * @param mapSystem 
+ */
 void IASystem::init(const std::vector<std::vector<int>>& mapSystem) {
-    //limpio los nodos siempre antes de inicializar, para que no haya nada en el reser etc...
     grafo.limpiarNodos(); // Limpia el grafo, incluso si ya está vacío
     grafo.inicializar(mapSystem); // Llama al método `inicializar` del grafo para crear nodos y conexiones
     filas = mapSystem.size();
@@ -18,7 +23,14 @@ void IASystem::init(const std::vector<std::vector<int>>& mapSystem) {
 
 }
 
-// Agrega un nodo al grafo
+/**
+ * @brief Agregar Nodo
+ * Crea y agrega un nodo al grafo ya existente, ademas lo conecta al resto de nodos y lo agrega al nido correspondiente
+ * 
+ * @param x 
+ * @param y 
+ * @return Nodo* 
+ */
 Nodo *IASystem::agregarNodo(int x, int y) {
     auto nodo = grafo.crearNodo(grafo.getLastNodoId() + 1, x, y);
     grafo.instalarNodo(x,y);
@@ -27,12 +39,26 @@ Nodo *IASystem::agregarNodo(int x, int y) {
     return nodo;
 }
 
+/**
+ * @brief Agregar Nodo a Nido
+ * Conecta el nodo a un niddo segun sus conexiones.
+ * 
+ * @param x 
+ * @param y 
+ */
 void IASystem::agregarNodoANido(int x, int y) {
     auto nodo = grafo.getNodoByPos(x,y);
     grafo.integrarNodoInNido(*nodo);
 }
 
-// Agrega una conexión entre dos nodos en el grafo
+/**
+ * @brief Agregar Conexion
+ * Engancha el nodo Desde al nodo Hacia y a la inversa con el coste especificado
+ * 
+ * @param idDesde 
+ * @param idHacia 
+ * @param coste 
+ */
 void IASystem::agregarConexion(int idDesde, int idHacia, double coste) {
     Nodo *nodoDesde = grafo.getNodoById(idDesde);
     Nodo *nodoHacia = grafo.getNodoById(idHacia);
@@ -45,15 +71,22 @@ void IASystem::agregarConexion(int idDesde, int idHacia, double coste) {
     nodoDesde->addConexion(nodoHacia, coste);
 }
 
-// Obtiene un nodo por su ID
+/**
+ * @brief Obtner nodo por ID 
+ * Recibe una id y devuelve el nodo en el grafo
+ * @param id 
+ * @return Nodo* 
+ */
 Nodo *IASystem::obtenerNodoPorId(int id) const {
     return grafo.getNodoById(id);
 }
+
 /*
     Inicializa los componenetes de la IA respectivos a los nodos del Utility Behavior
     INPUTS -> EntityManager y la entidad
     OUTPUT -> Ninguno
 */
+//! JUAN
 void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     
     auto &iaComponent = em.ia.get(entidad.ia_key);
@@ -103,7 +136,6 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     iaComponent.RecogerPowerup->addChild(iaComponent.moverNPCPw);
 
     iaComponent.Wait->addChild(iaComponent.pararNPC);
-    
 
     // MODO FOCO
     iaComponent.rootModoFoco    = std::make_shared<Foco>();
@@ -114,10 +146,9 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     iaComponent.rootModoFoco->addChild(iaComponent.escogerFoco);
     iaComponent.rootModoFoco->addChild(iaComponent.moverFoco);
     iaComponent.rootModoFoco->addChild(iaComponent.atacarFoco);
-
-
 }
 
+//! JUAN
 void IASystem::crearUtilityPintura(EntityManager& em, Entity& entidad){
     auto &iaComponent = em.ia.get(entidad.ia_key);
 
@@ -159,7 +190,7 @@ void IASystem::crearUtilityPintura(EntityManager& em, Entity& entidad){
 }
 
 // ============================================================================================================
-
+//!MANU
 void IASystem::ejecutarIASlice(EntityManager &em, Entity &entidad,  std::vector<std::vector<int>> &mapa, BombSystem &bombsystem, MapSystem &mapsystem, float tiempoMaximo) {
     auto start = std::chrono::high_resolution_clock::now();
     bool completado = false;
@@ -180,6 +211,7 @@ void IASystem::ejecutarIASlice(EntityManager &em, Entity &entidad,  std::vector<
 //   - sliceStep == 1: Evalúa y ejecuta el selector A* (o Utility Behavior).
 //   - sliceStep == 2: Evalúa y ejecuta el selector de acciones (mover, colocar bomba, etc.).
 // Retorna true cuando la actualización completa se ha realizado.
+//!MANU
 bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vector<int>> &mapa, BombSystem &bombsystem, MapSystem &mapsystem) {
     auto &iaComponent = em.ia.get(entidad.ia_key);
     auto &fisicaComponent = em.fisicas.get(entidad.fisica_key);
@@ -232,7 +264,7 @@ bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vecto
     return true;
 }
 
-
+//!MANU
 bool IASystem::iaStepPintura(EntityManager &em, Entity &entidad, std::vector<std::vector<int>> &mapa, BombSystem &bombsystem, MapSystem &mapsystem) {
     auto &iaComponent = em.ia.get(entidad.ia_key);
     auto &fisicaComponent = em.fisicas.get(entidad.fisica_key);
@@ -268,7 +300,7 @@ bool IASystem::iaStepPintura(EntityManager &em, Entity &entidad, std::vector<std
     return true; 
 }
 
-
+//!MANU
 void IASystem::ejecutarIASlicePintura(EntityManager &em, Entity &entidad, std::vector<std::vector<int>> &mapa, BombSystem &bombsystem, MapSystem &mapsystem, float tiempoMaximo) {
     auto &fisica = em.fisicas.get(entidad.fisica_key);
 
@@ -286,41 +318,48 @@ void IASystem::ejecutarIASlicePintura(EntityManager &em, Entity &entidad, std::v
     }
 }
 
-// Actualiza el camino y calcula la velocidad hacia el próximo nodo
+/**
+ * @brief Actualizar Camino
+ * Recoge el camino de la entidad y va actualizado su posicion respecto al siguiente nodo en el camino
+ * Calcula su velocidada y la mete en el componente de fisicas del npc
+ * 
+ * @param em 
+ * @param entidad 
+ */
 void IASystem::actualizarCamino(EntityManager &em, Entity &entidad) {
     auto &iaComponent = em.ia.get(entidad.ia_key);
     auto &fisica = em.fisicas.get(entidad.fisica_key);
     int posNPCTileX = fisica.tileZ;
     int posNPCTileY = fisica.tileX;
 
+    //! Si el camino esta vacio se pone velocidad a 0 y return.
     if (iaComponent.camino.empty()){
         fisica.vx = 0;
         fisica.vz = 0;
         return;
     }
 
-    // Extraemos los nodos del camino
+    // Extraemos los nodos del camino   
     MiVector2 nodoActual = {static_cast<float>(iaComponent.camino.at(0)->getFrom()->getPosX()),
                             static_cast<float>(iaComponent.camino.at(0)->getFrom()->getPosY())};
     MiVector2 nodoSiguiente = {static_cast<float>(iaComponent.camino.at(0)->getTo()->getPosX()),
                                static_cast<float>(iaComponent.camino.at(0)->getTo()->getPosY())};
+
     iaComponent.siguienteCaminoX = nodoSiguiente.x;
     iaComponent.siguienteCaminoZ = nodoSiguiente.y;
 
     // Si estamos en el nodo actual, avanzamos al siguiente
     if (posNPCTileX == nodoSiguiente.x && posNPCTileY == nodoSiguiente.y) {
-        // std::cout << "Nodos restantes en el camino:\n";
         iaComponent.camx.clear();
         iaComponent.camz.clear();
+        //Iteramos sobre los nodos restantes del camino para recoger su posicion
         for (const auto& nodo : iaComponent.camino) {
             iaComponent.camx.push_back(nodo->getFrom()->getPosX());
             iaComponent.camz.push_back(nodo->getFrom()->getPosY());
-            // std::cout << "(" << nodo->getFrom()->getPosX() << ", " << nodo->getFrom()->getPosY() << ") -> " << "(" << nodo->getTo()->getPosX() << ", " << nodo->getTo()->getPosY() << ")\n";
         }
-        // std::cout << "----------------------------\n";
 
         iaComponent.camino.erase(iaComponent.camino.begin()); // Eliminamos el nodo visitado
-
+        // TODO: En caso de completar el camino ponemos poner Bomba a true
         if (iaComponent.camino.empty()) {
                 iaComponent.inPositionToPlaceBomb = true;
         }
@@ -339,16 +378,8 @@ void IASystem::actualizarCamino(EntityManager &em, Entity &entidad) {
         else{ direccion.y = -K_speed; }
         direccion.x = 0; // Forzar movimiento solo en Y
     }
-
     fisica.vx = direccion.x;
     fisica.vz = direccion.y;
-
-    // Depuración
-    // std::cout << "Posición NPC: (" << fisica.tileZ << ", " << fisica.tileX << ")\n";
-    // std::cout << "Nodo Actual: (" << nodoActual.x << ", " << nodoActual.y << ") ->";
-    // std::cout << " (" << nodoSiguiente.x << ", " << nodoSiguiente.y << ")\n";
-    // std::cout << "Velocidad: (" << velocidad.x << ", " << velocidad.y << ")\n";
-    // std::cout << "----------------------------\n";
 }
 
 //CALCULOS IA ESCUTIA
