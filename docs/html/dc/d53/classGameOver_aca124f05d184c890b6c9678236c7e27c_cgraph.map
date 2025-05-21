@@ -1,7 +1,9 @@
 <map id="GameOver::init" name="GameOver::init">
-<area shape="rect" id="Node000001" title="Implementación del método virtual de Escena para inicialización." alt="" coords="5,14,126,42"/>
-<area shape="rect" id="Node000002" href="$dc/d53/classGameOver.html#a40beb1f8f1ea76c235d1032ae97b20ac" title="Inicializa las variables y estados de la escena Game Over." alt="" coords="174,14,383,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,25,158,25,158,30,126,30"/>
+<area shape="rect" id="Node000001" title="Implementación del método virtual de Escena para inicialización." alt="" coords="5,44,126,72"/>
+<area shape="rect" id="Node000002" href="$dc/d53/classGameOver.html#a40beb1f8f1ea76c235d1032ae97b20ac" title="Inicializa las variables y estados de la escena Game Over." alt="" coords="174,44,383,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,56,158,56,158,61,126,61"/>
 <area shape="rect" id="Node000003" href="$d4/dc4/structsoundComponent.html#ad952a68c84bea764b49213935d8f3c04" title="Agrega un nuevo evento de sonido al componente." alt="" coords="431,5,638,50"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="384,25,415,25,415,30,384,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="383,43,415,39,416,45,384,48"/>
+<area shape="rect" id="Node000004" href="$d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="438,74,631,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="384,68,423,72,422,77,383,73"/>
 </map>

@@ -19,12 +19,15 @@ var searchData=
   ['reproduciranimacion_16',['reproducirAnimacion',['../d3/d28/classAlmondEntidadAnimacion.html#a304a51309ca9cc561a6e1678c8603e3e',1,'AlmondEntidadAnimacion']]],
   ['reset_17',['Reset',['../d5/dcc/classBellotaEngine.html#a650abd6b516212a0ae96af944632df77',1,'BellotaEngine']]],
   ['reset_18',['reset',['../db/d46/classJuego.html#aa93a3afe0d6dce6cacc9297eea3c4cd8',1,'Juego::reset()'],['../dc/d18/classPintura.html#a68c3c1b9d1310467b003da53a212815b',1,'Pintura::reset()'],['../d7/d0d/classSelecPersonajes.html#a064b3af3c4e96e4488831f51c29b94b6',1,'SelecPersonajes::reset()']]],
-  ['resetdespuesdepintura_19',['resetDespuesDePintura',['../dc/d18/classPintura.html#ab0a1a3978a3a74723f04f82827287858',1,'Pintura']]],
-  ['resetmodo_20',['resetModo',['../db/d46/classJuego.html#a4cdd201c27a93cb71e7c403ee17940a6',1,'Juego']]],
-  ['respawn_21',['respawn',['../da/d45/structfisicaComponent.html#a0b855e3291d10e4e66ec8f1a942233af',1,'fisicaComponent']]],
-  ['respawnz_22',['respawnZ',['../da/d45/structfisicaComponent.html#a14608801480b8398d4ad477668881bff',1,'fisicaComponent']]],
-  ['rondasganadas_23',['rondasGanadas',['../da/d45/structfisicaComponent.html#a33e04ff203ae91b160ea6d50791c2684',1,'fisicaComponent']]],
-  ['root_24',['Root',['../d8/d73/classRoot.html',1,'']]],
-  ['rotacion_25',['rotacion',['../dd/d0f/structrenderComponent.html#a7f3557c294293c189553576fa1472b1a',1,'renderComponent::rotacion'],['../db/ddb/classAlmondNode.html#a755418db17b915d5f7312dc2a36c0ad5',1,'AlmondNode::rotacion']]],
-  ['rotar_26',['rotar',['../db/ddb/classAlmondNode.html#a662867f7f7cb6db778ea21f6db73e09d',1,'AlmondNode']]]
+  ['resetanimacion_19',['resetAnimacion',['../d0/d4c/classElMotorRaylib.html#a7290e26c2f166ad6f0e709fd7b142e4b',1,'ElMotorRaylib']]],
+  ['resetdespuesdepintura_20',['resetDespuesDePintura',['../dc/d18/classPintura.html#ab0a1a3978a3a74723f04f82827287858',1,'Pintura']]],
+  ['resetdibujadodemapa_21',['ResetDibujadoDeMapa',['../d0/d4c/classElMotorRaylib.html#af7738509ade39f65f2b6679b2f35bd51',1,'ElMotorRaylib']]],
+  ['resetmodo_22',['resetModo',['../db/d46/classJuego.html#a4cdd201c27a93cb71e7c403ee17940a6',1,'Juego']]],
+  ['respawn_23',['respawn',['../da/d45/structfisicaComponent.html#a0b855e3291d10e4e66ec8f1a942233af',1,'fisicaComponent']]],
+  ['respawnz_24',['respawnZ',['../da/d45/structfisicaComponent.html#a14608801480b8398d4ad477668881bff',1,'fisicaComponent']]],
+  ['rondasganadas_25',['rondasGanadas',['../da/d45/structfisicaComponent.html#a33e04ff203ae91b160ea6d50791c2684',1,'fisicaComponent']]],
+  ['root_26',['Root',['../d8/d73/classRoot.html',1,'']]],
+  ['rotacion_27',['rotacion',['../dd/d0f/structrenderComponent.html#a7f3557c294293c189553576fa1472b1a',1,'renderComponent::rotacion'],['../db/ddb/classAlmondNode.html#a755418db17b915d5f7312dc2a36c0ad5',1,'AlmondNode::rotacion']]],
+  ['rotar_28',['rotar',['../db/ddb/classAlmondNode.html#a662867f7f7cb6db778ea21f6db73e09d',1,'AlmondNode']]],
+  ['run_29',['run',['../d0/d4c/classElMotorRaylib.html#a9dba6ae35ef5e8fd9212e379216c87f4',1,'ElMotorRaylib']]]
 ];

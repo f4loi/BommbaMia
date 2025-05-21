@@ -1,7 +1,9 @@
 <map id="Controles::init" name="Controles::init">
-<area shape="rect" id="Node000001" title="Inicializa la escena." alt="" coords="5,14,118,42"/>
-<area shape="rect" id="Node000002" href="$de/d73/classControles.html#ad536520f0b8bb81fe5477e22710cdb26" title="Inicializa las variables y el estado del menú de controles." alt="" coords="166,14,359,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,25,150,25,150,30,118,30"/>
+<area shape="rect" id="Node000001" title="Inicializa la escena." alt="" coords="5,44,118,72"/>
+<area shape="rect" id="Node000002" href="$de/d73/classControles.html#ad536520f0b8bb81fe5477e22710cdb26" title="Inicializa las variables y el estado del menú de controles." alt="" coords="166,44,359,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,56,150,56,150,61,118,61"/>
 <area shape="rect" id="Node000003" href="$d4/dc4/structsoundComponent.html#ad952a68c84bea764b49213935d8f3c04" title="Agrega un nuevo evento de sonido al componente." alt="" coords="407,5,614,50"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="359,25,391,25,391,30,359,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="359,44,391,40,392,45,360,49"/>
+<area shape="rect" id="Node000004" href="$d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="414,74,607,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="360,67,399,72,398,77,359,72"/>
 </map>

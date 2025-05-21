@@ -1,0 +1,5 @@
+<map id="ElMotorRaylib::dibujaBarraMoveOrDie" name="ElMotorRaylib::dibujaBarraMoveOrDie">
+<area shape="rect" id="Node000001" title="Dibuja la barra del modo Move or Die para el jugador." alt="" coords="5,5,201,50"/>
+<area shape="rect" id="Node000002" href="$d0/d4c/classElMotorRaylib.html#af7d5ab047925154f8091d9eebd8b3504" title="Dibuja una textura 2D con nombre específico.Pinta sprites como en el hud." alt="" coords="249,14,464,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,25,233,25,233,30,201,30"/>
+</map>

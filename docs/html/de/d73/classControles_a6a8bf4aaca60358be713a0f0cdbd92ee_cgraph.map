@@ -1,7 +1,29 @@
 <map id="Controles::render" name="Controles::render">
-<area shape="rect" id="Node000001" title="Renderiza la escena." alt="" coords="5,14,139,42"/>
-<area shape="rect" id="Node000002" href="$de/d73/classControles.html#acb07303cabfe33c51c37cc2e0b2fa41e" title="Renderiza la escena del menú de controles." alt="" coords="187,5,375,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="139,25,171,25,171,30,139,30"/>
-<area shape="rect" id="Node000003" href="$d5/dcc/classBellotaEngine.html#aafee49bcf7483366c6447760729a5b54" title="Limpia la pantalla con un color específico." alt="" coords="423,14,640,42"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="376,25,407,25,407,30,376,30"/>
+<area shape="rect" id="Node000001" title="Renderiza la escena." alt="" coords="5,177,139,205"/>
+<area shape="rect" id="Node000002" href="$de/d73/classControles.html#acb07303cabfe33c51c37cc2e0b2fa41e" title="Renderiza la escena del menú de controles." alt="" coords="187,169,375,214"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="139,188,171,188,171,194,139,194"/>
+<area shape="rect" id="Node000003" href="$d0/d4c/classElMotorRaylib.html#a280c53108348d5b6d9a4718d5d073be9" title="Finaliza el proceso de renderizado de una escena." alt="" coords="430,31,640,58"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="300,167,351,116,385,90,422,67,435,61,437,66,424,72,388,94,355,120,304,171"/>
+<area shape="rect" id="Node000004" href="$d0/d4c/classElMotorRaylib.html#a183e24855186dd62b72913274eab76be" title="Renderiza el menú de controles del juego." alt="" coords="444,82,625,127"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="341,166,422,137,444,129,446,134,424,142,343,171"/>
+<area shape="rect" id="Node000011" href="$d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="438,151,631,178"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="375,179,422,174,423,179,376,184"/>
+<area shape="rect" id="Node000012" href="$d0/d4c/classElMotorRaylib.html#a9554ed554d42d9c8b135a8848c1c2cb1" title="Inicia el proceso de renderizado de una escena y limpia el fondo." alt="" coords="423,203,646,230"/>
+<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="376,198,408,201,407,206,375,203"/>
+<area shape="rect" id="Node000013" href="$d0/d4c/classElMotorRaylib.html#a63157c3e2dbcfabda8b16fbbdaf333f4" title="Devuelve una referencia al motor de juego (BellotaEngine)." alt="" coords="436,254,633,299"/>
+<area shape="poly" id="edge12_Node000002_Node000013" title=" " alt="" coords="345,212,424,239,446,247,444,252,422,244,343,217"/>
+<area shape="rect" id="Node000014" href="$d5/dcc/classBellotaEngine.html#aafee49bcf7483366c6447760729a5b54" title="Limpia la pantalla con un color específico." alt="" coords="426,323,643,350"/>
+<area shape="poly" id="edge13_Node000002_Node000014" title=" " alt="" coords="304,212,355,262,388,287,424,309,437,315,435,320,422,314,385,292,352,266,300,216"/>
+<area shape="rect" id="Node000005" href="$d0/d4c/classElMotorRaylib.html#a1828280124455421b7fc0bb249ccb58f" title="Inicializa y añade las entidades a dibujar al motor grafico (jugador, bomba, bloque destructible etc...." alt="" coords="697,65,907,93"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="625,93,681,88,682,93,625,99"/>
+<area shape="rect" id="Node000010" href="$d0/d4c/classElMotorRaylib.html#af7d5ab047925154f8091d9eebd8b3504" title="Dibuja una textura 2D con nombre específico.Pinta sprites como en el hud." alt="" coords="694,117,910,145"/>
+<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="626,111,679,116,679,122,625,116"/>
+<area shape="rect" id="Node000006" href="$d0/d4c/classElMotorRaylib.html#ac71d6c0e3d562610252a7e8a72007221" title="Inicializa las partículas que indiquemos como particulas de humo." alt="" coords="975,5,1184,33"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="866,62,957,42,993,34,994,39,958,47,867,67"/>
+<area shape="rect" id="Node000007" href="$dc/d4d/classFisicaSystem.html#a12f146e2eddd6e93205e75178b1bd243" title="Devuelve todos los rastros de explosión activos en el juego." alt="" coords="980,57,1179,102"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="907,76,964,76,964,82,907,82"/>
+<area shape="rect" id="Node000009" href="$d0/d4c/classElMotorRaylib.html#a72aa86ef86ef42f74dcb7feb03793bbc" title="Devuelve el deltaTime fijo para cálculos constantes." alt="" coords="958,125,1201,153"/>
+<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="867,91,958,111,994,119,993,124,957,116,866,96"/>
+<area shape="rect" id="Node000008" href="$dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="1249,57,1443,102"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="1179,76,1233,76,1233,82,1179,82"/>
 </map>

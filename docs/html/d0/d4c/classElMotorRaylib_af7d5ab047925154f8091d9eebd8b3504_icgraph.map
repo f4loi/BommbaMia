@@ -1,0 +1,61 @@
+<map id="ElMotorRaylib::DibujarTextura" name="ElMotorRaylib::DibujarTextura">
+<area shape="rect" id="Node000001" title="Dibuja una textura 2D con nombre específico.Pinta sprites como en el hud." alt="" coords="844,355,1060,383"/>
+<area shape="rect" id="Node000002" href="$d8/ddb/classMenu.html#acd82265d8fe0b4b6e1bae1439794d258" title="Renderiza todos los elementos visuales del menú. Se llama en cada frame después de la actualización." alt="" coords="294,191,476,219"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="920,348,864,309,830,290,795,274,713,249,628,231,547,219,477,212,477,207,548,214,629,225,715,243,797,269,833,285,867,305,923,343"/>
+<area shape="rect" id="Node000004" href="$d0/d4c/classElMotorRaylib.html#a183e24855186dd62b72913274eab76be" title="Renderiza el menú de controles del juego." alt="" coords="589,5,769,50"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="942,341,925,282,896,208,877,169,853,131,826,95,795,64,768,48,771,44,798,60,830,92,858,128,881,166,901,206,930,281,947,339"/>
+<area shape="rect" id="Node000007" href="$d0/d4c/classElMotorRaylib.html#aacec5c86df64ef2e65a613d13b64cb02" title="Dibuja la barra del modo Move or Die para el jugador." alt="" coords="582,125,777,170"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="932,343,877,268,838,227,795,191,760,173,763,168,798,187,842,223,881,265,936,340"/>
+<area shape="rect" id="Node000008" href="$d0/d4c/classElMotorRaylib.html#a1bed85ee6abe62fd2fbd954185e0e89b" title="Renderiza el HUD del juego, incluyendo un contador de tiempo y otros elementos gráficos." alt="" coords="292,312,478,340"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="883,354,796,337,713,329,628,326,479,326,479,320,628,320,713,324,797,332,884,348"/>
+<area shape="rect" id="Node000010" href="$d0/d4c/classElMotorRaylib.html#a095e7f7da020781dd6390e6f2aea9f39" title="Controla y dibuja la cuenta regresiva inicial (3, 2, 1...)." alt="" coords="281,388,490,433"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="884,390,797,406,717,413,636,417,491,417,491,412,636,412,716,408,796,401,883,385"/>
+<area shape="rect" id="Node000011" href="$d0/d4c/classElMotorRaylib.html#a153fa64a90c018435814133e939e2e8e" title="Renderiza la pantalla de derrota." alt="" coords="562,466,796,494"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="914,393,860,422,797,450,742,468,741,463,795,445,858,417,912,388"/>
+<area shape="rect" id="Node000014" href="$d0/d4c/classElMotorRaylib.html#ab552a85a6e6defef94c0503d067d7ddd" title="Renderiza la pantalla de introducción del juego." alt="" coords="581,518,777,546"/>
+<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="931,397,874,453,838,483,798,507,767,520,765,515,795,503,834,478,871,449,927,393"/>
+<area shape="rect" id="Node000017" href="$d0/d4c/classElMotorRaylib.html#a95efb4efa9c5d1392232906188cbf1a7" title="Renderiza el menú principal del juego." alt="" coords="578,74,781,102"/>
+<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="939,341,920,291,890,229,849,167,823,139,795,115,775,104,778,100,798,111,827,135,853,164,895,227,925,289,944,339"/>
+<area shape="rect" id="Node000018" href="$d0/d4c/classElMotorRaylib.html#a22ffbd79890c2a42dfe1cf590c71bb54" title="Muestra las instrucciones con animación." alt="" coords="257,248,514,276"/>
+<area shape="poly" id="edge19_Node000001_Node000018" title=" " alt="" coords="906,351,854,330,796,312,724,296,651,285,514,271,515,266,652,280,725,291,797,306,855,325,908,346"/>
+<area shape="rect" id="Node000019" href="$d0/d4c/classElMotorRaylib.html#ae714dac8d54b477a13c57530b421dbce" title="Renderiza el menú de opciones." alt="" coords="567,570,791,598"/>
+<area shape="poly" id="edge21_Node000001_Node000019" title=" " alt="" coords="939,397,916,434,884,478,844,522,798,559,771,572,769,567,795,555,841,519,880,475,912,431,934,395"/>
+<area shape="rect" id="Node000022" href="$d0/d4c/classElMotorRaylib.html#aafc7815878839cde07b537a0be874fc7" title="Renderiza el tiempo restante del juego en pantalla." alt="" coords="578,347,780,391"/>
+<area shape="poly" id="edge24_Node000001_Node000022" title=" " alt="" coords="829,372,781,372,781,366,829,366"/>
+<area shape="rect" id="Node000023" href="$d0/d4c/classElMotorRaylib.html#a79e5a4cadbdf263425421a4da42357a3" title="Renderiza la pantalla de selección de personajes." alt="" coords="588,621,770,666"/>
+<area shape="poly" id="edge26_Node000001_Node000023" title=" " alt="" coords="943,398,922,445,891,502,850,561,825,588,798,611,772,626,770,621,795,607,821,584,846,557,887,499,918,442,938,396"/>
+<area shape="rect" id="Node000026" href="$d0/d4c/classElMotorRaylib.html#ab985eecd9d8a79ff263dad759797347a" title="Renderiza la pantalla de victoria." alt="" coords="584,690,774,718"/>
+<area shape="poly" id="edge29_Node000001_Node000026" title=" " alt="" coords="947,399,932,459,903,535,883,575,859,614,831,650,798,680,776,693,773,689,795,676,827,646,855,611,879,573,898,533,926,457,942,398"/>
+<area shape="rect" id="Node000003" href="$d8/ddb/classMenu.html#adc427e240092c292e74648d25be9c912" title="Método virtual sobrescrito de Escena. Renderiza el menú en cada frame." alt="" coords="53,191,161,219"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="279,208,161,208,161,202,279,202"/>
+<area shape="rect" id="Node000005" href="$de/d73/classControles.html#acb07303cabfe33c51c37cc2e0b2fa41e" title="Renderiza la escena del menú de controles." alt="" coords="291,5,480,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="573,30,480,30,480,25,573,25"/>
+<area shape="rect" id="Node000006" href="$de/d73/classControles.html#a6a8bf4aaca60358be713a0f0cdbd92ee" title="Renderiza la escena." alt="" coords="40,14,174,42"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="276,30,174,30,174,25,276,25"/>
+<area shape="rect" id="Node000009" href="$d0/d4c/classElMotorRaylib.html#ab560a86ca378741c2eee692ff35e2ecc" title="Inicializa todos los elementos del juego, incluyendo mapa, entidades, HUD y efectos visuales...." alt="" coords="5,312,209,340"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="277,329,209,329,209,324,277,324"/>
+<area shape="poly" id="edge10_Node000010_Node000009" title=" " alt="" coords="293,385,155,343,157,338,295,380"/>
+<area shape="rect" id="Node000012" href="$dc/d53/classGameOver.html#a9e16f36510135474d199b5da4c3f9ebc" title="Renderiza la escena Game Over." alt="" coords="260,466,510,494"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="546,482,511,482,511,477,546,477"/>
+<area shape="rect" id="Node000013" href="$dc/d53/classGameOver.html#aa14a67db1222028a9af82a9f05842b24" title="Implementación del método virtual de Escena para renderizado." alt="" coords="36,466,178,494"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="245,482,178,482,178,477,245,477"/>
+<area shape="rect" id="Node000015" href="$d9/dd0/classIntro.html#a585e6bfec7eb16e66dbb1d5f0856f50b" title="Renderiza la escena de introducción." alt="" coords="300,518,470,546"/>
+<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="565,534,471,534,471,529,565,529"/>
+<area shape="rect" id="Node000016" href="$d9/dd0/classIntro.html#aa572414d399d6e6a8949e832a01bd9e3" title="Implementación del método virtual de Escena para renderizado." alt="" coords="56,518,158,546"/>
+<area shape="poly" id="edge16_Node000015_Node000016" title=" " alt="" coords="285,534,158,534,158,529,285,529"/>
+<area shape="poly" id="edge18_Node000017_Node000002" title=" " alt="" coords="585,108,563,115,477,155,410,193,408,188,475,150,561,111,583,103"/>
+<area shape="poly" id="edge20_Node000018_Node000009" title=" " alt="" coords="308,283,171,315,170,309,306,278"/>
+<area shape="rect" id="Node000020" href="$d6/d29/classAjustes.html#ad00b5dfa429194b458487d970184ec96" title="Renderiza el menú de ajustes en pantalla." alt="" coords="282,570,488,598"/>
+<area shape="poly" id="edge22_Node000019_Node000020" title=" " alt="" coords="551,586,489,586,489,581,551,581"/>
+<area shape="rect" id="Node000021" href="$d6/d29/classAjustes.html#a740ca35ca8927bdbd81d332861047d13" title="Renderiza la escena." alt="" coords="47,570,167,598"/>
+<area shape="poly" id="edge23_Node000020_Node000021" title=" " alt="" coords="267,586,167,586,167,581,267,581"/>
+<area shape="poly" id="edge25_Node000022_Node000008" title=" " alt="" coords="562,355,478,342,479,337,563,350"/>
+<area shape="rect" id="Node000024" href="$d7/d0d/classSelecPersonajes.html#aebe294b48c6c0e172d73d9e5d525d1d2" title="Renderiza los elementos visuales de la escena." alt="" coords="283,621,488,666"/>
+<area shape="poly" id="edge27_Node000023_Node000024" title=" " alt="" coords="573,646,489,646,489,641,573,641"/>
+<area shape="rect" id="Node000025" href="$d7/d0d/classSelecPersonajes.html#acaf0bc796276d32cda8555ea138c8d56" title="Renderizado de la escena." alt="" coords="18,630,196,658"/>
+<area shape="poly" id="edge28_Node000024_Node000025" title=" " alt="" coords="267,646,196,646,196,641,267,641"/>
+<area shape="rect" id="Node000027" href="$df/d80/classWin.html#a62c108598af547d0cc172b47799f4cb2" title="Renderiza todos los elementos visuales del menú de victoria." alt="" coords="305,690,466,718"/>
+<area shape="poly" id="edge30_Node000026_Node000027" title=" " alt="" coords="569,706,466,706,466,701,569,701"/>
+<area shape="rect" id="Node000028" href="$df/d80/classWin.html#ab69f2cac2cabd30edb42db0216a07b77" title="Renderiza la escena de victoria (sobrescribe Escena::render)." alt="" coords="59,690,155,718"/>
+<area shape="poly" id="edge31_Node000027_Node000028" title=" " alt="" coords="290,706,156,706,156,701,290,701"/>
+</map>

@@ -1,11 +1,14 @@
 <map id="SelecPersonajes::init" name="SelecPersonajes::init">
-<area shape="rect" id="Node000001" title="Inicializa la escena al ser cargada." alt="" coords="5,44,162,72"/>
-<area shape="rect" id="Node000002" href="$d7/d0d/classSelecPersonajes.html#a238c94982452baf564d2ea44aea87966" title="Inicializa los elementos necesarios para la escena de selección de personajes." alt="" coords="210,36,385,81"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,56,194,56,194,61,162,61"/>
-<area shape="rect" id="Node000003" href="$d7/d0d/classSelecPersonajes.html#a4e1dc336483c4d4ea1dd8b62d5ca7594" title="Inicializa los botones de selección." alt="" coords="459,5,634,50"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="385,45,443,38,444,43,386,50"/>
-<area shape="rect" id="Node000005" href="$d7/d0d/classSelecPersonajes.html#aa75303ac06f7284cac413d6537a847da" title="Inicializa los personajes seleccionables." alt="" coords="433,74,660,102"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="386,66,418,70,417,75,385,71"/>
-<area shape="rect" id="Node000004" href="$d4/dc4/structsoundComponent.html#ad952a68c84bea764b49213935d8f3c04" title="Agrega un nuevo evento de sonido al componente." alt="" coords="708,5,916,50"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="635,25,693,25,693,30,635,30"/>
+<area shape="rect" id="Node000001" title="Inicializa la escena al ser cargada." alt="" coords="5,65,162,93"/>
+<area shape="rect" id="Node000002" href="$d7/d0d/classSelecPersonajes.html#a238c94982452baf564d2ea44aea87966" title="Inicializa los elementos necesarios para la escena de selección de personajes." alt="" coords="210,57,385,102"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,76,194,76,194,82,162,82"/>
+<area shape="rect" id="Node000003" href="$d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="715,5,909,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="377,54,433,42,571,26,700,19,700,24,572,31,433,47,378,59"/>
+<area shape="rect" id="Node000004" href="$d7/d0d/classSelecPersonajes.html#a4e1dc336483c4d4ea1dd8b62d5ca7594" title="Inicializa los botones de selección." alt="" coords="459,57,634,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="386,76,444,76,444,82,386,82"/>
+<area shape="rect" id="Node000006" href="$d7/d0d/classSelecPersonajes.html#aa75303ac06f7284cac413d6537a847da" title="Inicializa los personajes seleccionables." alt="" coords="433,125,660,153"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="386,99,434,111,466,119,465,124,432,116,385,105"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="634,57,732,34,733,40,635,62"/>
+<area shape="rect" id="Node000005" href="$d4/dc4/structsoundComponent.html#ad952a68c84bea764b49213935d8f3c04" title="Agrega un nuevo evento de sonido al componente." alt="" coords="708,57,916,102"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="635,76,693,76,693,82,635,82"/>
 </map>

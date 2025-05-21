@@ -32,7 +32,7 @@ var annotated_dup =
     [ "Controles", "de/d73/classControles.html", "de/d73/classControles" ],
     [ "CrearCamino", "d7/d9b/classCrearCamino.html", null ],
     [ "CronoManager", "dc/d97/classCronoManager.html", null ],
-    [ "ElMotorRaylib", "d0/d4c/classElMotorRaylib.html", null ],
+    [ "ElMotorRaylib", "d0/d4c/classElMotorRaylib.html", "d0/d4c/classElMotorRaylib" ],
     [ "Entity", "d3/db3/structEntity.html", "d3/db3/structEntity" ],
     [ "EntityManager", "dd/d5f/classEntityManager.html", "dd/d5f/classEntityManager" ],
     [ "Escena", "df/db9/classEscena.html", "df/db9/classEscena" ],

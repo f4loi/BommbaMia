@@ -1,0 +1,5 @@
+<map id="ElMotorRaylib::introRender" name="ElMotorRaylib::introRender">
+<area shape="rect" id="Node000001" title="Renderiza la pantalla de introducción del juego." alt="" coords="5,5,202,33"/>
+<area shape="rect" id="Node000002" href="$d0/d4c/classElMotorRaylib.html#af7d5ab047925154f8091d9eebd8b3504" title="Dibuja una textura 2D con nombre específico.Pinta sprites como en el hud." alt="" coords="250,5,465,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,16,234,16,234,22,202,22"/>
+</map>

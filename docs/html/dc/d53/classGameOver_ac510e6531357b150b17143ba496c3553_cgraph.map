@@ -1,9 +1,21 @@
 <map id="GameOver::manejarClicBoton" name="GameOver::manejarClicBoton">
-<area shape="rect" id="Node000001" title="Maneja la interacción con los botones en la escena." alt="" coords="5,57,221,85"/>
-<area shape="rect" id="Node000002" href="$d5/d9e/classSceneManager.html#a3eaae19afa9964c4b35532084b6bef92" title="Cambia la escena activa según el nombre recibido." alt="" coords="269,5,491,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,54,289,34,290,39,188,59"/>
-<area shape="rect" id="Node000003" href="$df/db9/classEscena.html#a163f70be6f07a542c81d0cd4d196e1d4" title="Obtiene el puntero al gestor de escenas." alt="" coords="318,57,442,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="221,68,302,68,302,74,221,74"/>
-<area shape="rect" id="Node000004" href="$d5/d9e/classSceneManager.html#afbbc5661eb9e986d9d74a71964a7f63a" title="Establece el estado anterior." alt="" coords="281,109,479,137"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="188,83,290,103,289,108,187,88"/>
+<area shape="rect" id="Node000001" title="Maneja la interacción con los botones en la escena." alt="" coords="5,152,221,180"/>
+<area shape="rect" id="Node000002" href="$d0/d4c/classElMotorRaylib.html#a495895395e16657e347e67bb99d29bc0" title="Verifica si un botón del mouse está siendo presionado." alt="" coords="279,5,480,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="130,150,189,106,267,60,281,54,283,59,270,65,192,111,133,154"/>
+<area shape="rect" id="Node000003" href="$d5/d9e/classSceneManager.html#a3eaae19afa9964c4b35532084b6bef92" title="Cambia la escena activa según el nombre recibido." alt="" coords="269,74,491,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="153,149,268,112,299,103,301,108,269,117,155,154"/>
+<area shape="rect" id="Node000004" href="$d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="283,126,476,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="221,153,267,148,268,154,221,158"/>
+<area shape="rect" id="Node000005" href="$df/db9/classEscena.html#a163f70be6f07a542c81d0cd4d196e1d4" title="Obtiene el puntero al gestor de escenas." alt="" coords="318,178,442,206"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="221,174,302,182,302,187,221,179"/>
+<area shape="rect" id="Node000006" href="$d0/d4c/classElMotorRaylib.html#a66c378e5e08b7fee413b583a883c179e" title="Verifica si el mouse está sobre una región rectangular." alt="" coords="277,230,482,258"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="156,178,269,214,302,223,300,228,268,220,155,183"/>
+<area shape="rect" id="Node000010" href="$d5/d9e/classSceneManager.html#afbbc5661eb9e986d9d74a71964a7f63a" title="Establece el estado anterior." alt="" coords="281,282,479,310"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="133,178,191,222,229,246,270,267,290,274,288,279,268,271,227,251,188,226,130,183"/>
+<area shape="rect" id="Node000007" href="$d0/d4c/classElMotorRaylib.html#a2830f307cc7476662c14613906a9e3dd" title="Obtiene la posición actual del mouse y hace calculos segun el tamaño de la pantalla." alt="" coords="539,221,765,266"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="483,241,523,241,523,246,483,246"/>
+<area shape="rect" id="Node000008" href="$d0/d4c/classElMotorRaylib.html#ab69bef7a59eee5be0c16322fdf3ae7c3" title="Obtiene la altura de la pantalla." alt="" coords="820,187,1003,231"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="765,226,804,221,805,226,766,231"/>
+<area shape="rect" id="Node000009" href="$d0/d4c/classElMotorRaylib.html#ad1a59a3d7da76c98852f65c5fb307e3d" title="Obtiene el ancho de la pantalla." alt="" coords="813,256,1010,301"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="766,256,798,261,797,266,765,261"/>
 </map>

@@ -10,7 +10,10 @@ var searchData=
   ['reproduciranimacion_7',['reproducirAnimacion',['../d3/d28/classAlmondEntidadAnimacion.html#a304a51309ca9cc561a6e1678c8603e3e',1,'AlmondEntidadAnimacion']]],
   ['reset_8',['Reset',['../d5/dcc/classBellotaEngine.html#a650abd6b516212a0ae96af944632df77',1,'BellotaEngine']]],
   ['reset_9',['reset',['../db/d46/classJuego.html#aa93a3afe0d6dce6cacc9297eea3c4cd8',1,'Juego::reset()'],['../dc/d18/classPintura.html#a68c3c1b9d1310467b003da53a212815b',1,'Pintura::reset()'],['../d7/d0d/classSelecPersonajes.html#a064b3af3c4e96e4488831f51c29b94b6',1,'SelecPersonajes::reset()']]],
-  ['resetdespuesdepintura_10',['resetDespuesDePintura',['../dc/d18/classPintura.html#ab0a1a3978a3a74723f04f82827287858',1,'Pintura']]],
-  ['resetmodo_11',['resetModo',['../db/d46/classJuego.html#a4cdd201c27a93cb71e7c403ee17940a6',1,'Juego']]],
-  ['rotar_12',['rotar',['../db/ddb/classAlmondNode.html#a662867f7f7cb6db778ea21f6db73e09d',1,'AlmondNode']]]
+  ['resetanimacion_10',['resetAnimacion',['../d0/d4c/classElMotorRaylib.html#a7290e26c2f166ad6f0e709fd7b142e4b',1,'ElMotorRaylib']]],
+  ['resetdespuesdepintura_11',['resetDespuesDePintura',['../dc/d18/classPintura.html#ab0a1a3978a3a74723f04f82827287858',1,'Pintura']]],
+  ['resetdibujadodemapa_12',['ResetDibujadoDeMapa',['../d0/d4c/classElMotorRaylib.html#af7738509ade39f65f2b6679b2f35bd51',1,'ElMotorRaylib']]],
+  ['resetmodo_13',['resetModo',['../db/d46/classJuego.html#a4cdd201c27a93cb71e7c403ee17940a6',1,'Juego']]],
+  ['rotar_14',['rotar',['../db/ddb/classAlmondNode.html#a662867f7f7cb6db778ea21f6db73e09d',1,'AlmondNode']]],
+  ['run_15',['run',['../d0/d4c/classElMotorRaylib.html#a9dba6ae35ef5e8fd9212e379216c87f4',1,'ElMotorRaylib']]]
 ];

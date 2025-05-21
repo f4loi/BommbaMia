@@ -1,20 +1,24 @@
 <map id="CollisionController::collisionPersonajePowerUp" name="CollisionController::collisionPersonajePowerUp">
-<area shape="rect" id="Node000001" title="Verifica y aplica colisión de personaje con power&#45;ups." alt="" coords="5,92,211,137"/>
+<area shape="rect" id="Node000001" title="Verifica y aplica colisión de personaje con power&#45;ups." alt="" coords="5,144,211,189"/>
 <area shape="rect" id="Node000002" href="$db/d60/classCollisionController.html#ac7f265e3e03df6cd5a2ad9b5d479ba30" title="Verifica si dos bounding boxes están colisionando." alt="" coords="296,5,458,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,89,258,60,281,52,283,58,259,65,174,94"/>
-<area shape="rect" id="Node000003" href="$d5/dcc/classBellotaEngine.html#a8bbbd11b8abc2c498c820795547bee6a" title="Elimina un nodo de la escena ademas usa las funciones de la clase nodo y elimina los hijos de este no..." alt="" coords="259,74,496,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="211,101,243,98,243,104,212,107"/>
-<area shape="rect" id="Node000007" href="$dd/d5f/classEntityManager.html#ada57b887837164077d05e667ba8d5b3f" title="Elimina una entidad." alt="" coords="278,126,476,154"/>
-<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="212,121,263,126,262,132,211,127"/>
-<area shape="rect" id="Node000009" href="$dd/d5f/classEntityManager.html#a6106ec86c3c703f8885e53d0cde23688" title="Devuelve todas las entidades." alt="" coords="280,178,474,206"/>
-<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="173,135,259,162,293,171,291,176,258,168,171,140"/>
-<area shape="rect" id="Node000004" href="$db/ddb/classAlmondNode.html#a295df1ab613a860187eaa46e72d4296f" title="Obtiene el nodo padre." alt="" coords="550,22,721,50"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="449,71,548,51,549,56,450,76"/>
-<area shape="rect" id="Node000006" href="$db/ddb/classAlmondNode.html#a515a7d6d077163014e98dec34be02be4" title="Quita un hijo del nodo." alt="" coords="547,74,724,102"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="496,85,532,85,532,90,496,90"/>
-<area shape="rect" id="Node000005" href="$db/ddb/classAlmondNode.html#a4c35736be731a11bcb90bbd991c8d678" title="Constructor por defecto." alt="" coords="775,48,973,76"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="722,43,760,47,759,52,721,48"/>
-<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="724,76,760,72,760,77,725,81"/>
-<area shape="rect" id="Node000008" href="$dd/d5f/classEntityManager.html#ac4bdee989902b17996ab53b9db680805" title="Obtiene una entidad por su ID." alt="" coords="544,126,727,154"/>
-<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="477,137,528,137,528,142,477,142"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,141,189,100,257,60,281,50,283,55,260,65,192,105,138,146"/>
+<area shape="rect" id="Node000003" href="$d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="281,74,474,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,141,258,112,291,103,293,108,259,117,171,146"/>
+<area shape="rect" id="Node000004" href="$d5/dcc/classBellotaEngine.html#a8bbbd11b8abc2c498c820795547bee6a" title="Elimina un nodo de la escena ademas usa las funciones de la clase nodo y elimina los hijos de este no..." alt="" coords="259,126,496,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="211,153,243,150,243,156,212,159"/>
+<area shape="rect" id="Node000008" href="$dd/d5f/classEntityManager.html#ada57b887837164077d05e667ba8d5b3f" title="Elimina una entidad." alt="" coords="278,178,476,206"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="212,173,263,178,262,184,211,179"/>
+<area shape="rect" id="Node000010" href="$dd/d5f/classEntityManager.html#a6106ec86c3c703f8885e53d0cde23688" title="Devuelve todas las entidades." alt="" coords="280,230,474,258"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="173,187,259,214,293,223,291,228,258,220,171,192"/>
+<area shape="rect" id="Node000011" href="$d0/d4c/classElMotorRaylib.html#a63157c3e2dbcfabda8b16fbbdaf333f4" title="Devuelve una referencia al motor de juego (BellotaEngine)." alt="" coords="279,281,476,326"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="138,187,193,227,260,267,275,273,273,278,257,271,190,232,135,191"/>
+<area shape="rect" id="Node000005" href="$db/ddb/classAlmondNode.html#a295df1ab613a860187eaa46e72d4296f" title="Obtiene el nodo padre." alt="" coords="550,74,721,102"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="449,123,548,103,549,108,450,128"/>
+<area shape="rect" id="Node000007" href="$db/ddb/classAlmondNode.html#a515a7d6d077163014e98dec34be02be4" title="Quita un hijo del nodo." alt="" coords="547,126,724,154"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="496,137,532,137,532,142,496,142"/>
+<area shape="rect" id="Node000006" href="$db/ddb/classAlmondNode.html#a4c35736be731a11bcb90bbd991c8d678" title="Constructor por defecto." alt="" coords="775,100,973,128"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="722,95,760,99,759,104,721,100"/>
+<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="724,128,760,124,760,129,725,133"/>
+<area shape="rect" id="Node000009" href="$dd/d5f/classEntityManager.html#ac4bdee989902b17996ab53b9db680805" title="Obtiene una entidad por su ID." alt="" coords="544,178,727,206"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="477,189,528,189,528,194,477,194"/>
 </map>

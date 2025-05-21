@@ -1,10 +1,14 @@
 <map id="FisicaSystem::update" name="FisicaSystem::update">
-<area shape="rect" id="Node000001" title="Actualiza todas las físicas." alt="" coords="5,48,166,76"/>
-<area shape="rect" id="Node000002" href="$dc/d4d/classFisicaSystem.html#a871f452ee33c82c80e39b8b6841ffda0" title="Actualiza el estado de estuneo de los NPCs." alt="" coords="243,5,422,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,48,227,40,228,45,166,54"/>
-<area shape="rect" id="Node000004" href="$dc/d4d/classFisicaSystem.html#a9ba99b0362ca615899e1012d41f25393" title="Comprueba si un foco ha estuneado a un NPC." alt="" coords="214,75,451,119"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="166,71,199,76,198,81,166,76"/>
-<area shape="rect" id="Node000003" href="$dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="499,40,693,85"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="423,37,484,45,484,50,422,42"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="451,79,483,74,484,80,452,84"/>
+<area shape="rect" id="Node000001" title="Actualiza todas las físicas." alt="" coords="5,114,166,142"/>
+<area shape="rect" id="Node000002" href="$dc/d4d/classFisicaSystem.html#a871f452ee33c82c80e39b8b6841ffda0" title="Actualiza el estado de estuneo de los NPCs." alt="" coords="246,5,425,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,111,157,86,213,60,232,53,234,58,215,65,159,90,112,116"/>
+<area shape="rect" id="Node000004" href="$dc/d4d/classFisicaSystem.html#a9ba99b0362ca615899e1012d41f25393" title="Comprueba si un foco ha estuneado a un NPC." alt="" coords="217,75,454,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="166,115,201,111,201,116,166,120"/>
+<area shape="rect" id="Node000005" href="$d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="239,143,432,171"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="166,134,224,141,223,147,166,140"/>
+<area shape="rect" id="Node000006" href="$d0/d4c/classElMotorRaylib.html#a72aa86ef86ef42f74dcb7feb03793bbc" title="Devuelve el deltaTime fijo para cálculos constantes." alt="" coords="214,195,457,223"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="117,140,162,160,215,180,244,188,243,193,213,185,160,165,115,145"/>
+<area shape="rect" id="Node000003" href="$dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="505,40,699,85"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="426,37,490,45,490,50,425,42"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="454,79,489,74,490,80,455,84"/>
 </map>

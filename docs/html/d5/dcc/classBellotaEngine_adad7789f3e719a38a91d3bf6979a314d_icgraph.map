@@ -1,0 +1,7 @@
+<map id="BellotaEngine::CargarDecoraciones" name="BellotaEngine::CargarDecoraciones">
+<area shape="rect" id="Node000001" title="Carga y posiciona una decoración 3D en el mapa del juego.Las carga en el tile dependiendo de la zona ..." alt="" coords="551,5,801,33"/>
+<area shape="rect" id="Node000002" href="$d0/d4c/classElMotorRaylib.html#af5b54cd8076f598b096f52f28d23ea0e" title="Carga las decoraciones del entorno de juego de modo pintura al arbol de escenas del motor." alt="" coords="257,5,503,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="536,22,503,22,503,16,536,16"/>
+<area shape="rect" id="Node000003" href="$d0/d4c/classElMotorRaylib.html#ab560a86ca378741c2eee692ff35e2ecc" title="Inicializa todos los elementos del juego, incluyendo mapa, entidades, HUD y efectos visuales...." alt="" coords="5,5,209,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="241,22,209,22,209,16,241,16"/>
+</map>
