@@ -70,7 +70,7 @@ Le hemos cambiado el panorama a alguno de ellos, como el dialogo o la musica
 			<destination>{aacf25a2-41d3-480d-8a6a-92a8854b6e5f}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{e0b6f322-95e4-457f-a20d-db861dd0bb37}</destination>
+			<destination>{a23c59bc-d510-4ddd-9075-11edca96e097}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{4d18ab88-c26c-4ed2-a719-bf7979c2e0fd}" />

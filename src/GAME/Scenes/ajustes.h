@@ -4,6 +4,8 @@
 #include "sceneManager.h"
 #include "../../ENGINES/GraphicEngine/motorGrafico.h" // Motor gráfico
 #include "../../Sys/SoundSystem.h"
+#include "../../Sys/FisicaSystem.h"
+
 
 class Ajustes : public Escena
 {
@@ -32,14 +34,17 @@ public:
     void volumenMusica(); // Ajusta el volumen de la música
     void volumenSFX();    // Ajusta el volumen de los efectos de sonido
 
+    void manejarClicBoton(); // Manejar acciones de clics
+
     // variables
-    float valor_musica = 0.78;
-    float valor_sfx = 0.78;
+    float valor_musica = 0.3;
+    float valor_sfx = 0.3;
 
 private:
     
     EntityManager em;
-
+    FisicaSystem physics;
+    bool mouseReleased = true;
 };
 
 #endif

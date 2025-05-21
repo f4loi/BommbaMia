@@ -46,6 +46,8 @@ public:
     void playMusicaFondo(EntityManager& em, Entity& entity);
     void playSoundEffect(EntityManager& em, Entity& entity);
 
+    void setBusVolume(const std::string& busName, float volume);
+
 private:
     // Constructor privado
     SoundSystem(std::unique_ptr<AlmondSE> engine, EntityManager* entityManager);

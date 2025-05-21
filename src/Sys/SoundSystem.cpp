@@ -90,3 +90,8 @@ void SoundSystem::playSoundEffect(EntityManager& em, Entity& entity)
 {
     engine->playSoundEffect(em, entity);
 }
+
+void SoundSystem::setBusVolume(const std::string& busName, float volume)
+{
+    engine->setBusVolume(busName, volume);
+}

@@ -1,3 +1,10 @@
+/**
+ * @file bombaComponent.h
+ * @brief Estructura que contiene las propiedades de las bombas.
+ * 
+ * Este archivo contiene las definiciones de los componentes relacionados con el sistema
+ * de bombas del juego.
+ */
 #pragma once
 
 #include <vector>

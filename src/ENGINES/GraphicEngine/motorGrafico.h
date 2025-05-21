@@ -183,6 +183,8 @@ public:
     */
     void introRender(float, bool);
 
+    void opcionesRender(EntityManager &em, const FisicaSystem &physics);
+
     /*
         Método: dibujaTiempoInicial
         ---------------------------
