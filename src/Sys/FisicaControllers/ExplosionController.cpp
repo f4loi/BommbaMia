@@ -1,3 +1,15 @@
+/**
+ * @file ExplosionController.cpp
+ * @brief Implementación del controlador de explosiones del juego.
+ *
+ * Este archivo define la clase ExplosionController, responsable de gestionar 
+ * las explosiones generadas por las bombas y su interacción con el entorno y entidades.
+ *  
+ * @author AlmondStudio
+ * @date 2025-05-21
+ * @version 1.0
+ */
+
 #include "ExplosionController.h"
 #include "MapSystem.h"
 #include "../utils/Const.h"
@@ -8,11 +20,15 @@
 #include "../../ENGINES/GraphicEngine/motorGrafico.h"
 
 
-/*
-    Maneja la explosión de una bomba y su efecto en bloques destructibles.
-    INPUT: EntityManager, MapSystem (sistema para manejar el mapa)
-    OUTPUT: nada
-*/
+/**
+ * @brief Maneja la explosión de una bomba y su efecto en bloques destructibles.
+ * 
+ * Recorre todas las bombas en el mapa, y si una bomba está en estado de explosión,
+ * calcula qué bloques son afectados, los elimina y actualiza el sistema de IA y motor gráfico.
+ * 
+ * @param em Referencia al EntityManager.
+ * @param mapSystem Referencia al sistema de mapa (MapSystem).
+ */
 void ExplosionController::bombaBloqueRompible(EntityManager &em,  MapSystem &mapSystem){
     const auto &mapMatrix = mapSystem.getMap();
     std::vector<Entity> bombas = em.getEntitiesByType(EntityType::BOMBA);
@@ -25,50 +41,58 @@ void ExplosionController::bombaBloqueRompible(EntityManager &em,  MapSystem &map
         if (bombBomba.isExploding && !bombBomba.explosionPropagated){
             bombBomba.explosionPropagated = true;
 
-            // Obtener bloques afectados por la explosión
+            ///<Obtener bloques afectados por la explosión
             std::vector<Entity> bloques = calcularExplosion(em, fisicaBomba, bombBomba, mapSystem);
             bloquesAEliminar.insert(bloquesAEliminar.end(), bloques.begin(), bloques.end());
         }
     }
 
-    // Procesar bloques eliminados
+    ///<Procesar bloques eliminados
     for (Entity &bloque : bloquesAEliminar){
         auto &fisicaBloque = em.fisicas.get(bloque.fisica_key);
         auto &render = em.renders.get(bloque.render_key);
 
-        // Convertir coordenadas del bloque en índices de la matriz
+        ///<Convertir coordenadas del bloque en índices de la matriz
         int tileX = static_cast<int>(fisicaBloque.x / 2.0f);
         int tileZ = static_cast<int>(fisicaBloque.z / 2.0f);
 
-        // Verificar si hay un power-up asociado en la matriz
+        ///<Verificar si hay un power-up asociado en la matriz
         if (tileZ >= 0 && tileZ < mapMatrix.size() && tileX >= 0 && tileX < mapMatrix[0].size()){
             
             int tileValue = mapMatrix[tileZ][tileX];
             procesarPowerUp(tileValue, tileX, tileZ, fisicaBloque, em, mapSystem);
         }
 
-        //Lo borro del arbol del motor grafico
+        ///<Lo borro del arbol del motor grafico
         ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
         motorRaylib.getMotorDeJuego().EliminarPersonaje(render.SusDatosEnElArbol);
-        // Eliminar el bloque de la entidad manager
+        ///< Eliminar el bloque de la entidad manager
         em.eraseEntity(bloque.id);
         iaSystem->agregarNodo(tileZ, tileX);
     }
 }
 
 
-/*
-    Crea el power-up en la posicion correspondiente.
-    INPUT: EntityManager, MapSystem (sistema para manejar el mapa)
-    OUTPUT: nada
-*/
+/**
+ * @brief Procesa la aparición de un power-up tras la destrucción de un bloque.
+ *
+ * Si el bloque eliminado contiene un valor mayor o igual a 100, se genera un power-up en su lugar.
+ * También se actualiza la matriz del mapa y el grafo de influencia de la IA.
+ * 
+ * @param tileValue Valor del tile en la matriz (>=100 indica un power-up).
+ * @param tileX Coordenada X del tile.
+ * @param tileZ Coordenada Z del tile.
+ * @param fisicaBloque Componente de física del bloque destruido.
+ * @param em Referencia al EntityManager.
+ * @param mapSystem Referencia al sistema de mapa.
+ */
 void ExplosionController::procesarPowerUp(int tileValue, int tileX, int tileZ, const fisicaComponent &fisicaBloque, EntityManager &em, MapSystem &mapSystem)
 {
     if (tileValue >= 100)
     {
         int powerUpType = tileValue - 100;
 
-        // Crear entidad POWERUP
+        ///<Creamos la entidad POWERUP
         Entity &powerUp = em.createEntity(EntityType::POWERUP);
         fisicaComponent fisicaPowerUp{fisicaBloque.x, fisicaBloque.y, fisicaBloque.z};
         powerUpComponent powerUpComp{static_cast<PowerUpType>(powerUpType)};
@@ -79,24 +103,31 @@ void ExplosionController::procesarPowerUp(int tileValue, int tileX, int tileZ, c
         buttonComponent buttonPowerUp{};
         em.createEntityComponents(powerUp, fisicaPowerUp, renderPowerUp, powerUpComp, soundPowerUp, bombaPowerUp, pwuptieneBT, buttonPowerUp);
 
-        // Actualizar la matriz del mapa con el tipo de power-up
+        ///<Actualizar la matriz del mapa con el tipo de power-up
         iaSystem->getGrafo().actualizarZonaInfluencia(tileZ, tileX, mapSystem.getMap(), true);
         mapSystem.setTile(tileX, tileZ, powerUpType);
     }
     else
     {
-        // Actualizar la matriz del mapa como bloque vacío
+        ///<Actualizar la matriz del mapa como bloque vacío
         mapSystem.setTile(tileX, tileZ, 0);
     }
 }
 
 
-
-/*
-    Verifica si la explosión de la bomba choca con un bloque irrompible.
-    INPUT: int checkX, int checkZ, const std::vector<MiVector3> &posicionesIrrompibles, float tileSize
-    OUTPUT: bool (true si hay colisión con un bloque irrompible, false en caso contrario)
-*/
+/**
+ * @brief Verifica si la explosión colisiona con un bloque irrompible.
+ * 
+ * Convierte coordenadas de tiles y las compara con posiciones de cubos irrompibles.
+ * 
+ * @param checkX Coordenada X a verificar.
+ * @param checkZ Coordenada Z a verificar.
+ * @param posicionesIrrompibles Lista de posiciones de cubos irrompibles.
+ * @param tileSize Tamaño de cada tile en unidades del juego.
+ * 
+ * @return true Si hay colisión con un bloque irrompible.
+ * @return false Si no hay colisión.
+ */
 bool ExplosionController::calcularExplosionConIrrompible(int checkX, int checkZ, const std::vector<MiVector3> &posicionesIrrompibles, float tileSize)
 {
     for (const MiVector3 &pos : posicionesIrrompibles)
@@ -112,6 +143,23 @@ bool ExplosionController::calcularExplosionConIrrompible(int checkX, int checkZ,
 }
 
 
+
+/**
+ * @brief Verifica si la explosión colisiona con un bloque destruible.
+ * 
+ * Si se detecta colisión, se agrega el bloque a la lista de eliminación y se detiene la propagación.
+ * 
+ * @param checkX Coordenada X a verificar.
+ * @param checkZ Coordenada Z a verificar.
+ * @param bloquesDestruibles Lista de bloques destruibles en el mapa.
+ * @param bloquesAEliminar Lista donde se agregarán los bloques a eliminar.
+ * @param em Referencia al EntityManager.
+ * @param tileSize Tamaño del tile.
+ * @param bombaPOS Componente de bomba de la entidad que explota.
+ * 
+ * @return true Si se colisiona con un bloque destruible.
+ * @return false En caso contrario.
+ */
 bool ExplosionController::calcularExplosionConDestruible(int checkX, int checkZ, std::vector<Entity> &bloquesDestruibles, std::vector<Entity> &bloquesAEliminar, EntityManager &em, float tileSize, bombaComponent &bombaPOS)
 {
     for (Entity &destruible : bloquesDestruibles)
@@ -122,25 +170,28 @@ bool ExplosionController::calcularExplosionConDestruible(int checkX, int checkZ,
         
         if (checkX == destruibleTileX && checkZ == destruibleTileZ)
         {
-            // Añadir el rastro de explosión a la bomba correspondiente
+            ///<Añadimos el rastro de explosión a la bomba correspondiente
             bombaPOS.explosionRastros.push_back({bombaPOS.explosionDuration, checkX, checkZ});
             
-            // Agregar el bloque destruible a la lista de eliminación
+            ///<Agregamos el bloque destruible a la lista de eliminación
             bloquesAEliminar.push_back(destruible);
             
-            return true; // Bloque destruible encontrado, detener propagación
+            return true; ///<Bloque destruible encontrado, detener propagación
         }
     }
     return false;
 }
 
 
-
-/*
-    Actualiza la duración de los rastros de explosión, eliminando aquellos cuya duración ha acabado.
-    INPUT: float deltaTime
-    OUTPUT: Nada
-*/
+/**
+ * @brief Actualiza los rastros de explosión, eliminando aquellos cuya duración ha expirado.
+ * 
+ * Limpia las casillas del mapa donde los rastros ya han terminado.
+ * 
+ * @param deltaTime Tiempo transcurrido desde el último frame.
+ * @param em Referencia al EntityManager.
+ * @param mapSystem Referencia al sistema de mapa.
+ */
 void ExplosionController::actualizarExplosionRastro(float deltaTime, EntityManager &em, MapSystem &mapSystem) {
     for (Entity &bomba : em.getEntitiesByType(EntityType::BOMBA)) {
         auto &bombaComp = em.bombs.get(bomba.bomb_key);
@@ -154,7 +205,7 @@ void ExplosionController::actualizarExplosionRastro(float deltaTime, EntityManag
                     if (rastro.remainingTime <= 0) {
                         if(mapSystem.getTile(rastro.tileX, rastro.tileZ) < 10){
                             iaSystem->getGrafo().actualizarZonaInfluencia(rastro.tileZ, rastro.tileX, mapSystem.getMap(), false);
-                            mapSystem.setTile(rastro.tileX, rastro.tileZ, 0); // Restaurar casilla a 0
+                            mapSystem.setTile(rastro.tileX, rastro.tileZ, 0); ///< Restaurar casilla a 0
                             return true;
                         }
                     }
@@ -165,11 +216,14 @@ void ExplosionController::actualizarExplosionRastro(float deltaTime, EntityManag
 }
 
 
-/*
-    Maneja las colisiones entre los personajes y los rastros de explosión, eliminando las entidades afectadas
-    INPUT: EntityManager
-    OUTPUT: Nada
-*/
+/**
+ * @brief Verifica colisiones entre personajes (jugador o NPC) y rastros de explosión.
+ * 
+ * Si un personaje colisiona con un rastro, se elimina (vida = -2) y se limpian los rastros.
+ * 
+ * @param em Referencia al EntityManager.
+ * @param mapSystem Referencia al sistema de mapa.
+ */
 void ExplosionController::collisionPersonajeRastroExplosion(EntityManager &em, MapSystem &mapSystem) {
     for (Entity &bomba : em.getEntitiesByType(EntityType::BOMBA)) {
         auto &bombaComp = em.bombs.get(bomba.bomb_key);
@@ -183,9 +237,9 @@ void ExplosionController::collisionPersonajeRastroExplosion(EntityManager &em, M
 
                     if (rastro.tileX == entidadTileX && rastro.tileZ == entidadTileZ) {
                         for (const auto &r : bombaComp.explosionRastros) {
-                            mapSystem.setTile(r.tileX, r.tileZ, 0); // Limpia cada casilla afectada
+                            mapSystem.setTile(r.tileX, r.tileZ, 0); ///<Limpiamos cada casilla afectada
                         }
-                        physEntidad.vida = -2.0f; // Mata al personaje
+                        physEntidad.vida = -2.0f; ///<Matamos al personaje
                         return;
                     }
                 }
@@ -195,24 +249,26 @@ void ExplosionController::collisionPersonajeRastroExplosion(EntityManager &em, M
 }
 
 
-/*
-    Obtiene las posiciones de los cubos irrompibles según la matriz (en la matriz estos bloques son el '1')
-    INPUT: MapSystem &mapSystem
-    OUTPUT: std::vector<MiVector3> (vector con las posiciones de los cubos)
-*/
+/**
+ * @brief Obtiene las posiciones de los cubos irrompibles del mapa.
+ *
+ * Recorre la matriz del mapa para identificar los bloques no destructibles.
+ *
+ * @param mapSystem Referencia al sistema de mapa.
+ * @return Vector con las posiciones de los cubos.
+ */
 std::vector<MiVector3> ExplosionController::getPosicionesCubos(MapSystem &mapSystem){
     const auto &mapMatrix = mapSystem.getMap();
     std::vector<MiVector3> posiciones;
 
-    // Parámetros de la cuadrícula
     float tileSize = 2.0f;
 
-    // Recorrer la matriz para obtener posiciones de cubos (valor 1)
-    for (int i = 0; i < mapMatrix.size(); i++) // Filas
+    ///< Recorrer la matriz para obtener posiciones de cubos (valor 1)
+    for (int i = 0; i < mapMatrix.size(); i++) ///<filas
     {
-        for (int j = 0; j < mapMatrix[i].size(); j++) // Columnas
+        for (int j = 0; j < mapMatrix[i].size(); j++) ///<columnas
         {
-            if (mapMatrix[i][j] == 1) // Solo cubos no destructibles
+            if (mapMatrix[i][j] == 1) ///<si el cubo es un cubo no destruible
             {
                 MiVector3 cubePos = {j * tileSize, 0.0f, i * tileSize};
                 posiciones.push_back(cubePos);
@@ -224,11 +280,20 @@ std::vector<MiVector3> ExplosionController::getPosicionesCubos(MapSystem &mapSys
 }
 
 
-/*
-    Calcula la explosión de las bombas y encuentra los bloques afectados para parar la propagacioón (rompibles e irrompibles).
-    INPUT: EntityManager, fisicaComponent &bomba, bombaComponent &bombaPOS, MapSystem &mapSystem
-    OUTPUT: std::vector<Entity> (bloques afectados por la explosión)
-*/
+/**
+ * @brief Calcula los bloques afectados por la explosión de una bomba.
+ * 
+ * Propaga la explosión en las 4 direcciones hasta el rango máximo o hasta colisionar.
+ * Afecta a bloques y bombas 
+ * Actualiza el mapa con fuego.
+ * 
+ * @param em Referencia al EntityManager.
+ * @param bomba Componente de física de la bomba.
+ * @param bombaComp Componente de bomba con los datos de la explosión.
+ * @param mapSystem Referencia al sistema de mapa.
+ * 
+ * @return std::vector<Entity> Lista de bloques a eliminar por la explosión.
+ */
 std::vector<Entity> ExplosionController::calcularExplosion(EntityManager &em, fisicaComponent &bomba, bombaComponent &bombaComp, MapSystem &mapSystem) {
     
     std::vector<Entity> bloquesAEliminar;
@@ -249,12 +314,12 @@ std::vector<Entity> ExplosionController::calcularExplosion(EntityManager &em, fi
             int checkX = (int)round(bomba.x / tileSize) + dx * step;
             int checkZ = (int)round(bomba.z / tileSize) + dz * step;
 
-            // Verificar colisiones
+            ///< Verificar colisiones
             if (calcularExplosionConIrrompible(checkX, checkZ, posicionesIrrompibles, tileSize)) break;
             if (calcularExplosionConDestruible(checkX, checkZ, bloquesDestruibles, bloquesAEliminar, em, tileSize, bombaComp)) break;
             if(calcularExplosionConBomba(checkX, checkZ, em, tileSize)) break;
 
-            // Si no hay colisión, añadir rastro a la bomba actual
+            ///< Si no hay colisión, añadir rastro a la bomba actual
             bombaComp.explosionRastros.push_back({bombaComp.explosionDuration, checkX, checkZ});
 
             if(mapSystem.getTile(checkX, checkZ) < 10){
@@ -270,11 +335,19 @@ std::vector<Entity> ExplosionController::calcularExplosion(EntityManager &em, fi
 }
 
 
-/*
-    Calcula si la explosión de una bomba choca con otra bomba
-    INPUT: int checkX, int checkZ, std::vector<Entity> &bombas, EntityManager &em, float tileSize
-    OUTPUT: bool (true si hay una bomba en explosión en esa posición, false en caso contrario)
-*/
+/**
+ * @brief Verifica si la explosión alcanza otra bomba.
+ * 
+ * Si una bomba se encuentra en la zona de explosión, se detonará también.
+ * 
+ * @param checkX Coordenada X de la explosión.
+ * @param checkZ Coordenada Z de la explosión.
+ * @param em Referencia al EntityManager.
+ * @param tileSize Tamaño del tile.
+ * 
+ * @return true Si hay una bomba que debe explotar.
+ * @return false En caso contrario.
+ */
 bool ExplosionController::calcularExplosionConBomba(int checkX, int checkZ, EntityManager &em, float tileSize){
     
     std::vector<Entity> bombas = em.getEntitiesByType(EntityType::BOMBA);
@@ -295,25 +368,38 @@ bool ExplosionController::calcularExplosionConBomba(int checkX, int checkZ, Enti
     return false;
 }
 
-/*
-    Verifica si la explosin de la bomba choca con el PLAYER o con el NPC o está dentro de un rastro de explosión.
-    INPUT: int checkX, int checkZ, EntityManager, float tileSize
-    OUTPUT: bool (true si hay un personaje o rastro de explosión en esa posición, false en caso contrario)
-*/
+/**
+ * @brief Verifica si una explosión alcanza a un personaje o un rastro de fuego.
+ * 
+ * Evalúa si una casilla en la que hay un personaje hay también rastro de explosión activo.
+ * 
+ * @param checkX Coordenada X.
+ * @param checkZ Coordenada Z.
+ * @param em Referencia al EntityManager.
+ * @param tileSize Tamaño del tile.
+ * 
+ * @return true Si hay colisión.
+ * @return false Si no hay colisión.
+ */
 bool ExplosionController::calcularExplosionConPersonajes(int checkX, int checkZ, EntityManager &em, float tileSize) {
     for (Entity &bomba : em.getEntitiesByType(EntityType::BOMBA)) {
         auto &bombaComp = em.bombs.get(bomba.bomb_key);
 
         for (const auto &rastro : bombaComp.explosionRastros) {
             if (rastro.tileX == checkX && rastro.tileZ == checkZ) {
-                return true; // Colisión con rastro de explosión
+                return true; ///<Colisión con rastro de explosión
             }
         }
     }
-    return false; // No colisión
+    return false; ///<No colisión
 }
 
 
+/**
+ * @brief Guarda una referencia al sistema de IA para poder modificar su grafo.
+ * 
+ * @param ia Referencia al sistema de IA.
+ */
 void ExplosionController::saveIaSystem(IASystem &ia)
 {
     this->iaSystem = &ia;
