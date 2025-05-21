@@ -1,3 +1,16 @@
+/**
+ * @file MovementController.cpp
+ * @brief Implementación del controlador de movimiento para entidades del juego.
+ *
+ * Este archivo define la clase MovementController, encargada de manejar el movimiento
+ * de entidades como el jugador y NPCs, procesando la entrada de teclado, 
+ * controlando colisiones y actualizando posiciones y animaciones.
+ *  
+ * @author AlmondStudio
+ * @date 2025-05-21
+ * @version 1.0
+ */
+
 #include "MovementController.h"
 #include "CollisionController.h"
 #include "MapSystem.h"
@@ -8,11 +21,15 @@
 
 
 
-/*
-    Mueve al Player por teclado (Arriba, abajo, izquierda, derecha)
-    INPUT: &InputMap, Entity (el que se quiera manejar por teclado), EntityManager, mapMaptrix
-    OUTPUT: nada
-*/
+/**
+ * @brief Mueve al Player por teclado (Arriba, abajo, izquierda, derecha)
+ * 
+ * @param player Entidad que se quiere manejar por teclado
+ * @param inputMap Mapa con el estado de las teclas (true/false)
+ * @param em EntityManager
+ * @param collisionController Controlador de colisiones
+ * @param mapSystem Sistema del mapa
+ */
 void MovementController::moverEntityPorTeclado(Entity& player, const std::unordered_map<std::string, bool>& inputMap, EntityManager &em, CollisionController &collisionController, MapSystem &mapSystem){
 
     auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
@@ -30,9 +47,9 @@ void MovementController::moverEntityPorTeclado(Entity& player, const std::unorde
     bool moviendoZ = moveDown || moveUp;
     bool hayInput = moviendoX || moviendoZ;
 
-    //Eje X
+    ///<Eje X
     if (moviendoX) {
-        //para cambiar la animacion
+        ///<para cambiar la animacion
         if(render.animacion != 3){
             render.animacion = 3;
             render.animacionYaIniciada = false;
@@ -58,9 +75,9 @@ void MovementController::moverEntityPorTeclado(Entity& player, const std::unorde
         fisicaPlayer.vx = 0.0f;
     }
 
-    //Eje Z
+    ///<Eje Z
     if (moviendoZ) {
-        //para cambiar la animacion
+        ///<para cambiar la animacion
         if(render.animacion != 3){
             render.animacion = 3;
             render.animacionYaIniciada = false;
@@ -93,18 +110,18 @@ void MovementController::moverEntityPorTeclado(Entity& player, const std::unorde
         }
     }
 
-    //aplicar movimiento
+    ///<aplicar movimiento
     float oldNextX = fisicaPlayer.nextX;
     fisicaPlayer.nextX += fisicaPlayer.vx;
     fisicaPlayer.updateSiguienteBB();
 
     bool colisionX = collisionController.collisionConBloques(player, em, mapSystem);
-    //si colisiona en el eje x
+    ///<si colisiona en el eje x
     if (colisionX){
         fisicaPlayer.nextX = oldNextX;
-        fisicaPlayer.chocaX = true; //para el debugger visual de las fisicas
+        fisicaPlayer.chocaX = true; ///<para el debugger visual de las fisicas
         if (!hayInput){
-            fisicaPlayer.vx = 0.0f; //lo detenego si no hay más input
+            fisicaPlayer.vx = 0.0f; ///<lo detenego si no hay más input
         }
     }
     else{
@@ -120,12 +137,12 @@ void MovementController::moverEntityPorTeclado(Entity& player, const std::unorde
     fisicaPlayer.updateSiguienteBB();
 
     bool colisionZ = collisionController.collisionConBloques(player, em, mapSystem);
-    //si colisiona en el eje x
+    ///<si colisiona en el eje x
     if (colisionZ) {
         fisicaPlayer.nextZ = oldNextZ;
-        fisicaPlayer.chocaZ = true; //para el debugger visual de las fisicas
+        fisicaPlayer.chocaZ = true; ///<para el debugger visual de las fisicas
         if (!hayInput){
-            fisicaPlayer.vz = 0.0f; //lo detenego si no hay más input
+            fisicaPlayer.vz = 0.0f; ///<lo detenego si no hay más input
         }
     }else{
         fisicaPlayer.chocaZ = false;
@@ -141,11 +158,12 @@ void MovementController::moverEntityPorTeclado(Entity& player, const std::unorde
 }
 
 
-/*
-    Actualiza la posición del Player según nextX y nextZ.
-    INPUT: Entity, EntityManager.
-    OUTPUT: nada.
-*/
+/**
+ * @brief Actualiza la posición del Player según nextX y nextZ.
+ * 
+ * @param em EntityManager
+ * @param e Entidad a mover
+ */
 void MovementController::moverEntity(EntityManager &em, Entity &e) {
     auto &jugador = em.fisicas.get(e.fisica_key);
 
@@ -156,32 +174,42 @@ void MovementController::moverEntity(EntityManager &em, Entity &e) {
 }
 
 
-/*
-    Ajusta el movimiento vertical del Player cuando choca (divide la siguienteBB en mitades arriba/abajo).
-    INPUT: Entity, EntityManager, booleans (dirección), CollisionController, MapSystem.
-    OUTPUT: nada.
-*/
+/**
+ * @brief Ajusta el movimiento vertical del Player cuando choca (divide la siguienteBB en mitades arriba/abajo).
+ * 
+ * Cuando el jugador choca, se divide la siguienteBB en dos mitades (arriba y abajo) y se comprueba
+ * Si choca con la mitad superior, el player se mueve hacia abajo y viceversa.
+ * 
+ * @param em EntityManager
+ * @param e Entidad que se mueve
+ * @param moveLeft Indica si se mueve a la izquierda
+ * @param moveRight Indica si se mueve a la derecha
+ * @param moveUp Indica si se mueve hacia arriba
+ * @param moveDown Indica si se mueve hacia abajo
+ * @param collisionController Controlador de colisiones
+ * @param mapSystem Sistema del mapa
+ */
 void MovementController::desplazarMovimientoVertical(EntityManager& em, Entity& e, bool moveLeft, bool moveRight, bool moveUp, bool moveDown, CollisionController &collisionController, MapSystem &mapSystem){
     auto &fisica = em.fisicas.get(e.fisica_key);
 
-    //calcular el punto medio de z
+    ///<calcular el punto medio de z
     float midZ = (fisica.siguienteBB.min.z + fisica.siguienteBB.max.z) / 2.0f;
 
-    // Mitad superior: desde midZ hasta playerBB.max.z
+    ///< Mitad superior: desde midZ hasta playerBB.max.z
     BoundingBOX mitadArriba = fisica.siguienteBB;
     mitadArriba.max.z = midZ;  
 
-    // Mitad inferior: desde playerBB.min.z hasta midZ
+    ///< Mitad inferior: desde playerBB.min.z hasta midZ
     BoundingBOX mitadAbajo = fisica.siguienteBB;
     mitadAbajo.min.z = midZ;
 
-    //comprobar las colisiones en cada mitad
+    ///<comprobar las colisiones en cada mitad
     bool colisionArriba = collisionController.collisionConBloques(mitadArriba, em, mapSystem);
     bool colisionAbajo  = collisionController.collisionConBloques(mitadAbajo, em, mapSystem);
 
-    //solo choca la mitad de arriba
+    ///<solo choca la mitad de arriba
     if (colisionArriba && !colisionAbajo) {
-        //movemos el jugador hacia abajo
+        ///<movemos el jugador hacia abajo
         if(moveRight && (!moveUp && !moveDown)){
             fisica.nextZ += fisica.vx;
             fisica.updateSiguienteBB();
@@ -192,9 +220,9 @@ void MovementController::desplazarMovimientoVertical(EntityManager& em, Entity& 
         }
         
     }
-    //solo choca la mitad de abajo
+    ///<solo choca la mitad de abajo
     else if (colisionAbajo && !colisionArriba) {
-        //movemos el jugador hacia arriba
+        ///<movemos el jugador hacia arriba
         if(moveRight && (!moveUp && !moveDown)){
             fisica.nextZ -= fisica.vx;  
             fisica.updateSiguienteBB();
@@ -209,32 +237,42 @@ void MovementController::desplazarMovimientoVertical(EntityManager& em, Entity& 
 
 
 
-/*
-    Ajusta el movimiento lateral del Player cuando choca (divide la siguienteBB en mitades izquierda/derecha).
-    INPUT: Entity, EntityManager, booleans (dirección), CollisionController, MapSystem.
-    OUTPUT: nada.
-*/
+/**
+ * @brief Ajusta el movimiento lateral del Player cuando choca (divide la siguienteBB en mitades izquierda/derecha).
+ * 
+ * Cuando el jugador choca, se divide la siguienteBB en dos mitades (izquierda y derecha) y se comprueba
+ * Si choca con la mitad izquierda, el player se mueve hacia la derecha y viceversa.
+ * 
+ * @param em EntityManager
+ * @param e Entidad que se mueve
+ * @param moveLeft Indica si se mueve a la izquierda
+ * @param moveRight Indica si se mueve a la derecha
+ * @param moveUp Indica si se mueve hacia arriba
+ * @param moveDown Indica si se mueve hacia abajo
+ * @param collisionController Controlador de colisiones
+ * @param mapSystem Sistema del mapa
+ */
 void MovementController::desplazarMovimientoLateral(EntityManager& em, Entity& e, bool moveLeft, bool moveRight, bool moveUp, bool moveDown, CollisionController &collisionController,  MapSystem &mapSystem){
     auto &fisica = em.fisicas.get(e.fisica_key);
 
-    //calcular el punto medio en x
+    ///<calcular el punto medio en x
     float midX = (fisica.siguienteBB.min.x + fisica.siguienteBB.max.x) / 2.0f;
 
-    // Mitad izquierda: desde min.x hasta midX
+    ///< Mitad izquierda: desde min.x hasta midX
     BoundingBOX mitadIzquierda = fisica.siguienteBB;
     mitadIzquierda.max.x = midX;  
 
-    // Mitad derecha: desde midX hasta max.x
+    ///< Mitad derecha: desde midX hasta max.x
     BoundingBOX mitadDerecha = fisica.siguienteBB;
     mitadDerecha.min.x = midX;
 
-    //comprobar las colisiones en cada mitad
+    ///<comprobar las colisiones en cada mitad
     bool colisionIzquierda = collisionController.collisionConBloques(mitadIzquierda, em, mapSystem);
     bool colisionDerecha   = collisionController.collisionConBloques(mitadDerecha,  em, mapSystem);
 
-    //solo choca la mitad de la izquierda
+    ///<solo choca la mitad de la izquierda
     if (colisionIzquierda && !colisionDerecha) {
-        //movemos el jugador hacia la derecha
+        ///<movemos el jugador hacia la derecha
         if(moveUp && (!moveLeft && !moveRight)){
             fisica.nextX -= fisica.vz;
             fisica.updateSiguienteBB();
@@ -244,9 +282,9 @@ void MovementController::desplazarMovimientoLateral(EntityManager& em, Entity& e
             fisica.updateSiguienteBB();
         } 
     }
-    //solo choca la mitad de la derecha
+    ///<solo choca la mitad de la derecha
     else if (colisionDerecha && !colisionIzquierda) {
-        //movemos el jugador hacia la izquierda
+        ///<movemos el jugador hacia la izquierda
         if(moveUp && (!moveLeft && !moveRight)){
             fisica.nextX += fisica.vz;  
             fisica.updateSiguienteBB();
@@ -258,6 +296,16 @@ void MovementController::desplazarMovimientoLateral(EntityManager& em, Entity& e
     }
 }
 
+
+/**
+ * @brief Mueve el foco o entidad actualizando velocidades y posiciones con input.
+ * 
+ * @param player Entidad a mover
+ * @param inputMap Mapa con el estado de las teclas (true/false)
+ * @param em EntityManager
+ * @param collisionController Controlador de colisiones
+ * @param mapSystem Sistema del mapa
+ */
 void MovementController::moverFoco(Entity& player, const std::unordered_map<std::string, bool> &inputMap, EntityManager &em, CollisionController &collisionController, MapSystem &mapSystem){
     
     auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
@@ -297,7 +345,7 @@ void MovementController::moverFoco(Entity& player, const std::unordered_map<std:
         fisicaPlayer.vz = std::max(fisicaPlayer.vz - fisicaPlayer.az, -fisicaPlayer.maxSpeed);
     }
     else { 
-        // Desaceleración cuando NO hay input en Z
+        ///< Desaceleración cuando NO hay input en Z
         if (fisicaPlayer.vz > 0) {
             fisicaPlayer.vz = std::max(0.0f, fisicaPlayer.vz - 0.0005f);
         } 
@@ -328,16 +376,28 @@ void MovementController::moverFoco(Entity& player, const std::unordered_map<std:
 }
 
 
-
+/**
+ * @brief Indica si una posición está sobre un tile (casilla) permitida, con margen basado en velocidad.
+ * 
+ * @param position Posición actual
+ * @param tileSize Tamaño del tile
+ * @param velocity Velocidad o margen permitido
+ * 
+ * @return true Si está sobre el tile
+ * @return false Si no está sobre el tile
+ */
 bool MovementController::isOnTileEnemy(float position, float tileSize, float velocity) {
     int tileIndex = static_cast<int>(position / tileSize);
     float exactTilePosition = tileIndex * tileSize;
-    return std::abs(position - exactTilePosition) <= velocity; // Permitir un margen pequeño
+    return std::abs(position - exactTilePosition) <= velocity; ///< Permitir un margen pequeño
 }
 
 
-
-// Actualiza la posición del NPC basándose en las velocidades
+/**
+ * @brief Actualiza la posición del NPC basándose en las velocidades.
+ * 
+ * @param em EntityManager
+ */
 void MovementController::moverNPC(EntityManager &em)
 {
     for(auto &npc : em.getEntities())
@@ -383,6 +443,14 @@ void MovementController::moverNPC(EntityManager &em)
         }        
     }
 }
+
+
+/**
+ * @brief Mueve un NPC en modo foco dependiendo de la dirección que se ha calculado en el IaSystem.
+ * 
+ * @param em EntityManager
+ * @param npc Entidad NPC a mover
+ */
 void MovementController::moverFocoNPC(EntityManager &em, Entity& npc){
     auto &fisica = em.fisicas.get(npc.fisica_key);
     if(fisica.moverArriba){
@@ -402,5 +470,4 @@ void MovementController::moverFocoNPC(EntityManager &em, Entity& npc){
     fisica.nextZ += fisica.vz;
     
     moverEntity(em, npc);
-
 }
