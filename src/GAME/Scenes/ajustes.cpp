@@ -19,12 +19,12 @@ void Ajustes::iniciarAjustes()
     renderComponent renderBoton3{0, colorPersonalizado4};
     soundComponent soundBoton3;
     SoundEvent se4;
-    se4.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se4.playOnce = true;                          // Reproducir una sola vez
-    se4.looping = false;                          // No en bucle
-    se4.isPlaying = false;                        // No se está reproduciendo
-    se4.volume = 1.0f;                            // Volumen del sonido
-    se4.soundId = 1;                               // ID del sonido
+    se4.eventPath = "event:/PowerUps/RecogerItem";
+    se4.playOnce = true;
+    se4.looping = false;
+    se4.isPlaying = false;
+    se4.volume = 1.0f;
+    se4.soundId = 1;
     soundBoton3.addSoundEvent(se4);
     powerUpComponent powerBloqueBoton3{};
     bombaComponent bombaBoton3{};
@@ -39,12 +39,12 @@ void Ajustes::iniciarAjustes()
     renderComponent renderBoton4{0, colorPersonalizado5};
     soundComponent soundBoton4;
     SoundEvent se5;
-    se5.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se5.playOnce = true;                          // Reproducir una sola vez
-    se5.looping = false;                          // No en bucle
-    se5.isPlaying = false;                        // No se está reproduciendo
-    se5.volume = 1.0f;                            // Volumen del sonido
-    se5.soundId = 2;                               // ID del sonido
+    se5.eventPath = "event:/PowerUps/RecogerItem";
+    se5.playOnce = true;
+    se5.looping = false;
+    se5.isPlaying = false;
+    se5.volume = 1.0f;
+    se5.soundId = 2;
     soundBoton4.addSoundEvent(se5);
     powerUpComponent powerBloqueBoton4{};
     bombaComponent bombaBoton4{};
@@ -60,10 +60,10 @@ void Ajustes::iniciarAjustes()
     soundComponent soundBoton5;
     SoundEvent se6;
     se6.eventPath = "event:/PowerUps/RecogerItem";
-    se6.playOnce = true;                          // Reproducir una sola vez
-    se6.looping = false;                          // No en bucle
-    se6.isPlaying = false;                        // No se está reproduciendo
-    se6.volume = 1.0f;                            // Volumen del sonido
+    se6.playOnce = true;
+    se6.looping = false;
+    se6.isPlaying = false;
+    se6.volume = 1.0f;
     se6.soundId = 3;
     soundBoton5.addSoundEvent(se6);
     powerUpComponent powerBloqueBoton5{};
@@ -79,12 +79,12 @@ void Ajustes::iniciarAjustes()
     renderComponent renderBoton6{0, colorPersonalizado7};
     soundComponent soundBoton6;
     SoundEvent se7;
-    se7.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se7.playOnce = true;                          // Reproducir una sola vez
-    se7.looping = false;                          // No en bucle
-    se7.isPlaying = false;                        // No se está reproduciendo
-    se7.volume = 1.0f;                            // Volumen del sonido
-    se7.soundId = 4;                               // ID del sonido
+    se7.eventPath = "event:/PowerUps/RecogerItem";
+    se7.playOnce = true;
+    se7.looping = false;
+    se7.isPlaying = false;
+    se7.volume = 1.0f;
+    se7.soundId = 4;
     soundBoton6.addSoundEvent(se7);
     powerUpComponent powerBloqueBoton6{};
     bombaComponent bombaBoton6{};
@@ -99,12 +99,12 @@ void Ajustes::iniciarAjustes()
     renderComponent renderBoton7{0, colorPersonalizado8};
     soundComponent soundBoton7;
     SoundEvent se8;
-    se8.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se8.playOnce = true;                          // Reproducir una sola vez
-    se8.looping = false;                          // No en bucle
-    se8.isPlaying = false;                        // No se está reproduciendo
-    se8.volume = 1.0f;                            // Volumen del sonido
-    se8.soundId = 5;                               // ID del sonido
+    se8.eventPath = "event:/PowerUps/RecogerItem";
+    se8.playOnce = true;
+    se8.looping = false;
+    se8.isPlaying = false;
+    se8.volume = 1.0f;
+    se8.soundId = 5;
     soundBoton7.addSoundEvent(se8);
     powerUpComponent powerBloqueBoton7{};
     bombaComponent bombaBoton7{};
@@ -124,13 +124,8 @@ void Ajustes::bucleAjustesRender()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia"); // coge la instancia unica del motor
 
-    // Comienza una nueva escena para renderizar
     motorRaylib.empezarEscena();
-
-    // Llamadas a funciones de ajuste de volumen
     motorRaylib.opcionesRender(em, physics);
-
-    // Finaliza la escena
     motorRaylib.acabarEscena();
 }
 
@@ -149,19 +144,18 @@ void Ajustes::manejarClicBoton()
         {
             botonCMP.pathSprite = botonCMP.pathHovered;
 
-            // Solo permitimos el clic si se ha soltado el botón desde el último clic
             if (motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT) && mouseReleased)
             {
                 mouseReleased = false;
 
                 if (botonCMP.id == 1)
                 {
-                    if(this->getESM()->GetAnterior() == 1)
+                    if (this->getESM()->GetAnterior() == 1)
                     {
                         this->getESM()->SetAnterior(1);
                         this->getESM()->cambiarEstado("Juego");
                     }
-                    else if(this->getESM()->GetAnterior() == 5)
+                    else if (this->getESM()->GetAnterior() == 5)
                     {
                         this->getESM()->SetAnterior(1);
                         this->getESM()->cambiarEstado("Pintura");
@@ -179,7 +173,6 @@ void Ajustes::manejarClicBoton()
                     if (valor_musica > 1.0f)
                         valor_musica = 1.0f;
 
-                    // Aplicar nuevo volumen
                     SoundSystem::getInstance().setBusVolume("bus:/Music", valor_musica);
                     SoundSystem::getInstance().playSoundEffect(em, boton);
                 }
@@ -195,25 +188,23 @@ void Ajustes::manejarClicBoton()
                 }
                 else if (botonCMP.id == 4)
                 {
-                    // Aquí puedes agregar la lógica para el botón de subir volumen
+
                     valor_sfx += 0.1f;
 
                     if (valor_sfx > 1.0f)
                         valor_sfx = 1.0f;
 
-                    
                     SoundSystem::getInstance().setBusVolume("bus:/Sfx", valor_sfx);
                     SoundSystem::getInstance().playSoundEffect(em, boton);
                 }
                 else if (botonCMP.id == 5)
                 {
-                    // Aquí puedes agregar la lógica para el botón de bajar volumen
+
                     valor_sfx -= 0.1f;
 
                     if (valor_sfx < 0.0f)
                         valor_sfx = 0.0f;
 
-                    
                     SoundSystem::getInstance().setBusVolume("bus:/Sfx", valor_sfx);
                     SoundSystem::getInstance().playSoundEffect(em, boton);
                 }
@@ -225,7 +216,6 @@ void Ajustes::manejarClicBoton()
         }
     }
 
-    // Si el ratón ya no está presionado, permitimos un nuevo clic
     if (!motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT))
     {
         mouseReleased = true;
