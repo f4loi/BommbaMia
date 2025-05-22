@@ -898,9 +898,11 @@ float IASystem::puntosDestruccionCruz(int x, int y, const std::vector<std::vecto
                     auto nAUX = grafo.getNodoByPos(xx, yy);
                     if(nAUX != nullptr) {
                         auto nAUX2 = grafo.buscarIdNidoPorNodo(nAUX);
-                        auto nAUX3 = grafo.getNido(nAUX2);
-                        freeSpaceCounter += nAUX3.size();
-                        Up_Right_Down_Left[j] = 3;
+                        if(nAUX2 != 999){
+                            auto nAUX3 = grafo.getNido(nAUX2);
+                            freeSpaceCounter += nAUX3.size();
+                            Up_Right_Down_Left[j] = 3;
+                        }
                     }
                 } else if (Up_Right_Down_Left[j] != 3 && bloqueRompible(xx,yy,mapa)) {
                     Up_Right_Down_Left[j] = 2;
