@@ -1003,8 +1003,11 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
         fisicaComponent.moverAbajo = false;
     }
 
-    if(abs(distanciaX) + abs(distanciaZ) < 0.15f){
-        iaComponent.inPositionToFlash = true;
+    if(abs(distanciaX) + abs(distanciaZ) < 3.0f){
+        fisicaComponent.estuneo = true;
+        if(fisicaComponent.cargaCompletada){
+            iaComponent.inPositionToFlash = true;
+        }
     }else{
         iaComponent.inPositionToFlash = false;
     }

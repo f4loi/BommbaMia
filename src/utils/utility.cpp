@@ -247,8 +247,9 @@ TaskStatus MoverFoco::run(std::vector<std::vector<int>> mapa, EntityManager& em,
 TaskStatus AtacarFoco::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
     //std::cout<<"Ataco a enemigo\n";
     //Atacar FOCO
-    auto& fisicaNpc = em.fisicas.get(e.fisica_key);
-    fisicaNpc.estuneo = true;
+    auto& iaComponent = em.ia.get(e.ia_key);
+    iaComponent.inPositionToFlash = false;
+    
     return TaskStatus::SUCCESS;
 }
 
