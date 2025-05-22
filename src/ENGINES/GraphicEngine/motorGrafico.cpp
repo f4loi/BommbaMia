@@ -1063,6 +1063,48 @@ void ElMotorRaylib::gameRender(EntityManager &em,
     if (!fisicaNPC.estaMuerto)
     {
     this->dibujaEntidad(em, e, physics);
+
+     if (fisicaNPC.estuneo)
+            {
+                fisicaNPC.tiempoCarga += getFixedDeltaTime();
+                float progreso = std::clamp(fisicaNPC.tiempoCarga / 1.0f, 0.0f, 1.0f);
+                //renderPlayer.color.a = 127 + (progreso * (255 - 127));
+                auto entidad2 = renderNPC.TieneFoco->getEntidad();
+
+                        if (auto *entidadLuz2 = dynamic_cast<AlmondEntidadLuz *>(entidad2))
+                        {
+                            glm::vec3 colorInicio = glm::vec3(1.0f, 1.0f, 0.3f); // amarillo suave
+                            glm::vec3 colorFinal  = glm::vec3(1.0f, 0.3f, 0.0f); // rojo-anaranjado
+
+                            // Interpolación entre colorInicio y colorFinal según progreso
+                            glm::vec3 colorInterpolado = glm::mix(colorInicio, colorFinal, progreso);
+
+                            entidadLuz2->setIntensidad(colorInterpolado);
+                        }
+
+                if (fisicaNPC.tiempoCarga >= 1.0f)
+                    fisicaNPC.cargaCompletada = true;
+
+                if (fisicaNPC.cargaCompletada)
+                {
+                    if (fisicaNPC.tiempoCarga >= 1.5f)
+                    {
+                        fisicaNPC.tiempoCarga = 0.0f;
+                        fisicaNPC.cargaCompletada = false;
+                        fisicaNPC.estuneo = false;
+                        //renderPlayer.color.a = 127;
+                        auto entidad = renderNPC.TieneFoco->getEntidad();
+
+                        if (auto *entidadLuz = dynamic_cast<AlmondEntidadLuz *>(entidad))
+                        {
+                            // Calculamos la matriz de vista usando lookAt y las variables de la cámara
+                            glm::vec3 colorEstuneo = glm::vec3(1.0f, 1.0f, 0.3f); // Posición del foco
+                            entidadLuz->setIntensidad(colorEstuneo);
+                        }
+
+                    }
+                }
+            }
     }
     else
     {
