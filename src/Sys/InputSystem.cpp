@@ -12,9 +12,9 @@ void InputSystem::actualizarInputMap(Entity &player)
     GLFWwindow *window = motorRaylib.getMotorDeJuego().getWindow();
 
     unsigned int id = player.getId();
-    auto &inputMap = inputMaps[id];  // Usamos el inputMap específico para este jugador
+    auto &inputMap = inputMaps[id]; 
 
-    // Reset
+ 
     inputMap["moveRight"] = false;
     inputMap["moveLeft"] = false;
     inputMap["moveUp"] = false;
@@ -23,7 +23,7 @@ void InputSystem::actualizarInputMap(Entity &player)
     inputMap["placeBomb"] = false;
     inputMap["pause"] = false;
 
-    // Asignar joystick si no tiene
+   
     if (playerToJoystick.find(id) == playerToJoystick.end())
     {
         for (int jid = GLFW_JOYSTICK_1; jid <= GLFW_JOYSTICK_LAST; ++jid)
@@ -37,7 +37,7 @@ void InputSystem::actualizarInputMap(Entity &player)
         }
     }
 
-    // Si no tiene joystick, usar teclado (solo 1 jugador puede usar teclado)
+    
     if (playerToJoystick.find(id) == playerToJoystick.end())
     {
         inputMap["moveRight"] = (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS);
@@ -78,7 +78,7 @@ void InputSystem::actualizarInputMap(Entity &player)
         else
             teclaPause_presionada = false;
     }
-    else  // Si hay joystick asignado
+    else  
     {
         int jid = playerToJoystick[id];
 
@@ -139,7 +139,7 @@ void InputSystem::actualizarInputMap(Entity &player)
         }
     }
 
-    // Lanzar eventos
+  
     if (eventSystem)
     {
         if (inputMap["moveRight"]) eventSystem->triggerEvent(EventType::MOVE_RIGHT, player);
@@ -154,7 +154,7 @@ void InputSystem::actualizarInputMap(Entity &player)
 
 const std::unordered_map<std::string, bool> &InputSystem::getInputMap(Entity &player) const
 {
-    return inputMaps.at(player.getId());  // Accedemos al inputMap de cada jugador
+    return inputMaps.at(player.getId());
 }
 
 

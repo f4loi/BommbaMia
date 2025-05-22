@@ -1,20 +1,10 @@
 #include "GameplaySystem.h"
 #include <algorithm>
 #include <iostream>
-#include <random> // Para std::random_device y std::mt19937
+#include <random>
 #include "../utils/Const.h"
 
-/*
-    Lista de power-ups:
-    - BOMB_UP
-    - BOMB_DOWN
-    - EXP_RANGE_UP
-    - EXP_RANGE_DOWN
-    - EXP_RANGE_MAX
-    - SPEED_UP
-    - SPEED_DOWN
-    - PUSH_BOMB
-*/
+
 
 void GameplaySystem::aplicarPowerUp(Entity &jugador, PowerUpType tipo)
 {
@@ -70,7 +60,7 @@ void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porc
     int filas = mapSystem.getHeight();
     int columnas = mapSystem.getWidth();
 
-    // Lista predefinida de power-ups
+   
     std::vector<PowerUpType> listaPowerUps = {
         // 9 BOMB_UP
         PowerUpType::BOMB_UP, PowerUpType::BOMB_UP, PowerUpType::BOMB_UP,
@@ -101,12 +91,11 @@ void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porc
         // 1 EXP_RANGE_MAX
         PowerUpType::EXP_RANGE_MAX};
 
-    // Mezclar la lista de power-ups
+  
     std::random_device rd;
     std::mt19937 gen(rd());
     std::shuffle(listaPowerUps.begin(), listaPowerUps.end(), gen);
 
-    // Recopilar celdas vacías
     std::vector<std::pair<int, int>> celdasVacias;
     for (int y = 0; y < filas; y++)
     {
@@ -119,13 +108,13 @@ void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porc
         }
     }
 
-    // Calcular el número de bloques destruibles
+
     int totalCeldas = celdasVacias.size();
     int bloquesDestruibles = static_cast<int>(totalCeldas * porcentaje);
 
     std::shuffle(celdasVacias.begin(), celdasVacias.end(), gen);
 
-    // Colocar bloques destruibles con o sin power-ups
+
     for (int i = 0; i < bloquesDestruibles && i < totalCeldas; i++)
     {
         int x = celdasVacias[i].first;
@@ -135,11 +124,11 @@ void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porc
         {
             PowerUpType powerUp = listaPowerUps.back();
             listaPowerUps.pop_back();
-            mapSystem.setTile(x, y, POWERUP + static_cast<int>(powerUp)); // Representa bloque destruible con power-up
+            mapSystem.setTile(x, y, POWERUP + static_cast<int>(powerUp));
         }
         else
         {
-            mapSystem.setTile(x, y, DESTRUIBLE); // Solo bloque destruible
+            mapSystem.setTile(x, y, DESTRUIBLE);
         }
     }
 }
@@ -204,21 +193,12 @@ int GameplaySystem::determinarGanadorNPC(int rondasNPC)
     return ganadorID;
 }
 
-/*
-        Método: aplicarModoFantasma
-        -------------------
-        Vuelve a la entidad pasada a su modo fantasma
-        INPUTS:
 
-entitymanager para acceder a los componentes
-entidad: la entidad que se vuelve fantasma, ya sea un jugador o un npc*/
 void GameplaySystem::aplicarModoFantasma(EntityManager &em, Entity &entidad)
 {
     auto &fisica = em.fisicas.get(entidad.fisica_key);
 
     fisica.esFantasma = true;
-
-    //color
     auto &render = em.renders.get(entidad.render_key);
     render.color.r = 253;
     render.color.g = 249;

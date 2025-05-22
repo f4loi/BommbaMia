@@ -1,14 +1,14 @@
 #include "MapSystem.h"
 #include <iostream>
 
-// Constructor
+
 MapSystem::MapSystem(int width, int height) : width(width), height(height)
 {
-    mapMatrix = std::vector<std::vector<int>>(height, std::vector<int>(width, 0)); // Inicializar con ceros
+    mapMatrix = std::vector<std::vector<int>>(height, std::vector<int>(width, 0)); 
     ColorMatrix = std::vector<std::vector<int>>(height, std::vector<int>(width, 0));
 }
 
-// Modificar una celda
+
 void MapSystem::setTile(int x, int y, int value)
 {
     if (x >= 0 && x < width && y >= 0 && y < height)
@@ -21,7 +21,6 @@ void MapSystem::setTile(int x, int y, int value)
     }
 }
 
-// Obtener el valor de una celda
 int MapSystem::getTile(int x, int y) const
 {
     if (x >= 0 && x < width && y >= 0 && y < height)
@@ -35,7 +34,7 @@ int MapSystem::getTile(int x, int y) const
     }
 }
 
-// Mostrar el mapa en consola (opcional)
+
 void MapSystem::printMap() const
 {
     for (const auto &row : mapMatrix)
@@ -48,7 +47,7 @@ void MapSystem::printMap() const
     }
 }
 
-// Obtener la matriz del mapa
+
 std::vector<std::vector<int>> &MapSystem::getMap()
 {
     return mapMatrix;
@@ -85,11 +84,10 @@ int MapSystem::getPowerUp(int x, int y) const
     else
     {
         std::cerr << "Error: Coordenadas fuera del rango.\n";
-        return -1; // Valor de error
+        return -1; 
     }
 }
 
-// METODOS PARA EL MODO PINTURA
 void MapSystem::setTileColor(int x, int y, int value)
 {
     if (x >= 0 && x < width && y >= 0 && y < height)
@@ -111,7 +109,7 @@ int MapSystem::getTileColor(int x, int y) const
     else
     {
         std::cerr << "Error: Coordenadas fuera del rango.\n";
-        return -1; // Valor de error
+        return -1; 
     }
 }
 

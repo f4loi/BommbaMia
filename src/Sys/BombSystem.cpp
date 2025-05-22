@@ -28,17 +28,17 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em, MapSystem 
 
         if (bombComp.bombsPlaced < bombComp.maxBombs)
         {
-            // pasar la posicion a coordendadas del grid
+           
             int gridX = static_cast<int>(round(fisica.x / tileSize));
             int gridZ = static_cast<int>(round(fisica.z / tileSize));
 
-            // si la celda esta ocupada
+       
             if (mapSystem.getTile(gridX, gridZ) == 1)
             {
                 buscarTileLibre(fisica, mapSystem);
             }
 
-            // recalcular las coordenadas del grid con la posición actualizada
+        
             gridX = static_cast<int>(round(fisica.x / tileSize));
             gridZ = static_cast<int>(round(fisica.z / tileSize));
             float bombaX = gridX * tileSize;
@@ -51,13 +51,13 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em, MapSystem 
             powerUpComponent powerBloque{};
             soundComponent soundMusica;
             SoundEvent se;
-            se.eventPath = "event:/Efectos/Explosion"; // Ruta del evento
-            se.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
-            se.looping = false;                           // No en bucle
-            se.isPlaying = false;                         // No está reproduciéndose inicialmente
-            se.volume = 1.0f;                             // Volumen predeterminado
+            se.eventPath = "event:/Efectos/Explosion"; 
+            se.playOnce = false;                          
+            se.looping = false;                           
+            se.isPlaying = false;                         
+            se.volume = 1.0f;                             
 
-            // Agrega el evento al componente
+    
             soundMusica.addSoundEvent(se);
 
             bombaComponent bombaCMP{false, explosionDuration, bombComp.expRange, fisica.maxBombs, bombComp.bombsPlaced, jugador.id, 0,lifetime, false};
@@ -70,7 +70,6 @@ void BombSystem::crearBomba(const Entity &jugador, EntityManager &em, MapSystem 
 
 
             iaSystemPtr->getGrafo().actualizarZonaInfluencia(gridZ,gridX,mapSystem.getMap(), true);
-            // Actualizar el mapa con las coordenadas de la celda donde se coloca la bomba
             mapSystem.setTile(gridX, gridZ, BOMBA);
             bombaCMP.explosionRastros.push_back({bombaCMP.explosionDuration, fisicaBomba.tileX, fisicaBomba.tileZ});
         }
@@ -91,22 +90,18 @@ void BombSystem:: updateBombs(EntityManager &em, float deltaTime, MapSystem &map
         auto entidad = em.getEntity(bombComp.ownerId);
         auto &entidadBomb = em.bombs.get(entidad.bomb_key);
 
-        // Lógica de lifetime
+
         if (!bombComp.isExploding)
         {
             bombComp.lifetime -= deltaTime;
             if (bombComp.lifetime <= 0.0f)
             {
                 bombComp.isExploding = true;
-                //soundSystem->playSoundEffect(em, b);
-                
-
                 bombComp.lifetime = bombComp.explosionDuration;
             }
         }
         else
         {
-            // Bomba ya explotando
             bombComp.explosionDuration -= deltaTime;
             if (bombComp.explosionDuration <= 0.0f)
             {
@@ -114,7 +109,7 @@ void BombSystem:: updateBombs(EntityManager &em, float deltaTime, MapSystem &map
 
                 iaSystemPtr->getGrafo().actualizarZonaInfluencia(fisica.z/2,fisica.x/2,mapSystem.getMap(), false);
 
-                mapSystem.setTile(fisica.x / 2, fisica.z / 2, 0); // Bloque vacío
+                mapSystem.setTile(fisica.x / 2, fisica.z / 2, 0);
                 mapSystem.setTileColor(fisica.x / 2, fisica.z / 2, entidadBomb.pinturaId);
             }
         }
@@ -129,7 +124,7 @@ void BombSystem::removeBombs(EntityManager &em, const std::vector<int> &ids)
         
     for (int id : ids)
     {
-        Entity &entidad = em.getEntity(id);  // Obtener la entidad a partir del ID
+        Entity &entidad = em.getEntity(id);
         auto &render = em.renders.get(entidad.render_key);
         motorRaylib.getMotorDeJuego().EliminarPersonaje(render.SusDatosEnElArbol);
         em.eraseEntity(id);
@@ -153,7 +148,6 @@ void BombSystem::buscarTileLibre(fisicaComponent &fisica, MapSystem &mapSystem)
                 int candidatoZ = gridZ + dz;
                 if (mapSystem.getTile(candidatoX, candidatoZ) != 1)
                 {
-                    // Actualizar la posición a la celda libre encontrada
                     fisica.x = candidatoX * tileSize;
                     fisica.z = candidatoZ * tileSize;
                     encontrado = true;

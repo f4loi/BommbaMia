@@ -47,8 +47,7 @@ void SoundSystem::pauseSound(Entity& entity, bool pause)
 
 void SoundSystem::updateListener(const MiVector3& position, const MiVector3& forward, const MiVector3& up)
 {
-    // Implementa esta función si tu motor de sonido lo admite.
-    // engine->updateListener(position, forward, up);
+    
 }
 
 void SoundSystem::loadBanksForScene(const std::string& sceneName, const std::string& jsonPath)
