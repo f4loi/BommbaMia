@@ -80,12 +80,13 @@ void FisicaSystem::update(EntityManager &em, InputSystem &inputSystem, GameplayS
 
 
 /**
- * @brief Comprueba si un NPC en modo Foco estunea a otro jugador.
+ * @brief Estunea al personaje que tiene como objetivo.
  *
- * Recorre los NPCs, se queda con el que esta usando el ataque de estunear y verifica si colisionan con otros NPCs o jugadores.
+ * Verifica la colisión entre el foco de un NPC y otros NPCs o jugadores y si coinciden y el jugador
+ * a estunear no tiene invulnarabilidad, le estunea.
  *
  * @param em EntityManager.
- * @param players Vector con los jugadores activos.
+ * @param npc npc que esta usando el ataque de estunear.
  */
 void FisicaSystem::atacarFocoNpc(EntityManager &em, Entity& npc) {
     ///< Obtener los NPCs y Players
@@ -118,6 +119,16 @@ void FisicaSystem::atacarFocoNpc(EntityManager &em, Entity& npc) {
 }
 
 
+/**
+ * @brief Controla el tiempo de carga del ataque de estuneo de los NPCs.
+ *
+ * Este método recorre todos los NPCs y, si alguno está en estado de estuneo,
+ * incrementa su tiempo de carga. Si el tiempo de carga alcanza su máximo,
+ * significa que la carga se ha completado y se ejecuta el ataque de estunear.
+ *
+ * @param em EntityManager.
+ * @param tiempo Tiempo transcurrido desde la última actualización (deltaTime).
+ */
 void FisicaSystem::delayFoco(EntityManager &em, float tiempo){
 
     auto npcs = em.getEntitiesByType(EntityType::NPC);
@@ -192,6 +203,15 @@ void FisicaSystem::actualizarEstuneo(EntityManager& em, float tiempo){
 }
 
 
+/**
+ * @brief Actualiza el tiempo de invulnerabilidad de todos los personajes.
+ *
+ * Reduce el tiempo de invulnarabilidad de los jugadores que tienen invulnerabilidad porque les han estuneado hace poco
+ * Cuando el tiempo llega a cero, se desactiva la invulnerabilidad.
+ *
+ * @param em EntityManager.
+ * @param tiempo Tiempo transcurrido desde la última actualización (deltaTime).
+ */
 void FisicaSystem::invulnerabilidad(EntityManager& em, float tiempo){
     
     for(auto& personaje : em.getAllEntitiesInGame()){
