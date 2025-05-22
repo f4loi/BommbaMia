@@ -1300,7 +1300,7 @@ int IASystem::takeFocoTarget(float x, float y, EntityManager& em, Entity& entida
  * @param em 
  * @param entidad 
  */
-void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad) const {
+void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad) const{
     auto &iaComponent = em.ia.get(entidad.ia_key);
     auto &fisicaComponent = em.fisicas.get(entidad.fisica_key);
 
@@ -1328,6 +1328,9 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad) const {
     float distanciaX = fisicaComponentEnemigo.x - fisicaComponent.x;
     float distanciaZ = fisicaComponentEnemigo.z - fisicaComponent.z;
 
+    // fisicaComponent.vz = sign(distanciaX) * 0.1f;
+    // fisicaComponent.vx = sign(distanciaZ) * 0.1f;
+
     if(distanciaX > 0){
         fisicaComponent.moverDerecha = true;
         fisicaComponent.moverIzquierda = false;
@@ -1343,10 +1346,11 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad) const {
         fisicaComponent.moverAbajo = false;
     }
 
-    if(abs(distanciaX) + abs(distanciaZ) < 3){
-        iaComponent.inPositionToFlash = true;
-    }else{
-        iaComponent.inPositionToFlash = false;
+    if(abs(distanciaX) + abs(distanciaZ) < 3.0f){
+        fisicaComponent.estuneo = true;
+        if(fisicaComponent.cargaCompletada){
+            iaComponent.inPositionToFlash = true;
+        }
     }
 }
 
