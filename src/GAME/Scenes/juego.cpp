@@ -36,10 +36,6 @@ Juego::Juego(ElMotorRaylib &motorRaylib)
 
 Juego::~Juego()
 {
-    // if (soundEngine)
-    // {
-    //     soundEngine->shutdown();
-    // }
     eventSystem.clear();
     em.clear();
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
@@ -51,7 +47,7 @@ Juego::~Juego()
 // ================================================================
 void Juego::configurarEventos()
 {
-    // Suscribirse a los eventos de movimiento.
+
     eventSystem.subscribe(EventType::MOVE_RIGHT, [this](Entity &entity) {});
 
     eventSystem.subscribe(EventType::MOVE_LEFT, [this](Entity &entity) {});
@@ -62,11 +58,6 @@ void Juego::configurarEventos()
 
     eventSystem.subscribe(EventType::ENTER, [this](Entity &entity) {});
 
-    // Suscribirse al evento de colocar bomba.
-    // eventSystem.subscribe(EventType::PLACE_BOMB, [this](Entity &entity)
-    //                       { bombSystem.crearBomba(entity, em, mapSystem); });
-
-    // Suscribirse al evento de pausa.
     eventSystem.subscribe(EventType::PAUSE, [this](Entity &entity)
                           { jugando = !jugando; });
 }
@@ -351,7 +342,7 @@ void Juego::iniciarEntidades()
     renderComponent renderMusica{};
     soundComponent soundMusica;
     SoundEvent se7;
-    se7.eventPath = "event:/Musica/TemaPropio"; // Ruta del evento
+    se7.eventPath = "event:/Musica/TemaPropio";
     se7.soundId = 16;
     soundMusica.addSoundEvent(se7);
     powerUpComponent powerBloqueMusica{};
@@ -381,9 +372,7 @@ void Juego::iniciarEntidades()
 
 void Juego::iniciarMap()
 {
-    // Cargar el mapa desde un archivo JSON
     LevelLoader::cargarNivel("assets/niveles/nivel1.json", mapSystem);
-    // Llama al método para rellenar bloques destruibles, dejando un 75% aproximadamente
     gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
 }
 
@@ -396,7 +385,7 @@ void Juego::iniciarIA()
     std::vector<Entity> npcs = em.getEntitiesByType(EntityType::NPC);
     int cantidadNPCs = static_cast<int>(npcs.size());
 
-    int frecuencia = cantidadNPCs; // Espaciamos entre frames
+    int frecuencia = cantidadNPCs;
     int fase = 0;
 
     for (Entity &entidad : npcs)
@@ -415,11 +404,10 @@ void Juego::iniciarIA()
                 Entity &ent = em.getEntity(id);
                 iaSystem.ejecutarIASlice(em, ent, mapSystem.getMap(), bombSystem, mapSystem, dt);
             },
-            frecuencia, // Cada X frames (según cuántos NPCs haya)
-            fase        // Offset para rotar ejecución entre frames
-            ));
+            frecuencia,
+            fase));
 
-        fase++; // Próxima tarea en una fase diferente
+        fase++;
     }
 }
 
@@ -439,7 +427,6 @@ void Juego::initMotorMallas()
     animacion = true;
 
     configurarEventos();
-    // Re-inicializar la escena:
     animacion = true;
     perdido = false;
     compruebaJuego = true;
@@ -449,23 +436,21 @@ void Juego::initMotorMallas()
     motorRaylib.iniciarMotor();
     motorRaylib.resetAnimacion();
 
-    const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
+    const auto &mapMatrix = mapSystem.getMap();
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
-    // mapSystem.printMap();
     boolEntidades = false;
 }
 
 void Juego::reset()
 {
-    // Detener la música de la partida.
+
     auto musica = buscarSonido(16);
     SoundSystem::getInstance().stopSound(em, musica);
 
     eventSystem.clear();
-    // Eliminar todas las entidades existentes.
+
     em.clear();
 
-    // Reiniciar contadores y banderas del estado de la partida.
     minutosDeJuego = 3;
     contadorCuadrosJuego = 0;
     segundosIniciales = true;
@@ -474,7 +459,7 @@ void Juego::reset()
     animacion = true;
 
     configurarEventos();
-    // Re-inicializar la escena:
+
     animacion = true;
     perdido = false;
     compruebaJuego = true;
@@ -485,9 +470,8 @@ void Juego::reset()
     motorRaylib.getMotorDeJuego().Reset();
     motorRaylib.ResetDibujadoDeMapa();
     motorRaylib.iniciarMotor();
-    // motorRaylib.resetAnimacion();
 
-    const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
+    const auto &mapMatrix = mapSystem.getMap();
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
     mapSystem.printMap();
     boolEntidades = false;
@@ -495,10 +479,9 @@ void Juego::reset()
 
 void Juego::resetModo()
 {
-    // Detener la música de la partida.
+
     rondasPorEntidad.clear();
     eventSystem.clear();
-    // Eliminar todas las entidades existentes.
     em.clear();
     boolInit = false;
     boolEntidades = false;
@@ -511,14 +494,13 @@ void Juego::resetModo()
 
 void Juego::bucleJuegoUpdate()
 {
-    // (1) Cambio de escena
+
     if (!boolInit)
     {
         initMotorMallas();
         boolInit = true;
     }
 
-    // (2) Inicialización de entidades
     if (!boolEntidades)
     {
         iniciarEntidades();
@@ -527,14 +509,13 @@ void Juego::bucleJuegoUpdate()
         boolEntidades = true;
     }
 
-    // Obtenemos el deltaTime desde tu TimeManager
-    auto deltaTime = motorRaylib.getFixedDeltaTime(); // en segundos
+    auto deltaTime = motorRaylib.getFixedDeltaTime();
 
     if (!PausarJuego && !segundosIniciales && !perdido && !animacion)
     {
         auto musica = buscarSonido(16);
         SoundSystem::getInstance().playMusicaFondo(em, musica);
-        // 3.1) Inputs, fantasmas y bombas de jugadores
+
         auto players = em.getEntitiesByType(EntityType::PLAYER);
         for (auto &player : players)
         {
@@ -546,8 +527,8 @@ void Juego::bucleJuegoUpdate()
                 getESM()->SetAnterior(1);
                 getESM()->cambiarEstado("Ajustes");
             }
-            
-            if(this->getESM()->estado == 3)
+
+            if (this->getESM()->estado == 3)
             {
                 SoundSystem::getInstance().pauseSound(musica, true);
             }
@@ -567,7 +548,6 @@ void Juego::bucleJuegoUpdate()
             }
         }
         physics.update(em, inputSystem, gameplay, players);
-        // 3.2) Físicas globales
 
         bombSystem.updateBombs(em, deltaTime, mapSystem);
         for (auto bomb : em.getBombs())
@@ -579,11 +559,9 @@ void Juego::bucleJuegoUpdate()
             }
         }
 
-        // 3.4) IA
         scheduler.updateIA(deltaTime);
     }
 
-    // (4) Marcar NPCs muertos como fantasmas
     for (auto &npc : em.getEntitiesByType(EntityType::NPC))
     {
         auto &fisica = em.fisicas.get(npc.fisica_key);
@@ -591,7 +569,6 @@ void Juego::bucleJuegoUpdate()
             fisica.esFantasma = true;
     }
 
-    // (5) Comprobaciones de fin de nivel / jugadores
     comprobarJugadores();
     comprobarEscena(em);
 
@@ -601,7 +578,7 @@ void Juego::bucleJuegoUpdate()
 void Juego::bucleJuegoRender()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
-    const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
+    const auto &mapMatrix = mapSystem.getMap();
     motorRaylib.empezarEscena();
     motorRaylib.gameRender(em, seleccionActual, tiempoRestante, mapSystem, contadorCuadrosSegundosIniciales, physics, perdido, animacion, pintura, contP1, contP2, contP3, contP4);
     motorRaylib.acabarEscena();
@@ -645,7 +622,7 @@ bool Juego::getTiempo()
 
 void Juego::comprobarJugadores()
 {
-    // Procesar todos los players
+
     auto players = em.getEntitiesByType(EntityType::PLAYER);
     for (auto &player : players)
     {
@@ -656,7 +633,6 @@ void Juego::comprobarJugadores()
         }
     }
 
-    // Procesar todos los NPCs
     auto NPCs = em.getEntitiesByType(EntityType::NPC);
     for (auto &npc : NPCs)
     {
@@ -678,7 +654,6 @@ void Juego::comprobarEscena(EntityManager &em)
     auto players = em.getAllEntitiesInGame();
     std::vector<Entity> vivos;
 
-    // Se acaba el tiempo
     if (!getTiempo())
     {
         reset();

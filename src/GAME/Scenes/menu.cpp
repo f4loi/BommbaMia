@@ -1,13 +1,11 @@
 #include "menu.h"
-#include <iostream> // Para depuración
+#include <iostream>
 #include "../AlmondGE/EntityManager.h"
 #include "../../ENGINES/AlmondSE/FmodSoundEngine.h"
 
-// Constructor y destructor
 Menu::Menu()
     : physics()
 {
-    
 }
 
 Menu::~Menu() {}
@@ -15,12 +13,9 @@ Menu::~Menu() {}
 // -----------------------------------------------------------------------------
 //                               iniciarMenu()
 // -----------------------------------------------------------------------------
-// Aquí inicializamos todos los botones del menú con la nueva paleta de colores
-// y los alineamos a la izquierda.
 void Menu::iniciarMenu()
 {
     initSonidos();
-    
 
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
 
@@ -30,13 +25,12 @@ void Menu::iniciarMenu()
     renderComponent renderBoton{0, colorPersonalizado2};
     soundComponent soundBoton;
     SoundEvent se2;
-    se2.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se2.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
-    se2.looping = false;                           // No en bucle
-    se2.isPlaying = false;                         // No está reproduciéndose inicialmente
-    se2.volume = 1.0f;                             // Volumen predeterminado
+    se2.eventPath = "event:/PowerUps/RecogerItem";
+    se2.playOnce = false;
+    se2.looping = false;
+    se2.isPlaying = false;
+    se2.volume = 1.0f;
 
-    // Agrega el evento al componente
     soundBoton.addSoundEvent(se2);
 
     powerUpComponent powerBloqueBoton{};
@@ -46,18 +40,16 @@ void Menu::iniciarMenu()
         1, 0, 225, 200, 100, "assets/sprites/jugar.png", "assets/sprites/jugarHover.png", "assets/sprites/jugar.png", false};
     em.createEntityComponents(jugar, fisicaBoton, renderBoton, powerBloqueBoton, soundBoton, bombaBoton, botontieneBT, buttonBoton);
 
-
-
     Entity &salir = em.createEntity(EntityType::BUTTON);
     fisicaComponent fisicaBoton3{};
     MiColor colorPersonalizado4(0, 0, 0, 0);
     renderComponent renderBoton3{0, colorPersonalizado4};
     soundComponent soundBoton3;
     SoundEvent se4;
-    se4.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se4.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
-    se4.looping = false;                           // No en bucle
-    se4.isPlaying = false;                         // No está reproduciéndose inicialmente
+    se4.eventPath = "event:/PowerUps/RecogerItem";
+    se4.playOnce = false;
+    se4.looping = false;
+    se4.isPlaying = false;
     se4.volume = 1.0f;
     soundBoton3.addSoundEvent(se4);
     powerUpComponent powerBloqueBoton3{};
@@ -73,10 +65,10 @@ void Menu::iniciarMenu()
     renderComponent renderBoton4{0, colorPersonalizado5};
     soundComponent soundBoton4;
     SoundEvent se5;
-    se5.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se5.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
-    se5.looping = false;                           // No en bucle
-    se5.isPlaying = false;                         // No está reproduciéndose inicialmente
+    se5.eventPath = "event:/PowerUps/RecogerItem";
+    se5.playOnce = false;
+    se5.looping = false;
+    se5.isPlaying = false;
     se5.volume = 1.0f;
     soundBoton4.addSoundEvent(se5);
     powerUpComponent powerBloqueBoton4{};
@@ -92,10 +84,10 @@ void Menu::iniciarMenu()
     renderComponent renderBoton5{0, colorPersonalizado6};
     soundComponent soundBoton5;
     SoundEvent se6;
-    se6.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se6.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
-    se6.looping = false;                           // No en bucle
-    se6.isPlaying = false;                         // No está reproduciéndose inicialmente
+    se6.eventPath = "event:/PowerUps/RecogerItem";
+    se6.playOnce = false;
+    se6.looping = false;
+    se6.isPlaying = false;
     se6.volume = 1.0f;
     soundBoton5.addSoundEvent(se6);
     powerUpComponent powerBloqueBoton5{};
@@ -104,8 +96,6 @@ void Menu::iniciarMenu()
     buttonComponent buttonBoton5{
         5, 0, 455, 200, 100, "assets/sprites/controles.png", "assets/sprites/controlesHover.png", "assets/sprites/controles.png", false};
     em.createEntityComponents(controles, fisicaBoton5, renderBoton5, powerBloqueBoton5, soundBoton5, bombaBoton5, botontieneBT5, buttonBoton5);
-
-
 }
 
 void Menu::initSonidos()
@@ -116,11 +106,11 @@ void Menu::initSonidos()
     renderComponent renderMusica{};
     soundComponent soundMusica;
     SoundEvent se7;
-    se7.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se7.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
-    se7.looping = false;                           // No en bucle
-    se7.isPlaying = false;                         // No está reproduciéndose inicialmente
-    se7.volume = 1.0f;                             // Volumen predeterminado
+    se7.eventPath = "event:/PowerUps/RecogerItem";
+    se7.playOnce = false;
+    se7.looping = false;
+    se7.isPlaying = false;
+    se7.volume = 1.0f;
     se7.soundId = 1;
     soundMusica.addSoundEvent(se7);
     powerUpComponent powerBloqueMusica{};
@@ -135,11 +125,11 @@ void Menu::initSonidos()
     renderComponent renderMusicaMenu{};
     soundComponent soundMusicaMenu;
     SoundEvent se8;
-    se8.eventPath = "event:/Menus/musicaMenu"; // Ruta del evento
-    se8.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
-    se8.looping = false;                           // No en bucle
-    se8.isPlaying = false;                         // No está reproduciéndose inicialmente
-    se8.volume = 1.0f;                             // Volumen predeterminado
+    se8.eventPath = "event:/Menus/musicaMenu";
+    se8.playOnce = false;
+    se8.looping = false;
+    se8.isPlaying = false;
+    se8.volume = 1.0f;
     se8.soundId = 2;
     soundMusicaMenu.addSoundEvent(se8);
     powerUpComponent powerBloqueMusicaMenu{};
@@ -147,18 +137,16 @@ void Menu::initSonidos()
     iaComponent musicaMenuTieneBT{false};
     buttonComponent buttonMusicaMenu{};
     em.createEntityComponents(musicaMenu, fisicaMusicaMenu, renderMusicaMenu, powerBloqueMusicaMenu, soundMusicaMenu, bombaMusicaMenu, musicaMenuTieneBT, buttonMusicaMenu);
-    
 }
 // -----------------------------------------------------------------------------
 //                               bucleMenuUpdate()
 // -----------------------------------------------------------------------------
-// Se encarga de actualizar la lógica del menú (eventos de los botones, etc.)
 void Menu::bucleMenuUpdate()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     Entity sonido = buscarSonido(2);
-    SoundSystem::getInstance().playMusicaFondo(em,sonido);
-    
+    SoundSystem::getInstance().playMusicaFondo(em, sonido);
+
     manejarClicBoton();
 
     SoundSystem::getInstance().update();
@@ -167,41 +155,40 @@ void Menu::bucleMenuUpdate()
 // -----------------------------------------------------------------------------
 //                               bucleMenuRender()
 // -----------------------------------------------------------------------------
-// Se encarga de dibujar el menú en pantalla.
-// Agregamos el color de fondo (#F2CD88) y un título centrado con #593028.
 void Menu::bucleMenuRender()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-    // Comenzar renderizado
+
     motorRaylib.empezarEscena();
 
-    // Fondo del menú
-    MiColor colorFondo(242, 205, 136, 255); // #F2CD88
+    MiColor colorFondo(242, 205, 136, 255);
     motorRaylib.getMotorDeJuego().limpiarPantalla(colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a);
 
     motorRaylib.menuRender(em, physics);
 
-    if(botonActivo == 1){
+    if (botonActivo == 1)
+    {
         motorRaylib.DibujarTextura("assets/sprites/dibujo1.png", 790, 120, 1, 1, MiColor(255, 255, 255, 255));
     }
-    else if(botonActivo == 2){
+    else if (botonActivo == 2)
+    {
         motorRaylib.DibujarTextura("assets/sprites/dibujo2.png", 800, 120, 1, 1, MiColor(255, 255, 255, 255));
     }
-    else if(botonActivo == 3){
+    else if (botonActivo == 3)
+    {
         motorRaylib.DibujarTextura("assets/sprites/dibujo3.png", 800, 120, 1, 1, MiColor(255, 255, 255, 255));
     }
-    else if(botonActivo == 4){
+    else if (botonActivo == 4)
+    {
         motorRaylib.DibujarTextura("assets/sprites/dibujo4.png", 750, 215, 1, 1, MiColor(255, 255, 255, 255));
     }
 
-    // Finalizar renderizado
     motorRaylib.acabarEscena();
 }
 
 // -----------------------------------------------------------------------------
 //                             manejarClicBoton()
 // -----------------------------------------------------------------------------
-// Aquí defines la acción que ocurre cuando se hace clic en cada botón.
 void Menu::manejarClicBoton()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
@@ -217,19 +204,22 @@ void Menu::manejarClicBoton()
         {
             botonCMP.pathSprite = botonCMP.pathHovered;
 
-            if(botonCMP.id == 1){
+            if (botonCMP.id == 1)
+            {
                 botonActivo = 1;
             }
-            else if(botonCMP.id == 4){
+            else if (botonCMP.id == 4)
+            {
                 botonActivo = 2;
             }
-            else if(botonCMP.id == 5){
+            else if (botonCMP.id == 5)
+            {
                 botonActivo = 3;
             }
-            else if(botonCMP.id == 3){
+            else if (botonCMP.id == 3)
+            {
                 botonActivo = 4;
             }
-            // Solo permitimos el clic si se ha soltado el botón desde el último clic
             if (motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT) && mouseReleased)
             {
                 mouseReleased = false;
@@ -248,7 +238,7 @@ void Menu::manejarClicBoton()
                 {
                     motorRaylib.getMotorDeJuego().cerrarJuego();
                 }
-                else if(botonCMP.id == 4)
+                else if (botonCMP.id == 4)
                 {
                     this->getESM()->SetAnterior(8);
                     this->getESM()->cambiarEstado("Ajustes");
@@ -266,14 +256,11 @@ void Menu::manejarClicBoton()
         }
     }
 
-    // Si el ratón ya no está presionado, permitimos un nuevo clic
     if (!motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT))
     {
         mouseReleased = true;
     }
 }
-
-
 
 Entity Menu::buscarSonido(int idSonido)
 {
@@ -289,8 +276,6 @@ Entity Menu::buscarSonido(int idSonido)
             }
         }
     }
-
-    
 
     return Entity();
 }

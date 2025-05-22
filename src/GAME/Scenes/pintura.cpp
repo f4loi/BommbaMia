@@ -36,7 +36,7 @@ Pintura::Pintura(ElMotorRaylib &motorRaylib)
 
 Pintura::~Pintura()
 {
-    // soundEngine->shutdown();
+
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     motorRaylib.closeMotor();
 }
@@ -55,12 +55,10 @@ void Pintura::configurarEventos()
 
     eventSystem.subscribe(EventType::MOVE_DOWN, [this](Entity &entity) {});
 
-    // Suscribirse al evento de colocar bomba.
     eventSystem.subscribe(EventType::PLACE_BOMB, [this](Entity &entity)
                           { bombSystem.crearBomba(entity, em, mapSystem); });
 
-    // Suscribirse al evento de pausa.
-    eventSystem.subscribe(EventType::PAUSE, [this](Entity &entity)
+       eventSystem.subscribe(EventType::PAUSE, [this](Entity &entity)
                           { jugando = !jugando; });
 }
 
@@ -343,7 +341,7 @@ void Pintura::iniciarEntidades()
     renderComponent renderMusica{};
     soundComponent soundMusica;
     SoundEvent se7;
-    se7.eventPath = "event:/Ambientes/Bar Italiano"; // Ruta del evento
+    se7.eventPath = "event:/Ambientes/Bar Italiano";
     se7.soundId = 16;
     soundMusica.addSoundEvent(se7);
     powerUpComponent powerBloqueMusica{};
@@ -374,22 +372,21 @@ void Pintura::iniciarEntidades()
 
 void Pintura::iniciarMap()
 {
-    // Cargar el mapa desde un archivo JSON
+
     LevelLoader::cargarNivel("assets/niveles/nivel1.json", mapSystem);
-    // Llama al método para rellenar bloques destruibles, dejando un 75% aproximadamente
     gameplay.rellenarBloquesDestruibles(mapSystem, 0.75f);
 }
 
 void Pintura::iniciarIA()
 {
-    // Inicializa IA (esto crea el grafo)
+
     iaSystem.init(mapSystem.getMap());
     physics.saveIaSystem(iaSystem);
 
     std::vector<Entity> npcs = em.getEntitiesByType(EntityType::NPC);
     int cantidadNPCs = static_cast<int>(npcs.size());
 
-    int frecuencia = cantidadNPCs; // Espaciamos entre frames
+    int frecuencia = cantidadNPCs;
     int fase = 0;
 
     for (Entity &entidad : npcs)
@@ -411,7 +408,7 @@ void Pintura::iniciarIA()
             frecuencia,
             fase));
 
-        fase++; // Próxima tarea en una fase diferente
+        fase++;
     }
 }
 
@@ -446,7 +443,6 @@ void Pintura::resetDespuesDePintura()
 
     const auto &mapMatrix = mapSystem.getMap();
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
-    // mapSystem.printMap();
     boolEntidades = false;
 }
 
@@ -525,13 +521,11 @@ void Pintura::buclePinturaUpdate()
     auto players = em.getEntitiesByType(EntityType::PLAYER);
     auto npcs = em.getEntitiesByType(EntityType::NPC);
 
-    // Posiciones fijas en las esquinas del mapa
     struct Pos
     {
         float x, y, z;
     };
 
-    // Función lambda para actualizar el respawn de una entidad
     auto actualizarRespawn = [&](fisicaComponent &fisica, float respawnInicial)
     {
         if (fisica.vida <= 0 && !fisica.estaMuerto)
@@ -591,7 +585,6 @@ void Pintura::buclePinturaUpdate()
 
             physics.update(em, inputSystem, gameplay, players);
 
-            // Actualizar bombas
             bombSystem.updateBombs(em, deltaTime, mapSystem);
             for (auto bomb : em.getBombs())
             {
@@ -602,7 +595,6 @@ void Pintura::buclePinturaUpdate()
                 }
             }
 
-            // Actualizar IA
             scheduler.updateIA(deltaTime);
         }
     }
@@ -618,7 +610,7 @@ void Pintura::buclePinturaUpdate()
 void Pintura::buclePinturaRender()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
-    const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
+    const auto &mapMatrix = mapSystem.getMap();
     motorRaylib.empezarEscena();
     motorRaylib.gameRender(em, seleccionActual, tiempoRestante, mapSystem, contadorCuadrosSegundosIniciales, physics, perdido, animacion, true, contP1, contP2, contP3, contP4);
     motorRaylib.acabarEscena();
@@ -657,10 +649,10 @@ bool Pintura::getTiempo()
 
 void Pintura::comprobarEscena()
 {
-    //--------Finaliza tiempo------------
+
     if (!getTiempo())
     {
-        int ganador = setGanador(); // Debes asegurarte de que setGanador() funcione con múltiples jugadores/NPCs
+        int ganador = setGanador();
         auto jugadores = em.getAllEntitiesInGame();
         bool escenaCambiada = false;
         for (auto &jugador : jugadores)
@@ -674,7 +666,7 @@ void Pintura::comprobarEscena()
                     reset();
                     boolPinturaReset = false;
                     numPlayers = 0;
-                    // Reiniciar contadores
+
                     contP1 = contP2 = contP3 = contP4 = 0;
                     getESM()->SetAnterior(1);
                     getESM()->cambiarEstado("Win");
@@ -686,7 +678,6 @@ void Pintura::comprobarEscena()
                     reset();
                     boolPinturaReset = false;
                     numPlayers = 0;
-                    // Reiniciar contadores
                     contP1 = contP2 = contP3 = contP4 = 0;
                     getESM()->SetAnterior(1);
                     getESM()->cambiarEstado("GameOver");
@@ -696,7 +687,6 @@ void Pintura::comprobarEscena()
         }
     }
 
-    // Control de cuenta atrás inicial
     if (segundosIniciales && !animacion && !PausarJuego)
     {
         contadorCuadrosSegundosIniciales++;
@@ -763,7 +753,6 @@ void Pintura::contadorHud()
     auto matrizPintura = mapSystem.getColorMap();
     std::unordered_map<int, int> contadorPintura;
 
-    // Contar bloques pintados por cada pinturaId (idJugador o pinturaId)
     for (const auto &fila : matrizPintura)
     {
         for (int celda : fila)
@@ -775,10 +764,8 @@ void Pintura::contadorHud()
         }
     }
 
-    // Obtener la lista de jugadores/entidades
     auto players = em.getAllEntitiesInGame();
 
-    // Para cada jugador, obtener su pinturaId y asignar el contador correspondiente
     if (players.size() > 0)
     {
         int pinturaIdP1 = em.bombs.get(players[0].bomb_key).pinturaId;
@@ -800,4 +787,3 @@ void Pintura::contadorHud()
         contP4 = contadorPintura[pinturaIdP4];
     }
 }
-

@@ -35,7 +35,7 @@ void EntityManager::eraseEntity(int entityId)
 
     if (it != entities_.end())
     {
-        // Si es una bomba, decrementar el contador de su dueño
+
         if (it->type == EntityType::BOMBA)
         {
             auto &bombFisica = bombs.get(it->bomb_key);
@@ -49,7 +49,6 @@ void EntityManager::eraseEntity(int entityId)
             }
         }
 
-        // Borrar los componentes asociados, verificando su validez
         if (fisicas.is_valid(it->fisica_key))
         {
             fisicas.erase(it->fisica_key);
@@ -82,7 +81,6 @@ void EntityManager::eraseEntity(int entityId)
             buttons.erase(it->button_key);
         }
 
-        // Elimina la entidad del vector
         entities_.erase(it);
     }
 }
@@ -154,7 +152,7 @@ std::vector<Entity *> EntityManager::getEntitiesByTypePunteros(EntityType tipo)
     {
         if (entity.type == tipo)
         {
-            result.push_back(&entity); // guardas punteros reales
+            result.push_back(&entity);
         }
     }
     return result;

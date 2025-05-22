@@ -85,14 +85,13 @@ void SelecPersonajes::iniciarBotones()
     renderComponent renderBoton{0, colorPersonalizado2};
     soundComponent soundBoton;
     SoundEvent se2;
-    se2.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se2.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
-    se2.looping = false;                           // No en bucle
-    se2.isPlaying = false;                         // No está reproduciéndose inicialmente
-    se2.volume = 1.0f;                             // Volumen predeterminado
+    se2.eventPath = "event:/PowerUps/RecogerItem";
+    se2.playOnce = false;
+    se2.looping = false;
+    se2.isPlaying = false;
+    se2.volume = 1.0f;
     se2.soundId = 3;
 
-    // Agrega el evento al componente
     soundBoton.addSoundEvent(se2);
 
     powerUpComponent powerBloqueBoton{};
@@ -108,13 +107,13 @@ void SelecPersonajes::iniciarBotones()
     renderComponent renderBoton2{0, colorPersonalizado3};
     soundComponent soundBoton2;
     SoundEvent se3;
-    se3.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se3.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
-    se3.looping = false;                           // No en bucle
-    se3.isPlaying = false;                         // No está reproduciéndose inicialmente
-    se3.volume = 1.0f;                             // Volumen predeterminado
+    se3.eventPath = "event:/PowerUps/RecogerItem";
+    se3.playOnce = false;
+    se3.looping = false;
+    se3.isPlaying = false;
+    se3.volume = 1.0f;
     se3.soundId = 4;
-    // Agrega el evento al componente
+
     soundBoton2.addSoundEvent(se3);
     powerUpComponent powerBloqueBoton2{};
     bombaComponent bombaBoton2{};
@@ -129,13 +128,13 @@ void SelecPersonajes::iniciarBotones()
     renderComponent renderBoton3{0, colorPersonalizado4};
     soundComponent soundBoton3;
     SoundEvent se4;
-    se4.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se4.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
-    se4.looping = false;                           // No en bucle
-    se4.isPlaying = false;                         // No está reproduciéndose inicialmente
-    se4.volume = 1.0f;                             // Volumen predeterminado
+    se4.eventPath = "event:/PowerUps/RecogerItem";
+    se4.playOnce = false;
+    se4.looping = false;
+    se4.isPlaying = false;
+    se4.volume = 1.0f;
     se4.soundId = 5;
-    // Agrega el evento al componente
+
     soundBoton3.addSoundEvent(se4);
     powerUpComponent powerBloqueBoton3{};
     bombaComponent bombaBoton3{};
@@ -150,13 +149,13 @@ void SelecPersonajes::iniciarBotones()
     renderComponent renderBoton4{0, colorPersonalizado5};
     soundComponent soundBoton4;
     SoundEvent se5;
-    se5.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se5.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
-    se5.looping = false;                           // No en bucle
-    se5.isPlaying = false;                         // No está reproduciéndose inicialmente
-    se5.volume = 1.0f;                             // Volumen predeterminado
+    se5.eventPath = "event:/PowerUps/RecogerItem";
+    se5.playOnce = false;
+    se5.looping = false;
+    se5.isPlaying = false;
+    se5.volume = 1.0f;
     se5.soundId = 6;
-    // Agrega el evento al componente
+
     soundBoton4.addSoundEvent(se5);
     powerUpComponent powerBloqueBoton4{};
     bombaComponent bombaBoton4{};
@@ -171,13 +170,13 @@ void SelecPersonajes::iniciarBotones()
     renderComponent renderBoton5{0, colorPersonalizado6};
     soundComponent soundBoton5;
     SoundEvent se6;
-    se6.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se6.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
-    se6.looping = false;                           // No en bucle
-    se6.isPlaying = false;                         // No está reproduciéndose inicialmente
-    se6.volume = 1.0f;                             // Volumen predeterminado
+    se6.eventPath = "event:/PowerUps/RecogerItem";
+    se6.playOnce = false;
+    se6.looping = false;
+    se6.isPlaying = false;
+    se6.volume = 1.0f;
     se6.soundId = 7;
-    // Agrega el evento al componente
+
     soundBoton5.addSoundEvent(se6);
     powerUpComponent powerBloqueBoton5{};
     bombaComponent bombaBoton5{};
@@ -192,13 +191,13 @@ void SelecPersonajes::iniciarBotones()
     renderComponent renderBoton6{0, colorPersonalizado7};
     soundComponent soundBoton6;
     SoundEvent se7;
-    se7.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se7.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
-    se7.looping = false;                           // No en bucle
-    se7.isPlaying = false;                         // No está reproduciéndose inicialmente
-    se7.volume = 1.0f;                             // Volumen predeterminado
+    se7.eventPath = "event:/PowerUps/RecogerItem";
+    se7.playOnce = false;
+    se7.looping = false;
+    se7.isPlaying = false;
+    se7.volume = 1.0f;
     se7.soundId = 8;
-    // Agrega el evento al componente
+
     soundBoton6.addSoundEvent(se7);
     powerUpComponent powerBloqueBoton6{};
     bombaComponent bombaBoton6{};
@@ -213,13 +212,13 @@ void SelecPersonajes::iniciarBotones()
     renderComponent renderBoton7{0, colorPersonalizado8};
     soundComponent soundBoton7;
     SoundEvent se8;
-    se8.eventPath = "event:/PowerUps/RecogerItem"; // Ruta del evento
-    se8.playOnce = false;                          // No reproducir solo una vez (se puede ajustar)
-    se8.looping = false;                           // No en bucle
-    se8.isPlaying = false;                         // No está reproduciéndose inicialmente
-    se8.volume = 1.0f;                             // Volumen predeterminado
+    se8.eventPath = "event:/PowerUps/RecogerItem";
+    se8.playOnce = false;
+    se8.looping = false;
+    se8.isPlaying = false;
+    se8.volume = 1.0f;
     se8.soundId = 9;
-    // Agrega el evento al componente
+
     soundBoton7.addSoundEvent(se8);
     powerUpComponent powerBloqueBoton7{};
     bombaComponent bombaBoton7{};
@@ -281,7 +280,6 @@ void SelecPersonajes::bucleSelecPersonajesUpdate()
 void SelecPersonajes::manejarClicBoton()
 {
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-    // Obtener todos los botones
     auto botones = em.getEntitiesByType(EntityType::BUTTON);
 
     int maxPlayers = inputSystem.contarMandosConectados();
@@ -310,7 +308,6 @@ void SelecPersonajes::manejarClicBoton()
             botonCMP.pathSprite = "assets/sprites/personaje4.png";
         }
 
-        // Verificar si el ratón está sobre el botón
         botonCMP.isHovered = motorRaylib.IsMouseOver(botonCMP.x, botonCMP.y, botonCMP.ancho, botonCMP.largo, botonCMP.pathSprite);
 
         if (botonCMP.isHovered)
@@ -320,7 +317,6 @@ void SelecPersonajes::manejarClicBoton()
                 botonCMP.pathSprite = botonCMP.pathHovered;
             }
 
-            // Detectar el momento del clic
             if (motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT) && mouseReleased && contFrames == 30)
             {
                 mouseReleased = false;
@@ -332,21 +328,18 @@ void SelecPersonajes::manejarClicBoton()
 
                     if (boolClickPinta)
                     {
-                        // Deseleccionar siempre
                         botonCMP.pathSprite = "assets/sprites/personaje1.png";
                         boolClickPinta = false;
                         --numPlayers;
                     }
                     else
                     {
-                        // Seleccionar solo si hay espacio
                         if (numPlayers < maxPlayers)
                         {
                             botonCMP.pathSprite = "assets/sprites/personaje1Hover.png";
                             boolClickPinta = true;
                             ++numPlayers;
                         }
-                        // else: opcionalmente, aquí feedback si quieres
                     }
                 }
                 else if (botonCMP.id == 2)
@@ -413,7 +406,7 @@ void SelecPersonajes::manejarClicBoton()
                     }
                 }
 
-                else if (botonCMP.id == 5 && numPlayers>=1)
+                else if (botonCMP.id == 5 && numPlayers >= 1)
                 {
                     Entity sonido = buscarSonido(7);
                     SoundSystem::getInstance().playSoundEffect(em, sonido);
@@ -429,7 +422,7 @@ void SelecPersonajes::manejarClicBoton()
                     this->getESM()->SetAnterior(0);
                     this->getESM()->cambiarEstado("Juego");
                 }
-                else if (botonCMP.id == 6 && numPlayers>=1)
+                else if (botonCMP.id == 6 && numPlayers >= 1)
                 {
                     Entity sonido = buscarSonido(8);
                     SoundSystem::getInstance().playSoundEffect(em, sonido);
@@ -455,10 +448,9 @@ void SelecPersonajes::manejarClicBoton()
                 }
             }
 
-            // Si el botón no está siendo presionado, restablecer el estado
             if (!motorRaylib.BotonMousePresionado(GLFW_MOUSE_BUTTON_LEFT))
             {
-                mouseReleased = true; // Permitir que el botón sea presionado nuevamente
+                mouseReleased = true;
             }
         }
         else if (botonCMP.id != 1 && botonCMP.id != 2 && botonCMP.id != 3 && botonCMP.id != 4)
@@ -473,8 +465,6 @@ void SelecPersonajes::manejarClicBoton()
         {
             boolRetraso = false;
         }
-
-        // std::cout << "NumPlayers: " << numPlayers << std::endl;
     }
 }
 Entity SelecPersonajes::buscarSonido(int idSonido)
@@ -511,5 +501,4 @@ void SelecPersonajes::reset()
 {
     em.forEachErase(EntityType::PLAYER);
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-    // motorRaylib.setSeleccionbool(false);
 }
