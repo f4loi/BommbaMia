@@ -1,23 +1,11 @@
 var searchData=
 [
-  ['_7ealmondentidadanimacion_0',['~AlmondEntidadAnimacion',['../d3/d28/classAlmondEntidadAnimacion.html#aec8cd43535203e8f60a2d4b980e6e055',1,'AlmondEntidadAnimacion']]],
-  ['_7ealmondentidadcamara_1',['~AlmondEntidadCamara',['../d8/d00/classAlmondEntidadCamara.html#a4a9c58ebaeacbe7b019c1a684ec85425',1,'AlmondEntidadCamara']]],
-  ['_7ealmondentidadluz_2',['~AlmondEntidadLuz',['../d1/dbc/classAlmondEntidadLuz.html#a479ebcb7a98942812e19a918ff09ac61',1,'AlmondEntidadLuz']]],
-  ['_7ealmondentidadmodelo_3',['~AlmondEntidadModelo',['../d6/d9e/classAlmondEntidadModelo.html#a7284267c6e8d315624787ec84bffc044',1,'AlmondEntidadModelo']]],
-  ['_7ealmondgestorrecursos_4',['~AlmondGestorRecursos',['../d7/dbd/classAlmondGestorRecursos.html#adc88f3fbd1c9554207e6ebbb988aeada',1,'AlmondGestorRecursos']]],
-  ['_7ealmondmalla_5',['~AlmondMalla',['../d1/d21/classAlmondMalla.html#a0830880fc39a0a792663582ac8bb5bd6',1,'AlmondMalla']]],
-  ['_7ealmondmaterial_6',['~AlmondMaterial',['../d6/d9e/classAlmondMaterial.html#a74ecaf531d9526514fc24b86ff74e818',1,'AlmondMaterial']]],
-  ['_7ealmondnode_7',['~AlmondNode',['../db/ddb/classAlmondNode.html#a698df0eaeba0f945d17d1de4928560ab',1,'AlmondNode']]],
-  ['_7ealmondparticula_8',['~AlmondParticula',['../df/d73/classAlmondParticula.html#ae119826bdf098bce9ce24bde7f03d445',1,'AlmondParticula']]],
-  ['_7ealmondrecurso_9',['~AlmondRecurso',['../db/d82/classAlmondRecurso.html#a8fe9318558eb8e1d9cf9ca2d48c3e28d',1,'AlmondRecurso']]],
-  ['_7ealmondse_10',['~AlmondSE',['../d1/dfe/classAlmondSE.html#a17d9674ce85103dc4e769d3663caf27a',1,'AlmondSE']]],
-  ['_7ealmondshader_11',['~AlmondShader',['../d4/d77/classAlmondShader.html#a42ebf0c95a8906d5726dd05b1bd069b1',1,'AlmondShader']]],
-  ['_7ealmondtextura_12',['~AlmondTextura',['../df/dcd/classAlmondTextura.html#a0e22245ec68b61f84827ec36cf1bf746',1,'AlmondTextura']]],
-  ['_7ebellotaengine_13',['~BellotaEngine',['../d5/dcc/classBellotaEngine.html#ad1dfc4c6777ee14786876fdb4efbd7e3',1,'BellotaEngine']]],
-  ['_7egrafo_14',['~Grafo',['../de/d64/classGrafo.html#a16f3fbba0de2667dfba3b657cb7e95ff',1,'Grafo']]],
-  ['_7emicolor_15',['~MiColor',['../d8/dfc/classMiColor.html#af06eb8a1870d7c2badc781a683d95cee',1,'MiColor']]],
-  ['_7emivector2_16',['~MiVector2',['../d5/de0/classMiVector2.html#a96fe08257371f6bb3dd222a172ad2c1f',1,'MiVector2']]],
-  ['_7emivector3_17',['~MiVector3',['../dd/dd4/classMiVector3.html#aca1d35a0e94f3d6a2fbddb82dcda5a55',1,'MiVector3']]],
-  ['_7enodo_18',['~Nodo',['../d0/d52/classNodo.html#a8a1dd01c95ff7bcb1182318498e834f9',1,'Nodo']]],
-  ['_7escenemanager_19',['~SceneManager',['../d5/d9e/classSceneManager.html#a2bb376a85d29e85f47753e26c7539229',1,'SceneManager']]]
+  ['unloadallbanks_0',['unloadAllBanks',['../d1/dfe/classAlmondSE.html#acd1f00f5c73f2d396cd76c032275cb4e',1,'AlmondSE::unloadAllBanks()'],['../d9/dc8/classFmodSoundEngine.html#a3284066622dee608559f480bf1abf180',1,'FmodSoundEngine::unloadAllBanks()']]],
+  ['unloadbank_1',['unloadBank',['../d9/dc8/classFmodSoundEngine.html#a972e290cd335fca1b472eb05616c1a50',1,'FmodSoundEngine']]],
+  ['unloadbanksforscene_2',['unloadBanksForScene',['../d1/dfe/classAlmondSE.html#a8b6e81db6a9445cabe71be49ce1f1c33',1,'AlmondSE::unloadBanksForScene()'],['../d9/dc8/classFmodSoundEngine.html#afe3cf1de118dccf853c0a9c680f05317',1,'FmodSoundEngine::unloadBanksForScene()']]],
+  ['update_3',['update',['../d6/d29/classAjustes.html#a3e205b8305a46df2e0c7f66637ba5e54',1,'Ajustes::update()'],['../de/d73/classControles.html#aba3c54561ad8350e2e02bd4ffe052d1d',1,'Controles::update()'],['../df/db9/classEscena.html#ac598ef2f51b266c0f2d19a25f19fb0fd',1,'Escena::update()'],['../dc/d53/classGameOver.html#ae18a8491a3842c7227cf0220fd3ea9c2',1,'GameOver::update()'],['../d9/dd0/classIntro.html#a69e1a29f4a48ed8ba3bd6908d1888ed2',1,'Intro::update()'],['../db/d46/classJuego.html#a74a8689a0513f13a8dfa6729bae77ada',1,'Juego::update()'],['../d8/ddb/classMenu.html#a0878f621aa4501fe0e8f388c2222ead6',1,'Menu::update()'],['../dc/d18/classPintura.html#ab540044881c291826aff5745d2523e2a',1,'Pintura::update()'],['../d8/d51/classSeleccion.html#a3df5697f1366bbb0cd9b659f2034c68d',1,'Seleccion::update()'],['../d7/d0d/classSelecPersonajes.html#a129e90448568334d688f69e6164ffdb5',1,'SelecPersonajes::update()'],['../df/d80/classWin.html#abcab10a158b77291067587cf0b435f11',1,'Win::update()'],['../d1/dfe/classAlmondSE.html#a4ef9c00bd792eb8d7e7a4b3161bbdcea',1,'AlmondSE::update()'],['../d9/dc8/classFmodSoundEngine.html#abac6f4ac2d2225b2b538ff4c03e9c66b',1,'FmodSoundEngine::update()']]],
+  ['updateboundingbox_4',['updateBoundingBox',['../da/d45/structfisicaComponent.html#a2938bdc9dd8f0eaad7a21bdc25fbc815',1,'fisicaComponent']]],
+  ['updatesiguientebb_5',['updateSiguienteBB',['../da/d45/structfisicaComponent.html#a47e87ec76baa77bb21d1f2460a7d88df',1,'fisicaComponent']]],
+  ['updatesoundparameters_6',['updateSoundParameters',['../d1/dfe/classAlmondSE.html#af852710729296d24a2795ff0afa2dcdb',1,'AlmondSE::updateSoundParameters()'],['../d9/dc8/classFmodSoundEngine.html#aeb7eb2898bc2a60e37733c4fd16ec0ef',1,'FmodSoundEngine::updateSoundParameters()']]],
+  ['usar_7',['usar',['../d4/d77/classAlmondShader.html#a8346f89420b545ef95e21575d459a56e',1,'AlmondShader']]]
 ];

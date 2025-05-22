@@ -25,6 +25,8 @@
 var NAVTREE =
 [
   [ "Bommba Mia!", "index.html", [
+    [ "Bombma Mia! v0.9.0 — Documentación Técnica", "index.html", "index" ],
+    [ "Lista de obsoletos", "da/d58/deprecated.html", null ],
     [ "Clases", "annotated.html", [
       [ "Lista de clases", "annotated.html", "annotated_dup" ],
       [ "Índice de clases", "classes.html", null ],
@@ -36,7 +38,11 @@ var NAVTREE =
       ] ]
     ] ],
     [ "Archivos", "files.html", [
-      [ "Lista de archivos", "files.html", "files_dup" ]
+      [ "Lista de archivos", "files.html", "files_dup" ],
+      [ "Miembros de los archivos", "globals.html", [
+        [ "Todos", "globals.html", null ],
+        [ "Enumeraciones", "globals_enum.html", null ]
+      ] ]
     ] ]
   ] ]
 ];
@@ -44,8 +50,10 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"d5/dcc/classBellotaEngine.html#a658316b77b9d0ac2c97c8efdb9373e17",
-"db/ddb/classAlmondNode.html#ab0428efeafc012b9a959675cbad16228"
+"d3/da8/structbombaComponent.html#a9020ddeb8ef51b47602eda9e48ca3ac7",
+"d8/d00/classAlmondEntidadCamara.html#aac1fbebf70143fa74ffc75fe9655b85e",
+"dc/d18/classPintura.html#af394986602bc444e4be8dccfd3f54b02",
+"functions_o.html"
 ];
 
 var SYNCONMSG = 'pulsar para deshabilitar sincronización';

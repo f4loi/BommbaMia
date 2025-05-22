@@ -1,0 +1,7 @@
+<map id="ElMotorRaylib::PintaTiempoJuego" name="ElMotorRaylib::PintaTiempoJuego">
+<area shape="rect" id="Node000001" title="Renderiza el tiempo restante del juego en pantalla." alt="" coords="5,24,208,68"/>
+<area shape="rect" id="Node000002" href="$d0/d4c/classElMotorRaylib.html#aa519a9943b042b4cf92fa5c34dea8b0f" title="Dibuja texto en pantalla.Esta funcion se usaba con raylib." alt="" coords="259,5,468,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,33,243,29,243,34,209,38"/>
+<area shape="rect" id="Node000003" href="$d0/d4c/classElMotorRaylib.html#af7d5ab047925154f8091d9eebd8b3504" title="Dibuja una textura 2D con nombre específico.Pinta sprites como en el hud." alt="" coords="256,57,471,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="209,53,240,56,240,62,208,58"/>
+</map>

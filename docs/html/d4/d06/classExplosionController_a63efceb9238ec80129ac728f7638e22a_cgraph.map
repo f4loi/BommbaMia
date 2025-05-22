@@ -1,0 +1,7 @@
+<map id="ExplosionController::collisionPersonajeRastroExplosion" name="ExplosionController::collisionPersonajeRastroExplosion">
+<area shape="rect" id="Node000001" title="Verifica colisiones entre personajes (jugador o NPC) y rastros de explosión." alt="" coords="5,19,195,81"/>
+<area shape="rect" id="Node000002" href="$dd/d5f/classEntityManager.html#a6106ec86c3c703f8885e53d0cde23688" title="Devuelve todas las entidades." alt="" coords="243,5,437,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,35,227,31,228,36,195,40"/>
+<area shape="rect" id="Node000003" href="$dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="243,57,437,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="195,59,228,63,227,68,195,64"/>
+</map>

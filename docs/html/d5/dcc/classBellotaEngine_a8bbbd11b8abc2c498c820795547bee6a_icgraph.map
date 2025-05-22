@@ -1,0 +1,9 @@
+<map id="BellotaEngine::EliminarPersonaje" name="BellotaEngine::EliminarPersonaje">
+<area shape="rect" id="Node000001" title="Elimina un nodo de la escena ademas usa las funciones de la clase nodo y elimina los hijos de este no..." alt="" coords="448,48,685,76"/>
+<area shape="rect" id="Node000002" href="$d4/d06/classExplosionController.html#a5afd698dcef8d681a33d669688c600fb" title="Maneja la explosión de una bomba y su efecto en bloques destructibles." alt="" coords="207,5,388,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="439,49,388,42,389,37,440,43"/>
+<area shape="rect" id="Node000003" href="$db/d60/classCollisionController.html#ab98a10ecafcc3707d8e4825fd3a64cfe" title="Verifica y aplica colisión de personaje con power&#45;ups." alt="" coords="195,75,400,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="439,81,401,86,400,81,439,76"/>
+<area shape="rect" id="Node000004" href="$db/d60/classCollisionController.html#a8e8bd3c55c40115a5cd7d93f31bda1b1" title="Verifica colisiones de personajes con power&#45;ups y llama a las funciones para que se le aplique." alt="" coords="5,75,147,119"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="179,100,147,100,147,94,179,94"/>
+</map>

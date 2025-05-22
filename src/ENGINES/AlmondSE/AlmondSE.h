@@ -4,11 +4,11 @@
 #include <string>
 
 /**
- * @brief Interfaz para la fachada del motor de sonido.
+ * @file AlmondSE.h
+ * @brief Interfaz abstracta para el motor de sonido del juego.
  *
- * Define las operaciones básicas que debe implementar cualquier motor de sonido,
- * permitiendo inicializar, detener, reproducir, pausar y actualizar sonidos, así como
- * gestionar la carga y descarga de bancos de audio.
+ * Define una fachada para la integración de sistemas de audio como FMOD,
+ * permitiendo operaciones de inicialización, reproducción, control y gestión de bancos de sonido.
  */
 class AlmondSE
 {

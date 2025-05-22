@@ -569,7 +569,7 @@ int BellotaEngine::GetFPS() {   //esto no va bien
 }
 
 void BellotaEngine::ModificarCamara(glm::vec3 targetn, glm::vec3 upn, float fov, bool pers, glm::vec3 campos){
-
+    if(camaras.size()>0){
     auto entidad = camaras[0]->getEntidad();
     if (entidad) {
        // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
@@ -584,6 +584,7 @@ void BellotaEngine::ModificarCamara(glm::vec3 targetn, glm::vec3 upn, float fov,
         
     } else {
         std::cerr << "Error: La entidad no es un modelo de tipo AlmondEntidadCamara." << std::endl;
+    }
     }
 }
 
@@ -671,6 +672,7 @@ void BellotaEngine::DibujarCubos(float x, float y, float z, double width, double
     glm::mat4 view;
     glm::mat4 projection;
 
+    if(camaras.size()>0){
     // Obtener las matrices de la cámara
     auto entidad = camaras[0]->getEntidad();
     if (auto* entidadCamara = dynamic_cast<AlmondEntidadCamara*>(entidad)) {
@@ -699,6 +701,7 @@ void BellotaEngine::DibujarCubos(float x, float y, float z, double width, double
     glDrawArrays(GL_TRIANGLES, 0, 36);
     glBindVertexArray(0);
     // Pintado del cubo----------------
+    }
 }
 
 void BellotaEngine::CargarDecoraciones(float x, float y, float z, const std::string &nombre, float rota, int zona){
@@ -1088,6 +1091,7 @@ void BellotaEngine::pintarParticula(AlmondParticula& pasada){
     glm::mat4 view;
     glm::mat4 projection;
     glm::vec3 camaraposition;
+    if(camaras.size()>0){
     auto entidad2 = camaras[0]->getEntidad();
         if (entidad2) {
             // std::cout << "Entidad antes del cast: " << typeid(*entidad).name() 
@@ -1102,6 +1106,7 @@ void BellotaEngine::pintarParticula(AlmondParticula& pasada){
             projection = entidadCamara->getMatrizDeProjection();
             camaraposition = entidadCamara->getPosicion();
             pasada.dibujar(view,projection,camaraposition);
+    }
     }
     glDisable(GL_BLEND);  // Si no necesitas transparencias
     glEnable(GL_DEPTH_TEST); // Vuelve a habilitar el test de profundidad

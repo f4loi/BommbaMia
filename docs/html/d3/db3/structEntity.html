@@ -110,7 +110,7 @@ $(function(){initNavTree('d3/db3/structEntity.html','../../'); initResizable(tru
 </div><!--header-->
 <div class="contents">
 
-<p>Estructura que representa una entidad en el juego.  
+<p>Representa una entidad dentro del sistema ECS.  
  <a href="#details">Más...</a></p>
 
 <p><code>#include &lt;<a class="el" href="../../d4/da0/Entity_8h_source.html">Entity.h</a>&gt;</code></p>
@@ -119,7 +119,7 @@ Diagrama de colaboración de Entity:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../de/d70/structEntity__coll__graph.png" border="0" usemap="#aEntity_coll__map" alt="Collaboration graph"/></div>
 <map name="aEntity_coll__map" id="aEntity_coll__map">
-<area shape="rect" title="Estructura que representa una entidad en el juego." alt="" coords="373,222,432,250"/>
+<area shape="rect" title="Representa una entidad dentro del sistema ECS." alt="" coords="373,222,432,250"/>
 <area shape="rect" href="../../d3/d09/structSlotmap.html" title=" " alt="" coords="17,5,221,50"/>
 <area shape="poly" title=" " alt="" coords="236,42,297,65,325,81,351,102,373,131,388,164,402,221,397,222,383,166,368,133,347,106,322,86,294,70,235,47"/>
 <area shape="rect" href="../../d3/d09/structSlotmap.html" title=" " alt="" coords="13,75,225,119"/>
@@ -150,8 +150,8 @@ int&#160;</td><td class="memItemRight" valign="bottom"><b>id</b></td></tr>
 <tr class="memdesc:aa4425a59c337b4d3b71c217ccaf511bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identificador único de la entidad. <br /></td></tr>
 <tr class="separator:aa4425a59c337b4d3b71c217ccaf511bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4bc4656e671f86ebd33eaa78d1855ea9" id="r_a4bc4656e671f86ebd33eaa78d1855ea9"><td class="memItemLeft" align="right" valign="top"><a id="a4bc4656e671f86ebd33eaa78d1855ea9" name="a4bc4656e671f86ebd33eaa78d1855ea9"></a>
-EntityType&#160;</td><td class="memItemRight" valign="bottom"><b>type</b></td></tr>
-<tr class="memdesc:a4bc4656e671f86ebd33eaa78d1855ea9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipo de entidad, basado en la enumeración EntityType. <br /></td></tr>
+<a class="el" href="../../d4/da0/Entity_8h.html#ad79a57ed3105eb60d991a1aeb4a9dc44">EntityType</a>&#160;</td><td class="memItemRight" valign="bottom"><b>type</b></td></tr>
+<tr class="memdesc:a4bc4656e671f86ebd33eaa78d1855ea9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipo de entidad, basado en la enumeración <a class="el" href="../../d4/da0/Entity_8h.html#ad79a57ed3105eb60d991a1aeb4a9dc44">EntityType</a>. <br /></td></tr>
 <tr class="separator:a4bc4656e671f86ebd33eaa78d1855ea9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa0c0487484ffda4a364596872dee3bc0" id="r_aa0c0487484ffda4a364596872dee3bc0"><td class="memItemLeft" align="right" valign="top"><a id="aa0c0487484ffda4a364596872dee3bc0" name="aa0c0487484ffda4a364596872dee3bc0"></a>
 <a class="el" href="../../d3/d09/structSlotmap.html">Slotmap</a>&lt; <a class="el" href="../../da/d45/structfisicaComponent.html">fisicaComponent</a>, 100 &gt;::key_type&#160;</td><td class="memItemRight" valign="bottom"><b>fisica_key</b></td></tr>
@@ -183,8 +183,8 @@ EntityType&#160;</td><td class="memItemRight" valign="bottom"><b>type</b></td></
 <tr class="separator:a6ca5f4b5afd7d41dd19e57598a2e35bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
-<div class="textblock"><p>Estructura que representa una entidad en el juego. </p>
-<p>Una entidad actúa como un contenedor que vincula componentes específicos a un identificador único, permitiendo asociar comportamientos y datos de forma modular. </p>
+<div class="textblock"><p>Representa una entidad dentro del sistema ECS. </p>
+<p>Una entidad es un identificador único que referencia a un conjunto de componentes. </p>
 </div><h2 class="groupheader">Documentación de funciones miembro</h2>
 <a id="a6cb5ba93ecc7c9cb85c71af69b5aeff8" name="a6cb5ba93ecc7c9cb85c71af69b5aeff8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6cb5ba93ecc7c9cb85c71af69b5aeff8">&#9670;&#160;</a></span>getId()</h2>

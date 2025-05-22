@@ -1,0 +1,15 @@
+<map id="Intro::bucleIntroUpdate" name="Intro::bucleIntroUpdate">
+<area shape="rect" id="Node000001" title="Actualiza la lógica de la escena de introducción." alt="" coords="5,140,177,168"/>
+<area shape="rect" id="Node000002" href="$d5/d9e/classSceneManager.html#a3eaae19afa9964c4b35532084b6bef92" title="Cambia la escena activa según el nombre recibido." alt="" coords="225,5,447,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,138,153,91,187,65,223,43,241,36,243,41,226,48,190,70,157,95,107,141"/>
+<area shape="rect" id="Node000003" href="$d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="239,57,432,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="121,137,224,95,252,87,254,92,226,100,123,142"/>
+<area shape="rect" id="Node000004" href="$df/db9/classEscena.html#a163f70be6f07a542c81d0cd4d196e1d4" title="Obtiene el puntero al gestor de escenas." alt="" coords="274,109,398,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="177,140,258,130,258,136,177,146"/>
+<area shape="rect" id="Node000005" href="$d0/d4c/classElMotorRaylib.html#a63157c3e2dbcfabda8b16fbbdaf333f4" title="Devuelve una referencia al motor de juego (BellotaEngine)." alt="" coords="237,161,434,206"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="177,161,222,167,221,172,177,167"/>
+<area shape="rect" id="Node000006" href="$d5/dcc/classBellotaEngine.html#a09b4381987e5caf72cf785f2fa8f5740" title="Precarga los recursos de una malla 3D, esta funcion solicita los recursos al gestor para que este los..." alt="" coords="245,230,426,275"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="120,166,226,215,244,222,242,227,224,220,118,171"/>
+<area shape="rect" id="Node000007" href="$d5/d9e/classSceneManager.html#afbbc5661eb9e986d9d74a71964a7f63a" title="Establece el estado anterior." alt="" coords="237,299,435,326"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="104,166,152,225,187,257,226,285,237,290,235,295,223,289,183,262,148,228,100,170"/>
+</map>

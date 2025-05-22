@@ -1,0 +1,32 @@
+<map id="MovementController::desplazarMovimientoVertical" name="MovementController::desplazarMovimientoVertical">
+<area shape="rect" id="Node000001" title="Ajusta el movimiento vertical del Player cuando choca (divide la siguienteBB en mitades arriba/abajo)..." alt="" coords="5,93,225,137"/>
+<area shape="rect" id="Node000002" href="$db/d60/classCollisionController.html#a3f2ec28450687559edeaa7a27984b49f" title="Verifica si una entidad colisiona con bloques (bloques destruibles, indetsruibles y bombas) del mapa." alt="" coords="273,93,433,137"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,112,257,112,257,118,225,118"/>
+<area shape="rect" id="Node000003" href="$db/d60/classCollisionController.html#ae41e9f7d359a8145af7db2b552da094b" title="Verifica si hay colisión entre jugador y bombas." alt="" coords="481,198,644,243"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="400,136,504,188,501,193,398,140"/>
+<area shape="rect" id="Node000012" href="$db/d60/classCollisionController.html#addb080e30543206bb3656a1b73049853" title="Verifica si una bounding box colisiona con bloques destruibles." alt="" coords="488,93,638,137"/>
+<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="433,112,472,112,472,118,433,118"/>
+<area shape="rect" id="Node000013" href="$db/d60/classCollisionController.html#a69c085cfa7503005771715d8e48f5b67" title="Verifica si una bounding box colisiona con bloques irrompibles." alt="" coords="486,23,639,68"/>
+<area shape="poly" id="edge15_Node000002_Node000013" title=" " alt="" coords="422,90,477,71,479,76,423,95"/>
+<area shape="rect" id="Node000004" href="$db/d60/classCollisionController.html#ac7f265e3e03df6cd5a2ad9b5d479ba30" title="Verifica si dos bounding boxes están colisionando." alt="" coords="746,27,908,72"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="597,195,691,133,776,78,779,83,694,137,600,200"/>
+<area shape="rect" id="Node000005" href="$db/d60/classCollisionController.html#a5885e603daf04595f8af077e7b5b53ba" title="Verifica la dirección de la colisión entre dos cajas." alt="" coords="736,318,918,363"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="594,241,639,273,693,303,722,314,720,319,691,308,637,278,591,246"/>
+<area shape="rect" id="Node000006" href="$db/d60/classCollisionController.html#aa94614e8ab622e42f58e36e5d0e6cef3" title="Empuja la bomba en una dirección hasta que colisiona." alt="" coords="756,198,898,243"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="645,218,741,218,741,223,645,223"/>
+<area shape="rect" id="Node000009" href="$dd/d5f/classEntityManager.html#a6106ec86c3c703f8885e53d0cde23688" title="Devuelve todas las entidades." alt="" coords="730,387,924,414"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="578,242,597,272,623,308,655,344,694,373,716,383,714,388,691,377,652,348,619,311,592,275,574,244"/>
+<area shape="rect" id="Node000010" href="$dd/d5f/classEntityManager.html#ac4bdee989902b17996ab53b9db680805" title="Obtiene una entidad por su ID." alt="" coords="735,267,919,294"/>
+<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="646,241,693,252,730,260,728,266,692,258,644,246"/>
+<area shape="rect" id="Node000011" href="$da/d45/structfisicaComponent.html#a2938bdc9dd8f0eaad7a21bdc25fbc815" title="Actualiza la caja delimitadora (boundingBox) actual." alt="" coords="692,147,962,174"/>
+<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="644,195,692,183,728,175,730,180,693,188,646,200"/>
+<area shape="rect" id="Node000007" href="$dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="1010,143,1204,188"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="898,204,994,185,995,190,899,209"/>
+<area shape="rect" id="Node000008" href="$db/d60/classCollisionController.html#adafbf931f4cfa1c1f6ebabda064b96d2" title="Obtiene las posiciones de los cubos irrompibles del mapa." alt="" coords="1027,21,1186,65"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="898,208,930,198,960,183,976,171,985,159,1008,129,1066,74,1070,78,1012,133,990,162,979,175,963,188,932,203,899,213"/>
+<area shape="poly" id="edge12_Node000012_Node000004" title=" " alt="" coords="638,94,730,71,731,76,639,99"/>
+<area shape="poly" id="edge13_Node000012_Node000007" title=" " alt="" coords="638,113,788,117,962,132,995,138,994,143,961,138,788,123,638,118"/>
+<area shape="poly" id="edge14_Node000012_Node000011" title=" " alt="" coords="639,125,727,141,726,146,638,131"/>
+<area shape="poly" id="edge16_Node000013_Node000004" title=" " alt="" coords="639,44,730,46,730,51,639,50"/>
+<area shape="poly" id="edge17_Node000013_Node000008" title=" " alt="" coords="639,22,692,12,768,5,827,3,962,12,1012,19,1011,25,961,18,827,8,768,10,693,18,640,27"/>
+</map>

@@ -2,11 +2,16 @@
 #include <vector>
 
 /**
- * @brief Enumeración de tipos de power-up.
+ * @file PowerupComponent.h
+ * @brief Define el componente relacionado con los power-ups en el sistema ECS del juego.
+ */
+
+/**
+ * @enum PowerUpType
+ * @brief Enumeración de tipos de power-up disponibles en el juego.
  *
- * Define los diferentes tipos de power-ups disponibles en el juego, que
- * otorgan ventajas como incrementar el rango de explosión, la velocidad,
- * o permitir empujar bombas.
+ * Estos power-ups proporcionan ventajas o desventajas temporales al jugador o entidad que los recoge,
+ * afectando sus capacidades como velocidad, rango de explosión o cantidad de bombas.
  */
 enum class PowerUpType
 {
@@ -21,10 +26,11 @@ enum class PowerUpType
 };
 
 /**
- * @brief Componente de power-up.
+ * @struct powerUpComponent
+ * @brief Componente de power-up asociado a una entidad del juego.
  *
- * Representa un power-up activo en el juego. Este componente almacena
- * el tipo de power-up y una lista de power-ups recogidos por la entidad.
+ * Este componente almacena información sobre el tipo de power-up activo en el mundo y
+ * una lista de los power-ups recolectados por la entidad a lo largo del juego.
  */
 struct powerUpComponent
 {

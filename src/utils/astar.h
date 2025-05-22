@@ -22,7 +22,7 @@ public:
 
 class AStar {
     public:
-        static std::vector<Conexion*> pathfindAStar(Grafo& grafo, Nodo* current, Nodo* goal, const Heuristics& heuristico);
+        static std::vector<Conexion*> pathfindAStar(const Grafo& grafo, Nodo* current, Nodo* goal, const Heuristics& heuristico);
 };
 
 #endif //ASTAR_H

@@ -1,0 +1,5 @@
+<map id="IASystem::agregarNodoANido" name="IASystem::agregarNodoANido">
+<area shape="rect" id="Node000001" title="Agregar Nodo a Nido Conecta el nodo a un niddo segun sus conexiones." alt="" coords="229,5,443,33"/>
+<area shape="rect" id="Node000002" href="$d0/df8/classIASystem.html#a06199f95c7bd5b434bc530567db3a26e" title="Agregar Nodo Crea y agrega un nodo al grafo ya existente, ademas lo conecta al resto de nodos y lo ag..." alt="" coords="5,5,181,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,22,181,22,181,16,213,16"/>
+</map>

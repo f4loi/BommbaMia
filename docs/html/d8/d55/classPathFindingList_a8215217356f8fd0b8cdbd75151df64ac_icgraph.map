@@ -1,0 +1,5 @@
+<map id="PathFindingList::find" name="PathFindingList::find">
+<area shape="rect" id="Node000001" title="Busca un NodoRecord asociado a un nodo específico." alt="" coords="206,5,357,33"/>
+<area shape="rect" id="Node000002" href="$d2/da6/classAStar.html#a98e19ab9328d91f2b24ef5435acf9105" title="Ejecuta el algoritmo A* para encontrar el camino más corto entre dos nodos en un grafo." alt="" coords="5,5,158,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,22,158,22,158,16,190,16"/>
+</map>

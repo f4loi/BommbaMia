@@ -114,31 +114,576 @@ Métodos públicos</h2></td></tr>
 <tr class="memitem:ad91e0b08a2e708c2c4112e1626767a42" id="r_ad91e0b08a2e708c2c4112e1626767a42"><td class="memItemLeft" align="right" valign="top"><a id="ad91e0b08a2e708c2c4112e1626767a42" name="ad91e0b08a2e708c2c4112e1626767a42"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>init</b> ()</td></tr>
 <tr class="separator:ad91e0b08a2e708c2c4112e1626767a42"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a633c1f1d76294f37fe02a8a04d728790" id="r_a633c1f1d76294f37fe02a8a04d728790"><td class="memItemLeft" align="right" valign="top"><a id="a633c1f1d76294f37fe02a8a04d728790" name="a633c1f1d76294f37fe02a8a04d728790"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>moverEntityPorTeclado</b> (<a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;player, const std::unordered_map&lt; std::string, bool &gt; &amp;inputMap, <a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../db/d60/classCollisionController.html">CollisionController</a> &amp;collisionController, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem)</td></tr>
+<tr class="memitem:a633c1f1d76294f37fe02a8a04d728790" id="r_a633c1f1d76294f37fe02a8a04d728790"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a633c1f1d76294f37fe02a8a04d728790">moverEntityPorTeclado</a> (<a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;player, const std::unordered_map&lt; std::string, bool &gt; &amp;inputMap, <a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../db/d60/classCollisionController.html">CollisionController</a> &amp;collisionController, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem)</td></tr>
+<tr class="memdesc:a633c1f1d76294f37fe02a8a04d728790"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mueve al Player por teclado (Arriba, abajo, izquierda, derecha)  <br /></td></tr>
 <tr class="separator:a633c1f1d76294f37fe02a8a04d728790"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a69f50bab2db4f8af8224224e11dfd103" id="r_a69f50bab2db4f8af8224224e11dfd103"><td class="memItemLeft" align="right" valign="top"><a id="a69f50bab2db4f8af8224224e11dfd103" name="a69f50bab2db4f8af8224224e11dfd103"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>moverEntity</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;e)</td></tr>
+<tr class="memitem:a69f50bab2db4f8af8224224e11dfd103" id="r_a69f50bab2db4f8af8224224e11dfd103"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a69f50bab2db4f8af8224224e11dfd103">moverEntity</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;e)</td></tr>
+<tr class="memdesc:a69f50bab2db4f8af8224224e11dfd103"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza la posición del Player según nextX y nextZ.  <br /></td></tr>
 <tr class="separator:a69f50bab2db4f8af8224224e11dfd103"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8ccbb46d8295eb3e2a5fc407104b11c3" id="r_a8ccbb46d8295eb3e2a5fc407104b11c3"><td class="memItemLeft" align="right" valign="top"><a id="a8ccbb46d8295eb3e2a5fc407104b11c3" name="a8ccbb46d8295eb3e2a5fc407104b11c3"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>desplazarMovimientoVertical</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;e, bool moveLeft, bool moveRight, bool moveUp, bool moveDown, <a class="el" href="../../db/d60/classCollisionController.html">CollisionController</a> &amp;collisionController, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem)</td></tr>
+<tr class="memitem:a8ccbb46d8295eb3e2a5fc407104b11c3" id="r_a8ccbb46d8295eb3e2a5fc407104b11c3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ccbb46d8295eb3e2a5fc407104b11c3">desplazarMovimientoVertical</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;e, bool moveLeft, bool moveRight, bool moveUp, bool moveDown, <a class="el" href="../../db/d60/classCollisionController.html">CollisionController</a> &amp;collisionController, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem)</td></tr>
+<tr class="memdesc:a8ccbb46d8295eb3e2a5fc407104b11c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ajusta el movimiento vertical del Player cuando choca (divide la siguienteBB en mitades arriba/abajo).  <br /></td></tr>
 <tr class="separator:a8ccbb46d8295eb3e2a5fc407104b11c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a93e94e03403a3931128bef20ada610f2" id="r_a93e94e03403a3931128bef20ada610f2"><td class="memItemLeft" align="right" valign="top"><a id="a93e94e03403a3931128bef20ada610f2" name="a93e94e03403a3931128bef20ada610f2"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>desplazarMovimientoLateral</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;e, bool moveLeft, bool moveRight, bool moveUp, bool moveDown, <a class="el" href="../../db/d60/classCollisionController.html">CollisionController</a> &amp;collisionController, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem)</td></tr>
+<tr class="memitem:a93e94e03403a3931128bef20ada610f2" id="r_a93e94e03403a3931128bef20ada610f2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a93e94e03403a3931128bef20ada610f2">desplazarMovimientoLateral</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;e, bool moveLeft, bool moveRight, bool moveUp, bool moveDown, <a class="el" href="../../db/d60/classCollisionController.html">CollisionController</a> &amp;collisionController, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem)</td></tr>
+<tr class="memdesc:a93e94e03403a3931128bef20ada610f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ajusta el movimiento lateral del Player cuando choca (divide la siguienteBB en mitades izquierda/derecha).  <br /></td></tr>
 <tr class="separator:a93e94e03403a3931128bef20ada610f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af227c08e2760a31d02524885deb9596b" id="r_af227c08e2760a31d02524885deb9596b"><td class="memItemLeft" align="right" valign="top"><a id="af227c08e2760a31d02524885deb9596b" name="af227c08e2760a31d02524885deb9596b"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>moverNPC</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em)</td></tr>
+<tr class="memitem:af227c08e2760a31d02524885deb9596b" id="r_af227c08e2760a31d02524885deb9596b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af227c08e2760a31d02524885deb9596b">moverNPC</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em)</td></tr>
+<tr class="memdesc:af227c08e2760a31d02524885deb9596b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza la posición del NPC basándose en las velocidades.  <br /></td></tr>
 <tr class="separator:af227c08e2760a31d02524885deb9596b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab9b48898f8d2f869b9eee20b47420232" id="r_ab9b48898f8d2f869b9eee20b47420232"><td class="memItemLeft" align="right" valign="top"><a id="ab9b48898f8d2f869b9eee20b47420232" name="ab9b48898f8d2f869b9eee20b47420232"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>moverFoco</b> (<a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;player, const std::unordered_map&lt; std::string, bool &gt; &amp;inputMap, <a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../db/d60/classCollisionController.html">CollisionController</a> &amp;collisionController, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem)</td></tr>
+<tr class="memitem:ab9b48898f8d2f869b9eee20b47420232" id="r_ab9b48898f8d2f869b9eee20b47420232"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9b48898f8d2f869b9eee20b47420232">moverFoco</a> (<a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;player, const std::unordered_map&lt; std::string, bool &gt; &amp;inputMap, <a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../db/d60/classCollisionController.html">CollisionController</a> &amp;collisionController, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem)</td></tr>
+<tr class="memdesc:ab9b48898f8d2f869b9eee20b47420232"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mueve el foco o entidad actualizando velocidades y posiciones con input.  <br /></td></tr>
 <tr class="separator:ab9b48898f8d2f869b9eee20b47420232"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a245c7b574aad2a6b66e2c06046fcd584" id="r_a245c7b574aad2a6b66e2c06046fcd584"><td class="memItemLeft" align="right" valign="top"><a id="a245c7b574aad2a6b66e2c06046fcd584" name="a245c7b574aad2a6b66e2c06046fcd584"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>moverFocoNPC</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;e)</td></tr>
+<tr class="memitem:a245c7b574aad2a6b66e2c06046fcd584" id="r_a245c7b574aad2a6b66e2c06046fcd584"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a245c7b574aad2a6b66e2c06046fcd584">moverFocoNPC</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;e)</td></tr>
+<tr class="memdesc:a245c7b574aad2a6b66e2c06046fcd584"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mueve un NPC en modo foco dependiendo de la dirección que se ha calculado en el IaSystem.  <br /></td></tr>
 <tr class="separator:a245c7b574aad2a6b66e2c06046fcd584"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<h2 class="groupheader">Documentación de funciones miembro</h2>
+<a id="a93e94e03403a3931128bef20ada610f2" name="a93e94e03403a3931128bef20ada610f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93e94e03403a3931128bef20ada610f2">&#9670;&#160;</a></span>desplazarMovimientoLateral()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MovementController::desplazarMovimientoLateral </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>e</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>moveLeft</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>moveRight</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>moveUp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>moveDown</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../db/d60/classCollisionController.html">CollisionController</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>collisionController</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>mapSystem</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ajusta el movimiento lateral del Player cuando choca (divide la siguienteBB en mitades izquierda/derecha). </p>
+<p>Cuando el jugador choca, se divide la siguienteBB en dos mitades (izquierda y derecha) y se comprueba Si choca con la mitad izquierda, el player se mueve hacia la derecha y viceversa.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a> </td></tr>
+    <tr><td class="paramname">e</td><td>Entidad que se mueve </td></tr>
+    <tr><td class="paramname">moveLeft</td><td>Indica si se mueve a la izquierda </td></tr>
+    <tr><td class="paramname">moveRight</td><td>Indica si se mueve a la derecha </td></tr>
+    <tr><td class="paramname">moveUp</td><td>Indica si se mueve hacia arriba </td></tr>
+    <tr><td class="paramname">moveDown</td><td>Indica si se mueve hacia abajo </td></tr>
+    <tr><td class="paramname">collisionController</td><td>Controlador de colisiones </td></tr>
+    <tr><td class="paramname">mapSystem</td><td>Sistema del mapa </td></tr>
+  </table>
+  </dd>
+</dl>
+<p>&lt;calcular el punto medio en x</p>
+<p>&lt; Mitad izquierda: desde min.x hasta midX</p>
+<p>&lt; Mitad derecha: desde midX hasta max.x</p>
+<p>&lt;comprobar las colisiones en cada mitad</p>
+<p>&lt;solo choca la mitad de la izquierda</p>
+<p>&lt;movemos el jugador hacia la derecha</p>
+<p>&lt;movemos el jugador hacia la izquierda</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/d78/classMovementController_a93e94e03403a3931128bef20ada610f2_cgraph.png" border="0" usemap="#ad0/d78/classMovementController_a93e94e03403a3931128bef20ada610f2_cgraph" alt=""/></div>
+<map name="ad0/d78/classMovementController_a93e94e03403a3931128bef20ada610f2_cgraph" id="ad0/d78/classMovementController_a93e94e03403a3931128bef20ada610f2_cgraph">
+<area shape="rect" title="Ajusta el movimiento lateral del Player cuando choca (divide la siguienteBB en mitades izquierda/dere..." alt="" coords="5,93,221,137"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a3f2ec28450687559edeaa7a27984b49f" title="Verifica si una entidad colisiona con bloques (bloques destruibles, indetsruibles y bombas) del mapa." alt="" coords="269,93,429,137"/>
+<area shape="poly" title=" " alt="" coords="221,112,253,112,253,118,221,118"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#ae41e9f7d359a8145af7db2b552da094b" title="Verifica si hay colisión entre jugador y bombas." alt="" coords="477,198,640,243"/>
+<area shape="poly" title=" " alt="" coords="396,136,500,188,497,193,394,140"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#addb080e30543206bb3656a1b73049853" title="Verifica si una bounding box colisiona con bloques destruibles." alt="" coords="484,93,634,137"/>
+<area shape="poly" title=" " alt="" coords="429,112,468,112,468,118,429,118"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a69c085cfa7503005771715d8e48f5b67" title="Verifica si una bounding box colisiona con bloques irrompibles." alt="" coords="482,23,635,68"/>
+<area shape="poly" title=" " alt="" coords="418,90,473,71,475,76,419,95"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#ac7f265e3e03df6cd5a2ad9b5d479ba30" title="Verifica si dos bounding boxes están colisionando." alt="" coords="742,27,904,72"/>
+<area shape="poly" title=" " alt="" coords="593,195,687,133,772,78,775,83,690,137,596,200"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a5885e603daf04595f8af077e7b5b53ba" title="Verifica la dirección de la colisión entre dos cajas." alt="" coords="732,318,914,363"/>
+<area shape="poly" title=" " alt="" coords="590,241,635,273,689,303,718,314,716,319,687,308,633,278,587,246"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#aa94614e8ab622e42f58e36e5d0e6cef3" title="Empuja la bomba en una dirección hasta que colisiona." alt="" coords="752,198,894,243"/>
+<area shape="poly" title=" " alt="" coords="641,218,737,218,737,223,641,223"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#a6106ec86c3c703f8885e53d0cde23688" title="Devuelve todas las entidades." alt="" coords="726,387,920,414"/>
+<area shape="poly" title=" " alt="" coords="574,242,593,272,619,308,651,344,690,373,712,383,710,388,687,377,648,348,615,311,588,275,570,244"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#ac4bdee989902b17996ab53b9db680805" title="Obtiene una entidad por su ID." alt="" coords="731,267,915,294"/>
+<area shape="poly" title=" " alt="" coords="642,241,689,252,726,260,724,266,688,258,640,246"/>
+<area shape="rect" href="../../da/d45/structfisicaComponent.html#a2938bdc9dd8f0eaad7a21bdc25fbc815" title="Actualiza la caja delimitadora (boundingBox) actual." alt="" coords="688,147,958,174"/>
+<area shape="poly" title=" " alt="" coords="640,195,688,183,724,175,726,180,689,188,642,200"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="1006,143,1200,188"/>
+<area shape="poly" title=" " alt="" coords="894,204,990,185,991,190,895,209"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#adafbf931f4cfa1c1f6ebabda064b96d2" title="Obtiene las posiciones de los cubos irrompibles del mapa." alt="" coords="1023,21,1182,65"/>
+<area shape="poly" title=" " alt="" coords="894,208,926,198,956,183,972,171,981,159,1004,129,1062,74,1066,78,1008,133,986,162,975,175,959,188,928,203,895,213"/>
+<area shape="poly" title=" " alt="" coords="634,94,726,71,727,76,635,99"/>
+<area shape="poly" title=" " alt="" coords="634,113,784,117,958,132,991,138,990,143,957,138,784,123,634,118"/>
+<area shape="poly" title=" " alt="" coords="635,125,723,141,722,146,634,131"/>
+<area shape="poly" title=" " alt="" coords="635,44,726,46,726,51,635,50"/>
+<area shape="poly" title=" " alt="" coords="635,22,688,12,764,5,823,3,958,12,1008,19,1007,25,957,18,823,8,764,10,689,18,636,27"/>
+</map>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/d78/classMovementController_a93e94e03403a3931128bef20ada610f2_icgraph.png" border="0" usemap="#ad0/d78/classMovementController_a93e94e03403a3931128bef20ada610f2_icgraph" alt=""/></div>
+<map name="ad0/d78/classMovementController_a93e94e03403a3931128bef20ada610f2_icgraph" id="ad0/d78/classMovementController_a93e94e03403a3931128bef20ada610f2_icgraph">
+<area shape="rect" title="Ajusta el movimiento lateral del Player cuando choca (divide la siguienteBB en mitades izquierda/dere..." alt="" coords="233,5,448,50"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a633c1f1d76294f37fe02a8a04d728790" title="Mueve al Player por teclado (Arriba, abajo, izquierda, derecha)" alt="" coords="5,5,185,50"/>
+<area shape="poly" title=" " alt="" coords="217,30,185,30,185,25,217,25"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a8ccbb46d8295eb3e2a5fc407104b11c3" name="a8ccbb46d8295eb3e2a5fc407104b11c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ccbb46d8295eb3e2a5fc407104b11c3">&#9670;&#160;</a></span>desplazarMovimientoVertical()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MovementController::desplazarMovimientoVertical </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>e</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>moveLeft</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>moveRight</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>moveUp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>moveDown</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../db/d60/classCollisionController.html">CollisionController</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>collisionController</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>mapSystem</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ajusta el movimiento vertical del Player cuando choca (divide la siguienteBB en mitades arriba/abajo). </p>
+<p>Cuando el jugador choca, se divide la siguienteBB en dos mitades (arriba y abajo) y se comprueba Si choca con la mitad superior, el player se mueve hacia abajo y viceversa.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a> </td></tr>
+    <tr><td class="paramname">e</td><td>Entidad que se mueve </td></tr>
+    <tr><td class="paramname">moveLeft</td><td>Indica si se mueve a la izquierda </td></tr>
+    <tr><td class="paramname">moveRight</td><td>Indica si se mueve a la derecha </td></tr>
+    <tr><td class="paramname">moveUp</td><td>Indica si se mueve hacia arriba </td></tr>
+    <tr><td class="paramname">moveDown</td><td>Indica si se mueve hacia abajo </td></tr>
+    <tr><td class="paramname">collisionController</td><td>Controlador de colisiones </td></tr>
+    <tr><td class="paramname">mapSystem</td><td>Sistema del mapa </td></tr>
+  </table>
+  </dd>
+</dl>
+<p>&lt;calcular el punto medio de z</p>
+<p>&lt; Mitad superior: desde midZ hasta playerBB.max.z</p>
+<p>&lt; Mitad inferior: desde playerBB.min.z hasta midZ</p>
+<p>&lt;comprobar las colisiones en cada mitad</p>
+<p>&lt;solo choca la mitad de arriba</p>
+<p>&lt;movemos el jugador hacia abajo</p>
+<p>&lt;movemos el jugador hacia arriba</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/d78/classMovementController_a8ccbb46d8295eb3e2a5fc407104b11c3_cgraph.png" border="0" usemap="#ad0/d78/classMovementController_a8ccbb46d8295eb3e2a5fc407104b11c3_cgraph" alt=""/></div>
+<map name="ad0/d78/classMovementController_a8ccbb46d8295eb3e2a5fc407104b11c3_cgraph" id="ad0/d78/classMovementController_a8ccbb46d8295eb3e2a5fc407104b11c3_cgraph">
+<area shape="rect" title="Ajusta el movimiento vertical del Player cuando choca (divide la siguienteBB en mitades arriba/abajo)..." alt="" coords="5,93,225,137"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a3f2ec28450687559edeaa7a27984b49f" title="Verifica si una entidad colisiona con bloques (bloques destruibles, indetsruibles y bombas) del mapa." alt="" coords="273,93,433,137"/>
+<area shape="poly" title=" " alt="" coords="225,112,257,112,257,118,225,118"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#ae41e9f7d359a8145af7db2b552da094b" title="Verifica si hay colisión entre jugador y bombas." alt="" coords="481,198,644,243"/>
+<area shape="poly" title=" " alt="" coords="400,136,504,188,501,193,398,140"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#addb080e30543206bb3656a1b73049853" title="Verifica si una bounding box colisiona con bloques destruibles." alt="" coords="488,93,638,137"/>
+<area shape="poly" title=" " alt="" coords="433,112,472,112,472,118,433,118"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a69c085cfa7503005771715d8e48f5b67" title="Verifica si una bounding box colisiona con bloques irrompibles." alt="" coords="486,23,639,68"/>
+<area shape="poly" title=" " alt="" coords="422,90,477,71,479,76,423,95"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#ac7f265e3e03df6cd5a2ad9b5d479ba30" title="Verifica si dos bounding boxes están colisionando." alt="" coords="746,27,908,72"/>
+<area shape="poly" title=" " alt="" coords="597,195,691,133,776,78,779,83,694,137,600,200"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a5885e603daf04595f8af077e7b5b53ba" title="Verifica la dirección de la colisión entre dos cajas." alt="" coords="736,318,918,363"/>
+<area shape="poly" title=" " alt="" coords="594,241,639,273,693,303,722,314,720,319,691,308,637,278,591,246"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#aa94614e8ab622e42f58e36e5d0e6cef3" title="Empuja la bomba en una dirección hasta que colisiona." alt="" coords="756,198,898,243"/>
+<area shape="poly" title=" " alt="" coords="645,218,741,218,741,223,645,223"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#a6106ec86c3c703f8885e53d0cde23688" title="Devuelve todas las entidades." alt="" coords="730,387,924,414"/>
+<area shape="poly" title=" " alt="" coords="578,242,597,272,623,308,655,344,694,373,716,383,714,388,691,377,652,348,619,311,592,275,574,244"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#ac4bdee989902b17996ab53b9db680805" title="Obtiene una entidad por su ID." alt="" coords="735,267,919,294"/>
+<area shape="poly" title=" " alt="" coords="646,241,693,252,730,260,728,266,692,258,644,246"/>
+<area shape="rect" href="../../da/d45/structfisicaComponent.html#a2938bdc9dd8f0eaad7a21bdc25fbc815" title="Actualiza la caja delimitadora (boundingBox) actual." alt="" coords="692,147,962,174"/>
+<area shape="poly" title=" " alt="" coords="644,195,692,183,728,175,730,180,693,188,646,200"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="1010,143,1204,188"/>
+<area shape="poly" title=" " alt="" coords="898,204,994,185,995,190,899,209"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#adafbf931f4cfa1c1f6ebabda064b96d2" title="Obtiene las posiciones de los cubos irrompibles del mapa." alt="" coords="1027,21,1186,65"/>
+<area shape="poly" title=" " alt="" coords="898,208,930,198,960,183,976,171,985,159,1008,129,1066,74,1070,78,1012,133,990,162,979,175,963,188,932,203,899,213"/>
+<area shape="poly" title=" " alt="" coords="638,94,730,71,731,76,639,99"/>
+<area shape="poly" title=" " alt="" coords="638,113,788,117,962,132,995,138,994,143,961,138,788,123,638,118"/>
+<area shape="poly" title=" " alt="" coords="639,125,727,141,726,146,638,131"/>
+<area shape="poly" title=" " alt="" coords="639,44,730,46,730,51,639,50"/>
+<area shape="poly" title=" " alt="" coords="639,22,692,12,768,5,827,3,962,12,1012,19,1011,25,961,18,827,8,768,10,693,18,640,27"/>
+</map>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/d78/classMovementController_a8ccbb46d8295eb3e2a5fc407104b11c3_icgraph.png" border="0" usemap="#ad0/d78/classMovementController_a8ccbb46d8295eb3e2a5fc407104b11c3_icgraph" alt=""/></div>
+<map name="ad0/d78/classMovementController_a8ccbb46d8295eb3e2a5fc407104b11c3_icgraph" id="ad0/d78/classMovementController_a8ccbb46d8295eb3e2a5fc407104b11c3_icgraph">
+<area shape="rect" title="Ajusta el movimiento vertical del Player cuando choca (divide la siguienteBB en mitades arriba/abajo)..." alt="" coords="233,5,452,50"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a633c1f1d76294f37fe02a8a04d728790" title="Mueve al Player por teclado (Arriba, abajo, izquierda, derecha)" alt="" coords="5,5,185,50"/>
+<area shape="poly" title=" " alt="" coords="217,30,185,30,185,25,217,25"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a69f50bab2db4f8af8224224e11dfd103" name="a69f50bab2db4f8af8224224e11dfd103"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69f50bab2db4f8af8224224e11dfd103">&#9670;&#160;</a></span>moverEntity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MovementController::moverEntity </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>e</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Actualiza la posición del Player según nextX y nextZ. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a> </td></tr>
+    <tr><td class="paramname">e</td><td>Entidad a mover </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/d78/classMovementController_a69f50bab2db4f8af8224224e11dfd103_icgraph.png" border="0" usemap="#ad0/d78/classMovementController_a69f50bab2db4f8af8224224e11dfd103_icgraph" alt=""/></div>
+<map name="ad0/d78/classMovementController_a69f50bab2db4f8af8224224e11dfd103_icgraph" id="ad0/d78/classMovementController_a69f50bab2db4f8af8224224e11dfd103_icgraph">
+<area shape="rect" title="Actualiza la posición del Player según nextX y nextZ." alt="" coords="436,75,591,119"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a633c1f1d76294f37fe02a8a04d728790" title="Mueve al Player por teclado (Arriba, abajo, izquierda, derecha)" alt="" coords="209,5,388,50"/>
+<area shape="poly" title=" " alt="" coords="427,72,369,53,371,48,429,67"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#ab9b48898f8d2f869b9eee20b47420232" title="Mueve el foco o entidad actualizando velocidades y posiciones con input." alt="" coords="221,75,376,119"/>
+<area shape="poly" title=" " alt="" coords="420,100,376,100,376,94,420,94"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a245c7b574aad2a6b66e2c06046fcd584" title="Mueve un NPC en modo foco dependiendo de la dirección que se ha calculado en el IaSystem." alt="" coords="221,144,376,189"/>
+<area shape="poly" title=" " alt="" coords="429,127,371,146,369,141,427,122"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#af227c08e2760a31d02524885deb9596b" title="Actualiza la posición del NPC basándose en las velocidades." alt="" coords="5,144,161,189"/>
+<area shape="poly" title=" " alt="" coords="205,169,161,169,161,164,205,164"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a633c1f1d76294f37fe02a8a04d728790" name="a633c1f1d76294f37fe02a8a04d728790"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a633c1f1d76294f37fe02a8a04d728790">&#9670;&#160;</a></span>moverEntityPorTeclado()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MovementController::moverEntityPorTeclado </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>player</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::unordered_map&lt; std::string, bool &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>inputMap</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../db/d60/classCollisionController.html">CollisionController</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>collisionController</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>mapSystem</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Mueve al Player por teclado (Arriba, abajo, izquierda, derecha) </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">player</td><td>Entidad que se quiere manejar por teclado </td></tr>
+    <tr><td class="paramname">inputMap</td><td>Mapa con el estado de las teclas (true/false) </td></tr>
+    <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a> </td></tr>
+    <tr><td class="paramname">collisionController</td><td>Controlador de colisiones </td></tr>
+    <tr><td class="paramname">mapSystem</td><td>Sistema del mapa </td></tr>
+  </table>
+  </dd>
+</dl>
+<p>&lt;Eje X</p>
+<p>&lt;para cambiar la animacion</p>
+<p>&lt;para cambiar la animacion</p>
+<p>&lt;si colisiona en el eje x</p>
+<p>&lt;para el debugger visual de las fisicas</p>
+<p>&lt;lo detenego si no hay más input</p>
+<p>&lt;si colisiona en el eje x</p>
+<p>&lt;para el debugger visual de las fisicas</p>
+<p>&lt;lo detenego si no hay más input</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/d78/classMovementController_a633c1f1d76294f37fe02a8a04d728790_cgraph.png" border="0" usemap="#ad0/d78/classMovementController_a633c1f1d76294f37fe02a8a04d728790_cgraph" alt=""/></div>
+<map name="ad0/d78/classMovementController_a633c1f1d76294f37fe02a8a04d728790_cgraph" id="ad0/d78/classMovementController_a633c1f1d76294f37fe02a8a04d728790_cgraph">
+<area shape="rect" title="Mueve al Player por teclado (Arriba, abajo, izquierda, derecha)" alt="" coords="5,127,185,172"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a3f2ec28450687559edeaa7a27984b49f" title="Verifica si una entidad colisiona con bloques (bloques destruibles, indetsruibles y bombas) del mapa." alt="" coords="500,93,660,137"/>
+<area shape="poly" title=" " alt="" coords="129,125,176,98,232,78,293,66,342,64,452,78,494,86,493,91,452,83,342,70,294,72,233,83,178,103,131,129"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a93e94e03403a3931128bef20ada610f2" title="Ajusta el movimiento lateral del Player cuando choca (divide la siguienteBB en mitades izquierda/dere..." alt="" coords="235,93,450,137"/>
+<area shape="poly" title=" " alt="" coords="185,135,219,130,220,135,185,140"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a8ccbb46d8295eb3e2a5fc407104b11c3" title="Ajusta el movimiento vertical del Player cuando choca (divide la siguienteBB en mitades arriba/abajo)..." alt="" coords="233,162,452,207"/>
+<area shape="poly" title=" " alt="" coords="185,160,218,164,217,170,185,165"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a69f50bab2db4f8af8224224e11dfd103" title="Actualiza la posición del Player según nextX y nextZ." alt="" coords="265,231,420,276"/>
+<area shape="poly" title=" " alt="" coords="138,170,234,217,251,223,249,228,232,221,136,175"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#ae41e9f7d359a8145af7db2b552da094b" title="Verifica si hay colisión entre jugador y bombas." alt="" coords="708,198,872,243"/>
+<area shape="poly" title=" " alt="" coords="628,136,731,188,729,193,625,140"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#addb080e30543206bb3656a1b73049853" title="Verifica si una bounding box colisiona con bloques destruibles." alt="" coords="715,93,865,137"/>
+<area shape="poly" title=" " alt="" coords="660,112,699,112,699,118,660,118"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a69c085cfa7503005771715d8e48f5b67" title="Verifica si una bounding box colisiona con bloques irrompibles." alt="" coords="714,23,866,68"/>
+<area shape="poly" title=" " alt="" coords="649,90,705,71,706,76,651,95"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#ac7f265e3e03df6cd5a2ad9b5d479ba30" title="Verifica si dos bounding boxes están colisionando." alt="" coords="973,27,1136,72"/>
+<area shape="poly" title=" " alt="" coords="824,195,918,133,1003,78,1006,83,921,137,827,200"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a5885e603daf04595f8af077e7b5b53ba" title="Verifica la dirección de la colisión entre dos cajas." alt="" coords="963,318,1146,363"/>
+<area shape="poly" title=" " alt="" coords="821,241,867,273,921,303,949,314,947,319,919,308,864,278,818,246"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#aa94614e8ab622e42f58e36e5d0e6cef3" title="Empuja la bomba en una dirección hasta que colisiona." alt="" coords="984,198,1125,243"/>
+<area shape="poly" title=" " alt="" coords="872,218,968,218,968,223,872,223"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#a6106ec86c3c703f8885e53d0cde23688" title="Devuelve todas las entidades." alt="" coords="957,387,1152,414"/>
+<area shape="poly" title=" " alt="" coords="806,242,824,272,850,308,883,344,921,373,943,383,941,388,918,377,879,348,846,311,820,275,801,244"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#ac4bdee989902b17996ab53b9db680805" title="Obtiene una entidad por su ID." alt="" coords="963,267,1146,294"/>
+<area shape="poly" title=" " alt="" coords="873,241,920,252,957,260,956,266,919,258,872,246"/>
+<area shape="rect" href="../../da/d45/structfisicaComponent.html#a2938bdc9dd8f0eaad7a21bdc25fbc815" title="Actualiza la caja delimitadora (boundingBox) actual." alt="" coords="920,147,1189,174"/>
+<area shape="poly" title=" " alt="" coords="872,195,919,183,956,175,957,180,920,188,873,200"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="1237,143,1431,188"/>
+<area shape="poly" title=" " alt="" coords="1125,204,1221,185,1222,190,1126,209"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#adafbf931f4cfa1c1f6ebabda064b96d2" title="Obtiene las posiciones de los cubos irrompibles del mapa." alt="" coords="1254,21,1414,65"/>
+<area shape="poly" title=" " alt="" coords="1125,208,1157,198,1188,183,1203,171,1213,159,1235,129,1293,74,1297,78,1239,133,1217,162,1207,175,1190,188,1159,203,1126,213"/>
+<area shape="poly" title=" " alt="" coords="865,94,957,71,959,76,866,99"/>
+<area shape="poly" title=" " alt="" coords="866,113,1016,117,1189,132,1222,138,1221,143,1189,138,1015,123,866,118"/>
+<area shape="poly" title=" " alt="" coords="866,125,955,141,954,146,865,131"/>
+<area shape="poly" title=" " alt="" coords="867,44,958,46,958,51,867,50"/>
+<area shape="poly" title=" " alt="" coords="866,22,919,12,995,5,1054,3,1189,12,1239,19,1239,25,1189,18,1054,8,995,10,920,18,867,27"/>
+<area shape="poly" title=" " alt="" coords="451,112,485,112,485,118,451,118"/>
+<area shape="poly" title=" " alt="" coords="421,159,485,140,487,145,422,164"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ab9b48898f8d2f869b9eee20b47420232" name="ab9b48898f8d2f869b9eee20b47420232"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9b48898f8d2f869b9eee20b47420232">&#9670;&#160;</a></span>moverFoco()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MovementController::moverFoco </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>player</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::unordered_map&lt; std::string, bool &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>inputMap</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../db/d60/classCollisionController.html">CollisionController</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>collisionController</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>mapSystem</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Mueve el foco o entidad actualizando velocidades y posiciones con input. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">player</td><td>Entidad a mover </td></tr>
+    <tr><td class="paramname">inputMap</td><td>Mapa con el estado de las teclas (true/false) </td></tr>
+    <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a> </td></tr>
+    <tr><td class="paramname">collisionController</td><td>Controlador de colisiones </td></tr>
+    <tr><td class="paramname">mapSystem</td><td>Sistema del mapa </td></tr>
+  </table>
+  </dd>
+</dl>
+<p>&lt; Desaceleración cuando NO hay input en Z</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/d78/classMovementController_ab9b48898f8d2f869b9eee20b47420232_cgraph.png" border="0" usemap="#ad0/d78/classMovementController_ab9b48898f8d2f869b9eee20b47420232_cgraph" alt=""/></div>
+<map name="ad0/d78/classMovementController_ab9b48898f8d2f869b9eee20b47420232_cgraph" id="ad0/d78/classMovementController_ab9b48898f8d2f869b9eee20b47420232_cgraph">
+<area shape="rect" title="Mueve el foco o entidad actualizando velocidades y posiciones con input." alt="" coords="5,75,161,119"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a9ada9d1db609fc270c57227f58ee9244" title="Verifica si el jugador colisiona con los bordes del mapa." alt="" coords="210,40,363,85"/>
+<area shape="poly" title=" " alt="" coords="160,81,194,75,195,81,161,86"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a69f50bab2db4f8af8224224e11dfd103" title="Actualiza la posición del Player según nextX y nextZ." alt="" coords="209,109,364,154"/>
+<area shape="poly" title=" " alt="" coords="161,108,193,113,193,118,160,113"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#ac7f265e3e03df6cd5a2ad9b5d479ba30" title="Verifica si dos bounding boxes están colisionando." alt="" coords="433,5,595,50"/>
+<area shape="poly" title=" " alt="" coords="363,48,417,40,418,45,364,53"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a067b74b5b1768b5432ae152c51e89001" title="Obtiene posiciones de los bordes del mapa." alt="" coords="412,75,616,119"/>
+<area shape="poly" title=" " alt="" coords="364,71,397,76,396,82,363,77"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a245c7b574aad2a6b66e2c06046fcd584" name="a245c7b574aad2a6b66e2c06046fcd584"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a245c7b574aad2a6b66e2c06046fcd584">&#9670;&#160;</a></span>moverFocoNPC()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MovementController::moverFocoNPC </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>npc</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Mueve un NPC en modo foco dependiendo de la dirección que se ha calculado en el IaSystem. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a> </td></tr>
+    <tr><td class="paramname">npc</td><td>Entidad NPC a mover </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/d78/classMovementController_a245c7b574aad2a6b66e2c06046fcd584_cgraph.png" border="0" usemap="#ad0/d78/classMovementController_a245c7b574aad2a6b66e2c06046fcd584_cgraph" alt=""/></div>
+<map name="ad0/d78/classMovementController_a245c7b574aad2a6b66e2c06046fcd584_cgraph" id="ad0/d78/classMovementController_a245c7b574aad2a6b66e2c06046fcd584_cgraph">
+<area shape="rect" title="Mueve un NPC en modo foco dependiendo de la dirección que se ha calculado en el IaSystem." alt="" coords="5,5,161,50"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a69f50bab2db4f8af8224224e11dfd103" title="Actualiza la posición del Player según nextX y nextZ." alt="" coords="209,5,364,50"/>
+<area shape="poly" title=" " alt="" coords="161,25,193,25,193,30,161,30"/>
+</map>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/d78/classMovementController_a245c7b574aad2a6b66e2c06046fcd584_icgraph.png" border="0" usemap="#ad0/d78/classMovementController_a245c7b574aad2a6b66e2c06046fcd584_icgraph" alt=""/></div>
+<map name="ad0/d78/classMovementController_a245c7b574aad2a6b66e2c06046fcd584_icgraph" id="ad0/d78/classMovementController_a245c7b574aad2a6b66e2c06046fcd584_icgraph">
+<area shape="rect" title="Mueve un NPC en modo foco dependiendo de la dirección que se ha calculado en el IaSystem." alt="" coords="209,5,364,50"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#af227c08e2760a31d02524885deb9596b" title="Actualiza la posición del NPC basándose en las velocidades." alt="" coords="5,5,161,50"/>
+<area shape="poly" title=" " alt="" coords="193,30,161,30,161,25,193,25"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="af227c08e2760a31d02524885deb9596b" name="af227c08e2760a31d02524885deb9596b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af227c08e2760a31d02524885deb9596b">&#9670;&#160;</a></span>moverNPC()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MovementController::moverNPC </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Actualiza la posición del NPC basándose en las velocidades. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a> </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/d78/classMovementController_af227c08e2760a31d02524885deb9596b_cgraph.png" border="0" usemap="#ad0/d78/classMovementController_af227c08e2760a31d02524885deb9596b_cgraph" alt=""/></div>
+<map name="ad0/d78/classMovementController_af227c08e2760a31d02524885deb9596b_cgraph" id="ad0/d78/classMovementController_af227c08e2760a31d02524885deb9596b_cgraph">
+<area shape="rect" title="Actualiza la posición del NPC basándose en las velocidades." alt="" coords="5,28,161,72"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#a6106ec86c3c703f8885e53d0cde23688" title="Devuelve todas las entidades." alt="" coords="209,5,403,33"/>
+<area shape="poly" title=" " alt="" coords="160,37,193,32,194,37,161,42"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a245c7b574aad2a6b66e2c06046fcd584" title="Mueve un NPC en modo foco dependiendo de la dirección que se ha calculado en el IaSystem." alt="" coords="228,57,384,102"/>
+<area shape="poly" title=" " alt="" coords="161,57,213,64,212,70,160,63"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a69f50bab2db4f8af8224224e11dfd103" title="Actualiza la posición del Player según nextX y nextZ." alt="" coords="451,57,606,102"/>
+<area shape="poly" title=" " alt="" coords="384,76,435,76,435,82,384,82"/>
+</map>
+</div>
+
+</div>
+</div>
 <hr/>La documentación de esta clase está generada de los siguientes archivos:<ul>
 <li>src/Sys/FisicaControllers/<a class="el" href="../../dd/d70/MovementController_8h_source.html">MovementController.h</a></li>
-<li>src/Sys/FisicaControllers/<b>MovementController.cpp</b></li>
+<li>src/Sys/FisicaControllers/<a class="el" href="../../d2/dda/MovementController_8cpp.html">MovementController.cpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

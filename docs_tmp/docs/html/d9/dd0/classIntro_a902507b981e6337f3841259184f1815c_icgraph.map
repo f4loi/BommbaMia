@@ -1,0 +1,5 @@
+<map id="Intro::bucleIntroUpdate" name="Intro::bucleIntroUpdate">
+<area shape="rect" id="Node000001" title="Actualiza la lógica de la escena de introducción." alt="" coords="158,5,329,33"/>
+<area shape="rect" id="Node000002" href="$d9/dd0/classIntro.html#a69e1a29f4a48ed8ba3bd6908d1888ed2" title="Implementación del método virtual de Escena para actualización." alt="" coords="5,5,110,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,22,110,22,110,16,142,16"/>
+</map>

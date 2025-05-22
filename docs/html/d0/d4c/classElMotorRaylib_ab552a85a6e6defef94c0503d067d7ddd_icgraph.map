@@ -1,0 +1,7 @@
+<map id="ElMotorRaylib::introRender" name="ElMotorRaylib::introRender">
+<area shape="rect" id="Node000001" title="Renderiza la pantalla de introducción del juego." alt="" coords="373,5,569,33"/>
+<area shape="rect" id="Node000002" href="$d9/dd0/classIntro.html#a585e6bfec7eb16e66dbb1d5f0856f50b" title="Renderiza la escena de introducción." alt="" coords="155,5,325,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="358,22,326,22,326,16,358,16"/>
+<area shape="rect" id="Node000003" href="$d9/dd0/classIntro.html#aa572414d399d6e6a8949e832a01bd9e3" title="Implementación del método virtual de Escena para renderizado." alt="" coords="5,5,107,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="139,22,107,22,107,16,139,16"/>
+</map>

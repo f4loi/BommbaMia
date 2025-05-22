@@ -1,0 +1,7 @@
+<map id="Controles::init" name="Controles::init">
+<area shape="rect" id="Node000001" title="Inicializa la escena." alt="" coords="5,14,118,42"/>
+<area shape="rect" id="Node000002" href="$de/d73/classControles.html#ad536520f0b8bb81fe5477e22710cdb26" title="Inicializa las variables y el estado del menú de controles." alt="" coords="166,14,359,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,25,150,25,150,30,118,30"/>
+<area shape="rect" id="Node000003" href="$d4/dc4/structsoundComponent.html#ad952a68c84bea764b49213935d8f3c04" title="Agrega un nuevo evento de sonido al componente." alt="" coords="407,5,614,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="359,25,391,25,391,30,359,30"/>
+</map>

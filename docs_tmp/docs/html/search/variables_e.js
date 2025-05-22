@@ -8,5 +8,5 @@ var searchData=
   ['respawn_5',['respawn',['../da/d45/structfisicaComponent.html#a0b855e3291d10e4e66ec8f1a942233af',1,'fisicaComponent']]],
   ['respawnz_6',['respawnZ',['../da/d45/structfisicaComponent.html#a14608801480b8398d4ad477668881bff',1,'fisicaComponent']]],
   ['rondasganadas_7',['rondasGanadas',['../da/d45/structfisicaComponent.html#a33e04ff203ae91b160ea6d50791c2684',1,'fisicaComponent']]],
-  ['rotacion_8',['rotacion',['../db/ddb/classAlmondNode.html#a755418db17b915d5f7312dc2a36c0ad5',1,'AlmondNode']]]
+  ['rotacion_8',['rotacion',['../dd/d0f/structrenderComponent.html#a7f3557c294293c189553576fa1472b1a',1,'renderComponent::rotacion'],['../db/ddb/classAlmondNode.html#a755418db17b915d5f7312dc2a36c0ad5',1,'AlmondNode::rotacion']]]
 ];
