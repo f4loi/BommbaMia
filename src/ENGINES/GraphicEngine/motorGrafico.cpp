@@ -893,13 +893,12 @@ void ElMotorRaylib::dibujaHudPintura(float r, EntityManager &em,int contP1,int c
         int logoX = 0;
         int logoY = 0;
 
-
-
         int b_Up = 27;
         int b_Down = 525;
-        int b_Left = -285;
-        int b_Right = 970;
+        int b_Left = -370;
+        int b_Right = 1055;
         int porcentaje = 0;
+        char textoNumero[32];
 
         
 
@@ -910,24 +909,40 @@ void ElMotorRaylib::dibujaHudPintura(float r, EntityManager &em,int contP1,int c
                 DibujarTextura(fotoPlayer,  5, 50, 0.4, logoRotation, fondo); 
                 porcentaje = contP1 * 100 / bloquesTotales;
 
+                // Convierte el entero a texto
+                snprintf(textoNumero, sizeof(textoNumero), "%d", porcentaje);
+                DibujarTextos(textoNumero, 115, 77, 30, MY_MAROON);
+
                 break;
             case 1:
                 //Abajo DCHA
                 DibujarTextura(fotoBanner,  b_Right, b_Down, 0.3, 180, fondo); 
                 DibujarTextura(fotoPlayer,  1170, 550, 0.4, logoRotation, fondo); 
                 porcentaje = contP2 * 100 / bloquesTotales;
+
+                // Convierte el entero a texto
+                snprintf(textoNumero, sizeof(textoNumero), "%d", porcentaje);
+                DibujarTextos(textoNumero, 1085, 575, 30, MY_MAROON);
                 break;
             case 2:
                 //Abajo IZQ
                 DibujarTextura(fotoBanner,  b_Left, b_Down, 0.3, logoRotation, fondo); 
                 DibujarTextura(fotoPlayer,  5, 550, 0.4, logoRotation, fondo);
                 porcentaje = contP3 * 100 / bloquesTotales;
+
+                // Convierte el entero a texto
+                snprintf(textoNumero, sizeof(textoNumero), "%d", porcentaje);
+                DibujarTextos(textoNumero, 115, 575, 30, MY_MAROON);
                 break;
             case 3:
                 //Arriba DHCA
                 DibujarTextura(fotoBanner,  b_Right, b_Up, 0.3, 180, fondo); 
                 DibujarTextura(fotoPlayer,  1170, 50, 0.4, logoRotation, fondo);
                 porcentaje = contP4 * 100 / bloquesTotales;
+
+                // Convierte el entero a texto
+                snprintf(textoNumero, sizeof(textoNumero), "%d", porcentaje);
+                DibujarTextos(textoNumero, 1085, 77, 30, MY_MAROON);
                 break;
         }
         player++;
@@ -1081,14 +1096,16 @@ void ElMotorRaylib::gameRender(EntityManager &em,
 
     // 6) UI y HUD
     ImGuiRendeUI(em, mapMatrix, physics);
-    dibujaHud(r, em,contP1,contP2,contP3,contP4);
     //dibujaBarraMoveOrDie(em);
     dibujaTiempoInicial(contadorCuadrosSegundosIniciales, animacion);
     if(!pintura){
+        dibujaHud(r, em,contP1,contP2,contP3,contP4);
         mostrarInstrucciones(animacion, 0); //0 es la imagen de las explicacion del modo clásico
     }
     else{
+        dibujaHudPintura(r,em,20,10,30,5,50);//MANU
         mostrarInstrucciones(animacion, 1); //1 es la imagen de las explicacion del modo pintura
+
     }
     
 }
