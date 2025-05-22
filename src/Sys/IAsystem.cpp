@@ -109,11 +109,13 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     iaComponent.rootModoFoco    = std::make_shared<Foco>();
     iaComponent.escogerFoco     = std::make_shared<EscogerFoco>();
     iaComponent.moverFoco       = std::make_shared<MoverFoco>();
+    iaComponent.moverFoco2      = std::make_shared<MoverFoco>();
     iaComponent.atacarFoco      = std::make_shared<AtacarFoco>();
 
     iaComponent.rootModoFoco->addChild(iaComponent.escogerFoco);
     iaComponent.rootModoFoco->addChild(iaComponent.moverFoco);
     iaComponent.rootModoFoco->addChild(iaComponent.atacarFoco);
+    iaComponent.rootModoFoco->addChild(iaComponent.moverFoco2);
 
 
 }
@@ -977,7 +979,7 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
                 break;
             }
         }
-        fisicaComponentEnemigo = em.fisicas.get(enemigo.fisica_key);
+        auto& fisicaComponentEnemigo = em.fisicas.get(enemigo.fisica_key);
     }
 
     float distanciaX = fisicaComponentEnemigo.x - fisicaComponent.x;
@@ -1001,7 +1003,7 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
         fisicaComponent.moverAbajo = false;
     }
 
-    if(abs(distanciaX) + abs(distanciaZ) < 3){
+    if(abs(distanciaX) + abs(distanciaZ) < 0.15f){
         iaComponent.inPositionToFlash = true;
     }else{
         iaComponent.inPositionToFlash = false;

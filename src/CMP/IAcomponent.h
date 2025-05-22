@@ -97,6 +97,7 @@ struct iaComponent {
 
     std::shared_ptr<NodoUB> escogerFoco;
     std::shared_ptr<NodoUB> moverFoco;
+    std::shared_ptr<NodoUB> moverFoco2;
     std::shared_ptr<NodoUB> atacarFoco;
 
     NodoClass nodoActual;

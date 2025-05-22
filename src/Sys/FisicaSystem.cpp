@@ -71,6 +71,7 @@ void FisicaSystem::update(EntityManager &em, InputSystem &inputSystem, GameplayS
 
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     float tiempo = motorRaylib.getFixedDeltaTime();
+    delayFoco(em, tiempo);
     actualizarEstuneo(em, tiempo); //////////////////////////////////////
 
     explosionController.actualizarExplosionRastro(tiempo, em, *mapSystem);
@@ -85,31 +86,54 @@ void FisicaSystem::update(EntityManager &em, InputSystem &inputSystem, GameplayS
  * @param em EntityManager.
  * @param players Vector con los jugadores activos.
  */
-void FisicaSystem::comprobarColisionEstuneadosConEntidades(EntityManager &em, const std::vector<Entity>& players) {
-    ///< Obtener los NPCs
+void FisicaSystem::atacarFocoNpc(EntityManager &em, Entity& npc) {
+    ///< Obtener los NPCs y Players
     const auto& npcs = em.getEntitiesByType(EntityType::NPC);
+    auto players = em.getEntitiesByType(EntityType::PLAYER);
 
-    for (const auto& npc : npcs) {
-        auto& fisicaFoco = em.fisicas.get(npc.fisica_key);
+    auto& fisicaFoco = em.fisicas.get(npc.fisica_key);
 
-        if (fisicaFoco.estuneo){
-            // Comparar con otros NPCs
-            for (const auto& otroNPC : npcs) {
-                if (npc.id == otroNPC.id) continue;
+    ///< Comparar con otros NPCs
+    for (const auto& otroNPC : npcs) {
+        if (npc.id == otroNPC.id) {continue;}
 
-                auto& fisicaOtro = em.fisicas.get(otroNPC.fisica_key);
-                if (collisionController.checkBoxesCollision(fisicaFoco.boundingBox, fisicaOtro.boundingBox)) {
-                    fisicaOtro.esta_estuneado = false;
-                    fisicaOtro.tiempoEstuneado = 0.0f;
-                }
-            }
+        auto& fisicaOtro = em.fisicas.get(otroNPC.fisica_key);
+        if (fisicaOtro.esFantasma==false && collisionController.checkBoxesCollision(fisicaFoco.boundingBox, fisicaOtro.boundingBox)) {
+            fisicaOtro.esta_estuneado = true;
+            fisicaOtro.tiempoEstuneado = 0.0f;
+        }
+    }
 
-            // Comparar con jugadores
-            for (const auto& player : players) {
-                auto& fisicaPlayer = em.fisicas.get(player.fisica_key);
-                if (collisionController.checkBoxesCollision(fisicaFoco.boundingBox, fisicaPlayer.boundingBox)) {
-                    fisicaPlayer.esta_estuneado = false;
-                    fisicaPlayer.tiempoEstuneado = 0.0f;
+    ///< Comparar con jugadores
+    for (const auto& player : players) {
+        auto& fisicaPlayer = em.fisicas.get(player.fisica_key);
+        if (fisicaPlayer.esFantasma==false && collisionController.checkBoxesCollision(fisicaFoco.boundingBox, fisicaPlayer.boundingBox)) {
+            fisicaPlayer.esta_estuneado = true;
+            fisicaPlayer.tiempoEstuneado = 0.0f;
+        }
+    }
+}
+
+
+void FisicaSystem::delayFoco(EntityManager &em, float tiempo){
+
+    auto npcs = em.getEntitiesByType(EntityType::NPC);
+
+    for(auto& npc : npcs){
+        auto &fisica = em.fisicas.get(npc.fisica_key);
+        if(fisica.estuneo){
+            fisica.tiempoCarga += tiempo;
+
+            if (fisica.tiempoCarga >= 1.0f){
+                    fisica.cargaCompletada = true;
+
+                if (fisica.cargaCompletada){
+                    atacarFocoNpc(em, npc);
+                    if (fisica.tiempoCarga >= 1.5f){
+                        fisica.tiempoCarga = 0.0f;
+                        fisica.cargaCompletada = false;
+                        fisica.estuneo = false;
+                    }
                 }
             }
         }

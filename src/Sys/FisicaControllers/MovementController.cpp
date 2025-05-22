@@ -167,10 +167,12 @@ void MovementController::moverEntityPorTeclado(Entity& player, const std::unorde
 void MovementController::moverEntity(EntityManager &em, Entity &e) {
     auto &jugador = em.fisicas.get(e.fisica_key);
 
-    jugador.x = jugador.nextX;
-    jugador.z = jugador.nextZ;
+    if(!jugador.esta_estuneado){
+        jugador.x = jugador.nextX;
+        jugador.z = jugador.nextZ;
 
-    jugador.updateBoundingBox();
+        jugador.updateBoundingBox();
+    }
 }
 
 
