@@ -174,15 +174,15 @@ void FisicaSystem::comprobarColisionEstuneo(EntityManager& em, Entity& e){
  */
 void FisicaSystem::actualizarEstuneo(EntityManager& em, float tiempo){
 
-    for (auto& npc : em.getEntitiesByType(EntityType::NPC)) {
-        auto &fisicaNPC = em.fisicas.get(npc.fisica_key);
+    for (auto& npc : em.getAllEntitiesInGame()) {
+        auto &fisica = em.fisicas.get(npc.fisica_key);
         
-        if (fisicaNPC.esta_estuneado) {
-            fisicaNPC.tiempoEstuneado += tiempo;
+        if (fisica.esta_estuneado) {
+            fisica.tiempoEstuneado += tiempo;
             
-            if (fisicaNPC.tiempoEstuneado >= 1.5f) {
-                fisicaNPC.esta_estuneado = false;
-                fisicaNPC.tiempoEstuneado = 0.0f;
+            if (fisica.tiempoEstuneado >= 1.5f) {
+                fisica.esta_estuneado = false;
+                fisica.tiempoEstuneado = 0.0f;
             }
         }
     }
