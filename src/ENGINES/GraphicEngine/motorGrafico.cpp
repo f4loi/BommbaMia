@@ -1066,7 +1066,7 @@ void ElMotorRaylib::gameRender(EntityManager &em,
 
      if (fisicaNPC.estuneo)
             {
-                fisicaNPC.tiempoCarga += getFixedDeltaTime();
+                //fisicaNPC.tiempoCarga += getFixedDeltaTime();
                 float progreso = std::clamp(fisicaNPC.tiempoCarga / 1.0f, 0.0f, 1.0f);
                 //renderPlayer.color.a = 127 + (progreso * (255 - 127));
                 auto entidad2 = renderNPC.TieneFoco->getEntidad();
@@ -1083,15 +1083,15 @@ void ElMotorRaylib::gameRender(EntityManager &em,
                         }
 
                 if (fisicaNPC.tiempoCarga >= 1.0f)
-                    fisicaNPC.cargaCompletada = true;
+                    //fisicaNPC.cargaCompletada = true;
 
                 if (fisicaNPC.cargaCompletada)
                 {
                     if (fisicaNPC.tiempoCarga >= 1.5f)
                     {
-                        fisicaNPC.tiempoCarga = 0.0f;
-                        fisicaNPC.cargaCompletada = false;
-                        fisicaNPC.estuneo = false;
+                        // fisicaNPC.tiempoCarga = 0.0f;
+                        // fisicaNPC.cargaCompletada = false;
+                        // fisicaNPC.estuneo = false;
                         //renderPlayer.color.a = 127;
                         auto entidad = renderNPC.TieneFoco->getEntidad();
 
