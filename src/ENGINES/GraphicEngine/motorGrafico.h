@@ -99,6 +99,10 @@ public:
     */
     void dibujaHud(float r, EntityManager &em,int contP1,int contP2,int contP3,int contP4);
     /**
+    * @brief Renderiza el HUD del juego en modo pintura, incluyendo un contador de tiempo y otros elementos gráficos.
+    */
+    void dibujaHudPintura(float r, EntityManager &em,int contP1,int contP2,int contP3,int contP4, int bloquesTotales);
+    /**
     * @brief Inicializa todos los elementos del juego, incluyendo mapa, entidades, HUD y efectos visuales. Actualiza los que ya estan cargados y recorrer el arbol de escenas.
     * 
     * @param em EntityManager con las entidades del juego.

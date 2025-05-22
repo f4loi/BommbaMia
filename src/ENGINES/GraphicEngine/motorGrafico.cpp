@@ -870,6 +870,71 @@ void ElMotorRaylib::dibujaHud(float r, EntityManager &em,int contP1,int contP2,i
 
     PintaTiempoJuego(r);
 }
+void ElMotorRaylib::dibujaHudPintura(float r, EntityManager &em,int contP1,int contP2,int contP3,int contP4, int bloquesTotales) {
+    int player = 0;
+    std::string fotoBanner = "assets/sprites/hud/banner.png";
+    
+    // em.forEach(EntityType::PLAYER, [this, &em](const Entity &e) {
+    for(auto& e : em.getAllEntitiesInGame()){
+
+        std::string fotoPlayer = "assets/sprites/hud/player" + std::to_string(player) + ".png";
+
+        //Pintar Bombas
+        auto &fisica = em.fisicas.get(e.fisica_key);
+        auto &bomb = em.bombs.get(e.bomb_key); 
+
+        int bombita = bomb.maxBombs - bomb.bombsPlaced;
+        if(bombita < 0){
+            bombita = 0;
+        }
+
+        float logoRotation = 0.0f;             // Sin rotación
+        MiColor fondo(255, 255, 255, 255);
+        int logoX = 0;
+        int logoY = 0;
+
+
+
+        int b_Up = 27;
+        int b_Down = 525;
+        int b_Left = -285;
+        int b_Right = 970;
+        int porcentaje = 0;
+
+        
+
+        switch (player){
+            case 0:
+                //Arriba IZQ
+                DibujarTextura(fotoBanner,  b_Left, b_Up, 0.3, logoRotation, fondo); 
+                DibujarTextura(fotoPlayer,  5, 50, 0.4, logoRotation, fondo); 
+                porcentaje = contP1 * 100 / bloquesTotales;
+
+                break;
+            case 1:
+                //Abajo DCHA
+                DibujarTextura(fotoBanner,  b_Right, b_Down, 0.3, 180, fondo); 
+                DibujarTextura(fotoPlayer,  1170, 550, 0.4, logoRotation, fondo); 
+                porcentaje = contP2 * 100 / bloquesTotales;
+                break;
+            case 2:
+                //Abajo IZQ
+                DibujarTextura(fotoBanner,  b_Left, b_Down, 0.3, logoRotation, fondo); 
+                DibujarTextura(fotoPlayer,  5, 550, 0.4, logoRotation, fondo);
+                porcentaje = contP3 * 100 / bloquesTotales;
+                break;
+            case 3:
+                //Arriba DHCA
+                DibujarTextura(fotoBanner,  b_Right, b_Up, 0.3, 180, fondo); 
+                DibujarTextura(fotoPlayer,  1170, 50, 0.4, logoRotation, fondo);
+                porcentaje = contP4 * 100 / bloquesTotales;
+                break;
+        }
+        player++;
+    }
+
+    PintaTiempoJuego(r);
+}
 
 void ElMotorRaylib::gameRender(EntityManager &em,
                                int seleccionActual,
