@@ -51,7 +51,7 @@ struct fisicaComponent
     bool esFantasma{false};        ///< Indica si la entidad se comporta como un "fantasma" (sin colisiones, por ejemplo).
     bool cargaCompletada{false};   ///< Indica si la carga de algún recurso ha finalizado.
     float tiempoCarga{0.0f};       ///< Tiempo acumulado en la carga.
-    bool estuneo{false};           ///< Indica si la entidad está estuneada.
+    bool estuneo{false};           ///< Indica si la entidad ha usado el estunear.
     bool esta_estuneado {false};
     float tiempoEstuneado {0.0f};
     bool moverArriba{false};

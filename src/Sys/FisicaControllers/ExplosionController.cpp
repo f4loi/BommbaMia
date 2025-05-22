@@ -236,11 +236,13 @@ void ExplosionController::collisionPersonajeRastroExplosion(EntityManager &em, M
                     int entidadTileZ = static_cast<int>(round(physEntidad.z / 2.0f));
 
                     if (rastro.tileX == entidadTileX && rastro.tileZ == entidadTileZ) {
+                        if(physEntidad.vida > 0.0f){
+                            physEntidad.vida = 0.0f; ///<Matamos al personaje
+                        }
                         for (const auto &r : bombaComp.explosionRastros) {
                             mapSystem.setTile(r.tileX, r.tileZ, 0); ///<Limpiamos cada casilla afectada
                         }
-                        physEntidad.vida = -2.0f; ///<Matamos al personaje
-                        return;
+                    
                     }
                 }
             }

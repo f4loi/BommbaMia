@@ -466,4 +466,8 @@ void CollisionController::empujarBomba(EntityManager &em, Entity &bomba, MiVecto
     ///<Cambio el 7 del mapa (Significa que en ese tile hay bomba) donde estaba la bomba al pricipio por un 0 (vacío) y pongo el 7 en la nueva posición
     mapSystem.setTile(tileOriginalX, tileOriginalZ, 0);
     mapSystem.setTile( bombaFisica.tileX, bombaFisica.tileZ, 7);
+
+    bombComp.TX = ultimoTileX;
+    bombComp.TZ = ultimoTileZ;
+    bombComp.empujada = true;
 }

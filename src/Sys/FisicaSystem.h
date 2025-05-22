@@ -34,6 +34,7 @@ public:
     std::vector<MiVector3> getGridCoordinates();
     std::vector<ExplosionRastro> getExplosionRastros(EntityManager &em);
 
+    void comprobarColisionEstuneadosConEntidades(EntityManager &em, const std::vector<Entity>& players);
     void comprobarColisionEstuneo(EntityManager& em, Entity& e);
     void actualizarEstuneo(EntityManager& em, float deltaTime);
 

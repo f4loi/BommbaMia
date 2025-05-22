@@ -74,7 +74,46 @@ void FisicaSystem::update(EntityManager &em, InputSystem &inputSystem, GameplayS
     actualizarEstuneo(em, tiempo); //////////////////////////////////////
 
     explosionController.actualizarExplosionRastro(tiempo, em, *mapSystem);
+}
 
+
+/**
+ * @brief Comprueba si un NPC en modo Foco estunea a otro jugador.
+ *
+ * Recorre los NPCs, se queda con el que esta usando el ataque de estunear y verifica si colisionan con otros NPCs o jugadores.
+ *
+ * @param em EntityManager.
+ * @param players Vector con los jugadores activos.
+ */
+void FisicaSystem::comprobarColisionEstuneadosConEntidades(EntityManager &em, const std::vector<Entity>& players) {
+    ///< Obtener los NPCs
+    const auto& npcs = em.getEntitiesByType(EntityType::NPC);
+
+    for (const auto& npc : npcs) {
+        auto& fisicaFoco = em.fisicas.get(npc.fisica_key);
+
+        if (fisicaFoco.estuneo){
+            // Comparar con otros NPCs
+            for (const auto& otroNPC : npcs) {
+                if (npc.id == otroNPC.id) continue;
+
+                auto& fisicaOtro = em.fisicas.get(otroNPC.fisica_key);
+                if (collisionController.checkBoxesCollision(fisicaFoco.boundingBox, fisicaOtro.boundingBox)) {
+                    fisicaOtro.esta_estuneado = false;
+                    fisicaOtro.tiempoEstuneado = 0.0f;
+                }
+            }
+
+            // Comparar con jugadores
+            for (const auto& player : players) {
+                auto& fisicaPlayer = em.fisicas.get(player.fisica_key);
+                if (collisionController.checkBoxesCollision(fisicaFoco.boundingBox, fisicaPlayer.boundingBox)) {
+                    fisicaPlayer.esta_estuneado = false;
+                    fisicaPlayer.tiempoEstuneado = 0.0f;
+                }
+            }
+        }
+    }
 }
 
 
