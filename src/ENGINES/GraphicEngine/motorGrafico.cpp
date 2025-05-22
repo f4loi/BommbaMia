@@ -1129,7 +1129,7 @@ void ElMotorRaylib::pintarCuadrados(MapSystem &mapMatrix)
             {
                 // DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_RED);
                 // DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
-                const std::string &nombre = "assets/modelos/pinturaProvisional.obj";
+                const std::string &nombre = "assets/modelos/pinturaProvisional3.obj";
                 MotorDeJuegoPropio.CargarPintura(aux2.x + (2.0f * j), aux2.y - 1, aux2.z + (2.0f * i), nombre);
             }
             else if (mapaPintar[i][j] == 2)
@@ -1143,14 +1143,14 @@ void ElMotorRaylib::pintarCuadrados(MapSystem &mapMatrix)
             {
                 // DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_PINK);
                 // DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
-                const std::string &nombre = "assets/modelos/pinturaProvisional3.obj";
+                const std::string &nombre = "assets/modelos/pinturaProvisional4.obj";
                 MotorDeJuegoPropio.CargarPintura(aux2.x + (2.0f * j), aux2.y - 1, aux2.z + (2.0f * i), nombre);
             }
             else if (mapaPintar[i][j] == 4)
             {
                 // DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, 0.4f, aux.z, MY_YELLOW);
                 // DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
-                const std::string &nombre = "assets/modelos/pinturaProvisional4.obj";
+                const std::string &nombre = "assets/modelos/pinturaProvisional.obj";
                 MotorDeJuegoPropio.CargarPintura(aux2.x + (2.0f * j), aux2.y - 1, aux2.z + (2.0f * i), nombre);
             }
         }
