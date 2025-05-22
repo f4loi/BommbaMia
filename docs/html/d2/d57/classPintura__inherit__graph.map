@@ -1,5 +1,5 @@
 <map id="Pintura" name="Pintura">
-<area shape="rect" id="Node000001" title="Clase que representa la escena de &quot;Pintura&quot; en el juego." alt="" coords="5,81,73,109"/>
-<area shape="rect" id="Node000002" href="$df/db9/classEscena.html" title="Clase base abstracta para una escena del juego." alt="" coords="5,5,73,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="42,49,42,81,36,81,36,49"/>
+<area shape="rect" id="Node000001" title="Clase que representa la escena de &quot;Pintura&quot; en el juego." alt="" coords="5,237,170,533"/>
+<area shape="rect" id="Node000002" href="$df/db9/classEscena.html" title="Clase base abstracta para una escena del juego." alt="" coords="15,5,161,189"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,204,90,238,85,238,85,204"/>
 </map>

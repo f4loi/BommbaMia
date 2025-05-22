@@ -1,8 +1,0 @@
-<map id="json_pointer::parent_pointer" name="json_pointer::parent_pointer">
-<area shape="rect" id="Node000001" title="returns the parent of this JSON pointer" alt="" coords="5,5,157,50"/>
-<area shape="rect" id="Node000002" href="$d2/de9/classjson__pointer.html#a5c3d08bd0a0e99c3377db33600c68a64" title="return whether pointer points to the root document" alt="" coords="424,14,575,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,25,408,25,408,30,157,30"/>
-<area shape="rect" id="Node000003" href="$d2/de9/classjson__pointer.html#a662118b470c87a1b564946c2602c49ce" title="remove last reference token" alt="" coords="205,39,376,67"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="157,34,189,38,189,43,157,39"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="376,40,408,36,409,41,377,45"/>
-</map>

@@ -1,5 +1,0 @@
-<map id="AlmondEntidadCamara::setFov" name="AlmondEntidadCamara::setFov">
-<area shape="rect" id="Node000001" title="Establece el campo de visión vertical de la cámara." alt="" coords="225,5,396,50"/>
-<area shape="rect" id="Node000002" href="$d8/d00/classAlmondEntidadCamara.html#aa2e1ca5b6cd27962ab7b05fa9862d6f4" title="Configura completamente la cámara con sus parámetros básicos." alt="" coords="5,5,177,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,30,177,30,177,25,209,25"/>
-</map>

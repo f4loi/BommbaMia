@@ -1,7 +1,0 @@
-<map id="AlmondParticula::configurar" name="AlmondParticula::configurar">
-<area shape="rect" id="Node000001" title="Configura la partícula: buffers, atributos, shaders." alt="" coords="295,32,495,60"/>
-<area shape="rect" id="Node000002" href="$df/d73/classAlmondParticula.html#a9d55b6d5867e1e50e0a3419f491cf7fd" title="Constructor por defecto." alt="" coords="5,5,247,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="279,37,247,34,247,28,279,32"/>
-<area shape="rect" id="Node000003" href="$df/d73/classAlmondParticula.html#a33886178314873efef6cee0ea8936259" title="Constructor parametrizado." alt="" coords="5,57,247,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="279,59,247,62,247,57,279,54"/>
-</map>

@@ -1,8 +1,8 @@
 <map id="renderComponent" name="renderComponent">
-<area shape="rect" id="Node000001" title="Componente encargado de representar gráficamente una entidad en pantalla." alt="" coords="16,115,154,143"/>
-<area shape="rect" id="Node000002" href="$d8/dfc/classMiColor.html" title="MiColor clase para representar colores utilizando el modelo RGBA (Rojo, Verde, Azul,..." alt="" coords="5,5,77,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="52,47,67,90,80,113,75,116,63,92,47,49"/>
-<area shape="rect" id="Node000003" href="$db/ddb/classAlmondNode.html" title="AlmondNode Representa un nodo en una jerarquía de escena con transformaciones y una entidad asociada." alt="" coords="100,5,206,33"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="139,48,95,116,91,114,134,45"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="223,9,232,19,224,29,207,32,206,27,222,24,227,19,219,13"/>
+<area shape="rect" id="Node000001" title="Componente encargado de representar gráficamente una entidad en pantalla." alt="" coords="37,539,178,835"/>
+<area shape="rect" id="Node000002" href="$d8/dfc/classMiColor.html" title="MiColor clase para representar colores utilizando el modelo RGBA (Rojo, Verde, Azul,..." alt="" coords="5,117,103,346"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="69,345,89,515,89,522,84,523,83,516,64,346"/>
+<area shape="rect" id="Node000003" href="$db/ddb/classAlmondNode.html" title="AlmondNode Representa un nodo en una jerarquía de escena con transformaciones y una entidad asociada." alt="" coords="127,5,259,457"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="153,458,141,523,136,522,148,457"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="260,181,270,187,279,197,284,212,286,231,283,254,275,271,270,268,278,253,280,231,279,213,274,200,267,191,258,185"/>
 </map>

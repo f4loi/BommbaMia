@@ -1,5 +1,5 @@
 <map id="Ajustes" name="Ajustes">
-<area shape="rect" id="Node000001" title="Escena del menú de ajustes del juego." alt="" coords="5,81,75,109"/>
-<area shape="rect" id="Node000002" href="$df/db9/classEscena.html" title="Clase base abstracta para una escena del juego." alt="" coords="6,5,74,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="43,49,43,81,37,81,37,49"/>
+<area shape="rect" id="Node000001" title="Escena del menú de ajustes del juego." alt="" coords="5,237,172,555"/>
+<area shape="rect" id="Node000002" href="$df/db9/classEscena.html" title="Clase base abstracta para una escena del juego." alt="" coords="16,5,162,189"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,204,92,238,86,238,86,204"/>
 </map>

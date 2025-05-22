@@ -108,6 +108,14 @@ $(function(){initNavTree('d0/df8/classIASystem.html','../../'); initResizable(tr
   <div class="headertitle"><div class="title">Referencia de la clase IASystem</div></div>
 </div><!--header-->
 <div class="contents">
+<div class="dynheader">
+Diagrama de colaboración de IASystem:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d6/df6/classIASystem__coll__graph.png" border="0" usemap="#aIASystem_coll__map" alt="Collaboration graph"/></div>
+<map name="aIASystem_coll__map" id="aIASystem_coll__map">
+<area shape="rect" title=" " alt="" coords="5,5,165,301"/>
+</map>
+</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
@@ -137,18 +145,15 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>crearUtility</b> (<a 
 void&#160;</td><td class="memItemRight" valign="bottom"><b>crearUtilityPintura</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;)</td></tr>
 <tr class="memdesc:a4d06312863c6586e6b3d8fc8cada3b9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">JUAN. <br /></td></tr>
 <tr class="separator:a4d06312863c6586e6b3d8fc8cada3b9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2646beb2c8355dfc3da5a8a3d18775ce" id="r_a2646beb2c8355dfc3da5a8a3d18775ce"><td class="memItemLeft" align="right" valign="top"><a id="a2646beb2c8355dfc3da5a8a3d18775ce" name="a2646beb2c8355dfc3da5a8a3d18775ce"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>casillaAtravesable</b> (int x, int y, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa)</td></tr>
-<tr class="separator:a2646beb2c8355dfc3da5a8a3d18775ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4bea4a25fbb4c52789d7c592a8702a6c" id="r_a4bea4a25fbb4c52789d7c592a8702a6c"><td class="memItemLeft" align="right" valign="top"><a id="a4bea4a25fbb4c52789d7c592a8702a6c" name="a4bea4a25fbb4c52789d7c592a8702a6c"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>enRangoMapa</b> (int x, int y)</td></tr>
-<tr class="separator:a4bea4a25fbb4c52789d7c592a8702a6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0765dc16bf1bf0513c4639fb042f8cb1" id="r_a0765dc16bf1bf0513c4639fb042f8cb1"><td class="memItemLeft" align="right" valign="top"><a id="a0765dc16bf1bf0513c4639fb042f8cb1" name="a0765dc16bf1bf0513c4639fb042f8cb1"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>bloqueRRompible</b> (int x, int y, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa)</td></tr>
-<tr class="separator:a0765dc16bf1bf0513c4639fb042f8cb1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7375b5cb265874073b8556517252b132" id="r_a7375b5cb265874073b8556517252b132"><td class="memItemLeft" align="right" valign="top"><a id="a7375b5cb265874073b8556517252b132" name="a7375b5cb265874073b8556517252b132"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>generarNumeroAleatorio</b> (int min, int max)</td></tr>
-<tr class="separator:a7375b5cb265874073b8556517252b132"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f7702fadbe1ffada4ec59808eb5ee49" id="r_a6f7702fadbe1ffada4ec59808eb5ee49"><td class="memItemLeft" align="right" valign="top"><a id="a6f7702fadbe1ffada4ec59808eb5ee49" name="a6f7702fadbe1ffada4ec59808eb5ee49"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>casillaAtravesable</b> (int x, int y, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa) const</td></tr>
+<tr class="separator:a6f7702fadbe1ffada4ec59808eb5ee49"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afbfd5ca3ce557f7fad552e6fdec8f09e" id="r_afbfd5ca3ce557f7fad552e6fdec8f09e"><td class="memItemLeft" align="right" valign="top"><a id="afbfd5ca3ce557f7fad552e6fdec8f09e" name="afbfd5ca3ce557f7fad552e6fdec8f09e"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>enRangoMapa</b> (int x, int y) const</td></tr>
+<tr class="separator:afbfd5ca3ce557f7fad552e6fdec8f09e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a93b17812f4700f24101c1b12e42eae12" id="r_a93b17812f4700f24101c1b12e42eae12"><td class="memItemLeft" align="right" valign="top"><a id="a93b17812f4700f24101c1b12e42eae12" name="a93b17812f4700f24101c1b12e42eae12"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>bloqueRompible</b> (int x, int y, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa) const</td></tr>
+<tr class="separator:a93b17812f4700f24101c1b12e42eae12"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a03adcfb7e1ae9352fa7e045597d4ccbb" id="r_a03adcfb7e1ae9352fa7e045597d4ccbb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a03adcfb7e1ae9352fa7e045597d4ccbb">actualizarCamino</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad)</td></tr>
 <tr class="memdesc:a03adcfb7e1ae9352fa7e045597d4ccbb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualizar <a class="el" href="../../d4/de3/classCamino.html">Camino</a> Recoge el camino de la entidad y va actualizado su posicion respecto al siguiente nodo en el camino Calcula su velocidada y la mete en el componente de fisicas del npc.  <br /></td></tr>
 <tr class="separator:a03adcfb7e1ae9352fa7e045597d4ccbb"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -157,6 +162,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>update</b> (<a class=
 <tr class="separator:a6f9c4472ec2b8f06ddc02ae248fff5f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5dde17cb3b993caa87c1e3809976f770" id="r_a5dde17cb3b993caa87c1e3809976f770"><td class="memItemLeft" align="right" valign="top"><a id="a5dde17cb3b993caa87c1e3809976f770" name="a5dde17cb3b993caa87c1e3809976f770"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>isOnTileEnemy</b> (float position, float tileSize, float velocity)</td></tr>
+<tr class="memdesc:a5dde17cb3b993caa87c1e3809976f770"><td class="mdescLeft">&#160;</td><td class="mdescRight">&mdash;NO USE <br /></td></tr>
 <tr class="separator:a5dde17cb3b993caa87c1e3809976f770"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9730048e7d7487779077896cb7d7aa2c" id="r_a9730048e7d7487779077896cb7d7aa2c"><td class="memItemLeft" align="right" valign="top"><a id="a9730048e7d7487779077896cb7d7aa2c" name="a9730048e7d7487779077896cb7d7aa2c"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>ejecutarIASlice</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad, std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa, <a class="el" href="../../df/d4d/classBombSystem.html">BombSystem</a> &amp;bombsystem, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapsystem, float tiempoMaximo)</td></tr>
@@ -174,72 +180,70 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>iaStepPintura</b> (<a
 void&#160;</td><td class="memItemRight" valign="bottom"><b>ejecutarIASlicePintura</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad, std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa, <a class="el" href="../../df/d4d/classBombSystem.html">BombSystem</a> &amp;bombsystem, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapsystem, float tiempoMaximo)</td></tr>
 <tr class="memdesc:a6ccb266b1f7a28409129e7891034dc18"><td class="mdescLeft">&#160;</td><td class="mdescRight">MANU. <br /></td></tr>
 <tr class="separator:a6ccb266b1f7a28409129e7891034dc18"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a570a6abe36cc9c7305eb45caed8d0c90" id="r_a570a6abe36cc9c7305eb45caed8d0c90"><td class="memItemLeft" align="right" valign="top"><a id="a570a6abe36cc9c7305eb45caed8d0c90" name="a570a6abe36cc9c7305eb45caed8d0c90"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>enemigosCercanos</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad) const</td></tr>
+<tr class="memitem:a570a6abe36cc9c7305eb45caed8d0c90" id="r_a570a6abe36cc9c7305eb45caed8d0c90"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a570a6abe36cc9c7305eb45caed8d0c90">enemigosCercanos</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad) const</td></tr>
+<tr class="memdesc:a570a6abe36cc9c7305eb45caed8d0c90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enemigos Cercanos Recoge los enemigos y calcula lo peligroso en funcion de su cercania.  <br /></td></tr>
 <tr class="separator:a570a6abe36cc9c7305eb45caed8d0c90"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a854ac48c777afd7a72081dd02919ba77" id="r_a854ac48c777afd7a72081dd02919ba77"><td class="memItemLeft" align="right" valign="top"><a id="a854ac48c777afd7a72081dd02919ba77" name="a854ac48c777afd7a72081dd02919ba77"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>bombasCercanas</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad, std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa) const</td></tr>
+<tr class="memitem:a854ac48c777afd7a72081dd02919ba77" id="r_a854ac48c777afd7a72081dd02919ba77"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a854ac48c777afd7a72081dd02919ba77">bombasCercanas</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad, std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa) const</td></tr>
+<tr class="memdesc:a854ac48c777afd7a72081dd02919ba77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bombas cercanas Calcula la peligrosidad en cuanto a las bombas cercanas. Devuelve un valor entre 0-1.  <br /></td></tr>
 <tr class="separator:a854ac48c777afd7a72081dd02919ba77"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a56474c78386ca149443ea1c0b35f4463" id="r_a56474c78386ca149443ea1c0b35f4463"><td class="memItemLeft" align="right" valign="top"><a id="a56474c78386ca149443ea1c0b35f4463" name="a56474c78386ca149443ea1c0b35f4463"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>peligrosidadEnUnPunto</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad, std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa) const</td></tr>
+<tr class="memitem:a56474c78386ca149443ea1c0b35f4463" id="r_a56474c78386ca149443ea1c0b35f4463"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a56474c78386ca149443ea1c0b35f4463">peligrosidadEnUnPunto</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad, std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa) const</td></tr>
+<tr class="memdesc:a56474c78386ca149443ea1c0b35f4463"><td class="mdescLeft">&#160;</td><td class="mdescRight">Peligrosidad en un Punto Utiliza el calculo de bombas cercanas y enemigos cercanos para calcular la peligrosidad general en un punto Devuelve un valor entre 0-1.  <br /></td></tr>
 <tr class="separator:a56474c78386ca149443ea1c0b35f4463"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a24e9ce0f4e2b0805fa282405c0a2453b" id="r_a24e9ce0f4e2b0805fa282405c0a2453b"><td class="memItemLeft" align="right" valign="top"><a id="a24e9ce0f4e2b0805fa282405c0a2453b" name="a24e9ce0f4e2b0805fa282405c0a2453b"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>calcularEspacioLibre</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad, std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa) const</td></tr>
+<tr class="memitem:a24e9ce0f4e2b0805fa282405c0a2453b" id="r_a24e9ce0f4e2b0805fa282405c0a2453b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24e9ce0f4e2b0805fa282405c0a2453b">calcularEspacioLibre</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad, std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa) const</td></tr>
+<tr class="memdesc:a24e9ce0f4e2b0805fa282405c0a2453b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcular Espacio Libre.  <br /></td></tr>
 <tr class="separator:a24e9ce0f4e2b0805fa282405c0a2453b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0f1b595304878df6b3e005a186fcb847" id="r_a0f1b595304878df6b3e005a186fcb847"><td class="memItemLeft" align="right" valign="top"><a id="a0f1b595304878df6b3e005a186fcb847" name="a0f1b595304878df6b3e005a186fcb847"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>alcanzaUnPW</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad, std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa) const</td></tr>
+<tr class="memitem:a0f1b595304878df6b3e005a186fcb847" id="r_a0f1b595304878df6b3e005a186fcb847"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0f1b595304878df6b3e005a186fcb847">alcanzaUnPW</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad, std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa) const</td></tr>
+<tr class="memdesc:a0f1b595304878df6b3e005a186fcb847"><td class="mdescLeft">&#160;</td><td class="mdescRight">Alcanza un PW Busca en todo el mapa si es posible alcanzar al menos un powerup con un camino habil Metodo booleano devuelve true si encuentra y false sino.  <br /></td></tr>
 <tr class="separator:a0f1b595304878df6b3e005a186fcb847"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abf6b2705d9cd5813e50053d2eba664e5" id="r_abf6b2705d9cd5813e50053d2eba664e5"><td class="memItemLeft" align="right" valign="top"><a id="abf6b2705d9cd5813e50053d2eba664e5" name="abf6b2705d9cd5813e50053d2eba664e5"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>distanciaPowerUp</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;pw) const</td></tr>
 <tr class="separator:abf6b2705d9cd5813e50053d2eba664e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af8773fbbc6f3c1ab6966d7b601a4dc5e" id="r_af8773fbbc6f3c1ab6966d7b601a4dc5e"><td class="memItemLeft" align="right" valign="top"><a id="af8773fbbc6f3c1ab6966d7b601a4dc5e" name="af8773fbbc6f3c1ab6966d7b601a4dc5e"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>bloquesTotales</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa) const</td></tr>
+<tr class="memitem:af8773fbbc6f3c1ab6966d7b601a4dc5e" id="r_af8773fbbc6f3c1ab6966d7b601a4dc5e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af8773fbbc6f3c1ab6966d7b601a4dc5e">bloquesTotales</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa) const</td></tr>
+<tr class="memdesc:af8773fbbc6f3c1ab6966d7b601a4dc5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bloques Totales Calcula el total de bloques rompibles en el mapa Devuelve un valor entre 0-1.  <br /></td></tr>
 <tr class="separator:af8773fbbc6f3c1ab6966d7b601a4dc5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac066157b23648652ae2595c53b903976" id="r_ac066157b23648652ae2595c53b903976"><td class="memItemLeft" align="right" valign="top"><a id="ac066157b23648652ae2595c53b903976" name="ac066157b23648652ae2595c53b903976"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>pwObtenidos</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad) const</td></tr>
+<tr class="memitem:ac066157b23648652ae2595c53b903976" id="r_ac066157b23648652ae2595c53b903976"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac066157b23648652ae2595c53b903976">pwObtenidos</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad) const</td></tr>
+<tr class="memdesc:ac066157b23648652ae2595c53b903976"><td class="mdescLeft">&#160;</td><td class="mdescRight">PW Obtenidos Recoge el numero de powerUps que tiene un NPC. Devuelve un valor entre 0-1.  <br /></td></tr>
 <tr class="separator:ac066157b23648652ae2595c53b903976"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8c2d28c5e9665e39161540db00348496" id="r_a8c2d28c5e9665e39161540db00348496"><td class="memItemLeft" align="right" valign="top"><a id="a8c2d28c5e9665e39161540db00348496" name="a8c2d28c5e9665e39161540db00348496"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>puntosDestruccionCruz</b> (int x, int y, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa)</td></tr>
-<tr class="separator:a8c2d28c5e9665e39161540db00348496"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a16aa42aff93361ffe89e1f958ee9dcb9" id="r_a16aa42aff93361ffe89e1f958ee9dcb9"><td class="memItemLeft" align="right" valign="top"><a id="a16aa42aff93361ffe89e1f958ee9dcb9" name="a16aa42aff93361ffe89e1f958ee9dcb9"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>puntosAlineamientoEscape</b> (std::pair&lt; int, int &gt; actual, std::pair&lt; int, int &gt; vecino, std::pair&lt; int, int &gt; velocidad)</td></tr>
-<tr class="separator:a16aa42aff93361ffe89e1f958ee9dcb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1ea7f302325287d87109637348c4885c" id="r_a1ea7f302325287d87109637348c4885c"><td class="memItemLeft" align="right" valign="top"><a id="a1ea7f302325287d87109637348c4885c" name="a1ea7f302325287d87109637348c4885c"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>puntosSeguridadCasilla</b> (int x, int y, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa, <a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em)</td></tr>
-<tr class="separator:a1ea7f302325287d87109637348c4885c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae6ba858d053a91a63b2f90b4977c27a6" id="r_ae6ba858d053a91a63b2f90b4977c27a6"><td class="memItemLeft" align="right" valign="top"><a id="ae6ba858d053a91a63b2f90b4977c27a6" name="ae6ba858d053a91a63b2f90b4977c27a6"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>puntosPowerUp</b> (int x, int y, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa)</td></tr>
-<tr class="separator:ae6ba858d053a91a63b2f90b4977c27a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a403b903e8e1e693713807189e7659e25" id="r_a403b903e8e1e693713807189e7659e25"><td class="memItemLeft" align="right" valign="top"><a id="a403b903e8e1e693713807189e7659e25" name="a403b903e8e1e693713807189e7659e25"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>puntosAtacarCelda</b> (const std::pair&lt; int, int &gt; &amp;objetivo, const std::pair&lt; int, int &gt; &amp;player, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa, const std::array&lt; std::pair&lt; int, int &gt;, 3 &gt; enemigos)</td></tr>
-<tr class="separator:a403b903e8e1e693713807189e7659e25"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8b18075afa04aa7624491101530d1c4e" id="r_a8b18075afa04aa7624491101530d1c4e"><td class="memItemLeft" align="right" valign="top"><a id="a8b18075afa04aa7624491101530d1c4e" name="a8b18075afa04aa7624491101530d1c4e"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>takeFocoTarget</b> (float x, float y, <a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad, float pesado)</td></tr>
-<tr class="separator:a8b18075afa04aa7624491101530d1c4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad157f39e059e6ce62592fd256c7d55db" id="r_ad157f39e059e6ce62592fd256c7d55db"><td class="memItemLeft" align="right" valign="top"><a id="ad157f39e059e6ce62592fd256c7d55db" name="ad157f39e059e6ce62592fd256c7d55db"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>distanciaNormalizada</b> (float x1, float y1, float x2, float y2)</td></tr>
-<tr class="separator:ad157f39e059e6ce62592fd256c7d55db"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a324489b34a6f2e0ef1cf34c5ce668d3b" id="r_a324489b34a6f2e0ef1cf34c5ce668d3b"><td class="memItemLeft" align="right" valign="top"><a id="a324489b34a6f2e0ef1cf34c5ce668d3b" name="a324489b34a6f2e0ef1cf34c5ce668d3b"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>moverFocoNpc</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad)</td></tr>
-<tr class="separator:a324489b34a6f2e0ef1cf34c5ce668d3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7a91803d8f15df9d4186e60979ad9f56" id="r_a7a91803d8f15df9d4186e60979ad9f56"><td class="memItemLeft" align="right" valign="top"><a id="a7a91803d8f15df9d4186e60979ad9f56" name="a7a91803d8f15df9d4186e60979ad9f56"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>sign</b> (int h)</td></tr>
-<tr class="separator:a7a91803d8f15df9d4186e60979ad9f56"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aeb5c235a152ee1e3b4f002a9de61ba96" id="r_aeb5c235a152ee1e3b4f002a9de61ba96"><td class="memItemLeft" align="right" valign="top"><a id="aeb5c235a152ee1e3b4f002a9de61ba96" name="aeb5c235a152ee1e3b4f002a9de61ba96"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>puntosColorear</b> (int x, int y, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapaColor, int idColor)</td></tr>
-<tr class="separator:aeb5c235a152ee1e3b4f002a9de61ba96"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8e14109a6f7c5aeb5a23bcb8e3fcd879" id="r_a8e14109a6f7c5aeb5a23bcb8e3fcd879"><td class="memItemLeft" align="right" valign="top"><a id="a8e14109a6f7c5aeb5a23bcb8e3fcd879" name="a8e14109a6f7c5aeb5a23bcb8e3fcd879"></a>
-std::vector&lt; <a class="el" href="../../d5/db0/classConexion.html">Conexion</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>valorarCasillas</b> (int x, int y, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapaColores, <a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad, int id)</td></tr>
-<tr class="separator:a8e14109a6f7c5aeb5a23bcb8e3fcd879"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acc311930b17a5fc663fe6a254d141c95" id="r_acc311930b17a5fc663fe6a254d141c95"><td class="memItemLeft" align="right" valign="top"><a id="acc311930b17a5fc663fe6a254d141c95" name="acc311930b17a5fc663fe6a254d141c95"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>noQuieroMorir</b> (std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa, <a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;e)</td></tr>
-<tr class="separator:acc311930b17a5fc663fe6a254d141c95"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a29ad1a10d8fb94c050a1eecb5ed4e46d" id="r_a29ad1a10d8fb94c050a1eecb5ed4e46d"><td class="memItemLeft" align="right" valign="top"><a id="a29ad1a10d8fb94c050a1eecb5ed4e46d" name="a29ad1a10d8fb94c050a1eecb5ed4e46d"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>calculoFuegoCercano</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad, std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa)</td></tr>
-<tr class="separator:a29ad1a10d8fb94c050a1eecb5ed4e46d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a518287702c5fe7f5c77d3b28fc953f45" id="r_a518287702c5fe7f5c77d3b28fc953f45"><td class="memItemLeft" align="right" valign="top"><a id="a518287702c5fe7f5c77d3b28fc953f45" name="a518287702c5fe7f5c77d3b28fc953f45"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>casillaEstaRodeada</b> (int x, int y, std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa)</td></tr>
-<tr class="separator:a518287702c5fe7f5c77d3b28fc953f45"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d07df96c2a212e6253de64338f28384" id="r_a7d07df96c2a212e6253de64338f28384"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d07df96c2a212e6253de64338f28384">puntosDestruccionCruz</a> (int x, int y, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa) const</td></tr>
+<tr class="memdesc:a7d07df96c2a212e6253de64338f28384"><td class="mdescLeft">&#160;</td><td class="mdescRight">Puntos destruccion Cruz Valora una casilla por la detruccion que puede ocasionar Si rompe un bloque suma +0.33 Si abre un camino calcula cuanto de grande es la zona a desbloquear y lo suma.  <br /></td></tr>
+<tr class="separator:a7d07df96c2a212e6253de64338f28384"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa44424c6395f7b9579534caaa39de9c1" id="r_aa44424c6395f7b9579534caaa39de9c1"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa44424c6395f7b9579534caaa39de9c1">puntosAlineamientoEscape</a> (std::pair&lt; int, int &gt; actual, std::pair&lt; int, int &gt; vecino, std::pair&lt; int, int &gt; velocidad) const</td></tr>
+<tr class="memdesc:aa44424c6395f7b9579534caaa39de9c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Puntos Alineamiento Escape Para calcular el valor de la huida en cada posicion se valora si el tile objetivo esta en la direccion de movimiento actual Parte de la logica de la huida esta en seguir una direccion natural.  <br /></td></tr>
+<tr class="separator:aa44424c6395f7b9579534caaa39de9c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab24f0978017a77e5107fd7dfc8f464aa" id="r_ab24f0978017a77e5107fd7dfc8f464aa"><td class="memItemLeft" align="right" valign="top"><a id="ab24f0978017a77e5107fd7dfc8f464aa" name="ab24f0978017a77e5107fd7dfc8f464aa"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>puntosSeguridadCasilla</b> (int x, int y, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa, <a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em) const</td></tr>
+<tr class="separator:ab24f0978017a77e5107fd7dfc8f464aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad17770b592ec51b001a64c31cb342656" id="r_ad17770b592ec51b001a64c31cb342656"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad17770b592ec51b001a64c31cb342656">puntosPowerUp</a> (int x, int y, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa) const</td></tr>
+<tr class="memdesc:ad17770b592ec51b001a64c31cb342656"><td class="mdescLeft">&#160;</td><td class="mdescRight">Puntos PowerUp Comprueba si hay un power up en ese bloque.  <br /></td></tr>
+<tr class="separator:ad17770b592ec51b001a64c31cb342656"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7660f54bb9afb9cb6f0c57afbb5cc8c9" id="r_a7660f54bb9afb9cb6f0c57afbb5cc8c9"><td class="memItemLeft" align="right" valign="top"><a id="a7660f54bb9afb9cb6f0c57afbb5cc8c9" name="a7660f54bb9afb9cb6f0c57afbb5cc8c9"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>puntosAtacarCelda</b> (const std::pair&lt; int, int &gt; &amp;objetivo, const std::pair&lt; int, int &gt; &amp;player, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa, const std::array&lt; std::pair&lt; int, int &gt;, 3 &gt; enemigos) const</td></tr>
+<tr class="separator:a7660f54bb9afb9cb6f0c57afbb5cc8c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaae2be62a30f3ecd2d4578309d5b90e6" id="r_aaae2be62a30f3ecd2d4578309d5b90e6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaae2be62a30f3ecd2d4578309d5b90e6">takeFocoTarget</a> (float x, float y, <a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad) const</td></tr>
+<tr class="memdesc:aaae2be62a30f3ecd2d4578309d5b90e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Take <a class="el" href="../../de/d13/classFoco.html">Foco</a> Target Segun su posicion obtiene el objetivo para atacar con el foco El objetivo sera siempre el enemigo mas cercano que no sea el objetivo anterior.  <br /></td></tr>
+<tr class="separator:aaae2be62a30f3ecd2d4578309d5b90e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae2c5b00fe60774998ce89ed06d4a1365" id="r_ae2c5b00fe60774998ce89ed06d4a1365"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2c5b00fe60774998ce89ed06d4a1365">distanciaNormalizada</a> (float x1, float y1, float x2, float y2) const</td></tr>
+<tr class="memdesc:ae2c5b00fe60774998ce89ed06d4a1365"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distancia Normalizada Calcula la distancia entre dos puntos+ Devuelve un valor entre 0-1.  <br /></td></tr>
+<tr class="separator:ae2c5b00fe60774998ce89ed06d4a1365"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43cf978d982ca93b3b74a917d870f7a8" id="r_a43cf978d982ca93b3b74a917d870f7a8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43cf978d982ca93b3b74a917d870f7a8">moverFocoNpc</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad) const</td></tr>
+<tr class="memdesc:a43cf978d982ca93b3b74a917d870f7a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mover <a class="el" href="../../de/d13/classFoco.html">Foco</a> NPC Calcula la distancia entre el mismo y su objetivo y con el vector se lo pasa a las fisicas para poder moverse en la direccion correspondiente Si el objetivo muere antes de completar la accion vuelve a buscar otro objetivo.  <br /></td></tr>
+<tr class="separator:a43cf978d982ca93b3b74a917d870f7a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acb4faaa703bee618dfbe8b444b21c81d" id="r_acb4faaa703bee618dfbe8b444b21c81d"><td class="memItemLeft" align="right" valign="top"><a id="acb4faaa703bee618dfbe8b444b21c81d" name="acb4faaa703bee618dfbe8b444b21c81d"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>puntosColorear</b> (int x, int y, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapaColor, int idColor) const</td></tr>
+<tr class="separator:acb4faaa703bee618dfbe8b444b21c81d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a838039b7e8d038186456f020a3e091bf" id="r_a838039b7e8d038186456f020a3e091bf"><td class="memItemLeft" align="right" valign="top"><a id="a838039b7e8d038186456f020a3e091bf" name="a838039b7e8d038186456f020a3e091bf"></a>
+std::vector&lt; <a class="el" href="../../d5/db0/classConexion.html">Conexion</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>valorarCasillas</b> (int x, int y, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapaColores, <a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad, int id) const</td></tr>
+<tr class="separator:a838039b7e8d038186456f020a3e091bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e536acca3eaf9f6428bdd2aff585232" id="r_a8e536acca3eaf9f6428bdd2aff585232"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e536acca3eaf9f6428bdd2aff585232">noQuieroMorir</a> (std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa, <a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;e) const</td></tr>
+<tr class="memdesc:a8e536acca3eaf9f6428bdd2aff585232"><td class="mdescLeft">&#160;</td><td class="mdescRight">No Quiero Morir Comprueba si la casilla en la que se encuentra es suficientemente segura El objetivo es saber si en su posicion se pusiese una bomba habria algun lugar libre para escapar Se pone una supuesta bomba en la posicion y se calcula la seguridad alrededor la casilla.  <br /></td></tr>
+<tr class="separator:a8e536acca3eaf9f6428bdd2aff585232"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9e0b7ed085403e109e77dd01af01be4" id="r_ac9e0b7ed085403e109e77dd01af01be4"><td class="memItemLeft" align="right" valign="top"><a id="ac9e0b7ed085403e109e77dd01af01be4" name="ac9e0b7ed085403e109e77dd01af01be4"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>calculoFuegoCercano</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa) const</td></tr>
+<tr class="memdesc:ac9e0b7ed085403e109e77dd01af01be4"><td class="mdescLeft">&#160;</td><td class="mdescRight">JUAN. <br /></td></tr>
+<tr class="separator:ac9e0b7ed085403e109e77dd01af01be4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf2240dca7226341a9969e65f3af9ec0" id="r_aaf2240dca7226341a9969e65f3af9ec0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf2240dca7226341a9969e65f3af9ec0">casillaEstaRodeada</a> (int x, int y, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa) const</td></tr>
+<tr class="memdesc:aaf2240dca7226341a9969e65f3af9ec0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Casilla esta Rodeada Comprueba si la casilla que estamos observando tiene algun bloqoue libre sus 4 direcciones.  <br /></td></tr>
+<tr class="separator:aaf2240dca7226341a9969e65f3af9ec0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Documentación de funciones miembro</h2>
 <a id="a03adcfb7e1ae9352fa7e045597d4ccbb" name="a03adcfb7e1ae9352fa7e045597d4ccbb"></a>
@@ -402,6 +406,402 @@ Gráfico de llamadas a esta función:</div>
 
 </div>
 </div>
+<a id="a0f1b595304878df6b3e005a186fcb847" name="a0f1b595304878df6b3e005a186fcb847"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f1b595304878df6b3e005a186fcb847">&#9670;&#160;</a></span>alcanzaUnPW()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool IASystem::alcanzaUnPW </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>entidad</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; std::vector&lt; int &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>mapa</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Alcanza un PW Busca en todo el mapa si es posible alcanzar al menos un powerup con un camino habil Metodo booleano devuelve true si encuentra y false sino. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td></td></tr>
+    <tr><td class="paramname">entidad</td><td></td></tr>
+    <tr><td class="paramname">mapa</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true </dd>
+<dd>
+false </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/df8/classIASystem_a0f1b595304878df6b3e005a186fcb847_cgraph.png" border="0" usemap="#ad0/df8/classIASystem_a0f1b595304878df6b3e005a186fcb847_cgraph" alt=""/></div>
+<map name="ad0/df8/classIASystem_a0f1b595304878df6b3e005a186fcb847_cgraph" id="ad0/df8/classIASystem_a0f1b595304878df6b3e005a186fcb847_cgraph">
+<area shape="rect" title="Alcanza un PW Busca en todo el mapa si es posible alcanzar al menos un powerup con un camino habil Me..." alt="" coords="5,188,186,216"/>
+<area shape="rect" href="../../d2/da6/classAStar.html#a001c6f7d541949eee038a0548e884630" title="Ejecuta el algoritmo A* para encontrar el camino más corto entre dos nodos en un grafo." alt="" coords="234,188,386,216"/>
+<area shape="poly" title=" " alt="" coords="186,199,218,199,218,204,186,204"/>
+<area shape="rect" href="../../d8/d55/classPathFindingList.html#ab6a7bf423ccf78a5f3358f2b97e23bfa" title="Agrega un nuevo NodoRecord a la lista." alt="" coords="450,5,601,33"/>
+<area shape="poly" title=" " alt="" coords="316,186,359,118,393,78,432,44,443,38,445,42,436,48,396,82,363,121,321,189"/>
+<area shape="rect" href="../../d8/d55/classPathFindingList.html#a6e0b9c357b25ee8555b6755e30781534" title="Verifica si un nodo ya está en la lista." alt="" coords="438,57,613,85"/>
+<area shape="poly" title=" " alt="" coords="322,186,368,141,399,117,433,95,447,89,450,93,435,100,402,121,372,146,326,189"/>
+<area shape="rect" href="../../d8/d55/classPathFindingList.html#a3d13fe0b7b27a48faf2d72521da8a80c" title="Verifica si la lista está vacía." alt="" coords="441,109,610,137"/>
+<area shape="poly" title=" " alt="" coords="342,185,433,147,457,139,458,144,435,152,344,190"/>
+<area shape="rect" href="../../d8/d55/classPathFindingList.html#a8215217356f8fd0b8cdbd75151df64ac" title="Busca un NodoRecord asociado a un nodo específico." alt="" coords="450,161,601,189"/>
+<area shape="poly" title=" " alt="" coords="386,190,434,184,435,189,387,195"/>
+<area shape="rect" href="../../de/d64/classGrafo.html#ae765c2870b429b1d43fe3f93299c34ed" title="Obtiene las conexiones de un nodo." alt="" coords="444,213,607,241"/>
+<area shape="poly" title=" " alt="" coords="387,208,430,213,429,219,386,213"/>
+<area shape="rect" href="../../d5/db0/classConexion.html#a5baf509ee1e1baa2e6fe999ee3ccd60e" title="Obtiene el nodo origen." alt="" coords="454,265,598,293"/>
+<area shape="poly" title=" " alt="" coords="345,214,435,250,459,258,457,263,433,255,343,219"/>
+<area shape="rect" href="../../d8/d55/classPathFindingList.html#a27ec40f42b60a66d425009d97cf37bdc" title="Elimina un NodoRecord de la lista." alt="" coords="437,317,614,345"/>
+<area shape="poly" title=" " alt="" coords="326,214,372,258,402,282,435,302,450,309,447,314,433,307,399,286,369,262,323,218"/>
+<area shape="rect" href="../../d8/d55/classPathFindingList.html#adecc166c060f5f1f14a1c2126444079c" title="Obtiene el NodoRecord con menor costo estimado." alt="" coords="434,369,617,414"/>
+<area shape="poly" title=" " alt="" coords="321,215,365,281,397,320,436,354,442,359,439,363,432,359,394,324,360,284,317,218"/>
+<area shape="rect" href="../../d0/d52/classNodo.html#ae21bcd948e2bec3529d79fb236a47a17" title="Devuelve todas las conexiones salientes." alt="" coords="665,213,826,241"/>
+<area shape="poly" title=" " alt="" coords="607,224,650,224,650,230,607,230"/>
+</map>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/df8/classIASystem_a0f1b595304878df6b3e005a186fcb847_icgraph.png" border="0" usemap="#ad0/df8/classIASystem_a0f1b595304878df6b3e005a186fcb847_icgraph" alt=""/></div>
+<map name="ad0/df8/classIASystem_a0f1b595304878df6b3e005a186fcb847_icgraph" id="ad0/df8/classIASystem_a0f1b595304878df6b3e005a186fcb847_icgraph">
+<area shape="rect" title="Alcanza un PW Busca en todo el mapa si es posible alcanzar al menos un powerup con un camino habil Me..." alt="" coords="468,36,648,64"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a96cab227a1a8b50d36bb880f8d554c26" title="MANU." alt="" coords="265,8,397,36"/>
+<area shape="poly" title=" " alt="" coords="452,39,397,33,398,27,453,34"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a53d2bb061b9f86d5e58f1b22445c35ee" title="MANU." alt="" coords="242,61,420,89"/>
+<area shape="poly" title=" " alt="" coords="453,64,421,68,420,63,452,59"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a9730048e7d7487779077896cb7d7aa2c" title="MANU." alt="" coords="5,5,194,33"/>
+<area shape="poly" title=" " alt="" coords="249,24,194,23,194,18,249,18"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a6ccb266b1f7a28409129e7891034dc18" title="MANU." alt="" coords="5,57,194,102"/>
+<area shape="poly" title=" " alt="" coords="226,80,194,80,194,75,226,74"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="af8773fbbc6f3c1ab6966d7b601a4dc5e" name="af8773fbbc6f3c1ab6966d7b601a4dc5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8773fbbc6f3c1ab6966d7b601a4dc5e">&#9670;&#160;</a></span>bloquesTotales()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float IASystem::bloquesTotales </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; std::vector&lt; int &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>mapa</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bloques Totales Calcula el total de bloques rompibles en el mapa Devuelve un valor entre 0-1. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td></td></tr>
+    <tr><td class="paramname">mapa</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>float 0-1 </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/df8/classIASystem_af8773fbbc6f3c1ab6966d7b601a4dc5e_icgraph.png" border="0" usemap="#ad0/df8/classIASystem_af8773fbbc6f3c1ab6966d7b601a4dc5e_icgraph" alt=""/></div>
+<map name="ad0/df8/classIASystem_af8773fbbc6f3c1ab6966d7b601a4dc5e_icgraph" id="ad0/df8/classIASystem_af8773fbbc6f3c1ab6966d7b601a4dc5e_icgraph">
+<area shape="rect" title="Bloques Totales Calcula el total de bloques rompibles en el mapa Devuelve un valor entre 0&#45;1." alt="" coords="468,36,656,64"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a96cab227a1a8b50d36bb880f8d554c26" title="MANU." alt="" coords="265,8,397,36"/>
+<area shape="poly" title=" " alt="" coords="452,39,397,32,398,27,453,34"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a53d2bb061b9f86d5e58f1b22445c35ee" title="MANU." alt="" coords="242,61,420,89"/>
+<area shape="poly" title=" " alt="" coords="453,64,421,68,420,63,452,59"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a9730048e7d7487779077896cb7d7aa2c" title="MANU." alt="" coords="5,5,194,33"/>
+<area shape="poly" title=" " alt="" coords="249,24,194,23,194,18,249,18"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a6ccb266b1f7a28409129e7891034dc18" title="MANU." alt="" coords="5,57,194,102"/>
+<area shape="poly" title=" " alt="" coords="226,80,194,80,194,75,226,74"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a854ac48c777afd7a72081dd02919ba77" name="a854ac48c777afd7a72081dd02919ba77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a854ac48c777afd7a72081dd02919ba77">&#9670;&#160;</a></span>bombasCercanas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float IASystem::bombasCercanas </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>entidad</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; std::vector&lt; int &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>mapa</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bombas cercanas Calcula la peligrosidad en cuanto a las bombas cercanas. Devuelve un valor entre 0-1. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td></td></tr>
+    <tr><td class="paramname">entidad</td><td></td></tr>
+    <tr><td class="paramname">mapa</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>float 0-1 </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/df8/classIASystem_a854ac48c777afd7a72081dd02919ba77_icgraph.png" border="0" usemap="#ad0/df8/classIASystem_a854ac48c777afd7a72081dd02919ba77_icgraph" alt=""/></div>
+<map name="ad0/df8/classIASystem_a854ac48c777afd7a72081dd02919ba77_icgraph" id="ad0/df8/classIASystem_a854ac48c777afd7a72081dd02919ba77_icgraph">
+<area shape="rect" title="Bombas cercanas Calcula la peligrosidad en cuanto a las bombas cercanas. Devuelve un valor entre 0&#45;1." alt="" coords="703,49,907,77"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a96cab227a1a8b50d36bb880f8d554c26" title="MANU." alt="" coords="265,5,397,33"/>
+<area shape="poly" title=" " alt="" coords="738,48,655,31,518,21,397,20,397,15,518,15,656,26,739,42"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a53d2bb061b9f86d5e58f1b22445c35ee" title="MANU." alt="" coords="242,80,420,108"/>
+<area shape="poly" title=" " alt="" coords="740,84,656,100,533,107,421,104,421,98,533,102,655,95,739,79"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a56474c78386ca149443ea1c0b35f4463" title="Peligrosidad en un Punto Utiliza el calculo de bombas cercanas y enemigos cercanos para calcular la p..." alt="" coords="468,41,655,86"/>
+<area shape="poly" title=" " alt="" coords="688,66,656,66,656,60,688,60"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a9730048e7d7487779077896cb7d7aa2c" title="MANU." alt="" coords="5,5,194,33"/>
+<area shape="poly" title=" " alt="" coords="249,22,194,22,194,16,249,16"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a6ccb266b1f7a28409129e7891034dc18" title="MANU." alt="" coords="5,72,194,116"/>
+<area shape="poly" title=" " alt="" coords="226,96,194,96,194,91,226,91"/>
+<area shape="poly" title=" " alt="" coords="452,45,397,34,398,29,453,40"/>
+<area shape="poly" title=" " alt="" coords="453,80,421,85,420,79,452,75"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a24e9ce0f4e2b0805fa282405c0a2453b" name="a24e9ce0f4e2b0805fa282405c0a2453b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24e9ce0f4e2b0805fa282405c0a2453b">&#9670;&#160;</a></span>calcularEspacioLibre()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float IASystem::calcularEspacioLibre </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>entidad</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; std::vector&lt; int &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>mapa</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calcular Espacio Libre. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td></td></tr>
+    <tr><td class="paramname">entidad</td><td></td></tr>
+    <tr><td class="paramname">mapa</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>float </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/df8/classIASystem_a24e9ce0f4e2b0805fa282405c0a2453b_icgraph.png" border="0" usemap="#ad0/df8/classIASystem_a24e9ce0f4e2b0805fa282405c0a2453b_icgraph" alt=""/></div>
+<map name="ad0/df8/classIASystem_a24e9ce0f4e2b0805fa282405c0a2453b_icgraph" id="ad0/df8/classIASystem_a24e9ce0f4e2b0805fa282405c0a2453b_icgraph">
+<area shape="rect" title="Calcular Espacio Libre." alt="" coords="468,28,660,72"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a96cab227a1a8b50d36bb880f8d554c26" title="MANU." alt="" coords="265,8,397,36"/>
+<area shape="poly" title=" " alt="" coords="452,39,397,32,398,27,453,34"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a53d2bb061b9f86d5e58f1b22445c35ee" title="MANU." alt="" coords="242,61,420,89"/>
+<area shape="poly" title=" " alt="" coords="453,65,421,68,420,63,452,59"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a9730048e7d7487779077896cb7d7aa2c" title="MANU." alt="" coords="5,5,194,33"/>
+<area shape="poly" title=" " alt="" coords="249,24,194,23,194,18,249,18"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a6ccb266b1f7a28409129e7891034dc18" title="MANU." alt="" coords="5,57,194,102"/>
+<area shape="poly" title=" " alt="" coords="226,80,194,80,194,75,226,74"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="aaf2240dca7226341a9969e65f3af9ec0" name="aaf2240dca7226341a9969e65f3af9ec0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf2240dca7226341a9969e65f3af9ec0">&#9670;&#160;</a></span>casillaEstaRodeada()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool IASystem::casillaEstaRodeada </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>mapa</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Casilla esta Rodeada Comprueba si la casilla que estamos observando tiene algun bloqoue libre sus 4 direcciones. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td></td></tr>
+    <tr><td class="paramname">y</td><td></td></tr>
+    <tr><td class="paramname">mapa</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true </dd>
+<dd>
+false </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/df8/classIASystem_aaf2240dca7226341a9969e65f3af9ec0_icgraph.png" border="0" usemap="#ad0/df8/classIASystem_aaf2240dca7226341a9969e65f3af9ec0_icgraph" alt=""/></div>
+<map name="ad0/df8/classIASystem_aaf2240dca7226341a9969e65f3af9ec0_icgraph" id="ad0/df8/classIASystem_aaf2240dca7226341a9969e65f3af9ec0_icgraph">
+<area shape="rect" title="Casilla esta Rodeada Comprueba si la casilla que estamos observando tiene algun bloqoue libre sus 4 d..." alt="" coords="238,5,456,33"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a8e536acca3eaf9f6428bdd2aff585232" title="No Quiero Morir Comprueba si la casilla en la que se encuentra es suficientemente segura El objetivo ..." alt="" coords="5,5,190,33"/>
+<area shape="poly" title=" " alt="" coords="222,22,190,22,190,16,222,16"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ae2c5b00fe60774998ce89ed06d4a1365" name="ae2c5b00fe60774998ce89ed06d4a1365"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2c5b00fe60774998ce89ed06d4a1365">&#9670;&#160;</a></span>distanciaNormalizada()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float IASystem::distanciaNormalizada </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>x1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>y1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>x2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>y2</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Distancia Normalizada Calcula la distancia entre dos puntos+ Devuelve un valor entre 0-1. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x1</td><td></td></tr>
+    <tr><td class="paramname">y1</td><td></td></tr>
+    <tr><td class="paramname">x2</td><td></td></tr>
+    <tr><td class="paramname">y2</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>float 0-1 </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/df8/classIASystem_ae2c5b00fe60774998ce89ed06d4a1365_icgraph.png" border="0" usemap="#ad0/df8/classIASystem_ae2c5b00fe60774998ce89ed06d4a1365_icgraph" alt=""/></div>
+<map name="ad0/df8/classIASystem_ae2c5b00fe60774998ce89ed06d4a1365_icgraph" id="ad0/df8/classIASystem_ae2c5b00fe60774998ce89ed06d4a1365_icgraph">
+<area shape="rect" title="Distancia Normalizada Calcula la distancia entre dos puntos+ Devuelve un valor entre 0&#45;1." alt="" coords="479,5,712,33"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#aaae2be62a30f3ecd2d4578309d5b90e6" title="Take Foco Target Segun su posicion obtiene el objetivo para atacar con el foco El objetivo sera siemp..." alt="" coords="242,5,431,33"/>
+<area shape="poly" title=" " alt="" coords="463,22,432,22,432,16,463,16"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a43cf978d982ca93b3b74a917d870f7a8" title="Mover Foco NPC Calcula la distancia entre el mismo y su objetivo y con el vector se lo pasa a las fis..." alt="" coords="5,5,194,33"/>
+<area shape="poly" title=" " alt="" coords="226,22,194,22,194,16,226,16"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a570a6abe36cc9c7305eb45caed8d0c90" name="a570a6abe36cc9c7305eb45caed8d0c90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a570a6abe36cc9c7305eb45caed8d0c90">&#9670;&#160;</a></span>enemigosCercanos()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float IASystem::enemigosCercanos </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>entidad</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Enemigos Cercanos Recoge los enemigos y calcula lo peligroso en funcion de su cercania. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td></td></tr>
+    <tr><td class="paramname">entidad</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>float </dd></dl>
+<p>Si no hay enemigos return 0</p>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/df8/classIASystem_a570a6abe36cc9c7305eb45caed8d0c90_icgraph.png" border="0" usemap="#ad0/df8/classIASystem_a570a6abe36cc9c7305eb45caed8d0c90_icgraph" alt=""/></div>
+<map name="ad0/df8/classIASystem_a570a6abe36cc9c7305eb45caed8d0c90_icgraph" id="ad0/df8/classIASystem_a570a6abe36cc9c7305eb45caed8d0c90_icgraph">
+<area shape="rect" title="Enemigos Cercanos Recoge los enemigos y calcula lo peligroso en funcion de su cercania." alt="" coords="703,49,919,77"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a96cab227a1a8b50d36bb880f8d554c26" title="MANU." alt="" coords="265,5,397,33"/>
+<area shape="poly" title=" " alt="" coords="742,48,655,31,518,21,397,20,397,15,518,16,656,26,743,42"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a53d2bb061b9f86d5e58f1b22445c35ee" title="MANU." alt="" coords="242,80,420,108"/>
+<area shape="poly" title=" " alt="" coords="745,84,656,100,603,105,562,104,468,100,421,99,421,94,468,95,562,99,603,99,655,95,744,79"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a56474c78386ca149443ea1c0b35f4463" title="Peligrosidad en un Punto Utiliza el calculo de bombas cercanas y enemigos cercanos para calcular la p..." alt="" coords="468,41,655,86"/>
+<area shape="poly" title=" " alt="" coords="688,66,656,66,656,60,688,60"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a9730048e7d7487779077896cb7d7aa2c" title="MANU." alt="" coords="5,5,194,33"/>
+<area shape="poly" title=" " alt="" coords="249,22,194,22,194,16,249,16"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a6ccb266b1f7a28409129e7891034dc18" title="MANU." alt="" coords="5,72,194,116"/>
+<area shape="poly" title=" " alt="" coords="226,96,194,96,194,91,226,91"/>
+<area shape="poly" title=" " alt="" coords="452,45,397,34,398,29,453,40"/>
+<area shape="poly" title=" " alt="" coords="453,80,421,85,420,79,452,75"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="aa8631eb1059093ebaf370384e6807767" name="aa8631eb1059093ebaf370384e6807767"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa8631eb1059093ebaf370384e6807767">&#9670;&#160;</a></span>init()</h2>
 
@@ -424,6 +824,97 @@ Gráfico de llamadas a esta función:</div>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a43cf978d982ca93b3b74a917d870f7a8" name="a43cf978d982ca93b3b74a917d870f7a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43cf978d982ca93b3b74a917d870f7a8">&#9670;&#160;</a></span>moverFocoNpc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IASystem::moverFocoNpc </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>entidad</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Mover <a class="el" href="../../de/d13/classFoco.html">Foco</a> NPC Calcula la distancia entre el mismo y su objetivo y con el vector se lo pasa a las fisicas para poder moverse en la direccion correspondiente Si el objetivo muere antes de completar la accion vuelve a buscar otro objetivo. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td></td></tr>
+    <tr><td class="paramname">entidad</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/df8/classIASystem_a43cf978d982ca93b3b74a917d870f7a8_cgraph.png" border="0" usemap="#ad0/df8/classIASystem_a43cf978d982ca93b3b74a917d870f7a8_cgraph" alt=""/></div>
+<map name="ad0/df8/classIASystem_a43cf978d982ca93b3b74a917d870f7a8_cgraph" id="ad0/df8/classIASystem_a43cf978d982ca93b3b74a917d870f7a8_cgraph">
+<area shape="rect" title="Mover Foco NPC Calcula la distancia entre el mismo y su objetivo y con el vector se lo pasa a las fis..." alt="" coords="5,5,194,33"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#aaae2be62a30f3ecd2d4578309d5b90e6" title="Take Foco Target Segun su posicion obtiene el objetivo para atacar con el foco El objetivo sera siemp..." alt="" coords="242,5,431,33"/>
+<area shape="poly" title=" " alt="" coords="194,16,226,16,226,22,194,22"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#ae2c5b00fe60774998ce89ed06d4a1365" title="Distancia Normalizada Calcula la distancia entre dos puntos+ Devuelve un valor entre 0&#45;1." alt="" coords="479,5,712,33"/>
+<area shape="poly" title=" " alt="" coords="431,16,463,16,463,22,431,22"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a8e536acca3eaf9f6428bdd2aff585232" name="a8e536acca3eaf9f6428bdd2aff585232"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e536acca3eaf9f6428bdd2aff585232">&#9670;&#160;</a></span>noQuieroMorir()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool IASystem::noQuieroMorir </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; std::vector&lt; int &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>mapa</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>e</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>No Quiero Morir Comprueba si la casilla en la que se encuentra es suficientemente segura El objetivo es saber si en su posicion se pusiese una bomba habria algun lugar libre para escapar Se pone una supuesta bomba en la posicion y se calcula la seguridad alrededor la casilla. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mapa</td><td></td></tr>
+    <tr><td class="paramname">em</td><td></td></tr>
+    <tr><td class="paramname">e</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true </dd>
+<dd>
+false </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/df8/classIASystem_a8e536acca3eaf9f6428bdd2aff585232_cgraph.png" border="0" usemap="#ad0/df8/classIASystem_a8e536acca3eaf9f6428bdd2aff585232_cgraph" alt=""/></div>
+<map name="ad0/df8/classIASystem_a8e536acca3eaf9f6428bdd2aff585232_cgraph" id="ad0/df8/classIASystem_a8e536acca3eaf9f6428bdd2aff585232_cgraph">
+<area shape="rect" title="No Quiero Morir Comprueba si la casilla en la que se encuentra es suficientemente segura El objetivo ..." alt="" coords="5,5,190,33"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#aaf2240dca7226341a9969e65f3af9ec0" title="Casilla esta Rodeada Comprueba si la casilla que estamos observando tiene algun bloqoue libre sus 4 d..." alt="" coords="238,5,456,33"/>
+<area shape="poly" title=" " alt="" coords="190,16,222,16,222,22,190,22"/>
+</map>
+</div>
 
 </div>
 </div>
@@ -450,6 +941,295 @@ Gráfico de llamadas a esta función:</div>
   </dd>
 </dl>
 <dl class="section return"><dt>Devuelve</dt><dd>Nodo* </dd></dl>
+
+</div>
+</div>
+<a id="a56474c78386ca149443ea1c0b35f4463" name="a56474c78386ca149443ea1c0b35f4463"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56474c78386ca149443ea1c0b35f4463">&#9670;&#160;</a></span>peligrosidadEnUnPunto()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float IASystem::peligrosidadEnUnPunto </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>entidad</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; std::vector&lt; int &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>mapa</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Peligrosidad en un Punto Utiliza el calculo de bombas cercanas y enemigos cercanos para calcular la peligrosidad general en un punto Devuelve un valor entre 0-1. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td></td></tr>
+    <tr><td class="paramname">entidad</td><td></td></tr>
+    <tr><td class="paramname">mapa</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>float 0-1 </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/df8/classIASystem_a56474c78386ca149443ea1c0b35f4463_cgraph.png" border="0" usemap="#ad0/df8/classIASystem_a56474c78386ca149443ea1c0b35f4463_cgraph" alt=""/></div>
+<map name="ad0/df8/classIASystem_a56474c78386ca149443ea1c0b35f4463_cgraph" id="ad0/df8/classIASystem_a56474c78386ca149443ea1c0b35f4463_cgraph">
+<area shape="rect" title="Peligrosidad en un Punto Utiliza el calculo de bombas cercanas y enemigos cercanos para calcular la p..." alt="" coords="5,24,193,68"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a854ac48c777afd7a72081dd02919ba77" title="Bombas cercanas Calcula la peligrosidad en cuanto a las bombas cercanas. Devuelve un valor entre 0&#45;1." alt="" coords="247,5,450,33"/>
+<area shape="poly" title=" " alt="" coords="193,33,231,29,232,34,194,38"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a570a6abe36cc9c7305eb45caed8d0c90" title="Enemigos Cercanos Recoge los enemigos y calcula lo peligroso en funcion de su cercania." alt="" coords="241,57,456,85"/>
+<area shape="poly" title=" " alt="" coords="194,53,225,56,225,61,193,58"/>
+</map>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/df8/classIASystem_a56474c78386ca149443ea1c0b35f4463_icgraph.png" border="0" usemap="#ad0/df8/classIASystem_a56474c78386ca149443ea1c0b35f4463_icgraph" alt=""/></div>
+<map name="ad0/df8/classIASystem_a56474c78386ca149443ea1c0b35f4463_icgraph" id="ad0/df8/classIASystem_a56474c78386ca149443ea1c0b35f4463_icgraph">
+<area shape="rect" title="Peligrosidad en un Punto Utiliza el calculo de bombas cercanas y enemigos cercanos para calcular la p..." alt="" coords="468,28,655,72"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a96cab227a1a8b50d36bb880f8d554c26" title="MANU." alt="" coords="265,8,397,36"/>
+<area shape="poly" title=" " alt="" coords="452,39,397,33,398,27,453,34"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a53d2bb061b9f86d5e58f1b22445c35ee" title="MANU." alt="" coords="242,61,420,89"/>
+<area shape="poly" title=" " alt="" coords="453,64,421,68,420,63,452,59"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a9730048e7d7487779077896cb7d7aa2c" title="MANU." alt="" coords="5,5,194,33"/>
+<area shape="poly" title=" " alt="" coords="249,24,194,23,194,18,249,18"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a6ccb266b1f7a28409129e7891034dc18" title="MANU." alt="" coords="5,57,194,102"/>
+<area shape="poly" title=" " alt="" coords="226,80,194,80,194,75,226,74"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="aa44424c6395f7b9579534caaa39de9c1" name="aa44424c6395f7b9579534caaa39de9c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa44424c6395f7b9579534caaa39de9c1">&#9670;&#160;</a></span>puntosAlineamientoEscape()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float IASystem::puntosAlineamientoEscape </td>
+          <td>(</td>
+          <td class="paramtype">std::pair&lt; int, int &gt;</td>          <td class="paramname"><span class="paramname"><em>actual</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::pair&lt; int, int &gt;</td>          <td class="paramname"><span class="paramname"><em>vecino</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::pair&lt; int, int &gt;</td>          <td class="paramname"><span class="paramname"><em>velocidad</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Puntos Alineamiento Escape Para calcular el valor de la huida en cada posicion se valora si el tile objetivo esta en la direccion de movimiento actual Parte de la logica de la huida esta en seguir una direccion natural. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">actual</td><td></td></tr>
+    <tr><td class="paramname">vecino</td><td></td></tr>
+    <tr><td class="paramname">velocidad</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>float </dd></dl>
+
+</div>
+</div>
+<a id="a7d07df96c2a212e6253de64338f28384" name="a7d07df96c2a212e6253de64338f28384"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d07df96c2a212e6253de64338f28384">&#9670;&#160;</a></span>puntosDestruccionCruz()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float IASystem::puntosDestruccionCruz </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>mapa</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Puntos destruccion Cruz Valora una casilla por la detruccion que puede ocasionar Si rompe un bloque suma +0.33 Si abre un camino calcula cuanto de grande es la zona a desbloquear y lo suma. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td></td></tr>
+    <tr><td class="paramname">y</td><td></td></tr>
+    <tr><td class="paramname">mapa</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>float </dd></dl>
+
+</div>
+</div>
+<a id="ad17770b592ec51b001a64c31cb342656" name="ad17770b592ec51b001a64c31cb342656"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad17770b592ec51b001a64c31cb342656">&#9670;&#160;</a></span>puntosPowerUp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool IASystem::puntosPowerUp </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>mapa</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Puntos PowerUp Comprueba si hay un power up en ese bloque. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td></td></tr>
+    <tr><td class="paramname">y</td><td></td></tr>
+    <tr><td class="paramname">mapa</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true </dd>
+<dd>
+false </dd></dl>
+
+</div>
+</div>
+<a id="ac066157b23648652ae2595c53b903976" name="ac066157b23648652ae2595c53b903976"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac066157b23648652ae2595c53b903976">&#9670;&#160;</a></span>pwObtenidos()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float IASystem::pwObtenidos </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>entidad</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>PW Obtenidos Recoge el numero de powerUps que tiene un NPC. Devuelve un valor entre 0-1. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td></td></tr>
+    <tr><td class="paramname">entidad</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>float 0-1 </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/df8/classIASystem_ac066157b23648652ae2595c53b903976_icgraph.png" border="0" usemap="#ad0/df8/classIASystem_ac066157b23648652ae2595c53b903976_icgraph" alt=""/></div>
+<map name="ad0/df8/classIASystem_ac066157b23648652ae2595c53b903976_icgraph" id="ad0/df8/classIASystem_ac066157b23648652ae2595c53b903976_icgraph">
+<area shape="rect" title="PW Obtenidos Recoge el numero de powerUps que tiene un NPC. Devuelve un valor entre 0&#45;1." alt="" coords="468,36,644,64"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a96cab227a1a8b50d36bb880f8d554c26" title="MANU." alt="" coords="265,8,397,36"/>
+<area shape="poly" title=" " alt="" coords="452,40,397,33,398,27,453,34"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a53d2bb061b9f86d5e58f1b22445c35ee" title="MANU." alt="" coords="242,61,420,89"/>
+<area shape="poly" title=" " alt="" coords="453,64,421,68,420,62,452,59"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a9730048e7d7487779077896cb7d7aa2c" title="MANU." alt="" coords="5,5,194,33"/>
+<area shape="poly" title=" " alt="" coords="249,24,194,23,194,18,249,18"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a6ccb266b1f7a28409129e7891034dc18" title="MANU." alt="" coords="5,57,194,102"/>
+<area shape="poly" title=" " alt="" coords="226,80,194,80,194,75,226,74"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="aaae2be62a30f3ecd2d4578309d5b90e6" name="aaae2be62a30f3ecd2d4578309d5b90e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaae2be62a30f3ecd2d4578309d5b90e6">&#9670;&#160;</a></span>takeFocoTarget()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int IASystem::takeFocoTarget </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>entidad</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Take <a class="el" href="../../de/d13/classFoco.html">Foco</a> Target Segun su posicion obtiene el objetivo para atacar con el foco El objetivo sera siempre el enemigo mas cercano que no sea el objetivo anterior. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td></td></tr>
+    <tr><td class="paramname">y</td><td></td></tr>
+    <tr><td class="paramname">em</td><td></td></tr>
+    <tr><td class="paramname">entidad</td><td></td></tr>
+    <tr><td class="paramname">pesado</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>int </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/df8/classIASystem_aaae2be62a30f3ecd2d4578309d5b90e6_cgraph.png" border="0" usemap="#ad0/df8/classIASystem_aaae2be62a30f3ecd2d4578309d5b90e6_cgraph" alt=""/></div>
+<map name="ad0/df8/classIASystem_aaae2be62a30f3ecd2d4578309d5b90e6_cgraph" id="ad0/df8/classIASystem_aaae2be62a30f3ecd2d4578309d5b90e6_cgraph">
+<area shape="rect" title="Take Foco Target Segun su posicion obtiene el objetivo para atacar con el foco El objetivo sera siemp..." alt="" coords="5,5,195,33"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#ae2c5b00fe60774998ce89ed06d4a1365" title="Distancia Normalizada Calcula la distancia entre dos puntos+ Devuelve un valor entre 0&#45;1." alt="" coords="243,5,476,33"/>
+<area shape="poly" title=" " alt="" coords="195,16,227,16,227,22,195,22"/>
+</map>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d0/df8/classIASystem_aaae2be62a30f3ecd2d4578309d5b90e6_icgraph.png" border="0" usemap="#ad0/df8/classIASystem_aaae2be62a30f3ecd2d4578309d5b90e6_icgraph" alt=""/></div>
+<map name="ad0/df8/classIASystem_aaae2be62a30f3ecd2d4578309d5b90e6_icgraph" id="ad0/df8/classIASystem_aaae2be62a30f3ecd2d4578309d5b90e6_icgraph">
+<area shape="rect" title="Take Foco Target Segun su posicion obtiene el objetivo para atacar con el foco El objetivo sera siemp..." alt="" coords="242,5,431,33"/>
+<area shape="rect" href="../../d0/df8/classIASystem.html#a43cf978d982ca93b3b74a917d870f7a8" title="Mover Foco NPC Calcula la distancia entre el mismo y su objetivo y con el vector se lo pasa a las fis..." alt="" coords="5,5,194,33"/>
+<area shape="poly" title=" " alt="" coords="226,22,194,22,194,16,226,16"/>
+</map>
+</div>
 
 </div>
 </div>

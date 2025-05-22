@@ -1,5 +1,0 @@
-<map id="AlmondParticula::dibujar" name="AlmondParticula::dibujar">
-<area shape="rect" id="Node000001" title="Dibuja la partícula con los shaders y parámetros proporcionados." alt="" coords="267,5,447,33"/>
-<area shape="rect" id="Node000002" href="$d5/dcc/classBellotaEngine.html#aaeb02d287df0c431aa13ee364336ad09" title="Dibuja una partícula en pantalla.Llama a la funcion de dibujar de la clase particula." alt="" coords="5,5,219,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="251,22,219,22,219,16,251,16"/>
-</map>

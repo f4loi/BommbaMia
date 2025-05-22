@@ -1,7 +1,0 @@
-<map id="Ajustes::init" name="Ajustes::init">
-<area shape="rect" id="Node000001" title="Inicializa la escena." alt="" coords="5,14,104,42"/>
-<area shape="rect" id="Node000002" href="$d6/d29/classAjustes.html#a48a65cbb80177c1c64a0c5352b680f2d" title="Inicializa las variables y estados del menú de ajustes." alt="" coords="152,14,317,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,25,136,25,136,30,104,30"/>
-<area shape="rect" id="Node000003" href="$d4/dc4/structsoundComponent.html#ad952a68c84bea764b49213935d8f3c04" title="Agrega un nuevo evento de sonido al componente." alt="" coords="365,5,572,50"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="317,25,349,25,349,30,317,30"/>
-</map>

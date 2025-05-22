@@ -1,7 +1,0 @@
-<map id="SubMalla::draw" name="SubMalla::draw">
-<area shape="rect" id="Node000001" title="Método de dibujado que hereda de la clase Entidad." alt="" coords="5,32,127,60"/>
-<area shape="rect" id="Node000002" href="$db/ddb/classAlmondNode.html#a2f5019b27b2cd41a5e07247b57768aaa" title="Obtiene la entidad asociada." alt="" coords="175,5,358,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,35,159,31,160,36,128,40"/>
-<area shape="rect" id="Node000003" href="$df/dcd/classAlmondTextura.html#ae7b7b1bf8c2e2f8e59744474d2d8478c" title="Obtiene el ID OpenGL de la textura." alt="" coords="186,57,346,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="128,51,171,56,171,62,127,56"/>
-</map>

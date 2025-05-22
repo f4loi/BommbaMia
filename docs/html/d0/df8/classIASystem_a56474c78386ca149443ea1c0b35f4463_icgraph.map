@@ -1,0 +1,11 @@
+<map id="IASystem::peligrosidadEnUnPunto" name="IASystem::peligrosidadEnUnPunto">
+<area shape="rect" id="Node000001" title="Peligrosidad en un Punto Utiliza el calculo de bombas cercanas y enemigos cercanos para calcular la p..." alt="" coords="468,28,655,72"/>
+<area shape="rect" id="Node000002" href="$d0/df8/classIASystem.html#a96cab227a1a8b50d36bb880f8d554c26" title="MANU." alt="" coords="265,8,397,36"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="452,39,397,33,398,27,453,34"/>
+<area shape="rect" id="Node000004" href="$d0/df8/classIASystem.html#a53d2bb061b9f86d5e58f1b22445c35ee" title="MANU." alt="" coords="242,61,420,89"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="453,64,421,68,420,63,452,59"/>
+<area shape="rect" id="Node000003" href="$d0/df8/classIASystem.html#a9730048e7d7487779077896cb7d7aa2c" title="MANU." alt="" coords="5,5,194,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="249,24,194,23,194,18,249,18"/>
+<area shape="rect" id="Node000005" href="$d0/df8/classIASystem.html#a6ccb266b1f7a28409129e7891034dc18" title="MANU." alt="" coords="5,57,194,102"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="226,80,194,80,194,75,226,74"/>
+</map>

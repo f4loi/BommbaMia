@@ -1,7 +1,0 @@
-<map id="Menu::buscarSonido" name="Menu::buscarSonido">
-<area shape="rect" id="Node000001" title="Busca y retorna la entidad asociada a un sonido específico." alt="" coords="395,5,547,33"/>
-<area shape="rect" id="Node000002" href="$d8/ddb/classMenu.html#abe04cb8607d9459d122e355054511cb2" title="Actualiza la lógica del menú, como la navegación, selección y entradas. Se llama en cada frame." alt="" coords="164,5,347,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="379,22,348,22,348,16,379,16"/>
-<area shape="rect" id="Node000003" href="$d8/ddb/classMenu.html#a0878f621aa4501fe0e8f388c2222ead6" title="Método virtual sobrescrito de Escena. Actualiza el menú en cada frame." alt="" coords="5,5,116,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="148,22,116,22,116,16,148,16"/>
-</map>

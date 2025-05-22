@@ -1,5 +1,5 @@
 <map id="FmodSoundEngine" name="FmodSoundEngine">
-<area shape="rect" id="Node000001" title="Implementación del motor de sonido usando FMOD." alt="" coords="5,81,148,109"/>
-<area shape="rect" id="Node000002" href="$d1/dfe/classAlmondSE.html" title=" " alt="" coords="33,5,120,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,49,79,81,74,81,74,49"/>
+<area shape="rect" id="Node000001" title="Implementación del motor de sonido usando FMOD." alt="" coords="5,349,201,645"/>
+<area shape="rect" id="Node000002" href="$d1/dfe/classAlmondSE.html" title=" " alt="" coords="5,5,201,301"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,316,106,349,101,349,101,316"/>
 </map>

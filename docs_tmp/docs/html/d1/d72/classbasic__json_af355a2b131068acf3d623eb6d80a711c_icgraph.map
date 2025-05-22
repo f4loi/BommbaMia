@@ -1,7 +1,0 @@
-<map id="basic_json::is_object" name="basic_json::is_object">
-<area shape="rect" id="Node000001" title="return whether value is an object" alt="" coords="277,52,432,80"/>
-<area shape="rect" id="Node000002" href="$d1/d72/classbasic__json.html#a8676ac2433fe299b8d420f00a0741395" title=" " alt="" coords="5,5,229,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="261,54,229,49,229,43,262,49"/>
-<area shape="rect" id="Node000003" href="$d1/d72/classbasic__json.html#a693812b31e106dec9166e93d8f6dd7d7" title=" " alt="" coords="30,74,204,136"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="262,84,205,93,204,88,261,79"/>
-</map>

@@ -1,5 +1,0 @@
-<map id="Grafo::getConexiones" name="Grafo::getConexiones">
-<area shape="rect" id="Node000001" title="Obtiene las conexiones de un nodo." alt="" coords="5,5,168,33"/>
-<area shape="rect" id="Node000002" href="$d0/d52/classNodo.html#ae21bcd948e2bec3529d79fb236a47a17" title="Devuelve todas las conexiones salientes." alt="" coords="216,5,376,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,16,200,16,200,22,168,22"/>
-</map>

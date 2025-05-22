@@ -52,7 +52,8 @@ var searchData=
   ['isfinished_49',['isFinished',['../d9/dd0/classIntro.html#a4b1b880057621b4f19e4e7bbc48f206c',1,'Intro']]],
   ['ishovered_50',['isHovered',['../df/d5c/structbuttonComponent.html#a6d24242f654341df6a98cdc176621d79',1,'buttonComponent::isHovered'],['../dd/d0f/structrenderComponent.html#a0d5681dd2f47a6eec6b2b43a22b13782',1,'renderComponent::isHovered']]],
   ['ismouseover_51',['IsMouseOver',['../d0/d4c/classElMotorRaylib.html#a66c378e5e08b7fee413b583a883c179e',1,'ElMotorRaylib']]],
-  ['isplaying_52',['isPlaying',['../d1/d24/structSoundEvent.html#a933c068e012d52e494c7b7385a0a3977',1,'SoundEvent']]],
-  ['isrendering_53',['isRendering',['../dd/d0f/structrenderComponent.html#aa43f84c615f3fef4416aa59ba6c41665',1,'renderComponent']]],
-  ['isvsyncactivo_54',['IsVSyncActivo',['../d5/dcc/classBellotaEngine.html#a8ed8faeafb75944e1589680f137ddc2f',1,'BellotaEngine']]]
+  ['isontileenemy_52',['isOnTileEnemy',['../d0/df8/classIASystem.html#a5dde17cb3b993caa87c1e3809976f770',1,'IASystem']]],
+  ['isplaying_53',['isPlaying',['../d1/d24/structSoundEvent.html#a933c068e012d52e494c7b7385a0a3977',1,'SoundEvent']]],
+  ['isrendering_54',['isRendering',['../dd/d0f/structrenderComponent.html#aa43f84c615f3fef4416aa59ba6c41665',1,'renderComponent']]],
+  ['isvsyncactivo_55',['IsVSyncActivo',['../d5/dcc/classBellotaEngine.html#a8ed8faeafb75944e1589680f137ddc2f',1,'BellotaEngine']]]
 ];

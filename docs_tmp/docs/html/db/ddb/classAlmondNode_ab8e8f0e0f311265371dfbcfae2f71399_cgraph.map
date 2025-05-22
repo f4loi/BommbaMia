@@ -1,7 +1,0 @@
-<map id="AlmondNode::recorrer" name="AlmondNode::recorrer">
-<area shape="rect" id="Node000001" title="Recorre el árbol de nodos aplicando transformaciones y dibujando entidades." alt="" coords="5,32,170,60"/>
-<area shape="rect" id="Node000002" href="$db/ddb/classAlmondNode.html#a4c35736be731a11bcb90bbd991c8d678" title="Constructor por defecto." alt="" coords="222,5,419,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,34,206,30,207,35,170,39"/>
-<area shape="rect" id="Node000003" href="$db/ddb/classAlmondNode.html#a40fa31f6ba9cc7c46c924c0d463d2682" title="Calcula la matriz de transformación local." alt="" coords="218,57,423,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="170,52,202,56,202,61,170,57"/>
-</map>

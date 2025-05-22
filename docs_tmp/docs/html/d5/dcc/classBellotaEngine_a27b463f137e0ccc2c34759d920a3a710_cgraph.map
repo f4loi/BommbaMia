@@ -1,5 +1,0 @@
-<map id="BellotaEngine::DibujarCubos" name="BellotaEngine::DibujarCubos">
-<area shape="rect" id="Node000001" title="Dibuja un cubo con las dimensiones, posición y color especificados DEBUGGER." alt="" coords="5,5,212,33"/>
-<area shape="rect" id="Node000002" href="$d4/d77/classAlmondShader.html#aded14087d968da1c81fca03152a1ca56" title="Devuelve el ID del shader compilado." alt="" coords="260,5,450,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="212,16,244,16,244,22,212,22"/>
-</map>

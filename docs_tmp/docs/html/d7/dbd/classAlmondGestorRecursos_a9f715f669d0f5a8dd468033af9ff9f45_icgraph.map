@@ -1,5 +1,0 @@
-<map id="AlmondGestorRecursos::getRecurso" name="AlmondGestorRecursos::getRecurso">
-<area shape="rect" id="Node000001" title="Devuelve un recurso del tipo especificado, reutilizándolo si ya fue cargado." alt="" coords="227,5,400,50"/>
-<area shape="rect" id="Node000002" href="$d7/dbd/classAlmondGestorRecursos.html#aaa16e9dabe7f88eb8b1cf680a66e34fe" title="Crea o devuelve un material con parámetros personalizados." alt="" coords="5,5,179,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,30,179,30,179,25,211,25"/>
-</map>

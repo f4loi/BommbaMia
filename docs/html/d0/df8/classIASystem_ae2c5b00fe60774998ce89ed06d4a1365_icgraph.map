@@ -1,0 +1,7 @@
+<map id="IASystem::distanciaNormalizada" name="IASystem::distanciaNormalizada">
+<area shape="rect" id="Node000001" title="Distancia Normalizada Calcula la distancia entre dos puntos+ Devuelve un valor entre 0&#45;1." alt="" coords="479,5,712,33"/>
+<area shape="rect" id="Node000002" href="$d0/df8/classIASystem.html#aaae2be62a30f3ecd2d4578309d5b90e6" title="Take Foco Target Segun su posicion obtiene el objetivo para atacar con el foco El objetivo sera siemp..." alt="" coords="242,5,431,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="463,22,432,22,432,16,463,16"/>
+<area shape="rect" id="Node000003" href="$d0/df8/classIASystem.html#a43cf978d982ca93b3b74a917d870f7a8" title="Mover Foco NPC Calcula la distancia entre el mismo y su objetivo y con el vector se lo pasa a las fis..." alt="" coords="5,5,194,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="226,22,194,22,194,16,226,16"/>
+</map>

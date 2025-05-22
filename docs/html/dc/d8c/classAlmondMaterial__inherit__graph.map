@@ -1,5 +1,5 @@
 <map id="AlmondMaterial" name="AlmondMaterial">
-<area shape="rect" id="Node000001" title="Representa un material en el sistema de renderizado, incluyendo colores y texturas." alt="" coords="5,81,131,109"/>
-<area shape="rect" id="Node000002" href="$db/d82/classAlmondRecurso.html" title="AlmondRecurso Clase base abstracta para todos los recursos del sistema Almond." alt="" coords="6,5,130,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="71,49,71,81,65,81,65,49"/>
+<area shape="rect" id="Node000001" title="Representa un material en el sistema de renderizado, incluyendo colores y texturas." alt="" coords="5,193,157,689"/>
+<area shape="rect" id="Node000002" href="$db/d82/classAlmondRecurso.html" title="AlmondRecurso Clase base abstracta para todos los recursos del sistema Almond." alt="" coords="6,5,156,145"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,159,84,193,79,193,79,159"/>
 </map>

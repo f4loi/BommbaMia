@@ -1,7 +1,0 @@
-<map id="json_pointer::pop_back" name="json_pointer::pop_back">
-<area shape="rect" id="Node000001" title="remove last reference token" alt="" coords="228,52,399,80"/>
-<area shape="rect" id="Node000002" href="$d2/de9/classjson__pointer.html#aa03c0c1206e171342d27a4583258858b" title="returns the parent of this JSON pointer" alt="" coords="17,5,168,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="215,52,168,44,169,38,216,47"/>
-<area shape="rect" id="Node000003" href="$d1/d72/classbasic__json.html#a693812b31e106dec9166e93d8f6dd7d7" title=" " alt="" coords="5,74,180,136"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="216,86,181,92,180,87,215,81"/>
-</map>

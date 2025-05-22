@@ -1,9 +1,13 @@
 <map id="ElMotorRaylib::DibujarTextos" name="ElMotorRaylib::DibujarTextos">
-<area shape="rect" id="Node000001" title="Dibuja texto en pantalla.Esta funcion se usaba con raylib." alt="" coords="741,14,951,42"/>
-<area shape="rect" id="Node000002" href="$d0/d4c/classElMotorRaylib.html#aafc7815878839cde07b537a0be874fc7" title="Renderiza el tiempo restante del juego en pantalla." alt="" coords="491,5,693,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="726,30,694,30,694,25,726,25"/>
-<area shape="rect" id="Node000003" href="$d0/d4c/classElMotorRaylib.html#a1bed85ee6abe62fd2fbd954185e0e89b" title="Renderiza el HUD del juego, incluyendo un contador de tiempo y otros elementos gráficos." alt="" coords="257,14,443,42"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="475,30,443,30,443,25,475,25"/>
-<area shape="rect" id="Node000004" href="$d0/d4c/classElMotorRaylib.html#ab560a86ca378741c2eee692ff35e2ecc" title="Inicializa todos los elementos del juego, incluyendo mapa, entidades, HUD y efectos visuales...." alt="" coords="5,14,209,42"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="241,30,209,30,209,25,241,25"/>
+<area shape="rect" id="Node000001" title="Dibuja texto en pantalla.Esta funcion se usaba con raylib." alt="" coords="741,44,951,72"/>
+<area shape="rect" id="Node000002" href="$d0/d4c/classElMotorRaylib.html#ad35bf6e1f5235d9baa3d8df7a98c149e" title="Renderiza el HUD del juego en modo pintura, incluyendo un contador de tiempo y otros elementos gráfic..." alt="" coords="257,5,443,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="726,54,443,36,443,31,726,48"/>
+<area shape="rect" id="Node000004" href="$d0/d4c/classElMotorRaylib.html#aafc7815878839cde07b537a0be874fc7" title="Renderiza el tiempo restante del juego en pantalla." alt="" coords="491,65,693,110"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="726,75,694,79,693,73,725,70"/>
+<area shape="rect" id="Node000003" href="$d0/d4c/classElMotorRaylib.html#ab560a86ca378741c2eee692ff35e2ecc" title="Inicializa todos los elementos del juego, incluyendo mapa, entidades, HUD y efectos visuales...." alt="" coords="5,44,209,72"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="242,44,209,48,209,43,241,39"/>
+<area shape="poly" id="edge6_Node000004_Node000002" title=" " alt="" coords="484,64,442,53,443,48,485,59"/>
+<area shape="rect" id="Node000005" href="$d0/d4c/classElMotorRaylib.html#a1bed85ee6abe62fd2fbd954185e0e89b" title="Renderiza el HUD del juego, incluyendo un contador de tiempo y otros elementos gráficos." alt="" coords="257,74,443,102"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="475,90,443,90,443,85,475,85"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="241,77,209,73,209,68,242,72"/>
 </map>

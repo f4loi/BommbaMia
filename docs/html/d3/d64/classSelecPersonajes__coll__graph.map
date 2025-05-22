@@ -1,8 +1,8 @@
 <map id="SelecPersonajes" name="SelecPersonajes">
-<area shape="rect" id="Node000001" title="Clase que representa la escena de selección de personajes." alt="" coords="5,98,133,126"/>
-<area shape="rect" id="Node000002" href="$df/db9/classEscena.html" title="Clase base abstracta para una escena del juego." alt="" coords="79,5,147,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,47,90,58,75,98,70,96,85,56,92,44"/>
-<area shape="rect" id="Node000003" href="$d5/d9e/classSceneManager.html" title="Declaración de la clase SceneManager, que controla las escenas del juego." alt="" coords="185,98,302,126"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="107,48,107,61,111,72,122,80,139,88,185,99,184,104,138,93,119,85,107,76,101,62,101,48"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="247,83,245,70,240,59,221,42,197,31,171,25,147,22,147,17,172,19,199,26,224,37,244,55,250,68,252,82"/>
+<area shape="rect" id="Node000001" title="Clase que representa la escena de selección de personajes." alt="" coords="5,254,230,550"/>
+<area shape="rect" id="Node000002" href="$df/db9/classEscena.html" title="Clase base abstracta para una escena del juego." alt="" coords="89,5,235,189"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="141,204,139,214,133,255,128,254,134,213,135,204"/>
+<area shape="rect" id="Node000003" href="$d5/d9e/classSceneManager.html" title="Declaración de la clase SceneManager, que controla las escenas del juego." alt="" coords="256,288,400,516"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="146,189,150,210,160,229,168,237,177,241,197,242,219,242,243,252,265,273,262,277,240,257,218,248,197,248,176,246,165,242,155,232,145,212,141,190"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="323,288,315,250,300,215,276,182,246,155,250,151,280,179,304,212,320,249,329,287"/>
 </map>

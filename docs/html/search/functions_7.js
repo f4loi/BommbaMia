@@ -41,5 +41,6 @@ var searchData=
   ['irrompiblecollision_38',['irrompibleCollision',['../db/d60/classCollisionController.html#a69c085cfa7503005771715d8e48f5b67',1,'CollisionController']]],
   ['isfinished_39',['isFinished',['../d9/dd0/classIntro.html#a4b1b880057621b4f19e4e7bbc48f206c',1,'Intro']]],
   ['ismouseover_40',['IsMouseOver',['../d0/d4c/classElMotorRaylib.html#a66c378e5e08b7fee413b583a883c179e',1,'ElMotorRaylib']]],
-  ['isvsyncactivo_41',['IsVSyncActivo',['../d5/dcc/classBellotaEngine.html#a8ed8faeafb75944e1589680f137ddc2f',1,'BellotaEngine']]]
+  ['isontileenemy_41',['isOnTileEnemy',['../d0/df8/classIASystem.html#a5dde17cb3b993caa87c1e3809976f770',1,'IASystem']]],
+  ['isvsyncactivo_42',['IsVSyncActivo',['../d5/dcc/classBellotaEngine.html#a8ed8faeafb75944e1589680f137ddc2f',1,'BellotaEngine']]]
 ];

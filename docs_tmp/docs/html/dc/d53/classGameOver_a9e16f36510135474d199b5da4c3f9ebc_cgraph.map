@@ -1,5 +1,0 @@
-<map id="GameOver::bucleGameOverRender" name="GameOver::bucleGameOverRender">
-<area shape="rect" id="Node000001" title="Renderiza la escena Game Over." alt="" coords="5,5,256,33"/>
-<area shape="rect" id="Node000002" href="$d5/dcc/classBellotaEngine.html#aafee49bcf7483366c6447760729a5b54" title="Limpia la pantalla con un color específico." alt="" coords="304,5,521,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="256,16,288,16,288,22,256,22"/>
-</map>

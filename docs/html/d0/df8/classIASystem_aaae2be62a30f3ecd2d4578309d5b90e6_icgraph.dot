@@ -1,0 +1,11 @@
+digraph "IASystem::takeFocoTarget"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  rankdir="RL";
+  Node1 [id="Node000001",label="IASystem::takeFocoTarget",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Take Foco Target Segun su posicion obtiene el objetivo para atacar con el foco El objetivo sera siemp..."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="IASystem::moverFocoNpc",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/df8/classIASystem.html#a43cf978d982ca93b3b74a917d870f7a8",tooltip="Mover Foco NPC Calcula la distancia entre el mismo y su objetivo y con el vector se lo pasa a las fis..."];
+}

@@ -1,5 +1,0 @@
-<map id="SelecPersonajes" name="SelecPersonajes">
-<area shape="rect" id="Node000001" title="Clase que representa la escena de selección de personajes." alt="" coords="5,81,133,109"/>
-<area shape="rect" id="Node000002" href="$df/db9/classEscena.html" title="Clase base abstracta para una escena del juego." alt="" coords="35,5,103,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="72,49,72,81,66,81,66,49"/>
-</map>

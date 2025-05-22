@@ -1,7 +1,0 @@
-<map id="BellotaEngine::PrecargarRecursosMalla" name="BellotaEngine::PrecargarRecursosMalla">
-<area shape="rect" id="Node000001" title="Precarga los recursos de una malla 3D, esta funcion solicita los recursos al gestor para que este los..." alt="" coords="377,5,558,50"/>
-<area shape="rect" id="Node000002" href="$d9/dd0/classIntro.html#a902507b981e6337f3841259184f1815c" title="Actualiza la lógica de la escena de introducción." alt="" coords="158,14,329,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="362,30,329,30,329,25,362,25"/>
-<area shape="rect" id="Node000003" href="$d9/dd0/classIntro.html#a69e1a29f4a48ed8ba3bd6908d1888ed2" title="Implementación del método virtual de Escena para actualización." alt="" coords="5,14,110,42"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="142,30,110,30,110,25,142,25"/>
-</map>

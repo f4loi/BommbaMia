@@ -1,5 +1,0 @@
-<map id="Seleccion::update" name="Seleccion::update">
-<area shape="rect" id="Node000001" title="Actualización por frame de la escena. Llama al método que contiene la lógica de actualización." alt="" coords="5,14,142,42"/>
-<area shape="rect" id="Node000002" href="$d8/d51/classSeleccion.html#a16d24333e7d71448d5a90b6e67c94397" title="Actualiza la lógica de la escena de selección. Se llama cada frame para procesar entradas y estados." alt="" coords="190,5,378,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,25,174,25,174,30,142,30"/>
-</map>

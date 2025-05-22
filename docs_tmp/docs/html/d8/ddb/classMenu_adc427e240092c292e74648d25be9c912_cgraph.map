@@ -1,7 +1,0 @@
-<map id="Menu::render" name="Menu::render">
-<area shape="rect" id="Node000001" title="Método virtual sobrescrito de Escena. Renderiza el menú en cada frame." alt="" coords="5,5,113,33"/>
-<area shape="rect" id="Node000002" href="$d8/ddb/classMenu.html#acd82265d8fe0b4b6e1bae1439794d258" title="Renderiza todos los elementos visuales del menú. Se llama en cada frame después de la actualización." alt="" coords="161,5,343,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,16,145,16,145,22,113,22"/>
-<area shape="rect" id="Node000003" href="$d5/dcc/classBellotaEngine.html#aafee49bcf7483366c6447760729a5b54" title="Limpia la pantalla con un color específico." alt="" coords="391,5,608,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="343,16,375,16,375,22,343,22"/>
-</map>

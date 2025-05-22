@@ -1,7 +1,7 @@
 <map id="AtacarPintura" name="AtacarPintura">
-<area shape="rect" id="Node000001" title=" " alt="" coords="17,157,126,184"/>
-<area shape="rect" id="Node000002" href="$db/ddf/classNodoPrimerNivel.html" title=" " alt="" coords="5,81,138,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="74,124,74,156,69,156,69,124"/>
-<area shape="rect" id="Node000003" href="$d1/df3/classNodoUB.html" title=" " alt="" coords="34,5,109,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="74,49,74,81,69,81,69,49"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="17,536,153,631"/>
+<area shape="rect" id="Node000002" href="$db/ddf/classNodoPrimerNivel.html" title=" " alt="" coords="5,282,164,488"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,503,88,536,82,536,82,503"/>
+<area shape="rect" id="Node000003" href="$d1/df3/classNodoUB.html" title=" " alt="" coords="9,5,160,234"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="88,249,88,282,82,282,82,249"/>
 </map>

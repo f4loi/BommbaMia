@@ -1,0 +1,15 @@
+<map id="IASystem::enemigosCercanos" name="IASystem::enemigosCercanos">
+<area shape="rect" id="Node000001" title="Enemigos Cercanos Recoge los enemigos y calcula lo peligroso en funcion de su cercania." alt="" coords="703,49,919,77"/>
+<area shape="rect" id="Node000002" href="$d0/df8/classIASystem.html#a96cab227a1a8b50d36bb880f8d554c26" title="MANU." alt="" coords="265,5,397,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="742,48,655,31,518,21,397,20,397,15,518,16,656,26,743,42"/>
+<area shape="rect" id="Node000004" href="$d0/df8/classIASystem.html#a53d2bb061b9f86d5e58f1b22445c35ee" title="MANU." alt="" coords="242,80,420,108"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="745,84,656,100,603,105,562,104,468,100,421,99,421,94,468,95,562,99,603,99,655,95,744,79"/>
+<area shape="rect" id="Node000006" href="$d0/df8/classIASystem.html#a56474c78386ca149443ea1c0b35f4463" title="Peligrosidad en un Punto Utiliza el calculo de bombas cercanas y enemigos cercanos para calcular la p..." alt="" coords="468,41,655,86"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="688,66,656,66,656,60,688,60"/>
+<area shape="rect" id="Node000003" href="$d0/df8/classIASystem.html#a9730048e7d7487779077896cb7d7aa2c" title="MANU." alt="" coords="5,5,194,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="249,22,194,22,194,16,249,16"/>
+<area shape="rect" id="Node000005" href="$d0/df8/classIASystem.html#a6ccb266b1f7a28409129e7891034dc18" title="MANU." alt="" coords="5,72,194,116"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="226,96,194,96,194,91,226,91"/>
+<area shape="poly" id="edge6_Node000006_Node000002" title=" " alt="" coords="452,45,397,34,398,29,453,40"/>
+<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="453,80,421,85,420,79,452,75"/>
+</map>

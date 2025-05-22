@@ -1,8 +1,8 @@
 <map id="GameOver" name="GameOver">
-<area shape="rect" id="Node000001" title="&lt; Motor gráfico" alt="" coords="5,98,97,126"/>
-<area shape="rect" id="Node000002" href="$df/db9/classEscena.html" title="Clase base abstracta para una escena del juego." alt="" coords="61,5,129,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,47,72,58,57,98,52,96,67,56,74,44"/>
-<area shape="rect" id="Node000003" href="$d5/d9e/classSceneManager.html" title="Declaración de la clase SceneManager, que controla las escenas del juego." alt="" coords="158,98,275,126"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="89,48,89,61,93,73,106,85,122,95,158,106,156,111,120,100,103,89,89,75,83,62,83,48"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="225,83,226,70,222,59,203,41,179,30,153,25,129,22,130,17,154,19,181,25,206,37,227,55,232,69,231,84"/>
+<area shape="rect" id="Node000001" title="&lt; Motor gráfico" alt="" coords="5,254,194,505"/>
+<area shape="rect" id="Node000002" href="$df/db9/classEscena.html" title="Clase base abstracta para una escena del juego." alt="" coords="71,5,217,189"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,204,121,214,115,255,110,254,116,213,117,204"/>
+<area shape="rect" id="Node000003" href="$d5/d9e/classSceneManager.html" title="Declaración de la clase SceneManager, que controla las escenas del juego." alt="" coords="229,266,373,494"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="129,189,132,210,142,229,155,240,171,242,188,244,208,252,219,260,215,265,205,257,187,249,170,248,153,245,137,232,127,212,123,190"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="299,266,292,240,282,215,258,182,228,153,232,149,262,178,286,212,297,238,304,265"/>
 </map>

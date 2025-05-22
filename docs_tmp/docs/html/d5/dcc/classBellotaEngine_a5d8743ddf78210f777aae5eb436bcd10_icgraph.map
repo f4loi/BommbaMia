@@ -1,7 +1,0 @@
-<map id="BellotaEngine::inicializarMotor" name="BellotaEngine::inicializarMotor">
-<area shape="rect" id="Node000001" title="Inicializa todos los componentes del motor." alt="" coords="263,24,445,68"/>
-<area shape="rect" id="Node000002" href="$d5/dcc/classBellotaEngine.html#a1b4d7197df1c187a57228d8b5bef9835" title="Constructor por defecto." alt="" coords="5,5,215,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="247,37,215,33,216,28,247,31"/>
-<area shape="rect" id="Node000003" href="$d5/dcc/classBellotaEngine.html#a87a0427477a0dbf405be3c1e26c1d401" title="Constructor de BellotaEngine." alt="" coords="5,57,215,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="247,60,216,63,215,58,247,54"/>
-</map>

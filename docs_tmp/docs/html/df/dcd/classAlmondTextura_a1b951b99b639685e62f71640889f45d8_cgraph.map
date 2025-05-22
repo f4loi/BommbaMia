@@ -1,5 +1,0 @@
-<map id="AlmondTextura::AlmondTextura" name="AlmondTextura::AlmondTextura">
-<area shape="rect" id="Node000001" title="Constructor que permite cargar la textura directamente desde un archivo." alt="" coords="5,5,231,33"/>
-<area shape="rect" id="Node000002" href="$df/dcd/classAlmondTextura.html#aad0f294bf8609d519eca57964f1b9516" title="Carga una textura desde un archivo sobrescribiendo la funcion de la clase padre." alt="" coords="279,5,494,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,16,263,16,263,22,231,22"/>
-</map>

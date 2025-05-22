@@ -1,7 +1,0 @@
-<map id="json_pointer::to_string" name="json_pointer::to_string">
-<area shape="rect" id="Node000001" title="return a string representation of the JSON pointer" alt="" coords="240,44,406,72"/>
-<area shape="rect" id="Node000002" href="$d2/de9/classjson__pointer.html#a97364e516620b02f1049f847b2ad43c9" title="return a string representation of the JSON pointer" alt="" coords="16,5,181,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="224,48,181,42,181,36,225,42"/>
-<area shape="rect" id="Node000003" href="$d2/de9/classjson__pointer.html#ad4140db2dd2f347f46f3abae0fc2156f" title="write string representation of the JSON pointer to stream" alt="" coords="5,74,192,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="225,74,193,78,192,73,224,69"/>
-</map>

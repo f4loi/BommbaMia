@@ -1,8 +1,0 @@
-<map id="Ajustes" name="Ajustes">
-<area shape="rect" id="Node000001" title="Escena del menú de ajustes del juego." alt="" coords="5,98,75,126"/>
-<area shape="rect" id="Node000002" href="$df/db9/classEscena.html" title="Clase base abstracta para una escena del juego." alt="" coords="50,5,118,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="67,47,61,58,46,98,41,96,56,56,63,44"/>
-<area shape="rect" id="Node000003" href="$d5/d9e/classSceneManager.html" title="Declaración de la clase SceneManager, que controla las escenas del juego." alt="" coords="141,98,259,126"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="78,48,78,61,82,73,94,85,108,94,142,105,140,110,106,98,91,89,78,75,72,62,72,48"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="213,83,215,70,211,58,192,41,168,30,142,25,118,22,119,17,143,19,170,25,195,37,216,56,220,70,218,84"/>
-</map>

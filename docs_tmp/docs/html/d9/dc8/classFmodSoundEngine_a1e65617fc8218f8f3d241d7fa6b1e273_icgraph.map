@@ -1,5 +1,0 @@
-<map id="FmodSoundEngine::loadAllBanks" name="FmodSoundEngine::loadAllBanks">
-<area shape="rect" id="Node000001" title="Carga todos los bancos definidos en un archivo JSON." alt="" coords="225,5,420,50"/>
-<area shape="rect" id="Node000002" href="$d9/dc8/classFmodSoundEngine.html#a9ca095c80bd035b8ce09e370aa3ef1bc" title="Inicializa el sistema FMOD y carga configuración." alt="" coords="5,14,177,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,30,177,30,177,25,209,25"/>
-</map>

@@ -23,6 +23,7 @@ var classElMotorRaylib =
     [ "dibujaEntidad", "d0/d4c/classElMotorRaylib.html#a1828280124455421b7fc0bb249ccb58f", null ],
     [ "dibujaGameover", "d0/d4c/classElMotorRaylib.html#ab46ae4aab01cfbf800a1ce24396d67d0", null ],
     [ "dibujaHud", "d0/d4c/classElMotorRaylib.html#a1bed85ee6abe62fd2fbd954185e0e89b", null ],
+    [ "dibujaHudPintura", "d0/d4c/classElMotorRaylib.html#ad35bf6e1f5235d9baa3d8df7a98c149e", null ],
     [ "dibujaMapa", "d0/d4c/classElMotorRaylib.html#a5e78218785c98efc81d40c0c84af1cfd", null ],
     [ "DibujarCubo", "d0/d4c/classElMotorRaylib.html#a435d600bac9e1b61abb0b7b8c73db640", null ],
     [ "DibujarRectangulo", "d0/d4c/classElMotorRaylib.html#a28195518c79e4f463de4018e6c203b66", null ],

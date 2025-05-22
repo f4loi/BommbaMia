@@ -1,5 +1,5 @@
 <map id="CrearCamino" name="CrearCamino">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,81,112,109"/>
-<area shape="rect" id="Node000002" href="$d1/df3/classNodoUB.html" title=" " alt="" coords="21,5,96,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="61,49,61,81,56,81,56,49"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="20,282,142,377"/>
+<area shape="rect" id="Node000002" href="$d1/df3/classNodoUB.html" title=" " alt="" coords="5,5,156,234"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,249,84,282,78,282,78,249"/>
 </map>

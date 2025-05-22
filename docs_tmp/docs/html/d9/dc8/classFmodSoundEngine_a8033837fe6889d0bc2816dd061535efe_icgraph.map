@@ -1,5 +1,0 @@
-<map id="FmodSoundEngine::shutdown" name="FmodSoundEngine::shutdown">
-<area shape="rect" id="Node000001" title="Finaliza el sistema FMOD y libera recursos." alt="" coords="292,14,505,42"/>
-<area shape="rect" id="Node000002" href="$d9/dc8/classFmodSoundEngine.html#a356876196629a1711f58814be3bf9804" title="Destructor." alt="" coords="5,5,244,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="276,30,244,30,244,25,276,25"/>
-</map>

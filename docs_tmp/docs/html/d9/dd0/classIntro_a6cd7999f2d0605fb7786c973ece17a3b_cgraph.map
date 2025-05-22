@@ -1,7 +1,0 @@
-<map id="Intro::init" name="Intro::init">
-<area shape="rect" id="Node000001" title="Implementación del método virtual de Escena para inicialización." alt="" coords="5,14,86,42"/>
-<area shape="rect" id="Node000002" href="$d9/dd0/classIntro.html#a4f503a4a910fb8353a1d7bbf52f6d151" title="Inicializa las variables y estados de la intro." alt="" coords="134,14,263,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="86,25,118,25,118,30,86,30"/>
-<area shape="rect" id="Node000003" href="$d4/dc4/structsoundComponent.html#ad952a68c84bea764b49213935d8f3c04" title="Agrega un nuevo evento de sonido al componente." alt="" coords="311,5,518,50"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="263,25,295,25,295,30,263,30"/>
-</map>

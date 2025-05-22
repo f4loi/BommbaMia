@@ -1,6 +1,0 @@
-<map id="Escena" name="Escena">
-<area shape="rect" id="Node000001" title="Clase base abstracta para una escena del juego." alt="" coords="58,5,126,33"/>
-<area shape="rect" id="Node000002" href="$d5/d9e/classSceneManager.html" title="Declaración de la clase SceneManager, que controla las escenas del juego." alt="" coords="33,98,151,126"/>
-<area shape="poly" id="edge2_Node000002_Node000001" title=" " alt="" coords="45,34,26,44,12,58,9,69,14,79,43,95,40,100,10,83,3,70,7,56,23,39,42,29"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,87,141,73,142,66,140,58,131,46,118,36,121,31,134,42,145,56,147,66,145,75,133,90"/>
-</map>

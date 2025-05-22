@@ -1,5 +1,0 @@
-<map id="FmodSoundEngine::unloadBanksForScene" name="FmodSoundEngine::unloadBanksForScene">
-<area shape="rect" id="Node000001" title="Descarga bancos de sonido de una escena leyendo un archivo JSON." alt="" coords="5,5,240,50"/>
-<area shape="rect" id="Node000002" href="$d9/dc8/classFmodSoundEngine.html#a972e290cd335fca1b472eb05616c1a50" title="Descarga un banco de sonido." alt="" coords="288,14,515,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="240,25,272,25,272,30,240,30"/>
-</map>

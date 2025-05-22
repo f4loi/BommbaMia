@@ -1,7 +1,0 @@
-<map id="AlmondShader::cargarShadersDesdeArchivo" name="AlmondShader::cargarShadersDesdeArchivo">
-<area shape="rect" id="Node000001" title="Lee el archivo fuente y extrae el código del shader." alt="" coords="533,5,750,50"/>
-<area shape="rect" id="Node000002" href="$d4/d77/classAlmondShader.html#a413d99eaeb21615489930d000cdec3d4" title="Sobrescribe la funcion de la clase recurso.Carga y compila un shader desde el archivo dado." alt="" coords="273,14,485,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="517,30,485,30,485,25,517,25"/>
-<area shape="rect" id="Node000003" href="$d4/d77/classAlmondShader.html#a8712f7c448fa027de56b4bf93de9e6ef" title="Constructor que permite inicializar directamente con el nombre del shader." alt="" coords="5,14,225,42"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="257,30,225,30,225,25,257,25"/>
-</map>

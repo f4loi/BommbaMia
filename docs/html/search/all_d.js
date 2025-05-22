@@ -28,6 +28,7 @@ var searchData=
   ['moverfoco_25',['MoverFoco',['../d3/d77/classMoverFoco.html',1,'']]],
   ['moverfoco_26',['moverFoco',['../d0/d78/classMovementController.html#ab9b48898f8d2f869b9eee20b47420232',1,'MovementController']]],
   ['moverfoconpc_27',['moverFocoNPC',['../d0/d78/classMovementController.html#a245c7b574aad2a6b66e2c06046fcd584',1,'MovementController']]],
-  ['movernpc_28',['MoverNPC',['../da/d6c/classMoverNPC.html',1,'']]],
-  ['movernpc_29',['moverNPC',['../d0/d78/classMovementController.html#af227c08e2760a31d02524885deb9596b',1,'MovementController']]]
+  ['moverfoconpc_28',['moverFocoNpc',['../d0/df8/classIASystem.html#a43cf978d982ca93b3b74a917d870f7a8',1,'IASystem']]],
+  ['movernpc_29',['MoverNPC',['../da/d6c/classMoverNPC.html',1,'']]],
+  ['movernpc_30',['moverNPC',['../d0/d78/classMovementController.html#af227c08e2760a31d02524885deb9596b',1,'MovementController']]]
 ];

@@ -1,5 +1,0 @@
-<map id="Grafo::buscarIdNidoPorPos" name="Grafo::buscarIdNidoPorPos">
-<area shape="rect" id="Node000001" title="Busca el ID del nido por posición." alt="" coords="5,5,200,33"/>
-<area shape="rect" id="Node000002" href="$de/d64/classGrafo.html#a90a3c89a6e646041584b7c43641df66b" title="Devuelve un nodo por su posición en la matriz." alt="" coords="248,5,408,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,16,232,16,232,22,200,22"/>
-</map>

@@ -1,7 +1,0 @@
-<map id="detail::iter_impl&lt; BasicJsonType &gt;" name="detail::iter_impl&lt; BasicJsonType &gt;">
-<area shape="rect" id="Node000001" title="a template for a bidirectional iterator for the basic_json class This class implements a both iterato..." alt="" coords="34,242,169,286"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="9,98,194,177"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,193,104,241,99,241,99,193"/>
-<area shape="rect" id="Node000003" href="$d8/d63/classdetail_1_1primitive__iterator__t.html" title=" " alt="" coords="5,5,198,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="104,49,104,97,99,97,99,49"/>
-</map>

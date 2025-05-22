@@ -1,5 +1,0 @@
-<map id="GameOver::bucleGameOverUpdate" name="GameOver::bucleGameOverUpdate">
-<area shape="rect" id="Node000001" title="Actualiza la lógica de la escena Game Over." alt="" coords="198,5,449,33"/>
-<area shape="rect" id="Node000002" href="$dc/d53/classGameOver.html#ae18a8491a3842c7227cf0220fd3ea9c2" title="Implementación del método virtual de Escena para actualización." alt="" coords="5,5,150,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,22,150,22,150,16,182,16"/>
-</map>

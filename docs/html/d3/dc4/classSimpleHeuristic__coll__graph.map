@@ -1,5 +1,5 @@
 <map id="SimpleHeuristic" name="SimpleHeuristic">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,81,130,109"/>
-<area shape="rect" id="Node000002" href="$d6/d76/classHeuristics.html" title=" " alt="" coords="24,5,111,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="70,49,70,81,65,81,65,49"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,126,119,198"/>
+<area shape="rect" id="Node000002" href="$d6/d76/classHeuristics.html" title=" " alt="" coords="15,5,110,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="65,93,65,126,60,126,60,93"/>
 </map>

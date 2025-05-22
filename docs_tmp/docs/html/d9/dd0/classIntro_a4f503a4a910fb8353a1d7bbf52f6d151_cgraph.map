@@ -1,5 +1,0 @@
-<map id="Intro::iniciarIntro" name="Intro::iniciarIntro">
-<area shape="rect" id="Node000001" title="Inicializa las variables y estados de la intro." alt="" coords="5,14,135,42"/>
-<area shape="rect" id="Node000002" href="$d4/dc4/structsoundComponent.html#ad952a68c84bea764b49213935d8f3c04" title="Agrega un nuevo evento de sonido al componente." alt="" coords="183,5,390,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,25,167,25,167,30,135,30"/>
-</map>

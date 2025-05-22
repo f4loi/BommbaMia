@@ -1,5 +1,5 @@
 <map id="ColocarBomba" name="ColocarBomba">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,81,122,109"/>
-<area shape="rect" id="Node000002" href="$d1/df3/classNodoUB.html" title=" " alt="" coords="26,5,101,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="66,49,66,81,61,81,61,49"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="15,282,147,377"/>
+<area shape="rect" id="Node000002" href="$d1/df3/classNodoUB.html" title=" " alt="" coords="5,5,156,234"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,249,84,282,78,282,78,249"/>
 </map>

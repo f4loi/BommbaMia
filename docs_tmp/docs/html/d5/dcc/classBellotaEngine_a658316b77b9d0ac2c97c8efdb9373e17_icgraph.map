@@ -1,5 +1,0 @@
-<map id="BellotaEngine::finalizarMotor" name="BellotaEngine::finalizarMotor">
-<area shape="rect" id="Node000001" title="Libera todos los recursos utilizados por el motor." alt="" coords="274,5,445,50"/>
-<area shape="rect" id="Node000002" href="$d5/dcc/classBellotaEngine.html#ad1dfc4c6777ee14786876fdb4efbd7e3" title="Destructor." alt="" coords="5,14,226,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="258,30,226,30,226,25,258,25"/>
-</map>

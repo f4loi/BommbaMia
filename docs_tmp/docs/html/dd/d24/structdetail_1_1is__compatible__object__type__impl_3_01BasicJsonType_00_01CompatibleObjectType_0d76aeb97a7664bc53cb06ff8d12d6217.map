@@ -1,5 +1,0 @@
-<map id="detail::is_compatible_object_type_impl&lt; BasicJsonType, CompatibleObjectType, enable_if_t&lt; is_detected&lt; mapped_type_t, CompatibleObjectType &gt;::value &amp;&amp;is_detected&lt; key_type_t, CompatibleObjectType &gt;::value &gt; &gt;" name="detail::is_compatible_object_type_impl&lt; BasicJsonType, CompatibleObjectType, enable_if_t&lt; is_detected&lt; mapped_type_t, CompatibleObjectType &gt;::value &amp;&amp;is_detected&lt; key_type_t, CompatibleObjectType &gt;::value &gt; &gt;">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,81,287,211"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="87,5,205,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,49,149,81,143,81,143,49"/>
-</map>

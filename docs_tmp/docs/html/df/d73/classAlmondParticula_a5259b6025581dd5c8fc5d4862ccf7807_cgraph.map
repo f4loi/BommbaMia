@@ -1,9 +1,0 @@
-<map id="AlmondParticula::actualizarParticulas" name="AlmondParticula::actualizarParticulas">
-<area shape="rect" id="Node000001" title="Actualiza la lógica según el tipo de partícula." alt="" coords="5,75,205,119"/>
-<area shape="rect" id="Node000002" href="$df/d73/classAlmondParticula.html#a788943920608ccb5da4af949c5bc3a34" title="Actualiza una partícula tipo chispa." alt="" coords="272,5,472,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="193,71,268,52,269,57,195,77"/>
-<area shape="rect" id="Node000003" href="$df/d73/classAlmondParticula.html#aa71dccab7aca603058165003e9418121" title="Actualiza una partícula de explosión." alt="" coords="272,75,472,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="205,94,257,94,257,100,205,100"/>
-<area shape="rect" id="Node000004" href="$df/d73/classAlmondParticula.html#aeffb1a7134fcc2db1022e5ef15a80b8d" title="Actualiza una partícula de humo." alt="" coords="253,143,491,171"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="203,117,253,129,287,137,286,142,252,134,201,123"/>
-</map>

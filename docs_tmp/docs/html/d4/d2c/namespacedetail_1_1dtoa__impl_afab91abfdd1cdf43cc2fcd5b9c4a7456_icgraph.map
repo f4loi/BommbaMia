@@ -1,7 +1,0 @@
-<map id="detail::dtoa_impl::format_buffer" name="detail::dtoa_impl::format_buffer">
-<area shape="rect" id="Node000001" title="prettify v = buf * 10^decimal_exponent" alt="" coords="175,29,314,74"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="273,16,262,10,244,8,228,10,218,14,214,21,215,28,210,29,209,19,214,10,227,5,244,3,264,5,275,11"/>
-<area shape="rect" id="Node000002" href="$dd/d39/namespacedetail.html#a3f0588f1a546b169113e6e1e293168f4" title="generates a decimal representation of the floating&#45;point number value in [first, last)." alt="" coords="5,38,127,66"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="159,54,127,54,127,49,159,49"/>
-<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="96,25,86,19,66,16,48,18,38,23,35,29,40,36,35,39,30,29,34,19,46,13,66,11,87,14,99,20"/>
-</map>

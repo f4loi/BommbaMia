@@ -1,23 +1,23 @@
 <map id="Escena" name="Escena">
-<area shape="rect" id="Node000001" title="Clase base abstracta para una escena del juego." alt="" coords="433,5,500,33"/>
-<area shape="rect" id="Node000002" href="$d6/d29/classAjustes.html" title="Escena del menú de ajustes del juego." alt="" coords="5,81,75,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="418,29,269,51,87,84,76,86,74,81,86,78,269,45,417,24"/>
-<area shape="rect" id="Node000003" href="$de/d73/classControles.html" title="Escena para el menú de controles." alt="" coords="98,81,182,109"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="419,34,195,84,182,87,181,81,194,78,417,29"/>
-<area shape="rect" id="Node000004" href="$dc/d53/classGameOver.html" title="&lt; Motor gráfico" alt="" coords="206,81,298,109"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="419,40,291,83,290,78,417,34"/>
-<area shape="rect" id="Node000005" href="$d9/dd0/classIntro.html" title="&lt; Motor gráfico" alt="" coords="322,81,374,109"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="434,44,370,83,368,78,431,39"/>
-<area shape="rect" id="Node000006" href="$db/d46/classJuego.html" title="Clase principal que representa la escena del juego." alt="" coords="398,81,455,109"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="455,48,436,82,431,79,450,46"/>
-<area shape="rect" id="Node000007" href="$d8/ddb/classMenu.html" title="Clase que representa el menú principal del juego." alt="" coords="479,81,537,109"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="484,46,503,79,498,82,479,48"/>
-<area shape="rect" id="Node000008" href="$dc/d18/classPintura.html" title="Clase que representa la escena de &quot;Pintura&quot; en el juego." alt="" coords="561,81,628,109"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="504,39,573,78,571,83,501,43"/>
-<area shape="rect" id="Node000009" href="$d7/d0d/classSelecPersonajes.html" title="Clase que representa la escena de selección de personajes." alt="" coords="652,81,780,109"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="516,32,672,78,671,83,515,37"/>
-<area shape="rect" id="Node000010" href="$d8/d51/classSeleccion.html" title="Clase que representa la escena de selección dentro del juego." alt="" coords="804,81,887,109"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="517,26,793,78,804,81,803,86,791,84,516,32"/>
-<area shape="rect" id="Node000011" href="$df/d80/classWin.html" title="Clase que representa la escena de victoria del juego." alt="" coords="912,81,958,109"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="516,22,687,40,793,57,899,78,912,82,910,87,898,84,792,62,686,45,515,27"/>
+<area shape="rect" id="Node000001" title="Clase base abstracta para una escena del juego." alt="" coords="882,5,1028,189"/>
+<area shape="rect" id="Node000002" href="$d6/d29/classAjustes.html" title="Escena del menú de ajustes del juego." alt="" coords="5,237,172,555"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="868,108,702,124,501,151,403,169,314,190,240,213,186,240,174,249,171,245,183,235,238,208,312,184,402,164,501,146,701,119,868,103"/>
+<area shape="rect" id="Node000003" href="$de/d73/classControles.html" title="Escena para el menú de controles." alt="" coords="197,237,378,555"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="868,103,764,113,640,135,575,153,511,176,449,204,392,240,379,249,376,245,389,235,446,200,508,171,573,148,639,130,763,108,868,98"/>
+<area shape="rect" id="Node000004" href="$dc/d53/classGameOver.html" title="&lt; Motor gráfico" alt="" coords="402,271,591,522"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="869,120,806,138,737,164,668,197,605,239,571,273,568,269,602,235,666,193,735,159,805,133,867,115"/>
+<area shape="rect" id="Node000005" href="$d9/dd0/classIntro.html" title="&lt; Motor gráfico" alt="" coords="616,271,765,522"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="872,156,824,194,779,239,754,273,750,270,775,236,820,190,869,151"/>
+<area shape="rect" id="Node000006" href="$db/d46/classJuego.html" title="Clase principal que representa la escena del juego." alt="" coords="789,248,944,544"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="926,204,913,250,908,248,921,203"/>
+<area shape="rect" id="Node000007" href="$d8/ddb/classMenu.html" title="Clase que representa el menú principal del juego." alt="" coords="967,260,1122,533"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="990,203,1007,259,1002,261,985,204"/>
+<area shape="rect" id="Node000008" href="$dc/d18/classPintura.html" title="Clase que representa la escena de &quot;Pintura&quot; en el juego." alt="" coords="1146,248,1311,544"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1043,153,1091,191,1136,236,1149,251,1145,254,1132,239,1087,195,1039,157"/>
+<area shape="rect" id="Node000009" href="$d7/d0d/classSelecPersonajes.html" title="Clase que representa la escena de selección de personajes." alt="" coords="1335,248,1560,544"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1044,115,1109,133,1182,159,1256,193,1325,235,1340,247,1336,251,1322,240,1254,197,1180,164,1107,138,1042,120"/>
+<area shape="rect" id="Node000010" href="$d8/d51/classSeleccion.html" title="Clase que representa la escena de selección dentro del juego." alt="" coords="1584,271,1765,522"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1044,96,1157,103,1224,112,1295,124,1368,142,1440,166,1509,197,1573,235,1610,269,1606,273,1570,239,1506,202,1438,171,1366,147,1294,130,1223,117,1157,108,1043,101"/>
+<area shape="rect" id="Node000011" href="$df/d80/classWin.html" title="Clase que representa la escena de victoria del juego." alt="" coords="1788,271,1941,522"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="1044,101,1221,116,1437,142,1543,160,1640,181,1720,206,1778,235,1813,269,1809,273,1775,239,1718,211,1638,186,1542,165,1436,147,1220,121,1043,107"/>
 </map>

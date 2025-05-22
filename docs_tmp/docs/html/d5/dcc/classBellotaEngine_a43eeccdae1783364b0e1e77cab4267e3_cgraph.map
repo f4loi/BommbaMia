@@ -1,7 +1,0 @@
-<map id="BellotaEngine::getWH" name="BellotaEngine::getWH">
-<area shape="rect" id="Node000001" title="Obtiene el ancho y alto de la textura que le pasemos por nombre." alt="" coords="5,32,169,60"/>
-<area shape="rect" id="Node000002" href="$df/dcd/classAlmondTextura.html#aa262c988d896d465799ff88c3e058fce" title="Obtiene la altura de la textura." alt="" coords="217,5,408,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,34,201,30,202,35,169,39"/>
-<area shape="rect" id="Node000003" href="$df/dcd/classAlmondTextura.html#a8c647aa27dba30da1cc9e0823a3a2c47" title="Obtiene el ancho de la textura." alt="" coords="219,57,406,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,52,204,56,203,62,168,58"/>
-</map>
