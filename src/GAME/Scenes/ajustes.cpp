@@ -50,7 +50,7 @@ void Ajustes::iniciarAjustes()
     bombaComponent bombaBoton4{};
     iaComponent botontieneBT4{false};
     buttonComponent buttonBoton4{
-        2, 700, 340, 200, 100, "assets/sprites/atras.png", "assets/sprites/atrasHover.png", "assets/sprites/atras.png", false};
+        2, 917, 294, 200, 100, "assets/sprites/subirVolumenMusica.png", "assets/sprites/subirVolumenMusicaHOVER.png", "assets/sprites/subirVolumenMusica.png", false};
     em.createEntityComponents(subirVol, fisicaBoton4, renderBoton4, powerBloqueBoton4, soundBoton4, bombaBoton4, botontieneBT4, buttonBoton4);
 
     Entity &bajarVol = em.createEntity(EntityType::BUTTON);
@@ -70,7 +70,7 @@ void Ajustes::iniciarAjustes()
     bombaComponent bombaBoton5{};
     iaComponent botontieneBT5{false};
     buttonComponent buttonBoton5{
-        3, 440, 340, 200, 100, "assets/sprites/atras.png", "assets/sprites/atrasHover.png", "assets/sprites/atras.png", false};
+        3, 280, 294, 200, 100, "assets/sprites/bajarVolumenMusica.png", "assets/sprites/bajarVolumenMusicaHOVER.png", "assets/sprites/bajarVolumenMusica.png", false};
     em.createEntityComponents(bajarVol, fisicaBoton5, renderBoton5, powerBloqueBoton5, soundBoton5, bombaBoton5, botontieneBT5, buttonBoton5);
 
     Entity &subirVol2 = em.createEntity(EntityType::BUTTON);
@@ -90,7 +90,7 @@ void Ajustes::iniciarAjustes()
     bombaComponent bombaBoton6{};
     iaComponent botontieneBT6{false};
     buttonComponent buttonBoton6{
-        4, 700, 470, 200, 100, "assets/sprites/atras.png", "assets/sprites/atrasHover.png", "assets/sprites/atras.png", false};
+        4, 917, 503, 200, 100, "assets/sprites/subirVolumenSFX.png", "assets/sprites/subirVolumenSFXHOVER.png", "assets/sprites/subirVolumenSFX.png", false};
     em.createEntityComponents(subirVol2, fisicaBoton6, renderBoton6, powerBloqueBoton6, soundBoton6, bombaBoton6, botontieneBT6, buttonBoton6);
 
     Entity &bajarVol2 = em.createEntity(EntityType::BUTTON);
@@ -110,7 +110,7 @@ void Ajustes::iniciarAjustes()
     bombaComponent bombaBoton7{};
     iaComponent botontieneBT7{false};
     buttonComponent buttonBoton7{
-        5, 440, 470, 200, 100, "assets/sprites/atras.png", "assets/sprites/atrasHover.png", "assets/sprites/atras.png", false};
+        5, 280, 503, 200, 100, "assets/sprites/bajarVolumenSFX.png", "assets/sprites/bajarVolumenSFXHOVER.png", "assets/sprites/bajarVolumenSFX.png", false};
     em.createEntityComponents(bajarVol2, fisicaBoton7, renderBoton7, powerBloqueBoton7, soundBoton7, bombaBoton7, botontieneBT7, buttonBoton7);
 }
 
@@ -174,7 +174,7 @@ void Ajustes::manejarClicBoton()
                 }
                 else if (botonCMP.id == 2)
                 {
-                    valor_musica += 0.05f;
+                    valor_musica += 0.1f;
 
                     if (valor_musica > 1.0f)
                         valor_musica = 1.0f;
@@ -185,7 +185,7 @@ void Ajustes::manejarClicBoton()
                 }
                 else if (botonCMP.id == 3)
                 {
-                    valor_musica -= 0.05f;
+                    valor_musica -= 0.1f;
 
                     if (valor_musica < 0.0f)
                         valor_musica = 0.0f;
@@ -196,7 +196,7 @@ void Ajustes::manejarClicBoton()
                 else if (botonCMP.id == 4)
                 {
                     // Aquí puedes agregar la lógica para el botón de subir volumen
-                    valor_sfx += 0.05f;
+                    valor_sfx += 0.1f;
 
                     if (valor_sfx > 1.0f)
                         valor_sfx = 1.0f;
@@ -208,7 +208,7 @@ void Ajustes::manejarClicBoton()
                 else if (botonCMP.id == 5)
                 {
                     // Aquí puedes agregar la lógica para el botón de bajar volumen
-                    valor_sfx -= 0.05f;
+                    valor_sfx -= 0.1f;
 
                     if (valor_sfx < 0.0f)
                         valor_sfx = 0.0f;

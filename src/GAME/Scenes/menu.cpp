@@ -241,7 +241,7 @@ void Menu::manejarClicBoton()
                 {
                     Entity pararMusica = buscarSonido(2);
                     SoundSystem::getInstance().stopSound(em, pararMusica);
-                    this->getESM()->SetAnterior(1);
+                    this->getESM()->SetAnterior(8);
                     this->getESM()->cambiarEstado("SelecPersonajes");
                 }
                 else if (botonCMP.id == 3)
@@ -250,12 +250,12 @@ void Menu::manejarClicBoton()
                 }
                 else if(botonCMP.id == 4)
                 {
-                    this->getESM()->SetAnterior(1);
+                    this->getESM()->SetAnterior(8);
                     this->getESM()->cambiarEstado("Ajustes");
                 }
                 else if (botonCMP.id == 5)
                 {
-                    this->getESM()->SetAnterior(1);
+                    this->getESM()->SetAnterior(8);
                     this->getESM()->cambiarEstado("Controles");
                 }
             }
