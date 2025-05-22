@@ -606,6 +606,7 @@ void Pintura::buclePinturaUpdate()
             scheduler.updateIA(deltaTime);
         }
     }
+    contadorHud();
 
     if (!players.empty())
     {
@@ -673,6 +674,8 @@ void Pintura::comprobarEscena()
                     reset();
                     boolPinturaReset = false;
                     numPlayers = 0;
+                    // Reiniciar contadores
+                    contP1 = contP2 = contP3 = contP4 = 0;
                     getESM()->SetAnterior(1);
                     getESM()->cambiarEstado("Win");
                     break;
@@ -683,6 +686,8 @@ void Pintura::comprobarEscena()
                     reset();
                     boolPinturaReset = false;
                     numPlayers = 0;
+                    // Reiniciar contadores
+                    contP1 = contP2 = contP3 = contP4 = 0;
                     getESM()->SetAnterior(1);
                     getESM()->cambiarEstado("GameOver");
                     break;
@@ -752,3 +757,47 @@ Entity Pintura::buscarSonido(int idSonido)
     }
     return Entity();
 }
+
+void Pintura::contadorHud()
+{
+    auto matrizPintura = mapSystem.getColorMap();
+    std::unordered_map<int, int> contadorPintura;
+
+    // Contar bloques pintados por cada pinturaId (idJugador o pinturaId)
+    for (const auto &fila : matrizPintura)
+    {
+        for (int celda : fila)
+        {
+            if (celda > 0)
+            {
+                contadorPintura[celda]++;
+            }
+        }
+    }
+
+    // Obtener la lista de jugadores/entidades
+    auto players = em.getAllEntitiesInGame();
+
+    // Para cada jugador, obtener su pinturaId y asignar el contador correspondiente
+    if (players.size() > 0)
+    {
+        int pinturaIdP1 = em.bombs.get(players[0].bomb_key).pinturaId;
+        contP1 = contadorPintura[pinturaIdP1];
+    }
+    if (players.size() > 1)
+    {
+        int pinturaIdP2 = em.bombs.get(players[1].bomb_key).pinturaId;
+        contP2 = contadorPintura[pinturaIdP2];
+    }
+    if (players.size() > 2)
+    {
+        int pinturaIdP3 = em.bombs.get(players[2].bomb_key).pinturaId;
+        contP3 = contadorPintura[pinturaIdP3];
+    }
+    if (players.size() > 3)
+    {
+        int pinturaIdP4 = em.bombs.get(players[3].bomb_key).pinturaId;
+        contP4 = contadorPintura[pinturaIdP4];
+    }
+}
+
