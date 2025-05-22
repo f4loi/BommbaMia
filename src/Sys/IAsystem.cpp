@@ -1008,10 +1008,9 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad){
         if(fisicaComponent.cargaCompletada){
             iaComponent.inPositionToFlash = true;
         }
-    }else{
-        iaComponent.inPositionToFlash = false;
     }
 }
+
 
 
 float IASystem::distanciaNormalizada(float x1, float y1, float x2, float y2) {
