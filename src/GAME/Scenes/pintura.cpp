@@ -417,9 +417,7 @@ void Pintura::iniciarIA()
 
 void Pintura::iniciarTodo()
 {
-   
 }
-
 
 void Pintura::resetDespuesDePintura()
 {
@@ -441,7 +439,6 @@ void Pintura::resetDespuesDePintura()
     compruebaPintura = true;
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
 
-    
     motorRaylib.getMotorDeJuego().Reset();
     motorRaylib.ResetDibujadoDeMapa();
     motorRaylib.iniciarMotor();
@@ -449,21 +446,19 @@ void Pintura::resetDespuesDePintura()
 
     const auto &mapMatrix = mapSystem.getMap();
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
-    //mapSystem.printMap();
+    // mapSystem.printMap();
     boolEntidades = false;
 }
 
-
 void Pintura::reset()
 {
-    
+
     auto musica = buscarSonido(16);
-    SoundSystem::getInstance().stopSound(em,musica);
+    SoundSystem::getInstance().stopSound(em, musica);
     eventSystem.clear();
 
     em.clear();
     mapSystem.resetColorMap();
-
 
     minutosDePintura = 1;
     contadorCuadrosPintura = 0;
@@ -567,6 +562,27 @@ void Pintura::buclePinturaUpdate()
             todos.insert(todos.end(), players.begin(), players.end());
             todos.insert(todos.end(), npcs.begin(), npcs.end());
 
+            for (auto &p : players)
+            {
+                inputSystem.actualizarInputMap(p);
+                const auto &inputMap = inputSystem.getInputMap(p);
+
+                if (inputMap.at("pause"))
+                {
+                    getESM()->SetAnterior(5);
+                    getESM()->cambiarEstado("Ajustes");
+                }
+
+                if (this->getESM()->estado == 3)
+                {
+                    SoundSystem::getInstance().pauseSound(musica, true);
+                }
+                else
+                {
+                    SoundSystem::getInstance().pauseSound(musica, false);
+                }
+            }
+
             for (auto &entidad : todos)
             {
                 auto &fisica = em.fisicas.get(entidad.fisica_key);
@@ -603,7 +619,7 @@ void Pintura::buclePinturaRender()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.empezarEscena();
-    motorRaylib.gameRender(em, seleccionActual, tiempoRestante, mapSystem, contadorCuadrosSegundosIniciales, physics, perdido, animacion, true, contP1, contP2,contP3,contP4);
+    motorRaylib.gameRender(em, seleccionActual, tiempoRestante, mapSystem, contadorCuadrosSegundosIniciales, physics, perdido, animacion, true, contP1, contP2, contP3, contP4);
     motorRaylib.acabarEscena();
 }
 
