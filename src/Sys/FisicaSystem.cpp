@@ -61,7 +61,9 @@ void FisicaSystem::update(EntityManager &em, InputSystem &inputSystem, GameplayS
         }
         else{
             movementController.moverFoco(player, inputMap, em, collisionController, *mapSystem);
-            comprobarColisionEstuneo(em, player);
+            if(fisicaPlayer.cargaCompletada){
+                atacarFoco(em, player);
+            }
         }
     }
     movementController.moverNPC(em);
@@ -86,13 +88,13 @@ void FisicaSystem::update(EntityManager &em, InputSystem &inputSystem, GameplayS
 /**
  * @brief Estunea al personaje que tiene como objetivo.
  *
- * Verifica la colisión entre el foco de un NPC y otros NPCs o jugadores y si coinciden y el jugador
+ * Verifica la colisión entre el foco y otros NPCs o jugadores y si coinciden y el jugador
  * a estunear no tiene invulnarabilidad, le estunea.
  *
  * @param em EntityManager.
  * @param npc npc que esta usando el ataque de estunear.
  */
- void FisicaSystem::atacarFocoNpc(EntityManager &em, Entity& npc) {
+ void FisicaSystem::atacarFoco(EntityManager &em, Entity& npc) {
     ///< Obtener los NPCs y Players
     const auto& npcs = em.getEntitiesByType(EntityType::NPC);
     auto players = em.getEntitiesByType(EntityType::PLAYER);
@@ -145,7 +147,7 @@ void FisicaSystem::delayFoco(EntityManager &em, float tiempo){
                     fisica.cargaCompletada = true;
 
                 if (fisica.cargaCompletada){
-                    atacarFocoNpc(em, npc);
+                    atacarFoco(em, npc);
                     if (fisica.tiempoCarga >= 1.5f){
                         fisica.tiempoCarga = 0.0f;
                         fisica.cargaCompletada = false;
@@ -156,30 +158,6 @@ void FisicaSystem::delayFoco(EntityManager &em, float tiempo){
         }
     }
 }
-
-
-/**
- * @brief Comprueba si un foco ha estuneado a un NPC.
- *
- * Verifica colisión entre el foco y los NPCs para aplicar el estado de estuneo.
- *
- * @param em EntityManager.
- * @param e Jugador.
- */
-void FisicaSystem::comprobarColisionEstuneo(EntityManager& em, Entity& e){
-    
-    auto &jugador = em.fisicas.get(e.fisica_key);
-    for(auto& npc : em.getEntitiesByType(EntityType::NPC)){
-        auto &fisicaNPC = em.fisicas.get(npc.fisica_key);
-        if(jugador.cargaCompletada){
-            if(collisionController.checkBoxesCollision(jugador.boundingBox, fisicaNPC.boundingBox)){
-                fisicaNPC.esta_estuneado = true;
-                fisicaNPC.tiempoEstuneado = 0.0f;
-            }
-        }
-    }
-}
-
 
 
 /**
