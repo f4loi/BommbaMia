@@ -55,7 +55,9 @@ void FisicaSystem::update(EntityManager &em, InputSystem &inputSystem, GameplayS
         const auto &inputMap = inputSystem.getInputMap(player);
         if(!fisicaPlayer.esFantasma){
             ///< mover al player
-            movementController.moverEntityPorTeclado(player, inputMap, em, collisionController, *mapSystem);
+            if(!fisicaPlayer.esta_estuneado){
+                movementController.moverEntityPorTeclado(player, inputMap, em, collisionController, *mapSystem);
+            }
         }
         else{
             movementController.moverFoco(player, inputMap, em, collisionController, *mapSystem);
@@ -71,10 +73,88 @@ void FisicaSystem::update(EntityManager &em, InputSystem &inputSystem, GameplayS
 
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
     float tiempo = motorRaylib.getFixedDeltaTime();
+
+    delayFoco(em, tiempo);
     actualizarEstuneo(em, tiempo); //////////////////////////////////////
+    invulnerabilidad(em, tiempo);
 
     explosionController.actualizarExplosionRastro(tiempo, em, *mapSystem);
 
+}
+
+
+/**
+ * @brief Estunea al personaje que tiene como objetivo.
+ *
+ * Verifica la colisión entre el foco de un NPC y otros NPCs o jugadores y si coinciden y el jugador
+ * a estunear no tiene invulnarabilidad, le estunea.
+ *
+ * @param em EntityManager.
+ * @param npc npc que esta usando el ataque de estunear.
+ */
+ void FisicaSystem::atacarFocoNpc(EntityManager &em, Entity& npc) {
+    ///< Obtener los NPCs y Players
+    const auto& npcs = em.getEntitiesByType(EntityType::NPC);
+    auto players = em.getEntitiesByType(EntityType::PLAYER);
+
+    auto& fisicaFoco = em.fisicas.get(npc.fisica_key);
+
+    ///< Comparar con otros NPCs
+    for (const auto& otroNPC : npcs) {
+        if (npc.id != otroNPC.id) {
+            auto& fisicaOtro = em.fisicas.get(otroNPC.fisica_key);
+            if (fisicaOtro.esFantasma==false  &&  fisicaOtro.invulnerabilidad == 0  &&  collisionController.checkBoxesCollision(fisicaFoco.boundingBox, fisicaOtro.boundingBox)) {
+                fisicaOtro.esta_estuneado = true;
+                fisicaOtro.tiempoEstuneado = 0.0f;
+                fisicaOtro.invulnerabilidad = 8.0f;
+            }
+        }
+    }
+
+    ///< Comparar con jugadores
+    for (const auto& player : players) {
+        auto& fisicaPlayer = em.fisicas.get(player.fisica_key);
+        if (fisicaPlayer.esFantasma==false  &&  fisicaPlayer.invulnerabilidad == 0  &&  collisionController.checkBoxesCollision(fisicaFoco.boundingBox, fisicaPlayer.boundingBox)) {
+            fisicaPlayer.esta_estuneado = true;
+            fisicaPlayer.tiempoEstuneado = 0.0f;
+            fisicaPlayer.invulnerabilidad = 8.0f;
+        }
+    }
+}
+
+
+/**
+ * @brief Controla el tiempo de carga del ataque de estuneo de los NPCs.
+ *
+ * Este método recorre todos los NPCs y, si alguno está en estado de estuneo,
+ * incrementa su tiempo de carga. Si el tiempo de carga alcanza su máximo,
+ * significa que la carga se ha completado y se ejecuta el ataque de estunear.
+ *
+ * @param em EntityManager.
+ * @param tiempo Tiempo transcurrido desde la última actualización (deltaTime).
+ */
+void FisicaSystem::delayFoco(EntityManager &em, float tiempo){
+
+    auto npcs = em.getEntitiesByType(EntityType::NPC);
+
+    for(auto& npc : npcs){
+        auto &fisica = em.fisicas.get(npc.fisica_key);
+        if(fisica.estuneo){
+            fisica.tiempoCarga += tiempo;
+            if (fisica.tiempoCarga >= 1.0f){
+                    fisica.cargaCompletada = true;
+
+                if (fisica.cargaCompletada){
+                    atacarFocoNpc(em, npc);
+                    if (fisica.tiempoCarga >= 1.5f){
+                        fisica.tiempoCarga = 0.0f;
+                        fisica.cargaCompletada = false;
+                        fisica.estuneo = false;
+                    }
+                }
+            }
+        }
+    }
 }
 
 
@@ -101,6 +181,7 @@ void FisicaSystem::comprobarColisionEstuneo(EntityManager& em, Entity& e){
 }
 
 
+
 /**
  * @brief Actualiza el estado de estuneo de los NPCs.
  *
@@ -109,17 +190,42 @@ void FisicaSystem::comprobarColisionEstuneo(EntityManager& em, Entity& e){
  * @param em EntityManager.
  * @param tiempo Delta de tiempo fijo del motor gráfico.
  */
-void FisicaSystem::actualizarEstuneo(EntityManager& em, float tiempo){
+ void FisicaSystem::actualizarEstuneo(EntityManager& em, float tiempo){
 
-    for (auto& npc : em.getEntitiesByType(EntityType::NPC)) {
-        auto &fisicaNPC = em.fisicas.get(npc.fisica_key);
-        
-        if (fisicaNPC.esta_estuneado) {
-            fisicaNPC.tiempoEstuneado += tiempo;
-            
-            if (fisicaNPC.tiempoEstuneado >= 1.5f) {
-                fisicaNPC.esta_estuneado = false;
-                fisicaNPC.tiempoEstuneado = 0.0f;
+    for (auto& npc : em.getAllEntitiesInGame()) {
+        auto &fisica = em.fisicas.get(npc.fisica_key);
+
+        if (fisica.esta_estuneado) {
+            fisica.tiempoEstuneado += tiempo;
+
+            if (fisica.tiempoEstuneado >= 1.5f) {
+                fisica.esta_estuneado = false;
+                fisica.tiempoEstuneado = 0.0f;
+            }
+        }
+    }
+}
+
+
+
+/**
+ * @brief Actualiza el tiempo de invulnerabilidad de todos los personajes.
+ *
+ * Reduce el tiempo de invulnarabilidad de los jugadores que tienen invulnerabilidad porque les han estuneado hace poco
+ * Cuando el tiempo llega a cero, se desactiva la invulnerabilidad.
+ *
+ * @param em EntityManager.
+ * @param tiempo Tiempo transcurrido desde la última actualización (deltaTime).
+ */
+void FisicaSystem::invulnerabilidad(EntityManager& em, float tiempo){
+
+    for(auto& personaje : em.getAllEntitiesInGame()){
+        auto &fisicaPersonaje = em.fisicas.get(personaje.fisica_key);
+
+        if(fisicaPersonaje.invulnerabilidad > 0.0f){
+            fisicaPersonaje.invulnerabilidad -= tiempo;
+            if(fisicaPersonaje.invulnerabilidad <= 0.0f){
+                fisicaPersonaje.invulnerabilidad = 0.0f;
             }
         }
     }

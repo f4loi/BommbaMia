@@ -2175,6 +2175,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                         auto &bomb = em.bombs.get(entity.bomb_key);
                         ImGui::BulletText("Rango: %d", bomb.expRange);
                         ImGui::BulletText("Bombas: %d", bomb.maxBombs);
+                        ImGui::BulletText("Invulnerabilidad: %.2f", fisica.invulnerabilidad);
                         //ImGui::BulletText("Rondas: %d", fisica.rondasGanadas);
                         // Mostrar las posiciones X y Z
                         ImGui::Separator();
@@ -2188,6 +2189,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem
                         auto &bomb = em.bombs.get(entity.bomb_key);
                         ImGui::BulletText("Rango: %d", bomb.expRange);
                         ImGui::BulletText("Bombas: %d", bomb.maxBombs);
+                        ImGui::BulletText("Invulnerabilidad: %.2f", fisica.invulnerabilidad);
                         //ImGui::BulletText("Rondas: %d", fisica.rondasGanadasNPC);
                         // Mostrar las posiciones X y Z
                         ImGui::Separator();

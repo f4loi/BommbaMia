@@ -55,12 +55,13 @@ struct fisicaComponent
     bool chocadoConBomba{false}; ///< Si colisiona con una bomba.
 
     // === Estados especiales ===
-    bool esFantasma{false};      ///< Si atraviesa objetos.
-    bool cargaCompletada{false}; ///< Indica si finalizó una carga.
-    float tiempoCarga{0.0f};     ///< Tiempo acumulado de carga.
-    bool estuneo{false};         ///< Si puede estunear.
-    bool esta_estuneado{false};  ///< Estado actual de aturdimiento.
-    float tiempoEstuneado{0.0f}; ///< Tiempo restante de aturdimiento.
+    bool esFantasma{false};         ///< Si atraviesa objetos.
+    bool cargaCompletada{false};    ///< Indica si finalizó una carga.
+    float tiempoCarga{0.0f};        ///< Tiempo acumulado de carga.
+    bool estuneo{false};            ///< Si puede estunear.
+    bool esta_estuneado{false};     ///< Estado actual de aturdimiento.
+    float tiempoEstuneado{0.0f};    ///< Tiempo restante de aturdimiento.
+    float invulnerabilidad{0.0f};   ///< Tiempo de invulnerabilidad tras ser aturdido.
 
     // === Movimiento (input) ===
     bool moverArriba{false};

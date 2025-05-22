@@ -36,6 +36,9 @@ public:
 
     void comprobarColisionEstuneo(EntityManager& em, Entity& e);
     void actualizarEstuneo(EntityManager& em, float deltaTime);
+    void atacarFocoNpc(EntityManager &em, Entity& npc);
+    void delayFoco(EntityManager &em, float tiempo);
+    void invulnerabilidad(EntityManager& em, float tiempo);
 
     void saveIaSystem(IASystem& iaSystem);
 
