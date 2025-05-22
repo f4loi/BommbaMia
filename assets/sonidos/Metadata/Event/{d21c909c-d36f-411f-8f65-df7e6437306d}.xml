@@ -180,7 +180,7 @@
 			<value>5</value>
 		</property>
 		<property name="value">
-			<value>-10</value>
+			<value>4.76837158e-07</value>
 		</property>
 	</object>
 	<object class="AutomationPoint" id="{1a5d985e-3862-4b13-b6c3-7cca1993c992}">
@@ -188,7 +188,7 @@
 			<value>0</value>
 		</property>
 		<property name="value">
-			<value>-12</value>
+			<value>-2</value>
 		</property>
 	</object>
 </objects>

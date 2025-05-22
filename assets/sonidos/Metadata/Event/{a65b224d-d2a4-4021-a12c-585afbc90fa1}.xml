@@ -115,7 +115,7 @@
 	</object>
 	<object class="EventMixerGroup" id="{bd676a09-ed60-43d5-a534-da6a4481691a}">
 		<property name="volume">
-			<value>-5</value>
+			<value>-8</value>
 		</property>
 		<property name="name">
 			<value>Audio 1</value>
