@@ -54,6 +54,7 @@ struct fisicaComponent
     bool estuneo{false};           ///< Indica si la entidad ha usado el estunear.
     bool esta_estuneado {false};
     float tiempoEstuneado {0.0f};
+    float invulnerabilidad{0.0f};   ///< Tiempo de invulnerabilidad tras recibir daño.
     bool moverArriba{false};
     bool moverAbajo{false};
     bool moverDerecha{false};

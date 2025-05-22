@@ -73,6 +73,7 @@ void FisicaSystem::update(EntityManager &em, InputSystem &inputSystem, GameplayS
     float tiempo = motorRaylib.getFixedDeltaTime();
     delayFoco(em, tiempo);
     actualizarEstuneo(em, tiempo); //////////////////////////////////////
+    invulnerabilidad(em, tiempo);
 
     explosionController.actualizarExplosionRastro(tiempo, em, *mapSystem);
 }
@@ -95,21 +96,23 @@ void FisicaSystem::atacarFocoNpc(EntityManager &em, Entity& npc) {
 
     ///< Comparar con otros NPCs
     for (const auto& otroNPC : npcs) {
-        if (npc.id == otroNPC.id) {continue;}
-
-        auto& fisicaOtro = em.fisicas.get(otroNPC.fisica_key);
-        if (fisicaOtro.esFantasma==false && collisionController.checkBoxesCollision(fisicaFoco.boundingBox, fisicaOtro.boundingBox)) {
-            fisicaOtro.esta_estuneado = true;
-            fisicaOtro.tiempoEstuneado = 0.0f;
+        if (npc.id != otroNPC.id) {
+            auto& fisicaOtro = em.fisicas.get(otroNPC.fisica_key);
+            if (fisicaOtro.esFantasma==false  &&  fisicaOtro.invulnerabilidad == 0  &&  collisionController.checkBoxesCollision(fisicaFoco.boundingBox, fisicaOtro.boundingBox)) {
+                fisicaOtro.esta_estuneado = true;
+                fisicaOtro.tiempoEstuneado = 0.0f;
+                fisicaOtro.invulnerabilidad = 8.0f;
+            }
         }
     }
 
     ///< Comparar con jugadores
     for (const auto& player : players) {
         auto& fisicaPlayer = em.fisicas.get(player.fisica_key);
-        if (fisicaPlayer.esFantasma==false && collisionController.checkBoxesCollision(fisicaFoco.boundingBox, fisicaPlayer.boundingBox)) {
+        if (fisicaPlayer.esFantasma==false  &&  fisicaPlayer.invulnerabilidad == 0  &&  collisionController.checkBoxesCollision(fisicaFoco.boundingBox, fisicaPlayer.boundingBox)) {
             fisicaPlayer.esta_estuneado = true;
             fisicaPlayer.tiempoEstuneado = 0.0f;
+            fisicaPlayer.invulnerabilidad = 8.0f;
         }
     }
 }
@@ -183,6 +186,21 @@ void FisicaSystem::actualizarEstuneo(EntityManager& em, float tiempo){
             if (fisica.tiempoEstuneado >= 1.5f) {
                 fisica.esta_estuneado = false;
                 fisica.tiempoEstuneado = 0.0f;
+            }
+        }
+    }
+}
+
+
+void FisicaSystem::invulnerabilidad(EntityManager& em, float tiempo){
+    
+    for(auto& personaje : em.getAllEntitiesInGame()){
+        auto &fisicaPersonaje = em.fisicas.get(personaje.fisica_key);
+
+        if(fisicaPersonaje.invulnerabilidad > 0.0f){
+            fisicaPersonaje.invulnerabilidad -= tiempo;
+            if(fisicaPersonaje.invulnerabilidad <= 0.0f){
+                fisicaPersonaje.invulnerabilidad = 0.0f;
             }
         }
     }
