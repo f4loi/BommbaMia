@@ -541,7 +541,20 @@ void Juego::bucleJuegoUpdate()
             auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
             inputSystem.actualizarInputMap(player);
             const auto &inputMap = inputSystem.getInputMap(player);
-
+            if (inputMap.at("pause"))
+            {
+                getESM()->SetAnterior(1);
+                getESM()->cambiarEstado("Ajustes");
+            }
+            
+            if(this->getESM()->estado == 3)
+            {
+                SoundSystem::getInstance().pauseSound(musica, true);
+            }
+            else
+            {
+                SoundSystem::getInstance().pauseSound(musica, false);
+            }
             if (fisicaPlayer.vida <= 0)
                 fisicaPlayer.esFantasma = true;
 

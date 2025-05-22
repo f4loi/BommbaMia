@@ -1103,7 +1103,7 @@ void ElMotorRaylib::gameRender(EntityManager &em,
         mostrarInstrucciones(animacion, 0); //0 es la imagen de las explicacion del modo clásico
     }
     else{
-        dibujaHudPintura(r,em,20,10,30,5,50);//MANU
+        dibujaHudPintura(r,em,contP1,contP2,contP3,contP4,113);//MANU
         mostrarInstrucciones(animacion, 1); //1 es la imagen de las explicacion del modo pintura
 
     }

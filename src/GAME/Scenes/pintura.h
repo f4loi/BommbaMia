@@ -191,6 +191,12 @@ public:
      */
     Entity buscarSonido(int idSonido);
 
+    /**
+     * @brief Contador para el hud de la escena de los bloques pintados.
+     * 
+     */
+    void contadorHud();
+
     /* Implementación de funciones virtuales de Escena */
 
     /**

@@ -417,9 +417,7 @@ void Pintura::iniciarIA()
 
 void Pintura::iniciarTodo()
 {
-   
 }
-
 
 void Pintura::resetDespuesDePintura()
 {
@@ -441,7 +439,6 @@ void Pintura::resetDespuesDePintura()
     compruebaPintura = true;
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
 
-    
     motorRaylib.getMotorDeJuego().Reset();
     motorRaylib.ResetDibujadoDeMapa();
     motorRaylib.iniciarMotor();
@@ -449,21 +446,19 @@ void Pintura::resetDespuesDePintura()
 
     const auto &mapMatrix = mapSystem.getMap();
     motorRaylib.dibujaBloquesDestruibles(em, mapMatrix);
-    //mapSystem.printMap();
+    // mapSystem.printMap();
     boolEntidades = false;
 }
 
-
 void Pintura::reset()
 {
-    
+
     auto musica = buscarSonido(16);
-    SoundSystem::getInstance().stopSound(em,musica);
+    SoundSystem::getInstance().stopSound(em, musica);
     eventSystem.clear();
 
     em.clear();
     mapSystem.resetColorMap();
-
 
     minutosDePintura = 1;
     contadorCuadrosPintura = 0;
@@ -567,6 +562,27 @@ void Pintura::buclePinturaUpdate()
             todos.insert(todos.end(), players.begin(), players.end());
             todos.insert(todos.end(), npcs.begin(), npcs.end());
 
+            for (auto &p : players)
+            {
+                inputSystem.actualizarInputMap(p);
+                const auto &inputMap = inputSystem.getInputMap(p);
+
+                if (inputMap.at("pause"))
+                {
+                    getESM()->SetAnterior(5);
+                    getESM()->cambiarEstado("Ajustes");
+                }
+
+                if (this->getESM()->estado == 3)
+                {
+                    SoundSystem::getInstance().pauseSound(musica, true);
+                }
+                else
+                {
+                    SoundSystem::getInstance().pauseSound(musica, false);
+                }
+            }
+
             for (auto &entidad : todos)
             {
                 auto &fisica = em.fisicas.get(entidad.fisica_key);
@@ -590,6 +606,7 @@ void Pintura::buclePinturaUpdate()
             scheduler.updateIA(deltaTime);
         }
     }
+    contadorHud();
 
     if (!players.empty())
     {
@@ -603,7 +620,7 @@ void Pintura::buclePinturaRender()
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(screenW, screenH, "BommbaMia");
     const auto &mapMatrix = mapSystem.getMap(); // Obtiene el mapa
     motorRaylib.empezarEscena();
-    motorRaylib.gameRender(em, seleccionActual, tiempoRestante, mapSystem, contadorCuadrosSegundosIniciales, physics, perdido, animacion, true, contP1, contP2,contP3,contP4);
+    motorRaylib.gameRender(em, seleccionActual, tiempoRestante, mapSystem, contadorCuadrosSegundosIniciales, physics, perdido, animacion, true, contP1, contP2, contP3, contP4);
     motorRaylib.acabarEscena();
 }
 
@@ -657,6 +674,8 @@ void Pintura::comprobarEscena()
                     reset();
                     boolPinturaReset = false;
                     numPlayers = 0;
+                    // Reiniciar contadores
+                    contP1 = contP2 = contP3 = contP4 = 0;
                     getESM()->SetAnterior(1);
                     getESM()->cambiarEstado("Win");
                     break;
@@ -667,6 +686,8 @@ void Pintura::comprobarEscena()
                     reset();
                     boolPinturaReset = false;
                     numPlayers = 0;
+                    // Reiniciar contadores
+                    contP1 = contP2 = contP3 = contP4 = 0;
                     getESM()->SetAnterior(1);
                     getESM()->cambiarEstado("GameOver");
                     break;
@@ -736,3 +757,47 @@ Entity Pintura::buscarSonido(int idSonido)
     }
     return Entity();
 }
+
+void Pintura::contadorHud()
+{
+    auto matrizPintura = mapSystem.getColorMap();
+    std::unordered_map<int, int> contadorPintura;
+
+    // Contar bloques pintados por cada pinturaId (idJugador o pinturaId)
+    for (const auto &fila : matrizPintura)
+    {
+        for (int celda : fila)
+        {
+            if (celda > 0)
+            {
+                contadorPintura[celda]++;
+            }
+        }
+    }
+
+    // Obtener la lista de jugadores/entidades
+    auto players = em.getAllEntitiesInGame();
+
+    // Para cada jugador, obtener su pinturaId y asignar el contador correspondiente
+    if (players.size() > 0)
+    {
+        int pinturaIdP1 = em.bombs.get(players[0].bomb_key).pinturaId;
+        contP1 = contadorPintura[pinturaIdP1];
+    }
+    if (players.size() > 1)
+    {
+        int pinturaIdP2 = em.bombs.get(players[1].bomb_key).pinturaId;
+        contP2 = contadorPintura[pinturaIdP2];
+    }
+    if (players.size() > 2)
+    {
+        int pinturaIdP3 = em.bombs.get(players[2].bomb_key).pinturaId;
+        contP3 = contadorPintura[pinturaIdP3];
+    }
+    if (players.size() > 3)
+    {
+        int pinturaIdP4 = em.bombs.get(players[3].bomb_key).pinturaId;
+        contP4 = contadorPintura[pinturaIdP4];
+    }
+}
+
