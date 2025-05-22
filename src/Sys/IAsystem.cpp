@@ -1,9 +1,8 @@
-#include "IAsystem.h"
+#include <chrono>
 #include <iostream>
-// #include "../utils/bt.h"
+#include "IAsystem.h"
 #include "../utils/utility.h"
 #include "../utils/Const.h"
-#include <chrono>
 
 constexpr int K_rondas = 5;
 constexpr float K_speed = 0.10f;
@@ -81,12 +80,30 @@ Nodo *IASystem::obtenerNodoPorId(int id) const {
     return grafo.getNodoById(id);
 }
 
-/*
-    Inicializa los componenetes de la IA respectivos a los nodos del Utility Behavior
-    INPUTS -> EntityManager y la entidad
-    OUTPUT -> Ninguno
-*/
-//! JUAN
+/**
+ * @brief Inicializa y construye el árbol de comportamiento (Behavior Tree) para la IA del NPC.
+ * 
+ * Esta función asigna e interconecta los distintos nodos de decisión y acción que conforman
+ * el comportamiento de un NPC utilizando una estructura jerárquica de nodos (Root, Composites y Leafs).
+ * 
+ * Se definen varios modos principales de comportamiento, incluyendo:
+ * 
+ * - **Huir**: cuando el NPC está en peligro.
+ * - **Camino**: exploración y destrucción de bloques.
+ * - **Wait**: comportamiento pasivo si no hay otras acciones útiles.
+ * - **Atacar**: búsqueda activa de enemigos para colocar bombas.
+ * - **RecogerPowerup**: moverse a recoger potenciadores.
+ * 
+ * También se configura un árbol alternativo (`rootModoFoco`) para un modo de comportamiento concreto
+ * que se ejecuta cuando el NPC esta en modo Foco:
+ * 
+ * - **EscogerFoco**: determinar un objetivo prioritario.
+ * - **MoverFoco**: desplazarse hacia el enemigo.
+ * - **AtacarFoco**: paralizar al enemigo.
+ * 
+ * @param em Referencia al EntityManager que gestiona las entidades del juego.
+ * @param entidad Referencia a la entidad (NPC) para la cual se configura la IA.
+ */
 void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     
     auto &iaComponent = em.ia.get(entidad.ia_key);
@@ -137,7 +154,6 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
 
     iaComponent.Wait->addChild(iaComponent.pararNPC);
 
-    // MODO FOCO
     iaComponent.rootModoFoco    = std::make_shared<Foco>();
     iaComponent.escogerFoco     = std::make_shared<EscogerFoco>();
     iaComponent.moverFoco       = std::make_shared<MoverFoco>();
@@ -148,7 +164,23 @@ void IASystem::crearUtility(EntityManager& em, Entity& entidad){
     iaComponent.rootModoFoco->addChild(iaComponent.atacarFoco);
 }
 
-//! JUAN
+/**
+ * @brief Inicializa y construye el árbol de comportamiento (Behavior Tree) para la IA del NPC en el modo pintura.
+ * 
+ * Esta función asigna e interconecta los distintos nodos de decisión y acción que conforman
+ * el comportamiento de un NPC utilizando una estructura jerárquica de nodos (Root, Composites y Leafs).
+ * 
+ * Se definen varios modos principales de comportamiento, incluyendo:
+ * 
+ * - **HuirPintura**: cuando el NPC está en peligro.
+ * - **CaminoPintura**: exploración y destrucción de bloques.
+ * - **WaitPintura**: comportamiento pasivo si no hay otras acciones útiles.
+ * - **AtacarPintura**: búsqueda activa de enemigos para colocar bombas.
+ * - **RecogerPowerupPintura**: moverse a recoger potenciadores.
+ * 
+ * @param em Referencia al EntityManager que gestiona las entidades del juego.
+ * @param entidad Referencia a la entidad (NPC) para la cual se configura la IA.
+ */
 void IASystem::crearUtilityPintura(EntityManager& em, Entity& entidad){
     auto &iaComponent = em.ia.get(entidad.ia_key);
 
@@ -189,8 +221,20 @@ void IASystem::crearUtilityPintura(EntityManager& em, Entity& entidad){
     iaComponent.WaitPintura->addChild(iaComponent.pararNPC);
 }
 
-// ============================================================================================================
-//!MANU
+/**
+ * @brief Ejecuta la IA del NPC en un intervalo de tiempo limitado (slice). Parte del Scheduling
+ * 
+ * Esta función permite ejecutar la lógica de IA en "pedazos" o slices para evitar
+ * bloqueos largos en el hilo principal del juego. La ejecución se repetirá hasta que
+ * se complete la actualización de la IA o se agote el tiempo máximo asignado para este slice.
+ * 
+ * @param em Referencia al EntityManager que gestiona las entidades.
+ * @param entidad Referencia a la entidad (NPC) cuya IA se va a ejecutar.
+ * @param mapa Referencia al mapa del juego (matriz de casillas).
+ * @param bombsystem Referencia al sistema de bombas.
+ * @param mapsystem Referencia al sistema de manejo de mapa.
+ * @param tiempoMaximo Tiempo máximo en segundos para ejecutar este slice de IA.
+ */
 void IASystem::ejecutarIASlice(EntityManager &em, Entity &entidad,  std::vector<std::vector<int>> &mapa, BombSystem &bombsystem, MapSystem &mapsystem, float tiempoMaximo) {
     auto start = std::chrono::high_resolution_clock::now();
     bool completado = false;
@@ -204,14 +248,23 @@ void IASystem::ejecutarIASlice(EntityManager &em, Entity &entidad,  std::vector<
     }
 }
 
-
-// Realiza un único paso (slice) del proceso de actualización de IA.
-// Divide el proceso en tres pasos:
-//   - sliceStep == 0: Actualiza variables de utilidad.
-//   - sliceStep == 1: Evalúa y ejecuta el selector A* (o Utility Behavior).
-//   - sliceStep == 2: Evalúa y ejecuta el selector de acciones (mover, colocar bomba, etc.).
-// Retorna true cuando la actualización completa se ha realizado.
-//!MANU
+/**
+ * @brief Ejecuta un paso individual de la actualización de la IA del NPC. Parte del Scheduling
+ * 
+ * Esta función realiza la actualización en fases, dividida en varios pasos controlados
+ * mediante `sliceStep` en el componente IA, permitiendo dividir la lógica compleja en partes.
+ * 
+ * El método evalúa el estado del NPC y actualiza variables internas relacionadas con la peligrosidad,
+ * distancia a power-ups, enemigos cercanos, y otros parámetros que influirán en la toma de decisiones.
+ * Luego ejecuta el árbol de comportamiento correspondiente, diferenciando entre estados normales y "fantasma".
+ * 
+ * @param em Referencia al EntityManager.
+ * @param entidad Referencia a la entidad (NPC) cuya IA se actualiza.
+ * @param mapa Referencia al mapa del juego.
+ * @param bombsystem Referencia al sistema de bombas.
+ * @param mapsystem Referencia al sistema del mapa.
+ * @return `true` si el paso de IA ha terminado completamente, `false` si requiere continuar en el siguiente slice.
+ */
 bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vector<int>> &mapa, BombSystem &bombsystem, MapSystem &mapsystem) {
     auto &iaComponent = em.ia.get(entidad.ia_key);
     auto &fisicaComponent = em.fisicas.get(entidad.fisica_key);
@@ -221,7 +274,6 @@ bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vecto
     auto end = start + std::chrono::milliseconds(50);
 
     if (iaComponent.sliceStep == 0) {
-        // Paso 0: Actualizar variables de utilidad.
         if(!fisicaComponent.esFantasma){
             iaComponent.peligrosidad            = peligrosidadEnUnPunto(em,entidad,mapa);           // Peligrosidad de la casilla actual
             iaComponent.distanciaPW             = distanciaPowerUp(em,entidad);              // Distancia al powerup
@@ -239,7 +291,6 @@ bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vecto
         return false;
     }
     else if (iaComponent.sliceStep == 1) {
-        // Paso 1: Evaluar y ejecutar el selector A* o Utility Behavior.
         if(iaComponent.root != nullptr){
             if(!fisicaComponent.esFantasma){
                 iaComponent.root->evaluateAndExecute(mapa, em, entidad, *this, bombsystem, mapsystem, end);
@@ -264,7 +315,23 @@ bool IASystem::iaStep(EntityManager &em, Entity &entidad, std::vector<std::vecto
     return true;
 }
 
-//!MANU
+/**
+ * @brief Ejecuta un paso individual de la actualización de la IA del NPC. Parte del Scheduling
+ * 
+ * Esta función realiza la actualización en fases, dividida en varios pasos controlados
+ * mediante `sliceStep` en el componente IA, permitiendo dividir la lógica compleja en partes.
+ * 
+ * El método evalúa el estado del NPC y actualiza variables internas relacionadas con la peligrosidad,
+ * distancia a power-ups, enemigos cercanos, y otros parámetros que influirán en la toma de decisiones.
+ * Luego ejecuta el árbol de comportamiento correspondiente, diferenciando entre estados normales y "fantasma".
+ * 
+ * @param em Referencia al EntityManager.
+ * @param entidad Referencia a la entidad (NPC) cuya IA se actualiza.
+ * @param mapa Referencia al mapa del juego.
+ * @param bombsystem Referencia al sistema de bombas.
+ * @param mapsystem Referencia al sistema del mapa.
+ * @return `true` si el paso de IA ha terminado completamente, `false` si requiere continuar en el siguiente slice.
+ */
 bool IASystem::iaStepPintura(EntityManager &em, Entity &entidad, std::vector<std::vector<int>> &mapa, BombSystem &bombsystem, MapSystem &mapsystem) {
     auto &iaComponent = em.ia.get(entidad.ia_key);
     auto &fisicaComponent = em.fisicas.get(entidad.fisica_key);
@@ -281,7 +348,7 @@ bool IASystem::iaStepPintura(EntityManager &em, Entity &entidad, std::vector<std
         iaComponent.distanciaNPC       = enemigosCercanos(em, entidad);
         iaComponent.bombaCercana       = bombasCercanas(em, entidad, mapa);
         iaComponent.puedePW            = alcanzaUnPW(em, entidad, mapa); // Indica si el NPC puede recoger un powerup
-        iaComponent.fuegoCercano            = calculoFuegoCercano(em, entidad, mapa);
+        iaComponent.fuegoCercano       = calculoFuegoCercano(em, entidad, mapa);
 
 
 
@@ -300,7 +367,20 @@ bool IASystem::iaStepPintura(EntityManager &em, Entity &entidad, std::vector<std
     return true; 
 }
 
-//!MANU
+/**
+ * @brief Ejecuta la IA del NPC en un intervalo de tiempo limitado (slice). Parte del Scheduling para el modo pintura
+ * 
+ * Esta función permite ejecutar la lógica de IA en "pedazos" o slices para evitar
+ * bloqueos largos en el hilo principal del juego. La ejecución se repetirá hasta que
+ * se complete la actualización de la IA o se agote el tiempo máximo asignado para este slice.
+ * 
+ * @param em Referencia al EntityManager que gestiona las entidades.
+ * @param entidad Referencia a la entidad (NPC) cuya IA se va a ejecutar.
+ * @param mapa Referencia al mapa del juego (matriz de casillas).
+ * @param bombsystem Referencia al sistema de bombas.
+ * @param mapsystem Referencia al sistema de manejo de mapa.
+ * @param tiempoMaximo Tiempo máximo en segundos para ejecutar este slice de IA.
+ */
 void IASystem::ejecutarIASlicePintura(EntityManager &em, Entity &entidad, std::vector<std::vector<int>> &mapa, BombSystem &bombsystem, MapSystem &mapsystem, float tiempoMaximo) {
     auto &fisica = em.fisicas.get(entidad.fisica_key);
 
@@ -486,7 +566,6 @@ float IASystem::peligrosidadEnUnPunto(EntityManager& em, Entity& entidad, std::v
     return (0.6f * bombasCercanas(em, entidad, mapa)) + (0.4f * enemigosCercanos(em ,entidad));
 }
 
-//? Metodo por comentar no estoy seguro de que este bien
 /**
  * @brief Calcular Espacio Libre
  * 
@@ -496,7 +575,6 @@ float IASystem::peligrosidadEnUnPunto(EntityManager& em, Entity& entidad, std::v
  * @param mapa 
  * @return float 
  */
-//ESCUTIA
 float IASystem::calcularEspacioLibre(EntityManager& em, Entity& entidad, std::vector<std::vector<int>>& mapa) const {
     auto &iaComponent = em.ia.get(entidad.ia_key);
     auto &fisica = em.fisicas.get(entidad.fisica_key);
@@ -522,10 +600,23 @@ float IASystem::calcularEspacioLibre(EntityManager& em, Entity& entidad, std::ve
     return (freeSpace/calculatedSpace);
 }
 
-//CALCULOS IA MANU
-
-float IASystem::distanciaPowerUp(EntityManager& em, Entity& entidad) const
-{
+/**
+ * @brief Calcula una medida de influencia de los power-ups cercanos sobre una entidad.
+ * 
+ * Esta función evalúa la cercanía de todos los power-ups existentes en el mapa respecto
+ * a una entidad concreta y devuelve un valor proporcional inversamente a la distancia.
+ * 
+ * - Si no hay power-ups disponibles en el mapa, retorna 0.0f.
+ * - La influencia de cada power-up se calcula como `pesoMaximo / (1 + distancia)`,
+ *   donde `pesoMaximo = 1 / número_de_powerups`.
+ * - La distancia es la **Manhattan** (|x1 - x2| + |z1 - z2|).
+ * 
+ * @param em Referencia al EntityManager que contiene todas las entidades del juego.
+ * @param entidad Entidad (NPC) desde la cual se mide la distancia.
+ * 
+ * @return float Valor de influencia acumulada basado en la cercanía de los power-ups.
+ */
+float IASystem::distanciaPowerUp(EntityManager& em, Entity& entidad) const {
     auto &fisica = em.fisicas.get(entidad.fisica_key);
 
     std::vector<std::pair<int, int>> powerUpsPos;
@@ -621,7 +712,30 @@ float IASystem::pwObtenidos(EntityManager& em, Entity& entidad) const {
     return static_cast<float>(pwComponent.collectedPowerUps.size()) / P_MAX;
 }
 
-//METODOs ENCONTRAR OBJETIVO
+/**
+ * @brief Evalúa las casillas del mapa en función de un objetivo determinado y selecciona la mejor ruta mediante A*.
+ * 
+ * Esta función calcula una puntuación para cada casilla del mapa que sea atravesable, según un criterio (`id`) 
+ * que representa un tipo de comportamiento o estrategia para la IA (NodoPrimerNivel). Luego, utiliza el algoritmo A* para 
+ * encontrar una ruta desde la posición actual hasta la casilla con mayor puntuación alcanzable.
+ * 
+ * Los tipos de objetivo (`id`)(NodoPrimerNivel) que la IA puede tener son:
+ * - 0: Destrucción (evaluar el potencial de destruir bloques cercanos).
+ * - 1: Huida (priorizar seguridad, alejamiento de peligro).
+ * - 2: Recolectar Power-Up.
+ * - 3: Atacar (colocar bombas para dañar enemigos).
+ * - 4: Pintar (cubrir zonas con pintura propia).
+ * 
+ * @param x Coordenada X actual del agente.
+ * @param y Coordenada Y actual del agente.
+ * @param mapa Mapa del juego (matriz de enteros con la información de celdas).
+ * @param mapaColor Mapa de colores si el objetivo es pintar (modo 4).
+ * @param em Referencia al EntityManager (maneja entidades del juego).
+ * @param entidad Entidad controlada por IA que ejecuta esta función.
+ * @param id Tipo de objetivo que se quiere cumplir.
+ * 
+ * @return std::vector<Conexion*> Ruta resultante encontrada con A*, ordenada desde la posición actual al destino.
+ */
 std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vector<std::vector<int>>& mapa, const std::vector<std::vector<int>>& mapaColor, EntityManager& em, Entity& entidad, int id) const{
     auto &fisica = em.fisicas.get(entidad.fisica_key);
     auto &iacomponentVariables = em.ia.get(entidad.ia_key);
@@ -834,7 +948,26 @@ float IASystem::puntosAlineamientoEscape(std::pair<int, int> actual, std::pair<i
     return magnitude == 0 ? 0 : dotProduct / magnitude; // Coseno del ángulo entre ambos vectores   
 }
 
-
+/**
+ * @brief Calcula el nivel de peligro o inseguridad de una casilla específica del mapa.
+ * 
+ * Esta función evalúa el nivel de seguridad de la posición `(x, y)` teniendo en cuenta la proximidad
+ * de bombas activas y el fuego existente en el entorno. 
+ * 
+ * Se consideran dos tipos de peligros:
+ * - Peligro de bombas (`bombDanger`): Aumenta inversamente proporcional a la distancia a una bomba activa.
+ * - Peligro de fuego (`fireDanger`): Se calcula si la bomba está explotando y el fuego alcanza la casilla.
+ * 
+ * La explosión de bombas se analiza en las cuatro direcciones (arriba, abajo, izquierda, derecha),
+ * con un rango definido por la variable `rango`. Si la casilla está dentro del rango de fuego
+ * y hay fuego en ella, se incrementa el peligro según la distancia.
+ * 
+ * @param x Coordenada X de la casilla a evaluar.
+ * @param y Coordenada Y de la casilla a evaluar.
+ * @param mapa Matriz que representa el mapa del juego.
+ * @param em Referencia al `EntityManager` que contiene información sobre bombas y físicas.
+ * @return float Valor que representa el nivel de peligro de la casilla (a mayor valor, mayor peligro).
+ */
 float IASystem::puntosSeguridadCasilla(int x, int y, const std::vector<std::vector<int>>& mapa, EntityManager& em) const {
 
     auto bombas =  em.getBombs();
@@ -913,7 +1046,26 @@ bool IASystem::puntosPowerUp(int x, int y, const std::vector<std::vector<int>>& 
     }
 }
 
-
+/**
+ * @brief Calcula la utilidad de colocar una bomba en una celda específica para atacar.
+ * 
+ * Evalúa la celda `objetivo` considerando el impacto potencial de una bomba colocada en esa posición.
+ * El algoritmo analiza las cuatro direcciones de explosión (arriba, abajo, izquierda, derecha), hasta un rango
+ * definido por `radioBomba`. Asigna una puntuación según los siguientes criterios:
+ * 
+ * - +100 puntos por cada enemigo alcanzado en la zona de explosión.
+ * - +50 puntos por cada bloque destructible alcanzado.
+ * - -150 puntos si el jugador (NPC) se encuentra dentro del área de explosión (autodaño).
+ * 
+ * Si la explosión encuentra un bloque sólido (`SOLIDO`), se detiene en esa dirección.
+ * Lo mismo ocurre si encuentra un bloque destructible (`DESTRUIBLE`), aunque se suma puntuación.
+ * 
+ * @param objetivo Coordenadas (x, y) donde se colocaría la bomba.
+ * @param player Coordenadas actuales del jugador (NPC).
+ * @param mapa Mapa del entorno representado como matriz de enteros.
+ * @param enemigos Array con posiciones de los enemigos actuales.
+ * @return float Puntuación de utilidad para atacar desde la celda objetivo.
+ */
 float IASystem::puntosAtacarCelda(const std::pair<int,int>& objetivo,const std::pair<int,int>& player, const std::vector<std::vector<int>>& mapa, const std::array<std::pair<int,int>,3> enemigos) const {
     float score = 0.0;
     int radioBomba = 3;
@@ -964,6 +1116,28 @@ float IASystem::puntosAtacarCelda(const std::pair<int,int>& objetivo,const std::
     return score;
 }
 
+/**
+ * @brief Calcula la puntuación potencial por pintar en una ubicación específica del mapa.
+ * 
+ * Esta función evalúa el área adyacente a una posición (x, y) en cuatro direcciones (arriba, derecha, abajo, izquierda)
+ * hasta un rango determinado. El objetivo es calcular una puntuación basada en la utilidad de 
+ * pintar los espacios, considerando obstáculos, bloques rompibles y zonas ya pintadas.
+ * 
+ * La puntuación se asigna de la siguiente forma:
+ * - +0.5 por cada bloque rompible en el camino.
+ * - +1.0 si una casilla atravesable está sin pintar (blanca).
+ * - +1.5 si una casilla atravesable está pintada por otro equipo (color diferente).
+ * - +0 si la casilla ya tiene el mismo color que `idColor`.
+ * 
+ * El cálculo se detiene en cada dirección si se encuentra un bloque irrompible o un rompible.
+ * 
+ * @param x Coordenada X central desde donde se evalúa.
+ * @param y Coordenada Y central desde donde se evalúa.
+ * @param mapa Mapa de colisiones o tipo de bloque.
+ * @param mapaColor Mapa de colores actual.
+ * @param idColor ID del color propio del NPC o equipo.
+ * @return float Puntuación total obtenida por pintar desde la posición dada.
+ */
 float IASystem::puntosColorear(int x, int y, const std::vector<std::vector<int>>& mapa, const std::vector<std::vector<int>>& mapaColor, int idColor) const {
     int rango = 3;
 
@@ -1014,6 +1188,23 @@ float IASystem::puntosColorear(int x, int y, const std::vector<std::vector<int>>
     return puntuacionPorPintar;
 }
 
+/**
+ * @brief Determina si una casilla del mapa es atravesable por el NPC.
+ * 
+ * Esta función evalúa si el valor de una casilla en la posición (x, y) representa un terreno que
+ * el NPC puede atravesar sin impedimentos. Se considera atravesable si:
+ * - Su valor es 0 (espacio libre),
+ * - Su valor es 9 (spawn esquinas), o
+ * - Está en el rango de valores entre 10 y 17 inclusive (es decir, >9 y <18).
+ * 
+ * Este método es esencial para la lógica de navegación del NPC, evitando obstáculos y elementos sólidos.
+ * 
+ * @param x Coordenada X del mapa.
+ * @param y Coordenada Y del mapa.
+ * @param mapa Mapa del entorno representado como una matriz de enteros.
+ * @return true Si la casilla es atravesable.
+ * @return false Si la casilla no puede ser atravesada.
+ */
 bool IASystem::casillaAtravesable(int x, int y, const std::vector<std::vector<int>>& mapa) const {
     if(mapa[x][y] == 0 || mapa[x][y] == 9 || (mapa[x][y] > 9 && mapa[x][y] < 18)) {
         return true;
@@ -1021,6 +1212,18 @@ bool IASystem::casillaAtravesable(int x, int y, const std::vector<std::vector<in
     return false;
 }
 
+/**
+ * @brief Verifica si una posición dada está dentro de los límites del mapa.
+ * 
+ * Esta función comprueba si las coordenadas (x, y) están dentro del rango válido definido
+ * por las dimensiones del mapa (`filas` y `columnas`). Es útil para evitar accesos inválidos
+ * a la matriz del mapa durante evaluaciones o movimientos.
+ * 
+ * @param x Coordenada X a verificar.
+ * @param y Coordenada Y a verificar.
+ * @return true Si la posición está dentro de los límites del mapa.
+ * @return false Si la posición está fuera del mapa.
+ */
 bool IASystem::enRangoMapa(int x, int y) const {
     if( x >= 0 && x < filas && y >= 0 & y < columnas){
         return true;
@@ -1028,12 +1231,28 @@ bool IASystem::enRangoMapa(int x, int y) const {
     return false;
 }
 
+/**
+ * @brief Determina si el bloque en la posición dada del mapa es rompible.
+ * 
+ * Esta función evalúa si un bloque del mapa puede ser destruido. Se considera rompible si:
+ * - Su valor es exactamente 2, o
+ * - Su valor está en el rango (110 a 117), ambos inclusive (es decir, mayor que 109 y menor que 118).
+ * 
+ * Esto permite identificar obstáculos que el NPC podría eliminar o que deben ser evitados.
+ * 
+ * @param x Coordenada X del mapa.
+ * @param y Coordenada Y del mapa.
+ * @param mapa Mapa del entorno representado como una matriz de enteros.
+ * @return true Si el bloque es rompible.
+ * @return false Si el bloque no es rompible.
+ */
 bool IASystem::bloqueRompible(int x, int y, const std::vector<std::vector<int>>& mapa) const {
     if( mapa[x][y] == 2 || (mapa[x][y] > 109 && mapa[x][y] < 118 )){
         return true;
     }
     return false;
 }
+
 /**
  * @brief Take Foco Target
  * Segun su posicion obtiene el objetivo para atacar con el foco
@@ -1155,7 +1374,6 @@ float IASystem::distanciaNormalizada(float x1, float y1, float x2, float y2) con
     return res;
 }
 
-
 /**
  * @brief No Quiero Morir
  * Comprueba si la casilla en la que se encuentra es suficientemente segura
@@ -1220,7 +1438,20 @@ bool IASystem::casillaEstaRodeada(int x, int y, const std::vector<std::vector<in
     return false;
 }
 
-//!JUAN
+/**
+ * @brief Calcula el nivel de peligro debido a fuego cercano alrededor de una entidad.
+ * 
+ * Esta función evalúa un área alrededor de la posición de la entidad en el mapa para detectar
+ * la presencia de fuego. La búsqueda se realiza en un radio definido alrededor de la posición actual de la entidad.
+ * 
+ * Si se detecta fuego en el perímetro del área, la función retorna un valor 
+ * de peligro máximo (1.0f). Si no se detecta fuego, retorna 0.0f.
+ * 
+ * @param em Referencia al EntityManager que contiene la información de las entidades.
+ * @param entidad Referencia a la entidad para la cual se calcula el peligro.
+ * @param mapa Mapa representado como una matriz de enteros donde se indican elementos como fuego.
+ * @return float Nivel de peligro debido al fuego cercano (1.0 si hay fuego, 0.0 si no).
+ */
 float IASystem::calculoFuegoCercano(EntityManager& em, Entity& entidad, const std::vector<std::vector<int>>& mapa) const {
     auto& fisicas = em.fisicas.get(entidad.fisica_key);
     int x = fisicas.tileZ;
