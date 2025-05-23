@@ -697,7 +697,7 @@ void Juego::comprobarEscena(EntityManager &em)
         }
     }
 
-    if (vivos.size() == 1)
+    if (vivos.size() == 1 && numPlayers > 0)
     {
 
         rondasPorEntidad[vivos[0].id]++;
