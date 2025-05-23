@@ -64,11 +64,11 @@ void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porc
     std::vector<PowerUpType> listaPowerUps = {
         // 9 BOMB_UP
         PowerUpType::BOMB_UP, PowerUpType::BOMB_UP, PowerUpType::BOMB_UP,
-        PowerUpType::BOMB_UP, PowerUpType::BOMB_UP, PowerUpType::BOMB_UP,
+        PowerUpType::BOMB_UP,
 
         // 9 BOMB_DOWN
         PowerUpType::BOMB_DOWN, PowerUpType::BOMB_DOWN, PowerUpType::BOMB_DOWN,
-        PowerUpType::BOMB_DOWN, PowerUpType::BOMB_DOWN, PowerUpType::BOMB_DOWN,
+        PowerUpType::BOMB_DOWN,
 
         // 6 EXP_RANGE_UP
         PowerUpType::EXP_RANGE_UP, PowerUpType::EXP_RANGE_UP, PowerUpType::EXP_RANGE_UP,
@@ -86,7 +86,7 @@ void GameplaySystem::rellenarBloquesDestruibles(MapSystem &mapSystem, float porc
         PowerUpType::SPEED_DOWN, PowerUpType::SPEED_DOWN, PowerUpType::SPEED_DOWN, PowerUpType::SPEED_DOWN,
 
         // 2 PUSH_BOMB
-        PowerUpType::PUSH_BOMB, PowerUpType::PUSH_BOMB,
+        PowerUpType::PUSH_BOMB,
 
         // 1 EXP_RANGE_MAX
         PowerUpType::EXP_RANGE_MAX};
