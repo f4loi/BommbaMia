@@ -1,61 +1,76 @@
-# Bombma Mia! v0.9.0 — Documentación Técnica
+# 💣 BommbaMia! v1.0.0 — Documentación Técnica
 
-¡Bienvenido a la documentación oficial del videojuego **Bombma Mia!**, una experiencia multijugador explosiva desarrollada con un motor gráfico propio basado en **Raylib**, un sistema ECS personalizado y lógica modular orientada a sistemas.
-
----
-
-## 🎮 ¿Qué es Bombma Mia?
-
-_Bombma Mia_ es un videojuego competitivo inspirado en mecánicas clásicas de colocación de bombas, con soporte para múltiples jugadores y un enfoque en estrategia dinámica, IA y física interactiva.
+¡Bienvenido a la documentación oficial del videojuego **BommbaMia!**, una experiencia multijugador local explosiva desarrollada con un motor gráfico propio basado en **OpenGL**, un sistema **ECS** personalizado y lógica modular orientada a sistemas.
 
 ---
 
-## 🧠 Arquitectura del Proyecto
+## 🎮 ¿Qué es BommbaMia?
 
-El proyecto sigue una arquitectura modular basada en un sistema **ECS (Entity-Component-System)**. Esto permite separar de forma clara los datos (componentes), la lógica (sistemas) y los objetos del mundo (entidades).
+¡Bienvenido a _BommbaMia_! Un explosivo homenaje al clásico estilo *Bomberman*, pero con un giro criminal.
 
-### Estructura de carpetas
-
-src/
-├── ENGINES/ # Motores gráficos y de sonido
-├── GAME/ # Escenas del juego (menú, intro, selección, etc.)
-├── Sys/ # Sistemas del ECS (física, IA, eventos, etc.)
-├── utils/ # Utilidades: cronómetros, scheduler, IA manager...
-
-
----
-
-## 🔧 Sistemas Principales
-
-- **Motor Gráfico (ElMotorRaylib)**: Renderizado 2D con Raylib, sprites, transiciones, efectos visuales.
-- **Motor de Sonido (AlmondSE)**: Manejo de efectos, música y ambientación.
-- **Sistemas ECS**:
-  - `InputSystem`: Control de jugadores
-  - `GameplaySystem`: Lógica de juego
-  - `RenderSystem`: Dibujado de entidades
-  - `BombSystem`: Lógica de bombas y explosiones
-  - `IASystem`: Comportamiento de NPCs
-  - `EventSystem`: Gestión de eventos
-
----
-
-## 📚 Escenas Implementadas
-
-- `Intro`: Pantalla de presentación
-- `Menu`: Menú principal interactivo
-- `Seleccion`: Selección de modo y jugadores
-- `SelecPersonajes`: Selección de personajes por jugador
-- `Juego`: Modo competitivo clásico
-- `Pintura`: Modo de juego alternativo
-- `Win` / `GameOver`: Pantallas de resultado
+_Eres un mafioso de poca paciencia y mucho TNT_. Tu misión es simple: hacer volar por los aires a otros mafiosos antes de que te conviertan en albóndigas. Coloca bombas, esquiva explosiones y haz que tu familia (del crimen) se respete.
 
 ---
 
 ## 🛠 Tecnologías Utilizadas
 
 - **C++17**
-- **Raylib**
-- **Doxygen**
+- **BellotaEngine** (motor gráfico propio)
+- **Motor de físicas personalizado**
 - **AlmondSE** (sistema propio de sonido)
-- Arquitectura ECS personalizada
+- **Arquitectura ECS personalizada**
+- **Doxygen** (documentación automática)
+
+---
+
+## 🎮 Controles
+
+### 🖥️ Teclado
+- **Moverse**: `W` `A` `S` `D`
+- **Colocar bomba**: `Espacio`
+
+### 🎮 Mando
+- **Moverse**: Joystick izquierdo
+- **Colocar bomba**: `A` (Xbox) / `X` (PlayStation)
+
+---
+
+## ⛓️ Dependencias
+
+- **GLFW** — Ventanas y entrada
+- **GLEW** — Acceso a funciones modernas de OpenGL
+- **ASSIMP** — Carga de modelos 3D
+- **FMOD** — Sistema de sonido
+- **FMOD Studio** — Diseño de sonido avanzado
+
+---
+
+## 📚 Documentación Técnica
+
+La documentación del código está generada con **Doxygen**. Para abrirla:
+
+- En **Linux**: ejecuta `./doc.sh`
+- En **Windows**: ejecuta `./doc.bat`
+
+Esto abrirá una página web local con la documentación completa del código, incluyendo diagramas e información útil del proyecto.
+
+---
+
+## 💻 Releases
+
+| Plataforma | Versión | Instrucciones |
+|-----------|---------|----------------|
+| 🔮 Windows | Completa | Descargar `bommbaMiaWindows.zip`, descomprimir y ejecutar `.exe`. |
+| 🐧 Linux | Completa | Descargar `bommbaMiaLinux.zip`, descomprimir y ejecutar el archivo. |
+| 🧪 Linux | Versión limitada (Videojuegos 1 y 2) | Descargar `bommbaMiaV1y2.zip`, descomprimir y ejecutar. |
+| 🧩 Windows | Debugger Visual | Descargar `bommbaMiaWindowsDebugger.zip`, descomprimir y ejecutar `.exe`. |
+
+---
+
+## 📬 Contacto
+
+- 📧 almondstudioua@gmail.com  
+- 🌐 [almondstudio.itch.io/bommba-mia](https://almondstudio.itch.io/bommba-mia)
+
+---
 
