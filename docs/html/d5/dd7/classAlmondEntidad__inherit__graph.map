@@ -1,0 +1,11 @@
+<map id="AlmondEntidad" name="AlmondEntidad">
+<area shape="rect" id="Node000001" title="Clase AlmondEntidad." alt="" coords="381,5,528,100"/>
+<area shape="rect" id="Node000002" href="$d3/d28/classAlmondEntidadAnimacion.html" title="Clase AlmondEntidadAnimacion." alt="" coords="5,248,221,522"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="368,78,299,107,265,126,235,150,195,197,164,250,160,247,191,194,231,146,262,122,296,102,366,73"/>
+<area shape="rect" id="Node000003" href="$d8/d00/classAlmondEntidadCamara.html" title="Clase AlmondEntidadCamara." alt="" coords="245,148,443,622"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="437,115,426,149,421,147,432,114"/>
+<area shape="rect" id="Node000004" href="$d1/dbc/classAlmondEntidadLuz.html" title="Clase AlmondEntidadLuz." alt="" coords="467,170,666,600"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="478,113,497,170,492,171,473,115"/>
+<area shape="rect" id="Node000005" href="$d6/d9e/classAlmondEntidadModelo.html" title="Clase AlmondEntidadModelo." alt="" coords="690,215,894,555"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="543,72,614,101,649,121,681,146,709,178,732,214,728,216,704,181,677,150,646,126,612,106,541,77"/>
+</map>

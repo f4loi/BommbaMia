@@ -1,0 +1,5 @@
+<map id="ExplosionController::actualizarExplosionRastro" name="ExplosionController::actualizarExplosionRastro">
+<area shape="rect" id="Node000001" title="Actualiza los rastros de explosión, eliminando aquellos cuya duración ha expirado." alt="" coords="5,5,204,50"/>
+<area shape="rect" id="Node000002" href="$dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="252,5,446,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,25,236,25,236,30,204,30"/>
+</map>

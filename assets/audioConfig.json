@@ -1,0 +1,33 @@
+{
+    "global": {
+      "banks": [
+        "assets/sonidos/Build/Desktop/Master.strings.bank",
+        "assets/sonidos/Build/Desktop/Master.bank"
+      ],
+      "logging": true,
+      "globalVolume": 1.0
+    },
+    "scenes": {
+      "EscenaWin": {
+        "banks": [
+          "assets/sonidos/Build/Desktop/EscenaWin.bank"
+        ]
+      },
+      "EscenaMenu": {
+        "banks": [
+          "assets/sonidos/Build/Desktop/EscenaMenu.bank"
+        ]
+      },
+      "EscenaGameplay": {
+        "banks": [
+          "assets/sonidos/Build/Desktop/EscenaGameplay.bank"
+        ]
+      },
+      "EscenaGameOver": {
+        "banks": [
+          "assets/sonidos/Build/Desktop/EscenaGameOver.bank"
+        ]
+      }
+    }
+  }
+  

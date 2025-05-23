@@ -1,0 +1,59 @@
+<map id="IASystem::valorarCasillas" name="IASystem::valorarCasillas">
+<area shape="rect" id="Node000001" title="Evalúa las casillas del mapa en función de un objetivo determinado y selecciona la mejor ruta mediant..." alt="" coords="5,308,194,336"/>
+<area shape="rect" id="Node000002" href="$d0/df8/classIASystem.html#a6f7702fadbe1ffada4ec59808eb5ee49" title="Determina si una casilla del mapa es atravesable por el NPC." alt="" coords="542,53,753,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,307,111,254,135,179,153,139,177,101,205,67,240,40,285,19,333,7,382,3,432,5,525,22,599,45,597,50,524,27,431,10,383,8,334,12,287,24,243,44,209,71,181,104,158,142,140,181,116,255,105,308"/>
+<area shape="rect" id="Node000003" href="$d0/df8/classIASystem.html#ae2c5b00fe60774998ce89ed06d4a1365" title="Distancia Normalizada Calcula la distancia entre dos puntos+ Devuelve un valor entre 0&#45;1." alt="" coords="531,229,764,257"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="194,306,531,257,531,262,194,311"/>
+<area shape="rect" id="Node000004" href="$dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="265,329,460,374"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="194,330,250,336,249,341,194,335"/>
+<area shape="rect" id="Node000005" href="$d3/db3/structEntity.html#a6cb5ba93ecc7c9cb85c71af69b5aeff8" title="Obtiene el identificador de la entidad." alt="" coords="313,397,412,425"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="129,334,181,359,242,383,298,398,297,403,241,388,179,364,126,339"/>
+<area shape="rect" id="Node000006" href="$dd/d5f/classEntityManager.html#a18bcc6ad97b152f5a132f26bebdf82ce" title="Te devuelve el numero con el cual esta pintando el modo pintura esa partida una entidad." alt="" coords="261,449,464,477"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="116,334,168,384,204,411,243,434,261,442,258,446,240,439,201,416,165,388,112,338"/>
+<area shape="rect" id="Node000008" href="$d2/da6/classAStar.html#a001c6f7d541949eee038a0548e884630" title="Ejecuta el algoritmo A* para encontrar el camino más corto entre dos nodos en un grafo." alt="" coords="286,501,438,529"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="111,335,130,367,160,408,198,451,243,486,272,499,270,504,240,491,194,455,155,411,126,370,106,338"/>
+<area shape="rect" id="Node000018" href="$d0/df8/classIASystem.html#aa44424c6395f7b9579534caaa39de9c1" title="Puntos Alineamiento Escape Para calcular el valor de la huida en cada posicion se valora si el tile o..." alt="" coords="251,553,474,598"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="108,335,125,375,153,431,193,489,217,515,243,538,250,543,247,547,240,543,213,519,189,492,149,433,120,378,103,337"/>
+<area shape="rect" id="Node000019" href="$d0/df8/classIASystem.html#a7660f54bb9afb9cb6f0c57afbb5cc8c9" title="Calcula la utilidad de colocar una bomba en una celda específica para atacar." alt="" coords="255,157,470,185"/>
+<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="110,306,162,251,199,220,240,194,253,188,256,193,243,199,202,224,166,255,114,309"/>
+<area shape="rect" id="Node000021" href="$d0/df8/classIASystem.html#acb4faaa703bee618dfbe8b444b21c81d" title="Calcula la puntuación potencial por pintar en una ubicación específica del mapa." alt="" coords="267,53,458,81"/>
+<area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="103,307,118,264,146,206,186,144,212,116,240,92,252,85,254,89,243,96,215,120,191,147,151,208,123,266,108,309"/>
+<area shape="rect" id="Node000023" href="$d0/df8/classIASystem.html#a7d07df96c2a212e6253de64338f28384" title="Puntos destruccion Cruz Valora una casilla por la detruccion que puede ocasionar Si rompe un bloque s..." alt="" coords="242,105,483,133"/>
+<area shape="poly" id="edge24_Node000001_Node000023" title=" " alt="" coords="105,306,124,273,154,228,193,182,240,144,252,137,255,142,243,148,197,186,158,231,129,275,110,309"/>
+<area shape="rect" id="Node000024" href="$d0/df8/classIASystem.html#ad17770b592ec51b001a64c31cb342656" title="Puntos PowerUp Comprueba si hay un power up en ese bloque." alt="" coords="266,621,459,649"/>
+<area shape="poly" id="edge28_Node000001_Node000024" title=" " alt="" coords="106,335,118,388,143,462,161,502,184,541,211,577,243,608,253,615,250,619,240,612,207,581,179,544,156,504,138,464,113,389,101,337"/>
+<area shape="rect" id="Node000025" href="$d0/df8/classIASystem.html#ab24f0978017a77e5107fd7dfc8f464aa" title="Calcula el nivel de peligro o inseguridad de una casilla específica del mapa." alt="" coords="262,209,462,254"/>
+<area shape="poly" id="edge29_Node000001_Node000025" title=" " alt="" coords="141,305,241,270,279,257,281,262,243,275,142,310"/>
+<area shape="rect" id="Node000007" href="$dd/d5f/classEntityManager.html#ac4bdee989902b17996ab53b9db680805" title="Obtiene una entidad por su ID." alt="" coords="556,293,739,321"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="461,447,481,434,493,423,499,411,504,385,510,358,517,344,529,332,540,324,543,328,533,336,521,348,515,360,510,386,504,413,497,426,485,439,464,451"/>
+<area shape="rect" id="Node000009" href="$d8/d55/classPathFindingList.html#ab6a7bf423ccf78a5f3358f2b97e23bfa" title="Agrega un nuevo NodoRecord a la lista." alt="" coords="572,725,723,753"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="440,516,464,524,485,539,502,560,510,583,510,627,510,671,517,692,533,712,559,728,556,732,529,716,512,694,505,672,504,627,504,583,497,563,481,542,461,529,438,521"/>
+<area shape="rect" id="Node000010" href="$d8/d55/classPathFindingList.html#a6e0b9c357b25ee8555b6755e30781534" title="Verifica si un nodo ya está en la lista." alt="" coords="560,345,735,373"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="438,507,461,499,481,486,493,475,499,463,504,437,510,410,517,396,529,384,545,374,547,378,533,388,521,400,515,412,510,438,504,465,497,478,485,491,463,503,440,512"/>
+<area shape="rect" id="Node000011" href="$d8/d55/classPathFindingList.html#a3d13fe0b7b27a48faf2d72521da8a80c" title="Verifica si la lista está vacía." alt="" coords="563,397,732,425"/>
+<area shape="poly" id="edge10_Node000008_Node000011" title=" " alt="" coords="438,503,482,486,496,474,505,462,514,448,530,436,547,427,550,432,532,440,518,452,509,465,500,478,484,491,440,508"/>
+<area shape="rect" id="Node000012" href="$d8/d55/classPathFindingList.html#a8215217356f8fd0b8cdbd75151df64ac" title="Busca un NodoRecord asociado a un nodo específico." alt="" coords="572,449,723,477"/>
+<area shape="poly" id="edge11_Node000008_Node000012" title=" " alt="" coords="439,499,556,477,557,482,440,504"/>
+<area shape="rect" id="Node000013" href="$de/d64/classGrafo.html#ae765c2870b429b1d43fe3f93299c34ed" title="Obtiene las conexiones de un nodo." alt="" coords="566,501,729,529"/>
+<area shape="poly" id="edge12_Node000008_Node000013" title=" " alt="" coords="439,513,551,513,551,518,439,518"/>
+<area shape="rect" id="Node000015" href="$d5/db0/classConexion.html#a5baf509ee1e1baa2e6fe999ee3ccd60e" title="Obtiene el nodo origen." alt="" coords="576,553,720,581"/>
+<area shape="poly" id="edge14_Node000008_Node000015" title=" " alt="" coords="440,526,561,549,560,554,439,532"/>
+<area shape="rect" id="Node000016" href="$d8/d55/classPathFindingList.html#a27ec40f42b60a66d425009d97cf37bdc" title="Elimina un NodoRecord de la lista." alt="" coords="559,605,736,633"/>
+<area shape="poly" id="edge15_Node000008_Node000016" title=" " alt="" coords="440,521,484,538,500,551,509,565,518,578,532,590,546,597,543,602,530,595,514,582,505,568,496,555,482,543,438,526"/>
+<area shape="rect" id="Node000017" href="$d8/d55/classPathFindingList.html#adecc166c060f5f1f14a1c2126444079c" title="Obtiene el NodoRecord con menor costo estimado." alt="" coords="556,657,739,702"/>
+<area shape="poly" id="edge16_Node000008_Node000017" title=" " alt="" coords="440,518,463,526,485,538,497,551,504,565,510,591,515,618,522,630,533,643,544,651,541,655,529,646,517,633,510,620,505,592,499,566,493,554,481,543,461,530,438,523"/>
+<area shape="rect" id="Node000014" href="$d0/d52/classNodo.html#ae21bcd948e2bec3529d79fb236a47a17" title="Devuelve todas las conexiones salientes." alt="" coords="812,501,973,529"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="729,513,797,513,797,518,729,518"/>
+<area shape="rect" id="Node000020" href="$d0/df8/classIASystem.html#afbfd5ca3ce557f7fad552e6fdec8f09e" title="Verifica si una posición dada está dentro de los límites del mapa." alt="" coords="556,157,740,185"/>
+<area shape="poly" id="edge19_Node000019_Node000020" title=" " alt="" coords="470,169,540,169,540,174,470,174"/>
+<area shape="poly" id="edge22_Node000021_Node000002" title=" " alt="" coords="458,65,526,65,526,70,458,70"/>
+<area shape="poly" id="edge23_Node000021_Node000020" title=" " alt="" coords="456,79,484,92,500,104,509,118,518,130,532,142,546,149,544,154,530,147,514,134,505,121,496,108,482,96,454,84"/>
+<area shape="rect" id="Node000022" href="$d0/df8/classIASystem.html#a93b17812f4700f24101c1b12e42eae12" title="Determina si el bloque en la posición dada del mapa es rompible." alt="" coords="549,105,746,133"/>
+<area shape="poly" id="edge21_Node000021_Node000022" title=" " alt="" coords="443,79,553,99,552,105,442,84"/>
+<area shape="poly" id="edge26_Node000023_Node000002" title=" " alt="" coords="442,102,552,82,553,87,443,107"/>
+<area shape="poly" id="edge27_Node000023_Node000020" title=" " alt="" coords="443,131,553,151,552,157,442,136"/>
+<area shape="poly" id="edge25_Node000023_Node000022" title=" " alt="" coords="484,117,534,117,534,122,484,122"/>
+<area shape="poly" id="edge31_Node000025_Node000003" title=" " alt="" coords="463,233,515,235,515,240,463,238"/>
+<area shape="poly" id="edge32_Node000025_Node000020" title=" " alt="" coords="462,207,563,186,564,191,463,213"/>
+<area shape="poly" id="edge30_Node000025_Node000022" title=" " alt="" coords="458,206,482,194,496,182,505,169,514,156,530,144,544,136,546,141,532,148,518,160,509,172,500,186,484,199,461,211"/>
+</map>

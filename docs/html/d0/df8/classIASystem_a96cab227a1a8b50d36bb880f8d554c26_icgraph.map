@@ -1,0 +1,5 @@
+<map id="IASystem::iaStep" name="IASystem::iaStep">
+<area shape="rect" id="Node000001" title="Ejecuta un paso individual de la actualización de la IA del NPC. Parte del Scheduling." alt="" coords="242,5,374,33"/>
+<area shape="rect" id="Node000002" href="$d0/df8/classIASystem.html#a9730048e7d7487779077896cb7d7aa2c" title="Ejecuta la IA del NPC en un intervalo de tiempo limitado (slice). Parte del Scheduling." alt="" coords="5,5,194,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="226,22,194,22,194,16,226,16"/>
+</map>

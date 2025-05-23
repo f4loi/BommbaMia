@@ -1,0 +1,15 @@
+<map id="SoundSystem::playMusicaFondo" name="SoundSystem::playMusicaFondo">
+<area shape="rect" id="Node000001" title="Reproduce música de fondo asociada a una entidad." alt="" coords="425,57,656,85"/>
+<area shape="rect" id="Node000002" href="$db/d46/classJuego.html#a6db57f3a38e5119333feb5cdb1d1dbdf" title="Actualiza la lógica del juego en cada frame." alt="" coords="184,5,367,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="451,56,349,36,350,31,452,51"/>
+<area shape="rect" id="Node000004" href="$d8/ddb/classMenu.html#abe04cb8607d9459d122e355054511cb2" title="Actualiza la lógica del menú, como la navegación, selección y entradas. Se llama en cada frame." alt="" coords="184,57,367,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="409,74,368,74,368,68,409,68"/>
+<area shape="rect" id="Node000006" href="$dc/d18/classPintura.html#a487ca07d018dc57f85d412269c60c200" title="Actualiza la lógica de la escena cada frame." alt="" coords="174,109,377,137"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="452,91,350,111,349,106,451,86"/>
+<area shape="rect" id="Node000003" href="$db/d46/classJuego.html#a74a8689a0513f13a8dfa6729bae77ada" title="Implementación del método virtual de Escena para actualización." alt="" coords="10,5,121,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="168,22,121,22,121,16,168,16"/>
+<area shape="rect" id="Node000005" href="$d8/ddb/classMenu.html#a0878f621aa4501fe0e8f388c2222ead6" title="Método virtual sobrescrito de Escena. Actualiza el menú en cada frame." alt="" coords="10,57,121,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="168,74,121,74,121,68,168,68"/>
+<area shape="rect" id="Node000007" href="$dc/d18/classPintura.html#ab540044881c291826aff5745d2523e2a" title="Actualiza la escena en cada frame." alt="" coords="5,109,126,137"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="158,126,126,126,126,120,158,120"/>
+</map>

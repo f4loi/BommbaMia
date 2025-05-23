@@ -6,332 +6,313 @@
 #include "../Sys/MapSystem.h"
 
 
-/*
-
-    En este archivo se deben ejecutar las siguientes funciones:
-                - Los run de todos los nodos
-                    CrearCaminoHuida
-                    CrearCaminoIda
-                    MoverNpc
-                    ColocarBomba
-                    Wait
-                - Los evaluate de los utilitySelector
-                    Calcula la utility de los hijos y run el que tiene mas utility
-
-        - Los evaluateAndExecute de los nodos hijos del root
-            Ejecuta nodos utilitySelector hijos del root (el arbol entero)
-
-*/
-
-/*
-    ==============================================================
-                        METODOS ADICIONALES
-    ==============================================================
-*/
-
-int mirarCasillaRodeada(int estoyx, int estoyz, std::vector<std::vector<int>> mapa, int ronda){
-    int cantidadDeBloques = 0;
-    for(int i=1; i<=3; i++){
-        if(estoyx+i < mapa.size() && estoyx-i >= 0){
-            if(mapa[estoyx+i][estoyz] == 2 || (mapa[estoyx+i][estoyz] > 109 && mapa[estoyx+i][estoyz] <118) ||
-               mapa[estoyx-i][estoyz] == 2 || (mapa[estoyx-i][estoyz] > 109 && mapa[estoyx-i][estoyz] <118)){
-                if(i == 1){
-                    cantidadDeBloques += 3;
-                }
-                if(i == 2){
-                    cantidadDeBloques += 2;
-                }
-                if(i == 3){
-                    cantidadDeBloques +=1;
-                }
-            } 
-            if(mapa[estoyx+i][estoyz] == 1 || mapa[estoyx-i][estoyz] == 1){
-                cantidadDeBloques--;
-            }
-        }
-        if(estoyz+i < mapa[0].size() && estoyz-i >= 0){
-            
-            if(mapa[estoyx][estoyz+i] == 2 || (mapa[estoyx][estoyz+i] > 109 && mapa[estoyx][estoyz+i] <118) ||
-               mapa[estoyx][estoyz-i] == 2 || (mapa[estoyx][estoyz-i] > 109 && mapa[estoyx][estoyz-i] <118)){
-                if(i == 1){
-                    cantidadDeBloques += 3;
-                }
-                if(i == 2){
-                    cantidadDeBloques += 2;
-                }
-                if(i == 3){
-                    cantidadDeBloques +=1;
-                }
-            }
-            if(mapa[estoyx][estoyz+i] == 1 || mapa[estoyx][estoyz-i] == 1){
-                cantidadDeBloques--;
-            } 
-        }
+TaskStatus NodoUB::invoke(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& BombSystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
+    
+    auto start = std::chrono::high_resolution_clock::now();
+    if(start<end){                                                          
+        return run(mapa, em, e, iaSystem, BombSystem, mapsystem, end);      // Devuelve success si esta hecho y failure si no
+    }else{
+        return TaskStatus::WAITING;                                         // Devuelve waiting si se queda sin tiempo
     }
-    return cantidadDeBloques + ronda;
 }
 
+TaskStatus NodoPrimerNivel::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
+    auto &iaComponent = em.ia.get(e.ia_key);
 
+    int i = 0;
+    TaskStatus r = TaskStatus::WAITING;
 
-std::vector<Conexion*> buscarCaminoObjetivo(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iasystem){
-    auto &fisicacomponent = em.fisicas.get(e.fisica_key);
-    int estoyx = fisicacomponent.tileX;
-    int estoyz = fisicacomponent.tileZ;
-
-    SimpleHeuristic heuristic;
-
-    std::vector<std::vector<int>> casillasDisponibles;
-    std::vector<std::vector<Conexion*>> caminosPosibles;
-    std::vector<Conexion*> camino;
-
-
-    std::vector<std::vector<int>> posicionesPosibles;
-    std::vector<int> puntosRonda;
-
-    float rx = 0;
-    float rz = 0;
-    bool r = false;
-    int rondo = mapa.size();
-
-    for(int w=rondo;w>0;w--){
-        for(int i=estoyz-w;i<=estoyz+w;i++){
-            for(int j=estoyx-w;j<=estoyx+w;j++){
-                if(i < mapa.size() && i >= 0 && j < mapa[0].size() && j >= 0 ){
-                    if(i==estoyz-w || i==estoyz+w){
-                        if(iasystem.casillaEsSalva(mapa, em, j,i)){
-                            posicionesPosibles.push_back({i,j});
-                            puntosRonda.push_back(w);
-                        }
-                    }else if(j==estoyx-w || j==estoyx+w){
-                        if(iasystem.casillaEsSalva(mapa, em, j,i)){
-                            posicionesPosibles.push_back({i,j});
-                            puntosRonda.push_back(w);
-                        }
-                    }
-                }
-            }
-        }
-        // if(r == true){ break; }
-    }
-    std::vector<int> puntuacionesDeCasillas;
-    //SIGUIENTE PASO
-    for(int i=0; i<posicionesPosibles.size(); i++){
-        puntuacionesDeCasillas.push_back(mirarCasillaRodeada(posicionesPosibles[i][0], posicionesPosibles[i][1], mapa, puntosRonda[i]));        
-    }
     
-    int n = puntuacionesDeCasillas.size();
-    for (int i = 0; i < n - 1; i++) {
-        for (int j = 0; j < n - i - 1; j++) {
-            if (puntuacionesDeCasillas[j] > puntuacionesDeCasillas[j + 1]) {
-                // Intercambia puntuacionesDeCasillas[j] y puntuacionesDeCasillas[j+1]
-                int temp = puntuacionesDeCasillas[j];
-                puntuacionesDeCasillas[j] = puntuacionesDeCasillas[j + 1];
-                puntuacionesDeCasillas[j + 1] = temp;
+    while (i<childs.size()) {         //Mientras no haya recorrido todos sus hijos
 
-                std::vector<int> temp2 = posicionesPosibles[j];
-                posicionesPosibles[j] = posicionesPosibles[j + 1];
-                posicionesPosibles[j + 1] = temp2;
+        const auto& action = childs[i]; //La accion actual es el hijo[i]
+
+        if(action->getStatus() == TaskStatus::RUNNING){                    // Si aun esta en ejecucion
+            r = action->invoke(mapa, em, e, iaSystem, bombsystem, mapsystem, end);  // Miras si te queda tiempo y ejecutas
+
+            if(r == TaskStatus::SUCCESS){           // Si el nodo ha terminado lo seteamos a success y seguimos con la ejecucion           
+                action->setStatusSuccess();
+            } else if(r == TaskStatus::FAILURE){    // Si el nodo ha fallado lo seteamos a failure y seguimos con la ejecucion
+                action->setStatusFailure();
+            } else if(r == TaskStatus::WAITING){    // Si el nodo no puede seguir ejecutandose por tiempo se setea a waiting y se sale del bucle
+                action->setStatusWaiting();
+                break;
             }
+        } else if(action->getStatus() == TaskStatus::SUCCESS){                    // Si ya es success sumo uno a i y paso al siguiente hijo (las condiciones ya seran del siguiente hijo) 
+            i++;
+        } else if(action->getStatus() == TaskStatus::FAILURE){         // Si es failure return false y se para la ejecucion de la accion padre pq no puede continuar
+            action->setStatusWaiting();
+            return TaskStatus::FAILURE;
+        } else if(action->getStatus() == TaskStatus::WAITING){         // Si el nodo estaba esperando se setea a running
+            action->setStatusRunning();
         }
     }
-    std::vector<Conexion*> elVeldaeroCamino;
-    std::vector<Conexion*> elFarzoCamino;
 
-    for(int i=puntuacionesDeCasillas.size()-1; i>=0; i--){
-        elFarzoCamino = iasystem.encontrarCamino(estoyz, estoyx, posicionesPosibles[i][0], posicionesPosibles[i][1], heuristic);
-        if(!elFarzoCamino.empty()){
-            elVeldaeroCamino = elFarzoCamino;
+    bool checkAllStatus = true;     
+
+    for(auto& child : childs) {                             // Recorre los hijos y comprueba que todos estén a succes (hemos terminado jefe)
+        if(child->getStatus() != TaskStatus::SUCCESS) {     
+            checkAllStatus = false;
             break;
         }
     }
-    return elVeldaeroCamino;
-}
-
-
-
-/*
-    ==============================================================
-                            TODOS LOS RUN
-    ==============================================================
-*/
-
-/*
-    Nodo de espera, no ejecuta nada, simplemente pasa la ejecucion
-    INPUTS -> NO
-    OUTPUT -> NO
-*/
-void Wait::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
-    
-    if(mode==LEFT){
-        std::cout<<"Espero IZQUIERDA\n";
-        auto &iaComponent = em.ia.get(e.ia_key);
-        iaComponent.estadoDebugger = 5;
-    } else{
-        std::cout<<"Espero DERECHA\n";
-        auto &iaComponent = em.ia.get(e.ia_key);
-        iaComponent.estadoDebugger = 6;
+ 
+    if(checkAllStatus){                         // SI tiene todos los hijos a success ha terminado
+        for(auto& action : childs){
+            action->setStatusWaiting();
+        }
+        return TaskStatus::SUCCESS;
+    }
+    else{
+        return TaskStatus::RUNNING;
     }
 }
 
-/*
-    CORRIGEME ESTA
-    Iguala el componente caminoHuida al camino por el cual se va a mover
-    INPUTS -> 
-    OUTPUT -> NO -> Guarda el camino en caminoNPC
-*/
-void CrearCaminoHuida::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
-    std::cout<<"Creo camino HUIDA\n";
-    auto &iaComponent = em.ia.get(e.ia_key);
-    iaComponent.camino = iaComponent.caminoHuida;
-    iaComponent.hasHuidaPath = true;
-    iaComponent.totalPathDistance       = iaComponent.camino.size();
-
-
-//DEBUGGER IA
-    iaComponent.estadoDebugger = 1;
-
-if (!iaComponent.caminoHuida.empty()) {
-    Conexion* lastConnection = iaComponent.caminoHuida.back();
-
-                if (lastConnection) {
-                    // Obtener el nodo "to" de la última conexión
-                    Nodo* toNode = lastConnection->getTo();
-
-                    if (toNode) {
-                        // Obtener las posiciones X e Y del nodo "to"
-                        iaComponent.dondeVoyX = toNode->getPosX(); 
-                        iaComponent.dondeVoyZ = toNode->getPosY(); 
-                    } 
-                }
-                //DEBUGGER IA
-}
-
-}
-
-/*
-    Busca la casilla mas alejada accesible y guarda el camino con a* hacia ella
-    INPUTS -> Casilla en la que esta el npc
-    OUTPUT -> NO -> Guarda el camino en caminoNPC
-*/
-void CrearCaminoIda::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
-    std::cout<<"Creo camino IDA\n";
-    auto &iaComponent = em.ia.get(e.ia_key);
-    iaComponent.camino = buscarCaminoObjetivo(mapa, em, e, iaSystem);
-    iaComponent.hasHuidaPath = false;
-    iaComponent.totalPathDistance       = iaComponent.camino.size();
+TaskStatus MoverNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
     
 
-    //DEBUGGER IA
-    iaComponent.estadoDebugger = 2;
 
-if (!iaComponent.camino.empty()) {
-    Conexion* lastConnection = iaComponent.camino.back(); // arreglar---------------------------------
+    auto &fisica = em.fisicas.get(e.fisica_key);
 
-    if (lastConnection) {
-        // Obtener el nodo "to" de la última conexión
-        Nodo* toNode = lastConnection->getTo();
-
-        if (toNode) {
-            // Obtener las posiciones X e Y del nodo "to"
-            iaComponent.buscoCaminoX = toNode->getPosX(); 
-            iaComponent.buscoCaminoZ = toNode->getPosY(); 
-        } 
+    if(fisica.estaMuerto){
+        return TaskStatus::FAILURE;
     }
-}
-    //DEBUGGER IA
-}
 
-/*
-    Mueve al NPC siguiendo el caminoNPC que se ha creado anteriormente
-    INPUTS -> NO
-    OUTPUT -> NO -> El resultado es el movimiento mediante las fisics
-*/
-void MoverNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
-    std::cout<<"MOVIENDOME\n";
+    auto &iaComponent = em.ia.get(e.ia_key);
+
     iaSystem.actualizarCamino(em, e);
 
-    auto &iaComponent = em.ia.get(e.ia_key);
     iaComponent.estadoDebugger = 3;
+
+    if (iaComponent.inPositionToPlaceBomb){
+        iaComponent.inPositionToPlaceBomb = false;
+
+        return TaskStatus::SUCCESS;
+    } else {
+        return TaskStatus::WAITING;
+    }
 }
 
-/*
-    Coloca una bomba en la posicion en la que esté
-    INPUTS -> NO
-    OUTPUT -> NO
-*/
-void ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) const{
+TaskStatus PararNPC::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
+    
+    auto& fisica = em.fisicas.get(e.fisica_key);
+
+    if(fisica.estaMuerto){
+        return TaskStatus::FAILURE;
+    }
+
+    fisica.vx = 0;
+    fisica.vz = 0;
+
+    return TaskStatus::SUCCESS;
+}
+
+TaskStatus ColocarBomba::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end){
+    
+    auto& fisica = em.fisicas.get(e.fisica_key);
+
+    if(fisica.estaMuerto){
+        return TaskStatus::FAILURE;
+    }
 
     auto &iaComponent = em.ia.get(e.ia_key);
-    std::cout<<"BOMBA\n";
-    bombsystem.crearBomba(e, em, mapsystem);
-    iaComponent.inPositionToPlaceBomb = false;
+    if(iaSystem.noQuieroMorir(mapa,em,e)){
+        bombsystem.crearBomba(e, em, mapsystem);
+    }
 
     iaComponent.estadoDebugger = 4;
+
+    return TaskStatus::SUCCESS;
 }
 
-/*
-    ==============================================================
-                        EVALUATE DE CADA NODO
-    ==============================================================
-*/
+TaskStatus CrearCamino::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
+    
+    auto &fisicaComponent = em.fisicas.get(e.fisica_key);
 
-/*
-    Rubrica:
-        dangerLevel             = 1 si esta en peligro 0 si no
-        distanceToBomb          = distancia a la bomba 0 < 1
-        hasPath                 = 1 si tiene 0 si no tiene
-        distanceToTarget        = distancia al objetivo (casillas) 0 < 1
-        distanceToNextNode      = distancia a la siguiente casilla (siempre va a ser la misma)
-        inPositionToPlaceBomb   = 1 si esta en la posicion 0 si no esta en esa posicion
-        canEscapeAfterBomb      = 1 si puede escapar 0 si no puede escapar
-*/
-float CrearCaminoHuida::calculateUtility() const{
-    return dangerLevel*(1-hasHuidaPath);
+    if(fisicaComponent.estaMuerto){
+        return TaskStatus::FAILURE;
+    }
+
+    auto &iaComponent = em.ia.get(e.ia_key);
+    
+
+    switch (iaComponent.nodoActual){
+        case NodoClass::CAMINO:
+            iaComponent.camino = iaSystem.valorarCasillas(fisicaComponent.tileZ, fisicaComponent.tileX, mapsystem.getMap(), mapsystem.getColorMap(), em, e, 0);
+            break;
+
+        case NodoClass::HUIR:
+            iaComponent.camino = iaSystem.valorarCasillas(fisicaComponent.tileZ, fisicaComponent.tileX, mapsystem.getMap(), mapsystem.getColorMap(), em, e, 1);
+            break;
+
+        case NodoClass::POWERUP:
+            iaComponent.camino = iaSystem.valorarCasillas(fisicaComponent.tileZ, fisicaComponent.tileX, mapsystem.getMap(), mapsystem.getColorMap(), em, e, 2);
+            break;
+
+        case NodoClass::ATACAR:
+            iaComponent.camino = iaSystem.valorarCasillas(fisicaComponent.tileZ, fisicaComponent.tileX, mapsystem.getMap(), mapsystem.getColorMap(), em, e, 3);
+            break;
+
+        case NodoClass::ATACARPINTURA:
+            iaComponent.camino = iaSystem.valorarCasillas(fisicaComponent.tileZ, fisicaComponent.tileX, mapsystem.getMap(), mapsystem.getColorMap(), em, e, 4);
+            break;
+        default:
+            break;
+    }
+        
+    return TaskStatus::SUCCESS;
 }
 
-float CrearCaminoIda::calculateUtility() const{
-    return (1-dangerLevel)*(1-hasPath);
+TaskStatus EscogerFoco::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
+    auto &iaComponent = em.ia.get(e.ia_key);
+    auto &fisicaComponent = em.fisicas.get(e.fisica_key);
+    iaComponent.idFocoTarget = iaSystem.takeFocoTarget(fisicaComponent.x, fisicaComponent.z, em, e);
+    return TaskStatus::SUCCESS;
 }
 
-float Wait::calculateUtility() const{
-    return 0;
-    // if(mode == Mode::LEFT){
-    //     return hasPath*(1-dangerLevel);
-    // }else{
-    //     return (1-hasPath) + (1-canEscapeAfterBomb);
-    // }
+TaskStatus MoverFoco::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
+    iaSystem.moverFocoNpc(em, e);
+
+    auto &iaComponent = em.ia.get(e.ia_key);
+
+    if (iaComponent.inPositionToFlash){
+        return TaskStatus::SUCCESS;
+    } else {
+        return TaskStatus::WAITING;
+    }
+}
+
+TaskStatus AtacarFoco::run(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
+    auto& iaComponent = em.ia.get(e.ia_key);
+    iaComponent.inPositionToFlash = false;
+    return TaskStatus::SUCCESS;
+}
+
+float Huir::calculateUtility(EntityManager& em, Entity& e) {
+    auto &iaComponent = em.ia.get(e.ia_key);
+    return iaComponent.peligrosidad;
+}
+
+float Camino::calculateUtility(EntityManager& em, Entity& e) {
+    //Previamente rasgo1 ,2 y 3 eran a b y c respectivamente. Ahora son un iacomponent para poder cambiarlo desde el json
+    auto &iaComponent = em.ia.get(e.ia_key);
+    float utilidad = pow(iaComponent.areaNidos,iaComponent.rasgo3) * pow(1-iaComponent.bloquesTotales, iaComponent.rasgo1) * pow(1-iaComponent.peligrosidad, iaComponent.rasgo2);
+    return utilidad;
+    //de aqui falta ver el areaNido ya que devuleve un tipo conexion y deberia devolver un float
+}
+
+float Wait::calculateUtility(EntityManager& em, Entity& e) {
+    float utilidad = 0.0f;
+
+    auto &iaComponent = em.ia.get(e.ia_key);
+    utilidad = iaComponent.fuegoCercano;
+    
+    return utilidad;
         
 }
 
-float MoverNPC::calculateUtility() const{
-    return hasPath*(1-inPositionToPlaceBomb);
+float Atacar::calculateUtility(EntityManager& em, Entity& e) {
+    auto &iaComponent = em.ia.get(e.ia_key);
+    float utilidad = iaComponent.distanciaNPC * (1-iaComponent.bombaCercana);
+    return utilidad;
 }
 
-float ColocarBomba::calculateUtility() const{ 
-   return inPositionToPlaceBomb*canEscapeAfterBomb; 
+float RecogerPowerup::calculateUtility(EntityManager& em, Entity& e) {
+    auto &iaComponent = em.ia.get(e.ia_key);
+    float a=0.3f, b=0.5f, c=0.8f;
+    float utilidad = iaComponent.puedePW * (pow(1 - iaComponent.peligrosidad, a) * pow(iaComponent.distanciaPW, b) * pow(1 - iaComponent.pwObtenidos, c));
+    return utilidad;
+
 }
 
-/*
-    ==============================================================
-                RUN DEL NODO UTILITY SELECTOR
-    ==============================================================
-*/
+float AtacarPintura::calculateUtility(EntityManager& em, Entity& e) {
+    auto &iaComponent = em.ia.get(e.ia_key);
+    float a=0.3f, b=0.5f, c=0.8f;
+    float utilidad = iaComponent.puedePW * (pow(1 - iaComponent.peligrosidad, a) * pow(iaComponent.distanciaPW, b) * pow(1 - iaComponent.pwObtenidos, c));
+    // Por ahora le meto return 1
+    return utilidad;
+}
 
-void UtilitySelector::evaluateAndExecute(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem) {
+float Foco::calculateUtility(EntityManager& em, Entity& e) {
+    return 0;    
+}
+
+void Root::evaluateAndExecute(std::vector<std::vector<int>> mapa, EntityManager& em, Entity& e, IASystem& iaSystem, BombSystem& bombsystem, MapSystem& mapsystem, std::chrono::high_resolution_clock::time_point& end) {
     float maxUtility = -std::numeric_limits<float>::infinity();
-    std::shared_ptr<Action> bestAction = nullptr;
+    std::shared_ptr<NodoPrimerNivel> bestAction = nullptr;
+    auto &iacomponentVariables = em.ia.get(e.ia_key);
 
-    // Itera por todos los hijos
-    for (const auto& action : childs) {
-        float utility = action->calculateUtility();
+    int contador = 0;
+
+    for (auto& action : childs) {
+        float utility = action->calculateUtility(em, e);
         if (utility > maxUtility) {
             maxUtility = utility;
             bestAction = action;
         }
+        
+        switch (contador){
+        case 0:
+            iacomponentVariables.huirlargo = utility;
+            break;
+        case 1:
+            iacomponentVariables.caminolargo = utility;
+            break;
+        case 2:
+            iacomponentVariables.powerlargo = utility;
+            break;
+        case 3:
+            iacomponentVariables.atacarlargo = utility;
+            break;
+        case 4:
+            iacomponentVariables.defaultlargo = utility;
+            break;
+        
+        default:
+            break;
+        }
+
+        contador++;
+
     }
-    // Ejecuta la mejor accion
+    
+    if(iacomponentVariables.nodoActual != bestAction->getNodoClass() && abs(maxUtility-iacomponentVariables.utilidadNodoActual) < iacomponentVariables.tozudez){
+        switch(iacomponentVariables.nodoActual){
+            case NodoClass::ATACAR:
+                bestAction = iacomponentVariables.Atacar;
+                break;
+            case NodoClass::CAMINO:
+                bestAction = iacomponentVariables.Camino;
+                break;
+            case NodoClass::HUIR:
+                bestAction = iacomponentVariables.Huir;
+                break;
+            case NodoClass::POWERUP:
+                bestAction = iacomponentVariables.RecogerPowerup;
+                break;
+            case NodoClass::WAIT:
+                bestAction = iacomponentVariables.Wait;
+                break;
+        }
+    }
+
+    iacomponentVariables.nodoActual = bestAction->getNodoClass();
+    iacomponentVariables.utilidadNodoActual = maxUtility;
+
+    switch(bestAction->getNodoClass()){
+        case NodoClass::ATACAR:
+            break;
+        case NodoClass::CAMINO:
+            break;
+        case NodoClass::HUIR:
+            break;
+        case NodoClass::POWERUP:
+            break;
+        case NodoClass::WAIT:
+            break;
+    }
+
     if (bestAction) {
-        bestAction->run(mapa, em, e, iaSystem, bombsystem, mapsystem);
+        bestAction->invoke(mapa, em, e, iaSystem, bombsystem, mapsystem, end);
     }
 }
-

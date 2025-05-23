@@ -1,0 +1,57 @@
+digraph "SceneManager::SetAnterior"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  rankdir="RL";
+  Node1 [id="Node000001",label="SceneManager::SetAnterior",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Establece el estado anterior."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="Intro::bucleIntroUpdate",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d9/dd0/classIntro.html#a902507b981e6337f3841259184f1815c",tooltip="Actualiza la lógica de la escena de introducción."];
+  Node2 -> Node3 [id="edge2_Node000002_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="Intro::update",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d9/dd0/classIntro.html#a69e1a29f4a48ed8ba3bd6908d1888ed2",tooltip="Implementación del método virtual de Escena para actualización."];
+  Node1 -> Node4 [id="edge3_Node000001_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="Juego::bucleJuegoUpdate",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/d46/classJuego.html#a6db57f3a38e5119333feb5cdb1d1dbdf",tooltip="Actualiza la lógica del juego en cada frame."];
+  Node4 -> Node5 [id="edge4_Node000004_Node000005",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node5 [id="Node000005",label="Juego::update",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/d46/classJuego.html#a74a8689a0513f13a8dfa6729bae77ada",tooltip="Implementación del método virtual de Escena para actualización."];
+  Node1 -> Node6 [id="edge5_Node000001_Node000006",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node6 [id="Node000006",label="Pintura::buclePinturaUpdate",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dc/d18/classPintura.html#a487ca07d018dc57f85d412269c60c200",tooltip="Actualiza la lógica de la escena cada frame."];
+  Node6 -> Node7 [id="edge6_Node000006_Node000007",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node7 [id="Node000007",label="Pintura::update",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dc/d18/classPintura.html#ab540044881c291826aff5745d2523e2a",tooltip="Actualiza la escena en cada frame."];
+  Node1 -> Node8 [id="edge7_Node000001_Node000008",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node8 [id="Node000008",label="Juego::comprobarEscena",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/d46/classJuego.html#ad3764cd5ecf445dde7442cc7943fdb71",tooltip="Comprueba el estado de la escena y actúa en consecuencia."];
+  Node8 -> Node4 [id="edge8_Node000008_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node1 -> Node9 [id="edge9_Node000001_Node000009",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node9 [id="Node000009",label="Pintura::comprobarEscena",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dc/d18/classPintura.html#af87aeffd7a6ba10155d6f2ccbbc43abc",tooltip="Comprueba el estado actual de la escena y eventos relacionados."];
+  Node9 -> Node6 [id="edge10_Node000009_Node000006",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node1 -> Node10 [id="edge11_Node000001_Node000010",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node10 [id="Node000010",label="Ajustes::manejarClicBoton",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d6/d29/classAjustes.html#a99c5d5c745fc4b550835bf94302a006e",tooltip="Maneja las acciones derivadas de clics en botones del menú."];
+  Node10 -> Node11 [id="edge12_Node000010_Node000011",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node11 [id="Node000011",label="Ajustes::bucleAjustesUpdate",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d6/d29/classAjustes.html#a114815fd5d67d99d70352be8575036ba",tooltip="Actualiza el estado del menú de ajustes (input, lógica, etc.)."];
+  Node11 -> Node12 [id="edge13_Node000011_Node000012",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node12 [id="Node000012",label="Ajustes::update",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d6/d29/classAjustes.html#a3e205b8305a46df2e0c7f66637ba5e54",tooltip="Actualiza la lógica de la escena."];
+  Node1 -> Node13 [id="edge14_Node000001_Node000013",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node13 [id="Node000013",label="Controles::manejarClicBoton",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$de/d73/classControles.html#a3c2e7cb93060f19a9ef36db253b5f081",tooltip="Maneja las acciones derivadas de clics en botones del menú."];
+  Node13 -> Node14 [id="edge15_Node000013_Node000014",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node14 [id="Node000014",label="Controles::bucleControles\lUpdate",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$de/d73/classControles.html#a79e84aa6074950dc8c1ee93ea1ef3eed",tooltip="Actualiza la lógica y eventos del menú de controles."];
+  Node14 -> Node15 [id="edge16_Node000014_Node000015",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node15 [id="Node000015",label="Controles::update",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$de/d73/classControles.html#aba3c54561ad8350e2e02bd4ffe052d1d",tooltip="Actualiza la lógica de la escena."];
+  Node1 -> Node16 [id="edge17_Node000001_Node000016",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node16 [id="Node000016",label="GameOver::manejarClicBoton",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dc/d53/classGameOver.html#ac510e6531357b150b17143ba496c3553",tooltip="Maneja la interacción con los botones en la escena."];
+  Node16 -> Node17 [id="edge18_Node000016_Node000017",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node17 [id="Node000017",label="GameOver::bucleGameOverUpdate",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dc/d53/classGameOver.html#a807b5b2554d9c3cc2f09ef3b21ed0231",tooltip="Actualiza la lógica de la escena Game Over."];
+  Node17 -> Node18 [id="edge19_Node000017_Node000018",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node18 [id="Node000018",label="GameOver::update",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dc/d53/classGameOver.html#ae18a8491a3842c7227cf0220fd3ea9c2",tooltip="Implementación del método virtual de Escena para actualización."];
+  Node1 -> Node19 [id="edge20_Node000001_Node000019",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node19 [id="Node000019",label="SelecPersonajes::manejar\lClicBoton",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d7/d0d/classSelecPersonajes.html#af378a94c7c862a38021b283b0b9197ee",tooltip="Maneja los clics en los botones del menú."];
+  Node19 -> Node20 [id="edge21_Node000019_Node000020",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node20 [id="Node000020",label="SelecPersonajes::bucleSelec\lPersonajesUpdate",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d7/d0d/classSelecPersonajes.html#a89d5fe7dd619cf1a44f590e2223eede6",tooltip="Actualiza la lógica interna de la escena cada frame."];
+  Node20 -> Node21 [id="edge22_Node000020_Node000021",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node21 [id="Node000021",label="SelecPersonajes::update",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d7/d0d/classSelecPersonajes.html#a129e90448568334d688f69e6164ffdb5",tooltip="Lógica de actualización de la escena."];
+  Node1 -> Node22 [id="edge23_Node000001_Node000022",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node22 [id="Node000022",label="Win::manejarClicBoton",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$df/d80/classWin.html#a1b83e941f82483c780eefd559fcbe1f8",tooltip="Maneja las acciones de los clics sobre los botones del menú."];
+  Node22 -> Node23 [id="edge24_Node000022_Node000023",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node23 [id="Node000023",label="Win::bucleWinUpdate",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$df/d80/classWin.html#a0f9113e257b3560e4ab8b7a2c080cb21",tooltip="Actualiza la lógica interna del menú de victoria."];
+  Node23 -> Node24 [id="edge25_Node000023_Node000024",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node24 [id="Node000024",label="Win::update",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$df/d80/classWin.html#abcab10a158b77291067587cf0b435f11",tooltip="Actualiza la escena de victoria (sobrescribe Escena::update)."];
+}

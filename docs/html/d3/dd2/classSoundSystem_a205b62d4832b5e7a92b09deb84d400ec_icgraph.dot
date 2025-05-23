@@ -1,0 +1,21 @@
+digraph "SoundSystem::playMusicaFondo"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  rankdir="RL";
+  Node1 [id="Node000001",label="SoundSystem::playMusicaFondo",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Reproduce música de fondo asociada a una entidad."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="Juego::bucleJuegoUpdate",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/d46/classJuego.html#a6db57f3a38e5119333feb5cdb1d1dbdf",tooltip="Actualiza la lógica del juego en cada frame."];
+  Node2 -> Node3 [id="edge2_Node000002_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="Juego::update",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/d46/classJuego.html#a74a8689a0513f13a8dfa6729bae77ada",tooltip="Implementación del método virtual de Escena para actualización."];
+  Node1 -> Node4 [id="edge3_Node000001_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="Menu::bucleMenuUpdate",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d8/ddb/classMenu.html#abe04cb8607d9459d122e355054511cb2",tooltip="Actualiza la lógica del menú, como la navegación, selección y entradas. Se llama en cada frame."];
+  Node4 -> Node5 [id="edge4_Node000004_Node000005",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node5 [id="Node000005",label="Menu::update",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d8/ddb/classMenu.html#a0878f621aa4501fe0e8f388c2222ead6",tooltip="Método virtual sobrescrito de Escena. Actualiza el menú en cada frame."];
+  Node1 -> Node6 [id="edge5_Node000001_Node000006",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node6 [id="Node000006",label="Pintura::buclePinturaUpdate",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dc/d18/classPintura.html#a487ca07d018dc57f85d412269c60c200",tooltip="Actualiza la lógica de la escena cada frame."];
+  Node6 -> Node7 [id="edge6_Node000006_Node000007",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node7 [id="Node000007",label="Pintura::update",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dc/d18/classPintura.html#ab540044881c291826aff5745d2523e2a",tooltip="Actualiza la escena en cada frame."];
+}

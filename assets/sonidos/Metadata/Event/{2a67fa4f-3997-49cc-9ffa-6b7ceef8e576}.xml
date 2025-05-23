@@ -64,7 +64,7 @@ Este sonido lo grabamos rozando rapido un boli en un papel</value>
 			<destination>{3e2a7103-8e41-4652-99a8-5ea4f6355772}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{3da19f8d-52cd-4ea1-b520-c558d94d43ab}</destination>
+			<destination>{e0b6f322-95e4-457f-a20d-db861dd0bb37}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{559c61a6-5a2c-48a8-9a67-7f54879964eb}" />

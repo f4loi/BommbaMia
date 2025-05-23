@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{7ac1fca5-e27f-448e-8622-c5def33ed179}">
+		<property name="note">
+			<value>Obtenido desde banco de sonidos externo
+
+Bits por muestra: 32 , Tasa de bits: 112 kb/s
+
+APico:</value>
+		</property>
 		<property name="assetPath">
 			<value>Externos/bar-pelea.ogg</value>
 		</property>

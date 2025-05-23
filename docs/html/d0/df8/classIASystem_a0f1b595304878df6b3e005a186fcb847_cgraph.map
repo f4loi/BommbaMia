@@ -1,0 +1,23 @@
+<map id="IASystem::alcanzaUnPW" name="IASystem::alcanzaUnPW">
+<area shape="rect" id="Node000001" title="Alcanza un PW Busca en todo el mapa si es posible alcanzar al menos un powerup con un camino habil Me..." alt="" coords="5,188,186,216"/>
+<area shape="rect" id="Node000002" href="$d2/da6/classAStar.html#a001c6f7d541949eee038a0548e884630" title="Ejecuta el algoritmo A* para encontrar el camino más corto entre dos nodos en un grafo." alt="" coords="234,188,386,216"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,199,218,199,218,204,186,204"/>
+<area shape="rect" id="Node000003" href="$d8/d55/classPathFindingList.html#ab6a7bf423ccf78a5f3358f2b97e23bfa" title="Agrega un nuevo NodoRecord a la lista." alt="" coords="450,5,601,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="316,186,359,118,393,78,432,44,443,38,445,42,436,48,396,82,363,121,321,189"/>
+<area shape="rect" id="Node000004" href="$d8/d55/classPathFindingList.html#a6e0b9c357b25ee8555b6755e30781534" title="Verifica si un nodo ya está en la lista." alt="" coords="438,57,613,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="322,186,368,141,399,117,433,95,447,89,450,93,435,100,402,121,372,146,326,189"/>
+<area shape="rect" id="Node000005" href="$d8/d55/classPathFindingList.html#a3d13fe0b7b27a48faf2d72521da8a80c" title="Verifica si la lista está vacía." alt="" coords="441,109,610,137"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="342,185,433,147,457,139,458,144,435,152,344,190"/>
+<area shape="rect" id="Node000006" href="$d8/d55/classPathFindingList.html#a8215217356f8fd0b8cdbd75151df64ac" title="Busca un NodoRecord asociado a un nodo específico." alt="" coords="450,161,601,189"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="386,190,434,184,435,189,387,195"/>
+<area shape="rect" id="Node000007" href="$de/d64/classGrafo.html#ae765c2870b429b1d43fe3f93299c34ed" title="Obtiene las conexiones de un nodo." alt="" coords="444,213,607,241"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="387,208,430,213,429,219,386,213"/>
+<area shape="rect" id="Node000009" href="$d5/db0/classConexion.html#a5baf509ee1e1baa2e6fe999ee3ccd60e" title="Obtiene el nodo origen." alt="" coords="454,265,598,293"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="345,214,435,250,459,258,457,263,433,255,343,219"/>
+<area shape="rect" id="Node000010" href="$d8/d55/classPathFindingList.html#a27ec40f42b60a66d425009d97cf37bdc" title="Elimina un NodoRecord de la lista." alt="" coords="437,317,614,345"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="326,214,372,258,402,282,435,302,450,309,447,314,433,307,399,286,369,262,323,218"/>
+<area shape="rect" id="Node000011" href="$d8/d55/classPathFindingList.html#adecc166c060f5f1f14a1c2126444079c" title="Obtiene el NodoRecord con menor costo estimado." alt="" coords="434,369,617,414"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="321,215,365,281,397,320,436,354,442,359,439,363,432,359,394,324,360,284,317,218"/>
+<area shape="rect" id="Node000008" href="$d0/d52/classNodo.html#ae21bcd948e2bec3529d79fb236a47a17" title="Devuelve todas las conexiones salientes." alt="" coords="665,213,826,241"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="607,224,650,224,650,230,607,230"/>
+</map>

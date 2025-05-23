@@ -1,0 +1,18 @@
+<map id="CollisionController::collisionConBloques" name="CollisionController::collisionConBloques">
+<area shape="rect" id="Node000001" title="Verifica si una bounding box colisiona con bloques del mapa (bloques destruibles, indetsruibles y bom..." alt="" coords="5,100,166,145"/>
+<area shape="rect" id="Node000002" href="$db/d60/classCollisionController.html#addb080e30543206bb3656a1b73049853" title="Verifica si una bounding box colisiona con bloques destruibles." alt="" coords="215,65,365,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,106,199,100,200,106,166,111"/>
+<area shape="rect" id="Node000006" href="$db/d60/classCollisionController.html#a69c085cfa7503005771715d8e48f5b67" title="Verifica si una bounding box colisiona con bloques irrompibles." alt="" coords="214,135,366,179"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="166,133,199,139,198,144,166,139"/>
+<area shape="rect" id="Node000003" href="$db/d60/classCollisionController.html#ac7f265e3e03df6cd5a2ad9b5d479ba30" title="Verifica si dos bounding boxes están colisionando." alt="" coords="468,125,630,170"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="366,103,453,123,452,128,365,108"/>
+<area shape="rect" id="Node000004" href="$dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="452,5,646,50"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="365,68,436,51,437,56,366,73"/>
+<area shape="rect" id="Node000005" href="$da/d45/structfisicaComponent.html#a2938bdc9dd8f0eaad7a21bdc25fbc815" title="Actualiza la caja delimitadora (boundingBox) actual." alt="" coords="414,74,683,102"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="366,85,398,85,398,90,366,90"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="367,152,452,148,452,154,367,157"/>
+<area shape="rect" id="Node000007" href="$db/d60/classCollisionController.html#adafbf931f4cfa1c1f6ebabda064b96d2" title="Obtiene las posiciones de los cubos irrompibles del mapa." alt="" coords="469,195,628,239"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="367,172,454,192,453,198,366,177"/>
+<area shape="rect" id="Node000008" href="$d3/d9f/classMapSystem.html#a313118a40420890a16c09d9ba245d067" title="Devuelve una referencia al mapa completo (matriz de celdas)." alt="" coords="731,203,887,231"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="629,214,716,214,716,220,629,220"/>
+</map>

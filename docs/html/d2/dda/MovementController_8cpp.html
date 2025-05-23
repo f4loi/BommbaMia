@@ -1,0 +1,286 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bommba Mia!: Referencia del archivo src/Sys/FisicaControllers/MovementController.cpp</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../resize.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v1.0.0</span>
+   </div>
+  </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="../../search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(1); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('d2/dda/MovementController_8cpp.html','../../'); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo MovementController.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementación del controlador de movimiento para entidades del juego.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;MovementController.h&quot;</code><br />
+<code>#include &quot;CollisionController.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../df/d93/MapSystem_8h_source.html">MapSystem.h</a>&quot;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;iostream&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependencias incluidas en MovementController.cpp:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d6/dcc/MovementController_8cpp__incl.png" border="0" usemap="#asrc_2Sys_2FisicaControllers_2MovementController_8cpp" alt=""/></div>
+<map name="asrc_2Sys_2FisicaControllers_2MovementController_8cpp" id="asrc_2Sys_2FisicaControllers_2MovementController_8cpp">
+<area shape="rect" title="Implementación del controlador de movimiento para entidades del juego." alt="" coords="2888,5,3073,50"/>
+<area shape="rect" href="../../dd/d70/MovementController_8h_source.html" title=" " alt="" coords="2898,98,3064,126"/>
+<area shape="poly" title=" " alt="" coords="2983,50,2983,82,2978,82,2978,50"/>
+<area shape="rect" title=" " alt="" coords="2141,645,2220,672"/>
+<area shape="poly" title=" " alt="" coords="2888,33,2571,42,2370,52,2166,67,1975,87,1817,113,1755,129,1709,147,1680,166,1673,176,1670,186,1670,263,1768,353,1868,443,1934,491,2004,544,2076,594,2144,634,2141,639,2073,599,2001,548,1931,495,1864,447,1764,357,1665,266,1665,186,1668,174,1676,162,1706,142,1754,124,1816,108,1974,82,2165,62,2370,47,2571,37,2888,28"/>
+<area shape="rect" title=" " alt="" coords="202,720,261,748"/>
+<area shape="poly" title=" " alt="" coords="2888,32,2225,35,1755,42,1258,55,785,74,573,87,386,102,229,119,110,140,66,151,34,162,15,174,9,187,9,584,11,632,18,651,33,670,188,717,187,722,30,675,13,653,5,633,3,584,4,186,11,171,32,158,65,146,109,134,229,114,385,97,573,82,785,69,1258,49,1754,37,2225,30,2888,26"/>
+<area shape="rect" title=" " alt="" coords="3131,493,3215,521"/>
+<area shape="poly" title=" " alt="" coords="3062,48,3111,69,3157,98,3176,116,3191,137,3201,160,3205,186,3205,340,3197,416,3183,479,3178,478,3192,415,3199,340,3199,186,3196,161,3187,139,3172,120,3154,102,3109,73,3060,53"/>
+<area shape="rect" href="../../d6/d73/CollisionController_8h_source.html" title=" " alt="" coords="2721,98,2873,126"/>
+<area shape="poly" title=" " alt="" coords="2933,53,2841,94,2839,89,2931,48"/>
+<area shape="rect" href="../../df/d93/MapSystem_8h.html" title="Sistema que gestiona la representación lógica del mapa del juego." alt="" coords="3044,569,3155,597"/>
+<area shape="poly" title=" " alt="" coords="3021,48,3050,70,3078,96,3151,195,3176,238,3196,280,3226,372,3251,493,3255,508,3251,522,3235,541,3215,555,3171,573,3169,568,3212,550,3231,537,3246,520,3250,508,3246,494,3221,374,3191,282,3171,240,3146,198,3073,100,3047,74,3018,53"/>
+<area shape="rect" title=" " alt="" coords="3239,98,3301,126"/>
+<area shape="poly" title=" " alt="" coords="3058,48,3224,95,3223,100,3057,53"/>
+<area shape="rect" href="../../da/d37/EntityManager_8h.html" title="Declaración de la clase EntityManager, responsable de gestionar entidades y sus componentes en el jue..." alt="" coords="2705,174,2928,201"/>
+<area shape="poly" title=" " alt="" coords="2953,129,2861,170,2859,165,2950,124"/>
+<area shape="rect" href="../../db/dc9/miVector3_8h_source.html" title=" " alt="" coords="2446,409,2590,437"/>
+<area shape="poly" title=" " alt="" coords="2979,127,2966,163,2943,203,2922,228,2903,246,2856,279,2789,322,2717,355,2645,384,2577,407,2576,401,2643,379,2714,350,2786,317,2853,275,2900,242,2918,225,2939,200,2961,160,2974,125"/>
+<area shape="rect" href="../../d4/da0/Entity_8h.html" title="Define la estructura de una entidad y su relación con los componentes del ECS." alt="" coords="2332,249,2446,277"/>
+<area shape="poly" title=" " alt="" coords="2740,205,2461,252,2460,247,2739,199"/>
+<area shape="rect" title=" " alt="" coords="1998,720,2060,748"/>
+<area shape="poly" title=" " alt="" coords="2917,199,2980,212,3051,230,3124,254,3195,286,3258,326,3286,350,3310,376,3329,404,3344,435,3354,469,3357,506,3357,584,3354,597,3344,609,3310,631,3257,649,3188,665,3012,691,2803,710,2584,722,2375,730,2076,735,2075,730,2374,724,2583,717,2803,704,3011,686,3187,660,3256,644,3308,626,3341,606,3349,595,3352,584,3351,506,3348,470,3339,437,3325,407,3305,379,3282,353,3255,330,3192,291,3122,259,3049,235,2979,217,2915,205"/>
+<area shape="poly" title=" " alt="" coords="2800,204,2773,225,2747,251,2729,279,2720,304,2710,329,2688,355,2641,386,2591,406,2588,401,2638,381,2684,351,2705,326,2715,302,2725,277,2743,248,2770,221,2796,200"/>
+<area shape="rect" href="../../df/d98/miVector2_8h_source.html" title=" " alt="" coords="1878,409,2022,437"/>
+<area shape="poly" title=" " alt="" coords="2705,198,2464,216,2177,243,2042,261,1926,281,1841,303,1813,315,1796,327,1789,339,1789,350,1794,360,1805,370,1838,388,1878,402,1876,407,1835,393,1802,374,1790,363,1784,351,1784,337,1792,323,1810,310,1839,298,1925,276,2041,256,2176,238,2464,210,2704,193"/>
+<area shape="rect" href="../../dd/db5/slotmap_8hpp_source.html" title=" " alt="" coords="2809,409,2955,437"/>
+<area shape="poly" title=" " alt="" coords="2829,200,2844,222,2857,248,2868,287,2876,326,2884,393,2878,394,2871,327,2863,288,2852,250,2839,225,2825,203"/>
+<area shape="rect" title=" " alt="" coords="2756,249,2843,277"/>
+<area shape="poly" title=" " alt="" coords="2816,203,2809,235,2803,233,2811,201"/>
+<area shape="rect" title=" " alt="" coords="2472,325,2631,353"/>
+<area shape="poly" title=" " alt="" coords="2419,275,2510,316,2508,321,2417,280"/>
+<area shape="rect" href="../../d1/d32/BombaComponent_8h_source.html" title=" " alt="" coords="2677,569,2831,597"/>
+<area shape="poly" title=" " alt="" coords="2447,263,2521,272,2563,280,2605,293,2647,311,2685,334,2718,363,2743,399,2754,431,2755,459,2751,487,2750,521,2753,553,2748,554,2745,521,2745,486,2749,458,2749,432,2738,402,2714,367,2682,338,2644,315,2604,298,2561,286,2520,277,2446,268"/>
+<area shape="rect" href="../../d4/dba/FisicaComponent_8h.html" title="Define componentes relacionados con la física de las entidades." alt="" coords="2160,325,2305,353"/>
+<area shape="poly" title=" " alt="" coords="2362,280,2276,320,2273,316,2360,275"/>
+<area shape="rect" href="../../df/d88/PowerupComponent_8h.html" title="Define el componente relacionado con los power&#45;ups en el sistema ECS del juego." alt="" coords="2856,569,3020,597"/>
+<area shape="poly" title=" " alt="" coords="2447,268,2629,293,2746,313,2868,338,2987,368,3092,404,3137,424,3176,445,3207,468,3230,492,3236,507,3229,523,3204,535,3157,548,3036,570,3035,565,3156,543,3203,530,3226,519,3230,507,3225,495,3204,472,3173,449,3135,428,3090,409,2985,373,2867,343,2745,318,2629,299,2446,274"/>
+<area shape="rect" href="../../de/dc4/SoundComponent_8h.html" title="Define los eventos y el componente de sonido para entidades en el sistema ECS." alt="" coords="44,645,192,672"/>
+<area shape="poly" title=" " alt="" coords="2331,270,2083,285,1696,311,1234,351,995,376,760,403,676,411,603,412,478,411,420,416,360,430,297,455,226,496,192,525,165,562,144,599,130,631,125,629,140,597,161,559,188,522,223,491,295,450,359,425,419,411,478,406,603,407,676,405,759,398,994,370,1234,346,1696,306,2083,279,2331,265"/>
+<area shape="rect" href="../../db/dec/RenderComponent_8h.html" title="Define el componente de renderizado utilizado por las entidades dentro del ECS del juego." alt="" coords="1982,325,2137,353"/>
+<area shape="poly" title=" " alt="" coords="2332,280,2134,324,2133,318,2331,275"/>
+<area shape="rect" href="../../d3/db6/IAcomponent_8h.html" title="Componente de IA que encapsula toda la lógica y estado necesario para tomar decisiones de un NPC." alt="" coords="2329,325,2448,353"/>
+<area shape="poly" title=" " alt="" coords="2391,278,2391,309,2386,309,2386,278"/>
+<area shape="rect" href="../../dd/dc5/ButtonComponent_8h_source.html" title=" " alt="" coords="1806,325,1958,353"/>
+<area shape="poly" title=" " alt="" coords="2332,275,1973,327,1973,322,2331,270"/>
+<area shape="poly" title=" " alt="" coords="2747,599,2712,638,2687,658,2659,675,2609,691,2541,704,2376,721,2206,731,2076,735,2076,729,2206,726,2375,716,2541,698,2608,686,2657,670,2684,654,2708,634,2743,595"/>
+<area shape="poly" title=" " alt="" coords="2279,351,2459,402,2457,407,2278,356"/>
+<area shape="poly" title=" " alt="" coords="2188,356,2011,407,2009,402,2187,351"/>
+<area shape="poly" title=" " alt="" coords="2481,440,2425,463,2366,496,2334,521,2311,544,2289,569,2259,599,2212,637,2209,633,2255,595,2285,565,2307,541,2330,517,2363,491,2423,458,2479,435"/>
+<area shape="poly" title=" " alt="" coords="1962,435,2021,505,2107,595,2152,633,2149,637,2103,599,2018,509,1958,439"/>
+<area shape="poly" title=" " alt="" coords="2911,600,2818,638,2759,658,2699,675,2611,692,2520,706,2343,724,2188,733,2076,735,2076,730,2187,727,2342,719,2519,701,2610,687,2698,670,2758,653,2816,633,2909,595"/>
+<area shape="poly" title=" " alt="" coords="193,660,1714,718,1982,728,1982,734,1714,723,193,665"/>
+<area shape="rect" title=" " alt="" coords="55,720,178,748"/>
+<area shape="poly" title=" " alt="" coords="121,673,120,705,115,705,115,673"/>
+<area shape="poly" title=" " alt="" coords="140,671,200,710,197,714,137,675"/>
+<area shape="rect" href="../../dc/db0/miColor_8h_source.html" title=" " alt="" coords="2117,569,2244,597"/>
+<area shape="poly" title=" " alt="" coords="2061,353,2059,385,2060,428,2069,476,2088,520,2109,542,2135,560,2132,564,2106,546,2084,522,2064,477,2055,429,2053,385,2055,353"/>
+<area shape="rect" href="../../dd/d8f/AlmondNode_8h_source.html" title=" " alt="" coords="1588,401,1803,445"/>
+<area shape="poly" title=" " alt="" coords="2002,356,1807,399,1806,394,2000,351"/>
+<area shape="poly" title=" " alt="" coords="2183,597,2183,629,2178,629,2178,597"/>
+<area shape="poly" title=" " alt="" coords="1727,444,1789,491,1855,549,1917,609,2009,707,2006,711,1913,613,1851,553,1786,495,1724,448"/>
+<area shape="rect" title=" " alt="" coords="1844,493,1920,521"/>
+<area shape="poly" title=" " alt="" coords="1746,444,1840,484,1837,489,1744,448"/>
+<area shape="rect" title=" " alt="" coords="926,720,1030,748"/>
+<area shape="poly" title=" " alt="" coords="1588,428,1332,439,1178,452,1020,471,871,499,804,517,742,537,689,559,645,585,611,614,590,646,585,659,590,671,610,686,642,699,727,717,824,726,911,730,911,735,824,732,727,722,640,704,608,691,585,674,580,659,585,643,607,610,642,581,687,555,741,532,802,511,870,494,1020,466,1177,446,1332,433,1587,423"/>
+<area shape="rect" title=" " alt="" coords="1486,720,1702,748"/>
+<area shape="poly" title=" " alt="" coords="1716,444,1789,519,1808,532,1825,540,1840,549,1854,568,1857,582,1854,597,1844,640,1834,657,1817,674,1770,703,1718,721,1716,716,1768,698,1814,670,1830,654,1839,638,1849,596,1852,582,1849,570,1837,553,1822,544,1805,536,1786,523,1712,448"/>
+<area shape="rect" title=" " alt="" coords="554,720,709,748"/>
+<area shape="poly" title=" " alt="" coords="1588,430,1394,437,1160,450,938,469,847,482,777,496,705,517,675,528,649,542,627,559,608,581,592,610,579,645,577,659,579,671,590,691,606,708,602,712,586,694,574,673,571,659,574,644,587,607,603,578,623,555,646,537,673,523,704,512,776,491,846,476,937,464,1160,445,1394,432,1587,425"/>
+<area shape="rect" href="../../d5/df1/AlmondEntidad_8h_source.html" title=" " alt="" coords="1605,645,1738,672"/>
+<area shape="poly" title=" " alt="" coords="1688,447,1665,502,1646,569,1646,596,1659,630,1654,632,1641,597,1641,569,1660,500,1683,445"/>
+<area shape="rect" href="../../d4/d2b/AlmondEntidadLuz_8h_source.html" title=" " alt="" coords="1426,493,1581,521"/>
+<area shape="poly" title=" " alt="" coords="1646,448,1549,489,1547,484,1643,444"/>
+<area shape="rect" href="../../d7/d01/AlmondEntidadCamara_8h_source.html" title=" " alt="" coords="1656,569,1839,597"/>
+<area shape="poly" title=" " alt="" coords="1705,445,1741,553,1736,555,1700,446"/>
+<area shape="poly" title=" " alt="" coords="1736,670,1983,721,1982,726,1735,676"/>
+<area shape="poly" title=" " alt="" coords="1605,669,1046,728,1045,723,1605,664"/>
+<area shape="poly" title=" " alt="" coords="1659,675,1621,712,1617,708,1656,671"/>
+<area shape="poly" title=" " alt="" coords="1605,667,725,729,725,724,1605,662"/>
+<area shape="poly" title=" " alt="" coords="1581,507,1642,512,1712,522,1784,540,1853,567,1902,598,1947,635,1984,674,2012,706,2008,710,1980,677,1943,639,1899,602,1850,571,1782,545,1711,527,1642,517,1581,512"/>
+<area shape="poly" title=" " alt="" coords="1426,510,1227,514,1105,521,977,532,855,549,745,573,698,588,657,605,624,625,600,646,595,659,600,671,620,686,651,698,733,716,826,726,911,730,911,735,826,731,732,721,649,703,618,690,596,674,590,659,596,643,621,620,655,601,696,583,744,568,854,544,977,527,1104,516,1227,509,1426,505"/>
+<area shape="poly" title=" " alt="" coords="1511,520,1586,705,1581,707,1506,522"/>
+<area shape="poly" title=" " alt="" coords="1426,511,1251,512,1033,520,923,527,822,538,737,553,674,571,644,585,622,599,605,618,590,646,587,662,590,677,609,707,605,710,585,679,582,662,585,644,601,615,619,595,641,580,672,567,736,547,822,533,923,522,1032,514,1251,507,1426,505"/>
+<area shape="poly" title=" " alt="" coords="1519,519,1601,595,1646,633,1643,637,1598,599,1515,523"/>
+<area shape="rect" href="../../d4/d74/AlmondShader_8h_source.html" title=" " alt="" coords="1077,569,1204,597"/>
+<area shape="poly" title=" " alt="" coords="1439,524,1220,568,1219,563,1438,519"/>
+<area shape="poly" title=" " alt="" coords="1205,591,1335,613,1487,642,1540,656,1593,670,1811,705,1982,726,1982,731,1810,710,1592,675,1539,661,1486,647,1334,618,1204,596"/>
+<area shape="poly" title=" " alt="" coords="1205,586,2126,651,2126,656,1205,591"/>
+<area shape="poly" title=" " alt="" coords="1077,591,859,610,723,626,587,647,414,685,276,722,275,717,413,680,586,642,722,621,858,605,1077,586"/>
+<area shape="poly" title=" " alt="" coords="1077,589,952,596,805,608,678,625,634,635,612,646,607,658,612,671,631,685,660,697,739,715,829,725,911,729,911,734,829,730,738,720,659,703,629,690,608,674,601,658,608,643,633,630,677,619,804,603,951,591,1077,584"/>
+<area shape="poly" title=" " alt="" coords="1206,588,1317,607,1380,622,1442,642,1497,671,1562,710,1560,714,1495,675,1440,647,1379,628,1316,612,1205,594"/>
+<area shape="poly" title=" " alt="" coords="1077,589,949,596,798,607,667,624,623,635,600,647,594,660,595,675,612,707,608,710,590,677,589,659,596,643,621,630,667,619,798,602,949,591,1077,584"/>
+<area shape="rect" title=" " alt="" coords="1165,645,1250,672"/>
+<area shape="poly" title=" " alt="" coords="1155,595,1188,631,1184,635,1151,599"/>
+<area shape="rect" href="../../d6/d68/AlmondRecurso_8h_source.html" title=" " alt="" coords="1006,645,1142,672"/>
+<area shape="poly" title=" " alt="" coords="1131,599,1098,635,1094,631,1127,595"/>
+<area shape="rect" title=" " alt="" coords="1274,645,1429,672"/>
+<area shape="poly" title=" " alt="" coords="1179,595,1300,637,1299,642,1178,600"/>
+<area shape="rect" title=" " alt="" coords="622,645,745,672"/>
+<area shape="poly" title=" " alt="" coords="1077,597,760,647,760,642,1076,591"/>
+<area shape="rect" title=" " alt="" coords="769,645,931,672"/>
+<area shape="poly" title=" " alt="" coords="1089,600,918,643,917,638,1088,595"/>
+<area shape="poly" title=" " alt="" coords="1143,668,1153,670,1397,693,1637,711,1982,728,1982,734,1637,716,1397,699,1153,675,1142,674"/>
+<area shape="poly" title=" " alt="" coords="1006,669,944,675,276,732,276,727,943,670,1006,664"/>
+<area shape="poly" title=" " alt="" coords="1059,675,1009,713,1006,709,1055,671"/>
+<area shape="poly" title=" " alt="" coords="1143,668,1153,670,1479,715,1478,720,1152,675,1142,673"/>
+<area shape="poly" title=" " alt="" coords="1006,674,725,720,724,715,1006,668"/>
+<area shape="poly" title=" " alt="" coords="1772,595,1910,670,1990,711,1988,715,1908,675,1770,600"/>
+<area shape="poly" title=" " alt="" coords="1755,596,1764,634,1762,655,1752,674,1738,684,1714,692,1646,706,1554,716,1447,724,1224,733,1045,735,1045,730,1224,727,1447,719,1553,711,1645,701,1713,687,1735,679,1748,671,1757,654,1759,634,1750,597"/>
+<area shape="poly" title=" " alt="" coords="1765,595,1781,611,1795,631,1802,652,1801,663,1796,674,1780,691,1761,705,1719,724,1716,719,1759,700,1777,687,1792,671,1796,662,1797,653,1791,633,1777,614,1761,599"/>
+<area shape="poly" title=" " alt="" coords="1656,589,1496,596,1306,607,1125,624,1051,635,995,647,970,660,945,675,889,692,832,706,725,725,724,720,830,701,887,687,942,670,967,656,993,642,1050,629,1124,618,1305,602,1496,590,1655,584"/>
+<area shape="poly" title=" " alt="" coords="1736,599,1698,636,1694,632,1732,595"/>
+<area shape="rect" href="../../d5/d47/utility_8h_source.html" title=" " alt="" coords="2159,409,2272,437"/>
+<area shape="poly" title=" " alt="" coords="2362,356,2258,404,2256,400,2360,351"/>
+<area shape="rect" href="../../d6/df3/graph_8h_source.html" title=" " alt="" coords="2614,409,2729,437"/>
+<area shape="poly" title=" " alt="" coords="2437,351,2603,398,2615,402,2613,407,2601,403,2435,356"/>
+<area shape="poly" title=" " alt="" coords="2228,436,2245,461,2259,492,2273,546,2277,591,2274,612,2266,633,2253,653,2235,674,2198,701,2157,718,2114,729,2076,734,2075,728,2113,723,2155,713,2196,696,2231,670,2249,650,2261,630,2269,611,2272,591,2268,546,2254,494,2241,463,2224,439"/>
+<area shape="poly" title=" " alt="" coords="2163,440,1936,495,1935,490,2161,435"/>
+<area shape="rect" title=" " alt="" coords="2186,493,2245,521"/>
+<area shape="poly" title=" " alt="" coords="2218,437,2218,478,2213,478,2213,437"/>
+<area shape="rect" title=" " alt="" coords="2097,493,2163,521"/>
+<area shape="poly" title=" " alt="" coords="2204,439,2156,485,2153,481,2200,435"/>
+<area shape="poly" title=" " alt="" coords="2674,438,2669,478,2661,502,2648,523,2618,554,2584,582,2510,628,2430,665,2348,692,2267,711,2192,723,2076,734,2075,729,2192,718,2266,705,2346,686,2428,660,2507,624,2581,577,2614,550,2644,519,2657,500,2664,477,2669,437"/>
+<area shape="poly" title=" " alt="" coords="2630,440,2603,448,2547,460,2503,465,2461,474,2410,496,2374,520,2350,544,2326,570,2292,599,2223,640,2220,635,2289,594,2322,566,2346,540,2370,515,2408,491,2459,469,2502,460,2547,454,2602,443,2629,435"/>
+<area shape="rect" title=" " alt="" coords="2421,493,2535,521"/>
+<area shape="poly" title=" " alt="" coords="2641,440,2524,489,2522,484,2639,435"/>
+<area shape="rect" title=" " alt="" coords="2760,493,2815,521"/>
+<area shape="poly" title=" " alt="" coords="2692,435,2758,482,2755,486,2689,440"/>
+<area shape="poly" title=" " alt="" coords="2729,432,2797,443,2956,465,3116,490,3115,495,2955,470,2796,448,2728,437"/>
+<area shape="rect" title=" " alt="" coords="2839,493,2925,521"/>
+<area shape="poly" title=" " alt="" coords="2706,435,2835,485,2833,490,2704,440"/>
+<area shape="rect" title=" " alt="" coords="2560,493,2634,521"/>
+<area shape="poly" title=" " alt="" coords="2661,439,2621,484,2617,480,2658,436"/>
+<area shape="poly" title=" " alt="" coords="1807,349,897,432,431,479,285,497,232,508,233,584,234,704,228,704,227,584,228,504,284,492,431,474,896,427,1806,344"/>
+<area shape="poly" title=" " alt="" coords="2869,439,2816,485,2812,481,2865,435"/>
+<area shape="poly" title=" " alt="" coords="2885,437,2885,478,2879,478,2879,437"/>
+<area shape="rect" title=" " alt="" coords="3041,493,3107,521"/>
+<area shape="poly" title=" " alt="" coords="2914,435,3030,484,3028,489,2912,440"/>
+<area shape="rect" title=" " alt="" coords="2949,493,3018,521"/>
+<area shape="poly" title=" " alt="" coords="2900,435,2958,482,2954,486,2897,440"/>
+<area shape="poly" title=" " alt="" coords="2803,126,2812,158,2807,159,2798,127"/>
+<area shape="poly" title=" " alt="" coords="2761,129,2726,148,2695,175,2681,199,2673,221,2670,264,2667,307,2659,330,2644,354,2611,384,2574,405,2571,400,2608,380,2640,351,2655,328,2662,306,2665,263,2668,220,2676,196,2691,172,2723,143,2759,124"/>
+<area shape="poly" title=" " alt="" coords="3060,600,2928,638,2845,658,2761,675,2562,702,2366,720,2196,730,2076,734,2075,729,2196,725,2366,715,2562,697,2760,670,2844,653,2926,633,3058,595"/>
+<area shape="poly" title=" " alt="" coords="3044,598,3033,599,2801,624,2573,641,2236,658,2236,653,2573,636,2801,619,3032,594,3044,592"/>
+</map>
+</div>
+</div><a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación del controlador de movimiento para entidades del juego. </p>
+<p>Este archivo define la clase <a class="el" href="../../d0/d78/classMovementController.html">MovementController</a>, encargada de manejar el movimiento de entidades como el jugador y NPCs, procesando la entrada de teclado, controlando colisiones y actualizando posiciones y animaciones.</p>
+<dl class="section author"><dt>Autor</dt><dd>AlmondStudio </dd></dl>
+<dl class="section date"><dt>Fecha</dt><dd>2025-05-21 </dd></dl>
+<dl class="section version"><dt>Versión</dt><dd>1.0 </dd></dl>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="../../dir_d9288036f85b4a180b399c65e74ffbb3.html">Sys</a></li><li class="navelem"><a class="el" href="../../dir_258354a4f38bd74999011b44533476a1.html">FisicaControllers</a></li><li class="navelem"><a class="el" href="../../d2/dda/MovementController_8cpp.html">MovementController.cpp</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<map id="CollisionController::collisionConBordes" name="CollisionController::collisionConBordes">
+<area shape="rect" id="Node000001" title="Verifica si el jugador colisiona con los bordes del mapa." alt="" coords="5,40,159,85"/>
+<area shape="rect" id="Node000002" href="$db/d60/classCollisionController.html#ac7f265e3e03df6cd5a2ad9b5d479ba30" title="Verifica si dos bounding boxes están colisionando." alt="" coords="228,5,390,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,48,212,40,213,45,160,53"/>
+<area shape="rect" id="Node000003" href="$db/d60/classCollisionController.html#a067b74b5b1768b5432ae152c51e89001" title="Obtiene posiciones de los bordes del mapa." alt="" coords="207,75,411,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="160,71,192,76,191,82,159,77"/>
+<area shape="rect" id="Node000004" href="$d3/d9f/classMapSystem.html#a313118a40420890a16c09d9ba245d067" title="Devuelve una referencia al mapa completo (matriz de celdas)." alt="" coords="459,83,614,111"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="412,94,443,94,443,100,412,100"/>
+</map>

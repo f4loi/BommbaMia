@@ -1,0 +1,25 @@
+<map id="Win::update" name="Win::update">
+<area shape="rect" id="Node000001" title="Actualiza la escena de victoria (sobrescribe Escena::update)." alt="" coords="5,152,105,180"/>
+<area shape="rect" id="Node000002" href="$df/d80/classWin.html#a0f9113e257b3560e4ab8b7a2c080cb21" title="Actualiza la lógica interna del menú de victoria." alt="" coords="153,152,314,180"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,164,137,164,137,169,105,169"/>
+<area shape="rect" id="Node000003" href="$df/d80/classWin.html#a1b83e941f82483c780eefd559fcbe1f8" title="Maneja las acciones de los clics sobre los botones del menú." alt="" coords="362,152,532,180"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="314,164,347,164,347,169,314,169"/>
+<area shape="rect" id="Node000004" href="$d0/d4c/classElMotorRaylib.html#a495895395e16657e347e67bb99d29bc0" title="Verifica si un botón del mouse está siendo presionado." alt="" coords="591,5,792,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="461,150,511,106,544,82,579,60,592,54,594,59,582,65,547,86,514,110,465,154"/>
+<area shape="rect" id="Node000005" href="$d5/d9e/classSceneManager.html#a3eaae19afa9964c4b35532084b6bef92" title="Cambia la escena activa según el nombre recibido." alt="" coords="580,74,803,102"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="480,150,579,112,609,103,610,109,581,117,482,155"/>
+<area shape="rect" id="Node000006" href="$d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="595,126,788,154"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="532,154,579,149,580,155,533,160"/>
+<area shape="rect" id="Node000007" href="$df/db9/classEscena.html#a163f70be6f07a542c81d0cd4d196e1d4" title="Obtiene el puntero al gestor de escenas." alt="" coords="629,178,754,206"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="533,173,614,181,613,186,532,178"/>
+<area shape="rect" id="Node000008" href="$d0/d4c/classElMotorRaylib.html#a66c378e5e08b7fee413b583a883c179e" title="Verifica si el mouse está sobre una región rectangular." alt="" coords="589,230,794,258"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="483,178,581,214,611,223,609,228,580,220,481,183"/>
+<area shape="rect" id="Node000012" href="$d5/d9e/classSceneManager.html#afbbc5661eb9e986d9d74a71964a7f63a" title="Establece el estado anterior." alt="" coords="592,282,791,310"/>
+<area shape="poly" id="edge11_Node000003_Node000012" title=" " alt="" coords="464,179,514,222,546,246,582,267,599,274,597,279,579,271,543,251,510,227,461,183"/>
+<area shape="rect" id="Node000009" href="$d0/d4c/classElMotorRaylib.html#a2830f307cc7476662c14613906a9e3dd" title="Obtiene la posición actual del mouse y hace calculos segun el tamaño de la pantalla." alt="" coords="851,221,1077,266"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="795,241,835,241,835,246,795,246"/>
+<area shape="rect" id="Node000010" href="$d0/d4c/classElMotorRaylib.html#ab69bef7a59eee5be0c16322fdf3ae7c3" title="Obtiene la altura de la pantalla." alt="" coords="1132,187,1314,231"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="1077,226,1116,221,1117,226,1078,231"/>
+<area shape="rect" id="Node000011" href="$d0/d4c/classElMotorRaylib.html#ad1a59a3d7da76c98852f65c5fb307e3d" title="Obtiene el ancho de la pantalla." alt="" coords="1125,256,1321,301"/>
+<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="1078,256,1110,261,1109,266,1077,261"/>
+</map>

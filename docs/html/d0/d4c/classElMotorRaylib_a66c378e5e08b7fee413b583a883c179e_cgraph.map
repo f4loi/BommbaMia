@@ -1,0 +1,9 @@
+<map id="ElMotorRaylib::IsMouseOver" name="ElMotorRaylib::IsMouseOver">
+<area shape="rect" id="Node000001" title="Verifica si el mouse está sobre una región rectangular." alt="" coords="5,48,211,76"/>
+<area shape="rect" id="Node000002" href="$d0/d4c/classElMotorRaylib.html#a2830f307cc7476662c14613906a9e3dd" title="Obtiene la posición actual del mouse y hace calculos segun el tamaño de la pantalla." alt="" coords="259,40,485,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,60,243,60,243,65,211,65"/>
+<area shape="rect" id="Node000003" href="$d0/d4c/classElMotorRaylib.html#ab69bef7a59eee5be0c16322fdf3ae7c3" title="Obtiene la altura de la pantalla." alt="" coords="540,5,722,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="485,45,524,39,525,45,486,50"/>
+<area shape="rect" id="Node000004" href="$d0/d4c/classElMotorRaylib.html#ad1a59a3d7da76c98852f65c5fb307e3d" title="Obtiene el ancho de la pantalla." alt="" coords="533,75,729,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="486,75,518,79,517,84,485,80"/>
+</map>

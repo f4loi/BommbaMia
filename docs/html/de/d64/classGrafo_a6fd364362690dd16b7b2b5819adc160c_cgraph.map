@@ -1,0 +1,5 @@
+<map id="Grafo::buscarNidoPorNodo" name="Grafo::buscarNidoPorNodo">
+<area shape="rect" id="Node000001" title="Busca el nido al que pertenece un nodo." alt="" coords="5,5,199,33"/>
+<area shape="rect" id="Node000002" href="$d0/d52/classNodo.html#a245cf4e68fcc9d2df4998e49770c8452" title="Obtiene el ID del nodo." alt="" coords="247,5,343,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="199,16,231,16,231,22,199,22"/>
+</map>

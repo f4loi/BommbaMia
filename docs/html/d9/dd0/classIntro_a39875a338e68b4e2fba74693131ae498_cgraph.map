@@ -1,0 +1,10 @@
+<map id="Intro::Intro" name="Intro::Intro">
+<area shape="rect" id="Node000001" title="Constructor por defecto." alt="" coords="5,56,95,84"/>
+<area shape="rect" id="Node000002" href="$d3/dd2/classSoundSystem.html#aafec1e105ac6d3b131a8e6378d747613" title="Obtiene la instancia única del sistema de sonido." alt="" coords="143,29,337,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,61,127,56,128,62,96,66"/>
+<area shape="rect" id="Node000004" href="$d3/dd2/classSoundSystem.html#a4db9fb518d73ebcd53664b55b025afa4" title="Inicializa el sistema de sonido con un archivo de configuración." alt="" coords="170,81,310,109"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="96,73,155,81,154,86,95,78"/>
+<area shape="rect" id="Node000003" href="$d3/dd2/classSoundSystem.html#a0a85bb1ba5376a1e157e1e36b06ec281" title="Elimina el constructor de copia." alt="" coords="385,29,592,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="337,40,370,40,370,46,337,46"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="446,30,439,20,445,11,462,5,489,3,518,5,533,12,531,16,517,10,489,8,463,10,448,15,445,20,451,27"/>
+</map>

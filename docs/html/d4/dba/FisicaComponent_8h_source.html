@@ -1,0 +1,257 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bommba Mia!: Archivo de código fuente src/CMP/FisicaComponent.h</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../resize.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v1.0.0</span>
+   </div>
+  </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="../../search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(1); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('d4/dba/FisicaComponent_8h_source.html','../../'); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">FisicaComponent.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="../../d4/dba/FisicaComponent_8h.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;../utils/miVector3.h&quot;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;../utils/miVector2.h&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span></div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="};">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="../../d2/d4a/structBoundingBOX.html">   18</a></span><span class="keyword">struct </span><a class="code hl_struct" href="../../d2/d4a/structBoundingBOX.html">BoundingBOX</a></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>{</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="../../d2/d4a/structBoundingBOX.html#aa698b02050ca0f0ccdeef5ae787c21b6">   20</a></span>    <a class="code hl_class" href="../../dd/dd4/classMiVector3.html">MiVector3</a> <a class="code hl_variable" href="../../d2/d4a/structBoundingBOX.html#aa698b02050ca0f0ccdeef5ae787c21b6">min</a>; </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="../../d2/d4a/structBoundingBOX.html#ab2fad14b4a4482d5f1a61e3548c785ff">   21</a></span>    <a class="code hl_class" href="../../dd/dd4/classMiVector3.html">MiVector3</a> <a class="code hl_variable" href="../../d2/d4a/structBoundingBOX.html#ab2fad14b4a4482d5f1a61e3548c785ff">max</a>; </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>};</div>
+</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment">// struct BoundingCIRCLE</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment">// {</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment">//     MiVector2 center;</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">//     float radius;</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">// };</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
+<div class="foldopen" id="foldopen00037" data-start="{" data-end="};">
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html">   37</a></span><span class="keyword">struct </span><a class="code hl_struct" href="../../da/d45/structfisicaComponent.html">fisicaComponent</a></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>{</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="comment">// === Posición y movimiento ===</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#abae7734be43e39bc0b7f6b2a66b10177">   40</a></span>    <span class="keywordtype">float</span> x{}, y{}, <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#abae7734be43e39bc0b7f6b2a66b10177">z</a>{};                            </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a8989474568b3a14bdb757fc1b0eef575">   41</a></span>    <span class="keywordtype">float</span> nextX{x}, nextY{y}, <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a8989474568b3a14bdb757fc1b0eef575">nextZ</a>{<a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#abae7734be43e39bc0b7f6b2a66b10177">z</a>};             </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#adaf9fd19f7d529fc5896cd6ec6e6d3ac">   42</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#adaf9fd19f7d529fc5896cd6ec6e6d3ac">tileX</a>{<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(x / 2)};             </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a0cedfe77e78495031c76954499a036a1">   43</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a0cedfe77e78495031c76954499a036a1">tileZ</a>{<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#abae7734be43e39bc0b7f6b2a66b10177">z</a> / 2)};             </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a2a47c06b748dbaf9668b5a8bde651a1e">   44</a></span>    <span class="keywordtype">float</span> prev_tileX{}, prev_tileY{}, <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a2a47c06b748dbaf9668b5a8bde651a1e">prev_tileZ</a>{}; </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a280534c0233235e86460e1e52b9a4a04">   45</a></span>    <span class="keywordtype">float</span> vx{0.0f}, vy{}, <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a280534c0233235e86460e1e52b9a4a04">vz</a>{0.0f};                 </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#aded8d98c54328d76fea20a5ca3a2ccf8">   46</a></span>    <span class="keywordtype">float</span> ax{0.01f}, <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#aded8d98c54328d76fea20a5ca3a2ccf8">az</a>{0.01f};                     </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a98099940f2b693e9483ac3c08ac11807">   47</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a98099940f2b693e9483ac3c08ac11807">maxSpeed</a>{0.12f};                          </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="comment">// === Atributos adicionales de juego ===</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a09c655f338aa445b730319f4fa82583f">   50</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a09c655f338aa445b730319f4fa82583f">delay</a>{0.5f};           </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a5c76c3b7f3cdcde89ba5755859bbd4db">   51</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a5c76c3b7f3cdcde89ba5755859bbd4db">vida</a>{200};             </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a4e54999d717c5e263d2c019fad552cd1">   52</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a4e54999d717c5e263d2c019fad552cd1">range</a>{3};                </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#abcaf08242c06057b3630741fe1f4dccc">   53</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#abcaf08242c06057b3630741fe1f4dccc">maxBombs</a>{3};             </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a617f3067c68952058be724b3bcbf420b">   54</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a617f3067c68952058be724b3bcbf420b">encimaBomba</a>{<span class="keyword">false</span>};     </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#adf3f6e396eb778603572fb484f5d024c">   55</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#adf3f6e396eb778603572fb484f5d024c">chocadoConBomba</a>{<span class="keyword">false</span>}; </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="comment">// === Estados especiales ===</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#ae2b5d4012fa03e8beb63ca766afb9c94">   58</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#ae2b5d4012fa03e8beb63ca766afb9c94">esFantasma</a>{<span class="keyword">false</span>};         </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#ad59a72b91d55182e97efd5f6348d3b64">   59</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#ad59a72b91d55182e97efd5f6348d3b64">cargaCompletada</a>{<span class="keyword">false</span>};    </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a7f098bc1403a61c810074bfcafdf7034">   60</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a7f098bc1403a61c810074bfcafdf7034">tiempoCarga</a>{0.0f};        </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a7f36f63b62102c6121207f9a87b507dc">   61</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a7f36f63b62102c6121207f9a87b507dc">estuneo</a>{<span class="keyword">false</span>};            </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a0c619577fb14779aa43d2af9b476c329">   62</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a0c619577fb14779aa43d2af9b476c329">esta_estuneado</a>{<span class="keyword">false</span>};     </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#af7d3971da89f3fe3d33416e4e23e5ccd">   63</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#af7d3971da89f3fe3d33416e4e23e5ccd">tiempoEstuneado</a>{0.0f};    </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a5fbdf6ead3a601e7567414f16ff84ce7">   64</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a5fbdf6ead3a601e7567414f16ff84ce7">invulnerabilidad</a>{0.0f};   </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="comment">// === Movimiento (input) ===</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordtype">bool</span> moverArriba{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keywordtype">bool</span> moverAbajo{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keywordtype">bool</span> moverDerecha{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keywordtype">bool</span> moverIzquierda{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="comment">// === Estados de vida y respawn ===</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a6c54501389de20d5e951ed1cb779d962">   73</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a6c54501389de20d5e951ed1cb779d962">estaMuerto</a>{<span class="keyword">false</span>};                      </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a0b855e3291d10e4e66ec8f1a942233af">   74</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a0b855e3291d10e4e66ec8f1a942233af">respawn</a>{3.0f};                         </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a14608801480b8398d4ad477668881bff">   75</a></span>    <span class="keywordtype">float</span> respawnX{x}, respawnY{y}, <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a14608801480b8398d4ad477668881bff">respawnZ</a>{<a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#abae7734be43e39bc0b7f6b2a66b10177">z</a>}; </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="comment">// === Estado de victoria y colisiones ===</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a05d9af1410cedf39771299f61ebef61f">   78</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a05d9af1410cedf39771299f61ebef61f">gana</a>{};              </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#afe58df90587f0cf46a2f06e80fb000b8">   79</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#afe58df90587f0cf46a2f06e80fb000b8">chocaX</a>{<span class="keyword">false</span>};       </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#af83ca82e9b9a3ceb7fa172ace928a41b">   80</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#af83ca82e9b9a3ceb7fa172ace928a41b">chocaZ</a>{<span class="keyword">false</span>};       </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a77bb636fb792b9e243745b99571f454b">   81</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a77bb636fb792b9e243745b99571f454b">canPushBombs</a>{<span class="keyword">false</span>}; </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a33e04ff203ae91b160ea6d50791c2684">   82</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a33e04ff203ae91b160ea6d50791c2684">rondasGanadas</a>{0};     </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="comment">// === Tamaño y colisiones ===</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#ac877619485e79fa2f415d411eb606931">   85</a></span>    <a class="code hl_class" href="../../dd/dd4/classMiVector3.html">MiVector3</a> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#ac877619485e79fa2f415d411eb606931">size</a>{2.0f, 2.0f, 2.0f}; </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a767e8f3673ac6f52bb719200ce6ba405">   86</a></span>    <a class="code hl_struct" href="../../d2/d4a/structBoundingBOX.html">BoundingBOX</a> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a767e8f3673ac6f52bb719200ce6ba405">boundingBox</a>;          </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#ac8bc32317076e28418ec483e9082a42e">   87</a></span>    <a class="code hl_struct" href="../../d2/d4a/structBoundingBOX.html">BoundingBOX</a> <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#ac8bc32317076e28418ec483e9082a42e">siguienteBB</a>;          </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span></div>
+<div class="foldopen" id="foldopen00095" data-start="{" data-end="}">
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a2938bdc9dd8f0eaad7a21bdc25fbc815">   95</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../da/d45/structfisicaComponent.html#a2938bdc9dd8f0eaad7a21bdc25fbc815">updateBoundingBox</a>()</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    {</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <span class="keywordtype">float</span> reduccion = 0.9f;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a767e8f3673ac6f52bb719200ce6ba405">boundingBox</a>.min = {x - (<a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#ac877619485e79fa2f415d411eb606931">size</a>.x * reduccion) / 2.0f,</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>                           y - (<a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#ac877619485e79fa2f415d411eb606931">size</a>.y * reduccion) / 2.0f,</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>                           <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#abae7734be43e39bc0b7f6b2a66b10177">z</a> - (<a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#ac877619485e79fa2f415d411eb606931">size</a>.z * reduccion) / 2.0f};</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a767e8f3673ac6f52bb719200ce6ba405">boundingBox</a>.max = {x + (<a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#ac877619485e79fa2f415d411eb606931">size</a>.x * reduccion) / 2.0f,</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>                           y + (<a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#ac877619485e79fa2f415d411eb606931">size</a>.y * reduccion) / 2.0f,</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>                           <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#abae7734be43e39bc0b7f6b2a66b10177">z</a> + (<a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#ac877619485e79fa2f415d411eb606931">size</a>.z * reduccion) / 2.0f};</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    }</div>
+</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span></div>
+<div class="foldopen" id="foldopen00111" data-start="{" data-end="}">
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno"><a class="line" href="../../da/d45/structfisicaComponent.html#a47e87ec76baa77bb21d1f2460a7d88df">  111</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../da/d45/structfisicaComponent.html#a47e87ec76baa77bb21d1f2460a7d88df">updateSiguienteBB</a>()</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    {</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        <span class="keywordtype">float</span> reduccion = 0.9f;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#ac8bc32317076e28418ec483e9082a42e">siguienteBB</a>.min = {nextX - (<a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#ac877619485e79fa2f415d411eb606931">size</a>.x * reduccion) / 2.0f,</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>                           nextY - (<a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#ac877619485e79fa2f415d411eb606931">size</a>.y * reduccion) / 2.0f,</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>                           <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a8989474568b3a14bdb757fc1b0eef575">nextZ</a> - (<a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#ac877619485e79fa2f415d411eb606931">size</a>.z * reduccion) / 2.0f};</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#ac8bc32317076e28418ec483e9082a42e">siguienteBB</a>.max = {nextX + (<a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#ac877619485e79fa2f415d411eb606931">size</a>.x * reduccion) / 2.0f,</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>                           nextY + (<a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#ac877619485e79fa2f415d411eb606931">size</a>.y * reduccion) / 2.0f,</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>                           <a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#a8989474568b3a14bdb757fc1b0eef575">nextZ</a> + (<a class="code hl_variable" href="../../da/d45/structfisicaComponent.html#ac877619485e79fa2f415d411eb606931">size</a>.z * reduccion) / 2.0f};</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    }</div>
+</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>};</div>
+</div>
+<div class="ttc" id="aclassMiVector3_html"><div class="ttname"><a href="../../dd/dd4/classMiVector3.html">MiVector3</a></div><div class="ttdoc">MiVector3 representa un vector tridimensional con componentes en X, Y y Z.</div><div class="ttdef"><b>Definition</b> miVector3.h:11</div></div>
+<div class="ttc" id="astructBoundingBOX_html"><div class="ttname"><a href="../../d2/d4a/structBoundingBOX.html">BoundingBOX</a></div><div class="ttdoc">Representa una caja delimitadora (Bounding Box) en el espacio 3D.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:19</div></div>
+<div class="ttc" id="astructBoundingBOX_html_aa698b02050ca0f0ccdeef5ae787c21b6"><div class="ttname"><a href="../../d2/d4a/structBoundingBOX.html#aa698b02050ca0f0ccdeef5ae787c21b6">BoundingBOX::min</a></div><div class="ttdeci">MiVector3 min</div><div class="ttdoc">Coordenadas mínimas del BoundingBox.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:20</div></div>
+<div class="ttc" id="astructBoundingBOX_html_ab2fad14b4a4482d5f1a61e3548c785ff"><div class="ttname"><a href="../../d2/d4a/structBoundingBOX.html#ab2fad14b4a4482d5f1a61e3548c785ff">BoundingBOX::max</a></div><div class="ttdeci">MiVector3 max</div><div class="ttdoc">Coordenadas máximas del BoundingBox.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:21</div></div>
+<div class="ttc" id="astructfisicaComponent_html"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html">fisicaComponent</a></div><div class="ttdoc">Componente que contiene los datos físicos de una entidad.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:38</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a05d9af1410cedf39771299f61ebef61f"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a05d9af1410cedf39771299f61ebef61f">fisicaComponent::gana</a></div><div class="ttdeci">bool gana</div><div class="ttdoc">Indica si esta entidad ha ganado una ronda.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:78</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a09c655f338aa445b730319f4fa82583f"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a09c655f338aa445b730319f4fa82583f">fisicaComponent::delay</a></div><div class="ttdeci">float delay</div><div class="ttdoc">Delay entre acciones (como colocar bombas).</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:50</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a0b855e3291d10e4e66ec8f1a942233af"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a0b855e3291d10e4e66ec8f1a942233af">fisicaComponent::respawn</a></div><div class="ttdeci">float respawn</div><div class="ttdoc">Tiempo antes de reaparecer.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:74</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a0c619577fb14779aa43d2af9b476c329"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a0c619577fb14779aa43d2af9b476c329">fisicaComponent::esta_estuneado</a></div><div class="ttdeci">bool esta_estuneado</div><div class="ttdoc">Estado actual de aturdimiento.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:62</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a0cedfe77e78495031c76954499a036a1"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a0cedfe77e78495031c76954499a036a1">fisicaComponent::tileZ</a></div><div class="ttdeci">int tileZ</div><div class="ttdoc">Posición Z en la cuadrícula.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:43</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a14608801480b8398d4ad477668881bff"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a14608801480b8398d4ad477668881bff">fisicaComponent::respawnZ</a></div><div class="ttdeci">float respawnZ</div><div class="ttdoc">Posición de respawn.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:75</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a280534c0233235e86460e1e52b9a4a04"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a280534c0233235e86460e1e52b9a4a04">fisicaComponent::vz</a></div><div class="ttdeci">float vz</div><div class="ttdoc">Velocidades actuales en cada eje.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:45</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a2938bdc9dd8f0eaad7a21bdc25fbc815"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a2938bdc9dd8f0eaad7a21bdc25fbc815">fisicaComponent::updateBoundingBox</a></div><div class="ttdeci">void updateBoundingBox()</div><div class="ttdoc">Actualiza la caja delimitadora (boundingBox) actual.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:95</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a2a47c06b748dbaf9668b5a8bde651a1e"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a2a47c06b748dbaf9668b5a8bde651a1e">fisicaComponent::prev_tileZ</a></div><div class="ttdeci">float prev_tileZ</div><div class="ttdoc">Posición anterior para detección de cambios.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:44</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a33e04ff203ae91b160ea6d50791c2684"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a33e04ff203ae91b160ea6d50791c2684">fisicaComponent::rondasGanadas</a></div><div class="ttdeci">int rondasGanadas</div><div class="ttdoc">Rondas ganadas por la entidad.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:82</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a47e87ec76baa77bb21d1f2460a7d88df"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a47e87ec76baa77bb21d1f2460a7d88df">fisicaComponent::updateSiguienteBB</a></div><div class="ttdeci">void updateSiguienteBB()</div><div class="ttdoc">Actualiza la caja delimitadora futura (siguienteBB).</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:111</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a4e54999d717c5e263d2c019fad552cd1"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a4e54999d717c5e263d2c019fad552cd1">fisicaComponent::range</a></div><div class="ttdeci">int range</div><div class="ttdoc">Rango de las bombas colocadas.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:52</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a5c76c3b7f3cdcde89ba5755859bbd4db"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a5c76c3b7f3cdcde89ba5755859bbd4db">fisicaComponent::vida</a></div><div class="ttdeci">float vida</div><div class="ttdoc">Vida de la entidad.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:51</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a5fbdf6ead3a601e7567414f16ff84ce7"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a5fbdf6ead3a601e7567414f16ff84ce7">fisicaComponent::invulnerabilidad</a></div><div class="ttdeci">float invulnerabilidad</div><div class="ttdoc">Tiempo de invulnerabilidad tras ser aturdido.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:64</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a617f3067c68952058be724b3bcbf420b"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a617f3067c68952058be724b3bcbf420b">fisicaComponent::encimaBomba</a></div><div class="ttdeci">bool encimaBomba</div><div class="ttdoc">Si está sobre una bomba.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:54</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a6c54501389de20d5e951ed1cb779d962"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a6c54501389de20d5e951ed1cb779d962">fisicaComponent::estaMuerto</a></div><div class="ttdeci">bool estaMuerto</div><div class="ttdoc">Indica si la entidad ha muerto.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:73</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a767e8f3673ac6f52bb719200ce6ba405"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a767e8f3673ac6f52bb719200ce6ba405">fisicaComponent::boundingBox</a></div><div class="ttdeci">BoundingBOX boundingBox</div><div class="ttdoc">Bounding Box actual.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:86</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a77bb636fb792b9e243745b99571f454b"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a77bb636fb792b9e243745b99571f454b">fisicaComponent::canPushBombs</a></div><div class="ttdeci">bool canPushBombs</div><div class="ttdoc">Si puede empujar bombas.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:81</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a7f098bc1403a61c810074bfcafdf7034"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a7f098bc1403a61c810074bfcafdf7034">fisicaComponent::tiempoCarga</a></div><div class="ttdeci">float tiempoCarga</div><div class="ttdoc">Tiempo acumulado de carga.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:60</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a7f36f63b62102c6121207f9a87b507dc"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a7f36f63b62102c6121207f9a87b507dc">fisicaComponent::estuneo</a></div><div class="ttdeci">bool estuneo</div><div class="ttdoc">Si puede estunear.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:61</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a8989474568b3a14bdb757fc1b0eef575"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a8989474568b3a14bdb757fc1b0eef575">fisicaComponent::nextZ</a></div><div class="ttdeci">float nextZ</div><div class="ttdoc">Posición futura.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:41</div></div>
+<div class="ttc" id="astructfisicaComponent_html_a98099940f2b693e9483ac3c08ac11807"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#a98099940f2b693e9483ac3c08ac11807">fisicaComponent::maxSpeed</a></div><div class="ttdeci">float maxSpeed</div><div class="ttdoc">Velocidad máxima permitida.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:47</div></div>
+<div class="ttc" id="astructfisicaComponent_html_abae7734be43e39bc0b7f6b2a66b10177"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#abae7734be43e39bc0b7f6b2a66b10177">fisicaComponent::z</a></div><div class="ttdeci">float z</div><div class="ttdoc">Posición actual.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:40</div></div>
+<div class="ttc" id="astructfisicaComponent_html_abcaf08242c06057b3630741fe1f4dccc"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#abcaf08242c06057b3630741fe1f4dccc">fisicaComponent::maxBombs</a></div><div class="ttdeci">int maxBombs</div><div class="ttdoc">Máximo de bombas colocables simultáneamente.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:53</div></div>
+<div class="ttc" id="astructfisicaComponent_html_ac877619485e79fa2f415d411eb606931"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#ac877619485e79fa2f415d411eb606931">fisicaComponent::size</a></div><div class="ttdeci">MiVector3 size</div><div class="ttdoc">Tamaño de la entidad.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:85</div></div>
+<div class="ttc" id="astructfisicaComponent_html_ac8bc32317076e28418ec483e9082a42e"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#ac8bc32317076e28418ec483e9082a42e">fisicaComponent::siguienteBB</a></div><div class="ttdeci">BoundingBOX siguienteBB</div><div class="ttdoc">Bounding Box futuro (para movimiento anticipado).</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:87</div></div>
+<div class="ttc" id="astructfisicaComponent_html_ad59a72b91d55182e97efd5f6348d3b64"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#ad59a72b91d55182e97efd5f6348d3b64">fisicaComponent::cargaCompletada</a></div><div class="ttdeci">bool cargaCompletada</div><div class="ttdoc">Indica si finalizó una carga.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:59</div></div>
+<div class="ttc" id="astructfisicaComponent_html_adaf9fd19f7d529fc5896cd6ec6e6d3ac"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#adaf9fd19f7d529fc5896cd6ec6e6d3ac">fisicaComponent::tileX</a></div><div class="ttdeci">int tileX</div><div class="ttdoc">Posición X en la cuadrícula.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:42</div></div>
+<div class="ttc" id="astructfisicaComponent_html_aded8d98c54328d76fea20a5ca3a2ccf8"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#aded8d98c54328d76fea20a5ca3a2ccf8">fisicaComponent::az</a></div><div class="ttdeci">float az</div><div class="ttdoc">Aceleraciones en X y Z.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:46</div></div>
+<div class="ttc" id="astructfisicaComponent_html_adf3f6e396eb778603572fb484f5d024c"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#adf3f6e396eb778603572fb484f5d024c">fisicaComponent::chocadoConBomba</a></div><div class="ttdeci">bool chocadoConBomba</div><div class="ttdoc">Si colisiona con una bomba.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:55</div></div>
+<div class="ttc" id="astructfisicaComponent_html_ae2b5d4012fa03e8beb63ca766afb9c94"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#ae2b5d4012fa03e8beb63ca766afb9c94">fisicaComponent::esFantasma</a></div><div class="ttdeci">bool esFantasma</div><div class="ttdoc">Si atraviesa objetos.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:58</div></div>
+<div class="ttc" id="astructfisicaComponent_html_af7d3971da89f3fe3d33416e4e23e5ccd"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#af7d3971da89f3fe3d33416e4e23e5ccd">fisicaComponent::tiempoEstuneado</a></div><div class="ttdeci">float tiempoEstuneado</div><div class="ttdoc">Tiempo restante de aturdimiento.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:63</div></div>
+<div class="ttc" id="astructfisicaComponent_html_af83ca82e9b9a3ceb7fa172ace928a41b"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#af83ca82e9b9a3ceb7fa172ace928a41b">fisicaComponent::chocaZ</a></div><div class="ttdeci">bool chocaZ</div><div class="ttdoc">Colisión en eje Z.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:80</div></div>
+<div class="ttc" id="astructfisicaComponent_html_afe58df90587f0cf46a2f06e80fb000b8"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html#afe58df90587f0cf46a2f06e80fb000b8">fisicaComponent::chocaX</a></div><div class="ttdeci">bool chocaX</div><div class="ttdoc">Colisión en eje X.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:79</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="../../dir_731e6a64cc453273399d2ab20e7288f9.html">CMP</a></li><li class="navelem"><a class="el" href="../../d4/dba/FisicaComponent_8h.html">FisicaComponent.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

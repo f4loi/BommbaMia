@@ -1,0 +1,13 @@
+digraph "MapSystem::getColorMap"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  rankdir="RL";
+  Node1 [id="Node000001",label="MapSystem::getColorMap",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Obtiene una referencia constante a la matriz de colores del mapa."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="ElMotorRaylib::pintarCuadrados",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/d4c/classElMotorRaylib.html#a27b4ae3a980f78e281d570de7330fdb7",tooltip="Pinta los tiles del mapa en el modo pintura, carga los modelos al arbol dependiendo del mapa."];
+  Node2 -> Node3 [id="edge2_Node000002_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="ElMotorRaylib::gameRender",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/d4c/classElMotorRaylib.html#ab560a86ca378741c2eee692ff35e2ecc",tooltip="Inicializa todos los elementos del juego, incluyendo mapa, entidades, HUD y efectos visuales...."];
+}

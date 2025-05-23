@@ -1,0 +1,35 @@
+<map id="ElMotorRaylib::ObtenerPosicionMouse" name="ElMotorRaylib::ObtenerPosicionMouse">
+<area shape="rect" id="Node000001" title="Obtiene la posición actual del mouse y hace calculos segun el tamaño de la pantalla." alt="" coords="1050,117,1276,162"/>
+<area shape="rect" id="Node000002" href="$d0/d4c/classElMotorRaylib.html#a66c378e5e08b7fee413b583a883c179e" title="Verifica si el mouse está sobre una región rectangular." alt="" coords="796,125,1002,153"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1034,142,1002,142,1002,136,1034,136"/>
+<area shape="rect" id="Node000003" href="$d6/d29/classAjustes.html#a99c5d5c745fc4b550835bf94302a006e" title="Maneja las acciones derivadas de clics en botones del menú." alt="" coords="544,12,737,40"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="861,119,808,90,747,60,697,43,699,38,749,55,811,85,863,115"/>
+<area shape="rect" id="Node000006" href="$de/d73/classControles.html#a3c2e7cb93060f19a9ef36db253b5f081" title="Maneja las acciones derivadas de clics en botones del menú." alt="" coords="537,69,744,97"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="817,124,707,100,709,95,818,119"/>
+<area shape="rect" id="Node000009" href="$dc/d53/classGameOver.html#ac510e6531357b150b17143ba496c3553" title="Maneja la interacción con los botones en la escena." alt="" coords="533,125,748,153"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="781,142,749,142,749,136,781,136"/>
+<area shape="rect" id="Node000012" href="$d7/d0d/classSelecPersonajes.html#af378a94c7c862a38021b283b0b9197ee" title="Maneja los clics en los botones del menú." alt="" coords="546,177,735,222"/>
+<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="822,160,736,180,735,175,821,154"/>
+<area shape="rect" id="Node000015" href="$df/d80/classWin.html#a1b83e941f82483c780eefd559fcbe1f8" title="Maneja las acciones de los clics sobre los botones del menú." alt="" coords="556,245,726,273"/>
+<area shape="poly" id="edge14_Node000002_Node000015" title=" " alt="" coords="869,165,815,202,749,236,718,247,716,242,747,231,812,197,866,160"/>
+<area shape="rect" id="Node000004" href="$d6/d29/classAjustes.html#a114815fd5d67d99d70352be8575036ba" title="Actualiza el estado del menú de ajustes (input, lógica, etc.)." alt="" coords="256,5,463,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="529,26,463,24,463,19,529,21"/>
+<area shape="rect" id="Node000005" href="$d6/d29/classAjustes.html#a3e205b8305a46df2e0c7f66637ba5e54" title="Actualiza la lógica de la escena." alt="" coords="34,5,157,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="240,22,157,22,157,16,240,16"/>
+<area shape="rect" id="Node000007" href="$de/d73/classControles.html#a79e84aa6074950dc8c1ee93ea1ef3eed" title="Actualiza la lógica y eventos del menú de controles." alt="" coords="265,57,454,102"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="522,84,454,83,454,78,522,79"/>
+<area shape="rect" id="Node000008" href="$de/d73/classControles.html#aba3c54561ad8350e2e02bd4ffe052d1d" title="Actualiza la lógica de la escena." alt="" coords="27,65,164,93"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="250,82,164,82,164,76,250,76"/>
+<area shape="rect" id="Node000010" href="$dc/d53/classGameOver.html#a807b5b2554d9c3cc2f09ef3b21ed0231" title="Actualiza la lógica de la escena Game Over." alt="" coords="234,125,485,153"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="517,142,485,142,485,136,517,136"/>
+<area shape="rect" id="Node000011" href="$dc/d53/classGameOver.html#ae18a8491a3842c7227cf0220fd3ea9c2" title="Implementación del método virtual de Escena para actualización." alt="" coords="23,125,168,153"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="218,142,168,142,168,136,218,136"/>
+<area shape="rect" id="Node000013" href="$d7/d0d/classSelecPersonajes.html#a89d5fe7dd619cf1a44f590e2223eede6" title="Actualiza la lógica interna de la escena cada frame." alt="" coords="257,177,462,222"/>
+<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="530,202,462,202,462,196,530,196"/>
+<area shape="rect" id="Node000014" href="$d7/d0d/classSelecPersonajes.html#a129e90448568334d688f69e6164ffdb5" title="Lógica de actualización de la escena." alt="" coords="5,185,186,213"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="241,202,186,202,186,196,241,196"/>
+<area shape="rect" id="Node000016" href="$df/d80/classWin.html#a0f9113e257b3560e4ab8b7a2c080cb21" title="Actualiza la lógica interna del menú de victoria." alt="" coords="279,245,440,273"/>
+<area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="540,262,440,262,440,256,540,256"/>
+<area shape="rect" id="Node000017" href="$df/d80/classWin.html#abcab10a158b77291067587cf0b435f11" title="Actualiza la escena de victoria (sobrescribe Escena::update)." alt="" coords="46,245,145,273"/>
+<area shape="poly" id="edge16_Node000016_Node000017" title=" " alt="" coords="263,262,146,262,146,256,263,256"/>
+</map>

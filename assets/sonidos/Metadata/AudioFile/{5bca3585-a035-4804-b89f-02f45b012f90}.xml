@@ -2,7 +2,9 @@
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{5bca3585-a035-4804-b89f-02f45b012f90}">
 		<property name="note">
-			<value>Resolucion:
+			<value>Obtenido desde banco de sonidos externo
+
+Tasa de bits: 26 kb/s
 
 APico: -6.5 dBFS</value>
 		</property>

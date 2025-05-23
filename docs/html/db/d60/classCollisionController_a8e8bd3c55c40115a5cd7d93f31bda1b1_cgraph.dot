@@ -1,0 +1,40 @@
+digraph "CollisionController::recogerPowerUp"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  rankdir="LR";
+  Node1 [id="Node000001",label="CollisionController\l::recogerPowerUp",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Verifica colisiones de personajes con power-ups y llama a las funciones para que se le aplique."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="CollisionController\l::collisionPersonajePowerUp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/d60/classCollisionController.html#ab98a10ecafcc3707d8e4825fd3a64cfe",tooltip="Verifica y aplica colisión de personaje con power-ups."];
+  Node2 -> Node3 [id="edge2_Node000002_Node000003",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="GameplaySystem::aplicarPowerUp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d2/d3b/classGameplaySystem.html#a6a225214f65e681e6ebeeaaf30e7f696",tooltip="Aplica un power-up a una entidad jugador."];
+  Node2 -> Node4 [id="edge3_Node000002_Node000004",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="CollisionController\l::checkBoxesCollision",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/d60/classCollisionController.html#ac7f265e3e03df6cd5a2ad9b5d479ba30",tooltip="Verifica si dos bounding boxes están colisionando."];
+  Node2 -> Node5 [id="edge4_Node000002_Node000005",color="steelblue1",style="solid",tooltip=" "];
+  Node5 [id="Node000005",label="ElMotorRaylib::CrearMotor",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9",tooltip="Método estático para inicializar una instancia única de la fachada del motor gráfico."];
+  Node2 -> Node6 [id="edge5_Node000002_Node000006",color="steelblue1",style="solid",tooltip=" "];
+  Node6 [id="Node000006",label="BellotaEngine::EliminarPersonaje",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d5/dcc/classBellotaEngine.html#a8bbbd11b8abc2c498c820795547bee6a",tooltip="Elimina un nodo de la escena ademas usa las funciones de la clase nodo y elimina los hijos de este no..."];
+  Node6 -> Node7 [id="edge6_Node000006_Node000007",color="steelblue1",style="solid",tooltip=" "];
+  Node7 [id="Node000007",label="AlmondNode::getPadre",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/ddb/classAlmondNode.html#a295df1ab613a860187eaa46e72d4296f",tooltip="Obtiene el nodo padre."];
+  Node7 -> Node8 [id="edge7_Node000007_Node000008",color="steelblue1",style="solid",tooltip=" "];
+  Node8 [id="Node000008",label="AlmondNode::AlmondNode",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/ddb/classAlmondNode.html#a4c35736be731a11bcb90bbd991c8d678",tooltip="Constructor por defecto."];
+  Node6 -> Node9 [id="edge8_Node000006_Node000009",color="steelblue1",style="solid",tooltip=" "];
+  Node9 [id="Node000009",label="AlmondNode::quitarHijo",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/ddb/classAlmondNode.html#a515a7d6d077163014e98dec34be02be4",tooltip="Quita un hijo del nodo."];
+  Node9 -> Node8 [id="edge9_Node000009_Node000008",color="steelblue1",style="solid",tooltip=" "];
+  Node2 -> Node10 [id="edge10_Node000002_Node000010",color="steelblue1",style="solid",tooltip=" "];
+  Node10 [id="Node000010",label="EntityManager::eraseEntity",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dd/d5f/classEntityManager.html#ada57b887837164077d05e667ba8d5b3f",tooltip="Elimina una entidad."];
+  Node10 -> Node11 [id="edge11_Node000010_Node000011",color="steelblue1",style="solid",tooltip=" "];
+  Node11 [id="Node000011",label="EntityManager::getEntity",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dd/d5f/classEntityManager.html#ac4bdee989902b17996ab53b9db680805",tooltip="Obtiene una entidad por su ID."];
+  Node2 -> Node12 [id="edge12_Node000002_Node000012",color="steelblue1",style="solid",tooltip=" "];
+  Node12 [id="Node000012",label="EntityManager::getEntities",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dd/d5f/classEntityManager.html#a6106ec86c3c703f8885e53d0cde23688",tooltip="Devuelve todas las entidades."];
+  Node2 -> Node13 [id="edge13_Node000002_Node000013",color="steelblue1",style="solid",tooltip=" "];
+  Node13 [id="Node000013",label="MapSystem::getMap",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d3/d9f/classMapSystem.html#a313118a40420890a16c09d9ba245d067",tooltip="Devuelve una referencia al mapa completo (matriz de celdas)."];
+  Node2 -> Node14 [id="edge14_Node000002_Node000014",color="steelblue1",style="solid",tooltip=" "];
+  Node14 [id="Node000014",label="ElMotorRaylib::getMotorDe\lJuego",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/d4c/classElMotorRaylib.html#a63157c3e2dbcfabda8b16fbbdaf333f4",tooltip="Devuelve una referencia al motor de juego (BellotaEngine)."];
+  Node2 -> Node15 [id="edge15_Node000002_Node000015",color="steelblue1",style="solid",tooltip=" "];
+  Node15 [id="Node000015",label="MapSystem::setTile",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d3/d9f/classMapSystem.html#a805063b2ef1941c7b0de0c6cf73f531e",tooltip="Modifica el valor de una celda del mapa."];
+  Node1 -> Node16 [id="edge16_Node000001_Node000016",color="steelblue1",style="solid",tooltip=" "];
+  Node16 [id="Node000016",label="EntityManager::getEntities\lByType",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129",tooltip="Devuelve todas las entidades de un tipo específico."];
+}

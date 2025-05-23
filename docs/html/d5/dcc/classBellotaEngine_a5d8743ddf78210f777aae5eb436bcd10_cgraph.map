@@ -1,0 +1,7 @@
+<map id="BellotaEngine::inicializarMotor" name="BellotaEngine::inicializarMotor">
+<area shape="rect" id="Node000001" title="Inicializa todos los componentes del motor." alt="" coords="5,36,188,81"/>
+<area shape="rect" id="Node000002" href="$d5/dcc/classBellotaEngine.html#a2623c0d85f187b0927614743de2bd127" title="Configura parámetros básicos de OpenGL." alt="" coords="246,5,430,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,44,230,39,231,44,188,49"/>
+<area shape="rect" id="Node000003" href="$d5/dcc/classBellotaEngine.html#a84fc779ba848e33bea40536e080c74e0" title="Establece el número de FPS objetivo." alt="" coords="236,74,440,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="188,67,220,71,220,76,188,72"/>
+</map>

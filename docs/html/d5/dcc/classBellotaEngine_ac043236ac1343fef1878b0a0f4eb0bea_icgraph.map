@@ -1,0 +1,5 @@
+<map id="BellotaEngine::PintarSpriteTextura" name="BellotaEngine::PintarSpriteTextura">
+<area shape="rect" id="Node000001" title="Pinta un sprite en pantalla con textura, posición, escala, rotación y color, en esta funcion hago el ..." alt="" coords="262,5,457,50"/>
+<area shape="rect" id="Node000002" href="$d5/dcc/classBellotaEngine.html#a37e266e221377daaccbc9ba8f1b85ae6" title="Funcion para el dibujado de textos." alt="" coords="5,5,214,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="246,30,214,30,214,25,246,25"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="CollisionController::getPosicionesCubos" name="CollisionController::getPosicionesCubos">
+<area shape="rect" id="Node000001" title="Obtiene las posiciones de los cubos irrompibles del mapa." alt="" coords="5,5,165,50"/>
+<area shape="rect" id="Node000002" href="$d3/d9f/classMapSystem.html#a313118a40420890a16c09d9ba245d067" title="Devuelve una referencia al mapa completo (matriz de celdas)." alt="" coords="213,14,368,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,25,198,25,198,30,165,30"/>
+</map>

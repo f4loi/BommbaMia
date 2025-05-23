@@ -1,0 +1,12 @@
+<map id="Menu::init" name="Menu::init">
+<area shape="rect" id="Node000001" title="Método virtual sobrescrito de Escena. Inicializa la escena cuando se carga." alt="" coords="5,23,92,51"/>
+<area shape="rect" id="Node000002" href="$d8/ddb/classMenu.html#ae05c2f7fddf96ef9b612ee4c4bf12fcf" title="Inicializa las variables y estados necesarios para el menú. Se llama al cargar esta escena." alt="" coords="140,23,281,51"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,34,124,34,124,40,92,40"/>
+<area shape="rect" id="Node000003" href="$d4/dc4/structsoundComponent.html#ad952a68c84bea764b49213935d8f3c04" title="Agrega un nuevo evento de sonido al componente." alt="" coords="570,16,778,61"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="266,20,329,9,426,3,523,9,555,13,555,18,522,14,426,8,329,14,267,25"/>
+<area shape="rect" id="Node000004" href="$d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="329,23,522,51"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="281,34,314,34,314,40,281,40"/>
+<area shape="rect" id="Node000005" href="$d8/ddb/classMenu.html#a3aa4d3c0964715fb1c0cd101e7995b4d" title="Inicializa los sonidos asociados al menú. Carga y prepara efectos o música de fondo." alt="" coords="357,75,494,103"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="272,49,351,68,350,74,270,54"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="494,73,555,60,556,65,495,78"/>
+</map>

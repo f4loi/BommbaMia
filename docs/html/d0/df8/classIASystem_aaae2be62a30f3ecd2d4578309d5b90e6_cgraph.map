@@ -1,0 +1,5 @@
+<map id="IASystem::takeFocoTarget" name="IASystem::takeFocoTarget">
+<area shape="rect" id="Node000001" title="Take Foco Target Segun su posicion obtiene el objetivo para atacar con el foco El objetivo sera siemp..." alt="" coords="5,5,195,33"/>
+<area shape="rect" id="Node000002" href="$d0/df8/classIASystem.html#ae2c5b00fe60774998ce89ed06d4a1365" title="Distancia Normalizada Calcula la distancia entre dos puntos+ Devuelve un valor entre 0&#45;1." alt="" coords="243,5,476,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,16,227,16,227,22,195,22"/>
+</map>

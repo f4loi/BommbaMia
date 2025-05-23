@@ -1,0 +1,241 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bommba Mia!: Archivo de código fuente src/ENGINES/GraphicEngine/BellotaEngine/AlmondNode.h</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../resize.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v1.0.0</span>
+   </div>
+  </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="../../search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(1); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('dd/d8f/AlmondNode_8h_source.html','../../'); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">AlmondNode.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef ALMONDNODE_H</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define ALMONDNODE_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">//includes de librerias de glm y glmatrix</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;glm/glm.hpp&gt;</span>  </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;glm/gtc/matrix_transform.hpp&gt;</span>  </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;glm/gtc/type_ptr.hpp&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;AlmondEntidad.h&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;AlmondEntidadLuz.h&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;AlmondEntidadCamara.h&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">//#include &quot;AlmondEntidadModelo.h&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">class </span><a class="code hl_class" href="../../d6/d9e/classAlmondEntidadModelo.html">AlmondEntidadModelo</a>;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">class </span><a class="code hl_class" href="../../d3/d28/classAlmondEntidadAnimacion.html">AlmondEntidadAnimacion</a>;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span></div>
+<div class="foldopen" id="foldopen00021" data-start="{" data-end="};">
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="../../db/ddb/classAlmondNode.html">   21</a></span><span class="keyword">class </span><a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a4c35736be731a11bcb90bbd991c8d678">AlmondNode</a> {</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="comment">//AlmondEntidad* entidad;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    std::unique_ptr&lt;AlmondEntidad&gt; entidad; </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="../../db/ddb/classAlmondNode.html#af9069fea497b530a0c03d8c1c1499518">   25</a></span>    std::vector&lt;AlmondNode*&gt; <a class="code hl_variable" href="../../db/ddb/classAlmondNode.html#af9069fea497b530a0c03d8c1c1499518">hijos</a>;         </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="../../db/ddb/classAlmondNode.html#a1496a38d3cebc0cd5c0834d4ca3c0804">   26</a></span>    <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a4c35736be731a11bcb90bbd991c8d678">AlmondNode</a>* <a class="code hl_variable" href="../../db/ddb/classAlmondNode.html#a1496a38d3cebc0cd5c0834d4ca3c0804">padre</a>;                      </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="../../db/ddb/classAlmondNode.html#ab0428efeafc012b9a959675cbad16228">   27</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../db/ddb/classAlmondNode.html#ab0428efeafc012b9a959675cbad16228">id</a>;                                 </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="comment">//variables para las transformaciones</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="../../db/ddb/classAlmondNode.html#a3803a55864d961fba32f859df72a0eb3">   30</a></span>    glm::vec3 <a class="code hl_variable" href="../../db/ddb/classAlmondNode.html#a3803a55864d961fba32f859df72a0eb3">traslacion</a>;   </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="../../db/ddb/classAlmondNode.html#a755418db17b915d5f7312dc2a36c0ad5">   31</a></span>    glm::vec3 <a class="code hl_variable" href="../../db/ddb/classAlmondNode.html#a755418db17b915d5f7312dc2a36c0ad5">rotacion</a>;     </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="../../db/ddb/classAlmondNode.html#a3613d6330b8e0aecd405bc92741cbfda">   32</a></span>    glm::vec3 <a class="code hl_variable" href="../../db/ddb/classAlmondNode.html#a3613d6330b8e0aecd405bc92741cbfda">escalado</a>;     </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="../../db/ddb/classAlmondNode.html#a6abb59778790b63f078e5327c08a5ed2">   33</a></span>    glm::mat4 <a class="code hl_variable" href="../../db/ddb/classAlmondNode.html#a6abb59778790b63f078e5327c08a5ed2">matrixTranf</a>;  </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="../../db/ddb/classAlmondNode.html#a0e8cd38b492898249ad1f5412f15977e">   34</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../db/ddb/classAlmondNode.html#a0e8cd38b492898249ad1f5412f15977e">actualizarMatriz</a>;  </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="comment">//funciones clasicas</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a4c35736be731a11bcb90bbd991c8d678">AlmondNode</a>();</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a698df0eaeba0f945d17d1de4928560ab">~AlmondNode</a>();</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a4c35736be731a11bcb90bbd991c8d678">AlmondNode</a>(<span class="keywordtype">int</span> );</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="comment">//funciones</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#ac0f66f7e1228e62bd358f98c55529c4b">addHijo</a>(<a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a4c35736be731a11bcb90bbd991c8d678">AlmondNode</a> *);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a515a7d6d077163014e98dec34be02be4">quitarHijo</a>(<a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a4c35736be731a11bcb90bbd991c8d678">AlmondNode</a> *);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a256ae12eb51e5a60390d77f390e3fff8">setEntidad</a> (std::unique_ptr&lt;AlmondEntidad&gt;);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <a class="code hl_class" href="../../dd/df6/classAlmondEntidad.html">AlmondEntidad</a> *<a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a2f5019b27b2cd41a5e07247b57768aaa">getEntidad</a> ();</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a4c35736be731a11bcb90bbd991c8d678">AlmondNode</a> *<a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a295df1ab613a860187eaa46e72d4296f">getPadre</a> ();</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    glm::mat4 <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a40fa31f6ba9cc7c46c924c0d463d2682">calcularMatriz</a>();  <span class="comment">// Calcular la matriz de transformación</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#ab8e8f0e0f311265371dfbcfae2f71399">recorrer</a>(glm::mat4 matrizAcum, glm::mat4 view, glm::mat4 projection, <span class="keyword">const</span> glm::vec3&amp; campos, std::vector&lt;AlmondNode*&gt; luces);  <span class="comment">// Recorrer y aplicar transformaciones</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#af0f64b96a15afccfd8bb74575cd84294">setTraslacion</a> (glm::vec3);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#ac0e25c66918b3a444722f1a6ed4f78ca">setRotacion</a> (glm::vec3);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a98bb76ddacabfc2a0f8f5f9ce1951372">setEscalado</a> (glm::vec3);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a482cdd9a2b2d01c9f755e39d96f40b97">trasladar</a> (glm::vec3);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a662867f7f7cb6db778ea21f6db73e09d">rotar</a> (glm::vec3);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a966832d6f26b95bbe90c74e5d243d86e">escalar</a> (glm::vec3);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    glm::vec3 <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#af532ad36aae0bbb204b2775033bd4d9b">getTraslacion</a> ();</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    glm::vec3 <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#ad1e0aa7d31283ffd8cc566b4da90c912">getRotacion</a> ();</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    glm::vec3 <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a3b02cf0b138132b1e79f303d42719a91">getEscalado</a> ();</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a237a7c462c86ff7e02aa38bde4b4c25b">setMatrizTransf</a> (glm::mat4);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    glm::mat4 <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#adb8eeb5a8ac2c2eeacabf646e91ff993">getMatrizTransf</a> ();</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#af851a8ec8f806f88cb8e531b5c074123">propagarActualizacion</a>();</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keywordtype">void</span> printMatrix(<span class="keyword">const</span> glm::mat4&amp; matrix);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <span class="comment">//getters bounding box</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    glm::vec3 <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a948568f9f46d7a2385b98c619dbfa180">getCentroBoundingBox</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="keywordtype">float</span> <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a20a841e3da9d51ebc4e2f9cb8575f07e">getTamanyoBoundingBox</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    glm::vec3 <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a0171884d652cc9184de0b3b22ed40ebb">getMinVertex</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    glm::vec3 <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a14179021bc396ce5b21e62aba1312077">getMaxVertex</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="comment">// Control visual</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#a77af6f3bbcd03aac83b63b364a4d439f">setSepinta</a>(<span class="keywordtype">bool</span> ajuste);</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#aa1b03af04f4c4986abb50a55adc98dc1">getSepinta</a>();</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#aec341655a76d75704034193a128a4482">setTile</a>(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y);</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="../../db/ddb/classAlmondNode.html#aa2b818e6ccb6cb01f2b1f97cf0e148f0">getTile</a>();</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <span class="comment">//variable para pintar o no uno si no queremos</span></div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="keywordtype">bool</span> Sepinta;   </div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="keywordtype">bool</span> EsunTile;  </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <span class="keywordtype">int</span> posTileX, posTileY; </div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>};</div>
+</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclassAlmondEntidadAnimacion_html"><div class="ttname"><a href="../../d3/d28/classAlmondEntidadAnimacion.html">AlmondEntidadAnimacion</a></div><div class="ttdoc">Clase AlmondEntidadAnimacion.</div><div class="ttdef"><b>Definition</b> AlmondEntidadAnimacion.h:22</div></div>
+<div class="ttc" id="aclassAlmondEntidadModelo_html"><div class="ttname"><a href="../../d6/d9e/classAlmondEntidadModelo.html">AlmondEntidadModelo</a></div><div class="ttdoc">Clase AlmondEntidadModelo.</div><div class="ttdef"><b>Definition</b> AlmondEntidadModelo.h:28</div></div>
+<div class="ttc" id="aclassAlmondEntidad_html"><div class="ttname"><a href="../../dd/df6/classAlmondEntidad.html">AlmondEntidad</a></div><div class="ttdoc">Clase AlmondEntidad.</div><div class="ttdef"><b>Definition</b> AlmondEntidad.h:19</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a0171884d652cc9184de0b3b22ed40ebb"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a0171884d652cc9184de0b3b22ed40ebb">AlmondNode::getMinVertex</a></div><div class="ttdeci">glm::vec3 getMinVertex() const</div><div class="ttdoc">Devuelve el vértice mínimo del bounding box.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:264</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a0e8cd38b492898249ad1f5412f15977e"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a0e8cd38b492898249ad1f5412f15977e">AlmondNode::actualizarMatriz</a></div><div class="ttdeci">bool actualizarMatriz</div><div class="ttdoc">Bandera para saber si recalcular la matriz por cambios en las transformaciones y si no hay cambios no...</div><div class="ttdef"><b>Definition</b> AlmondNode.h:34</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a14179021bc396ce5b21e62aba1312077"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a14179021bc396ce5b21e62aba1312077">AlmondNode::getMaxVertex</a></div><div class="ttdeci">glm::vec3 getMaxVertex() const</div><div class="ttdoc">Devuelve el vértice máximo del bounding box.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:284</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a1496a38d3cebc0cd5c0834d4ca3c0804"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a1496a38d3cebc0cd5c0834d4ca3c0804">AlmondNode::padre</a></div><div class="ttdeci">AlmondNode * padre</div><div class="ttdoc">Lista de hijos del nodo.</div><div class="ttdef"><b>Definition</b> AlmondNode.h:26</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a20a841e3da9d51ebc4e2f9cb8575f07e"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a20a841e3da9d51ebc4e2f9cb8575f07e">AlmondNode::getTamanyoBoundingBox</a></div><div class="ttdeci">float getTamanyoBoundingBox() const</div><div class="ttdoc">Devuelve el tamaño del bounding box.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:244</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a237a7c462c86ff7e02aa38bde4b4c25b"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a237a7c462c86ff7e02aa38bde4b4c25b">AlmondNode::setMatrizTransf</a></div><div class="ttdeci">void setMatrizTransf(glm::mat4)</div><div class="ttdoc">Asigna el valor de la matriz de transformacion &quot;manualmente&quot;.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:127</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a256ae12eb51e5a60390d77f390e3fff8"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a256ae12eb51e5a60390d77f390e3fff8">AlmondNode::setEntidad</a></div><div class="ttdeci">bool setEntidad(std::unique_ptr&lt; AlmondEntidad &gt;)</div><div class="ttdoc">Asigna una nueva entidad al nodo puede ser de diferentes tipos, camara,luz,modelo,...</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:64</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a295df1ab613a860187eaa46e72d4296f"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a295df1ab613a860187eaa46e72d4296f">AlmondNode::getPadre</a></div><div class="ttdeci">AlmondNode * getPadre()</div><div class="ttdoc">Obtiene el nodo padre.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:71</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a2f5019b27b2cd41a5e07247b57768aaa"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a2f5019b27b2cd41a5e07247b57768aaa">AlmondNode::getEntidad</a></div><div class="ttdeci">AlmondEntidad * getEntidad()</div><div class="ttdoc">Obtiene la entidad asociada.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:68</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a3613d6330b8e0aecd405bc92741cbfda"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a3613d6330b8e0aecd405bc92741cbfda">AlmondNode::escalado</a></div><div class="ttdeci">glm::vec3 escalado</div><div class="ttdoc">Vector de escalado.</div><div class="ttdef"><b>Definition</b> AlmondNode.h:32</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a3803a55864d961fba32f859df72a0eb3"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a3803a55864d961fba32f859df72a0eb3">AlmondNode::traslacion</a></div><div class="ttdeci">glm::vec3 traslacion</div><div class="ttdoc">ID único del nodo, se usaba para depuracion de codigo.</div><div class="ttdef"><b>Definition</b> AlmondNode.h:30</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a3b02cf0b138132b1e79f303d42719a91"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a3b02cf0b138132b1e79f303d42719a91">AlmondNode::getEscalado</a></div><div class="ttdeci">glm::vec3 getEscalado()</div><div class="ttdoc">Devuelve el escalado.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:124</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a40fa31f6ba9cc7c46c924c0d463d2682"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a40fa31f6ba9cc7c46c924c0d463d2682">AlmondNode::calcularMatriz</a></div><div class="ttdeci">glm::mat4 calcularMatriz()</div><div class="ttdoc">Calcula la matriz de transformación local.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:134</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a482cdd9a2b2d01c9f755e39d96f40b97"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a482cdd9a2b2d01c9f755e39d96f40b97">AlmondNode::trasladar</a></div><div class="ttdeci">void trasladar(glm::vec3)</div><div class="ttdoc">Suma el valor recibido a la traslacion que ya tenia el modelo.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:85</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a4c35736be731a11bcb90bbd991c8d678"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a4c35736be731a11bcb90bbd991c8d678">AlmondNode::AlmondNode</a></div><div class="ttdeci">AlmondNode()</div><div class="ttdoc">Constructor por defecto.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:9</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a515a7d6d077163014e98dec34be02be4"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a515a7d6d077163014e98dec34be02be4">AlmondNode::quitarHijo</a></div><div class="ttdeci">void quitarHijo(AlmondNode *)</div><div class="ttdoc">Quita un hijo del nodo.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:58</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a662867f7f7cb6db778ea21f6db73e09d"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a662867f7f7cb6db778ea21f6db73e09d">AlmondNode::rotar</a></div><div class="ttdeci">void rotar(glm::vec3)</div><div class="ttdoc">Suma el valor recibido a la rotacion que ya tenia el modelo.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:96</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a698df0eaeba0f945d17d1de4928560ab"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a698df0eaeba0f945d17d1de4928560ab">AlmondNode::~AlmondNode</a></div><div class="ttdeci">~AlmondNode()</div><div class="ttdoc">Destructor.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:42</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a6abb59778790b63f078e5327c08a5ed2"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a6abb59778790b63f078e5327c08a5ed2">AlmondNode::matrixTranf</a></div><div class="ttdeci">glm::mat4 matrixTranf</div><div class="ttdoc">Matriz de transformación final.</div><div class="ttdef"><b>Definition</b> AlmondNode.h:33</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a755418db17b915d5f7312dc2a36c0ad5"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a755418db17b915d5f7312dc2a36c0ad5">AlmondNode::rotacion</a></div><div class="ttdeci">glm::vec3 rotacion</div><div class="ttdoc">Vector de rotación en grados.</div><div class="ttdef"><b>Definition</b> AlmondNode.h:31</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a77af6f3bbcd03aac83b63b364a4d439f"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a77af6f3bbcd03aac83b63b364a4d439f">AlmondNode::setSepinta</a></div><div class="ttdeci">void setSepinta(bool ajuste)</div><div class="ttdoc">Establece si el nodo y sus hijos deben pintarse.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:303</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a948568f9f46d7a2385b98c619dbfa180"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a948568f9f46d7a2385b98c619dbfa180">AlmondNode::getCentroBoundingBox</a></div><div class="ttdeci">glm::vec3 getCentroBoundingBox() const</div><div class="ttdoc">Devuelve el centro del bounding box.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:224</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a966832d6f26b95bbe90c74e5d243d86e"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a966832d6f26b95bbe90c74e5d243d86e">AlmondNode::escalar</a></div><div class="ttdeci">void escalar(glm::vec3)</div><div class="ttdoc">Suma el valor recibido al escalado que ya tenia el modelo.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:107</div></div>
+<div class="ttc" id="aclassAlmondNode_html_a98bb76ddacabfc2a0f8f5f9ce1951372"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#a98bb76ddacabfc2a0f8f5f9ce1951372">AlmondNode::setEscalado</a></div><div class="ttdeci">void setEscalado(glm::vec3)</div><div class="ttdoc">Asigna el valor del escalado &quot;manualmente&quot;.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:82</div></div>
+<div class="ttc" id="aclassAlmondNode_html_aa1b03af04f4c4986abb50a55adc98dc1"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#aa1b03af04f4c4986abb50a55adc98dc1">AlmondNode::getSepinta</a></div><div class="ttdeci">bool getSepinta()</div><div class="ttdoc">Indica si el nodo se debe pintar.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:306</div></div>
+<div class="ttc" id="aclassAlmondNode_html_aa2b818e6ccb6cb01f2b1f97cf0e148f0"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#aa2b818e6ccb6cb01f2b1f97cf0e148f0">AlmondNode::getTile</a></div><div class="ttdeci">bool getTile()</div><div class="ttdoc">Indica si este nodo es un tile.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:315</div></div>
+<div class="ttc" id="aclassAlmondNode_html_ab0428efeafc012b9a959675cbad16228"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#ab0428efeafc012b9a959675cbad16228">AlmondNode::id</a></div><div class="ttdeci">int id</div><div class="ttdoc">Puntero al nodo padre.</div><div class="ttdef"><b>Definition</b> AlmondNode.h:27</div></div>
+<div class="ttc" id="aclassAlmondNode_html_ab8e8f0e0f311265371dfbcfae2f71399"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#ab8e8f0e0f311265371dfbcfae2f71399">AlmondNode::recorrer</a></div><div class="ttdeci">void recorrer(glm::mat4 matrizAcum, glm::mat4 view, glm::mat4 projection, const glm::vec3 &amp;campos, std::vector&lt; AlmondNode * &gt; luces)</div><div class="ttdoc">Recorre el árbol de nodos aplicando transformaciones y dibujando entidades.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:149</div></div>
+<div class="ttc" id="aclassAlmondNode_html_ac0e25c66918b3a444722f1a6ed4f78ca"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#ac0e25c66918b3a444722f1a6ed4f78ca">AlmondNode::setRotacion</a></div><div class="ttdeci">void setRotacion(glm::vec3)</div><div class="ttdoc">Asigna el valor de la rotacion &quot;manualmente&quot;.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:79</div></div>
+<div class="ttc" id="aclassAlmondNode_html_ac0f66f7e1228e62bd358f98c55529c4b"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#ac0f66f7e1228e62bd358f98c55529c4b">AlmondNode::addHijo</a></div><div class="ttdeci">void addHijo(AlmondNode *)</div><div class="ttdoc">Añade un hijo al nodo.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:53</div></div>
+<div class="ttc" id="aclassAlmondNode_html_ad1e0aa7d31283ffd8cc566b4da90c912"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#ad1e0aa7d31283ffd8cc566b4da90c912">AlmondNode::getRotacion</a></div><div class="ttdeci">glm::vec3 getRotacion()</div><div class="ttdoc">Devuelve la rotacion.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:121</div></div>
+<div class="ttc" id="aclassAlmondNode_html_adb8eeb5a8ac2c2eeacabf646e91ff993"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#adb8eeb5a8ac2c2eeacabf646e91ff993">AlmondNode::getMatrizTransf</a></div><div class="ttdeci">glm::mat4 getMatrizTransf()</div><div class="ttdoc">Devuelve la matriz de transformacion.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:130</div></div>
+<div class="ttc" id="aclassAlmondNode_html_aec341655a76d75704034193a128a4482"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#aec341655a76d75704034193a128a4482">AlmondNode::setTile</a></div><div class="ttdeci">void setTile(int x, int y)</div><div class="ttdoc">Marca este nodo como un tile y almacena su posición.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:310</div></div>
+<div class="ttc" id="aclassAlmondNode_html_af0f64b96a15afccfd8bb74575cd84294"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#af0f64b96a15afccfd8bb74575cd84294">AlmondNode::setTraslacion</a></div><div class="ttdeci">void setTraslacion(glm::vec3)</div><div class="ttdoc">Asigna el valor de la traslacion &quot;manualmente&quot;.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:75</div></div>
+<div class="ttc" id="aclassAlmondNode_html_af532ad36aae0bbb204b2775033bd4d9b"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#af532ad36aae0bbb204b2775033bd4d9b">AlmondNode::getTraslacion</a></div><div class="ttdeci">glm::vec3 getTraslacion()</div><div class="ttdoc">Devuelve la traslacion.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:118</div></div>
+<div class="ttc" id="aclassAlmondNode_html_af851a8ec8f806f88cb8e531b5c074123"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#af851a8ec8f806f88cb8e531b5c074123">AlmondNode::propagarActualizacion</a></div><div class="ttdeci">void propagarActualizacion()</div><div class="ttdoc">Marca como desactualizada la matriz y propaga a los hijos.</div><div class="ttdef"><b>Definition</b> AlmondNode.cpp:202</div></div>
+<div class="ttc" id="aclassAlmondNode_html_af9069fea497b530a0c03d8c1c1499518"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html#af9069fea497b530a0c03d8c1c1499518">AlmondNode::hijos</a></div><div class="ttdeci">std::vector&lt; AlmondNode * &gt; hijos</div><div class="ttdoc">Entidad asociada al nodo (modelo, luz, cámara, etc.)</div><div class="ttdef"><b>Definition</b> AlmondNode.h:25</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="../../dir_6a6d1f8c45ac2aab2eb1e4509964805b.html">ENGINES</a></li><li class="navelem"><a class="el" href="../../dir_2fbce63539de1e70f71323639c28fa75.html">GraphicEngine</a></li><li class="navelem"><a class="el" href="../../dir_1cdf489f47a3cfb06bbee66e1fbf33bc.html">BellotaEngine</a></li><li class="navelem"><b>AlmondNode.h</b></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

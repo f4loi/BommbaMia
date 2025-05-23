@@ -1,0 +1,5 @@
+<map id="IASystem::puntosAlineamientoEscape" name="IASystem::puntosAlineamientoEscape">
+<area shape="rect" id="Node000001" title="Puntos Alineamiento Escape Para calcular el valor de la huida en cada posicion se valora si el tile o..." alt="" coords="242,5,464,50"/>
+<area shape="rect" id="Node000002" href="$d0/df8/classIASystem.html#a838039b7e8d038186456f020a3e091bf" title="Evalúa las casillas del mapa en función de un objetivo determinado y selecciona la mejor ruta mediant..." alt="" coords="5,14,194,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="226,30,194,30,194,25,226,25"/>
+</map>

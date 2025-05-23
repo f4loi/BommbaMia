@@ -1,0 +1,5 @@
+<map id="Pintura::init" name="Pintura::init">
+<area shape="rect" id="Node000001" title="Inicializa la escena, configurando variables y sistemas." alt="" coords="5,5,102,33"/>
+<area shape="rect" id="Node000002" href="$dc/d18/classPintura.html#a90956f21814d5633030295040f03721c" title="Inicializa todos los sistemas y elementos de la escena." alt="" coords="150,5,295,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,16,134,16,134,22,102,22"/>
+</map>

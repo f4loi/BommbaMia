@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{85a84d15-1a72-4f13-8f6a-4b6279e8f975}">
+		<property name="note">
+			<value>Obtencion: Sintetizado desde CSound
+
+Tasa de bits: 19 kb/s
+
+APico: -6 dBFS</value>
+		</property>
 		<property name="assetPath">
 			<value>Sintetizados/policia.ogg</value>
 		</property>

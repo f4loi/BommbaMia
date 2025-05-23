@@ -1,0 +1,5 @@
+<map id="BombSystem::buscarTileLibre" name="BombSystem::buscarTileLibre">
+<area shape="rect" id="Node000001" title="Busca una celda libre en el mapa para posicionar una bomba." alt="" coords="249,5,464,33"/>
+<area shape="rect" id="Node000002" href="$df/d4d/classBombSystem.html#a9997e6ffef57061c87b5b16c857f01a0" title="Crea una bomba asociada a una entidad jugador." alt="" coords="5,5,201,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="233,22,201,22,201,16,233,16"/>
+</map>

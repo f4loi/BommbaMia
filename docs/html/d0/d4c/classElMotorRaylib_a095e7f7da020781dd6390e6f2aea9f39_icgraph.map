@@ -1,0 +1,5 @@
+<map id="ElMotorRaylib::dibujaTiempoInicial" name="ElMotorRaylib::dibujaTiempoInicial">
+<area shape="rect" id="Node000001" title="Controla y dibuja la cuenta regresiva inicial (3, 2, 1...)." alt="" coords="257,5,466,50"/>
+<area shape="rect" id="Node000002" href="$d0/d4c/classElMotorRaylib.html#ab560a86ca378741c2eee692ff35e2ecc" title="Inicializa todos los elementos del juego, incluyendo mapa, entidades, HUD y efectos visuales...." alt="" coords="5,14,209,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,30,209,30,209,25,241,25"/>
+</map>

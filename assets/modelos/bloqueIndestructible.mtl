@@ -1,0 +1,14 @@
+# Blender 4.3.2 MTL File: 'blocking de dentro.blend'
+# www.blender.org
+
+newmtl bloqueladrillo
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd /home/daniel/Descargas/Poliigon_BrickWallReclaimed_8320/2K/Poliigon_BrickWallReclaimed_8320_BaseColor.jpg
+map_Ns /home/daniel/Descargas/Poliigon_BrickWallReclaimed_8320/2K/Poliigon_BrickWallReclaimed_8320_Roughness.jpg
+map_refl /home/daniel/Descargas/Poliigon_BrickWallReclaimed_8320/2K/Poliigon_BrickWallReclaimed_8320_Metallic.jpg
+map_Bump -bm 1.000000 /home/daniel/Descargas/Poliigon_BrickWallReclaimed_8320/2K/Poliigon_BrickWallReclaimed_8320_Normal.png

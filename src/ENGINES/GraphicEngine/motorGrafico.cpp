@@ -9,79 +9,75 @@
 #include "../../utils/miColor.h"
 #include "../../utils/miVector2.h"
 #include "../../utils/Const.h"
+#include "../../utils/iaManager.h"
 
 #include "../../../imgui/src/imgui.h"
 #include "../../../imgui/src/imgui_impl_glfw.h"
 #include "../../../imgui/src/imgui_impl_opengl3.h"
 #include "../../../imgui/src/imgui_demo.cpp"
-#include "../../../imgui/src/rlImGui.h"
+
 
 bool enableMoveOrDie = true;
 bool PausarJuego = false;
 // Colores predeterminados o mas usados
 #define MY_LIGHTGRAY \
-    (MiColor) { 200, 200, 200, 255 } // Light Gray
+    (MiColor){200, 200, 200, 255} // Light Gray
 #define MY_GRAY \
-    (MiColor) { 130, 130, 130, 255 } // Gray
+    (MiColor){130, 130, 130, 255} // Gray
 #define MY_DARKGRAY \
-    (MiColor) { 80, 80, 80, 255 } // Dark Gray
+    (MiColor){80, 80, 80, 255} // Dark Gray
 #define MY_YELLOW \
-    (MiColor) { 253, 249, 0, 255 } // Yellow
+    (MiColor){253, 249, 0, 255} // Yellow
 #define MY_GOLD \
-    (MiColor) { 255, 203, 0, 255 } // Gold
+    (MiColor){255, 203, 0, 255} // Gold
 #define MY_ORANGE \
-    (MiColor) { 255, 161, 0, 255 } // Orange
+    (MiColor){255, 161, 0, 255} // Orange
 #define MY_PINK \
-    (MiColor) { 255, 109, 194, 255 } // Pink
+    (MiColor){255, 109, 194, 255} // Pink
 #define MY_RED \
-    (MiColor) { 220, 20, 60, 255 } // Red
+    (MiColor){220, 20, 60, 255} // Red
 #define MY_MAROON \
-    (MiColor) { 190, 33, 55, 255 } // Maroon
+    (MiColor){190, 33, 55, 255} // Maroon
 #define MY_GREEN \
-    (MiColor) { 0, 228, 48, 255 } // Green
+    (MiColor){0, 228, 48, 255} // Green
 #define MY_LIME \
-    (MiColor) { 0, 158, 47, 255 } // Lime
+    (MiColor){0, 158, 47, 255} // Lime
 #define MY_DARKGREEN \
-    (MiColor) { 0, 117, 44, 255 } // Dark Green
+    (MiColor){0, 117, 44, 255} // Dark Green
 #define MY_SKYBLUE \
-    (MiColor) { 102, 191, 255, 255 } // Sky Blue
+    (MiColor){102, 191, 255, 50} // Sky Blue
 #define MY_BLUE \
-    (MiColor) { 0, 121, 241, 255 } // Blue
+    (MiColor){0, 121, 241, 255} // Blue
 #define MY_DARKBLUE \
-    (MiColor) { 0, 82, 172, 255 } // Dark Blue
+    (MiColor){0, 82, 172, 255} // Dark Blue
 #define MY_PURPLE \
-    (MiColor) { 200, 122, 255, 255 } // Purple
+    (MiColor){200, 122, 255, 255} // Purple
 #define MY_VIOLET \
-    (MiColor) { 135, 60, 190, 255 } // Violet
+    (MiColor){135, 60, 190, 255} // Violet
 #define MY_DARKPURPLE \
-    (MiColor) { 112, 31, 126, 255 } // Dark Purple
+    (MiColor){112, 31, 126, 255} // Dark Purple
 #define MY_BEIGE \
-    (MiColor) { 211, 176, 131, 255 } // Beige
+    (MiColor){211, 176, 131, 255} // Beige
 #define MY_BROWN \
-    (MiColor) { 127, 106, 79, 255 } // Brown
+    (MiColor){127, 106, 79, 255} // Brown
 #define MY_DARKBROWN \
-    (MiColor) { 76, 63, 47, 255 } // Dark Brown
+    (MiColor){76, 63, 47, 255} // Dark Brown
 #define MY_WHITE \
-    (MiColor) { 255, 255, 255, 255 } // White
+    (MiColor){255, 255, 255, 255} // White
 #define MY_BLACK \
-    (MiColor) { 0, 0, 0, 255 } // Black
+    (MiColor){0, 0, 0, 255} // Black
 #define MY_BLANK \
-    (MiColor) { 0, 0, 0, 0 } // Blank (Transparent)
+    (MiColor){0, 0, 0, 0} // Blank (Transparent)
 #define MY_MAGENTA \
-    (MiColor) { 255, 0, 255, 255 } // Magenta
+    (MiColor){255, 0, 255, 255} // Magenta
 #define MY_RAYWHITE \
-    (MiColor) { 245, 245, 245, 255 } // My own White (raylib logo)
+    (MiColor){245, 245, 245, 255} // My own White (raylib logo)
+#define MY_TRANSPARENTE \
+    (MiColor){0, 121, 241, 130} // My own White (raylib logo)
 
 // Inicialización de miembros estáticos
 ElMotorRaylib *ElMotorRaylib::instancia_ = nullptr;
 
-/*
-    Constructor del motor. Se le pasa el tamaño de la ventana [int, int] y el nombre (const&) de la ventana
-    INPUTS  -> w: anchura
-               h: altura
-               n: nombre
-    OUTPUTS -> Instancia del motor(solo existe uno, si ya existe un error).
-    */
 ElMotorRaylib &ElMotorRaylib::CrearMotor(int const w, int const h, const std::string &n)
 {
     if (!instancia_)
@@ -91,185 +87,512 @@ ElMotorRaylib &ElMotorRaylib::CrearMotor(int const w, int const h, const std::st
     return *instancia_;
 }
 
-/*
-    Constructor del motor. Se le pasa el tamaño de la ventana [int, int] y el nombre (const&) de la ventana
-    INPUTS  -> w: anchura
-               h: altura
-               n: nombre
-    OUTPUTS -> Solo lanza un error si algo falla.
-    */
-ElMotorRaylib::ElMotorRaylib(int const w, int const h, const std::string &n) : width_(w), height_(h), nombre_(n)
+ElMotorRaylib::ElMotorRaylib(int const w, int const h, const std::string &n) : width_(w), height_(h), nombre_(n), MotorDeJuegoPropio(w, h, n), cronoManager(60,60)
 {
-    // Inicializa la ventana con Raylib
-    InitWindow(width_, height_, nombre_.c_str());
-    if (!IsWindowReady())
+    if (!MotorDeJuegoPropio.motorEnFuncionamiento())
     {
         throw std::runtime_error("No se pudo iniciar el motor Raylib");
     }
-
-    rlImGuiSetup(true);
+    
+    // Configurar ImGui
+    IMGUI_CHECKVERSION();
+    ImGui::CreateContext();
+    ImGuiIO &io = ImGui::GetIO();
+    (void)io;
+    ImGui_ImplGlfw_InitForOpenGL(MotorDeJuegoPropio.getWindow(), true);
+    ImGui_ImplOpenGL3_Init("#version 330");
 }
 
-/*
-    Destructor.
-    INPUTS  -> NO
-    OUTPUTS -> TAMPOCO
-    */
 ElMotorRaylib::~ElMotorRaylib()
 {
-    rlImGuiShutdown();
-    UnloadTexture(tres);
-    UnloadTexture(dos);
-    UnloadTexture(uno);
-    UnloadTexture(logoTexture);
-
-    UnloadTexture(GameOver);
-    CloseWindow();
     instancia_ = nullptr;
 }
 
-/*
-    Devuelve falso si la ventana se cierra.
-    INPUTS  -> NO
-    OUTPUTS -> boolean false: la ventana esta cerrada
-                       true : la ventana esta abierta
-    */
 bool ElMotorRaylib::run()
 {
-    return !WindowShouldClose();
+    return MotorDeJuegoPropio.motorEnFuncionamiento();
 }
 
-/*
-    Cierra el motor.
-    INPUTS  -> NO
-    OUTPUTS -> TAMPOCO
-    */
-void ElMotorRaylib::closeMotor()
-{
-    rlImGuiShutdown();
-    UnloadTexture(tres);
-    UnloadTexture(dos);
-    UnloadTexture(uno);
-    UnloadTexture(logoTexture);
-    UnloadTexture(GameOver);
-    CloseWindow(); // Liberar los recursos de Raylib
-}
-
-/*
-    Empieza el dibujado y pone el fondo de la ventana a blanco
-    INPUTS  -> NO
-    OUTPUTS -> TAMPOCO
-    */
 void ElMotorRaylib::empezarEscena()
 {
-    BeginDrawing();
     MiColor colorPersonalizado(MY_RAYWHITE);
-    Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
-    ClearBackground(customColor);
+    MotorDeJuegoPropio.limpiarPantalla(colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a);
 }
 
-/*
-    Termina el dibujado
-    INPUTS  -> NO
-    OUTPUTS -> TAMPOCO
-    */
 void ElMotorRaylib::acabarEscena()
 {
-    EndDrawing();
+    MotorDeJuegoPropio.actualizarPantalla();
 }
 
-/*
-    Dibuja la entidad que se le pida. Si es un personaje un cuadrado. Si es una bomba tambien pero cambiará
-    a esfera
-    INPUTS  ->  e: Referencia de solo lectura (const&) a una entidad, la que quiere dibujar
-                t: El tipo de la entidad. 0 personaje 1 bomba. Deberá sacarlo de un parametro de
-                   la propia entidad
-    OUTPUTS -> No devueve nada. Solo dibuja
-    */
 void ElMotorRaylib::dibujaEntidad(EntityManager &em, Entity const &e, const FisicaSystem &physics)
 {
     auto &fisica = em.fisicas.get(e.fisica_key);
     auto &bomb = em.bombs.get(e.bomb_key);
     auto &render = em.renders.get(e.render_key);
+    auto &button = em.buttons.get(e.button_key);
 
     if (e.type == EntityType::PLAYER)
     {
-        MiColor colorPersonalizado(0, 82, 172, 255);
-        // Actualizar la posición del personaje en el mundo (movimiento interpolado dentro del tile)
-        // float auxx = fisica.tileX + static_cast<float>(fisica.porcentajex) / 100.0f;
-        // float auxz = fisica.tileZ + static_cast<float>(fisica.porcentajez) / 100.0f;
-        DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
-        DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, colorPersonalizado);
+        // sino esta cargado en el arbol, lo cargo
+        if (render.cargadoEnElArbol == false)
+        {
+            const std::string &nombre = render.modeloPersonaje;
+
+            std::string keyword = "personaje";
+            size_t pos = nombre.find(keyword);
+                // Extraemos el número justo después de "personaje"
+                pos += keyword.length();
+                std::string numeroPersonaje;
+
+                while (pos < nombre.length() && std::isdigit(nombre[pos])) {
+                    numeroPersonaje += nombre[pos];
+                    ++pos;
+                }
+            
+
+            std::vector<std::string> rutasPersonaje;
+
+            // Generamos rutas de animaciones IDLE
+            for (int i = 1; i <= 5; ++i) {
+                rutasPersonaje.push_back("assets/modelos/animaciones/idle/player" + numeroPersonaje + "Idle" + std::to_string(i) + ".obj");
+            }
+            render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarAnimacionesYDevuelve(fisica.x, fisica.y- 1, fisica.z, "idle", rutasPersonaje);
+
+            //guardo mas animaciones
+            auto entidad = render.SusDatosEnElArbol->getEntidad();
+            render.animacion = 1;
+
+            std::vector<std::string> rutasPersonaje2;
+            for (int i = 1; i <= 5; ++i) {
+                rutasPersonaje2.push_back("assets/modelos/animaciones/correr/player" + numeroPersonaje + "Correr" + std::to_string(i) + ".obj");
+            }
+            if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+            {
+                
+                entidadAnim->cargarAnimacion("correr", rutasPersonaje2);
+            }
+            std::vector<std::string> rutasPersonaje3;
+            for (int i = 1; i <= 4; ++i) {
+                rutasPersonaje3.push_back("assets/modelos/animaciones/colocarBomba/player" + numeroPersonaje + "bomba" + std::to_string(i) + ".obj");
+            }
+            if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+            {
+                
+                entidadAnim->cargarAnimacion("colocarBombas", rutasPersonaje3);
+            }
+
+            render.cargadoEnElArbol = true;
+        }
+        else
+        {
+            // aplico cambios deposiciono de lo que quiera   PROVISIONAL
+            render.SusDatosEnElArbol->setTraslacion(glm::vec3(fisica.x, fisica.y -1, fisica.z));
+            render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, render.rotacion, 0.0f));
+            auto entidad = render.SusDatosEnElArbol->getEntidad();
+
+            if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+            {
+                float deltatimeanim = getFixedDeltaTime();
+                entidadAnim->actualizarAnimacion(deltatimeanim);
+            }
+            if (render.animacion == 1 && render.animacionYaIniciada == false)
+            {
+                if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+                {
+                    entidadAnim->reproducirAnimacion("idle");
+                    entidadAnim->setFPS(6.0f);
+                }
+                render.animacionYaIniciada = true;
+            }
+            if (render.animacion == 2 && render.animacionYaIniciada == false)
+            {
+                if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+                {
+                    entidadAnim->reproducirAnimacion("colocarBombas");
+                    entidadAnim->setFPS(12.0f);
+                }
+                render.animacionYaIniciada = true;
+            }
+            if (render.animacion == 3 && render.animacionYaIniciada == false)
+            {
+                if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+                {
+                    entidadAnim->reproducirAnimacion("correr");
+                    entidadAnim->setFPS(12.0f);
+                }
+                render.animacionYaIniciada = true;
+            }
+        }
+
+        if (fisica.esFantasma)
+        {
+            if (render.cargadoEnElArbolFoco == false)
+            {
+                glm::vec3 posicion2 = glm::vec3(fisica.x, 10.0f, fisica.z); // Posición del foco
+                glm::vec3 direccion2 = glm::vec3(0.0f, -1.0f, 0.0f);        // Dirección hacia donde apunta
+                glm::vec3 color2 = glm::vec3(1.0f, 1.0f, 0.3f);             // Amarillo cálido potente
+
+                float ambientStrength2 = 1.2f;  // Más fuerte que lo normal
+                float diffuseStrength2 = 2.5f;  // Mucho más brillo directo
+                float specularStrength2 = 1.2f; // Reflejos más intensos
+
+                float atenuacionConstante2 = 1.0f;
+                float atenuacionLineal2 = 0.045f;      // Menor caída con la distancia
+                float atenuacionCuadratica2 = 0.0075f; // Luz alcanza más lejos
+
+                float apertura2 = cos(glm::radians(12.5f)); // Borde interior (coseno del ángulo)
+                float penumbra2 = cos(glm::radians(17.5f)); // Suavizado de borde exterior (penumbra)
+
+                render.TieneFoco = MotorDeJuegoPropio.CrearLuzFocoPlayer(
+                    2, // tipoLuz: 2 = spotlight
+                    posicion2,
+                    direccion2,
+                    color2,
+                    ambientStrength2,
+                    diffuseStrength2,
+                    specularStrength2,
+                    atenuacionConstante2,
+                    atenuacionLineal2,
+                    atenuacionCuadratica2,
+                    apertura2,
+                    penumbra2);
+                render.cargadoEnElArbolFoco = true;
+                render.SusDatosEnElArbol->setSepinta(false);
+            }
+            else
+            {
+
+                auto entidad = render.TieneFoco->getEntidad();
+
+                if (auto *entidadLuz = dynamic_cast<AlmondEntidadLuz *>(entidad))
+                {
+                    // Calculamos la matriz de vista usando lookAt y las variables de la cámara
+                    glm::vec3 posicionAlMoverse = glm::vec3(fisica.x, 10.0f, fisica.z); // Posición del foco
+                    entidadLuz->setPosicion(posicionAlMoverse);
+                }
+            }
+        } 
     }
     else if (e.type == EntityType::BOMBA)
     {
         if (!bomb.isExploding)
         {
-            DibujarEsfera({fisica.x, fisica.y, fisica.z}, render.size, render.color);
+
+            // FUNCIONA FALTA BORRAR LAS BOMBAS CUANDO S ELIMINAN-----------------------
+            // sino esta cargado en el arbol, lo cargo
+            if (render.cargadoEnElArbol == false)
+            {
+                const std::string &nombre = "assets/modelos/bomba.obj";
+                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarBombasYDevuelve(fisica.x, fisica.y - 2, fisica.z, nombre);
+                render.cargadoEnElArbol = true;
+            }
+            //voy generando humo por cada frame mientras sigue la bomba sin explotar
+            generarHumo(glm::vec3(fisica.x + 0.5f, 2.0f, fisica.z), 3); // emite 10 partículas desde el origen
+            render.SusDatosEnElArbol->setTraslacion(glm::vec3(fisica.x, fisica.y -2, fisica.z));
+
         }
         else
         {
-            // Dibujar centro de explosión
-            MiVector3 centro = {fisica.x, fisica.y, fisica.z};
-            DibujarCubo(centro, size, size, size, MY_RED);
-            DibujarAlambresCubo(centro, size, size, size, MY_YELLOW);
-            // Dibujar cruz de explosión
-            auto &nonConstPhysics = const_cast<FisicaSystem &>(physics);
-            const auto &explosionRastros = nonConstPhysics.getExplosionRastros(em);
-
-            for (const auto &rastro : explosionRastros)
+            if (!render.explosionaelrender)
             {
-                MiVector3 cruz = {static_cast<float>(rastro.tileX) * 2, TileY, static_cast<float>(rastro.tileZ) * 2};
-                DibujarCubo(cruz, size, size, size, MY_RED);
-                DibujarAlambresCubo(cruz, size, size, size, MY_YELLOW);
+                // Apagamos el modelo original de la bomba
+                if(render.SusDatosEnElArbol != nullptr)
+                {  
+                    render.SusDatosEnElArbol->setSepinta(false);
+                }
+                
+
+                // Modelo de explosión
+                const std::string &nombreExplosion = "assets/modelos/explosionProvisional.obj";
+
+                // Añadir el centro de la explosión (justo encima)
+                MotorDeJuegoPropio.AnyadirBombaRastro(render.SusDatosEnElArbol, fisica.x, fisica.y, fisica.z, nombreExplosion);
+
+                // Obtener rastros de explosión en cruz desde el sistema de física
+                auto &nonConstPhysics = const_cast<FisicaSystem &>(physics);
+                const auto &explosionRastros = nonConstPhysics.getExplosionRastros(em);
+
+                // Calcular el desplazamiento relativo y añadir cada rastro
+                for (const auto &rastro : explosionRastros)
+                {
+                    float dx = static_cast<float>(rastro.tileX) * 2.0f;
+                    float dy = fisica.y; // misma altura que el centro
+                    float dz = static_cast<float>(rastro.tileZ) * 2.0f;
+
+                    MotorDeJuegoPropio.AnyadirBombaRastro(render.SusDatosEnElArbol, dx, dy, dz, nombreExplosion);
+                }
+
+                // Marcar que ya explotó
+                // render.explosionaelrender = true;
             }
         }
     }
     else if (e.type == EntityType::DESTRUIBLE)
     {
-        DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
-        DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_BLACK);
+        // sino esta cargado en el arbol, lo cargo
+        if (render.cargadoEnElArbol == false)
+        {
+            const std::string &nombre = "assets/modelos/barril.obj";
+            render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+            render.cargadoEnElArbol = true;
+        }
     }
     else if (e.type == EntityType::NPC)
     {
         auto &npc = em.fisicas.get(e.fisica_key);
+        auto &render = em.renders.get(e.render_key);
         if (npc.vida != 0)
         {
-            DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
-            DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_RED);
+            if (render.cargadoEnElArbol == false)
+            {
+                const std::string &nombre = render.modeloPersonaje;
+
+            std::string keyword = "personaje";
+            size_t pos = nombre.find(keyword);
+                // Extraemos el número justo después de "personaje"
+                pos += keyword.length();
+                std::string numeroPersonaje;
+
+                while (pos < nombre.length() && std::isdigit(nombre[pos])) {
+                    numeroPersonaje += nombre[pos];
+                    ++pos;
+                }
+            
+
+            std::vector<std::string> rutasPersonaje;
+
+            // Generamos rutas de animaciones IDLE
+            for (int i = 1; i <= 5; ++i) {
+                rutasPersonaje.push_back("assets/modelos/animaciones/idle/player" + numeroPersonaje + "Idle" + std::to_string(i) + ".obj");
+            }
+            render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarAnimacionesYDevuelve(fisica.x, fisica.y- 1, fisica.z, "idle", rutasPersonaje);
+
+            //guardo mas animaciones
+            auto entidad = render.SusDatosEnElArbol->getEntidad();
+            render.animacion = 1;
+
+            std::vector<std::string> rutasPersonaje2;
+            for (int i = 1; i <= 5; ++i) {
+                rutasPersonaje2.push_back("assets/modelos/animaciones/correr/player" + numeroPersonaje + "Correr" + std::to_string(i) + ".obj");
+            }
+            if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+            {
+                
+                entidadAnim->cargarAnimacion("correr", rutasPersonaje2);
+            }
+            std::vector<std::string> rutasPersonaje3;
+            for (int i = 1; i <= 4; ++i) {
+                rutasPersonaje3.push_back("assets/modelos/animaciones/colocarBomba/player" + numeroPersonaje + "bomba" + std::to_string(i) + ".obj");
+            }
+            if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+            {
+                
+                entidadAnim->cargarAnimacion("colocarBombas", rutasPersonaje3);
+            }
+
+                render.cargadoEnElArbol = true;
+            }
+            else
+            {
+                render.SusDatosEnElArbol->setTraslacion(glm::vec3(fisica.x, fisica.y-1, fisica.z));
+                render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, render.rotacion, 0.0f));
+                auto entidad = render.SusDatosEnElArbol->getEntidad();
+
+            if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+            {
+                float deltatimeanim = getFixedDeltaTime();
+                entidadAnim->actualizarAnimacion(deltatimeanim);
+            }
+            if (render.animacion == 1 && render.animacionYaIniciada == false)
+            {
+                if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+                {
+                    entidadAnim->reproducirAnimacion("idle");
+                    entidadAnim->setFPS(6.0f);
+                }
+                render.animacionYaIniciada = true;
+            }
+            if (render.animacion == 2 && render.animacionYaIniciada == false)
+            {
+                if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+                {
+                    entidadAnim->reproducirAnimacion("colocarBombas");
+                    entidadAnim->setFPS(12.0f);
+                }
+                render.animacionYaIniciada = true;
+            }
+            if (render.animacion == 3 && render.animacionYaIniciada == false)
+            {
+                if (auto *entidadAnim = dynamic_cast<AlmondEntidadAnimacion *>(entidad))
+                {
+                    entidadAnim->reproducirAnimacion("correr");
+                    entidadAnim->setFPS(12.0f);
+                }
+                render.animacionYaIniciada = true;
+            }
+
+                    if (fisica.vx > 0)
+                    {
+                       render.rotacion = 0.0f;
+                    }
+                    if (fisica.vx < 0)
+                    {
+                        render.rotacion = 180.0f;
+                    }
+                    if (fisica.vz > 0)
+                    {
+                        render.rotacion = 90.0f;
+                    }
+                    if (fisica.vz < 0)
+                    {
+                        render.rotacion = 270.0f;
+                    }
+
+            }
+        }
+         if (fisica.esFantasma)
+        {
+            if (render.cargadoEnElArbolFoco == false)
+            {
+                glm::vec3 posicion2 = glm::vec3(fisica.x, 10.0f, fisica.z); // Posición del foco
+                glm::vec3 direccion2 = glm::vec3(0.0f, -1.0f, 0.0f);        // Dirección hacia donde apunta
+                glm::vec3 color2 = glm::vec3(1.0f, 1.0f, 0.3f);             // Amarillo cálido potente
+
+                float ambientStrength2 = 1.2f;  // Más fuerte que lo normal
+                float diffuseStrength2 = 2.5f;  // Mucho más brillo directo
+                float specularStrength2 = 1.2f; // Reflejos más intensos
+
+                float atenuacionConstante2 = 1.0f;
+                float atenuacionLineal2 = 0.045f;      // Menor caída con la distancia
+                float atenuacionCuadratica2 = 0.0075f; // Luz alcanza más lejos
+
+                float apertura2 = cos(glm::radians(12.5f)); // Borde interior (coseno del ángulo)
+                float penumbra2 = cos(glm::radians(17.5f)); // Suavizado de borde exterior (penumbra)
+
+                render.TieneFoco = MotorDeJuegoPropio.CrearLuzFocoPlayer(
+                    2, // tipoLuz: 2 = spotlight
+                    posicion2,
+                    direccion2,
+                    color2,
+                    ambientStrength2,
+                    diffuseStrength2,
+                    specularStrength2,
+                    atenuacionConstante2,
+                    atenuacionLineal2,
+                    atenuacionCuadratica2,
+                    apertura2,
+                    penumbra2);
+                render.cargadoEnElArbolFoco = true;
+                render.SusDatosEnElArbol->setSepinta(false);
+            }
+            else
+            {
+
+                auto entidad = render.TieneFoco->getEntidad();
+
+                if (auto *entidadLuz = dynamic_cast<AlmondEntidadLuz *>(entidad))
+                {
+                    // Calculamos la matriz de vista usando lookAt y las variables de la cámara
+                    glm::vec3 posicionAlMoverse = glm::vec3(fisica.x, 10.0f, fisica.z); // Posición del foco
+                    entidadLuz->setPosicion(posicionAlMoverse);
+                }
+            }
         }
     }
     else if (e.type == EntityType::POWERUP)
     {
-        DibujarCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, render.color);
-        DibujarAlambresCubo({fisica.x, fisica.y, fisica.z}, render.size, render.size, render.size, MY_BLACK);
+        auto pw = em.powerUps.get(e.powerUp_key);
+        if (pw.type == PowerUpType::BOMB_DOWN)
+        {
+            if (render.cargadoEnElArbol == false)
+            {
+                const std::string &nombre = "assets/modelos/bombDOWN.obj";
+                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+                render.cargadoEnElArbol = true;
+                render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, 180.0f, 0.0f));
+            }
+        }
+        else if (pw.type == PowerUpType::BOMB_UP)
+        {
+            if (render.cargadoEnElArbol == false)
+            {
+                const std::string &nombre = "assets/modelos/bombUP.obj";
+                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+                render.cargadoEnElArbol = true;
+                render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, 180.0f, 0.0f));
+            }
+        }
+        else if (pw.type == PowerUpType::EXP_RANGE_UP)
+        {
+            if (render.cargadoEnElArbol == false)
+            {
+                const std::string &nombre = "assets/modelos/rangeUP.obj";
+                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+                render.cargadoEnElArbol = true;
+                render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, 180.0f, 0.0f));
+            }
+        }
+        else if (pw.type == PowerUpType::EXP_RANGE_DOWN)
+        {
+            if (render.cargadoEnElArbol == false)
+            {
+                const std::string &nombre = "assets/modelos/rangeDOWN.obj";
+                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+                render.cargadoEnElArbol = true;
+                render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, 180.0f, 0.0f));
+            }
+        }
+        else if (pw.type == PowerUpType::EXP_RANGE_MAX)
+        {
+            if (render.cargadoEnElArbol == false)
+            {
+                const std::string &nombre = "assets/modelos/rangeMAX.obj";
+                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+                render.cargadoEnElArbol = true;
+                render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, 180.0f, 0.0f));
+            }
+        }
+        else if (pw.type == PowerUpType::SPEED_UP)
+        {
+            if (render.cargadoEnElArbol == false)
+            {
+                const std::string &nombre = "assets/modelos/speedUP.obj";
+                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+                render.cargadoEnElArbol = true;
+                render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, 180.0f, 0.0f));
+            }
+        }
+        else if (pw.type == PowerUpType::SPEED_DOWN)
+        {
+            if (render.cargadoEnElArbol == false)
+            {
+                const std::string &nombre = "assets/modelos/speedDOWN.obj";
+                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+                render.cargadoEnElArbol = true;
+                render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, 180.0f, 0.0f));
+            }
+        }
+        else if (pw.type == PowerUpType::PUSH_BOMB)
+        {
+            if (render.cargadoEnElArbol == false)
+            {
+                const std::string &nombre = "assets/modelos/pushBOMBS.obj";
+                render.SusDatosEnElArbol = MotorDeJuegoPropio.CargarPersonajesYDevuelve(fisica.x, fisica.y, fisica.z, nombre);
+                render.cargadoEnElArbol = true;
+                render.SusDatosEnElArbol->setRotacion(glm::vec3(0.0f, 180.0f, 0.0f));
+            }
+        }
+    }
+    else if (e.type == EntityType::BUTTON)
+    {
+        MotorDeJuegoPropio.PintarSpriteTextura(button.pathSprite, button.x, button.y, 1.0f, 0.0f, 255, 255, 255, 255);
     }
 }
-/*
-        Pinta el mapa. Crea un vector de posiciones (position) y lo llena con la posicion del primera cubo de cada
-        hilera. El primero de arriba, abajo izqueirda y derecha. Luego en un bucle le va sumando la posicion para
-        generar el resto de cubos en su misma hilera. Dentro del bucle hay dos porque izq y dcha necesitan sumar
-        en Z y arriba y abajo sumar en la x. Por eso es necesario hacer dos bucles.
-        INPUTS  -> NO
-        OUTPUTS -> TAMPOCO
-    */
 
 void ElMotorRaylib::dibujaMapa(const std::vector<std::vector<int>> &mapMatrix)
 {
-    /*=============================================
-      =          Dibuja plano y cuadricula        =
-      =============================================
-    */
-    DibujarPlanos(SUELO_CENTER, SUELO_SIZE2, MY_DARKGRAY); // Suelo
-    dibujarCuadricula(tileSize, gridWidth, gridHeight);
-
     MiVector3 aux{size, size, size};
     MiVector3 aux2{0.0f, 0.0f, 0.0f};
-
-    /*========================================================
-      =          Lee la matriz y dibuja segun el tipo        =
-      ========================================================
-    */
 
     for (int i = 0; i < mapMatrix.size(); i++) // Filas
     {
@@ -277,19 +600,13 @@ void ElMotorRaylib::dibujaMapa(const std::vector<std::vector<int>> &mapMatrix)
         {
             if (mapMatrix[i][j] == 1)
             {
-                // Bloques sólidos
-                DibujarCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_BLACK);
-                DibujarAlambresCubo({aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i)}, aux.x, aux.y, aux.z, MY_YELLOW);
+                MotorDeJuegoPropio.CargarMapa(aux2.x + (2.0f * j), aux2.y, aux2.z + (2.0f * i), MY_BLACK.r, MY_BLACK.g, MY_BLACK.b, MY_BLACK.a);
             }
         }
     }
+    mapaPintado = true; // lo pongo a true para que no lo vuelva a pintar
 }
 
-/*
-    Algoritmo que dibuja todos los bloques destruibles
-    INPUTS  -> el EntityManager para poder crear las entidades
-    OUTPUTS -> NO
-    */
 void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em, const std::vector<std::vector<int>> &mapMatrix)
 {
     MiVector3 aux{size, size, size};
@@ -312,47 +629,311 @@ void ElMotorRaylib::dibujaBloquesDestruibles(EntityManager &em, const std::vecto
                 soundComponent soundBloque{};
                 bombaComponent bombaBloque{};
                 iaComponent bombatieneBT{false};
+                buttonComponent buttonBloque{};
 
-                em.createEntityComponents(bloque, fisicaBloque, renderBloque, powerBloque, soundBloque, bombaBloque, bombatieneBT);
+                em.createEntityComponents(bloque, fisicaBloque, renderBloque, powerBloque, soundBloque, bombaBloque, bombatieneBT, buttonBloque);
             }
         }
     }
 }
 
-/*
-    Dibuja el hud. Un trapezoide abajo a la izquierda y un contador de 10 a 0 en la parte superior
-    INPUTS  -> PARAMETROS -> Contador de tiempo, Powerups a mostrar en el hud (FUEGOS, BOMBAS, BOTAS)...
-    OUTPUTS -> NO
-    */
+void ElMotorRaylib::dibujaHud(float r, EntityManager &em,int contP1,int contP2,int contP3,int contP4) {
+    int player = 0;
+    std::string fotoBanner = "assets/sprites/hud/banner.png";
+    
+    for(auto& e : em.getAllEntitiesInGame()){
 
-void ElMotorRaylib::dibujaHud(float r)
-{
-    DibujarTriangulos(arriba_derecha, abajo_izquierda, abajo_derecha, MY_BLUE);
-    DibujarTriangulos(arriba_derecha, arriba_izquierda, abajo_izquierda, MY_BLUE);
+        std::string fotoPlayer = "assets/sprites/hud/player" + std::to_string(player) + ".png";
 
-    DibujarTextos("H", 60, 325, 35, MY_YELLOW);
-    DibujarTextos("U", 80, 355, 35, MY_YELLOW);
-    DibujarTextos("D", 100, 385, 35, MY_YELLOW);
+        //Pintar Bombas
+        auto &fisica = em.fisicas.get(e.fisica_key);
+        auto &bomb = em.bombs.get(e.bomb_key); 
+
+        int bombita = bomb.maxBombs - bomb.bombsPlaced;
+        if(bombita < 0){
+            bombita = 0;
+        }
+
+        float logoRotation = 0.0f;             // Sin rotación
+        MiColor fondo(255, 255, 255, 255);
+        int logoX = 0;
+        int logoY = 0;
+
+
+
+        int b_Up = 27;
+        int b_Down = 525;
+        int b_Left = -285;
+        int b_Right = 970;
+        int win = 0;
+
+        switch (player){
+            case 0:
+                //Arriba IZQ
+                DibujarTextura(fotoBanner,  b_Left, b_Up, 0.3, logoRotation, fondo); 
+                DibujarTextura(fotoPlayer,  5, 50, 0.4, logoRotation, fondo); 
+                win = contP1;
+
+                break;
+            case 1:
+                //Abajo DCHA
+                DibujarTextura(fotoBanner,  b_Right, b_Down, 0.3, 180, fondo); 
+                DibujarTextura(fotoPlayer,  1170, 550, 0.4, logoRotation, fondo); 
+                win = contP2;
+                break;
+            case 2:
+                //Abajo IZQ
+                DibujarTextura(fotoBanner,  b_Left, b_Down, 0.3, logoRotation, fondo); 
+                DibujarTextura(fotoPlayer,  5, 550, 0.4, logoRotation, fondo);
+                win = contP3;
+                break;
+            case 3:
+                //Arriba DHCA
+                DibujarTextura(fotoBanner,  b_Right, b_Up, 0.3, 180, fondo); 
+                DibujarTextura(fotoPlayer,  1170, 50, 0.4, logoRotation, fondo);
+                win = contP4;
+                break;
+        }
+
+        //Pinta bombas----------------------
+        int arriba = 42;
+        int abajo = 541;
+        int izquierda = 45;
+        int derecha = 1040;
+        int espacio = 60;
+        float logoScale = 0.052f;                // Escala predeterminada
+
+        for(int i = win; i<3; i++){
+            std::string nombreNumero = "assets/sprites/hud/bombaOFF.png";
+
+            switch (player){
+                case 0:
+                    logoX = izquierda + (espacio * i);
+                    logoY = arriba;
+                    break;
+                case 1:
+                    logoX = derecha - (espacio * i);
+                    logoY = abajo;
+                    break;
+                case 2:
+                    logoX = izquierda + (espacio * i);
+                    logoY = abajo;
+                    break;
+                case 3:
+                    logoX = derecha - (espacio * i);
+                    logoY = arriba;
+                    break;
+            }
+            DibujarTextura(nombreNumero,  logoX, logoY, logoScale, logoRotation, fondo); 
+        }
+
+        //Pinta papeles
+        for(int i = 0; i<win; i++){
+            std::string nombreNumero = "assets/sprites/hud/bombaON.png";
+
+            switch (player){
+                case 0:
+                    logoX = izquierda + (espacio * i);
+                    logoY = arriba;
+                    break;
+                case 1:
+                    logoX = derecha - (espacio * i);
+                    logoY = abajo;
+                    break;
+                case 2:
+                    logoX = izquierda + (espacio * i);
+                    logoY = abajo;
+                    break;
+                case 3:
+                    logoX = derecha - (espacio * i);
+                    logoY = arriba;
+                    break;
+            }
+
+            DibujarTextura(nombreNumero,  logoX, logoY, logoScale, logoRotation, fondo); 
+        }
+        player++;
+    }
 
     PintaTiempoJuego(r);
 }
 
-void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
+void ElMotorRaylib::dibujaHudPintura(float r, EntityManager &em,int contP1,int contP2,int contP3,int contP4, int bloquesTotales) {
+    int player = 0;
+    std::string fotoBanner = "assets/sprites/hud/banner.png";
+    
+    for(auto& e : em.getAllEntitiesInGame()){
+
+        std::string fotoPlayer = "assets/sprites/hud/player" + std::to_string(player) + ".png";
+
+        //Pintar Bombas
+        auto &fisica = em.fisicas.get(e.fisica_key);
+        auto &bomb = em.bombs.get(e.bomb_key); 
+
+        int bombita = bomb.maxBombs - bomb.bombsPlaced;
+        if(bombita < 0){
+            bombita = 0;
+        }
+
+        float logoRotation = 0.0f;             // Sin rotación
+        MiColor fondo(255, 255, 255, 255);
+        int logoX = 0;
+        int logoY = 0;
+
+        int b_Up = 27;
+        int b_Down = 525;
+        int b_Left = -370;
+        int b_Right = 1055;
+        int porcentaje = 0;
+        char textoNumero[32];
+
+        
+
+        switch (player){
+            case 0:
+                //Arriba IZQ
+                DibujarTextura(fotoBanner,  b_Left, b_Up, 0.3, logoRotation, fondo); 
+                DibujarTextura(fotoPlayer,  5, 50, 0.4, logoRotation, fondo); 
+                porcentaje = contP1 * 100 / bloquesTotales;
+
+                // Convierte el entero a texto
+                snprintf(textoNumero, sizeof(textoNumero), "%d", porcentaje);
+                DibujarTextos(textoNumero, 115, 77, 30, MY_MAROON);
+
+                break;
+            case 1:
+                //Abajo DCHA
+                DibujarTextura(fotoBanner,  b_Right, b_Down, 0.3, 180, fondo); 
+                DibujarTextura(fotoPlayer,  1170, 550, 0.4, logoRotation, fondo); 
+                porcentaje = contP2 * 100 / bloquesTotales;
+
+                // Convierte el entero a texto
+                snprintf(textoNumero, sizeof(textoNumero), "%d", porcentaje);
+                DibujarTextos(textoNumero, 1085, 575, 30, MY_MAROON);
+                break;
+            case 2:
+                //Abajo IZQ
+                DibujarTextura(fotoBanner,  b_Left, b_Down, 0.3, logoRotation, fondo); 
+                DibujarTextura(fotoPlayer,  5, 550, 0.4, logoRotation, fondo);
+                porcentaje = contP3 * 100 / bloquesTotales;
+
+                // Convierte el entero a texto
+                snprintf(textoNumero, sizeof(textoNumero), "%d", porcentaje);
+                DibujarTextos(textoNumero, 115, 575, 30, MY_MAROON);
+                break;
+            case 3:
+                //Arriba DHCA
+                DibujarTextura(fotoBanner,  b_Right, b_Up, 0.3, 180, fondo); 
+                DibujarTextura(fotoPlayer,  1170, 50, 0.4, logoRotation, fondo);
+                porcentaje = contP4 * 100 / bloquesTotales;
+
+                // Convierte el entero a texto
+                snprintf(textoNumero, sizeof(textoNumero), "%d", porcentaje);
+                DibujarTextos(textoNumero, 1085, 77, 30, MY_MAROON);
+                break;
+        }
+        player++;
+    }
+
+    PintaTiempoJuego(r);
+}
+
+void ElMotorRaylib::gameRender(EntityManager &em,
+                               int seleccionActual,
+                               float r,
                                MapSystem &mapMatrix,
                                int contadorCuadrosSegundosIniciales,
-                               const FisicaSystem &physics, bool perdido, bool &animacion)
+                               const FisicaSystem &physics,
+                               bool perdido,
+                               bool &animacion,
+                               bool pintura,
+                               int contP1,
+                               int contP2,
+                               int contP3,
+                               int contP4
+                               )
 {
-
+    seleccionBool = false;
     // Renderizar el contenido del juego con Raylib
     ActivaPintadoDebbuger();
-    EmpezarModo3D();
-    dibujaMapa(mapMatrix.getMap());
+    if (!mapaPintado)
+    {
+        if(pintura){
+            dibujaMapa(mapMatrix.getMap());
+            pintarDecoraciones();
+        }
+        else{
+            dibujaMapa(mapMatrix.getMap());
+            pintarDecoracionesClasico();
+        }
 
-    em.forEach(EntityType::PLAYER, [this, &em, &physics](const Entity &e)
-               {
-        auto &fisica = em.fisicas.get(e.fisica_key);
-        this->dibujaEntidad(em, e, physics); });
+    }
 
+    // 1) Obtenemos el vector de todos los players
+    auto players = em.getEntitiesByType(EntityType::PLAYER);
+
+    // 2) Para cada jugador: renderizado diferenciado según esté vivo o muerto
+    for (auto &player : players)
+    {
+        auto &fisicaPlayer = em.fisicas.get(player.fisica_key);
+        auto &renderPlayer = em.renders.get(player.render_key);
+
+        if (!fisicaPlayer.estaMuerto)
+        {
+            // Dibujar la entidad normalmente y gestionar stun
+            this->dibujaEntidad(em, player, physics);
+
+            if (fisicaPlayer.estuneo)
+            {
+                fisicaPlayer.tiempoCarga += getFixedDeltaTime();
+                float progreso = std::clamp(fisicaPlayer.tiempoCarga / 1.0f, 0.0f, 1.0f);
+                auto entidad2 = renderPlayer.TieneFoco->getEntidad();
+
+                        if (auto *entidadLuz2 = dynamic_cast<AlmondEntidadLuz *>(entidad2))
+                        {
+                            glm::vec3 colorInicio = glm::vec3(1.0f, 1.0f, 0.3f); // amarillo suave
+                            glm::vec3 colorFinal  = glm::vec3(1.0f, 0.3f, 0.0f); // rojo-anaranjado
+
+                            // Interpolación entre colorInicio y colorFinal según progreso
+                            glm::vec3 colorInterpolado = glm::mix(colorInicio, colorFinal, progreso);
+
+                            entidadLuz2->setIntensidad(colorInterpolado);
+                        }
+
+                if (fisicaPlayer.tiempoCarga >= 1.0f)
+                    fisicaPlayer.cargaCompletada = true;
+
+                if (fisicaPlayer.cargaCompletada)
+                {
+                    if (fisicaPlayer.tiempoCarga >= 1.5f)
+                    {
+                        fisicaPlayer.tiempoCarga = 0.0f;
+                        fisicaPlayer.cargaCompletada = false;
+                        fisicaPlayer.estuneo = false;
+                        auto entidad = renderPlayer.TieneFoco->getEntidad();
+
+                        if (auto *entidadLuz = dynamic_cast<AlmondEntidadLuz *>(entidad))
+                        {
+                            // Calculamos la matriz de vista usando lookAt y las variables de la cámara
+                            glm::vec3 colorEstuneo = glm::vec3(1.0f, 1.0f, 0.3f); // Posición del foco
+                            entidadLuz->setIntensidad(colorEstuneo);
+                        }
+
+                    }
+                }
+            }
+        }
+        else
+        {
+            // Si está muerto, quitarlo del árbol y limpiar render
+            renderPlayer.rotacion = 0.0f;
+            renderPlayer.cargadoEnElArbol = false;
+            MotorDeJuegoPropio.EliminarPersonaje(renderPlayer.SusDatosEnElArbol);
+            renderPlayer.SusDatosEnElArbol = nullptr;
+        }
+    }
+
+    // 3) Renderizar bombas, destructibles, NPCs y powerups
     em.forEach(EntityType::BOMBA, [this, &em, &physics](const Entity &e)
                { this->dibujaEntidad(em, e, physics); });
 
@@ -360,178 +941,198 @@ void ElMotorRaylib::gameRender(EntityManager &em, int seleccionActual, float r,
                { this->dibujaEntidad(em, e, physics); });
 
     em.forEach(EntityType::NPC, [this, &em, &physics](const Entity &e)
-               { this->dibujaEntidad(em, e, physics); });
+               {
+    auto &fisicaNPC = em.fisicas.get(e.fisica_key);
+    auto &renderNPC = em.renders.get(e.render_key);
+
+    if (!fisicaNPC.estaMuerto)
+    {
+    this->dibujaEntidad(em, e, physics);
+
+     if (fisicaNPC.estuneo)
+            {
+                float progreso = std::clamp(fisicaNPC.tiempoCarga / 1.0f, 0.0f, 1.0f);
+                auto entidad2 = renderNPC.TieneFoco->getEntidad();
+
+                        if (auto *entidadLuz2 = dynamic_cast<AlmondEntidadLuz *>(entidad2))
+                        {
+                            glm::vec3 colorInicio = glm::vec3(1.0f, 1.0f, 0.3f); // amarillo suave
+                            glm::vec3 colorFinal  = glm::vec3(1.0f, 0.3f, 0.0f); // rojo-anaranjado
+
+                            // Interpolación entre colorInicio y colorFinal según progreso
+                            glm::vec3 colorInterpolado = glm::mix(colorInicio, colorFinal, progreso);
+
+                            entidadLuz2->setIntensidad(colorInterpolado);
+                        }
+
+                if (fisicaNPC.cargaCompletada)
+                {
+                    if (fisicaNPC.tiempoCarga >= 1.5f)
+                    {
+                        auto entidad = renderNPC.TieneFoco->getEntidad();
+
+                        if (auto *entidadLuz = dynamic_cast<AlmondEntidadLuz *>(entidad))
+                        {
+                            // Calculamos la matriz de vista usando lookAt y las variables de la cámara
+                            glm::vec3 colorEstuneo = glm::vec3(1.0f, 1.0f, 0.3f); // Posición del foco
+                            entidadLuz->setIntensidad(colorEstuneo);
+                        }
+
+                    }
+                }
+            }
+    }
+    else
+    {
+    renderNPC.rotacion = 0.0f;
+    renderNPC.cargadoEnElArbol = false;
+    MotorDeJuegoPropio.EliminarPersonaje(renderNPC.SusDatosEnElArbol);
+    renderNPC.SusDatosEnElArbol = nullptr;
+    } });
 
     em.forEach(EntityType::POWERUP, [this, &em, &physics](const Entity &e)
                { this->dibujaEntidad(em, e, physics); });
 
-    AcabarModo3D();
+    // 4) Opcional: pintar cuadrícula de depuración
+    if (pintura)
+        pintarCuadrados(mapMatrix);
 
-    dibujaHud(r);
-    dibujaBarraMoveOrDie(em);
+    float dt = getFixedDeltaTime(); // tu lógica de tiempo entre frames
+    for (auto& parti : particulas) {
+            parti.actualizarParticulas(dt);
+    }
+    // 5) Recorrer y renderizar el árbol de juego
+    MotorDeJuegoPropio.RecorrerArbolDeJuego();
+    for(auto &parti : particulas ){
+        MotorDeJuegoPropio.pintarParticula(parti);
+    }
+
+    // 6) UI y HUD
+    ImGuiRendeUI(em, mapMatrix, physics);
+    //dibujaBarraMoveOrDie(em);
     dibujaTiempoInicial(contadorCuadrosSegundosIniciales, animacion);
-    dibujaGameover(perdido);
-    animacionInicio(animacion);
+    if(!pintura){
+        dibujaHud(r, em,contP1,contP2,contP3,contP4);
+        mostrarInstrucciones(animacion, 0); //0 es la imagen de las explicacion del modo clásico
+    }
+    else{
+        dibujaHudPintura(r,em,contP1,contP2,contP3,contP4,113);//MANU
+        mostrarInstrucciones(animacion, 1); //1 es la imagen de las explicacion del modo pintura
 
-    DrawFPS(10, 10);
-
-    ImGuiRendeUI(em, mapMatrix);
+    }
 }
 
-/*
-    Configura la variable camera_ del motor. Se utiliza en el init.
-    */
-void ElMotorRaylib::configurarCamara()
+void ElMotorRaylib::pintarCuadrados(MapSystem &mapMatrix)
 {
-    camera_.position = (Vector3){2.0f, 20.0f, 16.0f}; // Posición de la cámara
-    camera_.target = (Vector3){2.0f, 0.0f, 2.0f};     // El objetivo de la cámara
-    camera_.up = (Vector3){0.0f, 1.0f, 0.0f};         // Dirección hacia arriba
-    camera_.fovy = 45.0f;                             // Campo de visión
-    camera_.projection = CAMERA_PERSPECTIVE;          // Proyección en perspectiva
-}
+    auto mapaPintar = mapMatrix.getColorMap();
+    MiVector3 aux{size, size, size};
+    MiVector3 aux2{0.0f, 0.0f, 0.0f};
 
-/*
-    Init del motorGrafico. Establece la tasa de FPS y configura la camara.
-    */
-void ElMotorRaylib::iniciarMotor()
-{
-    CargarTextura("logoAlmond", "assets/almondLogo.png");
-    CargarTextura("logoJuego", "assets/logoJuego.png");
-    CargarTextura("logoMenu", "assets/logoMenu.png");
-    CargarTextura("fondoMenu", "assets/fondomenu.png");
-    GameOver = LoadTexture("assets/gameOver.png");
-    SetTargetFPS(60); // seria crear otra en nuestro motor
-    configurarCamara();
-    // para pintar debugger
-    pintaDebugger = true;
-}
-
-/*
-    Render del menu [MENU]. Los apartados de arriba solo sirven para dibujar cosas concretas. Una vez actualizados los parametros se pinta
-    todo a la vez. Los render son las unicas llamadas al motorGrafico que pueden hacer el resto de archivos. Actualiza el dibujado de TODO.
-    INPUTS  -> El numero de la opcion seleccionada en el menu
-    OUPUTS  -> NO
-    */
-void ElMotorRaylib::menuRender(int OpcionSeleccionada)
-{
-    // MiColor miColorLogo(217, 181, 137, 255);
-    // Color colorLogo = {miColorLogo.r, miColorLogo.g, miColorLogo.b, miColorLogo.a}; // Color personalizado con opacidad completa
-
-    // float fondoX = 0;
-    // float fondoY = 0; // Posicionar en el primer cuarto de la pantalla
-    //     // DibujarTextos("3", GetAnchuraPantalla() / 2, GetAlturaPantalla() / 2, 50, RED);
-    //     DrawTexturePro(
-    //         fondoJuegoTexture,
-    //         {0, 0, (float)fondoJuegoTexture.width, (float)fondoJuegoTexture.height},
-    //         {fondoX, fondoY, (float)fondoJuegoTexture.width, (float)fondoJuegoTexture.height},
-    //         {0, 0},
-    //         0.0f,
-    //         colorLogo);
-
-    // float logoX = (float)(GetScreenWidth() - logoJuegoTexture.width) / 2.0f + 20;
-    // float logoY = (float)(GetScreenHeight() / 4) - (logoJuegoTexture.height / 2.0f) + 30; // Posicionar en el primer cuarto de la pantalla
-    //     // DibujarTextos("3", GetAnchuraPantalla() / 2, GetAlturaPantalla() / 2, 50, RED);
-    //     DrawTexturePro(
-    //         logoJuegoTexture,
-    //         {0, 0, (float)logoJuegoTexture.width, (float)logoJuegoTexture.height},
-    //         {logoX, logoY, (float)logoJuegoTexture.width, (float)logoJuegoTexture.height},
-    //         {0, 0},
-    //         0.0f,
-    //         colorLogo);
-
-    // // Fondo del menú
-    // MiColor colorPersonalizado(217, 181, 137, 255);
-    // Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
-    // ClearBackground(customColor);                                                                                 // Fondo azul oscuro
-
-    // // Título del menú
-    // const char *titulo = "BOMMBAMIA!";
-    // int tituloSize = 40;
-    // int tituloX = (width_ / 2) - (MeasureText(titulo, tituloSize) / 2) + 20;
-    // int tituloY = logoY + logoJuegoTexture.height - 60;
-    // MiColor colorPersonalizado2(44, 21, 22, 255);
-    // DibujarTextos(titulo, tituloX, tituloY, tituloSize, colorPersonalizado2);
-
-    // // Opciones del menú
-    // const char *opcionJugar = "1. JUGAR";
-    // const char *opcionAjustes = "2. AJUSTES";
-    // const char *opcionSalir = "3. SALIR";
-
-    // int opcionSize = 50;
-    // int espacioOpciones = 70;
-
-    // // Coordenadas para las opciones
-    // int opcionJugarX = (width_ / 2) - (MeasureText(opcionJugar, opcionSize) / 2) - 35;
-    // int opcionAjustesX = opcionJugarX;
-    // int opcionSalirX = opcionJugarX;
-
-    // int opcionJugarY = tituloY + 60;
-    // int opcionAjustesY = opcionJugarY + espacioOpciones;
-    // int opcionSalirY = opcionAjustesY + espacioOpciones;
-
-    // // Dibujar las opciones
-    // MiColor colorPersonalizado3(166, 121, 81, 255);
-
-    // // Dibujar las opciones
-    // if (OpcionSeleccionada == 0)
-    // {
-    //     DibujarTextos("1. JUGAR", opcionJugarX, opcionJugarY, opcionSize + 10, colorPersonalizado2);
-    // }
-    // else
-    // {
-    //     DibujarTextos("1. JUGAR", opcionJugarX, opcionJugarY, opcionSize, colorPersonalizado3);
-    // }
-
-    // if (OpcionSeleccionada == 1)
-    // {
-    //     DibujarTextos("3. SALIR", opcionSalirX, opcionSalirY, opcionSize + 10, colorPersonalizado2);
-    // }
-    // else
-    // {
-    //     DibujarTextos("3. SALIR", opcionSalirX, opcionSalirY, opcionSize, colorPersonalizado3);
-    // }
-
-    // if (OpcionSeleccionada == 2)
-    // {
-    //     DibujarTextos("2. AJUSTES", opcionAjustesX, opcionAjustesY, opcionSize + 10, colorPersonalizado2);
-    // }
-    // else
-    // {
-    //     DibujarTextos("2. AJUSTES", opcionAjustesX, opcionAjustesY, opcionSize, colorPersonalizado3);
-    // }
-}
-
-/*
-    Controla el tiempo de la partida en curso
-    INPUTS  -> NO
-    OUPUTS  -> NO
-
-void ElMotorRaylib::manejarTiempoJuego()
-{
-    if (compruebaJuego)
+    for (int i = 0; i < mapaPintar.size(); i++)
     {
-        contadorCuadrosJuego++;
-        if (contadorCuadrosJuego >= cuadrosMaximosJuego)
+        for (int j = 0; j < mapaPintar[i].size(); j++)
         {
-            compruebaJuego = false;
-            // contadorCuadrosJuego = 0;
+            if (mapaPintar[i][j] == 1)
+            {
+                const std::string &nombre = "assets/modelos/pinturaProvisional3.obj";
+                MotorDeJuegoPropio.CargarPintura(aux2.x + (2.0f * j), aux2.y - 1, aux2.z + (2.0f * i), nombre);
+            }
+            else if (mapaPintar[i][j] == 2)
+            {
+                const std::string &nombre = "assets/modelos/pinturaProvisional2.obj";
+                MotorDeJuegoPropio.CargarPintura(aux2.x + (2.0f * j), aux2.y - 1, aux2.z + (2.0f * i), nombre);
+            }
+            else if (mapaPintar[i][j] == 3)
+            {
+                const std::string &nombre = "assets/modelos/pinturaProvisional4.obj";
+                MotorDeJuegoPropio.CargarPintura(aux2.x + (2.0f * j), aux2.y - 1, aux2.z + (2.0f * i), nombre);
+            }
+            else if (mapaPintar[i][j] == 4)
+            {
+                const std::string &nombre = "assets/modelos/pinturaProvisional.obj";
+                MotorDeJuegoPropio.CargarPintura(aux2.x + (2.0f * j), aux2.y - 1, aux2.z + (2.0f * i), nombre);
+            }
         }
     }
-}*/
+}
 
-/*
-    Pinta el tiempo de la partida en curso
-    INPUTS  -> NO
-    OUPUTS  -> NO
-    */
+void ElMotorRaylib::configurarCamara()
+{
+    glm::vec3 camPosition = glm::vec3(2.0f, 10.0f, 10.0f);
+    glm::vec3 camtarget = glm::vec3(2.0f, 0.0f, 2.0f);
+    glm::vec3 camup = glm::vec3(0.0f, 1.0f, 0.0f);
+    MotorDeJuegoPropio.CrearCamara(camtarget, camup, 65.0f, true, camPosition);
+}
+
+void ElMotorRaylib::iniciarMotor()
+{
+    if (iniciadoYa == false)
+    {
+        iniciarCrono();
+        iniciadoYa = true;
+        MotorDeJuegoPropio.SetTargetFPS(60);
+        configurarCamara();
+        ConfigurarLuces();
+        // para pintar debugger
+        pintaDebugger = true;
+
+        //particulas
+        crearParticulasGame();
+    }
+}
+
+void ElMotorRaylib::menuRender(EntityManager &em, const FisicaSystem &physics)
+{
+    const std::string &nombre = "assets/sprites/fondoMenu.png"; // Nombre de la textura de fondo
+    MiColor fondo(255, 255, 255, 255);
+    DibujarTextura(nombre, 0, 0, 1.0f, 0.0f, fondo); // Dibuja la textura de fondo
+    em.forEach(EntityType::BUTTON, [this, &em, &physics](const Entity &e)
+               { this->dibujaEntidad(em, e, physics); });
+}
+
+void ElMotorRaylib::opcionesRender(EntityManager &em, const FisicaSystem &physics)
+{
+    const std::string &nombre = "assets/sprites/opcionesFondo.png"; // Nombre de la textura de fondo
+    MiColor fondo(255, 255, 255, 255);
+    DibujarTextura(nombre, 0, 0, 1.0f, 0.0f, fondo); // Dibuja la textura de fondo
+    em.forEach(EntityType::BUTTON, [this, &em, &physics](const Entity &e)
+               { this->dibujaEntidad(em, e, physics); });
+}
+
+
+void ElMotorRaylib::winRender(EntityManager &em, const FisicaSystem &physics)
+{
+    const std::string &nombre = "assets/sprites/winFondo.png"; // Nombre de la textura de fondo
+    MiColor fondo(255, 255, 255, 255);
+    DibujarTextura(nombre, 0, 0, 1.0f, 0.0f, fondo); // Dibuja la textura de fondo
+    em.forEach(EntityType::BUTTON, [this, &em, &physics](const Entity &e)
+               { this->dibujaEntidad(em, e, physics); });
+}
+
+void ElMotorRaylib::controlesRender(EntityManager &em, const FisicaSystem &physics)
+{
+    const std::string &nombre = "assets/sprites/controlesFondo2.png"; // Nombre de la textura de fondo
+    MiColor fondo(255, 255, 255, 255);
+    DibujarTextura(nombre, 0, 0, 1.0f, 0.0f, fondo); // Dibuja la textura de fondo
+    em.forEach(EntityType::BUTTON, [this, &em, &physics](const Entity &e)
+               { this->dibujaEntidad(em, e, physics); });
+}
+
+void ElMotorRaylib::gameOverRender(EntityManager &em, const FisicaSystem &physics)
+{
+    const std::string &nombre = "assets/sprites/gameOverFondo.png"; // Nombre de la textura de fondo
+    MiColor fondo(255, 255, 255, 255);
+    DibujarTextura(nombre, 0, 0, 1.0f, 0.0f, fondo); // Dibuja la textura de fondo
+    em.forEach(EntityType::BUTTON, [this, &em, &physics](const Entity &e)
+               { this->dibujaEntidad(em, e, physics); });
+}
+
 
 void ElMotorRaylib::PintaTiempoJuego(float r)
 {
-    // int segundosTotalesJuego = minutosDeJuego * 60;
-    // float tiempoRestante = segundosTotalesJuego - (float)contadorCuadrosJuego / 60.0f;
-    //
-    // if (tiempoRestante < 0.0f)
-    //     tiempoRestante = 0.0f;
+    const std::string &nombre = "assets/sprites/hud/timer.png";
+    MiColor fondo(255, 255, 255, 255);
+
 
     // Convierte el tiempo restante en minutos y segundos
     int minutosRestantes = (int)r / 60;
@@ -539,244 +1140,125 @@ void ElMotorRaylib::PintaTiempoJuego(float r)
 
     // Formatea el texto del tiempo
     char textoTiempo[64];
-    snprintf(textoTiempo, sizeof(textoTiempo), "Tiempo de JUEGO: %02d:%02d", minutosRestantes, segundosRestantes);
+    // snprintf(textoTiempo, sizeof(textoTiempo), "Tiempo de JUEGO: %02d:%02d", minutosRestantes, segundosRestantes);
+    snprintf(textoTiempo, sizeof(textoTiempo), "%02d:%02d", minutosRestantes, segundosRestantes);
 
     // Dibuja el texto en pantalla
-    DibujarTextos(textoTiempo, 100, 10, 20, MY_RED);
+    DibujarTextura(nombre,540, -75, 0.8, 0, fondo); 
+    DibujarTextos(textoTiempo, 550, 10, 20, MY_RED);
 }
 
-/*
-APARTIR DE AQUI FUNCIONES PARA CREAR EL MOTOR ESTILO FACHADA, ES DECIR TODAS LAS FUNCIONES QUE SE USAN DIRECTAMENTE DE RAYLIB SE CAMBIAN POR ESTAS
-(Para en el futuro cambiar solo estas funciones y no tocar el codigo de arriba)
-Color es una clase del motor raylib, habria que crearlo tambien
-*/
-
-/*
-    Pinta el cubo con la funcion de raylib
-    INPUTS  -> Vector3(posicion donde se pintara), double, double, double, Color
-    OUPUTS  -> NO
-    */
 void ElMotorRaylib::DibujarCubo(MiVector3 position, double width, double height, double length, MiColor color)
 {
-    Vector3 vectorRaylib = {position.x, position.y, position.z};
-    Color ColorRaylib = {color.r, color.g, color.b, color.a};
-    DrawCube({vectorRaylib.x, vectorRaylib.y, vectorRaylib.z}, width, height, length, ColorRaylib);
+    MotorDeJuegoPropio.DibujarCubos(position.x, position.y, position.z, width, height, length, color.r, color.g, color.b, color.a);
 }
 
-/*
-    Pinta el "alambre" del cubo con la funcion de raylib
-    INPUTS  -> Vector3(posicion donde se pintara), double, double, double, Color
-    OUPUTS  -> NO
-    */
-void ElMotorRaylib::DibujarAlambresCubo(MiVector3 position, double width, double height, double length, MiColor color)
-{
-    Vector3 vectorRaylib = {position.x, position.y, position.z};
-    Color ColorRaylib = {color.r, color.g, color.b, color.a};
-    DrawCubeWires({vectorRaylib.x, vectorRaylib.y, vectorRaylib.z}, width, height, length, ColorRaylib);
-}
-
-/*
-    Pinta una esfera con la funcion de raylib
-    INPUTS  -> Vector3(posicion donde se pintara), double(radio), Color
-    OUPUTS  -> NO
-    */
-void ElMotorRaylib::DibujarEsfera(MiVector3 position, double width, MiColor color)
-{
-    Vector3 vectorRaylib = {position.x, position.y, position.z};
-    Color ColorRaylib = {color.r, color.g, color.b, color.a};
-    DrawSphere({vectorRaylib.x, vectorRaylib.y, vectorRaylib.z}, width, ColorRaylib);
-}
-
-/*
-    Pinta un plano con la funcion de raylib
-    INPUTS  -> Vector3(posicion donde se pintara), vector2(tamaño), Color
-    OUPUTS  -> NO
-    */
-void ElMotorRaylib::DibujarPlanos(MiVector3 SUELO_CENTRO, MiVector2 SUELO_TAMANYO, MiColor color)
-{
-    Vector3 vectorRaylib = {SUELO_CENTRO.x, SUELO_CENTRO.y, SUELO_CENTRO.z};
-    Vector2 SUELO_SIZE{SUELO_TAMANYO.x, SUELO_TAMANYO.y};
-    Color ColorRaylib = {color.r, color.g, color.b, color.a};
-    DrawPlane(vectorRaylib, SUELO_SIZE, ColorRaylib);
-}
-
-/*
-    Pinta un triangulo con la funcion de raylib
-    INPUTS  -> Vector2, vector2, vector2, Color
-    OUPUTS  -> NO
-    */
-void ElMotorRaylib::DibujarTriangulos(MiVector2 ard, MiVector2 abi, MiVector2 abd, MiColor color)
-{
-    Vector2 arribaDerecha{ard.x, ard.y};
-    Vector2 abajoIzquierda{abi.x, abi.y};
-    Vector2 abajoDerecha{abd.x, abd.y};
-    Color ColorRaylib = {color.r, color.g, color.b, color.a};
-    DrawTriangle(arribaDerecha, abajoIzquierda, abajoDerecha, ColorRaylib);
-}
-
-/*
-    Pinta los textos con la funcion de raylib
-    INPUTS  -> Vector2, vector2, vector2, Color
-    OUPUTS  -> NO
-    */
 void ElMotorRaylib::DibujarTextos(std::string texto, int x, int y, int TamanyoFuente, MiColor color)
 {
-    Color ColorRaylib = {color.r, color.g, color.b, color.a};
-    DrawText(texto.c_str(), x, y, TamanyoFuente, ColorRaylib);
+    MotorDeJuegoPropio.DibujarTextosPropios(texto, x, y);
 }
 
-/*
-    Pinta una linea3D con la funcion de raylib
-    INPUTS  -> Vector2, vector2, vector2, Color
-    OUPUTS  -> NO
-    */
-void ElMotorRaylib::DibujarLinea3D(MiVector3 startPos, MiVector3 endPos, MiColor color)
-{
-    Vector3 vectorRaylib = {startPos.x, startPos.y, startPos.z};
-    Vector3 vectorRaylib2 = {endPos.x, endPos.y, endPos.z};
-    Color ColorRaylib = {color.r, color.g, color.b, color.a};
-    DrawLine3D(vectorRaylib, vectorRaylib2, ColorRaylib);
-}
-
-/*
-    Pinta un rectangulo con la funcion de raylib
-    INPUTS  -> Vector2, vector2, vector2, Color
-    OUPUTS  -> NO
-    */
 void ElMotorRaylib::DibujarRectangulo(int posX, int posY, int width, int height, MiColor color)
 {
-    Color ColorRaylib = {color.r, color.g, color.b, color.a};
-    DrawRectangle(posX, posY, width, height, ColorRaylib);
+    MotorDeJuegoPropio.dibujarRectanguloConColor(static_cast<float>(posX), static_cast<float>(posY), static_cast<float>(width), static_cast<float>(height), color.r, color.g, color.b, color.a);
 }
 
-void ElMotorRaylib::DibujarCirculo(int posX, int posY, int radio, MiColor color)
-{
-    Color ColorRaylib = {color.r, color.g, color.b, color.a};
-    DrawCircle(posX, posY, radio, ColorRaylib);
-}
-
-/*
-    Empieza el modo 3d para poder pintar con la funcion de raylib
-    INPUTS  -> NO
-    OUPUTS  -> NO
-    */
-void ElMotorRaylib::EmpezarModo3D()
-{
-    BeginMode3D(camera_);
-}
-
-/*
-    Acaba el modo 3d para poder pintar con la funcion de raylib
-    INPUTS  -> NO
-    OUPUTS  -> NO
-    */
-void ElMotorRaylib::AcabarModo3D()
-{
-    EndMode3D();
-}
-
-void ElMotorRaylib::dibujarCuadricula(float tileSize, int gridWidth, int gridHeight)
-{
-    // Líneas verticales
-    for (int i = 0; i <= gridWidth; i++)
-    {
-        float x = startX + i * tileSize;
-        DibujarLinea3D({x, 0, startZ}, {x, 0, startZ + gridHeight * tileSize}, MY_RED);
-    }
-
-    // Líneas horizontales
-    for (int i = 0; i <= gridHeight; i++)
-    {
-        float z = startZ + i * tileSize;
-        DibujarLinea3D({startX, 0, z}, {startX + gridWidth * tileSize, 0, z}, MY_RED);
-    }
-}
-
-/*
-    Devuelve la altura de la pantalla
-    INPUTS  -> NO
-    OUPUTS  -> int
-    */
 int ElMotorRaylib::GetAlturaPantalla()
 {
     return height_;
 }
-/*
-    Devuelve la anchura de la pantalla
-    INPUTS  -> NO
-    OUPUTS  -> int
-    */
+
 int ElMotorRaylib::GetAnchuraPantalla()
 {
     return width_;
 }
 
-void ElMotorRaylib::introRender(float alpha)
+void ElMotorRaylib::introRender(float alpha, bool pantallasDeCarga)
 {
-    MiColor colorFondo(217, 181, 137, 255);
-    ClearBackground({colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a}); // Fondo personalizado
+    if(pantallasDeCarga == false){
+        MiColor colorFondo(217, 181, 137, 255);
+        MotorDeJuegoPropio.limpiarPantalla(colorFondo.r, colorFondo.g, colorFondo.b, colorFondo.a);
 
-    // Cargar la textura si no está cargada
-    CargarTextura("logoAlmond", "assets/almondLogo.png");
+        const std::string &nombre = "assets/sprites/almondLogo.png";
+        int logoX = -1;            // Centrado horizontalmente
+        int logoY = -1;            // Posición vertical
+        float logoScale = 1.0f;    // Escala predeterminada
+        float logoRotation = 0.0f; // Sin rotación
 
-    // Calcular posición centrada
-    float x = (float)(GetScreenWidth() - texturasCargadas["logoAlmond"].width) / 2.0f;
-    float y = (float)(GetScreenHeight() - texturasCargadas["logoAlmond"].height) / 2.0f;
+        // // Dibujar la textura con transparencia controlada por alpha
+        MiColor colorLogo(255, 255, 255, static_cast<int>(alpha * 255)); // Transparencia basada en alpha
 
-    // Dibujar la textura con transparencia controlada por alpha
-    MiColor colorLogo(255, 255, 255, static_cast<int>(alpha * 255)); // Transparencia basada en alpha
-    DibujarTextura("logoAlmond", x, y, 1.0f, 0.0f, colorLogo);
+        DibujarTextura(nombre, logoX, logoY, logoScale, logoRotation, colorLogo);
+    }
+    if(pantallasDeCarga == true){
+        MiColor colorFondo2(43,14,0,255);
+        MotorDeJuegoPropio.limpiarPantalla(colorFondo2.r, colorFondo2.g, colorFondo2.b, colorFondo2.a);
+        const std::string &nombre2 = "assets/sprites/PantallasDeCarga/pantallaDeCarga1.png";
+        int logoX = -1;            // Centrado horizontalmente
+        int logoY = -1;            // Posición vertical
+        float logoScale = 1.0f;    // Escala predeterminada
+        float logoRotation = 0.0f; // Sin rotación
+        MiColor fondo(255, 255, 255, 255);
+        DibujarTextura(nombre2, logoX, logoY, logoScale, logoRotation, fondo);
+        const std::string &nombre3 = "assets/sprites/PantallasDeCarga/cargandoPantalla.png";
+        DibujarTextura(nombre3, 100, 20, logoScale, logoRotation, fondo);
+        const std::string &nombre4 = "assets/sprites/PantallasDeCarga/cargandoPantallaPunto.png";
+        tiempoPantallaDeCargaPuntos += 1;
+        if(tiempoPantallaDeCargaPuntos >= 1){
+            DibujarTextura(nombre4, 500, 50, logoScale, logoRotation, fondo);
+        }
+        if(tiempoPantallaDeCargaPuntos >= 2){
+            DibujarTextura(nombre4, 530, 50, logoScale, logoRotation, fondo);
+        }
+        if(tiempoPantallaDeCargaPuntos >= 3){
+            DibujarTextura(nombre4, 560, 50, logoScale, logoRotation, fondo);
+        } 
+        if(tiempoPantallaDeCargaPuntos >= 4){
+            tiempoPantallaDeCargaPuntos = 0;
+        }
+    }
 }
 
 void ElMotorRaylib::dibujaTiempoInicial(int tiempo, bool animacion)
 {
     if (cargado == false)
     {
-        tres = LoadTexture("assets/tres.png");
-        dos = LoadTexture("assets/dos.png");
-        uno = LoadTexture("assets/uno.png");
         cargado = true;
     }
     MiColor colorPersonalizado(217, 181, 137, 255);
-    Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
+
     if (animacion == false)
     {
         if (tiempo <= 60)
         {
-            float x = (float)(GetScreenWidth() - tres.width) / 2.0f;
-            float y = (float)(GetScreenHeight() - tres.height) / 2.0f;
-            // DibujarTextos("3", GetAnchuraPantalla() / 2, GetAlturaPantalla() / 2, 50, RED);
-            DrawTexturePro(
-                tres,
-                {0, 0, (float)tres.width, (float)tres.height},
-                {x, y, (float)tres.width, (float)tres.height},
-                {0, 0},
-                0.0f,
-                customColor);
+
+            const std::string &nombre = "assets/sprites/tres.png";
+            int logoX = -1;            // Centrado horizontalmente
+            int logoY = -1;            // Posición vertical
+            float logoScale = 1.0f;    // Escala predeterminada
+            float logoRotation = 0.0f; // Sin rotación
+
+            DibujarTextura(nombre, logoX, logoY, logoScale, logoRotation, colorPersonalizado);
         }
         else if (tiempo <= 120 && tiempo >= 61)
         {
-            float x = (float)(GetScreenWidth() - dos.width) / 2.0f;
-            float y = (float)(GetScreenHeight() - dos.height) / 2.0f;
-            DrawTexturePro(
-                dos,
-                {0, 0, (float)dos.width, (float)dos.height},
-                {x, y, (float)dos.width, (float)dos.height},
-                {0, 0},
-                0.0f,
-                customColor);
+            const std::string &nombre = "assets/sprites/dos.png";
+            int logoX = -1;            // Centrado horizontalmente
+            int logoY = -1;            // Posición vertical
+            float logoScale = 1.0f;    // Escala predeterminada
+            float logoRotation = 0.0f; // Sin rotación
+
+            DibujarTextura(nombre, logoX, logoY, logoScale, logoRotation, colorPersonalizado);
         }
         else if (tiempo <= 179 && tiempo >= 121)
         {
-            float x = (float)(GetScreenWidth() - uno.width) / 2.0f;
-            float y = (float)(GetScreenHeight() - uno.height) / 2.0f;
-            DrawTexturePro(
-                uno,
-                {0, 0, (float)uno.width, (float)uno.height},
-                {x, y, (float)uno.width, (float)uno.height},
-                {0, 0},
-                0.0f,
-                customColor);
+            const std::string &nombre = "assets/sprites/uno.png";
+            int logoX = -1;            // Centrado horizontalmente
+            int logoY = -1;            // Posición vertical
+            float logoScale = 1.0f;    // Escala predeterminada
+            float logoRotation = 0.0f; // Sin rotación
+
+            DibujarTextura(nombre, logoX, logoY, logoScale, logoRotation, colorPersonalizado);
         }
     }
 }
@@ -785,156 +1267,71 @@ void ElMotorRaylib::dibujaBarraMoveOrDie(EntityManager &em)
 {
     em.forEach(EntityType::PLAYER, [this, &em](const Entity &e)
                {
-                   auto &fisica = em.fisicas.get(e.fisica_key); 
-                   DibujarRectangulo(10, 40, 200, 22, MY_LIGHTGRAY);
-                   DibujarRectangulo(10, 40, fisica.vida, 22, MY_MAROON); });
+                   auto &fisica = em.fisicas.get(e.fisica_key);
+                   auto &bomb = em.bombs.get(e.bomb_key); 
+
+                   int bombita = bomb.maxBombs - bomb.bombsPlaced;
+                   if(bombita < 0){
+                    bombita = 0;
+                   }
+                   // Ruta de la imagen con el número de bombas restantes
+                   std::string nombreNumero = "assets/sprites/Tiempo/" + std::to_string(bombita) + "Numeros.png";
+                   int logoX = 50;             // Centrado horizontalmente
+                   int logoY = 90;                       // Posición vertical
+                   float logoScale = 1.0f;                // Escala predeterminada
+                   float logoRotation = 0.0f;             // Sin rotación
+                   MiColor fondo(255, 255, 255, 255);
+       
+                   DibujarTextura(nombreNumero,  logoX, logoY, logoScale, logoRotation, fondo); });
 }
 
 void ElMotorRaylib::ActivaPintadoDebbuger()
 {
-    if (IsKeyPressed(KEY_Q))
+    if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_Q) == GLFW_PRESS)
     {
-        if (pintaDebugger == true)
+        if (!teclaQ_presionada)
         {
-            pintaDebugger = false;
-            show_debugger_window = false;
+            teclaQ_presionada = true; // Marcar que la tecla está presionada
+
+            // Alternar el estado de pintaDebugger y show_debugger_window
+            pintaDebugger = !pintaDebugger;
+            show_debugger_window = !show_debugger_window;
         }
-        else
-        {
-            pintaDebugger = true;
-            show_debugger_window = true;
-        }
+    }
+    else if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_Q) == GLFW_RELEASE)
+    {
+        teclaQ_presionada = false; // Restablecer el estado cuando la tecla se suelte
     }
 }
 
-float ElMotorRaylib::ajustesRenderMusica(float value)
+void ElMotorRaylib::mostrarInstrucciones(bool &ani, const int imagen)
 {
-    MiColor colorPersonalizado(217, 181, 137, 255);
-    Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
-    ClearBackground(customColor);
 
-    // Título del menú
-    const char *titulo = "Ajustes";
-    int tituloSize = 50;
-    int tituloX = (width_ / 2) - (MeasureText(titulo, tituloSize) / 2);
-    int tituloY = 50;
-    MiColor colorPersonalizado2(44, 21, 22, 255);
-    DibujarTextos(titulo, tituloX, tituloY, tituloSize, colorPersonalizado2);
-
-    // Variables del slider
-    int sliderWidth = 400;       // Ancho del slider
-    int sliderHeight = 40;       // Altura del slider
-    int sliderX = tituloX - 100; // Posición X del slider
-    int sliderY = tituloY + 100; // Posición Y del slider
-    int handleRadius = 20;       // Radio del círculo (control deslizante)
-                                 // float value = 0.5f;           // Valor del slider (0.0 a 1.0)-----------------------valor a pasar
-
-    Vector2 mousePos = GetMousePosition(); // tiene que ser este tipo por que es lo que devuelve esta funcion
-    if (IsMouseButtonDown(MOUSE_LEFT_BUTTON))
+    if (animacion2 == false)
     {
-        if (mousePos.x >= sliderX && mousePos.x <= sliderX + sliderWidth &&
-            mousePos.y >= sliderY && mousePos.y <= sliderY + sliderHeight)
-        {
-            // Calcular el valor basado en la posición del mouse
-            value = (mousePos.x - sliderX) / (float)sliderWidth;
-            value = std::clamp(value, 0.0f, 1.0f); // Asegurar que esté entre 0.0 y 1.0
+        if(imagen == 0){
+            DibujarTextura("assets/sprites/explicacionClasico.png", -1, -1, 1.0f, 0.0f, MY_WHITE);
         }
+        else if(imagen == 1){
+            DibujarTextura("assets/sprites/explicacionPintura.png", -1, -1, 1.0f, 0.0f, MY_WHITE);
+        }
+
     }
 
-    // Dibujar slider
-    DibujarRectangulo(sliderX, sliderY, sliderWidth, sliderHeight, MY_GOLD); // Línea del slider
-
-    int fillWidth = value * sliderWidth;                                    // Ancho del rectángulo de relleno
-    DibujarRectangulo(sliderX, sliderY, fillWidth, sliderHeight, MY_BROWN); // Línea del slider
-
-    // Dibujar círculo (handle)
-    int handleX = sliderX + value * sliderWidth;
-    int handleY = sliderY + sliderHeight / 2;
-    DibujarCirculo(handleX, handleY, handleRadius, MY_BLACK);
-
-    // Mostrar el porcentaje seleccionado al lado del slider
-    DibujarTextos(TextFormat(" %.0f%%", value * 100), sliderX + sliderWidth + 20, sliderY, 50, MY_BLACK);
-    DibujarTextos("Sonido", sliderX - 200, sliderY, 50, MY_BLACK);
-
-    const char *salir = "Presiona enter para salir";
-    int screenWidth = (width_ / 2) - (MeasureText(salir, 50) / 2);
-    int screenHeight = GetAlturaPantalla();
-
-    DibujarTextos(salir, screenWidth, screenHeight - 100, 50, MY_BLACK);
-
-    return value;
+    if (glfwGetKey(MotorDeJuegoPropio.getWindow(), GLFW_KEY_ENTER) == GLFW_PRESS)
+    {
+        animacion2 = true;
+    }
+    if (animacion2 == true)
+    {
+        animacionInicio(ani);
+    }
 }
 
-float ElMotorRaylib::ajustesRenderSFX(float value)
+void ElMotorRaylib::resetAnimacion()
 {
-    MiColor colorPersonalizado(217, 181, 137, 255);
-    Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
-    ClearBackground(customColor);
-
-    // variables del slider
-    const char *titulo = "Ajustes";
-    int tituloSize = 50;
-    int tituloX = (width_ / 2) - (MeasureText(titulo, tituloSize) / 2);
-    int tituloY = 50;
-    int sliderWidth = 400;       // Ancho del slider
-    int sliderHeight = 40;       // Altura del slider
-    int sliderX = tituloX - 100; // Posición X del slider
-    int sliderY = tituloY + 300; // Posición Y del slider
-    int handleRadius = 20;       // Radio del círculo (control deslizante)
-
-    Vector2 mousePos = GetMousePosition(); // tiene que ser este tipo por que es lo que devuelve esta funcion
-    if (IsMouseButtonDown(MOUSE_LEFT_BUTTON))
-    {
-        if (mousePos.x >= sliderX && mousePos.x <= sliderX + sliderWidth &&
-            mousePos.y >= sliderY && mousePos.y <= sliderY + sliderHeight)
-        {
-            // Calcular el valor basado en la posición del mouse
-            value = (mousePos.x - sliderX) / (float)sliderWidth;
-            value = std::clamp(value, 0.0f, 1.0f); // Asegurar que esté entre 0.0 y 1.0
-        }
-    }
-
-    // Dibujar slider
-    DibujarRectangulo(sliderX, sliderY, sliderWidth, sliderHeight, MY_GOLD); // Línea del slider
-
-    int fillWidth = value * sliderWidth;                                    // Ancho del rectángulo de relleno
-    DibujarRectangulo(sliderX, sliderY, fillWidth, sliderHeight, MY_BROWN); // Línea del slider
-
-    // Dibujar círculo (handle)
-    int handleX = sliderX + value * sliderWidth;
-    int handleY = sliderY + sliderHeight / 2;
-    DibujarCirculo(handleX, handleY, handleRadius, MY_BLACK);
-
-    // Mostrar el porcentaje seleccionado al lado del slider
-    DibujarTextos(TextFormat(" %.0f%%", value * 100), sliderX + sliderWidth + 20, sliderY, 50, MY_BLACK);
-    DibujarTextos("SFX", sliderX - 200, sliderY, 50, MY_BLACK);
-
-    return value;
-}
-
-void ElMotorRaylib::dibujaGameover(bool perdido)
-{
-    if (perdido == true)
-    {
-        MiColor colorPersonalizado(217, 181, 137, 255);
-        Color customColor = {colorPersonalizado.r, colorPersonalizado.g, colorPersonalizado.b, colorPersonalizado.a}; // Color personalizado con opacidad completa
-        float x = (float)(GetScreenWidth() - GameOver.width) / 2.0f;
-        float y = (float)(GetScreenHeight() - GameOver.height) / 2.0f;
-        // DibujarTextos("3", GetAnchuraPantalla() / 2, GetAlturaPantalla() / 2, 50, RED);
-        DrawTexturePro(
-            GameOver,
-            {0, 0, (float)GameOver.width, (float)GameOver.height},
-            {x, y, (float)GameOver.width, (float)GameOver.height},
-            {0, 0},
-            0.0f,
-            customColor);
-
-        const char *salir = "Presiona enter para volver al menu";
-        int screenWidth = (width_ / 2) - (MeasureText(salir, 50) / 2);
-        int screenHeight = GetAlturaPantalla();
-
-        DibujarTextos(salir, screenWidth, screenHeight - 100, 50, MY_BLACK);
-    }
+    animacion2 = false;
+    MotorDeJuegoPropio.setTilesActivos(false);
 }
 
 void ElMotorRaylib::animacionInicio(bool &animacion)
@@ -945,13 +1342,13 @@ void ElMotorRaylib::animacionInicio(bool &animacion)
     if (animacion)
     {
         // Posiciones iniciales y finales de la cámara
-        Vector3 posicionInicial = {2.0f, 20.0f, 16.0f};
-        Vector3 posicionFinal = {12.0f, 50.0f, 25.0f};
-        Vector3 objetivoInicial = {2.0f, 0.0f, 2.0f};
-        Vector3 objetivoFinal = {12.0f, 0.0f, 11.0f};
+        MiVector3 posicionInicial = {2.0f, 10.0f, 10.0f};
+        MiVector3 posicionFinal = {12.0f, 30.0f, 15.0f};
+        MiVector3 objetivoInicial = {2.0f, 0.0f, 2.0f};
+        MiVector3 objetivoFinal = {12.0f, 0.0f, 8.5f};
 
         // Incrementar el tiempo transcurrido
-        tiempoTranscurrido += GetFrameTime();
+        tiempoTranscurrido += getFixedDeltaTime();
         if (tiempoTranscurrido > duracionAnimacion)
         {
             tiempoTranscurrido = duracionAnimacion;
@@ -961,22 +1358,33 @@ void ElMotorRaylib::animacionInicio(bool &animacion)
         float progreso = tiempoTranscurrido / duracionAnimacion;
 
         // Interpolación lineal para la posición de la cámara
-        camera_.position.x = posicionInicial.x + progreso * (posicionFinal.x - posicionInicial.x);
-        camera_.position.y = posicionInicial.y + progreso * (posicionFinal.y - posicionInicial.y);
-        camera_.position.z = posicionInicial.z + progreso * (posicionFinal.z - posicionInicial.z);
+        float xc = posicionInicial.x + progreso * (posicionFinal.x - posicionInicial.x);
+        float yc = posicionInicial.y + progreso * (posicionFinal.y - posicionInicial.y);
+        float zc = posicionInicial.z + progreso * (posicionFinal.z - posicionInicial.z);
 
         // Interpolación lineal para el objetivo de la cámara
-        camera_.target.x = objetivoInicial.x + progreso * (objetivoFinal.x - objetivoInicial.x);
-        camera_.target.y = objetivoInicial.y + progreso * (objetivoFinal.y - objetivoInicial.y);
-        camera_.target.z = objetivoInicial.z + progreso * (objetivoFinal.z - objetivoInicial.z);
+        float txc = objetivoInicial.x + progreso * (objetivoFinal.x - objetivoInicial.x);
+        float tyc = objetivoInicial.y + progreso * (objetivoFinal.y - objetivoInicial.y);
+        float tzc = objetivoInicial.z + progreso * (objetivoFinal.z - objetivoInicial.z);
+
+        glm::vec3 camPosition = glm::vec3(xc, yc, zc);
+        glm::vec3 camtarget = glm::vec3(txc, tyc, tzc);
+        glm::vec3 camup = glm::vec3(0.0f, 1.0f, 0.0f);
+        MotorDeJuegoPropio.ModificarCamara(camtarget, camup, 65.0f, true, camPosition);
 
         // Si la animación ha terminado
         if (tiempoTranscurrido >= duracionAnimacion)
         {
-            animacion = false;                                 // Detener la animación
-            tiempoTranscurrido = 0.0f;                         // Reiniciar el tiempo para futuras animaciones
-            camera_.position = (Vector3){12.0f, 50.0f, 25.0f}; // Posición de la cámara
-            camera_.target = (Vector3){12.0f, 0.0f, 11.0f};
+            animacion = false;         // Detener la animación
+            tiempoTranscurrido = 0.0f; // Reiniciar el tiempo para futuras animaciones
+
+            glm::vec3 camPosition = glm::vec3(12.0f, 30.0f, 15.0f); // Más alto y un poco más lejos
+            glm::vec3 camtarget = glm::vec3(12.0f, 0.0f, 8.5f);     // Mantener el foco en el escenario
+            glm::vec3 camup = glm::vec3(0.0f, 1.0f, 0.0f);
+
+            MotorDeJuegoPropio.ModificarCamara(camtarget, camup, 65.0f, true, camPosition);
+            // hago que los tiles ya no se calculen, porque se ve todo el mapa
+            MotorDeJuegoPropio.setTilesActivos(true);
         }
     }
 }
@@ -984,121 +1392,220 @@ void ElMotorRaylib::animacionInicio(bool &animacion)
 // Devuelve la posición del mouse
 MiVector2 ElMotorRaylib::ObtenerPosicionMouse()
 {
-    Vector2 posicion = GetMousePosition();
-    return {posicion.x, posicion.y}; // Convierte a MiVector2
+    double x, y;
+    glfwGetCursorPos(MotorDeJuegoPropio.getWindow(), &x, &y); // 'window' es el puntero a tu ventana de GLFW
+
+    //obtengo el tamaño actual de la pantalla
+    int windowWidth, windowHeight;
+    glfwGetFramebufferSize(MotorDeJuegoPropio.getWindow(), &windowWidth, &windowHeight);
+
+    float logicalWidth = GetAnchuraPantalla();
+    float logicalHeight = GetAlturaPantalla();
+
+    float scaleX = logicalWidth / windowWidth;
+    float scaleY = logicalHeight / windowHeight;
+
+    float logicalMouseX = x * scaleX;
+    float logicalMouseY = y * scaleY;
+
+    return {logicalMouseX, logicalMouseY};    // Convierte a MiVector2
 }
 
 // Verifica si un botón del mouse está siendo presionado
 bool ElMotorRaylib::BotonMousePresionado(int boton)
 {
-    return IsMouseButtonPressed(boton);
+    return glfwGetMouseButton(MotorDeJuegoPropio.getWindow(), boton) == GLFW_PRESS;
 }
 
 // Verifica si un botón del mouse está siendo soltado
 bool ElMotorRaylib::BotonMouseSoltado(int boton)
 {
-    return IsMouseButtonReleased(boton);
-}
-
-int ElMotorRaylib::CalcularAnchoTexto(const std::string &texto, int tamanyoFuente)
-{
-    return MeasureText(texto.c_str(), tamanyoFuente); // Usa la función de Raylib
-}
-
-void ElMotorRaylib::DibujarRombo(int posX, int posY, int width, int height, MiColor color)
-{
-    // Calcular el centro del rombo
-    int centroX = posX + width / 2;
-    int centroY = posY + height / 2;
-
-    // Calcular los vértices del rombo
-    MiVector2 verticeSuperior = {static_cast<float>(centroX), static_cast<float>(posY)};
-    MiVector2 verticeInferior = {static_cast<float>(centroX), static_cast<float>(posY + height)};
-    MiVector2 verticeIzquierdo = {static_cast<float>(posX), static_cast<float>(centroY)};
-    MiVector2 verticeDerecho = {static_cast<float>(posX + width), static_cast<float>(centroY)};
-
-    // Dibujar el rombo como dos triángulos
-    DibujarTriangulos(verticeSuperior, verticeIzquierdo, verticeDerecho, color);
-    DibujarTriangulos(verticeInferior, verticeIzquierdo, verticeDerecho, color);
-}
-
-void ElMotorRaylib::CargarTextura(const std::string &nombre, const std::string &ruta)
-{
-    if (texturasCargadas.find(nombre) == texturasCargadas.end())
-    {
-        Texture2D textura = LoadTexture(ruta.c_str());
-        texturasCargadas[nombre] = textura;
-    }
-    else
-    {
-        std::cerr << "La textura con el nombre '" << nombre << "' ya está cargada.\n";
-    }
+    return glfwGetMouseButton(MotorDeJuegoPropio.getWindow(), boton) == GLFW_RELEASE;
 }
 
 void ElMotorRaylib::DibujarTextura(const std::string &nombre, float x, float y, float escala, float rotacion, MiColor color)
 {
-    if (texturasCargadas.find(nombre) != texturasCargadas.end())
-    {
-        Texture2D &textura = texturasCargadas[nombre];
-        Color colorRaylib = {color.r, color.g, color.b, color.a};
-
-        DrawTexturePro(
-            textura,
-            {0, 0, (float)textura.width, (float)textura.height},                   // Región de la textura
-            {x, y, (float)textura.width * escala, (float)textura.height * escala}, // Tamaño y posición
-            {0, 0},                                                                // Centro de rotación
-            rotacion,                                                              // Rotación
-            colorRaylib);
-    }
-    else
-    {
-        std::cerr << "La textura con el nombre '" << nombre << "' no está cargada.\n";
-    }
+    MotorDeJuegoPropio.PintarSpriteTextura(nombre, x, y, escala, rotacion, color.r, color.g, color.b, color.a);
 }
 
-void ElMotorRaylib::LiberarTexturas()
-{
-    for (auto &par : texturasCargadas)
-    {
-        UnloadTexture(par.second);
-    }
-    texturasCargadas.clear();
-}
-
-void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
+void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map, FisicaSystem const &fisicasys)
 {
     static int fps_i{60};
     static bool show_fps_window = false;
     static bool show_entities_window = false;
     static bool show_map_window = false;
-    
+    static bool show_fisicas = false;
+    static bool show_paint_map_window = false;
+    static bool show_ia = false;
+
     const std::vector<std::vector<int>> &mapMatrix = map.getMap();
-    rlImGuiBegin();
+    const std::vector<std::vector<int>> &paintMatrix = map.getColorMap();
+
+    // **Iniciar un nuevo frame de ImGui (debes llamarlo aquí)**
+    ImGui_ImplOpenGL3_NewFrame();
+    ImGui_ImplGlfw_NewFrame();
+    ImGui::NewFrame();
 
     if (show_debugger_window)
     {
         // Ventana principal
-        ImGui::SetNextWindowPos(ImVec2(GetScreenWidth() - 350, 10), ImGuiCond_Once); // Esquina superior derecha
-        ImGui::SetNextWindowSize(ImVec2(340, 200), ImGuiCond_Once);                  // Tamaño inicial de la ventana
+        ImGui::SetNextWindowPos(ImVec2(GetAnchuraPantalla() + 940, 10), ImGuiCond_Once);
+        // Aumentamos el tamaño de la ventana para incluir la información del gamepad
+        ImGui::SetNextWindowSize(ImVec2(340, 250), ImGuiCond_Once);
 
-        // Pasamos el puntero a `show_debugger_window` para habilitar el botón de cerrar
         if (ImGui::Begin("Debugger", &show_debugger_window))
         {
-            // Mostrar opciones para activar/desactivar ventanas adicionales
+            // --- Sección de depuración del gamepad ---
+            if (glfwJoystickPresent(GLFW_JOYSTICK_1))
+            {
+                const char *joyName = glfwGetJoystickName(GLFW_JOYSTICK_1);
+                if (glfwJoystickIsGamepad(GLFW_JOYSTICK_1))
+                    ImGui::Text("Gamepad detectado: %s", joyName);
+                else
+                    ImGui::Text("Joystick detectado: %s (No es gamepad)", joyName);
+            }
+            else
+            {
+                ImGui::Text("No se detecta ningún joystick.");
+            }
+
+            // Opciones para activar/desactivar ventanas adicionales
             ImGui::Checkbox("Mostrar FPS", &show_fps_window);
             ImGui::Checkbox("Mostrar Entidades", &show_entities_window);
             ImGui::Checkbox("Mostrar Mapa", &show_map_window);
+            ImGui::Checkbox("Mostrar Mapa de Pintura", &show_paint_map_window);
+            ImGui::Checkbox("Mostrar Fisicas", &show_fisicas);
             ImGui::Checkbox("Activar MoveOrDie", &enableMoveOrDie);
             ImGui::Checkbox("Pausar juego", &PausarJuego);
+            ImGui::Checkbox("Mostrar IA", &show_ia);
         }
         ImGui::End();
 
+
+        std::ifstream archivo("assets/ia.json");
+        nlohmann::json datos;
+        archivo >> datos;
+        archivo.close();
+
+        if (show_ia)
+        {
+            iaManager managerdeia;
+
+            static int current_entity_index = 0;
+            auto entities = em.getEntitiesByType(EntityType::NPC); // Obtener las entidades desde el EntityManager.
+
+            // Validar que el índice actual esté dentro del rango de las entidades disponibles.
+            if (current_entity_index >= static_cast<int>(entities.size()))
+            {
+                current_entity_index = static_cast<int>(entities.size()) - 1;
+            }
+
+            if (!entities.empty() && current_entity_index >= 0)
+            {
+                ImGui::SetNextWindowPos(ImVec2(GetAnchuraPantalla() - 350, 330), ImGuiCond_Once); // Posición de la ventana.
+                ImGui::SetNextWindowSize(ImVec2(340, 350), ImGuiCond_Once);                   // Tamaño de la ventana.
+
+                if (ImGui::Begin("Ventana de Editor IA", &show_ia))
+                {
+                    // Navegación entre entidades
+                    if (ImGui::Button("Anterior"))
+                    {
+                        if (current_entity_index > 0)
+                        {
+                            current_entity_index--; // Ir a la entidad anterior.
+                        }
+                        else
+                        {
+                            current_entity_index = static_cast<int>(entities.size()) - 1; // Ir al último.
+                        }
+                    }
+
+                    ImGui::SameLine();
+
+                    if (ImGui::Button("Siguiente"))
+                    {
+                        if (current_entity_index < static_cast<int>(entities.size()) - 1)
+                        {
+                            current_entity_index++; // Ir a la siguiente entidad.
+                        }
+                        else
+                        {
+                            current_entity_index = 0; // Ir al primero.
+                        }
+                    }
+
+                    ImGui::Separator();
+                    // Obtener la entidad actual
+                    const auto &entity = entities[current_entity_index];
+                    ImGui::Text("Mostrando entidad %d de %d", current_entity_index + 1, static_cast<int>(entities.size()));
+                    ImGui::Separator();
+
+                    // Mostrar detalles basados en el tipo
+                    ImGui::BulletText("ID: %d", entity.id);
+
+                    static bool new_tieneBT = false;          
+                    ImGui::Checkbox("Tiene BT", &new_tieneBT);
+                    ImGui::Text("Tiene BT vale %d", new_tieneBT);
+
+                    static float new_rasgo1 = 0.0f;         
+                    ImGui::InputFloat("Rasgo1", &new_rasgo1, 0.1f, 1000.0f, "%.2f"); 
+                    ImGui::Text("Rasgo1 %d", new_rasgo1);
+
+                    static float new_rasgo2 = 0.0f;         
+                    ImGui::InputFloat("Rasgo2", &new_rasgo2, 0.1f, 1000.0f, "%.2f"); 
+                    ImGui::Text("Rasgo2 %d", new_rasgo2);
+
+                    static float new_rasgo3 = 0.0f;         
+                    ImGui::InputFloat("Rasgo3", &new_rasgo3, 0.1f, 1000.0f, "%.2f"); 
+                    ImGui::Text("Rasgo3 %d", new_rasgo3);
+
+                    static float new_tozudez = 0.0f;         
+                    ImGui::InputFloat("Tozudez", &new_tozudez, 0.1f, 1.0f, "%.2f"); 
+                    ImGui::Text("Todzudez %d", new_tozudez);
+
+
+                    if (ImGui::Button("Guardar json y reiniciar"))
+                    {
+                        auto &iaComponent = em.ia.get(entities[current_entity_index].ia_key);
+                        iaComponent.tieneBT = new_tieneBT;
+                        iaComponent.rasgo1 = new_rasgo1;
+                        iaComponent.rasgo2 = new_rasgo2;
+                        iaComponent.rasgo3 = new_rasgo3;
+                        iaComponent.tozudez = new_tozudez;
+
+                        if (datos.contains("npcs") && datos["npcs"].is_array() && !datos["npcs"].empty())
+                        {
+                            datos["npcs"][current_entity_index]["tieneBT"] = iaComponent.tieneBT;
+                            datos["npcs"][current_entity_index]["rasgo1"] = iaComponent.rasgo1;
+                            datos["npcs"][current_entity_index]["rasgo2"] = iaComponent.rasgo2;
+                            datos["npcs"][current_entity_index]["rasgo3"] = iaComponent.rasgo3;
+                            datos["npcs"][current_entity_index]["tozudez"] = iaComponent.tozudez;
+                        }
+                        managerdeia.GuardarJSON(datos, "assets/ia.json");
+                        managerdeia.cargarNPC1("assets/ia.json", em, entities[0]/*, entities[1], entities[2]*/);
+                    }
+                }
+                ImGui::End();
+            }
+            else
+            {
+                // Si no hay entidades o el índice es inválido, mostrar un mensaje.
+                ImGui::SetNextWindowPos(ImVec2(GetAnchuraPantalla() - 350, 330), ImGuiCond_Once); // Posición de la ventana.
+                ImGui::SetNextWindowSize(ImVec2(340, 100), ImGuiCond_Once);                   // Tamaño de la ventana.
+
+                if (ImGui::Begin("Ventana de Entidades", &show_entities_window))
+                {
+                    ImGui::Text("No hay entidades disponibles.");
+                }
+                ImGui::End();
+            }  
+        }
         // Si la ventana del mapa está activada, dibujar la matriz
         if (show_map_window)
         {
             // Crear una ventana más grande para el mapa
-            ImGui::SetNextWindowPos(ImVec2(10, GetScreenHeight() - 510), ImGuiCond_Once); // Posición: lado izquierdo abajo
-            ImGui::SetNextWindowSize(ImVec2(600, 500), ImGuiCond_Once);                   // Tamaño más grande de la ventana
+            ImGui::SetNextWindowPos(ImVec2(10, GetAlturaPantalla() + 410), ImGuiCond_Once); // Posición: lado izquierdo abajo
+            ImGui::SetNextWindowSize(ImVec2(420, 400), ImGuiCond_Once);                   // Tamaño más grande de la ventana
 
             ImGui::Begin("Mapa");
 
@@ -1167,17 +1674,94 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
 
             ImGui::End(); // Finalizar la ventana del mapa
         }
+        if (show_paint_map_window)
+        {
+            // Obtener la matriz del mapa de pintura
+
+            ImGui::SetNextWindowPos(ImVec2(10, GetAlturaPantalla() + 410), ImGuiCond_Once); // Ubicación a la derecha del mapa normal
+            ImGui::SetNextWindowSize(ImVec2(300, 300), ImGuiCond_Once);
+
+            ImGui::Begin("Mapa de Pintura");
+
+            ImGui::Text("Mapa de Pintura:");
+
+            // Coordenadas de selección de celda
+            static int selectedX = -1, selectedY = -1;
+            static int newValue = 0;
+
+            if (ImGui::BeginTable("PaintTable", paintMatrix[0].size(), ImGuiTableFlags_Borders | ImGuiTableFlags_ScrollX | ImGuiTableFlags_ScrollY))
+            {
+                for (size_t i = 0; i < paintMatrix.size(); ++i)
+                {
+                    ImGui::TableNextRow();
+                    for (size_t j = 0; j < paintMatrix[i].size(); ++j)
+                    {
+                        ImGui::TableSetColumnIndex(j);
+
+                        std::string cellLabel = "PaintCell[" + std::to_string(i) + "][" + std::to_string(j) + "]";
+
+                        if (ImGui::Selectable((std::to_string(paintMatrix[i][j]) + "##" + cellLabel).c_str(), selectedX == j && selectedY == i))
+                        {
+                            selectedX = j;
+                            selectedY = i;
+                            newValue = paintMatrix[i][j];
+                        }
+                    }
+                }
+                ImGui::EndTable();
+            }
+
+            // Si hay una celda seleccionada, permitir edición
+            if (selectedX != -1 && selectedY != -1)
+            {
+                ImGui::OpenPopup("Editar Celda Pintura");
+
+                if (ImGui::BeginPopup("Editar Celda Pintura"))
+                {
+                    ImGui::Text("Editar posición [%d, %d]:", selectedY, selectedX);
+                    ImGui::InputInt("Nuevo Valor", &newValue);
+
+                    if (ImGui::Button("Aplicar"))
+                    {
+                        map.setTileColor(selectedX, selectedY, newValue); // Función que debes implementar en MapSystem
+                        selectedX = -1;
+                        selectedY = -1;
+                        ImGui::CloseCurrentPopup();
+                    }
+
+                    ImGui::SameLine();
+                    if (ImGui::Button("Cancelar"))
+                    {
+                        selectedX = -1;
+                        selectedY = -1;
+                        ImGui::CloseCurrentPopup();
+                    }
+
+                    ImGui::EndPopup();
+                }
+            }
+
+            ImGui::End();
+        }
 
         if (show_fps_window)
         {
-            ImGui::SetNextWindowPos(ImVec2(GetScreenWidth() - 350, 220), ImGuiCond_Once); // Debajo de la ventana principal
-            ImGui::SetNextWindowSize(ImVec2(340, 100), ImGuiCond_Once);
-            ImGui::Begin("Ventana de FPS", &show_fps_window); // Pasamos el puntero para que cierre la ventana con el botón de cerrar
-            ImGui::Text("FPS Actual: %d", GetFPS());
+            ImGui::SetNextWindowPos(ImVec2(GetAnchuraPantalla() + 940, 220), ImGuiCond_Once); // Debajo de la ventana principal
+            ImGui::SetNextWindowSize(ImVec2(340, 150), ImGuiCond_Once);
+            ImGui::Begin("Ventana de FPS", &show_fps_window);           // Pasamos el puntero para que cierre la ventana con el botón de cerrar
+            ImGui::Text("FPS Actual: %.0f", MotorDeJuegoPropio.fpsReal); 
+            ImGui::Text("DeltaTime: %.4f s", MotorDeJuegoPropio.deltaTime);
             ImGui::Text("Objetivo FPS: %d", fps_i);
+
             // Control del target FPS
             ImGui::SliderInt("FPS", &fps_i, 1, 100);
-            SetTargetFPS(fps_i);
+            MotorDeJuegoPropio.SetTargetFPS(fps_i);
+            ImGui::Separator();
+            bool vsync = MotorDeJuegoPropio.IsVSyncActivo();
+            if (ImGui::Checkbox("V-Sync Activado", &vsync))
+            {
+                MotorDeJuegoPropio.SetVSync(vsync);
+            }
             ImGui::End();
         }
 
@@ -1195,7 +1779,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
 
             if (!entities.empty() && current_entity_index >= 0)
             {
-                ImGui::SetNextWindowPos(ImVec2(GetScreenWidth() - 350, 330), ImGuiCond_Once); // Posición de la ventana.
+                ImGui::SetNextWindowPos(ImVec2(GetAnchuraPantalla() - 350, 330), ImGuiCond_Once); // Posición de la ventana.
                 ImGui::SetNextWindowSize(ImVec2(340, 350), ImGuiCond_Once);                   // Tamaño de la ventana.
 
                 if (ImGui::Begin("Ventana de Entidades", &show_entities_window))
@@ -1243,6 +1827,8 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
                         auto &bomb = em.bombs.get(entity.bomb_key);
                         ImGui::BulletText("Rango: %d", bomb.expRange);
                         ImGui::BulletText("Bombas: %d", bomb.maxBombs);
+                        ImGui::BulletText("Invulnerabilidad: %.2f", fisica.invulnerabilidad);
+                        
                         // Mostrar las posiciones X y Z
                         ImGui::Separator();
                         ImGui::BulletText("PosX: %.2f, PosZ: %.2f", fisica.x, fisica.z);
@@ -1255,6 +1841,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
                         auto &bomb = em.bombs.get(entity.bomb_key);
                         ImGui::BulletText("Rango: %d", bomb.expRange);
                         ImGui::BulletText("Bombas: %d", bomb.maxBombs);
+                        ImGui::BulletText("Invulnerabilidad: %.2f", fisica.invulnerabilidad);
                         // Mostrar las posiciones X y Z
                         ImGui::Separator();
                         ImGui::BulletText("PosX: %.2f, PosZ: %.2f", fisica.x, fisica.z);
@@ -1271,7 +1858,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
                         ImGui::BulletText("Rango: %d", bomb.expRange);
                         ImGui::BulletText("Propietario: %d", bomb.ownerId);
                         ImGui::Separator();
-                        float deltaTime = GetFrameTime();
+                        float deltaTime = getFixedDeltaTime();
                         float aux = bomb.lifetime - deltaTime;
                         ImGui::BulletText("Tiempo para que explote: %.2f", aux);
                         // Mostrar las posiciones X y Z
@@ -1334,8 +1921,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
                         }
                     }
                     // Desplegable IAComponent
-                     // Desplegable IAComponent
-                   if (ImGui::CollapsingHeader("IAComponent"))
+                    if (ImGui::CollapsingHeader("IAComponent"))
                     {
                         auto &iacomponent = em.ia.get(entities[current_entity_index].ia_key);
                         // Mostrar si tiene BT usando ImGui
@@ -1352,7 +1938,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
                             // Coordenadas base (ajusta según el espacio que desees)
                             ImVec2 root = ImVec2(cursorPos.x + 170, cursorPos.y + 50); // Nodo raíz
                             ImVec2 leftChild = ImVec2(root.x - 100, root.y + 100);     // Hijo izquierdo
-                            ImVec2 rightChild = ImVec2(root.x + 50, root.y + 100);    // Hijo derecho
+                            ImVec2 rightChild = ImVec2(root.x + 50, root.y + 100);     // Hijo derecho
 
                             // Subnodos del hijo izquierdo
                             ImVec2 leftSub1 = ImVec2(leftChild.x - 50, leftChild.y + 100);
@@ -1365,7 +1951,8 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
                             ImVec2 rightSub3 = ImVec2(rightChild.x + 50, rightChild.y + 100);
 
                             // Función para dibujar nodos
-                            auto DrawNode = [&](ImVec2 position, const char *label, const char *tooltipText, bool isActive, float additionalInfo) {
+                            auto DrawNode = [&](ImVec2 position, const char *label, const char *tooltipText, bool isActive, float additionalInfo)
+                            {
                                 float radius = 20.0f;
 
                                 // Cambiar el color del nodo según si está activo
@@ -1376,7 +1963,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
                                 // Detectar si el ratón está encima
                                 ImVec2 mousePos = ImGui::GetMousePos();
                                 float dist = sqrtf((mousePos.x - position.x) * (mousePos.x - position.x) +
-                                                (mousePos.y - position.y) * (mousePos.y - position.y));
+                                                   (mousePos.y - position.y) * (mousePos.y - position.y));
 
                                 if (dist <= radius)
                                 {
@@ -1388,7 +1975,8 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
                             };
 
                             // Función para dibujar líneas entre nodos
-                            auto DrawConnection = [&](ImVec2 from, ImVec2 to) {
+                            auto DrawConnection = [&](ImVec2 from, ImVec2 to)
+                            {
                                 drawList->AddLine(from, to, IM_COL32(255, 255, 0, 255), 2.0f); // Línea amarilla
                             };
 
@@ -1407,18 +1995,18 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
                             DrawConnection(rightChild, rightSub3);
 
                             // Dibujar nodos principales
-                            DrawNode(root, "->", "Estoy a salvo", iacomponent.estadoDebugger == 0,iacomponent.waitsUsados);
-                            DrawNode(leftChild, "SI", "Respuesta: Sí", false,iacomponent.waitsUsados);
-                            DrawNode(rightChild, "NO", "Respuesta: No", false,iacomponent.waitsUsados);
+                            DrawNode(root, "->", "Estoy a salvo", iacomponent.estadoDebugger == 0, iacomponent.waitsUsados);
+                            DrawNode(leftChild, "SI", "Respuesta: Sí", false, iacomponent.waitsUsados);
+                            DrawNode(rightChild, "NO", "Respuesta: No", false, iacomponent.waitsUsados);
 
                             // Dibujar subnodos (hijo izquierdo)
-                            DrawNode(leftSub1, "H", "Generar un camino de huida", iacomponent.estadoDebugger == 1,iacomponent.dangerLevel*(1-iacomponent.hasHuidaPath));
-                            DrawNode(leftSub2, "I", "Generar un camino de ida", iacomponent.estadoDebugger == 2,(1-iacomponent.dangerLevel)*(1-iacomponent.hasPath));
-                            DrawNode(leftSub3, "W", "Esperar para decidir", iacomponent.estadoDebugger == 5,iacomponent.waitsUsados);
+                            DrawNode(leftSub1, "H", "Generar un camino de huida", iacomponent.estadoDebugger == 1, iacomponent.dangerLevel * (1 - iacomponent.hasHuidaPath));
+                            DrawNode(leftSub2, "I", "Generar un camino de ida", iacomponent.estadoDebugger == 2, (1 - iacomponent.dangerLevel) * (1 - iacomponent.hasPath));
+                            DrawNode(leftSub3, "W", "Esperar para decidir", iacomponent.estadoDebugger == 5, iacomponent.waitsUsados);
 
                             // Dibujar subnodos (hijo derecho)
-                            DrawNode(rightSub1, "NPC", "Mover al NPC a una nueva posición", iacomponent.estadoDebugger == 3, iacomponent.hasPath*(1-iacomponent.inPositionToPlaceBomb));
-                            DrawNode(rightSub2, "B", "Poner una bomba en la posición actual", iacomponent.estadoDebugger == 4, iacomponent.inPositionToPlaceBomb*iacomponent.canEscapeAfterBomb);
+                            DrawNode(rightSub1, "NPC", "Mover al NPC a una nueva posición", iacomponent.estadoDebugger == 3, iacomponent.hasPath * (1 - iacomponent.inPositionToPlaceBomb));
+                            DrawNode(rightSub2, "B", "Poner una bomba en la posición actual", iacomponent.estadoDebugger == 4, iacomponent.inPositionToPlaceBomb * iacomponent.canEscapeAfterBomb);
                             DrawNode(rightSub3, "W", "Esperar y no realizar ninguna acción", iacomponent.estadoDebugger == 6, iacomponent.waitsUsados);
 
                             // Espaciado para evitar superposición con otros elementos
@@ -1440,16 +2028,126 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
                             ImGui::Text("Distancia caminada");
                             ImGui::BulletText("Distancia: %.2f", iacomponent.distanceTraveled);
 
-                            EmpezarModo3D();
-                            DibujarCubo({iacomponent.dondeVoyZ *2, 0.0f, iacomponent.dondeVoyX *2}, size, size/2, size, MY_VIOLET);
-                            DibujarAlambresCubo({iacomponent.dondeVoyZ *2, 0.0f, iacomponent.dondeVoyX *2}, size, size/2, size, MY_BLACK);
+                            //EmpezarModo3D();
+                            DibujarCubo({iacomponent.dondeVoyZ * 2, 0.0f, iacomponent.dondeVoyX * 2}, size, size / 2, size, MY_VIOLET);
 
-                            DibujarCubo({iacomponent.buscoCaminoZ *2, 0.0f, iacomponent.buscoCaminoX *2}, size, size*2, size, MY_LIME);
-                            DibujarAlambresCubo({iacomponent.buscoCaminoZ *2, 0.0f, iacomponent.buscoCaminoX *2}, size, size*2, size, MY_BLACK);
+                            DibujarCubo({iacomponent.buscoCaminoZ * 2, 0.0f, iacomponent.buscoCaminoX * 2}, size, size * 2, size, MY_LIME);
 
-                            DibujarCubo({iacomponent.siguienteCaminoZ *2, 0.0f, iacomponent.siguienteCaminoX *2}, size, size*2, size, MY_SKYBLUE);
-                            DibujarAlambresCubo({iacomponent.siguienteCaminoZ *2, 0.0f, iacomponent.siguienteCaminoX *2}, size, size*2, size, MY_BLACK);
-                            AcabarModo3D();
+                            // Recorrer los vectores camx y camz
+                            for (size_t i = 1; i < iacomponent.camx.size(); ++i)
+                            {
+                                float posX = iacomponent.camx[i] * 2.0f;
+                                float posZ = iacomponent.camz[i] * 2.0f;
+
+                                // Dibujar cubo sólido en la posición calculada
+                                DibujarCubo({posZ, 0.0f, posX}, size, size * 2, size, MY_SKYBLUE);
+                            }
+                        }
+                    }
+                    if (ImGui::CollapsingHeader("Nueva IA"))
+                    {
+                        auto &iacomponent = em.ia.get(entities[current_entity_index].ia_key);
+                        ImGui::Text("CAMINO");
+                        ImGui::BulletText("Calculo: %.2f",  iacomponent.caminolargo);
+                        ImGui::Separator(); // Línea divisoria para mayor claridad
+                        ImGui::Text("HUIR");
+                        ImGui::BulletText("Calculo: %.2f", iacomponent.huirlargo);
+                        ImGui::Separator(); // Línea divisoria para mayor claridad
+                        ImGui::Text("POWER UP");
+                        ImGui::BulletText("Calculo: %.2f", iacomponent.powerlargo);
+                        ImGui::Separator(); // Línea divisoria para mayor claridad
+                        ImGui::Text("ATACAR");
+                        ImGui::BulletText("Calculo: %.2f", iacomponent.atacarlargo);
+                        ImGui::Separator(); // Línea divisoria para mayor claridad
+                        ImGui::Text("POR DEFECTO");
+                        ImGui::BulletText("Calculo: %.2f", iacomponent.defaultlargo);
+                        ImGui::Separator(); // Línea divisoria para mayor claridad
+                        ImGui::Text("MAPA");
+                        // Tamaño de cada celda en píxeles
+                        const float cellSize = 20.0f; 
+
+                        static int mapaActual = 0;  // Índice del mapa actual (0 a 4)
+
+                        // Botones para cambiar de mapa
+                        ImGui::Text("Seleccionar Mapa:");
+                        if (ImGui::Button("CAMINO")) mapaActual = 0; ImGui::SameLine();
+                        if (ImGui::Button("HUIR")) mapaActual = 1; ImGui::SameLine();
+                        if (ImGui::Button("POWER UP")) mapaActual = 2; ImGui::SameLine();
+                        if (ImGui::Button("ATACAR")) mapaActual = 3; ImGui::SameLine();
+                        if (ImGui::Button("Default")) mapaActual = 4;
+
+                        ImGui::Separator();  // Línea divisoria
+
+                        // Obtener el mapa seleccionado
+                        std::vector<std::vector<float>>* mapaSeleccionado = nullptr;
+                        switch (mapaActual) {
+                            case 0: mapaSeleccionado = &iacomponent.mapaProbabilidades; break;
+                            case 1: mapaSeleccionado = &iacomponent.mapaProbabilidades1; break;
+                            case 2: mapaSeleccionado = &iacomponent.mapaProbabilidades2; break;
+                            case 3: mapaSeleccionado = &iacomponent.mapaProbabilidades3; break;
+                            case 4: mapaSeleccionado = &iacomponent.mapaProbabilidades4; break;
+                        }
+
+                        // Dibujar el mapa si está seleccionado correctamente
+                        if (mapaSeleccionado && !mapaSeleccionado->empty()) {
+                            int rows = mapaSeleccionado->size();
+                            int cols = rows > 0 ? (*mapaSeleccionado)[0].size() : 0;
+
+                            ImGui::BeginChild("Mapa", ImVec2(cols * cellSize, rows * cellSize), true);
+                            for (int i = 0; i < rows; i++) {
+                                for (int j = 0; j < cols; j++) {
+                                    float score = (*mapaSeleccionado)[i][j];
+
+                                    // Definir el color de la celda
+                                    ImVec4 color;
+                                    bool useBlackText = false;
+                                    if (score == -1.0f) { 
+                                        color = ImVec4(0.2f, 0.2f, 0.2f, 1.0f);  // Gris oscuro (inaccesible)
+                                    } else if (score < 1.0f) {
+                                        color = ImVec4(1.0f, 0.0f, 0.0f, 1.0f);  // Rojo (baja puntuación)
+                                        useBlackText = true;
+                                    } else if (score < 3.0f) {
+                                        color = ImVec4(1.0f, 1.0f, 0.0f, 1.0f);  // Amarillo (puntuación media)
+                                        useBlackText = true;
+                                    } else {
+                                        color = ImVec4(0.0f, 1.0f, 0.0f, 1.0f);  // Verde (alta puntuación)
+                                        useBlackText = true;
+                                    }
+
+                                    // Formatear el float con 2 decimales y agregar ID único
+                                    char label[32];
+                                    std::sprintf(label, "%.2f##%d_%d", score, i, j);
+
+                                    // Aplicar colores al botón
+                                    ImGui::PushStyleColor(ImGuiCol_Button, color);
+                                    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, color);
+                                    ImGui::PushStyleColor(ImGuiCol_ButtonActive, color);
+
+                                    // Si el color es rojo, amarillo o verde, hacer que el texto sea negro
+                                    if (useBlackText) {
+                                        ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0, 0, 0, 1));
+                                    }
+
+                                    ImGui::Button(label, ImVec2(cellSize, cellSize));
+
+                                    // Restaurar el color del texto si se cambió
+                                    if (useBlackText) {
+                                        ImGui::PopStyleColor();
+                                    }
+
+                                    ImGui::PopStyleColor(3);
+
+                                    // Mostrar tooltip con el valor cuando el cursor está encima
+                                    if (ImGui::IsItemHovered()) {
+                                        ImGui::SetTooltip("Valor: %.2f", score);
+                                    }
+
+                                    // Espaciado horizontal
+                                    if (j < cols - 1)
+                                        ImGui::SameLine();
+                                }
+                            }
+                            ImGui::EndChild();
                         }
                     }
                     // Desplegable Añadir PowerUps
@@ -1523,7 +2221,7 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
             else
             {
                 // Si no hay entidades o el índice es inválido, mostrar un mensaje.
-                ImGui::SetNextWindowPos(ImVec2(GetScreenWidth() - 350, 330), ImGuiCond_Once); // Posición de la ventana.
+                ImGui::SetNextWindowPos(ImVec2(GetAnchuraPantalla() - 350, 330), ImGuiCond_Once); // Posición de la ventana.
                 ImGui::SetNextWindowSize(ImVec2(340, 100), ImGuiCond_Once);                   // Tamaño de la ventana.
 
                 if (ImGui::Begin("Ventana de Entidades", &show_entities_window))
@@ -1533,7 +2231,533 @@ void ElMotorRaylib::ImGuiRendeUI(EntityManager &em, MapSystem &map)
                 ImGui::End();
             }
         }
+
+        if (show_fisicas)
+        {
+            for (auto e : em.getEntities())
+            {
+                if (e.type == EntityType::NPC)
+                {
+                    auto &fisica = em.fisicas.get(e.fisica_key);
+                    auto &render = em.renders.get(e.render_key);
+
+                    DibujarCubo({fisica.x, fisica.y, fisica.z}, size, size, size, MY_VIOLET);
+                    render.color = MY_TRANSPARENTE;
+                    if (fisica.vx > 0)
+                    {
+                        if (fisica.chocaZ)
+                        {
+                            DibujarCubo({fisica.x, fisica.y + 1.5f, fisica.z + 1.0f}, 0.5f, 0.0f, 2.0f, MY_RED);
+                        }
+                        else
+                        {
+                            DibujarCubo({fisica.x, fisica.y + 1.5f, fisica.z + 1.0f}, 0.5f, 0.0f, 2.0f, MY_WHITE);
+                        }
+                    }
+                    if (fisica.vx < 0)
+                    {
+                        if (fisica.chocaZ)
+                        {
+                            DibujarCubo({fisica.x, fisica.y + 1.5f, fisica.z - 1.0f}, 0.5f, 0.0f, 2.0f, MY_RED);
+                        }
+                        else
+                        {
+                            DibujarCubo({fisica.x, fisica.y + 1.5f, fisica.z - 1.0f}, 0.5f, 0.0f, 2.0f, MY_WHITE);
+                        }
+                    }
+                    if (fisica.vz > 0)
+                    {
+                        if (fisica.chocaX)
+                        {
+                            DibujarCubo({fisica.x + 1.0f, fisica.y + 1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_RED);
+                        }
+                        else
+                        {
+                            DibujarCubo({fisica.x + 1.0f, fisica.y + 1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_WHITE);
+                        }
+                    }
+                    if (fisica.vz < 0)
+                    {
+                        if (fisica.chocaX)
+                        {
+                            DibujarCubo({fisica.x - 1.0f, fisica.y + 1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_RED);
+                        }
+                        else
+                        {
+                            DibujarCubo({fisica.x - 1.0f, fisica.y + 1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_WHITE);
+                        }
+                    }
+                }
+                else if (e.type == EntityType::PLAYER)
+                {
+                    auto &fisica = em.fisicas.get(e.fisica_key);
+                    auto &render = em.renders.get(e.render_key);
+                    DibujarCubo({fisica.x, fisica.y, fisica.z}, size, size, size, MY_VIOLET);
+                    render.color = MY_TRANSPARENTE;
+
+                    if (fisica.vz > 0)
+                    {
+                        if (fisica.chocaZ)
+                        {
+                            DibujarCubo({fisica.x, fisica.y + 1.5f, fisica.z + 1.0f}, 0.5f, 0.0f, 2.0f, MY_RED);
+                        }
+                        else
+                        {
+                            DibujarCubo({fisica.x, fisica.y + 1.5f, fisica.z + 1.0f}, 0.5f, 0.0f, 2.0f, MY_WHITE);
+                        }
+                    }
+                    if (fisica.vz < 0)
+                    {
+                        if (fisica.chocaZ)
+                        {
+                            DibujarCubo({fisica.x, fisica.y + 1.5f, fisica.z - 1.0f}, 0.5f, 0.0f, 2.0f, MY_RED);
+                        }
+                        else
+                        {
+                            DibujarCubo({fisica.x, fisica.y + 1.5f, fisica.z - 1.0f}, 0.5f, 0.0f, 2.0f, MY_WHITE);
+                        }
+                    }
+                    if (fisica.vx > 0)
+                    {
+                        if (fisica.chocaX)
+                        {
+                            DibujarCubo({fisica.x + 1.0f, fisica.y + 1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_RED);
+                        }
+                        else
+                        {
+                            DibujarCubo({fisica.x + 1.0f, fisica.y + 1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_WHITE);
+                        }
+                    }
+                    if (fisica.vx < 0)
+                    {
+                        if (fisica.chocaX)
+                        {
+                            DibujarCubo({fisica.x - 1.0f, fisica.y + 1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_RED);
+                        }
+                        else
+                        {
+                            DibujarCubo({fisica.x - 1.0f, fisica.y + 1.5f, fisica.z}, 2.0f, 0.0f, 0.5f, MY_WHITE);
+                        }
+                    }
+                }
+            }
+        }
+        else
+        {
+            for (auto e : em.getEntities())
+            {
+                if (e.type == EntityType::PLAYER)
+                {
+                    auto &fisica = em.fisicas.get(e.fisica_key);
+                    auto &render = em.renders.get(e.render_key);
+                    render.size = 2.0f;
+                    render.color = MY_BLUE;
+                }
+                if (e.type == EntityType::NPC)
+                {
+                    auto &fisica = em.fisicas.get(e.fisica_key);
+                    auto &render = em.renders.get(e.render_key);
+                    render.size = 2.0f;
+                    render.color = MY_RED;
+                }
+            }
+        }
     }
 
-    rlImGuiEnd();
+    //  **Renderizar ImGui al final**
+    ImGui::Render();
+    ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 }
+
+BellotaEngine &ElMotorRaylib::getMotorDeJuego()
+{
+    return MotorDeJuegoPropio;
+}
+
+void ElMotorRaylib::pintarDecoraciones()
+{
+    const std::string &nombred = "assets/modelos/taburetes.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred, 0.0f, 3);
+    const std::string &nombred2 = "assets/modelos/sillasPoker.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(1.0f, 0.0f, 0.0f, nombred2, 0.0f, 1);
+    const std::string &nombred3 = "assets/modelos/sillasNormales.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 2.0f, nombred3, 0.0f, 2);
+    const std::string &nombred4 = "assets/modelos/mesaTaberna.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 2.0f, nombred4, 0.0f, 2);
+    const std::string &nombred5 = "assets/modelos/poker.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(1.0f, 0.0f, 0.0f, nombred5, 0.0f, 1);
+    const std::string &nombred6 = "assets/modelos/estanterias.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred6, 0.0f, 2);
+    const std::string &nombred7 = "assets/modelos/perchero.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, -5.0f, nombred7, 0.0f, 1);
+    const std::string &nombred8 = "assets/modelos/pianola.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(1.0f, 0.0f, 0.0f, nombred8, 0.0f, 2);
+    const std::string &nombred10 = "assets/modelos/barra.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred10, 0.0f, 3);
+    const std::string &nombred11 = "assets/modelos/musica.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred11, 0.0f, 0);
+    const std::string &nombred12 = "assets/modelos/paredes.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred12, 0.0f, 2);
+    const std::string &nombred13 = "assets/modelos/suelo.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred13, 0.0f, 2);
+}
+
+
+void ElMotorRaylib::pintarDecoracionesClasico(){
+    const std::string &nombred = "assets/modelos/edificioNaranja.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred, 0.0f, 3);
+    const std::string &nombred2 = "assets/modelos/edificioEsquina.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred2, 0.0f, 3);
+    const std::string &nombred3 = "assets/modelos/Pizzeria.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred3, 0.0f, 0);
+    const std::string &nombred4 = "assets/modelos/edificioNegro.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred4, 0.0f, 0);
+    const std::string &nombred5 = "assets/modelos/edificioVinos.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred5, 0.0f, 2);
+    const std::string &nombred6 = "assets/modelos/farolas.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred6, 0.0f, 3);
+    const std::string &nombred7 = "assets/modelos/mesas.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred7, 0.0f, 0);
+    const std::string &nombred8 = "assets/modelos/acera.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred8, 0.0f, 0);
+    const std::string &nombred9 = "assets/modelos/carretera.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred9, 0.0f, 0);
+    const std::string &nombred10 = "assets/modelos/cochePolicia.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred10, 0.0f, 2);
+    const std::string &nombred11 = "assets/modelos/cocheNaranja.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred11, 0.0f, 1);
+    const std::string &nombred13 = "assets/modelos/taxi.obj";
+    MotorDeJuegoPropio.CargarDecoraciones(0.0f, 0.0f, 0.0f, nombred13, 0.0f, 2);
+}
+
+bool ElMotorRaylib::IsMouseOver(float x, float y, float w, float h, const std::string &nombre)
+{
+    bool isHovered = false;
+
+    auto wh = MotorDeJuegoPropio.getWH(nombre);
+    auto posMouse = ObtenerPosicionMouse();
+
+    if (posMouse.x >= x && posMouse.x <= x + wh.x && posMouse.y >= y && posMouse.y <= y + wh.y)
+    {
+        isHovered = true;
+    }
+    else
+    {
+        isHovered = false;
+    }
+    return isHovered;
+}
+
+void ElMotorRaylib::ResetDibujadoDeMapa()
+{
+    mapaPintado = false;
+    iniciadoYa = false;
+}
+
+//---------------------------FUNCIONES SELECCION---------------------------//
+
+void ElMotorRaylib::initCamara()
+{
+    glm::vec3 camPosition = glm::vec3(2.0f, 6.0f, 10.0f);
+    glm::vec3 camtarget = glm::vec3(2.0f, 4.0f, 2.0f);
+    glm::vec3 camup = glm::vec3(0.0f, 1.0f, 0.0f);
+    MotorDeJuegoPropio.CrearCamara(camtarget, camup, 65.0f, true, camPosition);
+}
+
+void ElMotorRaylib::setSeleccionbool(bool n){
+    seleccionBool = n;
+}
+
+void ElMotorRaylib::SeleccionRender(EntityManager &em, const FisicaSystem &physics)
+{
+    const std::string &nombre0 = "assets/sprites/fondoSeleccion.png"; // Nombre de la textura de fondo
+    MiColor fondo0(255, 255, 255, 255);
+    DibujarTextura(nombre0, 0, 0, 1.0f, 0.0f, fondo0); // Dibuja la textura de fondo
+    em.forEach(EntityType::BUTTON, [this, &em, &physics](const Entity &e)
+               { this->dibujaEntidad(em, e, physics); });
+
+    float dt = getFixedDeltaTime(); // tu lógica de tiempo entre frames
+    for (auto& parti : particulas) {
+            parti.actualizarParticulas(dt);
+    }
+
+    for(auto &parti : particulas ){
+        MotorDeJuegoPropio.pintarParticula(parti);
+    }
+}
+
+void ElMotorRaylib::noDibujaEntidad(EntityManager &em, Entity const &e, const FisicaSystem &physics)
+{
+    auto &render = em.renders.get(e.render_key);
+
+    if (e.type == EntityType::PLAYER)
+    {
+        if(render.SusDatosEnElArbol != nullptr){
+        render.SusDatosEnElArbol->setSepinta(false);
+        }
+    }
+    else if (e.type == EntityType::NPC)
+    {
+        if(render.SusDatosEnElArbol != nullptr){
+        render.SusDatosEnElArbol->setSepinta(false);
+        }
+    }
+}
+
+void ElMotorRaylib::pintaALosPersonajes(EntityManager &em, const FisicaSystem &physics, int nu)
+{
+    em.forEach(EntityType::PLAYER,
+               [this, &em, &physics, nu](const Entity &e)
+               {
+                   if (e.id == nu)
+                   {
+                       this->activaDibujado(em, e, physics);
+                   }
+               });
+}
+
+void ElMotorRaylib::despintaALosPersonajes(EntityManager &em, const FisicaSystem &physics, int nu)
+{
+    em.forEach(EntityType::PLAYER,
+               [this, &em, &physics, nu](const Entity &e)
+               {
+                   if (e.id == nu)
+                   {
+                       this->desactivaDibujado(em, e, physics);
+                   }
+               });
+}
+
+void ElMotorRaylib::activaDibujado(EntityManager &em, Entity const &e, const FisicaSystem &physics)
+{
+    auto &render = em.renders.get(e.render_key);
+
+    if (e.type == EntityType::PLAYER || e.type == EntityType::NPC)
+    {
+        if(render.SusDatosEnElArbol != nullptr){
+        render.SusDatosEnElArbol->setSepinta(true);
+        }
+    }
+}
+
+void ElMotorRaylib::desactivaDibujado(EntityManager &em, Entity const &e, const FisicaSystem &physics)
+{
+    auto &render = em.renders.get(e.render_key);
+
+    if (e.type == EntityType::PLAYER || e.type == EntityType::NPC)
+    {
+        if(render.SusDatosEnElArbol != nullptr){
+        render.SusDatosEnElArbol->setSepinta(false);
+        }
+    }
+}
+
+void ElMotorRaylib::ConfigurarLuces()
+{
+    // Luz direccional (tipo 0)
+    glm::vec3 posicion = glm::vec3(12.0f, 20.0f, 25.0f);
+    glm::vec3 direccion = glm::vec3(0.0f, -1.0f, 0.0f); // No se usa en luz puntual
+    glm::vec3 color = glm::vec3(1.0f, 1.0f, 1.0f);      // Luz blanca
+
+    float ambientStrength = 0.8f;
+    float diffuseStrength = 1.8f;
+    float specularStrength = 0.5f;
+
+    float atenuacionConstante = 1.0f;
+    float atenuacionLineal = 0.09f;
+    float atenuacionCuadratica = 0.032f;
+
+    float apertura = 12.5f;        // Solo se usa en spotlight
+    float penumbra = 17.5f;        // Solo se usa en spotlight
+    MotorDeJuegoPropio.CrearLuz(0, // tipoLuz: 0 = direccional
+                                posicion,
+                                direccion,
+                                color,
+                                ambientStrength,
+                                diffuseStrength,
+                                specularStrength,
+                                atenuacionConstante,
+                                atenuacionLineal,
+                                atenuacionCuadratica,
+                                apertura,
+                                penumbra);
+}
+//--------------------nuevo cronometro--------------------//
+
+bool ElMotorRaylib::canUpdate()  { return cronoManager.canUpdate(); }
+bool   ElMotorRaylib::canRender()  { return cronoManager.canRender(); }
+double ElMotorRaylib::getDeltaTime(){ return cronoManager.getDeltaTime(); }
+int    ElMotorRaylib::getCurrentFPS(){ return cronoManager.getCurrentFPS(); }
+void  ElMotorRaylib::tick(){cronoManager.tick();}
+void ElMotorRaylib::iniciarCrono() {cronoManager.init();}
+double ElMotorRaylib::getFixedDeltaTime() const {return cronoManager.getFixedDeltaTime();}
+
+void ElMotorRaylib::crearParticulasGame(){
+    glm::vec3 quadVertices[4] = {
+        glm::vec3(-0.5f, -0.5f, 0.0f),
+        glm::vec3( 0.5f, -0.5f, 0.0f),
+        glm::vec3( 0.5f,  0.5f, 0.0f),
+        glm::vec3(-0.5f,  0.5f, 0.0f)
+        };
+        
+        // Suponiendo que ya tienes cargados tus shaders:
+        const std::string &nombre = "assets/shaders/particulaShader.AlmondVertex";
+        AlmondShader* shaderVertexParticulas = MotorDeJuegoPropio.gestor.getRecurso<AlmondShader>(nombre);
+        const std::string &nombre2 = "assets/shaders/particulaShader.AlmondFragment";
+        AlmondShader* shaderFragmentParticulas = MotorDeJuegoPropio.gestor.getRecurso<AlmondShader>(nombre2);
+        const std::string &nombre3 = "assets/sprites/smoke.png";
+        AlmondTextura* textu = MotorDeJuegoPropio.gestor.getRecurso<AlmondTextura>(nombre3);
+        
+        // Crear algunas partículas:
+        for (int i = 0; i < 100; ++i) { // 100 partículas de ejemplo
+        glm::vec3 pos(
+            static_cast<float>(rand() % 10 - 5), 
+            static_cast<float>(rand() % 10 - 5), 
+            static_cast<float>(rand() % 10 - 5)
+        );
+        
+        glm::vec3 color(
+            1.0f, // Rojo fijo al máximo
+            static_cast<float>(rand() % 40 + 20) / 100.0f, // Verde entre 0.20 y 0.59
+            static_cast<float>(rand() % 10) / 100.0f // Azul entre 0.00 y 0.09
+        );
+        
+        float tam = 0.5f + static_cast<float>(rand() % 50) / 100.0f; // Tamaño entre 0.5 y 1
+        float vida = 0.0f; // 5 segundos de vida
+        glm::vec3 vel(
+            static_cast<float>(rand() % 10 - 5) / 10.0f,
+            static_cast<float>(rand() % 10) / 10.0f,
+            static_cast<float>(rand() % 10 - 5) / 10.0f
+        );
+        
+        particulas.emplace_back(pos, color, tam, vida,vel, quadVertices, shaderVertexParticulas, shaderFragmentParticulas, 45.0f,textu,0);
+        }
+}
+
+void ElMotorRaylib::generarHumo(glm::vec3 origen, int cantidad) {
+    for (int i = 0; i < cantidad; ++i) {
+        // Buscar partícula muerta
+        auto it = std::find_if(particulas.begin(), particulas.end(), [](const AlmondParticula& p) {
+            return p.getVida() <= 0.0f;
+        });
+
+        if (it != particulas.end()) {
+            // Reutilizar partícula
+            it->setVida(2.0f);
+
+            // Recolocar en el origen
+            it->setPosicion(origen);
+            float tam = 0.3f + static_cast<float>(rand() % 40) / 100.0f;
+            it->setTamanyo(tam);
+
+            // Color gris con leve variación aleatoria
+            float gris = 0.4f + static_cast<float>(rand() % 40) / 100.0f; // valor entre 0.4 y 0.8
+            it->setColor(glm::vec3(gris, gris, gris));
+
+            // Velocidad: algo de dispersión + subida
+            glm::vec3 vel(
+                static_cast<float>(rand() % 10 - 5) / 10.0f,
+                static_cast<float>(rand() % 5 + 5) / 10.0f, // subida positiva
+                static_cast<float>(rand() % 10 - 5) / 10.0f
+            );
+            it->setVelocidad(vel);
+
+            // Ángulo de rotación aleatorio entre 0.0 y 2π
+            float angulo = static_cast<float>(rand()) / RAND_MAX * 2.0f * glm::pi<float>();
+            it->setAngulo(angulo);
+
+            //el humo el la particula de tipo 1
+            it->setTipoDeParticula(1);
+            //le asignamos su textura del humo
+            const std::string &nombre3 = "assets/sprites/smoke.png";
+            AlmondTextura* textu = MotorDeJuegoPropio.gestor.getRecurso<AlmondTextura>(nombre3);
+            it->setTextura(textu);
+        }
+    }
+}
+
+void ElMotorRaylib::generarExplosion(glm::vec3 origen, int cantidad) {
+    for (int i = 0; i < cantidad; ++i) {
+        // Buscar partícula muerta
+        auto it = std::find_if(particulas.begin(), particulas.end(), [](const AlmondParticula& p) {
+            return p.getVida() <= 0.0f;
+        });
+
+        if (it != particulas.end()) {
+            // Reutilizar partícula
+            it->setVida(2.0f);
+
+            // Recolocar en el origen
+            it->setPosicion(origen);
+
+            float tam = 2.0f + static_cast<float>(rand() % 200) / 100.0f; // Rango: 2.0 - 4.0
+            it->setTamanyo(tam);
+
+             // Color fuego: mezcla de rojo, naranja y amarillo
+             float r = 1.0f;
+             float g = 0.3f + static_cast<float>(rand() % 50) / 100.0f; // entre 0.3 y 0.8
+             float b = 0.0f;
+             it->setColor(glm::vec3(r, g, b));
+
+           // Velocidad aleatoria radial
+           glm::vec3 dir(
+            static_cast<float>(rand() % 200 - 100) / 100.0f,
+            static_cast<float>(rand() % 200 - 100) / 100.0f,
+            static_cast<float>(rand() % 200 - 100) / 100.0f
+            );
+            it->setVelocidad(glm::normalize(dir) * (1.0f + static_cast<float>(rand() % 100) / 100.0f)); // magnitud aleatoria
+
+
+            // Ángulo de rotación aleatorio entre 0.0 y 2π
+            float angulo = static_cast<float>(rand()) / RAND_MAX * 2.0f * glm::pi<float>();
+            it->setAngulo(angulo);
+
+            //el humo el la particula de tipo 1
+            it->setTipoDeParticula(2);
+            //le asignamos su textura del humo
+            const std::string &nombre3 = "assets/sprites/smoke.png";
+            AlmondTextura* textu = MotorDeJuegoPropio.gestor.getRecurso<AlmondTextura>(nombre3);
+            it->setTextura(textu);
+        }
+    }
+}
+
+void ElMotorRaylib::generarChispas(glm::vec3 origen, int cantidad) {
+    for (int i = 0; i < cantidad; ++i) {
+        auto it = std::find_if(particulas.begin(), particulas.end(), [](const AlmondParticula& p) {
+            return p.getVida() <= 0.0f;
+        });
+
+        if (it != particulas.end()) {
+            it->setVida(0.8f); // vida muy corta
+            it->setPosicion(origen);
+
+            // Tamaño pequeño entre 0.05 y 0.1
+            float tam = 0.05f + static_cast<float>(rand() % 30) / 1000.0f;
+            it->setTamanyo(tam);
+
+            // Color brillante tipo chispa (amarillo o blanco)
+            float choice = static_cast<float>(rand()) / RAND_MAX;
+            glm::vec3 color = (choice > 0.5f)
+                ? glm::vec3(1.0f, 1.0f, 0.3f) // amarillo claro
+                : glm::vec3(1.0f); // blanco puro
+            it->setColor(color);
+
+            // Dirección rápida aleatoria
+            glm::vec3 dir(
+                static_cast<float>(rand() % 200 - 100) / 100.0f,
+                static_cast<float>(rand() % 200 - 100) / 100.0f,
+                static_cast<float>(rand() % 200 - 100) / 100.0f
+            );
+            it->setVelocidad(glm::normalize(dir) * (2.0f + static_cast<float>(rand() % 100) / 50.0f)); // muy rápido
+
+            float angulo = static_cast<float>(rand()) / RAND_MAX * 2.0f * glm::pi<float>();
+            it->setAngulo(angulo);
+
+            it->setTipoDeParticula(3); // chispa
+
+            it->setTextura(nullptr);
+        }
+    }
+}
+

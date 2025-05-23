@@ -1,0 +1,24 @@
+<map id="BombSystem::updateBombs" name="BombSystem::updateBombs">
+<area shape="rect" id="Node000001" title="Actualiza todas las bombas en el sistema." alt="" coords="5,84,212,112"/>
+<area shape="rect" id="Node000002" href="$d3/d9f/classMapSystem.html#a313118a40420890a16c09d9ba245d067" title="Devuelve una referencia al mapa completo (matriz de celdas)." alt="" coords="288,5,443,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,81,259,43,289,35,290,40,260,48,149,86"/>
+<area shape="rect" id="Node000003" href="$df/d4d/classBombSystem.html#ada50d6a6c1f429289cd9b2589cd669eb" title="Elimina bombas que ya han explotado." alt="" coords="260,57,471,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="212,84,244,81,244,86,212,90"/>
+<area shape="rect" id="Node000010" href="$d3/d9f/classMapSystem.html#a805063b2ef1941c7b0de0c6cf73f531e" title="Modifica el valor de una celda del mapa." alt="" coords="290,109,440,137"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="212,105,275,112,274,117,212,111"/>
+<area shape="rect" id="Node000011" href="$d3/d9f/classMapSystem.html#a7af5b6a6457d8361e7094cde3c9f4eba" title="Asigna un color a una celda del mapa." alt="" coords="273,161,458,189"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="150,110,260,146,290,154,289,159,259,151,149,115"/>
+<area shape="rect" id="Node000004" href="$d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="541,5,734,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="441,54,546,34,547,39,442,59"/>
+<area shape="rect" id="Node000005" href="$d5/dcc/classBellotaEngine.html#a8bbbd11b8abc2c498c820795547bee6a" title="Elimina un nodo de la escena ademas usa las funciones de la clase nodo y elimina los hijos de este no..." alt="" coords="519,57,756,85"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="471,68,504,68,504,74,471,74"/>
+<area shape="rect" id="Node000009" href="$d0/d4c/classElMotorRaylib.html#a63157c3e2dbcfabda8b16fbbdaf333f4" title="Devuelve una referencia al motor de juego (BellotaEngine)." alt="" coords="539,109,736,154"/>
+<area shape="poly" id="edge9_Node000003_Node000009" title=" " alt="" coords="432,83,525,104,523,109,431,88"/>
+<area shape="rect" id="Node000006" href="$db/ddb/classAlmondNode.html#a295df1ab613a860187eaa46e72d4296f" title="Obtiene el nodo padre." alt="" coords="808,32,978,60"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="757,57,792,53,793,58,757,62"/>
+<area shape="rect" id="Node000008" href="$db/ddb/classAlmondNode.html#a515a7d6d077163014e98dec34be02be4" title="Quita un hijo del nodo." alt="" coords="804,84,982,112"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="757,81,789,84,788,90,757,86"/>
+<area shape="rect" id="Node000007" href="$db/ddb/classAlmondNode.html#a4c35736be731a11bcb90bbd991c8d678" title="Constructor por defecto." alt="" coords="1030,59,1227,86"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="979,53,1014,57,1014,62,978,58"/>
+<area shape="poly" id="edge8_Node000008_Node000007" title=" " alt="" coords="982,86,1014,82,1014,87,983,91"/>
+</map>

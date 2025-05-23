@@ -1,0 +1,7 @@
+<map id="Gráfico de jerarquía de clases" name="Gráfico de jerarquía de clases">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,57,172,102"/>
+<area shape="rect" id="Node000001" href="$d1/d72/classbasic__json.html" title=" " alt="" coords="284,5,454,50"/>
+<area shape="poly" id="edge84_Node000000_Node000001" title=" " alt="" coords="186,59,283,41,284,46,187,64"/>
+<area shape="rect" id="Node000002" href="$d1/d72/classbasic__json.html" title="namespace for Niels Lohmann" alt="" coords="220,74,518,187"/>
+<area shape="poly" id="edge85_Node000000_Node000002" title=" " alt="" coords="187,95,220,101,219,106,186,100"/>
+</map>

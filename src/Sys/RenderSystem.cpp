@@ -27,7 +27,7 @@ void RenderSystem::renderizarMapa()
 
 void RenderSystem::renderizarHud(float r)
 {
-    motor_.dibujaHud(r);
+    // motor_.dibujaHud(r);
 }
 
 void RenderSystem::renderizarMenuPowerUps(int seleccionActual)
@@ -44,33 +44,33 @@ void RenderSystem::renderizarDebugInfo()
 
 void RenderSystem::RenderUpdate(int seleccionActual, float r)
 {
-    motor_.EmpezarModo3D();
-    renderizarMapa();
+    // motor_.EmpezarModo3D();
+    // renderizarMapa();
 
-    em_.forEach(EntityType::PLAYER, [this](const Entity &e)
-                {
-                    renderizarEntidad(em_, e);
-                });
+    // em_.forEach(EntityType::PLAYER, [this](const Entity &e)
+    //             {
+    //                 renderizarEntidad(em_, e);
+    //             });
 
-    em_.forEach(EntityType::BOMBA, [this](const Entity &e)
-                {
-                    renderizarEntidad(em_, e);
-                });
+    // em_.forEach(EntityType::BOMBA, [this](const Entity &e)
+    //             {
+    //                 renderizarEntidad(em_, e);
+    //             });
 
-    em_.forEach(EntityType::DESTRUIBLE, [this](const Entity &e)
-                {
-                    renderizarEntidad(em_, e);
-                });
+    // em_.forEach(EntityType::DESTRUIBLE, [this](const Entity &e)
+    //             {
+    //                 renderizarEntidad(em_, e);
+    //             });
 
-    em_.forEach(EntityType::NPC, [this](const Entity &e)
-                {
-                    renderizarEntidad(em_, e);
-                });
+    // em_.forEach(EntityType::NPC, [this](const Entity &e)
+    //             {
+    //                 renderizarEntidad(em_, e);
+    //             });
 
-    motor_.AcabarModo3D();
+    // motor_.AcabarModo3D();
 
-    renderizarHud(r);
-    renderizarDebugInfo();
-    renderizarMenuPowerUps(seleccionActual);
+    // renderizarHud(r);
+    // renderizarDebugInfo();
+    // renderizarMenuPowerUps(seleccionActual);
 
 }

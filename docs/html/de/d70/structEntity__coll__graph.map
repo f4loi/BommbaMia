@@ -1,0 +1,17 @@
+<map id="Entity" name="Entity">
+<area shape="rect" id="Node000001" title="Representa una entidad dentro del sistema ECS." alt="" coords="752,428,822,522"/>
+<area shape="rect" id="Node000002" href="$d3/d09/structSlotmap.html" title=" " alt="" coords="5,5,198,363"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="199,350,212,360,254,382,312,401,382,417,458,432,613,453,736,467,735,472,612,459,458,437,380,422,310,406,252,387,210,365,196,354"/>
+<area shape="rect" id="Node000003" href="$d3/d09/structSlotmap.html" title=" " alt="" coords="223,5,423,363"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="425,350,438,361,473,384,512,405,593,435,670,455,735,466,734,471,669,460,591,440,510,409,471,389,435,365,422,354"/>
+<area shape="rect" id="Node000004" href="$d3/d09/structSlotmap.html" title=" " alt="" coords="448,5,665,363"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="647,361,681,402,708,426,739,446,736,451,705,431,677,406,643,364"/>
+<area shape="rect" id="Node000005" href="$d3/d09/structSlotmap.html" title=" " alt="" coords="688,5,886,363"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="790,363,790,411,784,411,784,363"/>
+<area shape="rect" id="Node000006" href="$d3/d09/structSlotmap.html" title=" " alt="" coords="910,5,1114,363"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="913,363,878,405,837,443,834,439,874,402,909,359"/>
+<area shape="rect" id="Node000007" href="$d3/d09/structSlotmap.html" title=" " alt="" coords="1138,5,1308,363"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="1140,354,1127,365,1093,389,1056,410,978,441,902,461,839,471,838,466,901,455,976,436,1054,405,1091,385,1124,361,1136,350"/>
+<area shape="rect" id="Node000008" href="$d3/d09/structSlotmap.html" title=" " alt="" coords="1332,5,1533,363"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1334,355,1322,365,1283,385,1230,403,1096,434,954,457,840,471,839,466,953,451,1095,429,1228,398,1281,380,1319,360,1331,351"/>
+</map>

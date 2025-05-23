@@ -1,0 +1,5 @@
+<map id="FisicaSystem::getExplosionRastros" name="FisicaSystem::getExplosionRastros">
+<area shape="rect" id="Node000001" title="Devuelve todos los rastros de explosión activos en el juego." alt="" coords="5,5,205,50"/>
+<area shape="rect" id="Node000002" href="$dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="253,5,447,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,25,237,25,237,30,205,30"/>
+</map>

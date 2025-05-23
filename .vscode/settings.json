@@ -85,6 +85,7 @@
         "ranges": "cpp",
         "valarray": "cpp",
         "csignal": "cpp",
-        "regex": "cpp"
+        "regex": "cpp",
+        "*.inc": "cpp"
     }
 }

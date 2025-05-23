@@ -1,0 +1,70 @@
+<map id="Juego::update" name="Juego::update">
+<area shape="rect" id="Node000001" title="Implementación del método virtual de Escena para actualización." alt="" coords="5,428,116,456"/>
+<area shape="rect" id="Node000002" href="$db/d46/classJuego.html#a6db57f3a38e5119333feb5cdb1d1dbdf" title="Actualiza la lógica del juego en cada frame." alt="" coords="164,428,347,456"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,439,148,439,148,445,116,445"/>
+<area shape="rect" id="Node000003" href="$db/d46/classJuego.html#a3d2b97fb7bf2c38d435ed8ddb2f530fc" title="Busca un sonido asociado a una entidad." alt="" coords="966,53,1118,81"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="255,427,261,363,281,268,298,217,322,168,354,123,393,85,428,63,465,44,543,19,625,6,708,3,788,9,862,19,981,46,980,51,861,24,787,14,708,9,626,11,544,24,467,49,431,67,397,89,358,126,327,170,303,219,286,270,266,364,260,428"/>
+<area shape="rect" id="Node000004" href="$d5/d9e/classSceneManager.html#a3eaae19afa9964c4b35532084b6bef92" title="Cambia la escena activa según el nombre recibido." alt="" coords="674,116,897,144"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="258,427,272,383,299,322,339,258,364,228,393,204,456,169,524,146,594,132,659,126,659,131,594,138,526,151,458,174,397,208,368,232,343,261,304,324,277,385,263,429"/>
+<area shape="rect" id="Node000005" href="$db/d46/classJuego.html#ad3764cd5ecf445dde7442cc7943fdb71" title="Comprueba el estado de la escena y actúa en consecuencia." alt="" coords="420,272,601,300"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="279,425,472,306,474,311,281,430"/>
+<area shape="rect" id="Node000006" href="$df/db9/classEscena.html#a163f70be6f07a542c81d0cd4d196e1d4" title="Obtiene el puntero al gestor de escenas." alt="" coords="723,168,848,196"/>
+<area shape="poly" id="edge20_Node000002_Node000006" title=" " alt="" coords="261,427,279,392,307,346,346,298,369,277,394,258,432,238,472,221,556,197,637,184,708,179,708,184,638,190,557,202,474,226,434,242,396,263,372,281,350,302,312,349,283,394,265,429"/>
+<area shape="rect" id="Node000011" href="$d3/dd2/classSoundSystem.html#aafec1e105ac6d3b131a8e6378d747613" title="Obtiene la instancia única del sistema de sonido." alt="" coords="945,144,1139,172"/>
+<area shape="poly" id="edge21_Node000002_Node000011" title=" " alt="" coords="256,427,267,373,291,297,309,256,332,216,360,179,393,148,458,105,517,78,574,63,630,59,689,63,751,73,897,102,950,116,998,135,996,140,949,121,896,107,750,79,688,69,630,65,575,69,519,83,460,110,397,152,364,182,336,218,314,258,296,299,272,375,261,428"/>
+<area shape="rect" id="Node000016" href="$d5/d9e/classSceneManager.html#afbbc5661eb9e986d9d74a71964a7f63a" title="Establece el estado anterior." alt="" coords="686,376,885,404"/>
+<area shape="poly" id="edge36_Node000002_Node000016" title=" " alt="" coords="327,425,395,414,538,400,671,392,671,397,539,405,395,419,328,430"/>
+<area shape="rect" id="Node000017" href="$db/d46/classJuego.html#a8a6e8172f3eea85e311103618f222021" title="Comprueba el estado de los jugadores." alt="" coords="411,428,610,456"/>
+<area shape="poly" id="edge19_Node000002_Node000017" title=" " alt="" coords="348,439,395,439,395,445,348,445"/>
+<area shape="rect" id="Node000018" href="$db/d46/classJuego.html#a2f817291bf02a28a70e395c02a62a33f" title="Inicializa las entidades del juego." alt="" coords="426,480,595,508"/>
+<area shape="poly" id="edge22_Node000002_Node000018" title=" " alt="" coords="328,454,425,474,424,479,327,459"/>
+<area shape="rect" id="Node000025" href="$db/d46/classJuego.html#accac31f6dd1aa77bae76d272753b2fe6" title="Inicializa la inteligencia artificial." alt="" coords="452,532,570,560"/>
+<area shape="poly" id="edge29_Node000002_Node000025" title=" " alt="" coords="279,454,331,485,396,517,438,530,436,535,394,522,329,490,276,458"/>
+<area shape="rect" id="Node000026" href="$db/d46/classJuego.html#af1244e84498968fcbc2f3a2de4bc8c76" title="Inicializa el motor de mallas." alt="" coords="702,756,869,784"/>
+<area shape="poly" id="edge30_Node000002_Node000026" title=" " alt="" coords="269,454,320,511,356,542,396,569,429,582,459,588,515,587,543,586,570,589,598,600,628,620,642,635,649,651,653,682,657,713,664,727,676,741,689,750,686,755,673,745,659,730,652,714,648,683,644,652,637,638,625,624,596,605,569,595,542,591,516,592,459,593,428,587,394,574,353,547,316,515,265,458"/>
+<area shape="rect" id="Node000027" href="$d3/dd2/classSoundSystem.html#ad69958f6aedf3ca385296015dd397c36" title="Pausa o reanuda el sonido de una entidad." alt="" coords="412,633,609,661"/>
+<area shape="poly" id="edge34_Node000002_Node000027" title=" " alt="" coords="266,455,285,487,314,530,352,575,396,613,420,625,417,630,394,617,348,579,310,534,280,490,262,457"/>
+<area shape="rect" id="Node000028" href="$d3/dd2/classSoundSystem.html#a205b62d4832b5e7a92b09deb84d400ec" title="Reproduce música de fondo asociada a una entidad." alt="" coords="395,685,626,713"/>
+<area shape="poly" id="edge35_Node000002_Node000028" title=" " alt="" coords="263,455,278,498,305,557,345,618,369,646,397,670,405,676,402,680,393,675,365,650,340,622,301,559,273,500,258,457"/>
+<area shape="rect" id="Node000029" href="$d3/dd2/classSoundSystem.html#a5cf16390cf97018ba80fe011a9e164fe" title="Actualiza el estado interno del sistema de sonido. Debe llamarse cada frame." alt="" coords="429,772,592,800"/>
+<area shape="poly" id="edge37_Node000002_Node000029" title=" " alt="" coords="263,455,277,504,304,575,344,652,369,689,397,723,425,745,456,763,454,768,422,750,393,726,364,692,339,655,299,577,272,506,258,457"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="523,270,584,214,627,182,673,154,691,147,693,152,676,159,630,186,588,218,527,274"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="537,269,598,238,673,206,708,196,709,201,675,211,600,243,539,274"/>
+<area shape="rect" id="Node000007" href="$db/d46/classJuego.html#a90d375ecb32f5f802618bf36e0a36938" title="Obtiene el estado del tiempo restante." alt="" coords="718,220,853,248"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="587,269,702,247,703,252,588,274"/>
+<area shape="rect" id="Node000008" href="$db/d46/classJuego.html#aa93a3afe0d6dce6cacc9297eea3c4cd8" title="Resetea el estado del juego para comenzar una nueva partida." alt="" coords="736,272,835,300"/>
+<area shape="poly" id="edge8_Node000005_Node000008" title=" " alt="" coords="602,283,721,283,721,289,602,289"/>
+<area shape="rect" id="Node000015" href="$db/d46/classJuego.html#a4cdd201c27a93cb71e7c403ee17940a6" title="Resetea el modo actual." alt="" coords="718,324,853,352"/>
+<area shape="poly" id="edge17_Node000005_Node000015" title=" " alt="" coords="588,298,704,320,703,325,587,303"/>
+<area shape="poly" id="edge18_Node000005_Node000016" title=" " alt="" coords="539,298,600,329,675,361,701,369,699,374,673,366,598,334,537,303"/>
+<area shape="poly" id="edge9_Node000008_Node000003" title=" " alt="" coords="835,281,867,274,895,257,908,243,915,228,921,198,925,166,931,149,943,131,968,106,996,87,999,91,971,110,947,134,936,151,930,167,926,199,920,230,912,246,898,261,869,278,836,287"/>
+<area shape="rect" id="Node000009" href="$db/d46/classJuego.html#aec23412cc5bd6f135efa2c7ea9d4e383" title="Configura los eventos del juego." alt="" coords="951,365,1133,393"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="836,293,898,310,952,332,1001,356,999,360,950,337,896,315,834,298"/>
+<area shape="rect" id="Node000010" href="$d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="945,499,1138,526"/>
+<area shape="poly" id="edge11_Node000008_Node000010" title=" " alt="" coords="836,286,868,294,898,310,918,332,927,354,934,377,947,403,982,448,1017,486,1013,489,978,451,942,406,929,379,922,356,914,335,895,315,866,299,834,291"/>
+<area shape="poly" id="edge12_Node000008_Node000011" title=" " alt="" coords="834,276,896,257,960,220,1011,180,1015,184,963,224,898,262,836,281"/>
+<area shape="rect" id="Node000013" href="$db/d46/classJuego.html#aa245e54ac05bba82ae26f737a4a77988" title="Inicializa el mapa del juego." alt="" coords="975,715,1108,742"/>
+<area shape="poly" id="edge15_Node000008_Node000013" title=" " alt="" coords="836,284,869,292,898,311,920,338,932,364,937,390,937,417,936,472,938,503,947,537,987,628,1026,700,1022,702,982,630,942,539,933,504,930,472,932,417,932,391,927,366,916,341,895,315,867,297,835,289"/>
+<area shape="rect" id="Node000014" href="$d3/dd2/classSoundSystem.html#ae50a87e355acc0f4de26c667c23ae794" title="Detiene el sonido asociado a una entidad." alt="" coords="949,272,1135,300"/>
+<area shape="poly" id="edge16_Node000008_Node000014" title=" " alt="" coords="835,283,933,283,933,289,835,289"/>
+<area shape="rect" id="Node000012" href="$d3/dd2/classSoundSystem.html#a0a85bb1ba5376a1e157e1e36b06ec281" title="Elimina el constructor de copia." alt="" coords="1187,144,1394,172"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="1139,155,1172,155,1172,161,1139,161"/>
+<area shape="poly" id="edge14_Node000012_Node000012" title=" " alt="" coords="1248,145,1241,135,1247,125,1264,119,1291,117,1320,120,1335,126,1333,131,1319,125,1291,123,1265,125,1250,130,1247,135,1253,142"/>
+<area shape="rect" id="Node000019" href="$d4/dc4/structsoundComponent.html#ad952a68c84bea764b49213935d8f3c04" title="Agrega un nuevo evento de sonido al componente." alt="" coords="682,636,889,680"/>
+<area shape="poly" id="edge23_Node000018_Node000019" title=" " alt="" coords="597,502,628,518,640,531,648,544,653,571,659,597,665,609,676,621,680,625,677,629,672,625,661,612,654,599,648,572,643,546,636,534,625,523,594,506"/>
+<area shape="rect" id="Node000020" href="$db/d46/classJuego.html#ab9d0735f72234845997a16b50de19b1f" title="Inicializa una partida para 1 jugador." alt="" coords="718,704,853,732"/>
+<area shape="poly" id="edge24_Node000018_Node000020" title=" " alt="" coords="597,500,613,508,628,519,645,540,653,562,653,607,653,650,660,670,676,691,704,707,702,712,673,695,656,673,648,651,648,607,647,563,640,543,624,522,611,512,594,505"/>
+<area shape="rect" id="Node000021" href="$db/d46/classJuego.html#adeb0ca6f80645b02d015802ac6260316" title="Inicializa una partida para 2 jugadores." alt="" coords="714,428,857,456"/>
+<area shape="poly" id="edge25_Node000018_Node000021" title=" " alt="" coords="587,477,698,456,700,461,588,482"/>
+<area shape="rect" id="Node000022" href="$db/d46/classJuego.html#af12c33707c9ee48d373e8db2a3c5ba5a" title="Inicializa una partida para 3 jugadores." alt="" coords="714,480,857,508"/>
+<area shape="poly" id="edge26_Node000018_Node000022" title=" " alt="" coords="596,491,699,491,699,497,596,497"/>
+<area shape="rect" id="Node000023" href="$db/d46/classJuego.html#a09733d3c0bb8655cc383bb5ee3bd5622" title="Inicializa una partida para 4 jugadores." alt="" coords="714,532,857,560"/>
+<area shape="poly" id="edge27_Node000018_Node000023" title=" " alt="" coords="588,506,700,527,698,532,587,511"/>
+<area shape="rect" id="Node000024" href="$db/d46/classJuego.html#a2fe45e87c2b714fa2005848df2524f9f" title="Inicializa los NPCs." alt="" coords="725,584,846,612"/>
+<area shape="poly" id="edge28_Node000018_Node000024" title=" " alt="" coords="597,505,628,518,643,531,653,544,661,557,676,569,711,584,709,589,673,574,657,561,648,547,639,535,625,523,595,510"/>
+<area shape="poly" id="edge31_Node000026_Node000009" title=" " alt="" coords="868,759,895,741,917,711,928,682,931,653,929,623,924,559,929,524,942,486,974,439,1010,402,1013,406,978,442,947,488,934,525,930,559,934,623,936,653,933,683,922,714,898,745,871,763"/>
+<area shape="poly" id="edge32_Node000026_Node000010" title=" " alt="" coords="868,755,895,741,921,720,944,695,982,639,1010,584,1029,540,1034,542,1015,587,987,642,948,698,924,723,898,745,871,760"/>
+<area shape="poly" id="edge33_Node000026_Node000013" title=" " alt="" coords="869,754,959,739,960,744,870,759"/>
+<area shape="rect" id="Node000030" href="$dd/d5f/classEntityManager.html#a6106ec86c3c703f8885e53d0cde23688" title="Devuelve todas las entidades." alt="" coords="688,808,883,836"/>
+<area shape="poly" id="edge38_Node000029_Node000030" title=" " alt="" coords="593,794,673,804,672,810,593,799"/>
+</map>

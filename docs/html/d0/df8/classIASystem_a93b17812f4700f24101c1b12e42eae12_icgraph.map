@@ -1,0 +1,25 @@
+<map id="IASystem::bloqueRompible" name="IASystem::bloqueRompible">
+<area shape="rect" id="Node000001" title="Determina si el bloque en la posición dada del mapa es rompible." alt="" coords="767,115,965,142"/>
+<area shape="rect" id="Node000002" href="$d0/df8/classIASystem.html#af8773fbbc6f3c1ab6966d7b601a4dc5e" title="Bloques Totales Calcula el total de bloques rompibles en el mapa Devuelve un valor entre 0&#45;1." alt="" coords="504,36,693,64"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="814,111,719,79,670,67,672,62,720,74,815,106"/>
+<area shape="rect" id="Node000007" href="$d0/df8/classIASystem.html#acb4faaa703bee618dfbe8b444b21c81d" title="Calcula la puntuación potencial por pintar en una ubicación específica del mapa." alt="" coords="504,88,694,116"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="751,120,694,114,695,109,752,114"/>
+<area shape="rect" id="Node000009" href="$d0/df8/classIASystem.html#a7d07df96c2a212e6253de64338f28384" title="Puntos destruccion Cruz Valora una casilla por la detruccion que puede ocasionar Si rompe un bloque s..." alt="" coords="478,140,719,168"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="752,142,720,145,720,140,751,137"/>
+<area shape="rect" id="Node000010" href="$d0/df8/classIASystem.html#ab24f0978017a77e5107fd7dfc8f464aa" title="Calcula el nivel de peligro o inseguridad de una casilla específica del mapa." alt="" coords="498,192,699,236"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="812,151,720,182,682,193,680,188,719,177,810,145"/>
+<area shape="rect" id="Node000003" href="$d0/df8/classIASystem.html#a96cab227a1a8b50d36bb880f8d554c26" title="Ejecuta un paso individual de la actualización de la IA del NPC. Parte del Scheduling." alt="" coords="270,7,402,34"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="489,40,402,31,403,25,489,35"/>
+<area shape="rect" id="Node000005" href="$d0/df8/classIASystem.html#a53d2bb061b9f86d5e58f1b22445c35ee" title="Ejecuta un paso individual de la actualización de la IA del NPC. Parte del Scheduling." alt="" coords="247,63,425,90"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="489,64,426,70,425,65,489,58"/>
+<area shape="rect" id="Node000004" href="$d0/df8/classIASystem.html#a9730048e7d7487779077896cb7d7aa2c" title="Ejecuta la IA del NPC en un intervalo de tiempo limitado (slice). Parte del Scheduling." alt="" coords="5,5,194,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="254,23,194,22,194,17,254,17"/>
+<area shape="rect" id="Node000006" href="$d0/df8/classIASystem.html#a6ccb266b1f7a28409129e7891034dc18" title="Ejecuta la IA del NPC en un intervalo de tiempo limitado (slice). Parte del Scheduling para el modo p..." alt="" coords="5,57,194,102"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="231,80,194,81,194,75,231,75"/>
+<area shape="rect" id="Node000008" href="$d0/df8/classIASystem.html#a838039b7e8d038186456f020a3e091bf" title="Evalúa las casillas del mapa en función de un objetivo determinado y selecciona la mejor ruta mediant..." alt="" coords="242,140,430,168"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="511,122,410,142,409,137,510,117"/>
+<area shape="poly" id="edge9_Node000009_Node000008" title=" " alt="" coords="462,156,431,156,431,151,462,151"/>
+<area shape="poly" id="edge12_Node000010_Node000008" title=" " alt="" coords="482,190,399,171,400,166,484,185"/>
+<area shape="rect" id="Node000011" href="$d0/df8/classIASystem.html#a8e536acca3eaf9f6428bdd2aff585232" title="No Quiero Morir Comprueba si la casilla en la que se encuentra es suficientemente segura El objetivo ..." alt="" coords="244,200,428,228"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="483,216,428,216,428,211,483,211"/>
+</map>

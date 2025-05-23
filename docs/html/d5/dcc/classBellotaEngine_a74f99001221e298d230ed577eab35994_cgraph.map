@@ -1,0 +1,7 @@
+<map id="BellotaEngine::CrearLuzFocoPlayer" name="BellotaEngine::CrearLuzFocoPlayer">
+<area shape="rect" id="Node000001" title="Crea una luz tipo foco para el jugador y devuelve el nodo creado.Es igual a la funcion de CrearLuz,..." alt="" coords="5,24,212,68"/>
+<area shape="rect" id="Node000002" href="$db/ddb/classAlmondNode.html#a2f5019b27b2cd41a5e07247b57768aaa" title="Obtiene la entidad asociada." alt="" coords="260,5,443,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="212,32,244,28,245,34,212,37"/>
+<area shape="rect" id="Node000003" href="$db/ddb/classAlmondNode.html#a256ae12eb51e5a60390d77f390e3fff8" title="Asigna una nueva entidad al nodo puede ser de diferentes tipos, camara,luz,modelo,..." alt="" coords="260,57,442,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="212,54,245,57,244,63,212,59"/>
+</map>

@@ -1,0 +1,305 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bommba Mia!: Referencia de la clase InputSystem</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../resize.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v1.0.0</span>
+   </div>
+  </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="../../search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(1); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('d1/d94/classInputSystem.html','../../'); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Métodos públicos</a> &#124;
+<a href="../../d3/d3d/classInputSystem-members.html">Lista de todos los miembros</a>  </div>
+  <div class="headertitle"><div class="title">Referencia de la clase InputSystem</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Sistema responsable de manejar la entrada de usuarios (teclado y mandos) y mapearla a acciones del juego.  
+ <a href="#details">Más...</a></p>
+
+<p><code>#include &lt;<a class="el" href="../../d3/df0/InputSystem_8h_source.html">InputSystem.h</a>&gt;</code></p>
+<div class="dynheader">
+Diagrama de colaboración de InputSystem:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dd/da6/classInputSystem__coll__graph.png" border="0" usemap="#aInputSystem_coll__map" alt="Collaboration graph"/></div>
+<map name="aInputSystem_coll__map" id="aInputSystem_coll__map">
+<area shape="rect" title="Sistema responsable de manejar la entrada de usuarios (teclado y mandos) y mapearla a acciones del ju..." alt="" coords="5,5,210,167"/>
+</map>
+</div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Métodos públicos</h2></td></tr>
+<tr class="memitem:a8e2e3131ba6da91d864c9943156538e4" id="r_a8e2e3131ba6da91d864c9943156538e4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e2e3131ba6da91d864c9943156538e4">InputSystem</a> (<a class="el" href="../../d1/d30/classEventSystem.html">EventSystem</a> *eventSystem=nullptr)</td></tr>
+<tr class="memdesc:a8e2e3131ba6da91d864c9943156538e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor del sistema de entrada.  <br /></td></tr>
+<tr class="separator:a8e2e3131ba6da91d864c9943156538e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a285d07dd36076ab235f6abe7c5642931" id="r_a285d07dd36076ab235f6abe7c5642931"><td class="memItemLeft" align="right" valign="top"><a id="a285d07dd36076ab235f6abe7c5642931" name="a285d07dd36076ab235f6abe7c5642931"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>~InputSystem</b> ()</td></tr>
+<tr class="memdesc:a285d07dd36076ab235f6abe7c5642931"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor. <br /></td></tr>
+<tr class="separator:a285d07dd36076ab235f6abe7c5642931"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a93c62fd0f0ba7e8fc4dd27b0056be78d" id="r_a93c62fd0f0ba7e8fc4dd27b0056be78d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a93c62fd0f0ba7e8fc4dd27b0056be78d">actualizarInputMap</a> (<a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;player)</td></tr>
+<tr class="memdesc:a93c62fd0f0ba7e8fc4dd27b0056be78d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza el mapa de entradas para un jugador determinado.  <br /></td></tr>
+<tr class="separator:a93c62fd0f0ba7e8fc4dd27b0056be78d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e59f9b02641277668da45fe9a651cc0" id="r_a6e59f9b02641277668da45fe9a651cc0"><td class="memItemLeft" align="right" valign="top">const std::unordered_map&lt; std::string, bool &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e59f9b02641277668da45fe9a651cc0">getInputMap</a> (<a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;player) const</td></tr>
+<tr class="memdesc:a6e59f9b02641277668da45fe9a651cc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene el mapa de entradas del jugador.  <br /></td></tr>
+<tr class="separator:a6e59f9b02641277668da45fe9a651cc0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f6fe074538234ccaa6e7bdcf711b5d3" id="r_a7f6fe074538234ccaa6e7bdcf711b5d3"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f6fe074538234ccaa6e7bdcf711b5d3">contarMandosConectados</a> () const</td></tr>
+<tr class="memdesc:a7f6fe074538234ccaa6e7bdcf711b5d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cuenta la cantidad de mandos actualmente conectados.  <br /></td></tr>
+<tr class="separator:a7f6fe074538234ccaa6e7bdcf711b5d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Sistema responsable de manejar la entrada de usuarios (teclado y mandos) y mapearla a acciones del juego. </p>
+</div><h2 class="groupheader">Documentación de constructores y destructores</h2>
+<a id="a8e2e3131ba6da91d864c9943156538e4" name="a8e2e3131ba6da91d864c9943156538e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e2e3131ba6da91d864c9943156538e4">&#9670;&#160;</a></span>InputSystem()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">InputSystem::InputSystem </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d1/d30/classEventSystem.html">EventSystem</a> *</td>          <td class="paramname"><span class="paramname"><em>eventSystem</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Constructor del sistema de entrada. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">eventSystem</td><td>Puntero al sistema de eventos para disparar acciones basadas en la entrada del usuario. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">Documentación de funciones miembro</h2>
+<a id="a93c62fd0f0ba7e8fc4dd27b0056be78d" name="a93c62fd0f0ba7e8fc4dd27b0056be78d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93c62fd0f0ba7e8fc4dd27b0056be78d">&#9670;&#160;</a></span>actualizarInputMap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void InputSystem::actualizarInputMap </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>player</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Actualiza el mapa de entradas para un jugador determinado. </p>
+<p>Este método consulta el estado del teclado o joystick y actualiza el mapa de acciones del jugador.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">player</td><td>Entidad del jugador cuyas entradas deben actualizarse. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d1/d94/classInputSystem_a93c62fd0f0ba7e8fc4dd27b0056be78d_cgraph.png" border="0" usemap="#ad1/d94/classInputSystem_a93c62fd0f0ba7e8fc4dd27b0056be78d_cgraph" alt=""/></div>
+<map name="ad1/d94/classInputSystem_a93c62fd0f0ba7e8fc4dd27b0056be78d_cgraph" id="ad1/d94/classInputSystem_a93c62fd0f0ba7e8fc4dd27b0056be78d_cgraph">
+<area shape="rect" title="Actualiza el mapa de entradas para un jugador determinado." alt="" coords="5,88,242,116"/>
+<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="292,5,485,33"/>
+<area shape="poly" title=" " alt="" coords="164,85,289,43,317,35,318,40,290,48,166,90"/>
+<area shape="rect" href="../../d3/db3/structEntity.html#a6cb5ba93ecc7c9cb85c71af69b5aeff8" title="Obtiene el identificador de la entidad." alt="" coords="339,57,438,85"/>
+<area shape="poly" title=" " alt="" coords="242,85,323,76,323,81,242,91"/>
+<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#a63157c3e2dbcfabda8b16fbbdaf333f4" title="Devuelve una referencia al motor de juego (BellotaEngine)." alt="" coords="290,109,487,154"/>
+<area shape="poly" title=" " alt="" coords="242,112,274,116,274,121,242,118"/>
+<area shape="rect" href="../../d5/dcc/classBellotaEngine.html#ab97f16692d770368856810a631cfc40c" title="Obtiene el puntero a la ventana GLFW." alt="" coords="292,177,484,205"/>
+<area shape="poly" title=" " alt="" coords="159,114,291,163,313,170,312,175,289,168,158,119"/>
+</map>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d1/d94/classInputSystem_a93c62fd0f0ba7e8fc4dd27b0056be78d_icgraph.png" border="0" usemap="#ad1/d94/classInputSystem_a93c62fd0f0ba7e8fc4dd27b0056be78d_icgraph" alt=""/></div>
+<map name="ad1/d94/classInputSystem_a93c62fd0f0ba7e8fc4dd27b0056be78d_icgraph" id="ad1/d94/classInputSystem_a93c62fd0f0ba7e8fc4dd27b0056be78d_icgraph">
+<area shape="rect" title="Actualiza el mapa de entradas para un jugador determinado." alt="" coords="214,5,450,33"/>
+<area shape="rect" href="../../dc/d4d/classFisicaSystem.html#ab243d0b024f2075f8d1616f49a5e2c4f" title="Actualiza todas las físicas." alt="" coords="5,5,166,33"/>
+<area shape="poly" title=" " alt="" coords="198,22,166,22,166,16,198,16"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a7f6fe074538234ccaa6e7bdcf711b5d3" name="a7f6fe074538234ccaa6e7bdcf711b5d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f6fe074538234ccaa6e7bdcf711b5d3">&#9670;&#160;</a></span>contarMandosConectados()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int InputSystem::contarMandosConectados </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cuenta la cantidad de mandos actualmente conectados. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Número de mandos detectados. </dd></dl>
+
+</div>
+</div>
+<a id="a6e59f9b02641277668da45fe9a651cc0" name="a6e59f9b02641277668da45fe9a651cc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e59f9b02641277668da45fe9a651cc0">&#9670;&#160;</a></span>getInputMap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::unordered_map&lt; std::string, bool &gt; &amp; InputSystem::getInputMap </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>player</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene el mapa de entradas del jugador. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">player</td><td>Entidad del jugador. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Referencia constante al mapa de entradas (tecla/acción -&gt; estado booleano). </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d1/d94/classInputSystem_a6e59f9b02641277668da45fe9a651cc0_cgraph.png" border="0" usemap="#ad1/d94/classInputSystem_a6e59f9b02641277668da45fe9a651cc0_cgraph" alt=""/></div>
+<map name="ad1/d94/classInputSystem_a6e59f9b02641277668da45fe9a651cc0_cgraph" id="ad1/d94/classInputSystem_a6e59f9b02641277668da45fe9a651cc0_cgraph">
+<area shape="rect" title="Obtiene el mapa de entradas del jugador." alt="" coords="5,5,199,33"/>
+<area shape="rect" href="../../d3/db3/structEntity.html#a6cb5ba93ecc7c9cb85c71af69b5aeff8" title="Obtiene el identificador de la entidad." alt="" coords="247,5,346,33"/>
+<area shape="poly" title=" " alt="" coords="199,16,231,16,231,22,199,22"/>
+</map>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d1/d94/classInputSystem_a6e59f9b02641277668da45fe9a651cc0_icgraph.png" border="0" usemap="#ad1/d94/classInputSystem_a6e59f9b02641277668da45fe9a651cc0_icgraph" alt=""/></div>
+<map name="ad1/d94/classInputSystem_a6e59f9b02641277668da45fe9a651cc0_icgraph" id="ad1/d94/classInputSystem_a6e59f9b02641277668da45fe9a651cc0_icgraph">
+<area shape="rect" title="Obtiene el mapa de entradas del jugador." alt="" coords="214,5,407,33"/>
+<area shape="rect" href="../../dc/d4d/classFisicaSystem.html#ab243d0b024f2075f8d1616f49a5e2c4f" title="Actualiza todas las físicas." alt="" coords="5,5,166,33"/>
+<area shape="poly" title=" " alt="" coords="198,22,166,22,166,16,198,16"/>
+</map>
+</div>
+
+</div>
+</div>
+<hr/>La documentación de esta clase está generada de los siguientes archivos:<ul>
+<li>src/Sys/<a class="el" href="../../d3/df0/InputSystem_8h_source.html">InputSystem.h</a></li>
+<li>src/Sys/<b>InputSystem.cpp</b></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="../../d1/d94/classInputSystem.html">InputSystem</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

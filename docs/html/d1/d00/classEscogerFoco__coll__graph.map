@@ -1,0 +1,5 @@
+<map id="EscogerFoco" name="EscogerFoco">
+<area shape="rect" id="Node000001" title="Nodo de comportamiento exlusivo del modo foco encargado de seleccionar el enemigo principal del NPC." alt="" coords="22,282,140,377"/>
+<area shape="rect" id="Node000002" href="$d1/df3/classNodoUB.html" title="Clase base abstracta que representa un nodo de comportamiento en un árbol de decisión." alt="" coords="5,5,156,234"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,249,84,282,78,282,78,249"/>
+</map>

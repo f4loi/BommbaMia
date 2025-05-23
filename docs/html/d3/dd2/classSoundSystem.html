@@ -1,0 +1,859 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bommba Mia!: Referencia de la clase SoundSystem</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../resize.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v1.0.0</span>
+   </div>
+  </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="../../search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(1); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('d3/dd2/classSoundSystem.html','../../'); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Métodos públicos</a> &#124;
+<a href="#pub-static-methods">Métodos públicos estáticos</a> &#124;
+<a href="../../d5/d6d/classSoundSystem-members.html">Lista de todos los miembros</a>  </div>
+  <div class="headertitle"><div class="title">Referencia de la clase SoundSystem</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Sistema centralizado de gestión de sonido en el juego (Singleton).  
+ <a href="#details">Más...</a></p>
+
+<p><code>#include &lt;<a class="el" href="../../d7/d00/SoundSystem_8h_source.html">SoundSystem.h</a>&gt;</code></p>
+<div class="dynheader">
+Diagrama de colaboración de SoundSystem:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d3/d8c/classSoundSystem__coll__graph.png" border="0" usemap="#aSoundSystem_coll__map" alt="Collaboration graph"/></div>
+<map name="aSoundSystem_coll__map" id="aSoundSystem_coll__map">
+<area shape="rect" title="Sistema centralizado de gestión de sonido en el juego (Singleton)." alt="" coords="5,5,139,323"/>
+</map>
+</div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Métodos públicos</h2></td></tr>
+<tr class="memitem:a0a85bb1ba5376a1e157e1e36b06ec281" id="r_a0a85bb1ba5376a1e157e1e36b06ec281"><td class="memItemLeft" align="right" valign="top"><a id="a0a85bb1ba5376a1e157e1e36b06ec281" name="a0a85bb1ba5376a1e157e1e36b06ec281"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>SoundSystem</b> (const <a class="el" href="../../d3/dd2/classSoundSystem.html">SoundSystem</a> &amp;)=delete</td></tr>
+<tr class="memdesc:a0a85bb1ba5376a1e157e1e36b06ec281"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina el constructor de copia. <br /></td></tr>
+<tr class="separator:a0a85bb1ba5376a1e157e1e36b06ec281"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a09efe7bbf77bfc19bb913359d222dbbb" id="r_a09efe7bbf77bfc19bb913359d222dbbb"><td class="memItemLeft" align="right" valign="top"><a id="a09efe7bbf77bfc19bb913359d222dbbb" name="a09efe7bbf77bfc19bb913359d222dbbb"></a>
+<a class="el" href="../../d3/dd2/classSoundSystem.html">SoundSystem</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (const <a class="el" href="../../d3/dd2/classSoundSystem.html">SoundSystem</a> &amp;)=delete</td></tr>
+<tr class="memdesc:a09efe7bbf77bfc19bb913359d222dbbb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina el operador de asignación por copia. <br /></td></tr>
+<tr class="separator:a09efe7bbf77bfc19bb913359d222dbbb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afcd1d938cea45c372386a2e6ffa76519" id="r_afcd1d938cea45c372386a2e6ffa76519"><td class="memItemLeft" align="right" valign="top"><a id="afcd1d938cea45c372386a2e6ffa76519" name="afcd1d938cea45c372386a2e6ffa76519"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>SoundSystem</b> (<a class="el" href="../../d3/dd2/classSoundSystem.html">SoundSystem</a> &amp;&amp;)=delete</td></tr>
+<tr class="memdesc:afcd1d938cea45c372386a2e6ffa76519"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina el constructor por movimiento. <br /></td></tr>
+<tr class="separator:afcd1d938cea45c372386a2e6ffa76519"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af201f4fe8ca33ef4cd13fe34684668bc" id="r_af201f4fe8ca33ef4cd13fe34684668bc"><td class="memItemLeft" align="right" valign="top"><a id="af201f4fe8ca33ef4cd13fe34684668bc" name="af201f4fe8ca33ef4cd13fe34684668bc"></a>
+<a class="el" href="../../d3/dd2/classSoundSystem.html">SoundSystem</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (<a class="el" href="../../d3/dd2/classSoundSystem.html">SoundSystem</a> &amp;&amp;)=delete</td></tr>
+<tr class="memdesc:af201f4fe8ca33ef4cd13fe34684668bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina el operador de asignación por movimiento. <br /></td></tr>
+<tr class="separator:af201f4fe8ca33ef4cd13fe34684668bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4db9fb518d73ebcd53664b55b025afa4" id="r_a4db9fb518d73ebcd53664b55b025afa4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4db9fb518d73ebcd53664b55b025afa4">init</a> (const std::string &amp;configFilePath)</td></tr>
+<tr class="memdesc:a4db9fb518d73ebcd53664b55b025afa4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa el sistema de sonido con un archivo de configuración.  <br /></td></tr>
+<tr class="separator:a4db9fb518d73ebcd53664b55b025afa4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5cf16390cf97018ba80fe011a9e164fe" id="r_a5cf16390cf97018ba80fe011a9e164fe"><td class="memItemLeft" align="right" valign="top"><a id="a5cf16390cf97018ba80fe011a9e164fe" name="a5cf16390cf97018ba80fe011a9e164fe"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>update</b> ()</td></tr>
+<tr class="memdesc:a5cf16390cf97018ba80fe011a9e164fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza el estado interno del sistema de sonido. Debe llamarse cada frame. <br /></td></tr>
+<tr class="separator:a5cf16390cf97018ba80fe011a9e164fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2927a4ca893e846c2c197d5c58d7649c" id="r_a2927a4ca893e846c2c197d5c58d7649c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2927a4ca893e846c2c197d5c58d7649c">playSound</a> (<a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entity)</td></tr>
+<tr class="memdesc:a2927a4ca893e846c2c197d5c58d7649c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reproduce un sonido asociado a una entidad.  <br /></td></tr>
+<tr class="separator:a2927a4ca893e846c2c197d5c58d7649c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae50a87e355acc0f4de26c667c23ae794" id="r_ae50a87e355acc0f4de26c667c23ae794"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae50a87e355acc0f4de26c667c23ae794">stopSound</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entity)</td></tr>
+<tr class="memdesc:ae50a87e355acc0f4de26c667c23ae794"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detiene el sonido asociado a una entidad.  <br /></td></tr>
+<tr class="separator:ae50a87e355acc0f4de26c667c23ae794"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad69958f6aedf3ca385296015dd397c36" id="r_ad69958f6aedf3ca385296015dd397c36"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad69958f6aedf3ca385296015dd397c36">pauseSound</a> (<a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entity, bool pause)</td></tr>
+<tr class="memdesc:ad69958f6aedf3ca385296015dd397c36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pausa o reanuda el sonido de una entidad.  <br /></td></tr>
+<tr class="separator:ad69958f6aedf3ca385296015dd397c36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a10eb7ea508d4a33d80c624d691cdc2d1" id="r_a10eb7ea508d4a33d80c624d691cdc2d1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10eb7ea508d4a33d80c624d691cdc2d1">updateListener</a> (const <a class="el" href="../../dd/dd4/classMiVector3.html">MiVector3</a> &amp;position, const <a class="el" href="../../dd/dd4/classMiVector3.html">MiVector3</a> &amp;forward, const <a class="el" href="../../dd/dd4/classMiVector3.html">MiVector3</a> &amp;up)</td></tr>
+<tr class="memdesc:a10eb7ea508d4a33d80c624d691cdc2d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza la posición y orientación del oyente 3D.  <br /></td></tr>
+<tr class="separator:a10eb7ea508d4a33d80c624d691cdc2d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6fe68e1245582c9db336552b7d833267" id="r_a6fe68e1245582c9db336552b7d833267"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6fe68e1245582c9db336552b7d833267">loadBank</a> (const std::string &amp;bankPath)</td></tr>
+<tr class="memdesc:a6fe68e1245582c9db336552b7d833267"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carga un banco de sonidos desde un archivo .bank.  <br /></td></tr>
+<tr class="separator:a6fe68e1245582c9db336552b7d833267"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0a65085d1fd63461862ec94ed1b36df" id="r_aa0a65085d1fd63461862ec94ed1b36df"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa0a65085d1fd63461862ec94ed1b36df">unloadBank</a> (const std::string &amp;bankPath)</td></tr>
+<tr class="memdesc:aa0a65085d1fd63461862ec94ed1b36df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Descarga un banco de sonidos.  <br /></td></tr>
+<tr class="separator:aa0a65085d1fd63461862ec94ed1b36df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a10f0f9dda00c937ae3b4f4b785a37070" id="r_a10f0f9dda00c937ae3b4f4b785a37070"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10f0f9dda00c937ae3b4f4b785a37070">loadBanksForScene</a> (const std::string &amp;sceneName, const std::string &amp;jsonPath)</td></tr>
+<tr class="memdesc:a10f0f9dda00c937ae3b4f4b785a37070"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carga todos los bancos asociados a una escena desde un archivo JSON.  <br /></td></tr>
+<tr class="separator:a10f0f9dda00c937ae3b4f4b785a37070"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afbaf8d44642c47fedc169fc22bb1c077" id="r_afbaf8d44642c47fedc169fc22bb1c077"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afbaf8d44642c47fedc169fc22bb1c077">unloadBanksForScene</a> (const std::string &amp;sceneName, const std::string &amp;jsonPath)</td></tr>
+<tr class="memdesc:afbaf8d44642c47fedc169fc22bb1c077"><td class="mdescLeft">&#160;</td><td class="mdescRight">Descarga todos los bancos asociados a una escena.  <br /></td></tr>
+<tr class="separator:afbaf8d44642c47fedc169fc22bb1c077"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa621ffb298ea9a02f0e635fdfc2c8b19" id="r_aa621ffb298ea9a02f0e635fdfc2c8b19"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa621ffb298ea9a02f0e635fdfc2c8b19">loadAllBanks</a> (const std::string &amp;jsonPath)</td></tr>
+<tr class="memdesc:aa621ffb298ea9a02f0e635fdfc2c8b19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carga todos los bancos definidos en un archivo JSON.  <br /></td></tr>
+<tr class="separator:aa621ffb298ea9a02f0e635fdfc2c8b19"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa157c63bf05570489cd9d43183d4e96b" id="r_aa157c63bf05570489cd9d43183d4e96b"><td class="memItemLeft" align="right" valign="top"><a id="aa157c63bf05570489cd9d43183d4e96b" name="aa157c63bf05570489cd9d43183d4e96b"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>unloadAllBanks</b> ()</td></tr>
+<tr class="memdesc:aa157c63bf05570489cd9d43183d4e96b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Descarga todos los bancos cargados. <br /></td></tr>
+<tr class="separator:aa157c63bf05570489cd9d43183d4e96b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a58b92c81d00a1c1b64cf27550436ceca" id="r_a58b92c81d00a1c1b64cf27550436ceca"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58b92c81d00a1c1b64cf27550436ceca">stopAllSounds</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em)</td></tr>
+<tr class="memdesc:a58b92c81d00a1c1b64cf27550436ceca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detiene todos los sonidos activos en todas las entidades.  <br /></td></tr>
+<tr class="separator:a58b92c81d00a1c1b64cf27550436ceca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff04c7b6634d7d71a765a41f1956f04b" id="r_aff04c7b6634d7d71a765a41f1956f04b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff04c7b6634d7d71a765a41f1956f04b">stopSoundById</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, int entityId)</td></tr>
+<tr class="memdesc:aff04c7b6634d7d71a765a41f1956f04b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detiene el sonido de una entidad específica mediante su ID.  <br /></td></tr>
+<tr class="separator:aff04c7b6634d7d71a765a41f1956f04b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a205b62d4832b5e7a92b09deb84d400ec" id="r_a205b62d4832b5e7a92b09deb84d400ec"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a205b62d4832b5e7a92b09deb84d400ec">playMusicaFondo</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entity)</td></tr>
+<tr class="memdesc:a205b62d4832b5e7a92b09deb84d400ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reproduce música de fondo asociada a una entidad.  <br /></td></tr>
+<tr class="separator:a205b62d4832b5e7a92b09deb84d400ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7413c3ad9581922947665956590fb97f" id="r_a7413c3ad9581922947665956590fb97f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7413c3ad9581922947665956590fb97f">playSoundEffect</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entity)</td></tr>
+<tr class="memdesc:a7413c3ad9581922947665956590fb97f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reproduce un efecto de sonido específico (distinto de música).  <br /></td></tr>
+<tr class="separator:a7413c3ad9581922947665956590fb97f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aedf643cd6c997495186b5596507bfd21" id="r_aedf643cd6c997495186b5596507bfd21"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aedf643cd6c997495186b5596507bfd21">setBusVolume</a> (const std::string &amp;busName, float volume)</td></tr>
+<tr class="memdesc:aedf643cd6c997495186b5596507bfd21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ajusta el volumen de un bus de sonido.  <br /></td></tr>
+<tr class="separator:aedf643cd6c997495186b5596507bfd21"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Métodos públicos estáticos</h2></td></tr>
+<tr class="memitem:aafec1e105ac6d3b131a8e6378d747613" id="r_aafec1e105ac6d3b131a8e6378d747613"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="../../d3/dd2/classSoundSystem.html">SoundSystem</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aafec1e105ac6d3b131a8e6378d747613">getInstance</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> *entityManager=nullptr)</td></tr>
+<tr class="memdesc:aafec1e105ac6d3b131a8e6378d747613"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene la instancia única del sistema de sonido.  <br /></td></tr>
+<tr class="separator:aafec1e105ac6d3b131a8e6378d747613"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Sistema centralizado de gestión de sonido en el juego (Singleton). </p>
+<p>Se encarga de la reproducción, pausa, parada y control del volumen de sonidos, además de cargar bancos de sonidos para escenas específicas. </p>
+</div><h2 class="groupheader">Documentación de funciones miembro</h2>
+<a id="aafec1e105ac6d3b131a8e6378d747613" name="aafec1e105ac6d3b131a8e6378d747613"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafec1e105ac6d3b131a8e6378d747613">&#9670;&#160;</a></span>getInstance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="../../d3/dd2/classSoundSystem.html">SoundSystem</a> &amp; SoundSystem::getInstance </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> *</td>          <td class="paramname"><span class="paramname"><em>entityManager</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Obtiene la instancia única del sistema de sonido. </p>
+<p>Si es la primera vez que se accede, se debe proporcionar un puntero a un <a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a> para inicializar el motor.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">entityManager</td><td>Puntero al gestor de entidades. Solo se usa en la primera llamada. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Referencia a la instancia única de <a class="el" href="../../d3/dd2/classSoundSystem.html" title="Sistema centralizado de gestión de sonido en el juego (Singleton).">SoundSystem</a>. </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d3/dd2/classSoundSystem_aafec1e105ac6d3b131a8e6378d747613_cgraph.png" border="0" usemap="#ad3/dd2/classSoundSystem_aafec1e105ac6d3b131a8e6378d747613_cgraph" alt=""/></div>
+<map name="ad3/dd2/classSoundSystem_aafec1e105ac6d3b131a8e6378d747613_cgraph" id="ad3/dd2/classSoundSystem_aafec1e105ac6d3b131a8e6378d747613_cgraph">
+<area shape="rect" title="Obtiene la instancia única del sistema de sonido." alt="" coords="5,29,200,57"/>
+<area shape="rect" href="../../d3/dd2/classSoundSystem.html#a0a85bb1ba5376a1e157e1e36b06ec281" title="Elimina el constructor de copia." alt="" coords="248,29,455,57"/>
+<area shape="poly" title=" " alt="" coords="200,40,232,40,232,46,200,46"/>
+<area shape="poly" title=" " alt="" coords="309,30,302,20,308,11,324,5,351,3,380,5,396,12,394,16,379,10,351,8,325,10,311,15,307,20,313,27"/>
+</map>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d3/dd2/classSoundSystem_aafec1e105ac6d3b131a8e6378d747613_icgraph.png" border="0" usemap="#ad3/dd2/classSoundSystem_aafec1e105ac6d3b131a8e6378d747613_icgraph" alt=""/></div>
+<map name="ad3/dd2/classSoundSystem_aafec1e105ac6d3b131a8e6378d747613_icgraph" id="ad3/dd2/classSoundSystem_aafec1e105ac6d3b131a8e6378d747613_icgraph">
+<area shape="rect" title="Obtiene la instancia única del sistema de sonido." alt="" coords="922,282,1116,310"/>
+<area shape="rect" href="../../d6/d29/classAjustes.html#a114815fd5d67d99d70352be8575036ba" title="Actualiza el estado del menú de ajustes (input, lógica, etc.)." alt="" coords="425,26,632,54"/>
+<area shape="poly" title=" " alt="" coords="1009,268,994,216,967,153,949,120,927,90,902,64,872,42,836,25,798,15,758,9,718,8,642,15,579,28,578,23,641,10,718,3,759,4,799,10,838,20,875,37,905,60,931,87,953,118,972,150,999,214,1014,266"/>
+<area shape="rect" href="../../db/d46/classJuego.html#a6db57f3a38e5119333feb5cdb1d1dbdf" title="Actualiza la lógica del juego en cada frame." alt="" coords="184,127,367,155"/>
+<area shape="poly" title=" " alt="" coords="989,274,937,233,906,213,873,196,808,171,741,154,672,141,603,134,474,129,368,134,367,129,474,124,604,129,673,136,742,148,810,166,875,191,908,208,940,229,992,269"/>
+<area shape="rect" href="../../d8/ddb/classMenu.html#abe04cb8607d9459d122e355054511cb2" title="Actualiza la lógica del menú, como la navegación, selección y entradas. Se llama en cada frame." alt="" coords="685,257,869,284"/>
+<area shape="poly" title=" " alt="" coords="906,287,869,283,869,277,906,281"/>
+<area shape="rect" href="../../dc/d18/classPintura.html#a487ca07d018dc57f85d412269c60c200" title="Actualiza la lógica de la escena cada frame." alt="" coords="174,333,377,360"/>
+<area shape="poly" title=" " alt="" coords="906,306,377,342,377,337,906,301"/>
+<area shape="rect" href="../../d7/d0d/classSelecPersonajes.html#a89d5fe7dd619cf1a44f590e2223eede6" title="Actualiza la lógica interna de la escena cada frame." alt="" coords="426,435,631,479"/>
+<area shape="poly" title=" " alt="" coords="992,322,940,363,908,383,875,400,814,421,750,436,632,454,631,448,749,431,812,416,873,395,906,378,937,358,989,318"/>
+<area shape="rect" href="../../d9/dd0/classIntro.html#a39875a338e68b4e2fba74693131ae498" title="Constructor por defecto." alt="" coords="732,529,822,556"/>
+<area shape="poly" title=" " alt="" coords="1010,325,990,368,962,421,923,474,900,498,875,519,850,533,823,540,821,535,848,528,872,515,897,494,919,471,957,418,986,366,1005,323"/>
+<area shape="rect" href="../../d6/d29/classAjustes.html#a99c5d5c745fc4b550835bf94302a006e" title="Maneja las acciones derivadas de clics en botones del menú." alt="" coords="680,51,874,79"/>
+<area shape="poly" title=" " alt="" coords="1002,269,982,231,953,185,916,139,872,99,839,82,841,77,875,95,920,136,957,182,986,228,1007,267"/>
+<area shape="rect" href="../../d7/d0d/classSelecPersonajes.html#af378a94c7c862a38021b283b0b9197ee" title="Maneja los clics en los botones del menú." alt="" coords="682,460,872,505"/>
+<area shape="poly" title=" " alt="" coords="999,323,946,382,912,414,875,443,842,462,839,457,872,439,909,410,943,378,995,320"/>
+<area shape="rect" href="../../db/d46/classJuego.html#aa93a3afe0d6dce6cacc9297eea3c4cd8" title="Resetea el estado del juego para comenzar una nueva partida." alt="" coords="728,205,826,232"/>
+<area shape="poly" title=" " alt="" coords="964,279,873,248,826,234,827,229,874,243,965,274"/>
+<area shape="rect" href="../../dc/d18/classPintura.html#a68c3c1b9d1310467b003da53a212815b" title="Reinicia el estado de la escena para comenzar de nuevo." alt="" coords="723,358,831,386"/>
+<area shape="poly" title=" " alt="" coords="959,317,825,360,823,355,957,312"/>
+<area shape="rect" href="../../d6/d29/classAjustes.html#a3e205b8305a46df2e0c7f66637ba5e54" title="Actualiza la lógica de la escena." alt="" coords="214,26,336,54"/>
+<area shape="poly" title=" " alt="" coords="410,42,337,42,337,37,410,37"/>
+<area shape="rect" href="../../db/d46/classJuego.html#a74a8689a0513f13a8dfa6729bae77ada" title="Implementación del método virtual de Escena para actualización." alt="" coords="10,127,121,155"/>
+<area shape="poly" title=" " alt="" coords="168,144,121,144,121,138,168,138"/>
+<area shape="rect" href="../../d8/ddb/classMenu.html#a0878f621aa4501fe0e8f388c2222ead6" title="Método virtual sobrescrito de Escena. Actualiza el menú en cada frame." alt="" coords="474,257,584,284"/>
+<area shape="poly" title=" " alt="" coords="670,273,584,273,584,268,670,268"/>
+<area shape="rect" href="../../dc/d18/classPintura.html#ab540044881c291826aff5745d2523e2a" title="Actualiza la escena en cada frame." alt="" coords="5,333,126,360"/>
+<area shape="poly" title=" " alt="" coords="158,349,126,349,126,344,158,344"/>
+<area shape="rect" href="../../d7/d0d/classSelecPersonajes.html#a129e90448568334d688f69e6164ffdb5" title="Lógica de actualización de la escena." alt="" coords="185,443,366,471"/>
+<area shape="poly" title=" " alt="" coords="410,460,366,460,366,454,410,454"/>
+<area shape="poly" title=" " alt="" coords="665,56,632,53,633,48,665,51"/>
+<area shape="poly" title=" " alt="" coords="666,474,631,470,632,465,667,469"/>
+<area shape="rect" href="../../db/d46/classJuego.html#ad3764cd5ecf445dde7442cc7943fdb71" title="Comprueba el estado de la escena y actúa en consecuencia." alt="" coords="438,153,619,180"/>
+<area shape="poly" title=" " alt="" coords="712,208,598,184,599,178,713,203"/>
+<area shape="rect" href="../../db/d46/classJuego.html#a77756ff96c6f6649b6fb92ad934bb8e9" title="Inicia una nueva ronda." alt="" coords="456,205,602,232"/>
+<area shape="poly" title=" " alt="" coords="713,221,602,221,602,216,713,216"/>
+<area shape="poly" title=" " alt="" coords="422,158,367,153,368,148,423,153"/>
+<area shape="rect" href="../../dc/d18/classPintura.html#af87aeffd7a6ba10155d6f2ccbbc43abc" title="Comprueba el estado actual de la escena y eventos relacionados." alt="" coords="433,358,624,386"/>
+<area shape="poly" title=" " alt="" coords="707,374,625,374,625,369,707,369"/>
+<area shape="poly" title=" " alt="" coords="417,363,377,359,378,354,418,358"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a4db9fb518d73ebcd53664b55b025afa4" name="a4db9fb518d73ebcd53664b55b025afa4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4db9fb518d73ebcd53664b55b025afa4">&#9670;&#160;</a></span>init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SoundSystem::init </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>configFilePath</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa el sistema de sonido con un archivo de configuración. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">configFilePath</td><td>Ruta al archivo JSON de configuración. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d3/dd2/classSoundSystem_a4db9fb518d73ebcd53664b55b025afa4_icgraph.png" border="0" usemap="#ad3/dd2/classSoundSystem_a4db9fb518d73ebcd53664b55b025afa4_icgraph" alt=""/></div>
+<map name="ad3/dd2/classSoundSystem_a4db9fb518d73ebcd53664b55b025afa4_icgraph" id="ad3/dd2/classSoundSystem_a4db9fb518d73ebcd53664b55b025afa4_icgraph">
+<area shape="rect" title="Inicializa el sistema de sonido con un archivo de configuración." alt="" coords="143,5,282,33"/>
+<area shape="rect" href="../../d9/dd0/classIntro.html#a39875a338e68b4e2fba74693131ae498" title="Constructor por defecto." alt="" coords="5,5,95,33"/>
+<area shape="poly" title=" " alt="" coords="127,22,95,22,95,16,127,16"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="aa621ffb298ea9a02f0e635fdfc2c8b19" name="aa621ffb298ea9a02f0e635fdfc2c8b19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa621ffb298ea9a02f0e635fdfc2c8b19">&#9670;&#160;</a></span>loadAllBanks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SoundSystem::loadAllBanks </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>jsonPath</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Carga todos los bancos definidos en un archivo JSON. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">jsonPath</td><td>Ruta al archivo JSON. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a6fe68e1245582c9db336552b7d833267" name="a6fe68e1245582c9db336552b7d833267"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fe68e1245582c9db336552b7d833267">&#9670;&#160;</a></span>loadBank()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SoundSystem::loadBank </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>bankPath</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Carga un banco de sonidos desde un archivo .bank. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bankPath</td><td>Ruta al archivo de banco de sonidos. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a10f0f9dda00c937ae3b4f4b785a37070" name="a10f0f9dda00c937ae3b4f4b785a37070"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10f0f9dda00c937ae3b4f4b785a37070">&#9670;&#160;</a></span>loadBanksForScene()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SoundSystem::loadBanksForScene </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>sceneName</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>jsonPath</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Carga todos los bancos asociados a una escena desde un archivo JSON. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sceneName</td><td>Nombre de la escena. </td></tr>
+    <tr><td class="paramname">jsonPath</td><td>Ruta al archivo JSON con los bancos por escena. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad69958f6aedf3ca385296015dd397c36" name="ad69958f6aedf3ca385296015dd397c36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad69958f6aedf3ca385296015dd397c36">&#9670;&#160;</a></span>pauseSound()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SoundSystem::pauseSound </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>entity</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>pause</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pausa o reanuda el sonido de una entidad. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">entity</td><td>Entidad objetivo. </td></tr>
+    <tr><td class="paramname">pause</td><td><code>true</code> para pausar, <code>false</code> para reanudar. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d3/dd2/classSoundSystem_ad69958f6aedf3ca385296015dd397c36_icgraph.png" border="0" usemap="#ad3/dd2/classSoundSystem_ad69958f6aedf3ca385296015dd397c36_icgraph" alt=""/></div>
+<map name="ad3/dd2/classSoundSystem_ad69958f6aedf3ca385296015dd397c36_icgraph" id="ad3/dd2/classSoundSystem_ad69958f6aedf3ca385296015dd397c36_icgraph">
+<area shape="rect" title="Pausa o reanuda el sonido de una entidad." alt="" coords="425,32,622,60"/>
+<area shape="rect" href="../../db/d46/classJuego.html#a6db57f3a38e5119333feb5cdb1d1dbdf" title="Actualiza la lógica del juego en cada frame." alt="" coords="184,5,367,33"/>
+<area shape="poly" title=" " alt="" coords="409,36,367,32,368,26,410,31"/>
+<area shape="rect" href="../../dc/d18/classPintura.html#a487ca07d018dc57f85d412269c60c200" title="Actualiza la lógica de la escena cada frame." alt="" coords="174,57,377,85"/>
+<area shape="poly" title=" " alt="" coords="410,60,378,63,377,58,409,55"/>
+<area shape="rect" href="../../db/d46/classJuego.html#a74a8689a0513f13a8dfa6729bae77ada" title="Implementación del método virtual de Escena para actualización." alt="" coords="10,5,121,33"/>
+<area shape="poly" title=" " alt="" coords="168,22,121,22,121,16,168,16"/>
+<area shape="rect" href="../../dc/d18/classPintura.html#ab540044881c291826aff5745d2523e2a" title="Actualiza la escena en cada frame." alt="" coords="5,57,126,85"/>
+<area shape="poly" title=" " alt="" coords="158,74,126,74,126,68,158,68"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a205b62d4832b5e7a92b09deb84d400ec" name="a205b62d4832b5e7a92b09deb84d400ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a205b62d4832b5e7a92b09deb84d400ec">&#9670;&#160;</a></span>playMusicaFondo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SoundSystem::playMusicaFondo </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>entity</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reproduce música de fondo asociada a una entidad. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </td></tr>
+    <tr><td class="paramname">entity</td><td>Entidad a la que se le asocia la música. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d3/dd2/classSoundSystem_a205b62d4832b5e7a92b09deb84d400ec_icgraph.png" border="0" usemap="#ad3/dd2/classSoundSystem_a205b62d4832b5e7a92b09deb84d400ec_icgraph" alt=""/></div>
+<map name="ad3/dd2/classSoundSystem_a205b62d4832b5e7a92b09deb84d400ec_icgraph" id="ad3/dd2/classSoundSystem_a205b62d4832b5e7a92b09deb84d400ec_icgraph">
+<area shape="rect" title="Reproduce música de fondo asociada a una entidad." alt="" coords="425,57,656,85"/>
+<area shape="rect" href="../../db/d46/classJuego.html#a6db57f3a38e5119333feb5cdb1d1dbdf" title="Actualiza la lógica del juego en cada frame." alt="" coords="184,5,367,33"/>
+<area shape="poly" title=" " alt="" coords="451,56,349,36,350,31,452,51"/>
+<area shape="rect" href="../../d8/ddb/classMenu.html#abe04cb8607d9459d122e355054511cb2" title="Actualiza la lógica del menú, como la navegación, selección y entradas. Se llama en cada frame." alt="" coords="184,57,367,85"/>
+<area shape="poly" title=" " alt="" coords="409,74,368,74,368,68,409,68"/>
+<area shape="rect" href="../../dc/d18/classPintura.html#a487ca07d018dc57f85d412269c60c200" title="Actualiza la lógica de la escena cada frame." alt="" coords="174,109,377,137"/>
+<area shape="poly" title=" " alt="" coords="452,91,350,111,349,106,451,86"/>
+<area shape="rect" href="../../db/d46/classJuego.html#a74a8689a0513f13a8dfa6729bae77ada" title="Implementación del método virtual de Escena para actualización." alt="" coords="10,5,121,33"/>
+<area shape="poly" title=" " alt="" coords="168,22,121,22,121,16,168,16"/>
+<area shape="rect" href="../../d8/ddb/classMenu.html#a0878f621aa4501fe0e8f388c2222ead6" title="Método virtual sobrescrito de Escena. Actualiza el menú en cada frame." alt="" coords="10,57,121,85"/>
+<area shape="poly" title=" " alt="" coords="168,74,121,74,121,68,168,68"/>
+<area shape="rect" href="../../dc/d18/classPintura.html#ab540044881c291826aff5745d2523e2a" title="Actualiza la escena en cada frame." alt="" coords="5,109,126,137"/>
+<area shape="poly" title=" " alt="" coords="158,126,126,126,126,120,158,120"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a2927a4ca893e846c2c197d5c58d7649c" name="a2927a4ca893e846c2c197d5c58d7649c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2927a4ca893e846c2c197d5c58d7649c">&#9670;&#160;</a></span>playSound()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SoundSystem::playSound </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>entity</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reproduce un sonido asociado a una entidad. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">entity</td><td>Referencia a la entidad que reproduce el sonido. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a7413c3ad9581922947665956590fb97f" name="a7413c3ad9581922947665956590fb97f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7413c3ad9581922947665956590fb97f">&#9670;&#160;</a></span>playSoundEffect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SoundSystem::playSoundEffect </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>entity</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reproduce un efecto de sonido específico (distinto de música). </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </td></tr>
+    <tr><td class="paramname">entity</td><td>Entidad que ejecuta el efecto. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d3/dd2/classSoundSystem_a7413c3ad9581922947665956590fb97f_icgraph.png" border="0" usemap="#ad3/dd2/classSoundSystem_a7413c3ad9581922947665956590fb97f_icgraph" alt=""/></div>
+<map name="ad3/dd2/classSoundSystem_a7413c3ad9581922947665956590fb97f_icgraph" id="ad3/dd2/classSoundSystem_a7413c3ad9581922947665956590fb97f_icgraph">
+<area shape="rect" title="Reproduce un efecto de sonido específico (distinto de música)." alt="" coords="730,36,954,64"/>
+<area shape="rect" href="../../d6/d29/classAjustes.html#a99c5d5c745fc4b550835bf94302a006e" title="Maneja las acciones derivadas de clics en botones del menú." alt="" coords="489,5,682,33"/>
+<area shape="poly" title=" " alt="" coords="714,37,683,33,683,28,715,32"/>
+<area shape="rect" href="../../d7/d0d/classSelecPersonajes.html#af378a94c7c862a38021b283b0b9197ee" title="Maneja los clics en los botones del menú." alt="" coords="491,57,680,102"/>
+<area shape="poly" title=" " alt="" coords="715,67,681,71,680,66,714,62"/>
+<area shape="rect" href="../../d6/d29/classAjustes.html#a114815fd5d67d99d70352be8575036ba" title="Actualiza el estado del menú de ajustes (input, lógica, etc.)." alt="" coords="234,5,441,33"/>
+<area shape="poly" title=" " alt="" coords="474,22,441,22,441,16,474,16"/>
+<area shape="rect" href="../../d6/d29/classAjustes.html#a3e205b8305a46df2e0c7f66637ba5e54" title="Actualiza la lógica de la escena." alt="" coords="34,5,157,33"/>
+<area shape="poly" title=" " alt="" coords="218,22,157,22,157,16,218,16"/>
+<area shape="rect" href="../../d7/d0d/classSelecPersonajes.html#a89d5fe7dd619cf1a44f590e2223eede6" title="Actualiza la lógica interna de la escena cada frame." alt="" coords="235,57,440,102"/>
+<area shape="poly" title=" " alt="" coords="475,82,440,82,440,76,475,76"/>
+<area shape="rect" href="../../d7/d0d/classSelecPersonajes.html#a129e90448568334d688f69e6164ffdb5" title="Lógica de actualización de la escena." alt="" coords="5,65,186,93"/>
+<area shape="poly" title=" " alt="" coords="219,82,186,82,186,76,219,76"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="aedf643cd6c997495186b5596507bfd21" name="aedf643cd6c997495186b5596507bfd21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedf643cd6c997495186b5596507bfd21">&#9670;&#160;</a></span>setBusVolume()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SoundSystem::setBusVolume </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>busName</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>volume</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ajusta el volumen de un bus de sonido. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">busName</td><td>Nombre del bus. </td></tr>
+    <tr><td class="paramname">volume</td><td>Valor de volumen entre 0.0 (silencio) y 1.0 (máximo). </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d3/dd2/classSoundSystem_aedf643cd6c997495186b5596507bfd21_icgraph.png" border="0" usemap="#ad3/dd2/classSoundSystem_aedf643cd6c997495186b5596507bfd21_icgraph" alt=""/></div>
+<map name="ad3/dd2/classSoundSystem_aedf643cd6c997495186b5596507bfd21_icgraph" id="ad3/dd2/classSoundSystem_aedf643cd6c997495186b5596507bfd21_icgraph">
+<area shape="rect" title="Ajusta el volumen de un bus de sonido." alt="" coords="672,5,884,33"/>
+<area shape="rect" href="../../d6/d29/classAjustes.html#a99c5d5c745fc4b550835bf94302a006e" title="Maneja las acciones derivadas de clics en botones del menú." alt="" coords="431,5,624,33"/>
+<area shape="poly" title=" " alt="" coords="657,22,625,22,625,16,657,16"/>
+<area shape="rect" href="../../d6/d29/classAjustes.html#a114815fd5d67d99d70352be8575036ba" title="Actualiza el estado del menú de ajustes (input, lógica, etc.)." alt="" coords="176,5,383,33"/>
+<area shape="poly" title=" " alt="" coords="416,22,383,22,383,16,416,16"/>
+<area shape="rect" href="../../d6/d29/classAjustes.html#a3e205b8305a46df2e0c7f66637ba5e54" title="Actualiza la lógica de la escena." alt="" coords="5,5,128,33"/>
+<area shape="poly" title=" " alt="" coords="160,22,128,22,128,16,160,16"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a58b92c81d00a1c1b64cf27550436ceca" name="a58b92c81d00a1c1b64cf27550436ceca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58b92c81d00a1c1b64cf27550436ceca">&#9670;&#160;</a></span>stopAllSounds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SoundSystem::stopAllSounds </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Detiene todos los sonidos activos en todas las entidades. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae50a87e355acc0f4de26c667c23ae794" name="ae50a87e355acc0f4de26c667c23ae794"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae50a87e355acc0f4de26c667c23ae794">&#9670;&#160;</a></span>stopSound()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SoundSystem::stopSound </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>entity</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Detiene el sonido asociado a una entidad. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </td></tr>
+    <tr><td class="paramname">entity</td><td>Entidad cuyo sonido debe detenerse. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d3/dd2/classSoundSystem_ae50a87e355acc0f4de26c667c23ae794_icgraph.png" border="0" usemap="#ad3/dd2/classSoundSystem_ae50a87e355acc0f4de26c667c23ae794_icgraph" alt=""/></div>
+<map name="ad3/dd2/classSoundSystem_ae50a87e355acc0f4de26c667c23ae794_icgraph" id="ad3/dd2/classSoundSystem_ae50a87e355acc0f4de26c667c23ae794_icgraph">
+<area shape="rect" title="Detiene el sonido asociado a una entidad." alt="" coords="821,84,1007,112"/>
+<area shape="rect" href="../../db/d46/classJuego.html#aa93a3afe0d6dce6cacc9297eea3c4cd8" title="Resetea el estado del juego para comenzar una nueva partida." alt="" coords="669,57,768,85"/>
+<area shape="poly" title=" " alt="" coords="805,86,768,80,769,75,805,80"/>
+<area shape="rect" href="../../dc/d18/classPintura.html#a68c3c1b9d1310467b003da53a212815b" title="Reinicia el estado de la escena para comenzar de nuevo." alt="" coords="664,109,773,137"/>
+<area shape="poly" title=" " alt="" coords="805,115,773,119,772,114,805,109"/>
+<area shape="rect" href="../../db/d46/classJuego.html#ad3764cd5ecf445dde7442cc7943fdb71" title="Comprueba el estado de la escena y actúa en consecuencia." alt="" coords="430,5,611,33"/>
+<area shape="poly" title=" " alt="" coords="654,57,576,36,577,31,655,52"/>
+<area shape="rect" href="../../db/d46/classJuego.html#a77756ff96c6f6649b6fb92ad934bb8e9" title="Inicia una nueva ronda." alt="" coords="448,57,594,85"/>
+<area shape="poly" title=" " alt="" coords="654,74,594,74,594,68,654,68"/>
+<area shape="rect" href="../../db/d46/classJuego.html#a6db57f3a38e5119333feb5cdb1d1dbdf" title="Actualiza la lógica del juego en cada frame." alt="" coords="184,5,367,33"/>
+<area shape="poly" title=" " alt="" coords="415,22,368,22,368,16,415,16"/>
+<area shape="rect" href="../../db/d46/classJuego.html#a74a8689a0513f13a8dfa6729bae77ada" title="Implementación del método virtual de Escena para actualización." alt="" coords="10,5,121,33"/>
+<area shape="poly" title=" " alt="" coords="168,22,121,22,121,16,168,16"/>
+<area shape="rect" href="../../dc/d18/classPintura.html#af87aeffd7a6ba10155d6f2ccbbc43abc" title="Comprueba el estado actual de la escena y eventos relacionados." alt="" coords="425,109,616,137"/>
+<area shape="poly" title=" " alt="" coords="649,126,617,126,617,120,649,120"/>
+<area shape="rect" href="../../dc/d18/classPintura.html#a487ca07d018dc57f85d412269c60c200" title="Actualiza la lógica de la escena cada frame." alt="" coords="174,109,377,137"/>
+<area shape="poly" title=" " alt="" coords="409,126,377,126,377,120,409,120"/>
+<area shape="rect" href="../../dc/d18/classPintura.html#ab540044881c291826aff5745d2523e2a" title="Actualiza la escena en cada frame." alt="" coords="5,109,126,137"/>
+<area shape="poly" title=" " alt="" coords="158,126,126,126,126,120,158,120"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="aff04c7b6634d7d71a765a41f1956f04b" name="aff04c7b6634d7d71a765a41f1956f04b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff04c7b6634d7d71a765a41f1956f04b">&#9670;&#160;</a></span>stopSoundById()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SoundSystem::stopSoundById </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>entityId</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Detiene el sonido de una entidad específica mediante su ID. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td>Referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </td></tr>
+    <tr><td class="paramname">entityId</td><td>ID numérico de la entidad. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa0a65085d1fd63461862ec94ed1b36df" name="aa0a65085d1fd63461862ec94ed1b36df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0a65085d1fd63461862ec94ed1b36df">&#9670;&#160;</a></span>unloadBank()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SoundSystem::unloadBank </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>bankPath</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Descarga un banco de sonidos. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bankPath</td><td>Ruta del archivo .bank a descargar. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d3/dd2/classSoundSystem_aa0a65085d1fd63461862ec94ed1b36df_cgraph.png" border="0" usemap="#ad3/dd2/classSoundSystem_aa0a65085d1fd63461862ec94ed1b36df_cgraph" alt=""/></div>
+<map name="ad3/dd2/classSoundSystem_aa0a65085d1fd63461862ec94ed1b36df_cgraph" id="ad3/dd2/classSoundSystem_aa0a65085d1fd63461862ec94ed1b36df_cgraph">
+<area shape="rect" title="Descarga un banco de sonidos." alt="" coords="5,29,201,57"/>
+<area shape="rect" href="../../d3/dd2/classSoundSystem.html#a0a85bb1ba5376a1e157e1e36b06ec281" title="Elimina el constructor de copia." alt="" coords="249,29,456,57"/>
+<area shape="poly" title=" " alt="" coords="201,40,233,40,233,46,201,46"/>
+<area shape="poly" title=" " alt="" coords="310,30,303,20,308,11,325,5,352,3,382,5,397,12,395,16,380,10,352,8,326,10,312,15,308,20,314,27"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="afbaf8d44642c47fedc169fc22bb1c077" name="afbaf8d44642c47fedc169fc22bb1c077"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbaf8d44642c47fedc169fc22bb1c077">&#9670;&#160;</a></span>unloadBanksForScene()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SoundSystem::unloadBanksForScene </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>sceneName</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>jsonPath</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Descarga todos los bancos asociados a una escena. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sceneName</td><td>Nombre de la escena. </td></tr>
+    <tr><td class="paramname">jsonPath</td><td>Ruta al archivo JSON. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a10eb7ea508d4a33d80c624d691cdc2d1" name="a10eb7ea508d4a33d80c624d691cdc2d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10eb7ea508d4a33d80c624d691cdc2d1">&#9670;&#160;</a></span>updateListener()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SoundSystem::updateListener </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../dd/dd4/classMiVector3.html">MiVector3</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>position</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="../../dd/dd4/classMiVector3.html">MiVector3</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>forward</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="../../dd/dd4/classMiVector3.html">MiVector3</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>up</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Actualiza la posición y orientación del oyente 3D. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">position</td><td>Posición del oyente. </td></tr>
+    <tr><td class="paramname">forward</td><td>Vector de dirección hacia adelante. </td></tr>
+    <tr><td class="paramname">up</td><td>Vector hacia arriba. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<hr/>La documentación de esta clase está generada de los siguientes archivos:<ul>
+<li>src/Sys/<a class="el" href="../../d7/d00/SoundSystem_8h_source.html">SoundSystem.h</a></li>
+<li>src/Sys/<b>SoundSystem.cpp</b></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="../../d3/dd2/classSoundSystem.html">SoundSystem</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

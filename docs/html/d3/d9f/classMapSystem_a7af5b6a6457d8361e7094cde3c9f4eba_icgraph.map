@@ -1,0 +1,9 @@
+<map id="MapSystem::setTileColor" name="MapSystem::setTileColor">
+<area shape="rect" id="Node000001" title="Asigna un color a una celda del mapa." alt="" coords="489,44,673,72"/>
+<area shape="rect" id="Node000002" href="$d4/d06/classExplosionController.html#a4c67cf54a90f1026efcbdd004d21c715" title="Calcula los bloques afectados por la explosión de una bomba." alt="" coords="264,5,412,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="473,47,412,40,413,34,474,42"/>
+<area shape="rect" id="Node000004" href="$df/d4d/classBombSystem.html#aec5cb9cc0166170571ffa266ed9654a5" title="Actualiza todas las bombas en el sistema." alt="" coords="235,74,441,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="474,74,442,78,441,73,473,69"/>
+<area shape="rect" id="Node000003" href="$d4/d06/classExplosionController.html#a5afd698dcef8d681a33d669688c600fb" title="Maneja la explosión de una bomba y su efecto en bloques destructibles." alt="" coords="5,5,187,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="248,30,187,30,187,25,248,25"/>
+</map>

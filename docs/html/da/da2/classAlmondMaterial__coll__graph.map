@@ -1,0 +1,8 @@
+<map id="AlmondMaterial" name="AlmondMaterial">
+<area shape="rect" id="Node000001" title="Representa un material en el sistema de renderizado, incluyendo colores y texturas." alt="" coords="10,532,162,1007"/>
+<area shape="rect" id="Node000002" href="$db/d82/classAlmondRecurso.html" title="AlmondRecurso Clase base abstracta para todos los recursos del sistema Almond." alt="" coords="5,5,155,145"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,160,87,532,81,532,78,160"/>
+<area shape="rect" id="Node000003" href="$df/dcd/classAlmondTextura.html" title="Declaración de la clase AlmondTextura, que representa una textura cargada en OpenGL." alt="" coords="102,194,248,467"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="114,158,127,193,122,195,109,159"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="150,468,140,516,135,515,145,466"/>
+</map>

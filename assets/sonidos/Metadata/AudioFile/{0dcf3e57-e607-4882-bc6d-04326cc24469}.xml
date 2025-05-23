@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{0dcf3e57-e607-4882-bc6d-04326cc24469}">
+		<property name="note">
+			<value>Obtenido desde banco de sonidos externo
+
+Tasa de bits: 19 kb/s
+
+APico: -12 dBFS</value>
+		</property>
 		<property name="assetPath">
 			<value>Externos/game over.ogg</value>
 		</property>

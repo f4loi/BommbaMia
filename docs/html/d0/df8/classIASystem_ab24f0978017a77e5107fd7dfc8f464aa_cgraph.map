@@ -1,0 +1,9 @@
+<map id="IASystem::puntosSeguridadCasilla" name="IASystem::puntosSeguridadCasilla">
+<area shape="rect" id="Node000001" title="Calcula el nivel de peligro o inseguridad de una casilla específica del mapa." alt="" coords="5,49,206,94"/>
+<area shape="rect" id="Node000002" href="$d0/df8/classIASystem.html#a93b17812f4700f24101c1b12e42eae12" title="Determina si el bloque en la posición dada del mapa es rompible." alt="" coords="272,5,469,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,49,281,34,282,39,207,54"/>
+<area shape="rect" id="Node000003" href="$d0/df8/classIASystem.html#ae2c5b00fe60774998ce89ed06d4a1365" title="Distancia Normalizada Calcula la distancia entre dos puntos+ Devuelve un valor entre 0&#45;1." alt="" coords="254,57,487,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="206,68,238,68,238,74,206,74"/>
+<area shape="rect" id="Node000004" href="$d0/df8/classIASystem.html#afbfd5ca3ce557f7fad552e6fdec8f09e" title="Verifica si una posición dada está dentro de los límites del mapa." alt="" coords="278,109,462,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="207,88,282,103,281,108,206,94"/>
+</map>

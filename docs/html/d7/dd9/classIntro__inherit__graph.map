@@ -1,0 +1,5 @@
+<map id="Intro" name="Intro">
+<area shape="rect" id="Node000001" title="&lt; Motor gráfico" alt="" coords="5,237,154,488"/>
+<area shape="rect" id="Node000002" href="$df/db9/classEscena.html" title="Clase base abstracta para una escena del juego." alt="" coords="7,5,153,189"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="82,204,82,237,77,237,77,204"/>
+</map>

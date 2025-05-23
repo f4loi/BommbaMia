@@ -1,0 +1,11 @@
+<map id="ExplosionController::procesarPowerUp" name="ExplosionController::procesarPowerUp">
+<area shape="rect" id="Node000001" title="Procesa la aparición de un power&#45;up tras la destrucción de un bloque." alt="" coords="5,88,154,132"/>
+<area shape="rect" id="Node000002" href="$dd/d5f/classEntityManager.html#a959581d07ed086abc2d9547f443b5a3b" title="Crea una nueva entidad." alt="" coords="202,5,405,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,85,156,63,201,42,220,35,222,40,203,47,158,67,119,89"/>
+<area shape="rect" id="Node000003" href="$dd/d5f/classEntityManager.html#a960984a2dad638a8745a24328ebb7c56" title="Asocia componentes a una entidad." alt="" coords="202,57,405,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="153,97,186,93,186,98,154,102"/>
+<area shape="rect" id="Node000004" href="$d3/d9f/classMapSystem.html#a313118a40420890a16c09d9ba245d067" title="Devuelve una referencia al mapa completo (matriz de celdas)." alt="" coords="226,125,381,153"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="154,117,211,124,210,130,154,122"/>
+<area shape="rect" id="Node000005" href="$d3/d9f/classMapSystem.html#a805063b2ef1941c7b0de0c6cf73f531e" title="Modifica el valor de una celda del mapa." alt="" coords="228,177,378,205"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="128,130,203,162,228,170,226,175,201,167,126,135"/>
+</map>

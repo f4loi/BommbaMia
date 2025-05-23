@@ -1,0 +1,8 @@
+<map id="FisicaSystem::atacarFoco" name="FisicaSystem::atacarFoco">
+<area shape="rect" id="Node000001" title="Estunea al personaje que tiene como objetivo." alt="" coords="443,31,629,58"/>
+<area shape="rect" id="Node000002" href="$dc/d4d/classFisicaSystem.html#a30a6cc970ef8cc2f08596350de526c65" title="Controla el tiempo de carga del ataque de estuneo de los NPCs." alt="" coords="214,5,395,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="427,35,395,32,396,26,428,30"/>
+<area shape="rect" id="Node000003" href="$dc/d4d/classFisicaSystem.html#ab243d0b024f2075f8d1616f49a5e2c4f" title="Actualiza todas las físicas." alt="" coords="5,31,166,58"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="427,47,166,47,166,42,427,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="198,34,166,38,166,33,198,29"/>
+</map>

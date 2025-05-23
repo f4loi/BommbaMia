@@ -1,0 +1,8 @@
+<map id="fisicaComponent" name="fisicaComponent">
+<area shape="rect" id="Node000001" title="Componente que contiene los datos físicos de una entidad." alt="" coords="5,403,173,721"/>
+<area shape="rect" id="Node000002" href="$dd/dd4/classMiVector3.html" title="MiVector3 representa un vector tridimensional con componentes en X, Y y Z." alt="" coords="33,5,146,167"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="87,167,83,249,83,386,78,386,78,249,81,167"/>
+<area shape="rect" id="Node000003" href="$d2/d4a/structBoundingBOX.html" title="Representa una caja delimitadora (Bounding Box) en el espacio 3D." alt="" coords="133,249,232,321"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="129,166,161,233,157,235,125,168"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="173,322,151,388,146,386,168,320"/>
+</map>

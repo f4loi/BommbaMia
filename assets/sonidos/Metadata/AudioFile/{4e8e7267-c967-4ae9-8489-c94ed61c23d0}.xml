@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{4e8e7267-c967-4ae9-8489-c94ed61c23d0}">
+		<property name="note">
+			<value>Obtencion: Grabado en el estudio, masticando un macarron crudo
+
+Tasa de bits: 35 kb/s
+
+APico: -9 dBFS</value>
+		</property>
 		<property name="assetPath">
 			<value>Grabados/macarrones.ogg</value>
 		</property>

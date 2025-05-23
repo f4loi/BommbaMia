@@ -1,0 +1,63 @@
+<map id="ElMotorRaylib::gameRender" name="ElMotorRaylib::gameRender">
+<area shape="rect" id="Node000001" title="Inicializa todos los elementos del juego, incluyendo mapa, entidades, HUD y efectos visuales...." alt="" coords="5,440,209,468"/>
+<area shape="rect" id="Node000002" href="$d0/d4c/classElMotorRaylib.html#aa3b9f79d7e95200b74804f7d22f97d26" title="Activa o desactiva el pintado del debugger (se activa al presionar la tecla Q)." alt="" coords="280,56,490,101"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,440,119,379,144,291,163,242,188,194,218,150,255,111,265,103,268,108,258,115,222,153,192,197,168,244,149,292,124,381,113,441"/>
+<area shape="rect" id="Node000003" href="$d0/d4c/classElMotorRaylib.html#a1828280124455421b7fc0bb249ccb58f" title="Inicializa y añade las entidades a dibujar al motor grafico (jugador, bomba, bloque destructible etc...." alt="" coords="281,124,490,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="109,439,123,388,151,314,170,274,194,235,222,199,255,168,274,156,276,161,258,172,226,203,198,238,175,277,156,316,128,389,114,441"/>
+<area shape="rect" id="Node000007" href="$d0/d4c/classElMotorRaylib.html#a72aa86ef86ef42f74dcb7feb03793bbc" title="Devuelve el deltaTime fijo para cálculos constantes." alt="" coords="860,175,1104,203"/>
+<area shape="poly" id="edge19_Node000001_Node000007" title=" " alt="" coords="114,439,135,406,166,363,207,319,255,281,327,245,403,217,481,197,561,183,639,175,713,171,845,173,845,179,714,177,639,180,561,189,483,202,404,222,329,250,258,286,211,323,170,366,139,409,119,442"/>
+<area shape="rect" id="Node000008" href="$d0/d4c/classElMotorRaylib.html#a1bed85ee6abe62fd2fbd954185e0e89b" title="Renderiza el HUD del juego, incluyendo un contador de tiempo y otros elementos gráficos." alt="" coords="292,410,478,438"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="209,440,276,433,277,438,209,446"/>
+<area shape="rect" id="Node000012" href="$d0/d4c/classElMotorRaylib.html#ad35bf6e1f5235d9baa3d8df7a98c149e" title="Renderiza el HUD del juego en modo pintura, incluyendo un contador de tiempo y otros elementos gráfic..." alt="" coords="292,461,478,506"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="209,462,277,470,276,475,209,468"/>
+<area shape="rect" id="Node000013" href="$d0/d4c/classElMotorRaylib.html#a5e78218785c98efc81d40c0c84af1cfd" title="Carga el mapa, bloques no destruibles al arbol de escenas." alt="" coords="287,530,484,558"/>
+<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="138,466,193,491,257,516,285,523,283,528,256,521,190,496,136,471"/>
+<area shape="rect" id="Node000014" href="$d0/d4c/classElMotorRaylib.html#a095e7f7da020781dd6390e6f2aea9f39" title="Controla y dibuja la cuenta regresiva inicial (3, 2, 1...)." alt="" coords="582,347,792,391"/>
+<area shape="poly" id="edge17_Node000001_Node000014" title=" " alt="" coords="137,438,192,415,256,396,336,382,418,373,566,365,567,371,418,378,337,387,257,401,193,420,139,443"/>
+<area shape="rect" id="Node000015" href="$d3/d9f/classMapSystem.html#a313118a40420890a16c09d9ba245d067" title="Devuelve una referencia al mapa completo (matriz de celdas)." alt="" coords="308,582,463,610"/>
+<area shape="poly" id="edge20_Node000001_Node000015" title=" " alt="" coords="124,467,179,516,217,544,258,567,294,579,292,584,256,571,214,548,176,520,120,470"/>
+<area shape="rect" id="Node000016" href="$d0/d4c/classElMotorRaylib.html#a22ffbd79890c2a42dfe1cf590c71bb54" title="Muestra las instrucciones con animación." alt="" coords="257,295,514,323"/>
+<area shape="poly" id="edge21_Node000001_Node000016" title=" " alt="" coords="124,438,181,395,255,349,314,326,316,331,258,354,184,399,127,442"/>
+<area shape="rect" id="Node000018" href="$d0/d4c/classElMotorRaylib.html#a27b4ae3a980f78e281d570de7330fdb7" title="Pinta los tiles del mapa en el modo pintura, carga los modelos al arbol dependiendo del mapa." alt="" coords="272,634,499,662"/>
+<area shape="poly" id="edge25_Node000001_Node000018" title=" " alt="" coords="119,467,139,499,171,541,211,583,258,619,271,625,269,630,255,623,207,587,167,544,135,502,114,470"/>
+<area shape="rect" id="Node000020" href="$d0/d4c/classElMotorRaylib.html#af5b54cd8076f598b096f52f28d23ea0e" title="Carga las decoraciones del entorno de juego de modo pintura al arbol de escenas del motor." alt="" coords="262,686,508,714"/>
+<area shape="poly" id="edge27_Node000001_Node000020" title=" " alt="" coords="116,467,133,508,163,564,205,622,230,649,258,671,268,677,265,681,255,675,226,652,201,626,159,567,129,511,111,469"/>
+<area shape="rect" id="Node000027" href="$d0/d4c/classElMotorRaylib.html#a93cff0f4dcbec2794bfd9b2e9b74edf3" title="Carga las decoraciones del entorno de juego de modo clasico al arbol de escenas del motor." alt="" coords="262,737,508,782"/>
+<area shape="poly" id="edge34_Node000001_Node000027" title=" " alt="" coords="114,468,129,517,158,586,177,623,200,660,227,694,258,723,264,727,261,731,255,727,223,697,196,663,172,626,153,588,124,519,109,469"/>
+<area shape="rect" id="Node000004" href="$d0/d4c/classElMotorRaylib.html#ac71d6c0e3d562610252a7e8a72007221" title="Inicializa las partículas que indiquemos como particulas de humo." alt="" coords="582,74,792,102"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="472,121,585,102,586,107,472,127"/>
+<area shape="rect" id="Node000005" href="$dc/d4d/classFisicaSystem.html#a12f146e2eddd6e93205e75178b1bd243" title="Devuelve todos los rastros de explosión activos en el juego." alt="" coords="588,5,787,50"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="488,122,513,111,527,99,536,87,545,73,560,60,572,54,575,58,564,65,549,77,540,90,531,103,515,115,490,126"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="491,142,813,168,845,171,845,176,812,173,490,148"/>
+<area shape="rect" id="Node000006" href="$dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="885,5,1079,50"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="787,25,869,25,869,30,787,30"/>
+<area shape="rect" id="Node000009" href="$d0/d4c/classElMotorRaylib.html#af7d5ab047925154f8091d9eebd8b3504" title="Dibuja una textura 2D con nombre específico.Pinta sprites como en el hud." alt="" coords="874,415,1090,443"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="479,422,859,425,858,431,479,427"/>
+<area shape="rect" id="Node000010" href="$d0/d4c/classElMotorRaylib.html#aafc7815878839cde07b537a0be874fc7" title="Renderiza el tiempo restante del juego en pantalla." alt="" coords="586,517,788,562"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="477,436,515,446,581,475,639,507,636,512,578,480,513,452,476,441"/>
+<area shape="poly" id="edge11_Node000010_Node000009" title=" " alt="" coords="759,514,811,496,932,447,934,452,813,501,761,519"/>
+<area shape="rect" id="Node000011" href="$d0/d4c/classElMotorRaylib.html#aa519a9943b042b4cf92fa5c34dea8b0f" title="Dibuja texto en pantalla.Esta funcion se usaba con raylib." alt="" coords="877,542,1087,570"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="789,542,862,546,861,552,788,548"/>
+<area shape="poly" id="edge14_Node000012_Node000009" title=" " alt="" coords="479,473,858,438,859,443,479,478"/>
+<area shape="poly" id="edge15_Node000012_Node000010" title=" " alt="" coords="479,498,571,516,570,521,478,504"/>
+<area shape="poly" id="edge13_Node000012_Node000011" title=" " alt="" coords="480,499,516,516,531,531,540,546,548,560,563,572,609,588,657,598,706,602,755,601,847,589,922,572,924,577,848,594,756,606,706,607,656,603,607,594,561,577,544,564,535,549,527,534,512,521,477,504"/>
+<area shape="poly" id="edge18_Node000014_Node000009" title=" " alt="" coords="793,388,896,409,895,414,792,393"/>
+<area shape="poly" id="edge24_Node000016_Node000009" title=" " alt="" coords="515,299,584,300,659,304,737,314,813,332,852,346,890,365,951,404,948,408,887,370,850,351,812,337,736,320,659,310,584,305,514,304"/>
+<area shape="rect" id="Node000017" href="$d0/d4c/classElMotorRaylib.html#ab441268753556913f75bb90ac41db3fa" title="Ejecuta la animación de inicio del juego.Modifica los valores de la camara." alt="" coords="593,227,781,271"/>
+<area shape="poly" id="edge22_Node000016_Node000017" title=" " alt="" coords="458,292,577,268,578,273,459,297"/>
+<area shape="poly" id="edge23_Node000017_Node000007" title=" " alt="" coords="781,227,895,204,896,209,782,232"/>
+<area shape="rect" id="Node000019" href="$d3/d9f/classMapSystem.html#a8956a0f3a43d4d669fc51d9b9b02c176" title="Obtiene una referencia constante a la matriz de colores del mapa." alt="" coords="592,636,782,664"/>
+<area shape="poly" id="edge26_Node000018_Node000019" title=" " alt="" coords="499,646,577,647,577,652,499,651"/>
+<area shape="rect" id="Node000021" href="$d5/dcc/classBellotaEngine.html#adad7789f3e719a38a91d3bf6979a314d" title="Carga y posiciona una decoración 3D en el mapa del juego.Las carga en el tile dependiendo de la zona ..." alt="" coords="562,688,812,716"/>
+<area shape="poly" id="edge28_Node000020_Node000021" title=" " alt="" coords="509,698,546,698,546,704,509,703"/>
+<area shape="rect" id="Node000022" href="$db/ddb/classAlmondNode.html#a2f5019b27b2cd41a5e07247b57768aaa" title="Obtiene la entidad asociada." alt="" coords="890,610,1074,638"/>
+<area shape="poly" id="edge29_Node000021_Node000022" title=" " alt="" coords="770,685,811,673,835,661,859,648,886,639,888,644,861,653,838,665,813,678,771,691"/>
+<area shape="rect" id="Node000023" href="$db/ddb/classAlmondNode.html#a256ae12eb51e5a60390d77f390e3fff8" title="Asigna una nueva entidad al nodo puede ser de diferentes tipos, camara,luz,modelo,..." alt="" coords="891,662,1073,690"/>
+<area shape="poly" id="edge30_Node000021_Node000023" title=" " alt="" coords="813,688,875,683,876,688,813,694"/>
+<area shape="rect" id="Node000024" href="$db/ddb/classAlmondNode.html#ac0e25c66918b3a444722f1a6ed4f78ca" title="Asigna el valor de la rotacion &quot;manualmente&quot;." alt="" coords="887,714,1077,742"/>
+<area shape="poly" id="edge31_Node000021_Node000024" title=" " alt="" coords="813,710,872,716,871,721,813,716"/>
+<area shape="rect" id="Node000025" href="$db/ddb/classAlmondNode.html#a482cdd9a2b2d01c9f755e39d96f40b97" title="Suma el valor recibido a la traslacion que ya tenia el modelo." alt="" coords="896,766,1068,794"/>
+<area shape="poly" id="edge32_Node000021_Node000025" title=" " alt="" coords="735,714,861,750,898,759,896,764,860,756,733,719"/>
+<area shape="rect" id="Node000026" href="$db/ddb/classAlmondNode.html#a4c35736be731a11bcb90bbd991c8d678" title="Constructor por defecto." alt="" coords="1152,766,1349,794"/>
+<area shape="poly" id="edge33_Node000025_Node000026" title=" " alt="" coords="1068,777,1136,777,1136,782,1068,782"/>
+</map>

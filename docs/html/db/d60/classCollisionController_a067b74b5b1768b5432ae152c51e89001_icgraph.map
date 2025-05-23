@@ -1,0 +1,7 @@
+<map id="CollisionController::getPosicionesCubosBordes" name="CollisionController::getPosicionesCubosBordes">
+<area shape="rect" id="Node000001" title="Obtiene posiciones de los bordes del mapa." alt="" coords="410,5,614,50"/>
+<area shape="rect" id="Node000002" href="$db/d60/classCollisionController.html#a9ada9d1db609fc270c57227f58ee9244" title="Verifica si el jugador colisiona con los bordes del mapa." alt="" coords="209,5,362,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="395,30,362,30,362,25,395,25"/>
+<area shape="rect" id="Node000003" href="$d0/d78/classMovementController.html#ab9b48898f8d2f869b9eee20b47420232" title="Mueve el foco o entidad actualizando velocidades y posiciones con input." alt="" coords="5,5,161,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="193,30,161,30,161,25,193,25"/>
+</map>

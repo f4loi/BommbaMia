@@ -1,0 +1,100 @@
+<map id="EntityManager::getEntitiesByType" name="EntityManager::getEntitiesByType">
+<area shape="rect" id="Node000001" title="Devuelve todas las entidades de un tipo específico." alt="" coords="1358,385,1552,430"/>
+<area shape="rect" id="Node000002" href="$d4/d06/classExplosionController.html#a27d07fccdf7d299958fb82f45e4acd62" title="Actualiza los rastros de explosión, eliminando aquellos cuya duración ha expirado." alt="" coords="1091,5,1290,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1445,370,1431,306,1405,225,1387,184,1365,143,1339,105,1308,71,1281,53,1284,48,1312,67,1343,101,1370,140,1392,181,1410,224,1436,304,1451,369"/>
+<area shape="rect" id="Node000003" href="$dc/d4d/classFisicaSystem.html#a9a2042660e45691226db1d90e9867417" title="Estunea al personaje que tiene como objetivo." alt="" coords="1097,124,1284,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1439,372,1420,325,1392,272,1355,218,1333,194,1308,173,1276,155,1278,150,1312,168,1337,190,1359,214,1397,269,1425,323,1444,369"/>
+<area shape="rect" id="Node000004" href="$dc/d4d/classFisicaSystem.html#a30a6cc970ef8cc2f08596350de526c65" title="Controla el tiempo de carga del ataque de estuneo de los NPCs." alt="" coords="827,74,1009,102"/>
+<area shape="poly" id="edge13_Node000001_Node000004" title=" " alt="" coords="1445,371,1431,312,1405,241,1387,205,1365,171,1339,140,1309,115,1287,105,1257,97,1179,88,1092,85,1009,86,1009,81,1092,80,1180,82,1258,92,1288,100,1311,111,1343,137,1370,168,1392,202,1410,239,1436,310,1450,369"/>
+<area shape="rect" id="Node000006" href="$d4/d06/classExplosionController.html#a5afd698dcef8d681a33d669688c600fb" title="Maneja la explosión de una bomba y su efecto en bloques destructibles." alt="" coords="558,196,739,241"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="1434,373,1414,337,1386,298,1350,260,1309,231,1237,202,1161,183,1083,172,1005,169,930,172,859,179,740,199,739,193,858,174,929,167,1005,164,1084,167,1162,178,1239,197,1311,227,1354,256,1390,294,1418,334,1439,370"/>
+<area shape="rect" id="Node000007" href="$d4/d06/classExplosionController.html#a4c67cf54a90f1026efcbdd004d21c715" title="Calcula los bloques afectados por la explosión de una bomba." alt="" coords="844,227,992,271"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="1429,375,1379,316,1346,289,1309,267,1269,253,1228,243,1143,233,1062,233,993,239,992,234,1062,228,1143,228,1229,238,1271,248,1311,263,1349,284,1382,313,1433,371"/>
+<area shape="rect" id="Node000008" href="$d4/d06/classExplosionController.html#a9ef15d6a58509e8106e160d1c0369011" title="Verifica si la explosión alcanza otra bomba." alt="" coords="1083,277,1298,322"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="1399,380,1309,337,1276,325,1278,320,1311,332,1402,375"/>
+<area shape="rect" id="Node000009" href="$d4/d06/classExplosionController.html#a1ee1054679aa7f79853a2ccf1281eb73" title="Verifica si una explosión alcanza a un personaje o un rastro de fuego." alt="" coords="1071,347,1310,391"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="1342,394,1310,389,1311,384,1343,389"/>
+<area shape="rect" id="Node000010" href="$d4/d06/classExplosionController.html#a63efceb9238ec80129ac728f7638e22a" title="Verifica colisiones entre personajes (jugador o NPC) y rastros de explosión." alt="" coords="1096,416,1285,477"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="1343,427,1286,435,1285,430,1342,421"/>
+<area shape="rect" id="Node000011" href="$db/d60/classCollisionController.html#addb080e30543206bb3656a1b73049853" title="Verifica si una bounding box colisiona con bloques destruibles." alt="" coords="1115,501,1266,546"/>
+<area shape="poly" id="edge14_Node000001_Node000011" title=" " alt="" coords="1408,441,1362,467,1311,491,1267,507,1265,502,1309,487,1359,462,1405,436"/>
+<area shape="rect" id="Node000017" href="$d0/df8/classIASystem.html#abf6b2705d9cd5813e50053d2eba664e5" title="Calcula una medida de influencia de los power&#45;ups cercanos sobre una entidad." alt="" coords="1086,639,1294,667"/>
+<area shape="poly" id="edge22_Node000001_Node000017" title=" " alt="" coords="1443,446,1423,489,1395,539,1357,589,1312,630,1291,641,1289,636,1308,625,1354,585,1390,536,1418,487,1438,444"/>
+<area shape="rect" id="Node000022" href="$db/d60/classCollisionController.html#aa94614e8ab622e42f58e36e5d0e6cef3" title="Empuja la bomba en una dirección hasta que colisiona." alt="" coords="1120,571,1261,615"/>
+<area shape="poly" id="edge27_Node000001_Node000022" title=" " alt="" coords="1431,444,1381,504,1348,534,1311,561,1262,582,1260,577,1309,556,1344,530,1377,500,1427,441"/>
+<area shape="rect" id="Node000024" href="$dc/d4d/classFisicaSystem.html#a12f146e2eddd6e93205e75178b1bd243" title="Devuelve todos los rastros de explosión activos en el juego." alt="" coords="1091,691,1290,735"/>
+<area shape="poly" id="edge30_Node000001_Node000024" title=" " alt="" coords="1447,446,1429,498,1402,562,1363,626,1339,655,1312,680,1292,693,1289,689,1308,676,1335,651,1358,622,1397,559,1424,497,1442,444"/>
+<area shape="rect" id="Node000045" href="$db/d60/classCollisionController.html#a8e8bd3c55c40115a5cd7d93f31bda1b1" title="Verifica colisiones de personajes con power&#45;ups y llama a las funciones para que se le aplique." alt="" coords="1120,760,1261,805"/>
+<area shape="poly" id="edge51_Node000001_Node000045" title=" " alt="" coords="1451,446,1437,511,1412,593,1394,636,1371,677,1344,716,1312,750,1288,765,1262,775,1260,770,1286,760,1308,746,1340,712,1367,674,1389,633,1407,591,1432,510,1446,445"/>
+<area shape="rect" id="Node000046" href="$d0/df8/classIASystem.html#a838039b7e8d038186456f020a3e091bf" title="Evalúa las casillas del mapa en función de un objetivo determinado y selecciona la mejor ruta mediant..." alt="" coords="1096,828,1284,856"/>
+<area shape="poly" id="edge52_Node000001_Node000046" title=" " alt="" coords="1455,446,1446,524,1424,625,1405,679,1381,730,1350,778,1312,819,1286,835,1283,830,1308,815,1346,774,1376,727,1400,677,1419,624,1441,524,1450,445"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1097,124,996,105,997,100,1098,118"/>
+<area shape="rect" id="Node000005" href="$dc/d4d/classFisicaSystem.html#ab243d0b024f2075f8d1616f49a5e2c4f" title="Actualiza todas las físicas." alt="" coords="568,94,728,122"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="1082,135,729,115,729,110,1082,130"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="812,98,729,104,728,99,812,93"/>
+<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="828,242,739,231,740,226,829,236"/>
+<area shape="poly" id="edge10_Node000008_Node000007" title=" " alt="" coords="1067,280,992,265,993,260,1068,274"/>
+<area shape="rect" id="Node000012" href="$db/d60/classCollisionController.html#afb6fc330b42f05c8c607d94086b805f2" title="Verifica si una bounding box colisiona con bloques del mapa (bloques destruibles, indetsruibles y bom..." alt="" coords="838,447,998,491"/>
+<area shape="poly" id="edge15_Node000011_Node000012" title=" " alt="" coords="1099,508,998,488,999,482,1100,503"/>
+<area shape="rect" id="Node000013" href="$db/d60/classCollisionController.html#a3f2ec28450687559edeaa7a27984b49f" title="Verifica si una entidad colisiona con bloques (bloques destruibles, indetsruibles y bombas) del mapa." alt="" coords="568,532,728,577"/>
+<area shape="poly" id="edge16_Node000011_Node000013" title=" " alt="" coords="1100,531,729,552,729,547,1100,526"/>
+<area shape="rect" id="Node000014" href="$d0/d78/classMovementController.html#a93e94e03403a3931128bef20ada610f2" title="Ajusta el movimiento lateral del Player cuando choca (divide la siguienteBB en mitades izquierda/dere..." alt="" coords="250,472,466,517"/>
+<area shape="poly" id="edge17_Node000013_Node000014" title=" " alt="" coords="552,537,465,519,466,514,553,532"/>
+<area shape="rect" id="Node000015" href="$d0/d78/classMovementController.html#a633c1f1d76294f37fe02a8a04d728790" title="Mueve al Player por teclado (Arriba, abajo, izquierda, derecha)" alt="" coords="5,532,185,577"/>
+<area shape="poly" id="edge21_Node000013_Node000015" title=" " alt="" coords="553,557,185,557,185,552,553,552"/>
+<area shape="rect" id="Node000016" href="$d0/d78/classMovementController.html#a8ccbb46d8295eb3e2a5fc407104b11c3" title="Ajusta el movimiento vertical del Player cuando choca (divide la siguienteBB en mitades arriba/abajo)..." alt="" coords="248,592,468,637"/>
+<area shape="poly" id="edge19_Node000013_Node000016" title=" " alt="" coords="553,577,468,594,467,589,552,571"/>
+<area shape="poly" id="edge18_Node000014_Node000015" title=" " alt="" coords="243,523,186,536,185,531,242,518"/>
+<area shape="poly" id="edge20_Node000016_Node000015" title=" " alt="" coords="242,591,185,577,186,572,243,585"/>
+<area shape="rect" id="Node000018" href="$d0/df8/classIASystem.html#a96cab227a1a8b50d36bb880f8d554c26" title="Ejecuta un paso individual de la actualización de la IA del NPC. Parte del Scheduling." alt="" coords="852,635,984,663"/>
+<area shape="poly" id="edge23_Node000017_Node000018" title=" " alt="" coords="1070,654,985,653,985,647,1070,649"/>
+<area shape="rect" id="Node000020" href="$d0/df8/classIASystem.html#a53d2bb061b9f86d5e58f1b22445c35ee" title="Ejecuta un paso individual de la actualización de la IA del NPC. Parte del Scheduling." alt="" coords="829,687,1007,715"/>
+<area shape="poly" id="edge25_Node000017_Node000020" title=" " alt="" coords="1093,673,1001,689,1000,684,1092,668"/>
+<area shape="rect" id="Node000019" href="$d0/df8/classIASystem.html#a9730048e7d7487779077896cb7d7aa2c" title="Ejecuta la IA del NPC en un intervalo de tiempo limitado (slice). Parte del Scheduling." alt="" coords="554,627,742,655"/>
+<area shape="poly" id="edge24_Node000018_Node000019" title=" " alt="" coords="836,649,743,646,743,641,836,644"/>
+<area shape="rect" id="Node000021" href="$d0/df8/classIASystem.html#a6ccb266b1f7a28409129e7891034dc18" title="Ejecuta la IA del NPC en un intervalo de tiempo limitado (slice). Parte del Scheduling para el modo p..." alt="" coords="554,679,742,723"/>
+<area shape="poly" id="edge26_Node000020_Node000021" title=" " alt="" coords="813,704,743,704,743,698,813,698"/>
+<area shape="rect" id="Node000023" href="$db/d60/classCollisionController.html#ae41e9f7d359a8145af7db2b552da094b" title="Verifica si hay colisión entre jugador y bombas." alt="" coords="836,567,1000,611"/>
+<area shape="poly" id="edge28_Node000022_Node000023" title=" " alt="" coords="1104,594,1000,593,1000,588,1104,589"/>
+<area shape="poly" id="edge29_Node000023_Node000013" title=" " alt="" coords="820,579,728,567,729,562,821,574"/>
+<area shape="rect" id="Node000025" href="$d0/d4c/classElMotorRaylib.html#a1828280124455421b7fc0bb249ccb58f" title="Inicializa y añade las entidades a dibujar al motor grafico (jugador, bomba, bloque destructible etc...." alt="" coords="813,880,1023,908"/>
+<area shape="poly" id="edge31_Node000024_Node000025" title=" " alt="" coords="1082,745,1072,750,1027,782,988,818,932,882,928,878,984,814,1024,777,1069,745,1080,740"/>
+<area shape="rect" id="Node000026" href="$d0/d4c/classElMotorRaylib.html#a183e24855186dd62b72913274eab76be" title="Renderiza el menú de controles del juego." alt="" coords="558,1023,738,1067"/>
+<area shape="poly" id="edge32_Node000025_Node000026" title=" " alt="" coords="893,921,837,967,803,991,767,1013,739,1025,737,1020,764,1008,800,987,834,963,889,917"/>
+<area shape="rect" id="Node000029" href="$d0/d4c/classElMotorRaylib.html#a153fa64a90c018435814133e939e2e8e" title="Renderiza la pantalla de derrota." alt="" coords="531,1091,765,1119"/>
+<area shape="poly" id="edge35_Node000025_Node000029" title=" " alt="" coords="904,924,882,960,851,1003,812,1046,767,1082,744,1093,742,1088,764,1077,809,1042,847,1000,878,957,900,921"/>
+<area shape="rect" id="Node000032" href="$d0/d4c/classElMotorRaylib.html#ab560a86ca378741c2eee692ff35e2ecc" title="Inicializa todos los elementos del juego, incluyendo mapa, entidades, HUD y efectos visuales...." alt="" coords="546,747,750,775"/>
+<area shape="poly" id="edge38_Node000025_Node000032" title=" " alt="" coords="888,872,833,830,799,808,764,790,730,778,731,773,766,785,802,804,836,825,891,868"/>
+<area shape="rect" id="Node000033" href="$d0/d4c/classElMotorRaylib.html#a95efb4efa9c5d1392232906188cbf1a7" title="Renderiza el menú principal del juego." alt="" coords="546,799,750,827"/>
+<area shape="poly" id="edge39_Node000025_Node000033" title=" " alt="" coords="866,877,765,842,718,830,719,825,766,837,868,872"/>
+<area shape="rect" id="Node000036" href="$d0/d4c/classElMotorRaylib.html#ae714dac8d54b477a13c57530b421dbce" title="Renderiza el menú de opciones." alt="" coords="536,851,760,879"/>
+<area shape="poly" id="edge42_Node000025_Node000036" title=" " alt="" coords="798,884,760,880,761,875,798,879"/>
+<area shape="rect" id="Node000039" href="$d0/d4c/classElMotorRaylib.html#a79e5a4cadbdf263425421a4da42357a3" title="Renderiza la pantalla de selección de personajes." alt="" coords="557,903,739,947"/>
+<area shape="poly" id="edge45_Node000025_Node000039" title=" " alt="" coords="798,911,740,917,739,912,798,905"/>
+<area shape="rect" id="Node000042" href="$d0/d4c/classElMotorRaylib.html#ab985eecd9d8a79ff263dad759797347a" title="Renderiza la pantalla de victoria." alt="" coords="554,971,743,999"/>
+<area shape="poly" id="edge48_Node000025_Node000042" title=" " alt="" coords="875,918,824,941,766,962,726,973,725,968,765,957,822,936,873,913"/>
+<area shape="rect" id="Node000027" href="$de/d73/classControles.html#acb07303cabfe33c51c37cc2e0b2fa41e" title="Renderiza la escena del menú de controles." alt="" coords="264,1023,452,1067"/>
+<area shape="poly" id="edge33_Node000026_Node000027" title=" " alt="" coords="542,1048,453,1048,453,1042,542,1042"/>
+<area shape="rect" id="Node000028" href="$de/d73/classControles.html#a6a8bf4aaca60358be713a0f0cdbd92ee" title="Renderiza la escena." alt="" coords="28,1031,162,1059"/>
+<area shape="poly" id="edge34_Node000027_Node000028" title=" " alt="" coords="248,1048,162,1048,162,1042,248,1042"/>
+<area shape="rect" id="Node000030" href="$dc/d53/classGameOver.html#a9e16f36510135474d199b5da4c3f9ebc" title="Renderiza la escena Game Over." alt="" coords="233,1091,483,1119"/>
+<area shape="poly" id="edge36_Node000029_Node000030" title=" " alt="" coords="516,1108,483,1108,483,1102,516,1102"/>
+<area shape="rect" id="Node000031" href="$dc/d53/classGameOver.html#aa14a67db1222028a9af82a9f05842b24" title="Implementación del método virtual de Escena para renderizado." alt="" coords="24,1091,166,1119"/>
+<area shape="poly" id="edge37_Node000030_Node000031" title=" " alt="" coords="217,1108,166,1108,166,1102,217,1102"/>
+<area shape="rect" id="Node000034" href="$d8/ddb/classMenu.html#acd82265d8fe0b4b6e1bae1439794d258" title="Renderiza todos los elementos visuales del menú. Se llama en cada frame después de la actualización." alt="" coords="267,799,449,827"/>
+<area shape="poly" id="edge40_Node000033_Node000034" title=" " alt="" coords="531,816,450,816,450,810,531,810"/>
+<area shape="rect" id="Node000035" href="$d8/ddb/classMenu.html#adc427e240092c292e74648d25be9c912" title="Método virtual sobrescrito de Escena. Renderiza el menú en cada frame." alt="" coords="41,799,149,827"/>
+<area shape="poly" id="edge41_Node000034_Node000035" title=" " alt="" coords="251,816,149,816,149,810,251,810"/>
+<area shape="rect" id="Node000037" href="$d6/d29/classAjustes.html#ad00b5dfa429194b458487d970184ec96" title="Renderiza el menú de ajustes en pantalla." alt="" coords="255,851,461,879"/>
+<area shape="poly" id="edge43_Node000036_Node000037" title=" " alt="" coords="521,868,462,868,462,862,521,862"/>
+<area shape="rect" id="Node000038" href="$d6/d29/classAjustes.html#a740ca35ca8927bdbd81d332861047d13" title="Renderiza la escena." alt="" coords="35,851,155,879"/>
+<area shape="poly" id="edge44_Node000037_Node000038" title=" " alt="" coords="239,868,155,868,155,862,239,862"/>
+<area shape="rect" id="Node000040" href="$d7/d0d/classSelecPersonajes.html#aebe294b48c6c0e172d73d9e5d525d1d2" title="Renderiza los elementos visuales de la escena." alt="" coords="255,903,460,947"/>
+<area shape="poly" id="edge46_Node000039_Node000040" title=" " alt="" coords="541,928,461,928,461,922,541,922"/>
+<area shape="rect" id="Node000041" href="$d7/d0d/classSelecPersonajes.html#acaf0bc796276d32cda8555ea138c8d56" title="Renderizado de la escena." alt="" coords="6,911,184,939"/>
+<area shape="poly" id="edge47_Node000040_Node000041" title=" " alt="" coords="240,928,184,928,184,922,240,922"/>
+<area shape="rect" id="Node000043" href="$df/d80/classWin.html#a62c108598af547d0cc172b47799f4cb2" title="Renderiza todos los elementos visuales del menú de victoria." alt="" coords="278,971,438,999"/>
+<area shape="poly" id="edge49_Node000042_Node000043" title=" " alt="" coords="538,988,438,988,438,982,538,982"/>
+<area shape="rect" id="Node000044" href="$df/d80/classWin.html#ab69f2cac2cabd30edb42db0216a07b77" title="Renderiza la escena de victoria (sobrescribe Escena::render)." alt="" coords="47,971,143,999"/>
+<area shape="poly" id="edge50_Node000043_Node000044" title=" " alt="" coords="262,988,144,988,144,982,262,982"/>
+</map>

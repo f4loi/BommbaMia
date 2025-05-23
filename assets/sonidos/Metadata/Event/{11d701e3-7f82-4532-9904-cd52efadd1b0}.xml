@@ -65,7 +65,7 @@ Hemos combinado dos efectos para obtenerlo.</value>
 			<destination>{0632a7a8-2afc-41b0-ab96-6d9726b2594c}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{3da19f8d-52cd-4ea1-b520-c558d94d43ab}</destination>
+			<destination>{e0b6f322-95e4-457f-a20d-db861dd0bb37}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{39b2e8c1-fde5-40f8-a188-0a63d6b14be7}" />

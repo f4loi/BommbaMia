@@ -1,0 +1,11 @@
+<map id="src/Sys/GameplaySystem.h" name="src/Sys/GameplaySystem.h">
+<area shape="rect" id="Node000001" title="Sistema encargado de gestionar la lógica principal del juego." alt="" coords="318,5,518,33"/>
+<area shape="rect" id="Node000002" href="$d0/dff/juego_8h_source.html" title=" " alt="" coords="5,90,191,117"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="353,40,150,92,149,86,351,35"/>
+<area shape="rect" id="Node000003" href="$d8/d0c/pintura_8h_source.html" title=" " alt="" coords="215,90,410,117"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="391,45,331,91,328,87,388,41"/>
+<area shape="rect" id="Node000004" href="$d8/d0c/CollisionController_8cpp.html" title="Implementación del controlador de colisiones del juego." alt="" coords="435,81,614,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="449,41,498,78,495,82,445,45"/>
+<area shape="rect" id="Node000005" href="$da/d78/FisicaSystem_8cpp.html" title="Declaración de la clase FisicaSystem, encargada de gestionar la física del juego." alt="" coords="638,90,822,117"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="483,35,681,86,679,92,482,40"/>
+</map>

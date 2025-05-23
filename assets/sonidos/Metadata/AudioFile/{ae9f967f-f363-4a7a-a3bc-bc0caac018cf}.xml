@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{ae9f967f-f363-4a7a-a3bc-bc0caac018cf}">
+		<property name="note">
+			<value>Obtenido desde banco de sonidos externo
+
+Bits por muestra: 32, Tasa de bits: 72 kb/s
+
+APico: -12dBFS</value>
+		</property>
 		<property name="assetPath">
 			<value>Externos/claxon coche antiguo.ogg</value>
 		</property>

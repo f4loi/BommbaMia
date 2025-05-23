@@ -1,0 +1,9 @@
+<map id="src/CMP/SoundComponent.h" name="src/CMP/SoundComponent.h">
+<area shape="rect" id="Node000001" title="Define los eventos y el componente de sonido para entidades en el sistema ECS." alt="" coords="82,5,286,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,129,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,36,102,75,99,71,162,31"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="153,81,216,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="187,34,187,65,182,65,182,34"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="239,81,298,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="201,32,244,69,240,73,198,36"/>
+</map>

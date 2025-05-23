@@ -1,0 +1,278 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bommba Mia!: Archivo de código fuente src/utils/graph.h</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../resize.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v1.0.0</span>
+   </div>
+  </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="../../search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(1); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('d6/df3/graph_8h_source.html','../../'); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">graph.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef GRAPH_H</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define GRAPH_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;unordered_set&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;array&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;stdexcept&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;iomanip&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment">// Constantes para la zona de influencia</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">constexpr</span> <span class="keywordtype">int</span> K_radio_Bomba = 3;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">constexpr</span> <span class="keywordtype">int</span> K_radio_Fuego = 1;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">constexpr</span> <span class="keywordtype">int</span> K_radio_PowerUp = 5;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">constexpr</span> <span class="keywordtype">float</span> K_valor_Bomba = 0.7f;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">constexpr</span> <span class="keywordtype">float</span> K_valor_Fuego = 0.9f;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">constexpr</span> <span class="keywordtype">float</span> K_valor_PowerUp = 0.8f;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">constexpr</span> <span class="keywordtype">float</span> K_multiplicador_Bomba = 0.6f;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">constexpr</span> <span class="keywordtype">float</span> K_multiplicador_Fuego = 0.5f;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">constexpr</span> <span class="keywordtype">float</span> K_multiplicador_PowerUp = 0.4f;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keyword">class </span><a class="code hl_class" href="../../d5/db0/classConexion.html">Conexion</a>; </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
+<div class="foldopen" id="foldopen00030" data-start="{" data-end="};">
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="../../d0/d52/classNodo.html">   30</a></span><span class="keyword">class </span><a class="code hl_function" href="../../d0/d52/classNodo.html#a0ffc05f5c93d2c44ecfbf40057d4bd59">Nodo</a> {</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordtype">int</span> id; </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keywordtype">int</span> posX; </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordtype">int</span> posY; </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    std::vector&lt;Conexion*&gt; conexiones; </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <a class="code hl_function" href="../../d0/d52/classNodo.html#a0ffc05f5c93d2c44ecfbf40057d4bd59">Nodo</a>(<span class="keywordtype">int</span> <span class="keywordtype">id</span>, <span class="keywordtype">int</span> pX, <span class="keywordtype">int</span> pY);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <a class="code hl_function" href="../../d0/d52/classNodo.html#a8a1dd01c95ff7bcb1182318498e834f9">~Nodo</a>();</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="../../d0/d52/classNodo.html#a245cf4e68fcc9d2df4998e49770c8452">getId</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="../../d0/d52/classNodo.html#a5d4267a7a752b1eb6f826d9325dc8630">getPosX</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="../../d0/d52/classNodo.html#a277c0852c2a955300e6151fd53f18918">getPosY</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d0/d52/classNodo.html#aedb53b215998ec954f16e366ce8342bd">addConexion</a>(<a class="code hl_function" href="../../d0/d52/classNodo.html#a0ffc05f5c93d2c44ecfbf40057d4bd59">Nodo</a>* toNode, <span class="keywordtype">double</span> cost);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keyword">const</span> std::vector&lt;Conexion*&gt;&amp; <a class="code hl_function" href="../../d0/d52/classNodo.html#ae21bcd948e2bec3529d79fb236a47a17">getConexiones</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>};</div>
+</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span></div>
+<div class="foldopen" id="foldopen00096" data-start="{" data-end="};">
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="../../d5/db0/classConexion.html">   96</a></span><span class="keyword">class </span><a class="code hl_function" href="../../d5/db0/classConexion.html#a7f1000f9975ce05be48869f5c79cafe1">Conexion</a> {</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <a class="code hl_class" href="../../d0/d52/classNodo.html">Nodo</a>* fromNodo; </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <a class="code hl_class" href="../../d0/d52/classNodo.html">Nodo</a>* toNodo;   </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keywordtype">double</span> coste;   </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <a class="code hl_function" href="../../d5/db0/classConexion.html#a7f1000f9975ce05be48869f5c79cafe1">Conexion</a>(<a class="code hl_class" href="../../d0/d52/classNodo.html">Nodo</a>* from, <a class="code hl_class" href="../../d0/d52/classNodo.html">Nodo</a>* to, <span class="keywordtype">double</span> cost);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <a class="code hl_class" href="../../d0/d52/classNodo.html">Nodo</a>* <a class="code hl_function" href="../../d5/db0/classConexion.html#a5baf509ee1e1baa2e6fe999ee3ccd60e">getFrom</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span></div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <a class="code hl_class" href="../../d0/d52/classNodo.html">Nodo</a>* <a class="code hl_function" href="../../d5/db0/classConexion.html#a43058c716f14ea7a838f155e815dbc8f">getTo</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span></div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="../../d5/db0/classConexion.html#af6f34b1b8375d37089fe8224ef7de7aa">getCoste</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="../../d5/db0/classConexion.html#aa04709523076da8e0640699be509ae4a">  138</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d5/db0/classConexion.html#aa04709523076da8e0640699be509ae4a">setCoste</a>(<span class="keywordtype">double</span> newCoste) { coste = newCoste; }</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>};</div>
+</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span></div>
+<div class="foldopen" id="foldopen00146" data-start="{" data-end="};">
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno"><a class="line" href="../../de/d64/classGrafo.html">  146</a></span><span class="keyword">class </span><a class="code hl_class" href="../../de/d64/classGrafo.html">Grafo</a> {</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    std::vector&lt;Nodo*&gt; nodos; </div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    std::vector&lt;std::vector&lt;Nodo*&gt;&gt; matrizIdNodos; </div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    std::array&lt;std::vector&lt;Nodo*&gt;, 32&gt; nidos; </div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span> </div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    <a class="code hl_function" href="../../de/d64/classGrafo.html#a16f3fbba0de2667dfba3b657cb7e95ff">~Grafo</a>();</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <a class="code hl_class" href="../../d0/d52/classNodo.html">Nodo</a>* <a class="code hl_function" href="../../de/d64/classGrafo.html#aba0cdc10af245395cbde49956079863e">crearNodo</a>(<span class="keywordtype">int</span> <span class="keywordtype">id</span>, <span class="keywordtype">int</span> posX, <span class="keywordtype">int</span> posY);</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span></div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    std::vector&lt;Conexion*&gt; <a class="code hl_function" href="../../de/d64/classGrafo.html#ae765c2870b429b1d43fe3f93299c34ed">getConexiones</a>(<a class="code hl_class" href="../../d0/d52/classNodo.html">Nodo</a>* fromNodo) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span></div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../de/d64/classGrafo.html#a4c1417270778522d1e34937fccdce660">inicializar</a>(<span class="keyword">const</span> std::vector&lt;std::vector&lt;int&gt;&gt;&amp; mapaMatriz);</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span></div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    <a class="code hl_class" href="../../d0/d52/classNodo.html">Nodo</a>* <a class="code hl_function" href="../../de/d64/classGrafo.html#a83a8241949feb80c826a5170dd836134">getNodoById</a>(<span class="keywordtype">int</span> <span class="keywordtype">id</span>) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span></div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    <a class="code hl_class" href="../../d0/d52/classNodo.html">Nodo</a>* <a class="code hl_function" href="../../de/d64/classGrafo.html#a90a3c89a6e646041584b7c43641df66b">getNodoByPos</a>(<span class="keywordtype">int</span> getX, <span class="keywordtype">int</span> getY) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span></div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="../../de/d64/classGrafo.html#a478448d3c5019e32ea8004d5afc02eb5">getLastNodoId</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span></div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../de/d64/classGrafo.html#ad253708f123e30f190123fab45034f52">instalarNodo</a>(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y);</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span></div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../de/d64/classGrafo.html#a4b4b4eaafe735bd231fefdf27be06ed3">printMatrizNodos</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span></div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../de/d64/classGrafo.html#a6beafeb2dd2db6597b0e8ee0bd80390a">printConexionesNodos</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span></div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../de/d64/classGrafo.html#acd7151396567728ae14413b5d28aa5a9">limpiarNodos</a>();</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span></div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../de/d64/classGrafo.html#aa1bfcd25aa57a13404610bb104523ee0">actualizarZonaInfluencia</a>(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y, <span class="keyword">const</span> std::vector&lt;std::vector&lt;int&gt;&gt;&amp; mapa, <span class="keywordtype">bool</span> poner_quitar);</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span></div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../de/d64/classGrafo.html#a16d4451ccac896cd8e0c0a8bb79a30b9">inicializarNidos</a>();</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span></div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="../../de/d64/classGrafo.html#a8bad9d678c3d67436e4f2175018aecd8">nodoInNido</a>(<a class="code hl_class" href="../../d0/d52/classNodo.html">Nodo</a>&amp; nodo) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span></div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../de/d64/classGrafo.html#ac78d03f6170a3400c7c0f781147fb138">recursivaIncluirNodosEnNidos</a>(<a class="code hl_class" href="../../d0/d52/classNodo.html">Nodo</a>&amp; nodo, <span class="keywordtype">int</span> idNido);</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span></div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    std::vector&lt;Nodo*&gt; <a class="code hl_function" href="../../de/d64/classGrafo.html#a6fd364362690dd16b7b2b5819adc160c">buscarNidoPorNodo</a>(<a class="code hl_class" href="../../d0/d52/classNodo.html">Nodo</a>* nodo) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span></div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="../../de/d64/classGrafo.html#a156a6e578c066dd8609a916951641b70">buscarIdNidoPorNodo</a>(<a class="code hl_class" href="../../d0/d52/classNodo.html">Nodo</a>* nodo) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span></div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="../../de/d64/classGrafo.html#a4904c6138b685ee7edb1f3bf7a2eb4aa">buscarIdNidoPorPos</a>(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span></div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../de/d64/classGrafo.html#add18cc61447685bd61efb2f6030aac9f">integrarNodoInNido</a>(<a class="code hl_class" href="../../d0/d52/classNodo.html">Nodo</a>&amp; nodo);</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span></div>
+<div class="foldopen" id="foldopen00303" data-start="{" data-end="}">
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno"><a class="line" href="../../de/d64/classGrafo.html#afcfb6274784ae434bb2102257d3be9fd">  303</a></span>    std::vector&lt;Nodo*&gt; <a class="code hl_function" href="../../de/d64/classGrafo.html#afcfb6274784ae434bb2102257d3be9fd">getNido</a>(<span class="keywordtype">int</span> <span class="keywordtype">id</span>)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>        <span class="keywordflow">if</span> (nidos[<span class="keywordtype">id</span>][0] != <span class="keyword">nullptr</span>) <span class="keywordflow">return</span> nidos[id];</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>        <span class="keywordflow">else</span> <span class="keywordflow">return</span> std::vector&lt;Nodo*&gt;();</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    }</div>
+</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>};</div>
+</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span> </div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span><span class="preprocessor">#endif </span><span class="comment">// GRAPH_H</span></div>
+<div class="ttc" id="aclassConexion_html"><div class="ttname"><a href="../../d5/db0/classConexion.html">Conexion</a></div><div class="ttdoc">Clase Conexion.</div><div class="ttdef"><b>Definition</b> graph.h:96</div></div>
+<div class="ttc" id="aclassConexion_html_a43058c716f14ea7a838f155e815dbc8f"><div class="ttname"><a href="../../d5/db0/classConexion.html#a43058c716f14ea7a838f155e815dbc8f">Conexion::getTo</a></div><div class="ttdeci">Nodo * getTo() const</div><div class="ttdoc">Obtiene el nodo destino.</div><div class="ttdef"><b>Definition</b> graph.cpp:12</div></div>
+<div class="ttc" id="aclassConexion_html_a5baf509ee1e1baa2e6fe999ee3ccd60e"><div class="ttname"><a href="../../d5/db0/classConexion.html#a5baf509ee1e1baa2e6fe999ee3ccd60e">Conexion::getFrom</a></div><div class="ttdeci">Nodo * getFrom() const</div><div class="ttdoc">Obtiene el nodo origen.</div><div class="ttdef"><b>Definition</b> graph.cpp:8</div></div>
+<div class="ttc" id="aclassConexion_html_a7f1000f9975ce05be48869f5c79cafe1"><div class="ttname"><a href="../../d5/db0/classConexion.html#a7f1000f9975ce05be48869f5c79cafe1">Conexion::Conexion</a></div><div class="ttdeci">Conexion(Nodo *from, Nodo *to, double cost)</div><div class="ttdoc">Constructor de Conexion.</div><div class="ttdef"><b>Definition</b> graph.cpp:5</div></div>
+<div class="ttc" id="aclassConexion_html_aa04709523076da8e0640699be509ae4a"><div class="ttname"><a href="../../d5/db0/classConexion.html#aa04709523076da8e0640699be509ae4a">Conexion::setCoste</a></div><div class="ttdeci">void setCoste(double newCoste)</div><div class="ttdoc">Establece un nuevo coste para la conexión.</div><div class="ttdef"><b>Definition</b> graph.h:138</div></div>
+<div class="ttc" id="aclassConexion_html_af6f34b1b8375d37089fe8224ef7de7aa"><div class="ttname"><a href="../../d5/db0/classConexion.html#af6f34b1b8375d37089fe8224ef7de7aa">Conexion::getCoste</a></div><div class="ttdeci">double getCoste() const</div><div class="ttdoc">Obtiene el coste de la conexión.</div><div class="ttdef"><b>Definition</b> graph.cpp:16</div></div>
+<div class="ttc" id="aclassGrafo_html"><div class="ttname"><a href="../../de/d64/classGrafo.html">Grafo</a></div><div class="ttdoc">Clase Grafo.</div><div class="ttdef"><b>Definition</b> graph.h:146</div></div>
+<div class="ttc" id="aclassGrafo_html_a156a6e578c066dd8609a916951641b70"><div class="ttname"><a href="../../de/d64/classGrafo.html#a156a6e578c066dd8609a916951641b70">Grafo::buscarIdNidoPorNodo</a></div><div class="ttdeci">int buscarIdNidoPorNodo(Nodo *nodo) const</div><div class="ttdoc">Busca el ID del nido al que pertenece un nodo.</div><div class="ttdef"><b>Definition</b> graph.cpp:441</div></div>
+<div class="ttc" id="aclassGrafo_html_a16d4451ccac896cd8e0c0a8bb79a30b9"><div class="ttname"><a href="../../de/d64/classGrafo.html#a16d4451ccac896cd8e0c0a8bb79a30b9">Grafo::inicializarNidos</a></div><div class="ttdeci">void inicializarNidos()</div><div class="ttdoc">Inicializa los nidos del grafo.</div><div class="ttdef"><b>Definition</b> graph.cpp:382</div></div>
+<div class="ttc" id="aclassGrafo_html_a16f3fbba0de2667dfba3b657cb7e95ff"><div class="ttname"><a href="../../de/d64/classGrafo.html#a16f3fbba0de2667dfba3b657cb7e95ff">Grafo::~Grafo</a></div><div class="ttdeci">~Grafo()</div><div class="ttdoc">Destructor de Grafo.</div><div class="ttdef"><b>Definition</b> graph.cpp:70</div></div>
+<div class="ttc" id="aclassGrafo_html_a478448d3c5019e32ea8004d5afc02eb5"><div class="ttname"><a href="../../de/d64/classGrafo.html#a478448d3c5019e32ea8004d5afc02eb5">Grafo::getLastNodoId</a></div><div class="ttdeci">int getLastNodoId() const</div><div class="ttdoc">Obtiene el ID del último nodo creado.</div><div class="ttdef"><b>Definition</b> graph.cpp:181</div></div>
+<div class="ttc" id="aclassGrafo_html_a4904c6138b685ee7edb1f3bf7a2eb4aa"><div class="ttname"><a href="../../de/d64/classGrafo.html#a4904c6138b685ee7edb1f3bf7a2eb4aa">Grafo::buscarIdNidoPorPos</a></div><div class="ttdeci">int buscarIdNidoPorPos(int x, int y) const</div><div class="ttdoc">Busca el ID del nido por posición.</div><div class="ttdef"><b>Definition</b> graph.cpp:454</div></div>
+<div class="ttc" id="aclassGrafo_html_a4b4b4eaafe735bd231fefdf27be06ed3"><div class="ttname"><a href="../../de/d64/classGrafo.html#a4b4b4eaafe735bd231fefdf27be06ed3">Grafo::printMatrizNodos</a></div><div class="ttdeci">void printMatrizNodos() const</div><div class="ttdoc">Imprime la matriz de nodos.</div><div class="ttdef"><b>Definition</b> graph.cpp:230</div></div>
+<div class="ttc" id="aclassGrafo_html_a4c1417270778522d1e34937fccdce660"><div class="ttname"><a href="../../de/d64/classGrafo.html#a4c1417270778522d1e34937fccdce660">Grafo::inicializar</a></div><div class="ttdeci">void inicializar(const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapaMatriz)</div><div class="ttdoc">Inicializa el grafo desde una matriz.</div><div class="ttdef"><b>Definition</b> graph.cpp:121</div></div>
+<div class="ttc" id="aclassGrafo_html_a6beafeb2dd2db6597b0e8ee0bd80390a"><div class="ttname"><a href="../../de/d64/classGrafo.html#a6beafeb2dd2db6597b0e8ee0bd80390a">Grafo::printConexionesNodos</a></div><div class="ttdeci">void printConexionesNodos() const</div><div class="ttdoc">Imprime las conexiones de cada nodo.</div><div class="ttdef"><b>Definition</b> graph.cpp:246</div></div>
+<div class="ttc" id="aclassGrafo_html_a6fd364362690dd16b7b2b5819adc160c"><div class="ttname"><a href="../../de/d64/classGrafo.html#a6fd364362690dd16b7b2b5819adc160c">Grafo::buscarNidoPorNodo</a></div><div class="ttdeci">std::vector&lt; Nodo * &gt; buscarNidoPorNodo(Nodo *nodo) const</div><div class="ttdoc">Busca el nido al que pertenece un nodo.</div><div class="ttdef"><b>Definition</b> graph.cpp:418</div></div>
+<div class="ttc" id="aclassGrafo_html_a83a8241949feb80c826a5170dd836134"><div class="ttname"><a href="../../de/d64/classGrafo.html#a83a8241949feb80c826a5170dd836134">Grafo::getNodoById</a></div><div class="ttdeci">Nodo * getNodoById(int id) const</div><div class="ttdoc">Devuelve un nodo por ID.</div><div class="ttdef"><b>Definition</b> graph.cpp:101</div></div>
+<div class="ttc" id="aclassGrafo_html_a8bad9d678c3d67436e4f2175018aecd8"><div class="ttname"><a href="../../de/d64/classGrafo.html#a8bad9d678c3d67436e4f2175018aecd8">Grafo::nodoInNido</a></div><div class="ttdeci">bool nodoInNido(Nodo &amp;nodo) const</div><div class="ttdoc">Comprueba si un nodo pertenece a un nido.</div><div class="ttdef"><b>Definition</b> graph.cpp:407</div></div>
+<div class="ttc" id="aclassGrafo_html_a90a3c89a6e646041584b7c43641df66b"><div class="ttname"><a href="../../de/d64/classGrafo.html#a90a3c89a6e646041584b7c43641df66b">Grafo::getNodoByPos</a></div><div class="ttdeci">Nodo * getNodoByPos(int getX, int getY) const</div><div class="ttdoc">Devuelve un nodo por su posición en la matriz.</div><div class="ttdef"><b>Definition</b> graph.cpp:110</div></div>
+<div class="ttc" id="aclassGrafo_html_aa1bfcd25aa57a13404610bb104523ee0"><div class="ttname"><a href="../../de/d64/classGrafo.html#aa1bfcd25aa57a13404610bb104523ee0">Grafo::actualizarZonaInfluencia</a></div><div class="ttdeci">void actualizarZonaInfluencia(int x, int y, const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;mapa, bool poner_quitar)</div><div class="ttdoc">Actualiza la zona de influencia del grafo para el estrategico tactico.</div><div class="ttdef"><b>Definition</b> graph.cpp:304</div></div>
+<div class="ttc" id="aclassGrafo_html_aba0cdc10af245395cbde49956079863e"><div class="ttname"><a href="../../de/d64/classGrafo.html#aba0cdc10af245395cbde49956079863e">Grafo::crearNodo</a></div><div class="ttdeci">Nodo * crearNodo(int id, int posX, int posY)</div><div class="ttdoc">Crea un nuevo nodo.</div><div class="ttdef"><b>Definition</b> graph.cpp:83</div></div>
+<div class="ttc" id="aclassGrafo_html_ac78d03f6170a3400c7c0f781147fb138"><div class="ttname"><a href="../../de/d64/classGrafo.html#ac78d03f6170a3400c7c0f781147fb138">Grafo::recursivaIncluirNodosEnNidos</a></div><div class="ttdeci">void recursivaIncluirNodosEnNidos(Nodo &amp;nodo, int idNido)</div><div class="ttdoc">Incluye recursivamente nodos en un nido.</div><div class="ttdef"><b>Definition</b> graph.cpp:396</div></div>
+<div class="ttc" id="aclassGrafo_html_acd7151396567728ae14413b5d28aa5a9"><div class="ttname"><a href="../../de/d64/classGrafo.html#acd7151396567728ae14413b5d28aa5a9">Grafo::limpiarNodos</a></div><div class="ttdeci">void limpiarNodos()</div><div class="ttdoc">Limpia todos los nodos del grafo.</div><div class="ttdef"><b>Definition</b> graph.cpp:279</div></div>
+<div class="ttc" id="aclassGrafo_html_ad253708f123e30f190123fab45034f52"><div class="ttname"><a href="../../de/d64/classGrafo.html#ad253708f123e30f190123fab45034f52">Grafo::instalarNodo</a></div><div class="ttdeci">void instalarNodo(int x, int y)</div><div class="ttdoc">Instala un nodo en una posición específica.</div><div class="ttdef"><b>Definition</b> graph.cpp:188</div></div>
+<div class="ttc" id="aclassGrafo_html_add18cc61447685bd61efb2f6030aac9f"><div class="ttname"><a href="../../de/d64/classGrafo.html#add18cc61447685bd61efb2f6030aac9f">Grafo::integrarNodoInNido</a></div><div class="ttdeci">void integrarNodoInNido(Nodo &amp;nodo)</div><div class="ttdoc">Integra un nodo dentro de un nido existente.</div><div class="ttdef"><b>Definition</b> graph.cpp:467</div></div>
+<div class="ttc" id="aclassGrafo_html_ae765c2870b429b1d43fe3f93299c34ed"><div class="ttname"><a href="../../de/d64/classGrafo.html#ae765c2870b429b1d43fe3f93299c34ed">Grafo::getConexiones</a></div><div class="ttdeci">std::vector&lt; Conexion * &gt; getConexiones(Nodo *fromNodo) const</div><div class="ttdoc">Obtiene las conexiones de un nodo.</div><div class="ttdef"><b>Definition</b> graph.cpp:76</div></div>
+<div class="ttc" id="aclassGrafo_html_afcfb6274784ae434bb2102257d3be9fd"><div class="ttname"><a href="../../de/d64/classGrafo.html#afcfb6274784ae434bb2102257d3be9fd">Grafo::getNido</a></div><div class="ttdeci">std::vector&lt; Nodo * &gt; getNido(int id) const</div><div class="ttdoc">Devuelve todos los nodos de un nido.</div><div class="ttdef"><b>Definition</b> graph.h:303</div></div>
+<div class="ttc" id="aclassNodo_html"><div class="ttname"><a href="../../d0/d52/classNodo.html">Nodo</a></div><div class="ttdoc">Declaración adelantada de la clase Conexion.</div><div class="ttdef"><b>Definition</b> graph.h:30</div></div>
+<div class="ttc" id="aclassNodo_html_a0ffc05f5c93d2c44ecfbf40057d4bd59"><div class="ttname"><a href="../../d0/d52/classNodo.html#a0ffc05f5c93d2c44ecfbf40057d4bd59">Nodo::Nodo</a></div><div class="ttdeci">Nodo(int id, int pX, int pY)</div><div class="ttdoc">Constructor de Nodo.</div><div class="ttdef"><b>Definition</b> graph.cpp:24</div></div>
+<div class="ttc" id="aclassNodo_html_a245cf4e68fcc9d2df4998e49770c8452"><div class="ttname"><a href="../../d0/d52/classNodo.html#a245cf4e68fcc9d2df4998e49770c8452">Nodo::getId</a></div><div class="ttdeci">int getId() const</div><div class="ttdoc">Obtiene el ID del nodo.</div><div class="ttdef"><b>Definition</b> graph.cpp:33</div></div>
+<div class="ttc" id="aclassNodo_html_a277c0852c2a955300e6151fd53f18918"><div class="ttname"><a href="../../d0/d52/classNodo.html#a277c0852c2a955300e6151fd53f18918">Nodo::getPosY</a></div><div class="ttdeci">int getPosY() const</div><div class="ttdoc">Obtiene la posición Y del nodo.</div><div class="ttdef"><b>Definition</b> graph.cpp:41</div></div>
+<div class="ttc" id="aclassNodo_html_a5d4267a7a752b1eb6f826d9325dc8630"><div class="ttname"><a href="../../d0/d52/classNodo.html#a5d4267a7a752b1eb6f826d9325dc8630">Nodo::getPosX</a></div><div class="ttdeci">int getPosX() const</div><div class="ttdoc">Obtiene la posición X del nodo.</div><div class="ttdef"><b>Definition</b> graph.cpp:37</div></div>
+<div class="ttc" id="aclassNodo_html_a8a1dd01c95ff7bcb1182318498e834f9"><div class="ttname"><a href="../../d0/d52/classNodo.html#a8a1dd01c95ff7bcb1182318498e834f9">Nodo::~Nodo</a></div><div class="ttdeci">~Nodo()</div><div class="ttdoc">Destructor de Nodo.</div><div class="ttdef"><b>Definition</b> graph.cpp:26</div></div>
+<div class="ttc" id="aclassNodo_html_ae21bcd948e2bec3529d79fb236a47a17"><div class="ttname"><a href="../../d0/d52/classNodo.html#ae21bcd948e2bec3529d79fb236a47a17">Nodo::getConexiones</a></div><div class="ttdeci">const std::vector&lt; Conexion * &gt; &amp; getConexiones() const</div><div class="ttdoc">Devuelve todas las conexiones salientes.</div><div class="ttdef"><b>Definition</b> graph.cpp:49</div></div>
+<div class="ttc" id="aclassNodo_html_aedb53b215998ec954f16e366ce8342bd"><div class="ttname"><a href="../../d0/d52/classNodo.html#aedb53b215998ec954f16e366ce8342bd">Nodo::addConexion</a></div><div class="ttdeci">void addConexion(Nodo *toNode, double cost)</div><div class="ttdoc">Añade una conexión saliente.</div><div class="ttdef"><b>Definition</b> graph.cpp:53</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="../../dir_313caf1132e152dd9b58bea13a4052ca.html">utils</a></li><li class="navelem"><b>graph.h</b></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

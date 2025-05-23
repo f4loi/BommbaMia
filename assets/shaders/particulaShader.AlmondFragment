@@ -1,0 +1,17 @@
+[FRAGMENT]
+#version 330 core
+in vec4 particleColor;
+out vec4 FragColor;
+
+in vec2 TexCoord;
+uniform sampler2D particleTexture;
+uniform bool usarTextura;
+
+void main() {
+    if (usarTextura) {
+        vec4 texColor = texture(particleTexture, TexCoord);
+        FragColor = texColor * particleColor;
+    } else {
+        FragColor = particleColor; // SOLO color
+    }
+}

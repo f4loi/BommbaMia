@@ -1,0 +1,5 @@
+<map id="ElMotorRaylib::pintarCuadrados" name="ElMotorRaylib::pintarCuadrados">
+<area shape="rect" id="Node000001" title="Pinta los tiles del mapa en el modo pintura, carga los modelos al arbol dependiendo del mapa." alt="" coords="5,5,233,33"/>
+<area shape="rect" id="Node000002" href="$d3/d9f/classMapSystem.html#a8956a0f3a43d4d669fc51d9b9b02c176" title="Obtiene una referencia constante a la matriz de colores del mapa." alt="" coords="281,5,470,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="233,16,265,16,265,22,233,22"/>
+</map>

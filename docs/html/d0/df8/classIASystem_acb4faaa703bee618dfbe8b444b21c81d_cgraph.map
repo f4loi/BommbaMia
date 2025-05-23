@@ -1,0 +1,9 @@
+<map id="IASystem::puntosColorear" name="IASystem::puntosColorear">
+<area shape="rect" id="Node000001" title="Calcula la puntuación potencial por pintar en una ubicación específica del mapa." alt="" coords="5,57,196,85"/>
+<area shape="rect" id="Node000002" href="$d0/df8/classIASystem.html#a93b17812f4700f24101c1b12e42eae12" title="Determina si el bloque en la posición dada del mapa es rompible." alt="" coords="251,5,448,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,54,264,34,265,39,171,59"/>
+<area shape="rect" id="Node000003" href="$d0/df8/classIASystem.html#a6f7702fadbe1ffada4ec59808eb5ee49" title="Determina si una casilla del mapa es atravesable por el NPC." alt="" coords="244,57,455,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="196,68,228,68,228,74,196,74"/>
+<area shape="rect" id="Node000004" href="$d0/df8/classIASystem.html#afbfd5ca3ce557f7fad552e6fdec8f09e" title="Verifica si una posición dada está dentro de los límites del mapa." alt="" coords="257,109,442,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="171,83,265,103,264,108,170,88"/>
+</map>

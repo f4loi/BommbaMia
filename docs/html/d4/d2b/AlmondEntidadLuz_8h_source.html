@@ -1,0 +1,256 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bommba Mia!: Archivo de código fuente src/ENGINES/GraphicEngine/BellotaEngine/AlmondEntidadLuz.h</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../resize.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v1.0.0</span>
+   </div>
+  </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="../../search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(1); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('d4/d2b/AlmondEntidadLuz_8h_source.html','../../'); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">AlmondEntidadLuz.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef ALMONDENTIDADLUZ_H</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define ALMONDENTIDADLUZ_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;AlmondEntidad.h&quot;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;AlmondShader.h&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">//includes de librerias de glm y glmatrix</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;glm/glm.hpp&gt;</span>  </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;glm/gtc/matrix_transform.hpp&gt;</span>  </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;glm/gtc/type_ptr.hpp&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">//#include &quot;AlmondNode.h&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">class </span><a class="code hl_class" href="../../db/ddb/classAlmondNode.html">AlmondNode</a>;</div>
+<div class="foldopen" id="foldopen00019" data-start="{" data-end="};">
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="../../d1/dbc/classAlmondEntidadLuz.html">   19</a></span><span class="keyword">class </span><a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#ac0f55a88e7b79742a950fbabed0d87f5">AlmondEntidadLuz</a> : <span class="keyword">public</span> <a class="code hl_class" href="../../dd/df6/classAlmondEntidad.html">AlmondEntidad</a></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>{</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#ac0f55a88e7b79742a950fbabed0d87f5">AlmondEntidadLuz</a>();</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#a479ebcb7a98942812e19a918ff09ac61">~AlmondEntidadLuz</a>();</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#abac0a63cefb428d1c16b9347bdd20a9e">dibujar</a>(<span class="keyword">const</span> glm::mat4&amp;, <span class="keyword">const</span> glm::mat4&amp; , <span class="keyword">const</span> glm::mat4&amp;, <span class="keyword">const</span> glm::vec3&amp;,std::vector&lt;AlmondNode*&gt;  ) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#a3fd0be941600c846bd9cab5a87cbf1c2">setIntensidad</a> (glm::vec3);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    glm::vec3 <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#a5b9072139cc73adcb738f89788bedd35">getIntensidad</a> ();</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#abb635bb93e156e193f869257730ed62a">cargarShadersLuz</a>(<a class="code hl_class" href="../../d4/d77/classAlmondShader.html">AlmondShader</a>* SFV, <a class="code hl_class" href="../../d4/d77/classAlmondShader.html">AlmondShader</a>* SLYF, <a class="code hl_class" href="../../d4/d77/classAlmondShader.html">AlmondShader</a>* SF);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#a2c23d29504a1453daec0b55a003e9eca">inicializarCuboLuz</a>();</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#a105698eb99c22362ab45dd774a31746e">crearPrograma</a>();   <span class="comment">//crea el programa usando los shaders</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="comment">// Configuración rápida</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>     <span class="comment">// Configuradores específicos por tipo</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>     <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#a7c0a821e2543a1aab67aaaa1287f6585">ConfigurarLuzDireccional</a>(glm::vec3 direccion, glm::vec3 color, <span class="keywordtype">float</span> ambStrength, <span class="keywordtype">float</span> diffStrength, <span class="keywordtype">float</span> specStrength);</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>     <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#a2db018f12a93c5d589c49eae6e2409eb">ConfigurarLuzPuntual</a>(glm::vec3 posicion, glm::vec3 color, <span class="keywordtype">float</span> ambStrength, <span class="keywordtype">float</span> diffStrength, <span class="keywordtype">float</span> specStrength,</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>                                <span class="keywordtype">float</span> atenCte, <span class="keywordtype">float</span> atenLineal, <span class="keywordtype">float</span> atenCuadrat);</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>     <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#a157e598eb7bdaf48a889a06505c41b1a">ConfigurarLuzSpot</a>(glm::vec3 posicion, glm::vec3 direccion, glm::vec3 color, <span class="keywordtype">float</span> ambStrength, <span class="keywordtype">float</span> diffStrength, <span class="keywordtype">float</span> specStrength,</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>                            <span class="keywordtype">float</span> atenCte, <span class="keywordtype">float</span> atenLineal, <span class="keywordtype">float</span> atenCuadrat, <span class="keywordtype">float</span> apertura, <span class="keywordtype">float</span> penumbra); </div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <span class="comment">// Setters</span></div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#adc7c9d4aad0b4a27157838f0cada25f0">setPosicion</a>(glm::vec3 luzPos);</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#ac0ffd14241ac95a6469be16d1c437f23">setDireccion</a>(glm::vec3 dir);</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#aae0255afe86fac7193e0190122f8b0a7">setAmbientStrength</a>(<span class="keywordtype">float</span> ambStrength);</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#a4854f6b7e20be50dfb9a2f9de54e676d">setDiffuseStrength</a>(<span class="keywordtype">float</span> diffStrength);</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#abb16526f091fcdeb4edb9c882b27ebc2">setSpecularStrength</a>(<span class="keywordtype">float</span> specStrength);</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#acd8fed3a95a45a5d47a3382a4df54231">setAtenCte</a>(<span class="keywordtype">float</span> value);</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#adeaf7c7074599a25e4932c2a5d146569">setAtenLineal</a>(<span class="keywordtype">float</span> value);</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#aba013aad7e962714904044af3271c8fd">setAtenCuadrat</a>(<span class="keywordtype">float</span> value);</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#ac8999782699b0cc5ae699141e3c0ccab">setApertura</a>(<span class="keywordtype">float</span> angle);</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#a16814bc708969a157c69f47b13ee5aa6">setPenumbra</a>(<span class="keywordtype">float</span> angle);</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#a6626374ca0a1e1e1c6b56873b0b8852e">setTipoLuz</a>(<span class="keywordtype">int</span> tipo);</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span> </div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <span class="comment">// Getters</span></div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    glm::vec3 <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#aacdd1a67b42d58d7dc4ea2c6ac7c4751">getPosicion</a>();</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    glm::vec3 <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#a36a4461e24f1851e9c8c160b3f82461c">getDireccion</a>();</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <span class="keywordtype">float</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#a67c26e05d62a988484558fe9421e9965">getAmbientStrength</a>();</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    <span class="keywordtype">float</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#ab117956a0780fbc43dc17d181fdcc1a8">getDiffuseStrength</a>();</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    <span class="keywordtype">float</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#a66729afbe63a3c1bd697b5ce5ce1d08c">getSpecularStrength</a>();</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    <span class="keywordtype">float</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#a9f1381386c2479606576f4c7fa2097b1">getAtenCte</a>();</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    <span class="keywordtype">float</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#a09eb50d84a3b14f1e797ba1d3c2ff320">getAtenLineal</a>();</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    <span class="keywordtype">float</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#aa4e59b2eae025f0bcbd65becd39c408d">getAtenCuadrat</a>();</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    <span class="keywordtype">float</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#a64a6ac4e7a60f84c992268d2b8707e0e">getApertura</a>();</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    <span class="keywordtype">float</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#a0f2f124dd13f903feff7784cff551b49">getPenumbra</a>();</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="../../d1/dbc/classAlmondEntidadLuz.html#abc52611927092d8a56f9118a4267c44e">getTipoLuz</a>();</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span> </div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>    </div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span> </div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>    <span class="comment">//shaders que tendra la luz</span></div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno"><a class="line" href="../../d1/dbc/classAlmondEntidadLuz.html#a666c581f8bece45a8f2fe4925b17b5c1">  277</a></span>    <a class="code hl_class" href="../../d4/d77/classAlmondShader.html">AlmondShader</a>* <a class="code hl_variable" href="../../d1/dbc/classAlmondEntidadLuz.html#a666c581f8bece45a8f2fe4925b17b5c1">shaderFiguraVertex</a>; <span class="comment">//este es un VERTEX SHADER para poder pintar el cubo</span></div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno"><a class="line" href="../../d1/dbc/classAlmondEntidadLuz.html#a234f12e252c0fb131175a4237114ddc1">  279</a></span>    <a class="code hl_class" href="../../d4/d77/classAlmondShader.html">AlmondShader</a>* <a class="code hl_variable" href="../../d1/dbc/classAlmondEntidadLuz.html#a234f12e252c0fb131175a4237114ddc1">shaderLuzYFigura</a>; <span class="comment">// este shader sera tanto para la propia luz como para la figura FRAGMENT SHADER</span></div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno"><a class="line" href="../../d1/dbc/classAlmondEntidadLuz.html#a526c14fb2a1e8445b159c38d2979ae0f">  281</a></span>    <a class="code hl_class" href="../../d4/d77/classAlmondShader.html">AlmondShader</a>* <a class="code hl_variable" href="../../d1/dbc/classAlmondEntidadLuz.html#a526c14fb2a1e8445b159c38d2979ae0f">shaderFigura</a>; <span class="comment">//este shader sera el que tenga el cubo que veremos en la pantalla, representando la luz FRAGMENT SHADER</span></div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno"><a class="line" href="../../d1/dbc/classAlmondEntidadLuz.html#a5396f1977e05c6d6735e758c429f2885">  283</a></span>    GLuint <a class="code hl_variable" href="../../d1/dbc/classAlmondEntidadLuz.html#a5396f1977e05c6d6735e758c429f2885">shaderProgram</a>; <span class="comment">//es el programa creado con los shaders</span></div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno"><a class="line" href="../../d1/dbc/classAlmondEntidadLuz.html#a1fb6842606451cf3f3f3831df914001b">  285</a></span>    GLuint <a class="code hl_variable" href="../../d1/dbc/classAlmondEntidadLuz.html#a1fb6842606451cf3f3f3831df914001b">shaderProgramCUBO</a>; <span class="comment">//es el programa creado con los shaders</span></div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span></div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno"><a class="line" href="../../d1/dbc/classAlmondEntidadLuz.html#aa97ef62f5593354647aad5dd122a06a4">  288</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d1/dbc/classAlmondEntidadLuz.html#aa97ef62f5593354647aad5dd122a06a4">lightVAO</a>, lightVBO;</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>    </div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>    </div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span> </div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    glm::vec3 intensidad; <span class="comment">// es un vec3 porue tiene RGB</span></div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>    glm::vec3 posicion; <span class="comment">//posicion donde se encuentra la luz</span></div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    <span class="keywordtype">float</span> ambientStrength;</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    <span class="keywordtype">float</span> diffuseStrength;</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>    <span class="keywordtype">float</span> specularStrength;</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>    glm::vec3 direccion;</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span> </div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    <span class="comment">// Atenuación (para punto y foco)</span></div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>    <span class="keywordtype">float</span> atenCte;</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>    <span class="keywordtype">float</span> atenLineal;</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>    <span class="keywordtype">float</span> atenCuadrat;</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span> </div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>    <span class="comment">// Spotlight</span></div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    <span class="keywordtype">float</span> apertura;      <span class="comment">// cos(inner angle)</span></div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>    <span class="keywordtype">float</span> penumbra;      <span class="comment">// cos(outer angle)</span></div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span></div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>    <span class="keywordtype">int</span> tipoLuz; <span class="comment">// 0 = direccional, 1 = punto, 2 = spot</span></div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>    </div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>};</div>
+</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span> </div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span><span class="preprocessor">#endif </span></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a09eb50d84a3b14f1e797ba1d3c2ff320"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a09eb50d84a3b14f1e797ba1d3c2ff320">AlmondEntidadLuz::getAtenLineal</a></div><div class="ttdeci">float getAtenLineal()</div><div class="ttdoc">Obtiene la atenuación lineal.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:230</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a0f2f124dd13f903feff7784cff551b49"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a0f2f124dd13f903feff7784cff551b49">AlmondEntidadLuz::getPenumbra</a></div><div class="ttdeci">float getPenumbra()</div><div class="ttdoc">Obtiene el valor de penumbra del spotlight.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:254</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a105698eb99c22362ab45dd774a31746e"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a105698eb99c22362ab45dd774a31746e">AlmondEntidadLuz::crearPrograma</a></div><div class="ttdeci">void crearPrograma()</div><div class="ttdoc">Crea el programa de shaders.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:92</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a157e598eb7bdaf48a889a06505c41b1a"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a157e598eb7bdaf48a889a06505c41b1a">AlmondEntidadLuz::ConfigurarLuzSpot</a></div><div class="ttdeci">void ConfigurarLuzSpot(glm::vec3 posicion, glm::vec3 direccion, glm::vec3 color, float ambStrength, float diffStrength, float specStrength, float atenCte, float atenLineal, float atenCuadrat, float apertura, float penumbra)</div><div class="ttdoc">Configura una luz tipo spotlight (foco).</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:160</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a16814bc708969a157c69f47b13ee5aa6"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a16814bc708969a157c69f47b13ee5aa6">AlmondEntidadLuz::setPenumbra</a></div><div class="ttdeci">void setPenumbra(float angle)</div><div class="ttdoc">Establece el ángulo de apertura del foco.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:251</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a1fb6842606451cf3f3f3831df914001b"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a1fb6842606451cf3f3f3831df914001b">AlmondEntidadLuz::shaderProgramCUBO</a></div><div class="ttdeci">GLuint shaderProgramCUBO</div><div class="ttdoc">Programa de shaders específico para el cubo de luz.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.h:285</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a234f12e252c0fb131175a4237114ddc1"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a234f12e252c0fb131175a4237114ddc1">AlmondEntidadLuz::shaderLuzYFigura</a></div><div class="ttdeci">AlmondShader * shaderLuzYFigura</div><div class="ttdoc">Shader de fragmento este shader sera tanto para la propia luz como para la figura FRAGMENT SHADER.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.h:279</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a2c23d29504a1453daec0b55a003e9eca"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a2c23d29504a1453daec0b55a003e9eca">AlmondEntidadLuz::inicializarCuboLuz</a></div><div class="ttdeci">void inicializarCuboLuz()</div><div class="ttdoc">Inicializa el cubo que representa visualmente la luz.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:45</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a2db018f12a93c5d589c49eae6e2409eb"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a2db018f12a93c5d589c49eae6e2409eb">AlmondEntidadLuz::ConfigurarLuzPuntual</a></div><div class="ttdeci">void ConfigurarLuzPuntual(glm::vec3 posicion, glm::vec3 color, float ambStrength, float diffStrength, float specStrength, float atenCte, float atenLineal, float atenCuadrat)</div><div class="ttdoc">Configura una luz puntual.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:142</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a36a4461e24f1851e9c8c160b3f82461c"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a36a4461e24f1851e9c8c160b3f82461c">AlmondEntidadLuz::getDireccion</a></div><div class="ttdeci">glm::vec3 getDireccion()</div><div class="ttdoc">Obtiene la dirección actual de la luz.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:190</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a3fd0be941600c846bd9cab5a87cbf1c2"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a3fd0be941600c846bd9cab5a87cbf1c2">AlmondEntidadLuz::setIntensidad</a></div><div class="ttdeci">void setIntensidad(glm::vec3)</div><div class="ttdoc">Establece la intensidad de la luz.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:32</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a479ebcb7a98942812e19a918ff09ac61"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a479ebcb7a98942812e19a918ff09ac61">AlmondEntidadLuz::~AlmondEntidadLuz</a></div><div class="ttdeci">~AlmondEntidadLuz()</div><div class="ttdoc">Destructor de la clase AlmondEntidadLuz.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:10</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a4854f6b7e20be50dfb9a2f9de54e676d"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a4854f6b7e20be50dfb9a2f9de54e676d">AlmondEntidadLuz::setDiffuseStrength</a></div><div class="ttdeci">void setDiffuseStrength(float diffStrength)</div><div class="ttdoc">Establece la fuerza de la luz difusa.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:202</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a526c14fb2a1e8445b159c38d2979ae0f"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a526c14fb2a1e8445b159c38d2979ae0f">AlmondEntidadLuz::shaderFigura</a></div><div class="ttdeci">AlmondShader * shaderFigura</div><div class="ttdoc">Shader de fragmento exclusivo para el cubo (figura).</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.h:281</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a5396f1977e05c6d6735e758c429f2885"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a5396f1977e05c6d6735e758c429f2885">AlmondEntidadLuz::shaderProgram</a></div><div class="ttdeci">GLuint shaderProgram</div><div class="ttdoc">Programa de shaders para renderizado general.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.h:283</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a5b9072139cc73adcb738f89788bedd35"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a5b9072139cc73adcb738f89788bedd35">AlmondEntidadLuz::getIntensidad</a></div><div class="ttdeci">glm::vec3 getIntensidad()</div><div class="ttdoc">Obtiene la intensidad de la luz.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:35</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a64a6ac4e7a60f84c992268d2b8707e0e"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a64a6ac4e7a60f84c992268d2b8707e0e">AlmondEntidadLuz::getApertura</a></div><div class="ttdeci">float getApertura()</div><div class="ttdoc">Obtiene el valor de apertura del spotlight.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:246</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a6626374ca0a1e1e1c6b56873b0b8852e"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a6626374ca0a1e1e1c6b56873b0b8852e">AlmondEntidadLuz::setTipoLuz</a></div><div class="ttdeci">void setTipoLuz(int tipo)</div><div class="ttdoc">Define el tipo de luz.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:259</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a666c581f8bece45a8f2fe4925b17b5c1"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a666c581f8bece45a8f2fe4925b17b5c1">AlmondEntidadLuz::shaderFiguraVertex</a></div><div class="ttdeci">AlmondShader * shaderFiguraVertex</div><div class="ttdoc">Shader de vértices para el cubo de luz.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.h:277</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a66729afbe63a3c1bd697b5ce5ce1d08c"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a66729afbe63a3c1bd697b5ce5ce1d08c">AlmondEntidadLuz::getSpecularStrength</a></div><div class="ttdeci">float getSpecularStrength()</div><div class="ttdoc">Obtiene la intensidad especular.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:214</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a67c26e05d62a988484558fe9421e9965"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a67c26e05d62a988484558fe9421e9965">AlmondEntidadLuz::getAmbientStrength</a></div><div class="ttdeci">float getAmbientStrength()</div><div class="ttdoc">Obtiene la intensidad ambiental.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:198</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a7c0a821e2543a1aab67aaaa1287f6585"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a7c0a821e2543a1aab67aaaa1287f6585">AlmondEntidadLuz::ConfigurarLuzDireccional</a></div><div class="ttdeci">void ConfigurarLuzDireccional(glm::vec3 direccion, glm::vec3 color, float ambStrength, float diffStrength, float specStrength)</div><div class="ttdoc">Configura una luz direccional.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:128</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_a9f1381386c2479606576f4c7fa2097b1"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#a9f1381386c2479606576f4c7fa2097b1">AlmondEntidadLuz::getAtenCte</a></div><div class="ttdeci">float getAtenCte()</div><div class="ttdoc">Obtiene la atenuación constante.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:222</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_aa4e59b2eae025f0bcbd65becd39c408d"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#aa4e59b2eae025f0bcbd65becd39c408d">AlmondEntidadLuz::getAtenCuadrat</a></div><div class="ttdeci">float getAtenCuadrat()</div><div class="ttdoc">Obtiene la atenuación cuadrática.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:238</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_aa97ef62f5593354647aad5dd122a06a4"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#aa97ef62f5593354647aad5dd122a06a4">AlmondEntidadLuz::lightVAO</a></div><div class="ttdeci">unsigned int lightVAO</div><div class="ttdoc">Vertex Array Object para el cubo de luz y Vertex Buffer Object para el cubo de luz.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.h:288</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_aacdd1a67b42d58d7dc4ea2c6ac7c4751"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#aacdd1a67b42d58d7dc4ea2c6ac7c4751">AlmondEntidadLuz::getPosicion</a></div><div class="ttdeci">glm::vec3 getPosicion()</div><div class="ttdoc">Obtiene la posición actual de la luz.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:182</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_aae0255afe86fac7193e0190122f8b0a7"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#aae0255afe86fac7193e0190122f8b0a7">AlmondEntidadLuz::setAmbientStrength</a></div><div class="ttdeci">void setAmbientStrength(float ambStrength)</div><div class="ttdoc">Establece la fuerza de la luz ambiental.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:194</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_ab117956a0780fbc43dc17d181fdcc1a8"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#ab117956a0780fbc43dc17d181fdcc1a8">AlmondEntidadLuz::getDiffuseStrength</a></div><div class="ttdeci">float getDiffuseStrength()</div><div class="ttdoc">Obtiene la intensidad difusa.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:206</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_aba013aad7e962714904044af3271c8fd"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#aba013aad7e962714904044af3271c8fd">AlmondEntidadLuz::setAtenCuadrat</a></div><div class="ttdeci">void setAtenCuadrat(float value)</div><div class="ttdoc">Establece la atenuación cuadrática.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:235</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_abac0a63cefb428d1c16b9347bdd20a9e"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#abac0a63cefb428d1c16b9347bdd20a9e">AlmondEntidadLuz::dibujar</a></div><div class="ttdeci">void dibujar(const glm::mat4 &amp;, const glm::mat4 &amp;, const glm::mat4 &amp;, const glm::vec3 &amp;, std::vector&lt; AlmondNode * &gt;) override</div><div class="ttdoc">Método de dibujado que hereda de la clase Entidad.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:13</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_abb16526f091fcdeb4edb9c882b27ebc2"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#abb16526f091fcdeb4edb9c882b27ebc2">AlmondEntidadLuz::setSpecularStrength</a></div><div class="ttdeci">void setSpecularStrength(float specStrength)</div><div class="ttdoc">Establece la fuerza de la luz especular.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:210</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_abb635bb93e156e193f869257730ed62a"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#abb635bb93e156e193f869257730ed62a">AlmondEntidadLuz::cargarShadersLuz</a></div><div class="ttdeci">void cargarShadersLuz(AlmondShader *SFV, AlmondShader *SLYF, AlmondShader *SF)</div><div class="ttdoc">Carga los shaders necesarios para la luz.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:38</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_abc52611927092d8a56f9118a4267c44e"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#abc52611927092d8a56f9118a4267c44e">AlmondEntidadLuz::getTipoLuz</a></div><div class="ttdeci">int getTipoLuz()</div><div class="ttdoc">Obtiene el tipo actual de luz.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:262</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_ac0f55a88e7b79742a950fbabed0d87f5"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#ac0f55a88e7b79742a950fbabed0d87f5">AlmondEntidadLuz::AlmondEntidadLuz</a></div><div class="ttdeci">AlmondEntidadLuz()</div><div class="ttdoc">Constructor de la clase AlmondEntidadLuz.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:4</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_ac0ffd14241ac95a6469be16d1c437f23"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#ac0ffd14241ac95a6469be16d1c437f23">AlmondEntidadLuz::setDireccion</a></div><div class="ttdeci">void setDireccion(glm::vec3 dir)</div><div class="ttdoc">Establece la dirección de la luz.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:186</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_ac8999782699b0cc5ae699141e3c0ccab"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#ac8999782699b0cc5ae699141e3c0ccab">AlmondEntidadLuz::setApertura</a></div><div class="ttdeci">void setApertura(float angle)</div><div class="ttdoc">Establece el ángulo de apertura del foco.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:243</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_acd8fed3a95a45a5d47a3382a4df54231"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#acd8fed3a95a45a5d47a3382a4df54231">AlmondEntidadLuz::setAtenCte</a></div><div class="ttdeci">void setAtenCte(float value)</div><div class="ttdoc">Establece la atenuación constante.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:219</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_adc7c9d4aad0b4a27157838f0cada25f0"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#adc7c9d4aad0b4a27157838f0cada25f0">AlmondEntidadLuz::setPosicion</a></div><div class="ttdeci">void setPosicion(glm::vec3 luzPos)</div><div class="ttdoc">Establece la posición de la luz.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:178</div></div>
+<div class="ttc" id="aclassAlmondEntidadLuz_html_adeaf7c7074599a25e4932c2a5d146569"><div class="ttname"><a href="../../d1/dbc/classAlmondEntidadLuz.html#adeaf7c7074599a25e4932c2a5d146569">AlmondEntidadLuz::setAtenLineal</a></div><div class="ttdeci">void setAtenLineal(float value)</div><div class="ttdoc">Establece la atenuación lineal.</div><div class="ttdef"><b>Definition</b> AlmondEntidadLuz.cpp:227</div></div>
+<div class="ttc" id="aclassAlmondEntidad_html"><div class="ttname"><a href="../../dd/df6/classAlmondEntidad.html">AlmondEntidad</a></div><div class="ttdoc">Clase AlmondEntidad.</div><div class="ttdef"><b>Definition</b> AlmondEntidad.h:19</div></div>
+<div class="ttc" id="aclassAlmondNode_html"><div class="ttname"><a href="../../db/ddb/classAlmondNode.html">AlmondNode</a></div><div class="ttdoc">AlmondNode Representa un nodo en una jerarquía de escena con transformaciones y una entidad asociada.</div><div class="ttdef"><b>Definition</b> AlmondNode.h:21</div></div>
+<div class="ttc" id="aclassAlmondShader_html"><div class="ttname"><a href="../../d4/d77/classAlmondShader.html">AlmondShader</a></div><div class="ttdoc">AlmondShader Clase encargada de gestionar shaders en OpenGL.</div><div class="ttdef"><b>Definition</b> AlmondShader.h:34</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="../../dir_6a6d1f8c45ac2aab2eb1e4509964805b.html">ENGINES</a></li><li class="navelem"><a class="el" href="../../dir_2fbce63539de1e70f71323639c28fa75.html">GraphicEngine</a></li><li class="navelem"><a class="el" href="../../dir_1cdf489f47a3cfb06bbee66e1fbf33bc.html">BellotaEngine</a></li><li class="navelem"><b>AlmondEntidadLuz.h</b></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

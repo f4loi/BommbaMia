@@ -1,0 +1,5 @@
+<map id="Win" name="Win">
+<area shape="rect" id="Node000001" title="Clase que representa la escena de victoria del juego." alt="" coords="5,237,158,488"/>
+<area shape="rect" id="Node000002" href="$df/db9/classEscena.html" title="Clase base abstracta para una escena del juego." alt="" coords="9,5,155,189"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,204,84,237,79,237,79,204"/>
+</map>

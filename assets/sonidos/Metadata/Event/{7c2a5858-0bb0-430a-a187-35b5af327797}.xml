@@ -65,7 +65,7 @@ Le hemos añadido reverb a la pista de la voz</value>
 			<destination>{d18c27a0-d963-4c10-b69e-84ff623f9b40}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{3da19f8d-52cd-4ea1-b520-c558d94d43ab}</destination>
+			<destination>{e0b6f322-95e4-457f-a20d-db861dd0bb37}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{105cc0c6-ded6-4ca2-9978-6c7e82a5575e}" />
@@ -96,7 +96,6 @@ Le hemos añadido reverb a la pista de la voz</value>
 		<property name="key">
 			<value>Rol</value>
 		</property>
-		<property name="value" />
 	</object>
 	<object class="EventMixerMaster" id="{3c45d833-ed4d-4a2f-926f-4bbcd755780b}">
 		<relationship name="effectChain">

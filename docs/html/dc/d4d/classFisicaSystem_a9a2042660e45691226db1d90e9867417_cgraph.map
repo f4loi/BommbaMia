@@ -1,0 +1,5 @@
+<map id="FisicaSystem::atacarFoco" name="FisicaSystem::atacarFoco">
+<area shape="rect" id="Node000001" title="Estunea al personaje que tiene como objetivo." alt="" coords="5,14,192,42"/>
+<area shape="rect" id="Node000002" href="$dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="240,5,434,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,25,224,25,224,30,192,30"/>
+</map>

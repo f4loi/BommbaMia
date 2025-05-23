@@ -1,0 +1,26 @@
+<map id="detail::to_chars" name="detail::to_chars">
+<area shape="rect" id="Node000001" title="generates a decimal representation of the floating&#45;point number value in [first, last)." alt="" coords="5,143,127,171"/>
+<area shape="poly" id="edge15_Node000001_Node000001" title=" " alt="" coords="35,144,30,134,34,125,46,119,66,117,87,119,99,126,96,130,86,124,66,122,48,124,38,128,35,134,40,141"/>
+<area shape="rect" id="Node000002" href="$d4/d2c/namespacedetail_1_1dtoa__impl.html#afab91abfdd1cdf43cc2fcd5b9c4a7456" title="prettify v = buf * 10^decimal_exponent" alt="" coords="175,59,314,103"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,140,175,108,177,112,102,145"/>
+<area shape="rect" id="Node000004" href="$d4/d2c/namespacedetail_1_1dtoa__impl.html#ad549352ed1a9676a092d143a2daa3dee" title=" " alt="" coords="175,181,314,226"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="122,169,161,179,159,184,121,174"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="210,58,209,49,214,40,227,34,244,32,264,34,275,41,273,45,262,40,244,37,228,39,218,44,214,50,215,58"/>
+<area shape="rect" id="Node000003" href="$d4/d2c/namespacedetail_1_1dtoa__impl.html#aec9f6655c3b629aeb0e8c887aea5da87" title="appends a decimal representation of e to buf" alt="" coords="376,29,515,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="314,68,360,61,361,67,315,73"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="407,29,406,19,412,10,426,5,446,3,467,5,480,11,478,16,466,10,446,8,427,10,416,15,411,21,412,28"/>
+<area shape="poly" id="edge8_Node000004_Node000004" title=" " alt="" coords="210,181,209,171,214,162,227,157,244,155,264,157,275,163,273,168,262,162,244,160,228,162,218,166,214,173,215,180"/>
+<area shape="rect" id="Node000005" href="$d4/d2c/namespacedetail_1_1dtoa__impl.html#a29ae6574f6be09a5c8ab08da9a3f71b4" title=" " alt="" coords="362,122,529,184"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="314,184,346,175,347,180,315,189"/>
+<area shape="rect" id="Node000006" href="$d4/d2c/namespacedetail_1_1dtoa__impl.html#ae877aa13ab872c99a1c614e5e1524807" title=" " alt="" coords="376,232,515,277"/>
+<area shape="poly" id="edge9_Node000004_Node000006" title=" " alt="" coords="315,219,362,230,360,236,314,224"/>
+<area shape="rect" id="Node000009" href="$dc/d4d/structdetail_1_1dtoa__impl_1_1diyfp.html#a046c61f2c13411677eedfb5b9b7a8226" title="returns x * y" alt="" coords="376,301,515,346"/>
+<area shape="poly" id="edge14_Node000004_Node000009" title=" " alt="" coords="275,225,316,256,363,287,373,292,370,296,361,291,312,260,271,229"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="406,122,407,112,414,103,427,97,446,96,467,98,480,106,477,110,465,103,446,101,429,103,417,107,412,114,411,122"/>
+<area shape="poly" id="edge12_Node000006_Node000006" title=" " alt="" coords="407,232,406,222,412,213,426,207,446,205,467,208,480,214,478,219,466,213,446,211,427,213,416,217,411,223,412,231"/>
+<area shape="rect" id="Node000007" href="$d4/d2c/namespacedetail_1_1dtoa__impl.html#a04eb234a28617519974fc962cd4da666" title=" " alt="" coords="577,197,725,242"/>
+<area shape="poly" id="edge10_Node000006_Node000007" title=" " alt="" coords="515,240,562,232,563,237,516,245"/>
+<area shape="rect" id="Node000008" href="$dc/d4d/structdetail_1_1dtoa__impl_1_1diyfp.html#a75142bace0b78b1e1433b1d35a7ff252" title="returns x &#45; y" alt="" coords="581,267,721,311"/>
+<area shape="poly" id="edge13_Node000006_Node000008" title=" " alt="" coords="516,263,566,272,565,277,515,269"/>
+<area shape="poly" id="edge11_Node000007_Node000007" title=" " alt="" coords="611,197,610,187,617,178,631,173,651,171,673,173,686,179,684,184,671,178,651,176,632,178,620,183,615,189,617,196"/>
+</map>

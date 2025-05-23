@@ -1,0 +1,434 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bommba Mia!: Referencia de la clase BombSystem</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../resize.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v1.0.0</span>
+   </div>
+  </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="../../search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(1); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('df/d4d/classBombSystem.html','../../'); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Métodos públicos</a> &#124;
+<a href="../../d7/d11/classBombSystem-members.html">Lista de todos los miembros</a>  </div>
+  <div class="headertitle"><div class="title">Referencia de la clase BombSystem</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Sistema encargado de la lógica relacionada con las bombas en el juego.  
+ <a href="#details">Más...</a></p>
+
+<p><code>#include &lt;<a class="el" href="../../d4/dc2/BombSystem_8h_source.html">BombSystem.h</a>&gt;</code></p>
+<div class="dynheader">
+Diagrama de colaboración de BombSystem:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d3/deb/classBombSystem__coll__graph.png" border="0" usemap="#aBombSystem_coll__map" alt="Collaboration graph"/></div>
+<map name="aBombSystem_coll__map" id="aBombSystem_coll__map">
+<area shape="rect" title="Sistema encargado de la lógica relacionada con las bombas en el juego." alt="" coords="5,5,141,212"/>
+</map>
+</div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Métodos públicos</h2></td></tr>
+<tr class="memitem:ab3cbcc3e5b12918aa5f968dc14391cba" id="r_ab3cbcc3e5b12918aa5f968dc14391cba"><td class="memItemLeft" align="right" valign="top"><a id="ab3cbcc3e5b12918aa5f968dc14391cba" name="ab3cbcc3e5b12918aa5f968dc14391cba"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>BombSystem</b> ()</td></tr>
+<tr class="memdesc:ab3cbcc3e5b12918aa5f968dc14391cba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor por defecto. <br /></td></tr>
+<tr class="separator:ab3cbcc3e5b12918aa5f968dc14391cba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a145d1e65eb7ff0c6535362b4cbd2c41d" id="r_a145d1e65eb7ff0c6535362b4cbd2c41d"><td class="memItemLeft" align="right" valign="top"><a id="a145d1e65eb7ff0c6535362b4cbd2c41d" name="a145d1e65eb7ff0c6535362b4cbd2c41d"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>~BombSystem</b> ()</td></tr>
+<tr class="memdesc:a145d1e65eb7ff0c6535362b4cbd2c41d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor. <br /></td></tr>
+<tr class="separator:a145d1e65eb7ff0c6535362b4cbd2c41d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9997e6ffef57061c87b5b16c857f01a0" id="r_a9997e6ffef57061c87b5b16c857f01a0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9997e6ffef57061c87b5b16c857f01a0">crearBomba</a> (const <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;jugador, <a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem)</td></tr>
+<tr class="memdesc:a9997e6ffef57061c87b5b16c857f01a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea una bomba asociada a una entidad jugador.  <br /></td></tr>
+<tr class="separator:a9997e6ffef57061c87b5b16c857f01a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aec5cb9cc0166170571ffa266ed9654a5" id="r_aec5cb9cc0166170571ffa266ed9654a5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec5cb9cc0166170571ffa266ed9654a5">updateBombs</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, float deltaTime, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem)</td></tr>
+<tr class="memdesc:aec5cb9cc0166170571ffa266ed9654a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza todas las bombas en el sistema.  <br /></td></tr>
+<tr class="separator:aec5cb9cc0166170571ffa266ed9654a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada50d6a6c1f429289cd9b2589cd669eb" id="r_ada50d6a6c1f429289cd9b2589cd669eb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada50d6a6c1f429289cd9b2589cd669eb">removeBombs</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, const std::vector&lt; int &gt; &amp;ids)</td></tr>
+<tr class="memdesc:ada50d6a6c1f429289cd9b2589cd669eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina bombas que ya han explotado.  <br /></td></tr>
+<tr class="separator:ada50d6a6c1f429289cd9b2589cd669eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a101bfe726e795eff118f06f085543acf" id="r_a101bfe726e795eff118f06f085543acf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a101bfe726e795eff118f06f085543acf">buscarTileLibre</a> (<a class="el" href="../../da/d45/structfisicaComponent.html">fisicaComponent</a> &amp;fisica, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem)</td></tr>
+<tr class="memdesc:a101bfe726e795eff118f06f085543acf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Busca una celda libre en el mapa para posicionar una bomba.  <br /></td></tr>
+<tr class="separator:a101bfe726e795eff118f06f085543acf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5a0ae0e86f2ce7787bdc70969d6c35cc" id="r_a5a0ae0e86f2ce7787bdc70969d6c35cc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5a0ae0e86f2ce7787bdc70969d6c35cc">saveIaSystem</a> (<a class="el" href="../../d0/df8/classIASystem.html">IASystem</a> &amp;iaSystem)</td></tr>
+<tr class="memdesc:a5a0ae0e86f2ce7787bdc70969d6c35cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guarda una referencia al sistema de IA.  <br /></td></tr>
+<tr class="separator:a5a0ae0e86f2ce7787bdc70969d6c35cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Sistema encargado de la lógica relacionada con las bombas en el juego. </p>
+</div><h2 class="groupheader">Documentación de funciones miembro</h2>
+<a id="a101bfe726e795eff118f06f085543acf" name="a101bfe726e795eff118f06f085543acf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a101bfe726e795eff118f06f085543acf">&#9670;&#160;</a></span>buscarTileLibre()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BombSystem::buscarTileLibre </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../da/d45/structfisicaComponent.html">fisicaComponent</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>fisica</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>mapSystem</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Busca una celda libre en el mapa para posicionar una bomba. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fisica</td><td>Componente de física de la entidad que lanza la bomba. </td></tr>
+    <tr><td class="paramname">mapSystem</td><td>Referencia al sistema de mapas. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../df/d4d/classBombSystem_a101bfe726e795eff118f06f085543acf_cgraph.png" border="0" usemap="#adf/d4d/classBombSystem_a101bfe726e795eff118f06f085543acf_cgraph" alt=""/></div>
+<map name="adf/d4d/classBombSystem_a101bfe726e795eff118f06f085543acf_cgraph" id="adf/d4d/classBombSystem_a101bfe726e795eff118f06f085543acf_cgraph">
+<area shape="rect" title="Busca una celda libre en el mapa para posicionar una bomba." alt="" coords="5,5,221,33"/>
+<area shape="rect" href="../../d3/d9f/classMapSystem.html#a4121315ff52824fc2e272f4e0fbe2a9a" title="Obtiene el valor de una celda del mapa." alt="" coords="269,5,420,33"/>
+<area shape="poly" title=" " alt="" coords="221,16,253,16,253,22,221,22"/>
+</map>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../df/d4d/classBombSystem_a101bfe726e795eff118f06f085543acf_icgraph.png" border="0" usemap="#adf/d4d/classBombSystem_a101bfe726e795eff118f06f085543acf_icgraph" alt=""/></div>
+<map name="adf/d4d/classBombSystem_a101bfe726e795eff118f06f085543acf_icgraph" id="adf/d4d/classBombSystem_a101bfe726e795eff118f06f085543acf_icgraph">
+<area shape="rect" title="Busca una celda libre en el mapa para posicionar una bomba." alt="" coords="249,5,464,33"/>
+<area shape="rect" href="../../df/d4d/classBombSystem.html#a9997e6ffef57061c87b5b16c857f01a0" title="Crea una bomba asociada a una entidad jugador." alt="" coords="5,5,201,33"/>
+<area shape="poly" title=" " alt="" coords="233,22,201,22,201,16,233,16"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a9997e6ffef57061c87b5b16c857f01a0" name="a9997e6ffef57061c87b5b16c857f01a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9997e6ffef57061c87b5b16c857f01a0">&#9670;&#160;</a></span>crearBomba()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BombSystem::crearBomba </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>jugador</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>mapSystem</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Crea una bomba asociada a una entidad jugador. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">jugador</td><td>Entidad del jugador que lanza la bomba. </td></tr>
+    <tr><td class="paramname">em</td><td>Referencia al gestor de entidades principal. </td></tr>
+    <tr><td class="paramname">mapSystem</td><td>Referencia al sistema de mapas para colocar la bomba correctamente. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../df/d4d/classBombSystem_a9997e6ffef57061c87b5b16c857f01a0_cgraph.png" border="0" usemap="#adf/d4d/classBombSystem_a9997e6ffef57061c87b5b16c857f01a0_cgraph" alt=""/></div>
+<map name="adf/d4d/classBombSystem_a9997e6ffef57061c87b5b16c857f01a0_cgraph" id="adf/d4d/classBombSystem_a9997e6ffef57061c87b5b16c857f01a0_cgraph">
+<area shape="rect" title="Crea una bomba asociada a una entidad jugador." alt="" coords="5,124,201,152"/>
+<area shape="rect" href="../../d4/dc4/structsoundComponent.html#ad952a68c84bea764b49213935d8f3c04" title="Agrega un nuevo evento de sonido al componente." alt="" coords="253,5,460,50"/>
+<area shape="poly" title=" " alt="" coords="127,122,182,91,248,60,264,53,266,58,250,65,184,96,130,126"/>
+<area shape="rect" href="../../df/d4d/classBombSystem.html#a101bfe726e795eff118f06f085543acf" title="Busca una celda libre en el mapa para posicionar una bomba." alt="" coords="249,74,464,102"/>
+<area shape="poly" title=" " alt="" coords="175,121,268,103,269,108,176,126"/>
+<area shape="rect" href="../../d3/d9f/classMapSystem.html#a4121315ff52824fc2e272f4e0fbe2a9a" title="Obtiene el valor de una celda del mapa." alt="" coords="512,99,663,127"/>
+<area shape="poly" title=" " alt="" coords="201,131,496,115,497,120,201,136"/>
+<area shape="rect" href="../../d3/d9f/classMapSystem.html#a313118a40420890a16c09d9ba245d067" title="Devuelve una referencia al mapa completo (matriz de celdas)." alt="" coords="279,175,434,203"/>
+<area shape="poly" title=" " alt="" coords="176,150,269,169,268,174,175,155"/>
+<area shape="rect" href="../../d3/d9f/classMapSystem.html#a805063b2ef1941c7b0de0c6cf73f531e" title="Modifica el valor de una celda del mapa." alt="" coords="281,227,432,255"/>
+<area shape="poly" title=" " alt="" coords="129,150,183,181,250,212,273,220,272,225,248,217,181,186,126,155"/>
+<area shape="poly" title=" " alt="" coords="465,97,497,100,496,106,464,102"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ada50d6a6c1f429289cd9b2589cd669eb" name="ada50d6a6c1f429289cd9b2589cd669eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada50d6a6c1f429289cd9b2589cd669eb">&#9670;&#160;</a></span>removeBombs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BombSystem::removeBombs </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; int &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>ids</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Elimina bombas que ya han explotado. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td>Referencia al gestor de entidades. </td></tr>
+    <tr><td class="paramname">ids</td><td>Vector con los identificadores de entidades de bombas a eliminar. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../df/d4d/classBombSystem_ada50d6a6c1f429289cd9b2589cd669eb_cgraph.png" border="0" usemap="#adf/d4d/classBombSystem_ada50d6a6c1f429289cd9b2589cd669eb_cgraph" alt=""/></div>
+<map name="adf/d4d/classBombSystem_ada50d6a6c1f429289cd9b2589cd669eb_cgraph" id="adf/d4d/classBombSystem_ada50d6a6c1f429289cd9b2589cd669eb_cgraph">
+<area shape="rect" title="Elimina bombas que ya han explotado." alt="" coords="5,57,217,85"/>
+<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="287,5,480,33"/>
+<area shape="poly" title=" " alt="" coords="187,54,292,34,293,39,188,59"/>
+<area shape="rect" href="../../d5/dcc/classBellotaEngine.html#a8bbbd11b8abc2c498c820795547bee6a" title="Elimina un nodo de la escena ademas usa las funciones de la clase nodo y elimina los hijos de este no..." alt="" coords="265,57,502,85"/>
+<area shape="poly" title=" " alt="" coords="217,68,249,68,249,74,217,74"/>
+<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#a63157c3e2dbcfabda8b16fbbdaf333f4" title="Devuelve una referencia al motor de juego (BellotaEngine)." alt="" coords="285,109,482,154"/>
+<area shape="poly" title=" " alt="" coords="178,83,270,104,269,109,177,88"/>
+<area shape="rect" href="../../db/ddb/classAlmondNode.html#a295df1ab613a860187eaa46e72d4296f" title="Obtiene el nodo padre." alt="" coords="554,32,724,60"/>
+<area shape="poly" title=" " alt="" coords="502,57,538,53,538,58,503,62"/>
+<area shape="rect" href="../../db/ddb/classAlmondNode.html#a515a7d6d077163014e98dec34be02be4" title="Quita un hijo del nodo." alt="" coords="550,84,727,112"/>
+<area shape="poly" title=" " alt="" coords="503,81,535,84,534,90,502,86"/>
+<area shape="rect" href="../../db/ddb/classAlmondNode.html#a4c35736be731a11bcb90bbd991c8d678" title="Constructor por defecto." alt="" coords="775,59,973,86"/>
+<area shape="poly" title=" " alt="" coords="724,53,760,57,759,62,724,58"/>
+<area shape="poly" title=" " alt="" coords="728,86,760,82,760,87,728,91"/>
+</map>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../df/d4d/classBombSystem_ada50d6a6c1f429289cd9b2589cd669eb_icgraph.png" border="0" usemap="#adf/d4d/classBombSystem_ada50d6a6c1f429289cd9b2589cd669eb_icgraph" alt=""/></div>
+<map name="adf/d4d/classBombSystem_ada50d6a6c1f429289cd9b2589cd669eb_icgraph" id="adf/d4d/classBombSystem_ada50d6a6c1f429289cd9b2589cd669eb_icgraph">
+<area shape="rect" title="Elimina bombas que ya han explotado." alt="" coords="260,5,471,33"/>
+<area shape="rect" href="../../df/d4d/classBombSystem.html#aec5cb9cc0166170571ffa266ed9654a5" title="Actualiza todas las bombas en el sistema." alt="" coords="5,5,212,33"/>
+<area shape="poly" title=" " alt="" coords="244,22,212,22,212,16,244,16"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a5a0ae0e86f2ce7787bdc70969d6c35cc" name="a5a0ae0e86f2ce7787bdc70969d6c35cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a0ae0e86f2ce7787bdc70969d6c35cc">&#9670;&#160;</a></span>saveIaSystem()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BombSystem::saveIaSystem </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d0/df8/classIASystem.html">IASystem</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>iaSystem</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Guarda una referencia al sistema de IA. </p>
+<p>Este sistema puede ser utilizado para coordinar comportamientos inteligentes ante explosiones, etc.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">iaSystem</td><td>Referencia al sistema de inteligencia artificial. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aec5cb9cc0166170571ffa266ed9654a5" name="aec5cb9cc0166170571ffa266ed9654a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec5cb9cc0166170571ffa266ed9654a5">&#9670;&#160;</a></span>updateBombs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BombSystem::updateBombs </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>deltaTime</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>mapSystem</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Actualiza todas las bombas en el sistema. </p>
+<p>Esta función reduce el tiempo de vida, verifica explosiones, y gestiona efectos colaterales.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td>Referencia al gestor de entidades. </td></tr>
+    <tr><td class="paramname">deltaTime</td><td>Tiempo transcurrido desde la última actualización. </td></tr>
+    <tr><td class="paramname">mapSystem</td><td>Referencia al sistema de mapas. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../df/d4d/classBombSystem_aec5cb9cc0166170571ffa266ed9654a5_cgraph.png" border="0" usemap="#adf/d4d/classBombSystem_aec5cb9cc0166170571ffa266ed9654a5_cgraph" alt=""/></div>
+<map name="adf/d4d/classBombSystem_aec5cb9cc0166170571ffa266ed9654a5_cgraph" id="adf/d4d/classBombSystem_aec5cb9cc0166170571ffa266ed9654a5_cgraph">
+<area shape="rect" title="Actualiza todas las bombas en el sistema." alt="" coords="5,84,212,112"/>
+<area shape="rect" href="../../d3/d9f/classMapSystem.html#a313118a40420890a16c09d9ba245d067" title="Devuelve una referencia al mapa completo (matriz de celdas)." alt="" coords="288,5,443,33"/>
+<area shape="poly" title=" " alt="" coords="147,81,259,43,289,35,290,40,260,48,149,86"/>
+<area shape="rect" href="../../df/d4d/classBombSystem.html#ada50d6a6c1f429289cd9b2589cd669eb" title="Elimina bombas que ya han explotado." alt="" coords="260,57,471,85"/>
+<area shape="poly" title=" " alt="" coords="212,84,244,81,244,86,212,90"/>
+<area shape="rect" href="../../d3/d9f/classMapSystem.html#a805063b2ef1941c7b0de0c6cf73f531e" title="Modifica el valor de una celda del mapa." alt="" coords="290,109,440,137"/>
+<area shape="poly" title=" " alt="" coords="212,105,275,112,274,117,212,111"/>
+<area shape="rect" href="../../d3/d9f/classMapSystem.html#a7af5b6a6457d8361e7094cde3c9f4eba" title="Asigna un color a una celda del mapa." alt="" coords="273,161,458,189"/>
+<area shape="poly" title=" " alt="" coords="150,110,260,146,290,154,289,159,259,151,149,115"/>
+<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="541,5,734,33"/>
+<area shape="poly" title=" " alt="" coords="441,54,546,34,547,39,442,59"/>
+<area shape="rect" href="../../d5/dcc/classBellotaEngine.html#a8bbbd11b8abc2c498c820795547bee6a" title="Elimina un nodo de la escena ademas usa las funciones de la clase nodo y elimina los hijos de este no..." alt="" coords="519,57,756,85"/>
+<area shape="poly" title=" " alt="" coords="471,68,504,68,504,74,471,74"/>
+<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#a63157c3e2dbcfabda8b16fbbdaf333f4" title="Devuelve una referencia al motor de juego (BellotaEngine)." alt="" coords="539,109,736,154"/>
+<area shape="poly" title=" " alt="" coords="432,83,525,104,523,109,431,88"/>
+<area shape="rect" href="../../db/ddb/classAlmondNode.html#a295df1ab613a860187eaa46e72d4296f" title="Obtiene el nodo padre." alt="" coords="808,32,978,60"/>
+<area shape="poly" title=" " alt="" coords="757,57,792,53,793,58,757,62"/>
+<area shape="rect" href="../../db/ddb/classAlmondNode.html#a515a7d6d077163014e98dec34be02be4" title="Quita un hijo del nodo." alt="" coords="804,84,982,112"/>
+<area shape="poly" title=" " alt="" coords="757,81,789,84,788,90,757,86"/>
+<area shape="rect" href="../../db/ddb/classAlmondNode.html#a4c35736be731a11bcb90bbd991c8d678" title="Constructor por defecto." alt="" coords="1030,59,1227,86"/>
+<area shape="poly" title=" " alt="" coords="979,53,1014,57,1014,62,978,58"/>
+<area shape="poly" title=" " alt="" coords="982,86,1014,82,1014,87,983,91"/>
+</map>
+</div>
+
+</div>
+</div>
+<hr/>La documentación de esta clase está generada de los siguientes archivos:<ul>
+<li>src/Sys/<a class="el" href="../../d4/dc2/BombSystem_8h_source.html">BombSystem.h</a></li>
+<li>src/Sys/<b>BombSystem.cpp</b></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="../../df/d4d/classBombSystem.html">BombSystem</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

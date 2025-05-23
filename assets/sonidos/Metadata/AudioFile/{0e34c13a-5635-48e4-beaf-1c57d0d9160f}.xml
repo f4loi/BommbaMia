@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{0e34c13a-5635-48e4-beaf-1c57d0d9160f}">
+		<property name="note">
+			<value>Obtenido desde banco de sonidos externo
+
+Tasa de bits: 40 kb/s
+
+APico: -13 dBFS</value>
+		</property>
 		<property name="assetPath">
 			<value>Externos/recargarArma.ogg</value>
 		</property>

@@ -1,0 +1,45 @@
+<map id="EntityManager::getEntities" name="EntityManager::getEntities">
+<area shape="rect" id="Node000001" title="Devuelve todas las entidades." alt="" coords="1009,220,1203,248"/>
+<area shape="rect" id="Node000002" href="$db/d60/classCollisionController.html#ae41e9f7d359a8145af7db2b552da094b" title="Verifica si hay colisión entre jugador y bombas." alt="" coords="776,65,940,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1077,212,1025,168,959,125,934,113,936,108,962,120,1028,164,1081,208"/>
+<area shape="rect" id="Node000007" href="$db/d60/classCollisionController.html#ab98a10ecafcc3707d8e4825fd3a64cfe" title="Verifica y aplica colisión de personaje con power&#45;ups." alt="" coords="755,135,961,179"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="1044,218,931,182,933,177,1045,213"/>
+<area shape="rect" id="Node000009" href="$d4/d06/classExplosionController.html#a63efceb9238ec80129ac728f7638e22a" title="Verifica colisiones entre personajes (jugador o NPC) y rastros de explosión." alt="" coords="763,204,953,265"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="993,237,953,237,953,232,993,232"/>
+<area shape="rect" id="Node000010" href="$d0/d78/classMovementController.html#af227c08e2760a31d02524885deb9596b" title="Actualiza la posición del NPC basándose en las velocidades." alt="" coords="780,289,936,334"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="1045,256,933,291,931,286,1044,251"/>
+<area shape="rect" id="Node000011" href="$d3/dd2/classSoundSystem.html#a5cf16390cf97018ba80fe011a9e164fe" title="Actualiza el estado interno del sistema de sonido. Debe llamarse cada frame." alt="" coords="776,358,940,386"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="1081,261,1029,306,996,329,962,349,934,360,932,355,960,344,994,325,1026,302,1078,257"/>
+<area shape="rect" id="Node000003" href="$db/d60/classCollisionController.html#a3f2ec28450687559edeaa7a27984b49f" title="Verifica si una entidad colisiona con bloques (bloques destruibles, indetsruibles y bombas) del mapa." alt="" coords="524,65,684,110"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="761,90,684,90,684,85,761,85"/>
+<area shape="rect" id="Node000004" href="$d0/d78/classMovementController.html#a93e94e03403a3931128bef20ada610f2" title="Ajusta el movimiento lateral del Player cuando choca (divide la siguienteBB en mitades izquierda/dere..." alt="" coords="235,5,450,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="508,68,442,53,443,48,509,63"/>
+<area shape="rect" id="Node000005" href="$d0/d78/classMovementController.html#a633c1f1d76294f37fe02a8a04d728790" title="Mueve al Player por teclado (Arriba, abajo, izquierda, derecha)" alt="" coords="5,65,185,110"/>
+<area shape="poly" id="edge7_Node000003_Node000005" title=" " alt="" coords="508,90,185,90,185,85,508,85"/>
+<area shape="rect" id="Node000006" href="$d0/d78/classMovementController.html#a8ccbb46d8295eb3e2a5fc407104b11c3" title="Ajusta el movimiento vertical del Player cuando choca (divide la siguienteBB en mitades arriba/abajo)..." alt="" coords="233,125,452,170"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="509,112,443,127,442,122,508,107"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="234,57,186,69,184,63,232,52"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="232,124,184,112,186,107,234,119"/>
+<area shape="rect" id="Node000008" href="$db/d60/classCollisionController.html#a8e8bd3c55c40115a5cd7d93f31bda1b1" title="Verifica colisiones de personajes con power&#45;ups y llama a las funciones para que se le aplique." alt="" coords="533,135,674,179"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="739,160,675,160,675,154,739,154"/>
+<area shape="rect" id="Node000012" href="$d6/d29/classAjustes.html#a114815fd5d67d99d70352be8575036ba" title="Actualiza el estado del menú de ajustes (input, lógica, etc.)." alt="" coords="500,254,707,282"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="764,354,754,349,738,335,729,322,720,309,706,297,680,285,682,280,709,292,724,305,734,319,742,332,757,344,766,349"/>
+<area shape="rect" id="Node000014" href="$db/d46/classJuego.html#a6db57f3a38e5119333feb5cdb1d1dbdf" title="Actualiza la lógica del juego en cada frame." alt="" coords="512,306,695,334"/>
+<area shape="poly" id="edge15_Node000011_Node000014" title=" " alt="" coords="771,357,675,337,676,332,772,352"/>
+<area shape="rect" id="Node000016" href="$d8/ddb/classMenu.html#abe04cb8607d9459d122e355054511cb2" title="Actualiza la lógica del menú, como la navegación, selección y entradas. Se llama en cada frame." alt="" coords="512,358,695,386"/>
+<area shape="poly" id="edge17_Node000011_Node000016" title=" " alt="" coords="761,374,696,374,696,369,761,369"/>
+<area shape="rect" id="Node000018" href="$dc/d18/classPintura.html#a487ca07d018dc57f85d412269c60c200" title="Actualiza la lógica de la escena cada frame." alt="" coords="502,410,705,438"/>
+<area shape="poly" id="edge19_Node000011_Node000018" title=" " alt="" coords="772,392,676,412,675,407,771,387"/>
+<area shape="rect" id="Node000020" href="$d7/d0d/classSelecPersonajes.html#a89d5fe7dd619cf1a44f590e2223eede6" title="Actualiza la lógica interna de la escena cada frame." alt="" coords="501,461,706,506"/>
+<area shape="poly" id="edge21_Node000011_Node000020" title=" " alt="" coords="820,396,708,451,678,463,676,458,706,447,818,391"/>
+<area shape="rect" id="Node000013" href="$d6/d29/classAjustes.html#a3e205b8305a46df2e0c7f66637ba5e54" title="Actualiza la lógica de la escena." alt="" coords="281,254,404,282"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="484,270,404,270,404,265,484,265"/>
+<area shape="rect" id="Node000015" href="$db/d46/classJuego.html#a74a8689a0513f13a8dfa6729bae77ada" title="Implementación del método virtual de Escena para actualización." alt="" coords="287,306,398,334"/>
+<area shape="poly" id="edge16_Node000014_Node000015" title=" " alt="" coords="496,322,398,322,398,317,496,317"/>
+<area shape="rect" id="Node000017" href="$d8/ddb/classMenu.html#a0878f621aa4501fe0e8f388c2222ead6" title="Método virtual sobrescrito de Escena. Actualiza el menú en cada frame." alt="" coords="287,358,398,386"/>
+<area shape="poly" id="edge18_Node000016_Node000017" title=" " alt="" coords="496,374,398,374,398,369,496,369"/>
+<area shape="rect" id="Node000019" href="$dc/d18/classPintura.html#ab540044881c291826aff5745d2523e2a" title="Actualiza la escena en cada frame." alt="" coords="282,410,402,438"/>
+<area shape="poly" id="edge20_Node000018_Node000019" title=" " alt="" coords="487,426,403,426,403,421,487,421"/>
+<area shape="rect" id="Node000021" href="$d7/d0d/classSelecPersonajes.html#a129e90448568334d688f69e6164ffdb5" title="Lógica de actualización de la escena." alt="" coords="252,470,432,498"/>
+<area shape="poly" id="edge22_Node000020_Node000021" title=" " alt="" coords="485,486,433,486,433,481,485,481"/>
+</map>

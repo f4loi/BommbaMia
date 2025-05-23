@@ -1,0 +1,179 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.13.2"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bommba Mia!: Archivo de código fuente src/GAME/Scenes/gameOver.h</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../resize.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v1.0.0</span>
+   </div>
+  </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="../../search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.13.2 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() { codefold.init(1); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function(){initNavTree('d9/d78/gameOver_8h_source.html','../../'); initResizable(true); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">gameOver.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;escena.h&quot;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;sceneManager.h&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;../../ENGINES/GraphicEngine/motorGrafico.h&quot;</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span></div>
+<div class="foldopen" id="foldopen00014" data-start="{" data-end="};">
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="../../dc/d53/classGameOver.html">   14</a></span><span class="keyword">class </span><a class="code hl_function" href="../../dc/d53/classGameOver.html#a0ff11ac73026d574c5b393e825f10a1b">GameOver</a> : <span class="keyword">public</span> <a class="code hl_class" href="../../df/db9/classEscena.html">Escena</a></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>{</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <a class="code hl_function" href="../../dc/d53/classGameOver.html#a0ff11ac73026d574c5b393e825f10a1b">GameOver</a>();</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <a class="code hl_function" href="../../dc/d53/classGameOver.html#ae36951a153d25d52fab7cbc7a85bbbbd">~GameOver</a>();</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d53/classGameOver.html#a40beb1f8f1ea76c235d1032ae97b20ac">iniciarGameOver</a>();</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d53/classGameOver.html#a807b5b2554d9c3cc2f09ef3b21ed0231">bucleGameOverUpdate</a>();</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d53/classGameOver.html#a9e16f36510135474d199b5da4c3f9ebc">bucleGameOverRender</a>();</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
+<div class="foldopen" id="foldopen00053" data-start="{" data-end="}">
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="../../dc/d53/classGameOver.html#aca124f05d184c890b6c9678236c7e27c">   53</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d53/classGameOver.html#aca124f05d184c890b6c9678236c7e27c">init</a>()<span class="keyword"> override</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <a class="code hl_function" href="../../dc/d53/classGameOver.html#a40beb1f8f1ea76c235d1032ae97b20ac">iniciarGameOver</a>();</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    };</div>
+</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
+<div class="foldopen" id="foldopen00059" data-start="{" data-end="}">
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="../../dc/d53/classGameOver.html#ae18a8491a3842c7227cf0220fd3ea9c2">   59</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d53/classGameOver.html#ae18a8491a3842c7227cf0220fd3ea9c2">update</a>()<span class="keyword"> override</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        <a class="code hl_function" href="../../dc/d53/classGameOver.html#a807b5b2554d9c3cc2f09ef3b21ed0231">bucleGameOverUpdate</a>();</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    };</div>
+</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span></div>
+<div class="foldopen" id="foldopen00065" data-start="{" data-end="}">
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="../../dc/d53/classGameOver.html#aa14a67db1222028a9af82a9f05842b24">   65</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d53/classGameOver.html#aa14a67db1222028a9af82a9f05842b24">render</a>()<span class="keyword"> override</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <a class="code hl_function" href="../../dc/d53/classGameOver.html#a9e16f36510135474d199b5da4c3f9ebc">bucleGameOverRender</a>();</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    };</div>
+</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d53/classGameOver.html#ac510e6531357b150b17143ba496c3553">manejarClicBoton</a>();</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <a class="code hl_class" href="../../dd/d5f/classEntityManager.html">EntityManager</a> em;   </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <a class="code hl_class" href="../../dc/d4d/classFisicaSystem.html">FisicaSystem</a> physics; </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>};</div>
+</div>
+<div class="ttc" id="aclassEntityManager_html"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html">EntityManager</a></div><div class="ttdoc">Gestor de entidades del motor de juego ECS.</div><div class="ttdef"><b>Definition</b> EntityManager.h:29</div></div>
+<div class="ttc" id="aclassEscena_html"><div class="ttname"><a href="../../df/db9/classEscena.html">Escena</a></div><div class="ttdoc">Clase base abstracta para una escena del juego.</div><div class="ttdef"><b>Definition</b> escena.h:14</div></div>
+<div class="ttc" id="aclassFisicaSystem_html"><div class="ttname"><a href="../../dc/d4d/classFisicaSystem.html">FisicaSystem</a></div><div class="ttdef"><b>Definition</b> FisicaSystem.h:19</div></div>
+<div class="ttc" id="aclassGameOver_html_a0ff11ac73026d574c5b393e825f10a1b"><div class="ttname"><a href="../../dc/d53/classGameOver.html#a0ff11ac73026d574c5b393e825f10a1b">GameOver::GameOver</a></div><div class="ttdeci">GameOver()</div><div class="ttdoc">Constructor por defecto.</div><div class="ttdef"><b>Definition</b> gameOver.cpp:3</div></div>
+<div class="ttc" id="aclassGameOver_html_a40beb1f8f1ea76c235d1032ae97b20ac"><div class="ttname"><a href="../../dc/d53/classGameOver.html#a40beb1f8f1ea76c235d1032ae97b20ac">GameOver::iniciarGameOver</a></div><div class="ttdeci">void iniciarGameOver()</div><div class="ttdoc">Inicializa las variables y estados de la escena Game Over.</div><div class="ttdef"><b>Definition</b> gameOver.cpp:12</div></div>
+<div class="ttc" id="aclassGameOver_html_a807b5b2554d9c3cc2f09ef3b21ed0231"><div class="ttname"><a href="../../dc/d53/classGameOver.html#a807b5b2554d9c3cc2f09ef3b21ed0231">GameOver::bucleGameOverUpdate</a></div><div class="ttdeci">void bucleGameOverUpdate()</div><div class="ttdoc">Actualiza la lógica de la escena Game Over.</div><div class="ttdef"><b>Definition</b> gameOver.cpp:37</div></div>
+<div class="ttc" id="aclassGameOver_html_a9e16f36510135474d199b5da4c3f9ebc"><div class="ttname"><a href="../../dc/d53/classGameOver.html#a9e16f36510135474d199b5da4c3f9ebc">GameOver::bucleGameOverRender</a></div><div class="ttdeci">void bucleGameOverRender()</div><div class="ttdoc">Renderiza la escena Game Over.</div><div class="ttdef"><b>Definition</b> gameOver.cpp:42</div></div>
+<div class="ttc" id="aclassGameOver_html_aa14a67db1222028a9af82a9f05842b24"><div class="ttname"><a href="../../dc/d53/classGameOver.html#aa14a67db1222028a9af82a9f05842b24">GameOver::render</a></div><div class="ttdeci">void render() override</div><div class="ttdoc">Implementación del método virtual de Escena para renderizado.</div><div class="ttdef"><b>Definition</b> gameOver.h:65</div></div>
+<div class="ttc" id="aclassGameOver_html_ac510e6531357b150b17143ba496c3553"><div class="ttname"><a href="../../dc/d53/classGameOver.html#ac510e6531357b150b17143ba496c3553">GameOver::manejarClicBoton</a></div><div class="ttdeci">void manejarClicBoton()</div><div class="ttdoc">Maneja la interacción con los botones en la escena.</div><div class="ttdef"><b>Definition</b> gameOver.cpp:52</div></div>
+<div class="ttc" id="aclassGameOver_html_aca124f05d184c890b6c9678236c7e27c"><div class="ttname"><a href="../../dc/d53/classGameOver.html#aca124f05d184c890b6c9678236c7e27c">GameOver::init</a></div><div class="ttdeci">void init() override</div><div class="ttdoc">Implementación del método virtual de Escena para inicialización.</div><div class="ttdef"><b>Definition</b> gameOver.h:53</div></div>
+<div class="ttc" id="aclassGameOver_html_ae18a8491a3842c7227cf0220fd3ea9c2"><div class="ttname"><a href="../../dc/d53/classGameOver.html#ae18a8491a3842c7227cf0220fd3ea9c2">GameOver::update</a></div><div class="ttdeci">void update() override</div><div class="ttdoc">Implementación del método virtual de Escena para actualización.</div><div class="ttdef"><b>Definition</b> gameOver.h:59</div></div>
+<div class="ttc" id="aclassGameOver_html_ae36951a153d25d52fab7cbc7a85bbbbd"><div class="ttname"><a href="../../dc/d53/classGameOver.html#ae36951a153d25d52fab7cbc7a85bbbbd">GameOver::~GameOver</a></div><div class="ttdeci">~GameOver()</div><div class="ttdoc">Destructor.</div><div class="ttdef"><b>Definition</b> gameOver.cpp:8</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="../../dir_ecf473b546964ef03ed3547009c81ae8.html">GAME</a></li><li class="navelem"><a class="el" href="../../dir_2a13adecbe118e6aa31c9852b51520e0.html">Scenes</a></li><li class="navelem"><b>gameOver.h</b></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+  </ul>
+</div>
+</body>
+</html>

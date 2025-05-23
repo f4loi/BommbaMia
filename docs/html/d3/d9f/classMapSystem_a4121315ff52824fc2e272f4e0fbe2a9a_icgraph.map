@@ -1,0 +1,16 @@
+<map id="MapSystem::getTile" name="MapSystem::getTile">
+<area shape="rect" id="Node000001" title="Obtiene el valor de una celda del mapa." alt="" coords="512,116,663,144"/>
+<area shape="rect" id="Node000002" href="$df/d4d/classBombSystem.html#a101bfe726e795eff118f06f085543acf" title="Busca una celda libre en el mapa para posicionar una bomba." alt="" coords="249,5,464,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="554,109,512,80,463,54,415,36,417,31,465,49,515,76,557,104"/>
+<area shape="rect" id="Node000003" href="$df/d4d/classBombSystem.html#a9997e6ffef57061c87b5b16c857f01a0" title="Crea una bomba asociada a una entidad jugador." alt="" coords="5,31,201,58"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="526,114,463,98,326,74,201,57,201,52,327,68,465,93,527,108"/>
+<area shape="rect" id="Node000004" href="$d4/d06/classExplosionController.html#a4c67cf54a90f1026efcbdd004d21c715" title="Calcula los bloques afectados por la explosión de una bomba." alt="" coords="282,108,430,152"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="497,132,431,132,431,127,497,127"/>
+<area shape="rect" id="Node000006" href="$d2/d3b/classGameplaySystem.html#a885857bcff685b01fe4baf602211b2a3" title="Recoloca los power&#45;ups previamente recogidos en nuevas posiciones del mapa." alt="" coords="254,177,459,222"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="525,151,434,179,433,174,524,146"/>
+<area shape="rect" id="Node000007" href="$d2/d3b/classGameplaySystem.html#af65f3f6ab7f0f2a125c52e5cf02965c0" title="Rellena aleatoriamente el mapa con bloques destruibles según un porcentaje." alt="" coords="259,246,454,291"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="565,157,521,197,465,236,440,248,438,243,463,232,517,193,561,153"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="233,34,201,37,201,32,233,29"/>
+<area shape="rect" id="Node000005" href="$d4/d06/classExplosionController.html#a5afd698dcef8d681a33d669688c600fb" title="Maneja la explosión de una bomba y su efecto en bloques destructibles." alt="" coords="12,108,194,152"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="267,132,194,132,194,127,267,127"/>
+</map>

@@ -1,0 +1,17 @@
+<map id="IASystem::noQuieroMorir" name="IASystem::noQuieroMorir">
+<area shape="rect" id="Node000001" title="No Quiero Morir Comprueba si la casilla en la que se encuentra es suficientemente segura El objetivo ..." alt="" coords="5,56,190,83"/>
+<area shape="rect" id="Node000002" href="$d0/df8/classIASystem.html#a6f7702fadbe1ffada4ec59808eb5ee49" title="Determina si una casilla del mapa es atravesable por el NPC." alt="" coords="515,6,726,34"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="128,53,178,32,237,16,304,8,372,4,499,6,499,12,373,9,305,13,238,21,180,37,130,58"/>
+<area shape="rect" id="Node000003" href="$d0/df8/classIASystem.html#aaf2240dca7226341a9969e65f3af9ec0" title="Casilla esta Rodeada Comprueba si la casilla que estamos observando tiene algun bloqoue libre sus 4 d..." alt="" coords="238,30,456,58"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="190,57,222,54,222,60,191,63"/>
+<area shape="rect" id="Node000004" href="$d0/df8/classIASystem.html#afbfd5ca3ce557f7fad552e6fdec8f09e" title="Verifica si una posición dada está dentro de los límites del mapa." alt="" coords="528,82,713,110"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="190,72,513,88,513,93,190,77"/>
+<area shape="rect" id="Node000005" href="$d0/df8/classIASystem.html#ab24f0978017a77e5107fd7dfc8f464aa" title="Calcula el nivel de peligro o inseguridad de una casilla específica del mapa." alt="" coords="247,133,447,177"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="142,81,266,124,264,129,140,87"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="456,32,500,28,500,33,457,37"/>
+<area shape="poly" id="edge8_Node000005_Node000004" title=" " alt="" coords="447,131,537,111,538,116,448,136"/>
+<area shape="rect" id="Node000006" href="$d0/df8/classIASystem.html#a93b17812f4700f24101c1b12e42eae12" title="Determina si el bloque en la posición dada del mapa es rompible." alt="" coords="522,138,719,166"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="448,151,507,151,507,156,448,157"/>
+<area shape="rect" id="Node000007" href="$d0/df8/classIASystem.html#ae2c5b00fe60774998ce89ed06d4a1365" title="Distancia Normalizada Calcula la distancia entre dos puntos+ Devuelve un valor entre 0&#45;1." alt="" coords="504,190,737,218"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="448,170,525,184,525,190,447,176"/>
+</map>

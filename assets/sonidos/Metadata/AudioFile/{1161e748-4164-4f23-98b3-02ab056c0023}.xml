@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{1161e748-4164-4f23-98b3-02ab056c0023}">
+		<property name="note">
+			<value>Obtenido desde banco de sonidos externo
+
+Bits por muestra: 32, Tasa de bits: 128 kb/s
+
+APico:</value>
+		</property>
 		<property name="assetPath">
 			<value>Externos/le das a empezar la partida y te leve al gameplay.ogg</value>
 		</property>

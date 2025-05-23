@@ -1,0 +1,10 @@
+<map id="AlmondMalla" name="AlmondMalla">
+<area shape="rect" id="Node000001" title="Clase AlmondMalla." alt="" coords="95,549,330,1001"/>
+<area shape="rect" id="Node000002" href="$db/d82/classAlmondRecurso.html" title="AlmondRecurso Clase base abstracta para todos los recursos del sistema Almond." alt="" coords="5,5,155,145"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,160,75,304,80,386,92,467,115,549,110,550,87,468,75,387,69,304,71,159"/>
+<area shape="rect" id="Node000004" href="$d4/d77/classAlmondShader.html" title="AlmondShader Clase encargada de gestionar shaders en OpenGL." alt="" coords="102,194,322,467"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="125,156,144,193,140,196,120,159"/>
+<area shape="rect" id="Node000003" href="$d7/dbd/classAlmondGestorRecursos.html" title="AlmondGestorRecursos es el gestor centralizado de recursos para el motor grafico." alt="" coords="347,261,547,400"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="413,401,340,539,335,537,408,399"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="215,467,215,532,210,532,210,467"/>
+</map>

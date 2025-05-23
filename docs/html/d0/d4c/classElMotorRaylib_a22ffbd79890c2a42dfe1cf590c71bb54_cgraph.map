@@ -1,0 +1,9 @@
+<map id="ElMotorRaylib::mostrarInstrucciones" name="ElMotorRaylib::mostrarInstrucciones">
+<area shape="rect" id="Node000001" title="Muestra las instrucciones con animación." alt="" coords="5,44,263,72"/>
+<area shape="rect" id="Node000002" href="$d0/d4c/classElMotorRaylib.html#ab441268753556913f75bb90ac41db3fa" title="Ejecuta la animación de inicio del juego.Modifica los valores de la camara." alt="" coords="324,5,512,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="263,42,308,37,309,42,263,47"/>
+<area shape="rect" id="Node000004" href="$d0/d4c/classElMotorRaylib.html#af7d5ab047925154f8091d9eebd8b3504" title="Dibuja una textura 2D con nombre específico.Pinta sprites como en el hud." alt="" coords="311,74,526,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="263,69,295,72,295,78,263,74"/>
+<area shape="rect" id="Node000003" href="$d0/d4c/classElMotorRaylib.html#a72aa86ef86ef42f74dcb7feb03793bbc" title="Devuelve el deltaTime fijo para cálculos constantes." alt="" coords="574,14,817,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="513,25,558,25,558,30,513,30"/>
+</map>

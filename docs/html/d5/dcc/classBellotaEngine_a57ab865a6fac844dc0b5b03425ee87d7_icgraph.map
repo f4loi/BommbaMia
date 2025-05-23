@@ -1,0 +1,11 @@
+<map id="BellotaEngine::CrearArbolDeJuego" name="BellotaEngine::CrearArbolDeJuego">
+<area shape="rect" id="Node000001" title="Crea el árbol jerárquico de nodos de juego inicial." alt="" coords="744,24,933,68"/>
+<area shape="rect" id="Node000002" href="$d5/dcc/classBellotaEngine.html#a87a0427477a0dbf405be3c1e26c1d401" title="Constructor de BellotaEngine." alt="" coords="487,5,696,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="729,37,697,33,697,28,729,31"/>
+<area shape="rect" id="Node000003" href="$d5/dcc/classBellotaEngine.html#a650abd6b516212a0ae96af944632df77" title="Elimina las camaras, luces, nodos y despues inicializa otra vez el arbol con la estructura basica." alt="" coords="514,57,670,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="729,60,671,66,670,60,729,54"/>
+<area shape="rect" id="Node000004" href="$d7/d0d/classSelecPersonajes.html#a89d5fe7dd619cf1a44f590e2223eede6" title="Actualiza la lógica interna de la escena cada frame." alt="" coords="234,49,439,94"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="498,74,440,74,440,68,498,68"/>
+<area shape="rect" id="Node000005" href="$d7/d0d/classSelecPersonajes.html#a129e90448568334d688f69e6164ffdb5" title="Lógica de actualización de la escena." alt="" coords="5,57,186,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="218,74,186,74,186,68,218,68"/>
+</map>

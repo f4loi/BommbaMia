@@ -1,0 +1,16 @@
+<map id="BombSystem::removeBombs" name="BombSystem::removeBombs">
+<area shape="rect" id="Node000001" title="Elimina bombas que ya han explotado." alt="" coords="5,57,217,85"/>
+<area shape="rect" id="Node000002" href="$d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="287,5,480,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,54,292,34,293,39,188,59"/>
+<area shape="rect" id="Node000003" href="$d5/dcc/classBellotaEngine.html#a8bbbd11b8abc2c498c820795547bee6a" title="Elimina un nodo de la escena ademas usa las funciones de la clase nodo y elimina los hijos de este no..." alt="" coords="265,57,502,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="217,68,249,68,249,74,217,74"/>
+<area shape="rect" id="Node000007" href="$d0/d4c/classElMotorRaylib.html#a63157c3e2dbcfabda8b16fbbdaf333f4" title="Devuelve una referencia al motor de juego (BellotaEngine)." alt="" coords="285,109,482,154"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="178,83,270,104,269,109,177,88"/>
+<area shape="rect" id="Node000004" href="$db/ddb/classAlmondNode.html#a295df1ab613a860187eaa46e72d4296f" title="Obtiene el nodo padre." alt="" coords="554,32,724,60"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="502,57,538,53,538,58,503,62"/>
+<area shape="rect" id="Node000006" href="$db/ddb/classAlmondNode.html#a515a7d6d077163014e98dec34be02be4" title="Quita un hijo del nodo." alt="" coords="550,84,727,112"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="503,81,535,84,534,90,502,86"/>
+<area shape="rect" id="Node000005" href="$db/ddb/classAlmondNode.html#a4c35736be731a11bcb90bbd991c8d678" title="Constructor por defecto." alt="" coords="775,59,973,86"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="724,53,760,57,759,62,724,58"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="728,86,760,82,760,87,728,91"/>
+</map>

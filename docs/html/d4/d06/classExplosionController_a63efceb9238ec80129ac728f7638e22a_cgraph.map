@@ -1,0 +1,9 @@
+<map id="ExplosionController::collisionPersonajeRastroExplosion" name="ExplosionController::collisionPersonajeRastroExplosion">
+<area shape="rect" id="Node000001" title="Verifica colisiones entre personajes (jugador o NPC) y rastros de explosión." alt="" coords="5,48,195,110"/>
+<area shape="rect" id="Node000002" href="$dd/d5f/classEntityManager.html#a6106ec86c3c703f8885e53d0cde23688" title="Devuelve todas las entidades." alt="" coords="243,5,437,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,53,266,35,268,40,196,58"/>
+<area shape="rect" id="Node000003" href="$dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="243,57,437,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="195,76,227,76,227,82,195,82"/>
+<area shape="rect" id="Node000004" href="$d3/d9f/classMapSystem.html#a805063b2ef1941c7b0de0c6cf73f531e" title="Modifica el valor de una celda del mapa." alt="" coords="265,125,415,153"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="196,100,268,118,266,124,194,105"/>
+</map>

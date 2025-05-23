@@ -1,0 +1,30 @@
+<map id="CollisionController::collisionPersonajePowerUp" name="CollisionController::collisionPersonajePowerUp">
+<area shape="rect" id="Node000001" title="Verifica y aplica colisión de personaje con power&#45;ups." alt="" coords="5,221,211,266"/>
+<area shape="rect" id="Node000002" href="$d2/d3b/classGameplaySystem.html#a6a225214f65e681e6ebeeaaf30e7f696" title="Aplica un power&#45;up a una entidad jugador." alt="" coords="259,5,506,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,219,138,180,168,132,208,83,257,42,265,38,268,42,260,47,212,87,173,135,142,183,122,222"/>
+<area shape="rect" id="Node000003" href="$db/d60/classCollisionController.html#ac7f265e3e03df6cd5a2ad9b5d479ba30" title="Verifica si dos bounding boxes están colisionando." alt="" coords="301,57,464,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="127,219,183,165,219,136,257,111,285,99,288,104,260,116,222,141,186,169,131,222"/>
+<area shape="rect" id="Node000004" href="$d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="286,125,479,153"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="145,218,198,190,258,163,285,155,287,160,260,168,200,194,148,223"/>
+<area shape="rect" id="Node000005" href="$d5/dcc/classBellotaEngine.html#a8bbbd11b8abc2c498c820795547bee6a" title="Elimina un nodo de la escena ademas usa las funciones de la clase nodo y elimina los hijos de este no..." alt="" coords="264,177,501,205"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="211,221,290,206,291,211,212,226"/>
+<area shape="rect" id="Node000009" href="$dd/d5f/classEntityManager.html#ada57b887837164077d05e667ba8d5b3f" title="Elimina una entidad." alt="" coords="283,229,482,257"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="211,240,268,240,268,246,211,246"/>
+<area shape="rect" id="Node000011" href="$dd/d5f/classEntityManager.html#a6106ec86c3c703f8885e53d0cde23688" title="Devuelve todas las entidades." alt="" coords="285,281,480,309"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="212,260,291,275,290,280,211,265"/>
+<area shape="rect" id="Node000012" href="$d3/d9f/classMapSystem.html#a313118a40420890a16c09d9ba245d067" title="Devuelve una referencia al mapa completo (matriz de celdas)." alt="" coords="305,333,460,361"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="148,264,200,292,260,318,290,327,289,333,258,323,198,297,145,268"/>
+<area shape="rect" id="Node000013" href="$d0/d4c/classElMotorRaylib.html#a63157c3e2dbcfabda8b16fbbdaf333f4" title="Devuelve una referencia al motor de juego (BellotaEngine)." alt="" coords="284,385,481,430"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="131,264,186,317,222,346,260,370,272,376,269,381,257,375,219,350,183,321,127,268"/>
+<area shape="rect" id="Node000014" href="$d3/d9f/classMapSystem.html#a805063b2ef1941c7b0de0c6cf73f531e" title="Modifica el valor de una celda del mapa." alt="" coords="307,453,458,481"/>
+<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="122,265,142,304,173,351,212,400,260,440,293,454,291,459,257,444,208,403,168,355,138,306,117,267"/>
+<area shape="rect" id="Node000006" href="$db/ddb/classAlmondNode.html#a295df1ab613a860187eaa46e72d4296f" title="Obtiene el nodo padre." alt="" coords="560,125,731,153"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="456,174,556,154,557,159,457,179"/>
+<area shape="rect" id="Node000008" href="$db/ddb/classAlmondNode.html#a515a7d6d077163014e98dec34be02be4" title="Quita un hijo del nodo." alt="" coords="557,177,734,205"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="501,188,541,188,541,194,501,194"/>
+<area shape="rect" id="Node000007" href="$db/ddb/classAlmondNode.html#a4c35736be731a11bcb90bbd991c8d678" title="Constructor por defecto." alt="" coords="785,152,983,180"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="732,146,770,150,769,156,731,151"/>
+<area shape="poly" id="edge8_Node000008_Node000007" title=" " alt="" coords="734,179,770,175,770,181,735,184"/>
+<area shape="rect" id="Node000010" href="$dd/d5f/classEntityManager.html#ac4bdee989902b17996ab53b9db680805" title="Obtiene una entidad por su ID." alt="" coords="554,229,737,257"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="482,240,539,240,539,246,482,246"/>
+</map>

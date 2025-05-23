@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{92b2ab67-7c76-4651-94c5-d6a20737fcd5}">
+		<property name="note">
+			<value>Obtenido desde banco de sonidos externo
+
+Tasa de bits: 23 kb/s
+
+APico: -7 dBFS</value>
+		</property>
 		<property name="assetPath">
 			<value>Externos/sirena policia.ogg</value>
 		</property>

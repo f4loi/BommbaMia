@@ -1,0 +1,34 @@
+<map id="EntityManager::getEntity" name="EntityManager::getEntity">
+<area shape="rect" id="Node000001" title="Obtiene una entidad por su ID." alt="" coords="1053,211,1236,239"/>
+<area shape="rect" id="Node000002" href="$db/d60/classCollisionController.html#ae41e9f7d359a8145af7db2b552da094b" title="Verifica si hay colisión entre jugador y bombas." alt="" coords="799,67,963,111"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1114,203,1064,165,1003,129,962,112,964,107,1006,124,1067,161,1117,199"/>
+<area shape="rect" id="Node000007" href="$d4/d06/classExplosionController.html#a4c67cf54a90f1026efcbdd004d21c715" title="Calcula los bloques afectados por la explosión de una bomba." alt="" coords="807,139,955,183"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="1069,210,955,182,956,176,1070,204"/>
+<area shape="rect" id="Node000009" href="$dd/d5f/classEntityManager.html#ada57b887837164077d05e667ba8d5b3f" title="Elimina una entidad." alt="" coords="782,211,980,239"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="1037,228,981,228,981,222,1037,222"/>
+<area shape="rect" id="Node000013" href="$dd/d5f/classEntityManager.html#a18bcc6ad97b152f5a132f26bebdf82ce" title="Te devuelve el numero con el cual esta pintando el modo pintura esa partida una entidad." alt="" coords="779,263,983,291"/>
+<area shape="poly" id="edge15_Node000001_Node000013" title=" " alt="" coords="1056,245,956,265,954,260,1055,240"/>
+<area shape="rect" id="Node000015" href="$d9/dc8/classFmodSoundEngine.html#aa8828cd35966dc3f9b1d0924423e9706" title="Detiene el sonido de una entidad específica por su ID." alt="" coords="757,315,1005,343"/>
+<area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="1111,250,1062,278,1006,305,965,317,963,312,1004,300,1060,274,1108,245"/>
+<area shape="rect" id="Node000003" href="$db/d60/classCollisionController.html#a3f2ec28450687559edeaa7a27984b49f" title="Verifica si una entidad colisiona con bloques (bloques destruibles, indetsruibles y bombas) del mapa." alt="" coords="524,65,685,110"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="784,91,685,91,685,85,784,86"/>
+<area shape="rect" id="Node000004" href="$d0/d78/classMovementController.html#a93e94e03403a3931128bef20ada610f2" title="Ajusta el movimiento lateral del Player cuando choca (divide la siguienteBB en mitades izquierda/dere..." alt="" coords="235,5,450,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="509,69,443,53,444,48,510,63"/>
+<area shape="rect" id="Node000005" href="$d0/d78/classMovementController.html#a633c1f1d76294f37fe02a8a04d728790" title="Mueve al Player por teclado (Arriba, abajo, izquierda, derecha)" alt="" coords="5,65,185,110"/>
+<area shape="poly" id="edge7_Node000003_Node000005" title=" " alt="" coords="509,90,185,90,185,85,509,85"/>
+<area shape="rect" id="Node000006" href="$d0/d78/classMovementController.html#a8ccbb46d8295eb3e2a5fc407104b11c3" title="Ajusta el movimiento vertical del Player cuando choca (divide la siguienteBB en mitades arriba/abajo)..." alt="" coords="233,125,452,170"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="510,112,444,127,443,122,509,107"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="234,57,186,69,184,63,232,52"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="232,124,184,112,186,107,234,119"/>
+<area shape="rect" id="Node000008" href="$d4/d06/classExplosionController.html#a5afd698dcef8d681a33d669688c600fb" title="Maneja la explosión de una bomba y su efecto en bloques destructibles." alt="" coords="514,135,695,179"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="791,162,696,161,696,156,791,157"/>
+<area shape="poly" id="edge11_Node000009_Node000008" title=" " alt="" coords="803,210,757,198,694,183,695,177,758,193,805,204"/>
+<area shape="rect" id="Node000010" href="$db/d60/classCollisionController.html#ab98a10ecafcc3707d8e4825fd3a64cfe" title="Verifica y aplica colisión de personaje con power&#45;ups." alt="" coords="502,204,707,249"/>
+<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="766,228,708,229,708,223,766,223"/>
+<area shape="rect" id="Node000012" href="$dd/d5f/classEntityManager.html#ae11b5f4bcd99cc83916a404444786ad7" title="Elimina todas las entidades de cierto tipo." alt="" coords="500,272,709,300"/>
+<area shape="poly" id="edge14_Node000009_Node000012" title=" " alt="" coords="799,245,758,254,669,274,668,269,757,249,798,240"/>
+<area shape="rect" id="Node000011" href="$db/d60/classCollisionController.html#a8e8bd3c55c40115a5cd7d93f31bda1b1" title="Verifica colisiones de personajes con power&#45;ups y llama a las funciones para que se le aplique." alt="" coords="272,204,413,249"/>
+<area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="486,229,414,229,414,224,486,224"/>
+<area shape="rect" id="Node000014" href="$d0/df8/classIASystem.html#a838039b7e8d038186456f020a3e091bf" title="Evalúa las casillas del mapa en función de un objetivo determinado y selecciona la mejor ruta mediant..." alt="" coords="510,324,699,352"/>
+<area shape="poly" id="edge16_Node000013_Node000014" title=" " alt="" coords="799,297,758,306,669,326,668,321,757,301,798,292"/>
+</map>

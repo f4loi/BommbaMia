@@ -1,0 +1,21 @@
+<map id="SoundSystem::stopSound" name="SoundSystem::stopSound">
+<area shape="rect" id="Node000001" title="Detiene el sonido asociado a una entidad." alt="" coords="821,84,1007,112"/>
+<area shape="rect" id="Node000002" href="$db/d46/classJuego.html#aa93a3afe0d6dce6cacc9297eea3c4cd8" title="Resetea el estado del juego para comenzar una nueva partida." alt="" coords="669,57,768,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="805,86,768,80,769,75,805,80"/>
+<area shape="rect" id="Node000007" href="$dc/d18/classPintura.html#a68c3c1b9d1310467b003da53a212815b" title="Reinicia el estado de la escena para comenzar de nuevo." alt="" coords="664,109,773,137"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="805,115,773,119,772,114,805,109"/>
+<area shape="rect" id="Node000003" href="$db/d46/classJuego.html#ad3764cd5ecf445dde7442cc7943fdb71" title="Comprueba el estado de la escena y actúa en consecuencia." alt="" coords="430,5,611,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="654,57,576,36,577,31,655,52"/>
+<area shape="rect" id="Node000006" href="$db/d46/classJuego.html#a77756ff96c6f6649b6fb92ad934bb8e9" title="Inicia una nueva ronda." alt="" coords="448,57,594,85"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="654,74,594,74,594,68,654,68"/>
+<area shape="rect" id="Node000004" href="$db/d46/classJuego.html#a6db57f3a38e5119333feb5cdb1d1dbdf" title="Actualiza la lógica del juego en cada frame." alt="" coords="184,5,367,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="415,22,368,22,368,16,415,16"/>
+<area shape="rect" id="Node000005" href="$db/d46/classJuego.html#a74a8689a0513f13a8dfa6729bae77ada" title="Implementación del método virtual de Escena para actualización." alt="" coords="10,5,121,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="168,22,121,22,121,16,168,16"/>
+<area shape="rect" id="Node000008" href="$dc/d18/classPintura.html#af87aeffd7a6ba10155d6f2ccbbc43abc" title="Comprueba el estado actual de la escena y eventos relacionados." alt="" coords="425,109,616,137"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="649,126,617,126,617,120,649,120"/>
+<area shape="rect" id="Node000009" href="$dc/d18/classPintura.html#a487ca07d018dc57f85d412269c60c200" title="Actualiza la lógica de la escena cada frame." alt="" coords="174,109,377,137"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="409,126,377,126,377,120,409,120"/>
+<area shape="rect" id="Node000010" href="$dc/d18/classPintura.html#ab540044881c291826aff5745d2523e2a" title="Actualiza la escena en cada frame." alt="" coords="5,109,126,137"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="158,126,126,126,126,120,158,120"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="Juego" name="Juego">
+<area shape="rect" id="Node000001" title="Clase principal que representa la escena del juego." alt="" coords="5,254,160,550"/>
+<area shape="rect" id="Node000002" href="$df/db9/classEscena.html" title="Clase base abstracta para una escena del juego." alt="" coords="54,5,200,189"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,204,104,214,98,255,93,254,99,213,100,204"/>
+<area shape="rect" id="Node000003" href="$d5/d9e/classSceneManager.html" title="Declaración de la clase SceneManager, que controla las escenas del juego." alt="" coords="204,277,348,528"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="113,189,116,210,125,229,134,238,146,242,159,244,174,252,195,272,191,276,171,256,157,249,145,247,132,243,120,232,111,211,107,190"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="282,278,276,245,264,215,241,181,211,152,215,149,245,177,269,212,281,244,287,277"/>
+</map>

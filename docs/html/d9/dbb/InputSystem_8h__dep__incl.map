@@ -1,0 +1,11 @@
+<map id="src/Sys/InputSystem.h" name="src/Sys/InputSystem.h">
+<area shape="rect" id="Node000001" title="Sistema de entrada que gestiona el estado del teclado y mandos para múltiples jugadores." alt="" coords="354,5,519,33"/>
+<area shape="rect" id="Node000002" href="$d0/dff/juego_8h_source.html" title=" " alt="" coords="5,81,191,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="361,39,160,83,158,78,360,34"/>
+<area shape="rect" id="Node000003" href="$d8/d0c/pintura_8h_source.html" title=" " alt="" coords="215,81,410,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="403,44,336,83,333,78,400,39"/>
+<area shape="rect" id="Node000004" href="$d7/ddb/selecPersonajes_8h_source.html" title=" " alt="" coords="435,81,689,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="473,39,541,78,538,83,470,43"/>
+<area shape="rect" id="Node000005" href="$da/d78/FisicaSystem_8cpp.html" title="Declaración de la clase FisicaSystem, encargada de gestionar la física del juego." alt="" coords="714,81,898,109"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="519,34,740,78,739,83,518,39"/>
+</map>
