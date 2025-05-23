@@ -36,9 +36,7 @@ Pintura::Pintura(ElMotorRaylib &motorRaylib)
 
 Pintura::~Pintura()
 {
-
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-    motorRaylib.closeMotor();
 }
 
 // ================================================================

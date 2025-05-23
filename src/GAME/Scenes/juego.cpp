@@ -39,7 +39,6 @@ Juego::~Juego()
     eventSystem.clear();
     em.clear();
     ElMotorRaylib &motorRaylib = ElMotorRaylib::CrearMotor(1280, 720, "BommbaMia");
-    motorRaylib.closeMotor();
 }
 
 // ================================================================
