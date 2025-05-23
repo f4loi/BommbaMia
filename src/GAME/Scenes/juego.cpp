@@ -282,7 +282,7 @@ void Juego::init4players()
 
 void Juego::initNPCs()
 {
-    Entity &npc0 = em.createEntity(EntityType::NPC);
+    Entity &npc0 = em.createEntity(EntityType::PLAYER);
     fisicaComponent fisicaJugador{
         2.0f,
         0,
@@ -293,7 +293,7 @@ void Juego::initNPCs()
     powerUpComponent powerBloque{};
     soundComponent soundJugador{};
     bombaComponent bombaJugador{};
-    iaComponent playertieneBT{true};
+    iaComponent playertieneBT{false};
     buttonComponent buttonJugador{};
 
     em.createEntityComponents(npc0, fisicaJugador, renderJugador, powerBloque, soundJugador, bombaJugador, playertieneBT, buttonJugador);
@@ -493,8 +493,8 @@ void Juego::resetModo()
 
 void Juego::bucleJuegoUpdate()
 {
-
-    if (!boolInit)
+    if(getESM()->GetEstado() == 1){
+         if (!boolInit)
     {
         initMotorMallas();
         boolInit = true;
@@ -572,6 +572,8 @@ void Juego::bucleJuegoUpdate()
     comprobarEscena(em);
 
     SoundSystem::getInstance().update();
+    }
+
 }
 
 void Juego::bucleJuegoRender()

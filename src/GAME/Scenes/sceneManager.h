@@ -53,6 +53,12 @@ public:
      * @param estado Nombre de la nueva escena ("Menu", "Juego", "Intro", etc.)
      */
     void cambiarEstado(std::string);
+    /**
+     * @brief Devuelve el estado actual.
+     * 
+     * @return int Código entero que representa el estado.
+     */
+    int GetEstado();
     Escena* ActualmenteUsada; ///< Puntero a la escena que se esta usando actualmente en el juego
     int estado;               ///< Escena actual en la que se encuentra el juego
     int estadoAnterior;       ///< Escena anterior en la que se encuentraba el juego

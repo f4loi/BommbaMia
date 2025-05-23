@@ -92,6 +92,11 @@ int SceneManager::GetAnterior()
     return estadoAnterior;
 }
 
+int SceneManager::GetEstado()
+{
+    return estado;
+}
+
 void SceneManager::SetAnterior(int estadoAR)
 {
     estadoAnterior = estadoAR;

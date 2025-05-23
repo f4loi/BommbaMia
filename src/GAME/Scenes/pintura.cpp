@@ -484,6 +484,7 @@ void Pintura::reset()
 
 void Pintura::buclePinturaUpdate()
 {
+    if(getESM()->GetEstado() == 5){
     if (!boolPinturaReset)
     {
         resetDespuesDePintura();
@@ -603,6 +604,7 @@ void Pintura::buclePinturaUpdate()
         comprobarEscena();
     }
     SoundSystem::getInstance().update();
+}
 }
 
 void Pintura::buclePinturaRender()
