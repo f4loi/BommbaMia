@@ -11,15 +11,6 @@
 #include "../AlmondGE/EntityManager.h"
 #include "../CMP/Entity.h"
 
-// Heurística simple
-// class SimpleHeuristic : public Heuristics {
-// public:
-//    double estimate(Nodo *current, Nodo *goal) const override
-//    {
-//        return 0;
-//    }
-//};
-
 class IASystem
 {
 private:

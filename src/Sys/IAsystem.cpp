@@ -432,7 +432,7 @@ void IASystem::actualizarCamino(EntityManager &em, Entity &entidad) {
     if (posNPCTileX == nodoSiguiente.x && posNPCTileY == nodoSiguiente.y) {
         iaComponent.camx.clear();
         iaComponent.camz.clear();
-        //Iteramos sobre los nodos restantes del camino para recoger su posicion
+        // Iteramos sobre los nodos restantes del camino para recoger su posicion
         for (const auto& nodo : iaComponent.camino) {
             iaComponent.camx.push_back(nodo->getFrom()->getPosX());
             iaComponent.camz.push_back(nodo->getFrom()->getPosY());
@@ -777,7 +777,6 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
             if(casillaAtravesable(i,j,mapa)){
                 switch (id) {
                     case 0: //CAMINO
-                        // distancia = std::sqrt(std::pow(x - fisica.tileX, 2) + std::pow(y - fisica.tileZ, 2));
                         distancia = distanciaNormalizada(x, y, i , j);
                         calculo = puntosDestruccionCruz(i,j,mapa) * (1.0f - distancia);
                         puntuacionPorCasilla.push_back({i, j, calculo});
@@ -789,7 +788,6 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
                     //SEGURAMENTE HAYA QUE CAMBIAR EL VALOR DE SEGURIDAD DE CASILLA PORQUE CREO QUE DA EL VALOR INVERSO
                         distancia = distanciaNormalizada(x, y, i , j);
                         auxPuntuacion = -puntosSeguridadCasilla(i, j, mapa, em) + puntosAlineamientoEscape( std::pair<int,int>{fisica.tileX, fisica.tileZ}, std::pair<int,int>{i, j}, std::pair<int,int>{fisica.vx, fisica.vz});
-                        //calculo = auxPuntuacion + 5.0f / (1 + distancia);
                         calculo = auxPuntuacion * (1.0f - distancia);
                         puntuacionPorCasilla.push_back({i, j, calculo});
 
@@ -798,11 +796,7 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
 
                     case 2: //POWER UP
                         if (puntosPowerUp(i, j, mapa)) {
-                            // Calcular la distancia entre la casilla (i, j) y la posición del power-up (x, y)
                             distancia = distanciaNormalizada(x, y, i , j);
-                            // Cuanto menor sea la distancia, mayor será la puntuación
-                            // calculo = 5.0f / (1.0f + distancia);
-                            // calculo = puntosDestruccionCruz(i,j,mapa) + (1.0f - distancia);
                             calculo = 1.0f - distancia;
                             puntuacionPorCasilla.push_back({i, j, calculo});
                             iacomponentVariables.mapaProbabilidades2[i][j] = calculo;
@@ -820,10 +814,7 @@ std::vector<Conexion*> IASystem::valorarCasillas(int x, int y,  const std::vecto
                     case 4: //PINTAR
                         distancia = distanciaNormalizada(x, y, i , j);
                         calculo =  puntosColorear(i , j,mapa, mapaColor, em.getPinturaId(entidad.getId())) * (1.0f - distancia);
-                        puntuacionPorCasilla.push_back({i, j, calculo});  
-
-                        //Falta debugger de pintura
-                        // iacomponentVariables.mapaProbabilidades3[i][j] = calculo;                   
+                        puntuacionPorCasilla.push_back({i, j, calculo});                 
                         break;
 
                     default:
@@ -1277,7 +1268,6 @@ int IASystem::takeFocoTarget(float x, float y, EntityManager& em, Entity& entida
         auto &fisicaComponent = em.fisicas.get(e.fisica_key);
         if(!fisicaComponent.esFantasma && e.getId() != focoId){
             distancia.push_back({contador,distanciaNormalizada(x,y,fisicaComponent.x,fisicaComponent.z)});
-            // if(e.getId() == focoId){distancia.back().second *= pesado;}
         }
         contador++;
     }
@@ -1329,9 +1319,6 @@ void IASystem::moverFocoNpc(EntityManager& em, Entity& entidad) const{
 
     float distanciaX = fisicaComponentEnemigo.x - fisicaComponent.x;
     float distanciaZ = fisicaComponentEnemigo.z - fisicaComponent.z;
-
-    // fisicaComponent.vz = sign(distanciaX) * 0.1f;
-    // fisicaComponent.vx = sign(distanciaZ) * 0.1f;
 
     if(distanciaX > 0){
         fisicaComponent.moverDerecha = true;

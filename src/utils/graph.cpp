@@ -140,8 +140,6 @@ void Grafo::inicializar(const std::vector<std::vector<int>>& mapaMatriz) {
         }
     }
 
-    //std::cout << "[Nodos creados]\n";
-
     // Creamos las conexiones (arriba, abajo, izquierda, derecha)
     // sólo entre las celdas que sí tienen nodo (== 0)
     for (int i = 1; i < filas-1; i++) {

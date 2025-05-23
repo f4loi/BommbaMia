@@ -19,11 +19,6 @@
 extern bool enableMoveOrDie;
 extern bool PausarJuego;
 
-/*
-    Clase: 
-    ---------------------
-    
-*/
 /**
  * @brief ElMotorRaylib es la clase fachada entre el motor grafico y nuestro juego
  *
