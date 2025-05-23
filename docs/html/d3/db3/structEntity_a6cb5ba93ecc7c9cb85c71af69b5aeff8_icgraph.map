@@ -1,0 +1,12 @@
+<map id="Entity::getId" name="Entity::getId">
+<area shape="rect" id="Node000001" title="Obtiene el identificador de la entidad." alt="" coords="498,57,597,85"/>
+<area shape="rect" id="Node000002" href="$d1/d94/classInputSystem.html#a93c62fd0f0ba7e8fc4dd27b0056be78d" title="Actualiza el mapa de entradas para un jugador determinado." alt="" coords="214,5,450,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="482,57,449,48,398,36,399,31,451,43,483,52"/>
+<area shape="rect" id="Node000004" href="$d1/d94/classInputSystem.html#a6e59f9b02641277668da45fe9a651cc0" title="Obtiene el mapa de entradas del jugador." alt="" coords="235,57,428,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="482,74,429,74,429,68,482,68"/>
+<area shape="rect" id="Node000005" href="$d0/df8/classIASystem.html#a838039b7e8d038186456f020a3e091bf" title="Evalúa las casillas del mapa en función de un objetivo determinado y selecciona la mejor ruta mediant..." alt="" coords="238,109,426,137"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="483,91,451,99,399,111,398,106,449,94,482,86"/>
+<area shape="rect" id="Node000003" href="$dc/d4d/classFisicaSystem.html#ab243d0b024f2075f8d1616f49a5e2c4f" title="Actualiza todas las físicas." alt="" coords="5,32,166,60"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="199,36,166,40,166,34,198,31"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="219,62,166,57,166,51,220,57"/>
+</map>

@@ -32,7 +32,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v0.9.0</span>
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v1.0.0</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -108,12 +108,17 @@ $(function(){initNavTree('d8/d73/classRoot.html','../../'); initResizable(true);
   <div class="headertitle"><div class="title">Referencia de la clase Root</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p><a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> raíz del árbol de comportamiento encargado de gestionar todos los nodos.  
+ <a href="#details">Más...</a></p>
+
+<p><code>#include &lt;<a class="el" href="../../d5/d47/utility_8h_source.html">utility.h</a>&gt;</code></p>
 <div class="dynheader">
 Diagrama de colaboración de Root:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/df7/classRoot__coll__graph.png" border="0" usemap="#aRoot_coll__map" alt="Collaboration graph"/></div>
 <map name="aRoot_coll__map" id="aRoot_coll__map">
-<area shape="rect" title=" " alt="" coords="5,5,175,100"/>
+<area shape="rect" title="Nodo raíz del árbol de comportamiento encargado de gestionar todos los nodos." alt="" coords="5,5,175,100"/>
 </map>
 </div>
 <table class="memberdecls">
@@ -126,7 +131,14 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>addChild</b> (std::sh
 void&#160;</td><td class="memItemRight" valign="bottom"><b>evaluateAndExecute</b> (std::vector&lt; std::vector&lt; int &gt; &gt; mapa, <a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;e, <a class="el" href="../../d0/df8/classIASystem.html">IASystem</a> &amp;iaSystem, <a class="el" href="../../df/d4d/classBombSystem.html">BombSystem</a> &amp;bombsystem, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapsystem, std::chrono::high_resolution_clock::time_point &amp;end)</td></tr>
 <tr class="separator:ab8057660aaea0b0cc0ff068db956d332"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<hr/>La documentación de esta clase está generada de los siguientes archivos:<ul>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p><a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> raíz del árbol de comportamiento encargado de gestionar todos los nodos. </p>
+<p>La clase <a class="el" href="../../d8/d73/classRoot.html" title="Nodo raíz del árbol de comportamiento encargado de gestionar todos los nodos.">Root</a> actúa como el punto de entrada principal del árbol de decisiones. Contiene una serie de hijos que son nodos de primer nivel (<code><a class="el" href="../../db/ddf/classNodoPrimerNivel.html" title="Nodo del primer nivel en el árbol de comportamiento, hereda de NodoUB.">NodoPrimerNivel</a></code>) y se encarga de seleccionar y ejecutar el nodo con la mayor utilidad mediante el método <code>evaluateAndExecute</code>.</p>
+<p>Métodos principales:</p><ul>
+<li><code>addChild</code>: agrega un nodo hijo de primer nivel al árbol.</li>
+<li><code>evaluateAndExecute</code>: evalúa todos los hijos y ejecuta aquel con la mayor utilidad. </li>
+</ul>
+</div><hr/>La documentación de esta clase está generada de los siguientes archivos:<ul>
 <li>src/utils/<a class="el" href="../../d5/d47/utility_8h_source.html">utility.h</a></li>
 <li>src/utils/<b>utility.cpp</b></li>
 </ul>

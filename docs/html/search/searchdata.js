@@ -1,13 +1,14 @@
 var indexSectionsWithContent =
 {
-  0: "09abcdefghijlmnopqrstuvwxyz~¿—🎮📚🔧🛠🧠",
+  0: "0abcdefghijlmnopqrstuvwxyz~¿—⛓🎮💣💻📚📬🖥🛠",
   1: "abcefghijlmnprstw",
-  2: "acefmprs",
-  3: "abcdefgijlmnopqrstuw~",
+  2: "abcefgimprs",
+  3: "abcdefgijlmnopqrstuvw~",
   4: "abcdefghilmnoprstuvwxyz",
-  5: "ep",
-  6: "bdenps",
-  7: "09bdlmotv—"
+  5: "e",
+  6: "ep",
+  7: "bdemnps",
+  8: "0bdlotv—💣"
 };
 
 var indexSectionNames =
@@ -17,9 +18,10 @@ var indexSectionNames =
   2: "files",
   3: "functions",
   4: "variables",
-  5: "enums",
-  6: "enumvalues",
-  7: "pages"
+  5: "typedefs",
+  6: "enums",
+  7: "enumvalues",
+  8: "pages"
 };
 
 var indexSectionLabels =
@@ -29,8 +31,9 @@ var indexSectionLabels =
   2: "Archivos",
   3: "Funciones",
   4: "Variables",
-  5: "Enumeraciones",
-  6: "Valores de enumeraciones",
-  7: "Páginas"
+  5: "typedefs",
+  6: "Enumeraciones",
+  7: "Valores de enumeraciones",
+  8: "Páginas"
 };
 

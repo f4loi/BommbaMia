@@ -32,7 +32,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v0.9.0</span>
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v1.0.0</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -108,13 +108,18 @@ $(function(){initNavTree('d2/da5/classColocarBomba.html','../../'); initResizabl
   <div class="headertitle"><div class="title">Referencia de la clase ColocarBomba</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p><a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> de comportamiento que representa la acción de colocar una bomba por parte del NPC.  
+ <a href="#details">Más...</a></p>
+
+<p><code>#include &lt;<a class="el" href="../../d5/d47/utility_8h_source.html">utility.h</a>&gt;</code></p>
 <div class="dynheader">
 Diagrama de herencia de ColocarBomba</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d0/d87/classColocarBomba__inherit__graph.png" border="0" usemap="#aColocarBomba_inherit__map" alt="Inheritance graph"/></div>
 <map name="aColocarBomba_inherit__map" id="aColocarBomba_inherit__map">
-<area shape="rect" title=" " alt="" coords="15,282,147,377"/>
-<area shape="rect" href="../../d1/df3/classNodoUB.html" title=" " alt="" coords="5,5,156,234"/>
+<area shape="rect" title="Nodo de comportamiento que representa la acción de colocar una bomba por parte del NPC." alt="" coords="15,282,147,377"/>
+<area shape="rect" href="../../d1/df3/classNodoUB.html" title="Clase base abstracta que representa un nodo de comportamiento en un árbol de decisión." alt="" coords="5,5,156,234"/>
 <area shape="poly" title=" " alt="" coords="84,249,84,282,78,282,78,249"/>
 </map>
 </div>
@@ -123,8 +128,8 @@ Diagrama de colaboración de ColocarBomba:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dd/d49/classColocarBomba__coll__graph.png" border="0" usemap="#aColocarBomba_coll__map" alt="Collaboration graph"/></div>
 <map name="aColocarBomba_coll__map" id="aColocarBomba_coll__map">
-<area shape="rect" title=" " alt="" coords="15,282,147,377"/>
-<area shape="rect" href="../../d1/df3/classNodoUB.html" title=" " alt="" coords="5,5,156,234"/>
+<area shape="rect" title="Nodo de comportamiento que representa la acción de colocar una bomba por parte del NPC." alt="" coords="15,282,147,377"/>
+<area shape="rect" href="../../d1/df3/classNodoUB.html" title="Clase base abstracta que representa un nodo de comportamiento en un árbol de decisión." alt="" coords="5,5,156,234"/>
 <area shape="poly" title=" " alt="" coords="84,249,84,282,78,282,78,249"/>
 </map>
 </div>
@@ -153,7 +158,11 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>setStatusFailure</b> 
 TaskStatus&#160;</td><td class="memItemRight" valign="bottom"><b>invoke</b> (std::vector&lt; std::vector&lt; int &gt; &gt; mapa, <a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;e, <a class="el" href="../../d0/df8/classIASystem.html">IASystem</a> &amp;iaSystem, <a class="el" href="../../df/d4d/classBombSystem.html">BombSystem</a> &amp;<a class="el" href="../../df/d4d/classBombSystem.html">BombSystem</a>, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapsystem, std::chrono::high_resolution_clock::time_point &amp;end)</td></tr>
 <tr class="separator:a43a16480d4dbbb69930c0d29686fe06e inherit pub_methods_classNodoUB"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Documentación de funciones miembro</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p><a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> de comportamiento que representa la acción de colocar una bomba por parte del NPC. </p>
+<p>Esta clase hereda de <code><a class="el" href="../../d1/df3/classNodoUB.html" title="Clase base abstracta que representa un nodo de comportamiento en un árbol de decisión.">NodoUB</a></code> y define una acción concreta de bajo nivel, utilizada para ejecutar la colocación de una bomba en el entorno del juego.</p>
+<p>La lógica específica de colocación se implementa en el método <code>run</code> </p>
+</div><h2 class="groupheader">Documentación de funciones miembro</h2>
 <a id="adabab7a3127492ff678f0cccbb2d2288" name="adabab7a3127492ff678f0cccbb2d2288"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adabab7a3127492ff678f0cccbb2d2288">&#9670;&#160;</a></span>run()</h2>
 

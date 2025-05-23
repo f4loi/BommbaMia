@@ -1,0 +1,5 @@
+<map id="IASystem::iaStepPintura" name="IASystem::iaStepPintura">
+<area shape="rect" id="Node000001" title="Ejecuta un paso individual de la actualización de la IA del NPC. Parte del Scheduling." alt="" coords="242,14,420,42"/>
+<area shape="rect" id="Node000002" href="$d0/df8/classIASystem.html#a6ccb266b1f7a28409129e7891034dc18" title="Ejecuta la IA del NPC en un intervalo de tiempo limitado (slice). Parte del Scheduling para el modo p..." alt="" coords="5,5,194,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="226,30,194,30,194,25,226,25"/>
+</map>

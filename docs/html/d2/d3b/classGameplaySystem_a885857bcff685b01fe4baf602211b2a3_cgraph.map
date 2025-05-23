@@ -1,0 +1,11 @@
+<map id="GameplaySystem::recolocarPowerUps" name="GameplaySystem::recolocarPowerUps">
+<area shape="rect" id="Node000001" title="Recoloca los power&#45;ups previamente recogidos en nuevas posiciones del mapa." alt="" coords="5,76,211,120"/>
+<area shape="rect" id="Node000002" href="$d3/d9f/classMapSystem.html#a537e3fbf571d85b7ae9503c7d0b1a6a6" title="Obtiene el alto del mapa." alt="" coords="259,5,429,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,72,258,43,281,36,283,41,260,48,175,77"/>
+<area shape="rect" id="Node000003" href="$d3/d9f/classMapSystem.html#a4121315ff52824fc2e272f4e0fbe2a9a" title="Obtiene el valor de una celda del mapa." alt="" coords="268,57,420,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="211,84,252,79,253,84,212,89"/>
+<area shape="rect" id="Node000004" href="$d3/d9f/classMapSystem.html#a6a12a9fecf6b8fb30fca4693b8b5528f" title="Obtiene el ancho del mapa." alt="" coords="261,109,426,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="212,106,246,110,245,115,211,112"/>
+<area shape="rect" id="Node000005" href="$d3/d9f/classMapSystem.html#a805063b2ef1941c7b0de0c6cf73f531e" title="Modifica el valor de una celda del mapa." alt="" coords="269,161,419,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="177,118,260,146,283,154,282,159,258,151,175,123"/>
+</map>

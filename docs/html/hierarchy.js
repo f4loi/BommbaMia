@@ -85,6 +85,7 @@ var hierarchy =
     ] ],
     [ "PathFindingList", "d8/d55/classPathFindingList.html", null ],
     [ "powerUpComponent", "d6/d54/structpowerUpComponent.html", null ],
+    [ "RecogerPowerUp", "d4/d08/classRecogerPowerUp.html", null ],
     [ "renderComponent", "dd/d0f/structrenderComponent.html", null ],
     [ "RenderSystem", "d3/d88/classRenderSystem.html", null ],
     [ "Root", "d8/d73/classRoot.html", null ],

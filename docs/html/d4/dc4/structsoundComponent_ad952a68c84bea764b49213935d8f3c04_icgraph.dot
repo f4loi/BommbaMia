@@ -1,0 +1,56 @@
+digraph "soundComponent::addSoundEvent"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  rankdir="RL";
+  Node1 [id="Node000001",label="soundComponent::addSound\lEvent",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Agrega un nuevo evento de sonido al componente."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="BombSystem::crearBomba",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$df/d4d/classBombSystem.html#a9997e6ffef57061c87b5b16c857f01a0",tooltip="Crea una bomba asociada a una entidad jugador."];
+  Node1 -> Node3 [id="edge2_Node000001_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="Ajustes::iniciarAjustes",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d6/d29/classAjustes.html#a48a65cbb80177c1c64a0c5352b680f2d",tooltip="Inicializa las variables y estados del menú de ajustes."];
+  Node3 -> Node4 [id="edge3_Node000003_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="Ajustes::init",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d6/d29/classAjustes.html#a638aa3ba1281e0d3b3436b7a5d22294d",tooltip="Inicializa la escena."];
+  Node1 -> Node5 [id="edge4_Node000001_Node000005",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node5 [id="Node000005",label="SelecPersonajes::iniciar\lBotones",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d7/d0d/classSelecPersonajes.html#a4e1dc336483c4d4ea1dd8b62d5ca7594",tooltip="Inicializa los botones de selección."];
+  Node5 -> Node6 [id="edge5_Node000005_Node000006",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node6 [id="Node000006",label="SelecPersonajes::iniciar\lSelecPersonajes",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d7/d0d/classSelecPersonajes.html#a238c94982452baf564d2ea44aea87966",tooltip="Inicializa los elementos necesarios para la escena de selección de personajes."];
+  Node6 -> Node7 [id="edge6_Node000006_Node000007",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node7 [id="Node000007",label="SelecPersonajes::init",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d7/d0d/classSelecPersonajes.html#adba9f8aca7e643371bb558632953fd83",tooltip="Inicializa la escena al ser cargada."];
+  Node1 -> Node8 [id="edge7_Node000001_Node000008",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node8 [id="Node000008",label="Controles::iniciarControles",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$de/d73/classControles.html#ad536520f0b8bb81fe5477e22710cdb26",tooltip="Inicializa las variables y el estado del menú de controles."];
+  Node8 -> Node9 [id="edge8_Node000008_Node000009",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node9 [id="Node000009",label="Controles::init",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$de/d73/classControles.html#a81b2e2f1a0b2dfa387916b66be09413d",tooltip="Inicializa la escena."];
+  Node1 -> Node10 [id="edge9_Node000001_Node000010",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node10 [id="Node000010",label="Juego::iniciarEntidades",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/d46/classJuego.html#a2f817291bf02a28a70e395c02a62a33f",tooltip="Inicializa las entidades del juego."];
+  Node10 -> Node11 [id="edge10_Node000010_Node000011",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node11 [id="Node000011",label="Juego::bucleJuegoUpdate",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/d46/classJuego.html#a6db57f3a38e5119333feb5cdb1d1dbdf",tooltip="Actualiza la lógica del juego en cada frame."];
+  Node11 -> Node12 [id="edge11_Node000011_Node000012",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node12 [id="Node000012",label="Juego::update",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/d46/classJuego.html#a74a8689a0513f13a8dfa6729bae77ada",tooltip="Implementación del método virtual de Escena para actualización."];
+  Node1 -> Node13 [id="edge12_Node000001_Node000013",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node13 [id="Node000013",label="Pintura::iniciarEntidades",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dc/d18/classPintura.html#aee2b4f49420015a9cab85a2b15b78a15",tooltip="Inicializa las entidades dentro de la escena."];
+  Node13 -> Node14 [id="edge13_Node000013_Node000014",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node14 [id="Node000014",label="Pintura::buclePinturaUpdate",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dc/d18/classPintura.html#a487ca07d018dc57f85d412269c60c200",tooltip="Actualiza la lógica de la escena cada frame."];
+  Node14 -> Node15 [id="edge14_Node000014_Node000015",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node15 [id="Node000015",label="Pintura::update",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dc/d18/classPintura.html#ab540044881c291826aff5745d2523e2a",tooltip="Actualiza la escena en cada frame."];
+  Node1 -> Node16 [id="edge15_Node000001_Node000016",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node16 [id="Node000016",label="GameOver::iniciarGameOver",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dc/d53/classGameOver.html#a40beb1f8f1ea76c235d1032ae97b20ac",tooltip="Inicializa las variables y estados de la escena Game Over."];
+  Node16 -> Node17 [id="edge16_Node000016_Node000017",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node17 [id="Node000017",label="GameOver::init",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dc/d53/classGameOver.html#aca124f05d184c890b6c9678236c7e27c",tooltip="Implementación del método virtual de Escena para inicialización."];
+  Node1 -> Node18 [id="edge17_Node000001_Node000018",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node18 [id="Node000018",label="Intro::iniciarIntro",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d9/dd0/classIntro.html#a4f503a4a910fb8353a1d7bbf52f6d151",tooltip="Inicializa las variables y estados de la intro."];
+  Node18 -> Node19 [id="edge18_Node000018_Node000019",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node19 [id="Node000019",label="Intro::init",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d9/dd0/classIntro.html#a6cd7999f2d0605fb7786c973ece17a3b",tooltip="Implementación del método virtual de Escena para inicialización."];
+  Node1 -> Node20 [id="edge19_Node000001_Node000020",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node20 [id="Node000020",label="Menu::iniciarMenu",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d8/ddb/classMenu.html#ae05c2f7fddf96ef9b612ee4c4bf12fcf",tooltip="Inicializa las variables y estados necesarios para el menú. Se llama al cargar esta escena."];
+  Node20 -> Node21 [id="edge20_Node000020_Node000021",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node21 [id="Node000021",label="Menu::init",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d8/ddb/classMenu.html#a316256d45db2dc6891b21ad30c8187bc",tooltip="Método virtual sobrescrito de Escena. Inicializa la escena cuando se carga."];
+  Node1 -> Node22 [id="edge21_Node000001_Node000022",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node22 [id="Node000022",label="Win::iniciarWin",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$df/d80/classWin.html#a735437c05cd355ad8414ef6aa9f0cac4",tooltip="Inicializa las variables y entidades del menú de victoria."];
+  Node22 -> Node23 [id="edge22_Node000022_Node000023",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node23 [id="Node000023",label="Win::init",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$df/d80/classWin.html#ac28ea0c113f3af8ea8b541603a0d4770",tooltip="Inicializa la escena de victoria (sobrescribe Escena::init)."];
+  Node1 -> Node24 [id="edge23_Node000001_Node000024",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node24 [id="Node000024",label="Menu::initSonidos",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d8/ddb/classMenu.html#a3aa4d3c0964715fb1c0cd101e7995b4d",tooltip="Inicializa los sonidos asociados al menú. Carga y prepara efectos o música de fondo."];
+  Node24 -> Node20 [id="edge24_Node000024_Node000020",dir="back",color="steelblue1",style="solid",tooltip=" "];
+}

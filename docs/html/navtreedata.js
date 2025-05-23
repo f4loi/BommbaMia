@@ -25,7 +25,7 @@
 var NAVTREE =
 [
   [ "Bommba Mia!", "index.html", [
-    [ "Bombma Mia! v0.9.0 — Documentación Técnica", "index.html", "index" ],
+    [ "💣 BommbaMia! v1.0.0 — Documentación Técnica", "index.html", "index" ],
     [ "Lista de obsoletos", "da/d58/deprecated.html", null ],
     [ "Clases", "annotated.html", [
       [ "Lista de clases", "annotated.html", "annotated_dup" ],
@@ -34,7 +34,8 @@ var NAVTREE =
       [ "Miembros de clases", "functions.html", [
         [ "Todos", "functions.html", "functions_dup" ],
         [ "Funciones", "functions_func.html", "functions_func" ],
-        [ "Variables", "functions_vars.html", null ]
+        [ "Variables", "functions_vars.html", null ],
+        [ "typedefs", "functions_type.html", null ]
       ] ]
     ] ],
     [ "Archivos", "files.html", [
@@ -50,10 +51,10 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"d3/d54/menu_8h_source.html",
-"d7/ddf/AlmondMaterial_8h_source.html",
-"dc/d18/classPintura.html#a2d2aa7553c7de4fac05f05408eedd99d",
-"functions_func_m.html"
+"d2/d3b/classGameplaySystem.html#ae698fb49308362921938ba511050e1e5",
+"d6/d9e/classAlmondEntidadModelo.html#a5066b51d70296949fa8bc29651f87c9f",
+"db/d15/structiaManager.html",
+"df/d4d/classBombSystem.html#a9997e6ffef57061c87b5b16c857f01a0"
 ];
 
 var SYNCONMSG = 'pulsar para deshabilitar sincronización';

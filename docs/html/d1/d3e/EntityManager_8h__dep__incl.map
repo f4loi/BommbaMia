@@ -4,13 +4,13 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2224,31,1891,53,1488,84,955,132,551,171,550,166,955,126,1488,78,1891,48,2224,26"/>
 <area shape="rect" id="Node000003" href="$d4/d61/FmodSoundEngine_8h_source.html" title=" " alt="" coords="889,249,1061,294"/>
 <area shape="poly" id="edge18_Node000001_Node000003" title=" " alt="" coords="2224,24,2089,29,1926,39,1750,56,1575,84,1417,121,1264,167,1130,214,1030,251,1028,246,1128,209,1262,162,1416,116,1574,78,1749,51,1926,33,2089,23,2224,19"/>
-<area shape="rect" id="Node000004" href="$d4/dc2/BombSystem_8h_source.html" title=" " alt="" coords="2764,350,2935,378"/>
+<area shape="rect" id="Node000004" href="$d4/dc2/BombSystem_8h.html" title="Declaración del sistema de gestión de bombas para el motor AlmondGE." alt="" coords="2764,350,2935,378"/>
 <area shape="poly" id="edge39_Node000001_Node000004" title=" " alt="" coords="2478,29,2606,49,2660,62,2699,79,2734,108,2764,143,2789,182,2809,222,2836,297,2850,349,2844,351,2831,298,2804,224,2784,184,2760,146,2731,112,2696,83,2659,67,2605,54,2477,35"/>
 <area shape="rect" id="Node000014" href="$d7/d5a/motorGrafico_8h_source.html" title=" " alt="" coords="1449,342,1650,387"/>
 <area shape="poly" id="edge19_Node000001_Node000014" title=" " alt="" coords="2235,39,2142,56,2035,81,1925,115,1819,159,1743,203,1674,254,1615,304,1573,343,1569,339,1611,300,1670,250,1740,199,1816,154,1923,110,2034,76,2140,51,2234,33"/>
-<area shape="rect" id="Node000020" href="$d3/df0/InputSystem_8h_source.html" title=" " alt="" coords="2696,443,2861,471"/>
+<area shape="rect" id="Node000020" href="$d3/df0/InputSystem_8h.html" title="Sistema de entrada que gestiona el estado del teclado y mandos para múltiples jugadores." alt="" coords="2696,443,2861,471"/>
 <area shape="poly" id="edge75_Node000001_Node000020" title=" " alt="" coords="2478,24,2632,39,2714,51,2794,67,2864,86,2922,111,2944,125,2960,141,2971,158,2975,177,2975,273,2975,335,2967,361,2949,388,2928,408,2903,424,2851,445,2849,440,2901,419,2924,404,2945,385,2962,358,2969,334,2969,273,2969,178,2966,160,2956,144,2940,129,2919,116,2863,91,2792,72,2713,56,2631,44,2477,30"/>
-<area shape="rect" id="Node000022" href="$d8/d3a/EventSystem_8h_source.html" title=" " alt="" coords="3010,350,3179,378"/>
+<area shape="rect" id="Node000022" href="$d8/d3a/EventSystem_8h.html" title="Sistema de eventos para la gestión de acciones en el juego." alt="" coords="3010,350,3179,378"/>
 <area shape="poly" id="edge40_Node000001_Node000022" title=" " alt="" coords="2477,23,2626,30,2785,42,2919,58,2965,68,2992,79,3023,109,3047,144,3065,184,3078,224,3093,298,3097,350,3092,350,3088,299,3073,225,3060,185,3042,147,3019,112,2989,83,2964,73,2918,63,2784,47,2626,36,2477,28"/>
 <area shape="rect" id="Node000023" href="$d6/d73/CollisionController_8h_source.html" title=" " alt="" coords="1829,157,2008,201"/>
 <area shape="poly" id="edge44_Node000001_Node000023" title=" " alt="" coords="2302,41,1979,159,1977,154,2300,36"/>
@@ -20,14 +20,14 @@
 <area shape="poly" id="edge57_Node000001_Node000026" title=" " alt="" coords="2373,43,2462,155,2458,158,2368,47"/>
 <area shape="rect" id="Node000027" href="$dd/d70/MovementController_8h_source.html" title=" " alt="" coords="2033,157,2212,201"/>
 <area shape="poly" id="edge60_Node000001_Node000027" title=" " alt="" coords="2307,42,2270,61,2232,83,2184,121,2145,158,2141,154,2181,117,2229,79,2267,56,2304,37"/>
-<area shape="rect" id="Node000028" href="$d9/dc0/GameplaySystem_8h_source.html" title=" " alt="" coords="2439,350,2638,378"/>
+<area shape="rect" id="Node000028" href="$d9/dc0/GameplaySystem_8h.html" title="Sistema encargado de gestionar la lógica principal del juego." alt="" coords="2439,350,2638,378"/>
 <area shape="poly" id="edge64_Node000001_Node000028" title=" " alt="" coords="2352,49,2356,120,2364,161,2378,200,2410,248,2449,290,2488,324,2521,348,2518,352,2485,328,2445,294,2406,252,2374,203,2359,163,2350,121,2347,49"/>
 <area shape="rect" id="Node000029" href="$d0/df1/IAsystem_8h_source.html" title=" " alt="" coords="2541,81,2686,109"/>
 <area shape="poly" id="edge69_Node000001_Node000029" title=" " alt="" coords="2413,35,2567,78,2566,83,2412,40"/>
 <area shape="rect" id="Node000030" href="$dd/dc4/iaManager_8h_source.html" title=" " alt="" coords="3139,443,3296,471"/>
 <area shape="poly" id="edge76_Node000001_Node000030" title=" " alt="" coords="2478,24,2775,44,2919,59,3023,78,3093,91,3156,100,3182,109,3202,124,3215,146,3220,177,3220,273,3220,443,3215,443,3215,273,3215,178,3210,148,3198,127,3179,114,3154,106,3092,96,3022,84,2919,64,2775,49,2477,29"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="566,196,889,252,888,258,565,201"/>
-<area shape="rect" id="Node000007" href="$d7/d00/SoundSystem_8h_source.html" title=" " alt="" coords="378,350,550,378"/>
+<area shape="rect" id="Node000007" href="$d7/d00/SoundSystem_8h.html" title="Sistema de sonido basado en el patrón Singleton que encapsula la lógica de audio del juego." alt="" coords="378,350,550,378"/>
 <area shape="poly" id="edge17_Node000002_Node000007" title=" " alt="" coords="467,217,467,350,461,350,461,217"/>
 <area shape="rect" id="Node000011" href="$d3/d54/menu_8h_source.html" title=" " alt="" coords="155,443,341,471"/>
 <area shape="poly" id="edge15_Node000002_Node000011" title=" " alt="" coords="440,216,260,445,256,441,436,212"/>

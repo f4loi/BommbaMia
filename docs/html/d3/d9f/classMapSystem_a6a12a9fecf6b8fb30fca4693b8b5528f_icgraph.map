@@ -1,0 +1,7 @@
+<map id="MapSystem::getWidth" name="MapSystem::getWidth">
+<area shape="rect" id="Node000001" title="Obtiene el ancho del mapa." alt="" coords="259,48,424,76"/>
+<area shape="rect" id="Node000002" href="$d2/d3b/classGameplaySystem.html#a885857bcff685b01fe4baf602211b2a3" title="Recoloca los power&#45;ups previamente recogidos en nuevas posiciones del mapa." alt="" coords="5,5,211,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="242,50,211,46,212,40,243,45"/>
+<area shape="rect" id="Node000003" href="$d2/d3b/classGameplaySystem.html#af65f3f6ab7f0f2a125c52e5cf02965c0" title="Rellena aleatoriamente el mapa con bloques destruibles según un porcentaje." alt="" coords="10,75,206,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="244,80,206,85,206,80,243,74"/>
+</map>

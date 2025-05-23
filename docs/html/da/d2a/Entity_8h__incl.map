@@ -12,7 +12,7 @@
 <area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="952,19,1417,32,1748,44,2098,61,2432,82,2714,108,2824,123,2909,139,2963,156,2978,166,2984,177,2984,264,2991,330,3005,385,3000,387,2986,331,2978,265,2979,178,2974,170,2961,161,2908,144,2823,128,2713,113,2431,87,2098,66,1748,50,1417,38,952,25"/>
 <area shape="rect" id="Node000013" href="$db/dec/RenderComponent_8h.html" title="Define el componente de renderizado utilizado por las entidades dentro del ECS del juego." alt="" coords="869,81,1024,109"/>
 <area shape="poly" id="edge15_Node000001_Node000013" title=" " alt="" coords="901,32,929,67,925,70,897,35"/>
-<area shape="rect" id="Node000029" href="$d3/db6/IAcomponent_8h_source.html" title=" " alt="" coords="461,249,581,277"/>
+<area shape="rect" id="Node000029" href="$d3/db6/IAcomponent_8h.html" title="Componente de IA que encapsula toda la lógica y estado necesario para tomar decisiones de un NPC." alt="" coords="461,249,581,277"/>
 <area shape="poly" id="edge58_Node000001_Node000029" title=" " alt="" coords="871,36,555,243,552,238,868,31"/>
 <area shape="rect" id="Node000039" href="$dd/dc5/ButtonComponent_8h_source.html" title=" " alt="" coords="1960,81,2111,109"/>
 <area shape="poly" id="edge72_Node000001_Node000039" title=" " alt="" coords="953,22,1944,85,1944,90,952,27"/>

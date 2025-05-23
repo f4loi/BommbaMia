@@ -32,7 +32,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v0.9.0</span>
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v1.0.0</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -108,13 +108,18 @@ $(function(){initNavTree('dc/d03/classAtacarFoco.html','../../'); initResizable(
   <div class="headertitle"><div class="title">Referencia de la clase AtacarFoco</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p><a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> de comportamiento que realiza un ataque cuando se encuentra en modo foco.  
+ <a href="#details">Más...</a></p>
+
+<p><code>#include &lt;<a class="el" href="../../d5/d47/utility_8h_source.html">utility.h</a>&gt;</code></p>
 <div class="dynheader">
 Diagrama de herencia de AtacarFoco</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/d21/classAtacarFoco__inherit__graph.png" border="0" usemap="#aAtacarFoco_inherit__map" alt="Inheritance graph"/></div>
 <map name="aAtacarFoco_inherit__map" id="aAtacarFoco_inherit__map">
-<area shape="rect" title=" " alt="" coords="26,282,135,377"/>
-<area shape="rect" href="../../d1/df3/classNodoUB.html" title=" " alt="" coords="5,5,156,234"/>
+<area shape="rect" title="Nodo de comportamiento que realiza un ataque cuando se encuentra en modo foco." alt="" coords="26,282,135,377"/>
+<area shape="rect" href="../../d1/df3/classNodoUB.html" title="Clase base abstracta que representa un nodo de comportamiento en un árbol de decisión." alt="" coords="5,5,156,234"/>
 <area shape="poly" title=" " alt="" coords="84,249,84,282,78,282,78,249"/>
 </map>
 </div>
@@ -123,8 +128,8 @@ Diagrama de colaboración de AtacarFoco:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d4/d23/classAtacarFoco__coll__graph.png" border="0" usemap="#aAtacarFoco_coll__map" alt="Collaboration graph"/></div>
 <map name="aAtacarFoco_coll__map" id="aAtacarFoco_coll__map">
-<area shape="rect" title=" " alt="" coords="26,282,135,377"/>
-<area shape="rect" href="../../d1/df3/classNodoUB.html" title=" " alt="" coords="5,5,156,234"/>
+<area shape="rect" title="Nodo de comportamiento que realiza un ataque cuando se encuentra en modo foco." alt="" coords="26,282,135,377"/>
+<area shape="rect" href="../../d1/df3/classNodoUB.html" title="Clase base abstracta que representa un nodo de comportamiento en un árbol de decisión." alt="" coords="5,5,156,234"/>
 <area shape="poly" title=" " alt="" coords="84,249,84,282,78,282,78,249"/>
 </map>
 </div>
@@ -153,7 +158,11 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>setStatusFailure</b> 
 TaskStatus&#160;</td><td class="memItemRight" valign="bottom"><b>invoke</b> (std::vector&lt; std::vector&lt; int &gt; &gt; mapa, <a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;e, <a class="el" href="../../d0/df8/classIASystem.html">IASystem</a> &amp;iaSystem, <a class="el" href="../../df/d4d/classBombSystem.html">BombSystem</a> &amp;<a class="el" href="../../df/d4d/classBombSystem.html">BombSystem</a>, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapsystem, std::chrono::high_resolution_clock::time_point &amp;end)</td></tr>
 <tr class="separator:a43a16480d4dbbb69930c0d29686fe06e inherit pub_methods_classNodoUB"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Documentación de funciones miembro</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p><a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> de comportamiento que realiza un ataque cuando se encuentra en modo foco. </p>
+<p>Esta clase hereda de <code><a class="el" href="../../d1/df3/classNodoUB.html" title="Clase base abstracta que representa un nodo de comportamiento en un árbol de decisión.">NodoUB</a></code> y representa una acción concreta de bajo nivel donde el NPC ejecuta un ataque contra el objetivo prioritario definido previamente por el nodo <code><a class="el" href="../../df/d9c/classEscogerFoco.html" title="Nodo de comportamiento exlusivo del modo foco encargado de seleccionar el enemigo principal del NPC.">EscogerFoco</a></code>.</p>
+<p>La lógica específica del ataque se implementa en el método <code>run</code> </p>
+</div><h2 class="groupheader">Documentación de funciones miembro</h2>
 <a id="a45c12af754253d32ed0f16f9063cb022" name="a45c12af754253d32ed0f16f9063cb022"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a45c12af754253d32ed0f16f9063cb022">&#9670;&#160;</a></span>run()</h2>
 

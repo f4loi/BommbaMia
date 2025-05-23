@@ -1,41 +1,53 @@
 <map id="ExplosionController::bombaBloqueRompible" name="ExplosionController::bombaBloqueRompible">
-<area shape="rect" id="Node000001" title="Maneja la explosión de una bomba y su efecto en bloques destructibles." alt="" coords="5,359,187,404"/>
-<area shape="rect" id="Node000002" href="$d4/d06/classExplosionController.html#a4c67cf54a90f1026efcbdd004d21c715" title="Calcula los bloques afectados por la explosión de una bomba." alt="" coords="279,230,428,274"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,356,233,301,283,278,285,283,236,306,137,361"/>
-<area shape="rect" id="Node000004" href="$dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="805,100,999,145"/>
-<area shape="poly" id="edge17_Node000001_Node000004" title=" " alt="" coords="111,357,169,285,211,238,261,188,318,138,380,92,448,54,519,25,584,8,638,3,691,8,756,25,787,37,816,53,865,88,862,92,813,57,785,42,755,30,690,14,638,8,585,14,521,30,450,58,383,97,321,142,264,192,215,241,173,288,115,360"/>
-<area shape="rect" id="Node000009" href="$d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="257,315,450,343"/>
-<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="187,360,265,344,267,349,188,365"/>
-<area shape="rect" id="Node000010" href="$d5/dcc/classBellotaEngine.html#a8bbbd11b8abc2c498c820795547bee6a" title="Elimina un nodo de la escena ademas usa las funciones de la clase nodo y elimina los hijos de este no..." alt="" coords="235,419,472,447"/>
-<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="188,397,267,413,265,418,187,402"/>
-<area shape="rect" id="Node000014" href="$dd/d5f/classEntityManager.html#ada57b887837164077d05e667ba8d5b3f" title="Elimina una entidad." alt="" coords="254,367,452,395"/>
-<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="187,379,239,379,239,384,187,384"/>
-<area shape="rect" id="Node000015" href="$d0/d4c/classElMotorRaylib.html#a63157c3e2dbcfabda8b16fbbdaf333f4" title="Devuelve una referencia al motor de juego (BellotaEngine)." alt="" coords="255,471,452,516"/>
-<area shape="poly" id="edge18_Node000001_Node000015" title=" " alt="" coords="134,402,182,430,236,456,253,463,251,468,234,461,179,434,132,406"/>
-<area shape="rect" id="Node000016" href="$d4/d06/classExplosionController.html#ad4c9f5e3358361d9f0a687d50c651170" title="Procesa la aparición de un power&#45;up tras la destrucción de un bloque." alt="" coords="279,540,428,585"/>
-<area shape="poly" id="edge19_Node000001_Node000016" title=" " alt="" coords="115,402,164,464,198,497,236,526,266,540,263,545,233,530,195,501,160,468,111,406"/>
-<area shape="rect" id="Node000003" href="$d4/d06/classExplosionController.html#a9ef15d6a58509e8106e160d1c0369011" title="Verifica si la explosión alcanza otra bomba." alt="" coords="530,299,745,344"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="429,267,529,292,528,297,427,272"/>
-<area shape="poly" id="edge6_Node000002_Node000004" title=" " alt="" coords="380,227,441,183,479,162,519,145,588,128,658,118,727,114,789,113,789,118,727,119,659,123,589,133,521,150,481,167,443,188,383,231"/>
-<area shape="rect" id="Node000005" href="$d4/d06/classExplosionController.html#ad7e801fdcd07cdbf7c3093a0c34acaba" title="Verifica si la explosión colisiona con un bloque destruible." alt="" coords="520,160,755,205"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="427,231,528,206,529,212,429,236"/>
-<area shape="rect" id="Node000006" href="$d4/d06/classExplosionController.html#acae359aff6b92ad43a091b714721bdda" title="Verifica si la explosión colisiona con un bloque irrompible." alt="" coords="520,230,755,274"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="428,249,505,249,505,255,428,255"/>
-<area shape="rect" id="Node000007" href="$dd/d5f/classEntityManager.html#ac4bdee989902b17996ab53b9db680805" title="Obtiene una entidad por su ID." alt="" coords="546,367,729,395"/>
-<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="420,272,474,302,488,316,498,329,507,342,521,354,532,359,530,364,519,358,503,346,493,332,484,319,470,306,417,277"/>
-<area shape="rect" id="Node000008" href="$d4/d06/classExplosionController.html#adfd4b0068dffc2fcfefdc72d9c0762ba" title="Obtiene las posiciones de los cubos irrompibles del mapa." alt="" coords="558,40,717,85"/>
-<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="373,227,434,166,475,132,519,102,544,89,546,93,521,106,478,136,438,170,376,231"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="732,296,754,284,791,256,825,222,876,156,880,160,829,225,795,260,757,289,734,301"/>
-<area shape="rect" id="Node000011" href="$db/ddb/classAlmondNode.html#a295df1ab613a860187eaa46e72d4296f" title="Obtiene el nodo padre." alt="" coords="552,419,723,447"/>
-<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="472,431,537,431,537,436,472,436"/>
-<area shape="rect" id="Node000013" href="$db/ddb/classAlmondNode.html#a515a7d6d077163014e98dec34be02be4" title="Quita un hijo del nodo." alt="" coords="549,471,726,499"/>
-<area shape="poly" id="edge13_Node000010_Node000013" title=" " alt="" coords="434,445,543,465,542,471,433,450"/>
-<area shape="rect" id="Node000012" href="$db/ddb/classAlmondNode.html#a4c35736be731a11bcb90bbd991c8d678" title="Constructor por defecto." alt="" coords="803,445,1001,472"/>
-<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="723,439,788,445,788,450,723,444"/>
-<area shape="poly" id="edge14_Node000013_Node000012" title=" " alt="" coords="727,474,788,467,788,473,727,479"/>
-<area shape="poly" id="edge16_Node000014_Node000007" title=" " alt="" coords="453,379,530,379,530,384,453,384"/>
-<area shape="rect" id="Node000017" href="$dd/d5f/classEntityManager.html#a959581d07ed086abc2d9547f443b5a3b" title="Crea una nueva entidad." alt="" coords="536,599,739,627"/>
-<area shape="poly" id="edge20_Node000016_Node000017" title=" " alt="" coords="428,573,542,593,541,599,427,578"/>
-<area shape="rect" id="Node000018" href="$dd/d5f/classEntityManager.html#a960984a2dad638a8745a24328ebb7c56" title="Asocia componentes a una entidad." alt="" coords="536,531,739,576"/>
-<area shape="poly" id="edge21_Node000016_Node000018" title=" " alt="" coords="428,557,520,554,520,560,428,563"/>
+<area shape="rect" id="Node000001" title="Maneja la explosión de una bomba y su efecto en bloques destructibles." alt="" coords="5,735,187,780"/>
+<area shape="rect" id="Node000002" href="$d4/d06/classExplosionController.html#a4c67cf54a90f1026efcbdd004d21c715" title="Calcula los bloques afectados por la explosión de una bomba." alt="" coords="279,343,428,388"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,733,327,400,331,403,114,736"/>
+<area shape="rect" id="Node000004" href="$dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="805,94,999,139"/>
+<area shape="poly" id="edge22_Node000001_Node000004" title=" " alt="" coords="97,735,112,616,140,444,159,356,180,274,205,206,233,159,290,99,347,55,405,25,465,8,530,3,598,7,674,19,756,38,810,57,857,83,854,88,808,62,755,43,673,24,598,12,530,8,466,14,407,30,350,59,293,103,237,162,210,208,185,275,164,357,145,445,117,617,102,735"/>
+<area shape="rect" id="Node000008" href="$d3/d9f/classMapSystem.html#a313118a40420890a16c09d9ba245d067" title="Devuelve una referencia al mapa completo (matriz de celdas)." alt="" coords="824,578,980,606"/>
+<area shape="poly" id="edge23_Node000001_Node000008" title=" " alt="" coords="188,771,329,791,494,808,574,812,648,811,709,804,754,790,779,774,802,755,840,708,869,660,888,619,893,621,874,663,845,711,806,758,782,778,756,795,710,809,648,816,574,817,494,813,328,797,187,776"/>
+<area shape="rect" id="Node000013" href="$d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="257,841,450,869"/>
+<area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="141,778,236,820,277,834,276,839,234,825,139,783"/>
+<area shape="rect" id="Node000014" href="$d5/dcc/classBellotaEngine.html#a8bbbd11b8abc2c498c820795547bee6a" title="Elimina un nodo de la escena ademas usa las funciones de la clase nodo y elimina los hijos de este no..." alt="" coords="235,893,472,921"/>
+<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="118,779,168,829,201,856,236,878,252,885,250,890,233,883,197,860,164,833,114,782"/>
+<area shape="rect" id="Node000018" href="$dd/d5f/classEntityManager.html#ada57b887837164077d05e667ba8d5b3f" title="Elimina una entidad." alt="" coords="254,172,452,199"/>
+<area shape="poly" id="edge20_Node000001_Node000018" title=" " alt="" coords="99,734,114,663,141,561,181,444,205,386,232,330,278,262,325,209,329,213,282,265,237,332,210,388,186,446,146,563,120,665,104,735"/>
+<area shape="rect" id="Node000019" href="$d0/d4c/classElMotorRaylib.html#a63157c3e2dbcfabda8b16fbbdaf333f4" title="Devuelve una referencia al motor de juego (BellotaEngine)." alt="" coords="255,945,452,989"/>
+<area shape="poly" id="edge24_Node000001_Node000019" title=" " alt="" coords="111,779,131,812,159,853,195,895,236,930,244,935,241,940,233,934,191,899,155,857,126,815,107,781"/>
+<area shape="rect" id="Node000020" href="$d4/d06/classExplosionController.html#ad4c9f5e3358361d9f0a687d50c651170" title="Procesa la aparición de un power&#45;up tras la destrucción de un bloque." alt="" coords="279,675,428,720"/>
+<area shape="poly" id="edge25_Node000001_Node000020" title=" " alt="" coords="187,734,263,716,264,721,188,739"/>
+<area shape="rect" id="Node000003" href="$d4/d06/classExplosionController.html#a9ef15d6a58509e8106e160d1c0369011" title="Verifica si la explosión alcanza otra bomba." alt="" coords="530,205,745,249"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="383,341,444,300,519,259,534,253,536,258,521,264,447,304,386,345"/>
+<area shape="poly" id="edge6_Node000002_Node000004" title=" " alt="" coords="370,341,470,210,482,189,490,171,500,154,519,139,551,124,584,112,655,98,725,94,789,97,789,102,725,99,655,103,586,117,553,129,521,144,504,158,494,173,487,191,474,212,375,344"/>
+<area shape="rect" id="Node000005" href="$d4/d06/classExplosionController.html#ad7e801fdcd07cdbf7c3093a0c34acaba" title="Verifica si la explosión colisiona con un bloque destruible." alt="" coords="520,274,755,319"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="427,345,528,320,529,325,429,350"/>
+<area shape="rect" id="Node000006" href="$d4/d06/classExplosionController.html#acae359aff6b92ad43a091b714721bdda" title="Verifica si la explosión colisiona con un bloque irrompible." alt="" coords="520,343,755,388"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="428,363,505,363,505,368,428,368"/>
+<area shape="rect" id="Node000007" href="$dd/d5f/classEntityManager.html#ac4bdee989902b17996ab53b9db680805" title="Obtiene una entidad por su ID." alt="" coords="546,52,729,79"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="373,341,420,283,470,210,483,178,488,149,497,123,518,96,534,84,537,89,522,100,501,125,493,151,488,179,474,212,424,286,377,345"/>
+<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="428,378,756,449,796,474,831,505,883,564,879,568,827,509,792,479,754,453,427,384"/>
+<area shape="rect" id="Node000009" href="$d4/d06/classExplosionController.html#adfd4b0068dffc2fcfefdc72d9c0762ba" title="Obtiene las posiciones de los cubos irrompibles del mapa." alt="" coords="558,514,717,559"/>
+<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="378,386,439,443,479,473,521,499,545,510,543,515,519,504,476,477,436,447,374,390"/>
+<area shape="rect" id="Node000010" href="$d3/d9f/classMapSystem.html#a4121315ff52824fc2e272f4e0fbe2a9a" title="Obtiene el valor de una celda del mapa." alt="" coords="562,462,713,490"/>
+<area shape="poly" id="edge11_Node000002_Node000010" title=" " alt="" coords="398,386,456,414,521,442,562,455,560,460,519,447,454,419,396,391"/>
+<area shape="rect" id="Node000011" href="$d3/d9f/classMapSystem.html#a805063b2ef1941c7b0de0c6cf73f531e" title="Modifica el valor de una celda del mapa." alt="" coords="562,582,713,610"/>
+<area shape="poly" id="edge12_Node000002_Node000011" title=" " alt="" coords="368,387,392,427,426,477,469,527,494,549,521,569,548,581,546,586,519,573,491,554,466,531,421,480,387,430,364,390"/>
+<area shape="rect" id="Node000012" href="$d3/d9f/classMapSystem.html#a7af5b6a6457d8361e7094cde3c9f4eba" title="Asigna un color a una celda del mapa." alt="" coords="546,153,730,181"/>
+<area shape="poly" id="edge13_Node000002_Node000012" title=" " alt="" coords="367,341,392,307,427,266,470,225,519,190,530,184,532,189,521,195,473,229,431,270,396,311,372,345"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="722,202,754,190,848,144,850,149,756,195,724,207"/>
+<area shape="poly" id="edge10_Node000009_Node000008" title=" " alt="" coords="718,551,819,572,818,577,717,556"/>
+<area shape="rect" id="Node000015" href="$db/ddb/classAlmondNode.html#a295df1ab613a860187eaa46e72d4296f" title="Obtiene el nodo padre." alt="" coords="552,880,723,907"/>
+<area shape="poly" id="edge16_Node000014_Node000015" title=" " alt="" coords="472,899,537,896,537,901,473,904"/>
+<area shape="rect" id="Node000017" href="$db/ddb/classAlmondNode.html#a515a7d6d077163014e98dec34be02be4" title="Quita un hijo del nodo." alt="" coords="549,932,726,959"/>
+<area shape="poly" id="edge18_Node000014_Node000017" title=" " alt="" coords="460,919,534,929,533,934,460,924"/>
+<area shape="rect" id="Node000016" href="$db/ddb/classAlmondNode.html#a4c35736be731a11bcb90bbd991c8d678" title="Constructor por defecto." alt="" coords="803,905,1001,933"/>
+<area shape="poly" id="edge17_Node000015_Node000016" title=" " alt="" coords="723,899,788,905,788,911,723,904"/>
+<area shape="poly" id="edge19_Node000017_Node000016" title=" " alt="" coords="727,934,788,928,788,933,727,939"/>
+<area shape="poly" id="edge21_Node000018_Node000007" title=" " alt="" coords="376,169,439,133,519,95,558,82,560,87,521,100,442,138,379,174"/>
+<area shape="poly" id="edge28_Node000020_Node000008" title=" " alt="" coords="427,681,755,619,814,607,816,612,756,624,428,687"/>
+<area shape="poly" id="edge29_Node000020_Node000011" title=" " alt="" coords="404,672,519,626,562,612,564,617,521,631,406,677"/>
+<area shape="rect" id="Node000021" href="$dd/d5f/classEntityManager.html#a959581d07ed086abc2d9547f443b5a3b" title="Crea una nueva entidad." alt="" coords="536,684,739,711"/>
+<area shape="poly" id="edge26_Node000020_Node000021" title=" " alt="" coords="428,695,520,695,520,700,428,700"/>
+<area shape="rect" id="Node000022" href="$dd/d5f/classEntityManager.html#a960984a2dad638a8745a24328ebb7c56" title="Asocia componentes a una entidad." alt="" coords="536,735,739,780"/>
+<area shape="poly" id="edge27_Node000020_Node000022" title=" " alt="" coords="428,711,521,730,520,736,427,716"/>
 </map>

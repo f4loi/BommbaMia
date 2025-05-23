@@ -1,0 +1,16 @@
+digraph "EntityManager::getAllEntitiesInGame"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  rankdir="RL";
+  Node1 [id="Node000001",label="EntityManager::getAllEntities\lInGame",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Te busca todos las entidades de la partida."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="FisicaSystem::actualizar\lEstuneo",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dc/d4d/classFisicaSystem.html#a871f452ee33c82c80e39b8b6841ffda0",tooltip="Actualiza el estado de estuneo de los NPCs."];
+  Node2 -> Node3 [id="edge2_Node000002_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="FisicaSystem::update",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dc/d4d/classFisicaSystem.html#ab243d0b024f2075f8d1616f49a5e2c4f",tooltip="Actualiza todas las físicas."];
+  Node1 -> Node4 [id="edge3_Node000001_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="FisicaSystem::invulnerabilidad",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dc/d4d/classFisicaSystem.html#ae1586abb185ddda76530a83741453046",tooltip="Actualiza el tiempo de invulnerabilidad de todos los personajes."];
+  Node4 -> Node3 [id="edge4_Node000004_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+}

@@ -1,0 +1,11 @@
+digraph "ElMotorRaylib::pintarCuadrados"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  rankdir="LR";
+  Node1 [id="Node000001",label="ElMotorRaylib::pintarCuadrados",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Pinta los tiles del mapa en el modo pintura, carga los modelos al arbol dependiendo del mapa."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="MapSystem::getColorMap",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d3/d9f/classMapSystem.html#a8956a0f3a43d4d669fc51d9b9b02c176",tooltip="Obtiene una referencia constante a la matriz de colores del mapa."];
+}

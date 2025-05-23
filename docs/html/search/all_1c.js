@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['¿qué_20es_20bombma_20mia_0',['🎮 ¿Qué es Bombma Mia?',['../index.html#autotoc_md2',1,'']]]
+  ['—_20documentación_20técnica_0',['💣 BommbaMia! v1.0.0 — Documentación Técnica',['../index.html',1,'']]]
 ];

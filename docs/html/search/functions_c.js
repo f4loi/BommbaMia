@@ -4,5 +4,6 @@ var searchData=
   ['obtenerposicionmouse_1',['ObtenerPosicionMouse',['../d0/d4c/classElMotorRaylib.html#a2830f307cc7476662c14613906a9e3dd',1,'ElMotorRaylib']]],
   ['opcionesrender_2',['opcionesRender',['../d0/d4c/classElMotorRaylib.html#ae714dac8d54b477a13c57530b421dbce',1,'ElMotorRaylib']]],
   ['operator_3c_3',['operator&lt;',['../d7/d17/structNodoRecord.html#a78466441efdc76ac86fbceea8f71c021',1,'NodoRecord']]],
-  ['operator_3d_3d_4',['operator==',['../d7/d17/structNodoRecord.html#ad0f902f2736cd2c62871c395c79abdd6',1,'NodoRecord']]]
+  ['operator_3d_4',['operator=',['../d3/dd2/classSoundSystem.html#a09efe7bbf77bfc19bb913359d222dbbb',1,'SoundSystem::operator=(const SoundSystem &amp;)=delete'],['../d3/dd2/classSoundSystem.html#af201f4fe8ca33ef4cd13fe34684668bc',1,'SoundSystem::operator=(SoundSystem &amp;&amp;)=delete']]],
+  ['operator_3d_3d_5',['operator==',['../d7/d17/structNodoRecord.html#ad0f902f2736cd2c62871c395c79abdd6',1,'NodoRecord']]]
 ];

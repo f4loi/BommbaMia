@@ -1,0 +1,8 @@
+<map id="FisicaSystem::delayFoco" name="FisicaSystem::delayFoco">
+<area shape="rect" id="Node000001" title="Controla el tiempo de carga del ataque de estuneo de los NPCs." alt="" coords="5,31,187,58"/>
+<area shape="rect" id="Node000002" href="$dc/d4d/classFisicaSystem.html#a9a2042660e45691226db1d90e9867417" title="Estunea al personaje que tiene como objetivo." alt="" coords="235,5,421,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,32,219,28,219,34,188,37"/>
+<area shape="rect" id="Node000003" href="$dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="469,22,663,67"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="187,42,454,42,454,47,187,47"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="422,26,454,30,453,35,421,32"/>
+</map>

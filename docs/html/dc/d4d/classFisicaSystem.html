@@ -32,7 +32,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v0.9.0</span>
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v1.0.0</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -113,7 +113,7 @@ Diagrama de colaboración de FisicaSystem:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d7/d74/classFisicaSystem__coll__graph.png" border="0" usemap="#aFisicaSystem_coll__map" alt="Collaboration graph"/></div>
 <map name="aFisicaSystem_coll__map" id="aFisicaSystem_coll__map">
-<area shape="rect" title=" " alt="" coords="5,5,252,323"/>
+<area shape="rect" title=" " alt="" coords="5,5,252,368"/>
 </map>
 </div>
 <table class="memberdecls">
@@ -146,12 +146,18 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>calcularExplosionConP
 <tr class="memitem:a12f146e2eddd6e93205e75178b1bd243" id="r_a12f146e2eddd6e93205e75178b1bd243"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="../../d1/d8c/structExplosionRastro.html">ExplosionRastro</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a12f146e2eddd6e93205e75178b1bd243">getExplosionRastros</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em)</td></tr>
 <tr class="memdesc:a12f146e2eddd6e93205e75178b1bd243"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve todos los rastros de explosión activos en el juego.  <br /></td></tr>
 <tr class="separator:a12f146e2eddd6e93205e75178b1bd243"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9ba99b0362ca615899e1012d41f25393" id="r_a9ba99b0362ca615899e1012d41f25393"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ba99b0362ca615899e1012d41f25393">comprobarColisionEstuneo</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;e)</td></tr>
-<tr class="memdesc:a9ba99b0362ca615899e1012d41f25393"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comprueba si un foco ha estuneado a un NPC.  <br /></td></tr>
-<tr class="separator:a9ba99b0362ca615899e1012d41f25393"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a871f452ee33c82c80e39b8b6841ffda0" id="r_a871f452ee33c82c80e39b8b6841ffda0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a871f452ee33c82c80e39b8b6841ffda0">actualizarEstuneo</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, float deltaTime)</td></tr>
 <tr class="memdesc:a871f452ee33c82c80e39b8b6841ffda0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza el estado de estuneo de los NPCs.  <br /></td></tr>
 <tr class="separator:a871f452ee33c82c80e39b8b6841ffda0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9a2042660e45691226db1d90e9867417" id="r_a9a2042660e45691226db1d90e9867417"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a2042660e45691226db1d90e9867417">atacarFoco</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;npc)</td></tr>
+<tr class="memdesc:a9a2042660e45691226db1d90e9867417"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estunea al personaje que tiene como objetivo.  <br /></td></tr>
+<tr class="separator:a9a2042660e45691226db1d90e9867417"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a30a6cc970ef8cc2f08596350de526c65" id="r_a30a6cc970ef8cc2f08596350de526c65"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30a6cc970ef8cc2f08596350de526c65">delayFoco</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, float tiempo)</td></tr>
+<tr class="memdesc:a30a6cc970ef8cc2f08596350de526c65"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controla el tiempo de carga del ataque de estuneo de los NPCs.  <br /></td></tr>
+<tr class="separator:a30a6cc970ef8cc2f08596350de526c65"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1586abb185ddda76530a83741453046" id="r_ae1586abb185ddda76530a83741453046"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae1586abb185ddda76530a83741453046">invulnerabilidad</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, float tiempo)</td></tr>
+<tr class="memdesc:ae1586abb185ddda76530a83741453046"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza el tiempo de invulnerabilidad de todos los personajes.  <br /></td></tr>
+<tr class="separator:ae1586abb185ddda76530a83741453046"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a24c4cc03ff4850a9b0595ff7cca293c6" id="r_a24c4cc03ff4850a9b0595ff7cca293c6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24c4cc03ff4850a9b0595ff7cca293c6">saveIaSystem</a> (<a class="el" href="../../d0/df8/classIASystem.html">IASystem</a> &amp;iaSystem)</td></tr>
 <tr class="memdesc:a24c4cc03ff4850a9b0595ff7cca293c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guarda una referencia al sistema de IA.  <br /></td></tr>
 <tr class="separator:a24c4cc03ff4850a9b0595ff7cca293c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -212,7 +218,7 @@ Gráfico de llamadas de esta función:</div>
 <div class="center"><img src="../../dc/d4d/classFisicaSystem_a871f452ee33c82c80e39b8b6841ffda0_cgraph.png" border="0" usemap="#adc/d4d/classFisicaSystem_a871f452ee33c82c80e39b8b6841ffda0_cgraph" alt=""/></div>
 <map name="adc/d4d/classFisicaSystem_a871f452ee33c82c80e39b8b6841ffda0_cgraph" id="adc/d4d/classFisicaSystem_a871f452ee33c82c80e39b8b6841ffda0_cgraph">
 <area shape="rect" title="Actualiza el estado de estuneo de los NPCs." alt="" coords="5,5,185,50"/>
-<area shape="rect" href="../../dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="233,5,427,50"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#ac62f1107f287028debc62738faa6605d" title="Te busca todos las entidades de la partida." alt="" coords="233,5,444,50"/>
 <area shape="poly" title=" " alt="" coords="185,25,217,25,217,30,185,30"/>
 </map>
 </div>
@@ -229,52 +235,111 @@ Gráfico de llamadas a esta función:</div>
 
 </div>
 </div>
-<a id="a9ba99b0362ca615899e1012d41f25393" name="a9ba99b0362ca615899e1012d41f25393"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9ba99b0362ca615899e1012d41f25393">&#9670;&#160;</a></span>comprobarColisionEstuneo()</h2>
+<a id="a9a2042660e45691226db1d90e9867417" name="a9a2042660e45691226db1d90e9867417"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a2042660e45691226db1d90e9867417">&#9670;&#160;</a></span>atacarFoco()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void FisicaSystem::comprobarColisionEstuneo </td>
+          <td class="memname">void FisicaSystem::atacarFoco </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>e</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>npc</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Comprueba si un foco ha estuneado a un NPC. </p>
-<p>Verifica colisión entre el foco y los NPCs para aplicar el estado de estuneo.</p>
+<p>Estunea al personaje que tiene como objetivo. </p>
+<p>Verifica la colisión entre el foco y otros NPCs o jugadores y si coinciden y el jugador a estunear no tiene invulnarabilidad, le estunea.</p>
 <dl class="params"><dt>Parámetros</dt><dd>
   <table class="params">
     <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </td></tr>
-    <tr><td class="paramname">e</td><td>Jugador. </td></tr>
+    <tr><td class="paramname">npc</td><td>npc que esta usando el ataque de estunear. </td></tr>
+  </table>
+  </dd>
+</dl>
+<p>&lt; Obtener los NPCs y Players</p>
+<p>&lt; Comparar con otros NPCs</p>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/d4d/classFisicaSystem_a9a2042660e45691226db1d90e9867417_cgraph.png" border="0" usemap="#adc/d4d/classFisicaSystem_a9a2042660e45691226db1d90e9867417_cgraph" alt=""/></div>
+<map name="adc/d4d/classFisicaSystem_a9a2042660e45691226db1d90e9867417_cgraph" id="adc/d4d/classFisicaSystem_a9a2042660e45691226db1d90e9867417_cgraph">
+<area shape="rect" title="Estunea al personaje que tiene como objetivo." alt="" coords="5,14,192,42"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="240,5,434,50"/>
+<area shape="poly" title=" " alt="" coords="192,25,224,25,224,30,192,30"/>
+</map>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/d4d/classFisicaSystem_a9a2042660e45691226db1d90e9867417_icgraph.png" border="0" usemap="#adc/d4d/classFisicaSystem_a9a2042660e45691226db1d90e9867417_icgraph" alt=""/></div>
+<map name="adc/d4d/classFisicaSystem_a9a2042660e45691226db1d90e9867417_icgraph" id="adc/d4d/classFisicaSystem_a9a2042660e45691226db1d90e9867417_icgraph">
+<area shape="rect" title="Estunea al personaje que tiene como objetivo." alt="" coords="443,31,629,58"/>
+<area shape="rect" href="../../dc/d4d/classFisicaSystem.html#a30a6cc970ef8cc2f08596350de526c65" title="Controla el tiempo de carga del ataque de estuneo de los NPCs." alt="" coords="214,5,395,33"/>
+<area shape="poly" title=" " alt="" coords="427,35,395,32,396,26,428,30"/>
+<area shape="rect" href="../../dc/d4d/classFisicaSystem.html#ab243d0b024f2075f8d1616f49a5e2c4f" title="Actualiza todas las físicas." alt="" coords="5,31,166,58"/>
+<area shape="poly" title=" " alt="" coords="427,47,166,47,166,42,427,42"/>
+<area shape="poly" title=" " alt="" coords="198,34,166,38,166,33,198,29"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a30a6cc970ef8cc2f08596350de526c65" name="a30a6cc970ef8cc2f08596350de526c65"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30a6cc970ef8cc2f08596350de526c65">&#9670;&#160;</a></span>delayFoco()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void FisicaSystem::delayFoco </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>tiempo</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Controla el tiempo de carga del ataque de estuneo de los NPCs. </p>
+<p>Este método recorre todos los NPCs y, si alguno está en estado de estuneo, incrementa su tiempo de carga. Si el tiempo de carga alcanza su máximo, significa que la carga se ha completado y se ejecuta el ataque de estunear.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </td></tr>
+    <tr><td class="paramname">tiempo</td><td>Tiempo transcurrido desde la última actualización (deltaTime). </td></tr>
   </table>
   </dd>
 </dl>
 <div class="dynheader">
 Gráfico de llamadas de esta función:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../dc/d4d/classFisicaSystem_a9ba99b0362ca615899e1012d41f25393_cgraph.png" border="0" usemap="#adc/d4d/classFisicaSystem_a9ba99b0362ca615899e1012d41f25393_cgraph" alt=""/></div>
-<map name="adc/d4d/classFisicaSystem_a9ba99b0362ca615899e1012d41f25393_cgraph" id="adc/d4d/classFisicaSystem_a9ba99b0362ca615899e1012d41f25393_cgraph">
-<area shape="rect" title="Comprueba si un foco ha estuneado a un NPC." alt="" coords="5,5,243,50"/>
-<area shape="rect" href="../../dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="291,5,485,50"/>
-<area shape="poly" title=" " alt="" coords="243,25,275,25,275,30,243,30"/>
+<div class="center"><img src="../../dc/d4d/classFisicaSystem_a30a6cc970ef8cc2f08596350de526c65_cgraph.png" border="0" usemap="#adc/d4d/classFisicaSystem_a30a6cc970ef8cc2f08596350de526c65_cgraph" alt=""/></div>
+<map name="adc/d4d/classFisicaSystem_a30a6cc970ef8cc2f08596350de526c65_cgraph" id="adc/d4d/classFisicaSystem_a30a6cc970ef8cc2f08596350de526c65_cgraph">
+<area shape="rect" title="Controla el tiempo de carga del ataque de estuneo de los NPCs." alt="" coords="5,31,187,58"/>
+<area shape="rect" href="../../dc/d4d/classFisicaSystem.html#a9a2042660e45691226db1d90e9867417" title="Estunea al personaje que tiene como objetivo." alt="" coords="235,5,421,33"/>
+<area shape="poly" title=" " alt="" coords="187,32,219,28,219,34,188,37"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="469,22,663,67"/>
+<area shape="poly" title=" " alt="" coords="187,42,454,42,454,47,187,47"/>
+<area shape="poly" title=" " alt="" coords="422,26,454,30,453,35,421,32"/>
 </map>
 </div>
 <div class="dynheader">
 Gráfico de llamadas a esta función:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../dc/d4d/classFisicaSystem_a9ba99b0362ca615899e1012d41f25393_icgraph.png" border="0" usemap="#adc/d4d/classFisicaSystem_a9ba99b0362ca615899e1012d41f25393_icgraph" alt=""/></div>
-<map name="adc/d4d/classFisicaSystem_a9ba99b0362ca615899e1012d41f25393_icgraph" id="adc/d4d/classFisicaSystem_a9ba99b0362ca615899e1012d41f25393_icgraph">
-<area shape="rect" title="Comprueba si un foco ha estuneado a un NPC." alt="" coords="214,5,451,50"/>
-<area shape="rect" href="../../dc/d4d/classFisicaSystem.html#ab243d0b024f2075f8d1616f49a5e2c4f" title="Actualiza todas las físicas." alt="" coords="5,14,166,42"/>
-<area shape="poly" title=" " alt="" coords="198,30,166,30,166,25,198,25"/>
+<div class="center"><img src="../../dc/d4d/classFisicaSystem_a30a6cc970ef8cc2f08596350de526c65_icgraph.png" border="0" usemap="#adc/d4d/classFisicaSystem_a30a6cc970ef8cc2f08596350de526c65_icgraph" alt=""/></div>
+<map name="adc/d4d/classFisicaSystem_a30a6cc970ef8cc2f08596350de526c65_icgraph" id="adc/d4d/classFisicaSystem_a30a6cc970ef8cc2f08596350de526c65_icgraph">
+<area shape="rect" title="Controla el tiempo de carga del ataque de estuneo de los NPCs." alt="" coords="214,5,395,33"/>
+<area shape="rect" href="../../dc/d4d/classFisicaSystem.html#ab243d0b024f2075f8d1616f49a5e2c4f" title="Actualiza todas las físicas." alt="" coords="5,5,166,33"/>
+<area shape="poly" title=" " alt="" coords="198,22,166,22,166,16,198,16"/>
 </map>
 </div>
 
@@ -417,6 +482,57 @@ Gráfico de llamadas a esta función:</div>
 
 </div>
 </div>
+<a id="ae1586abb185ddda76530a83741453046" name="ae1586abb185ddda76530a83741453046"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1586abb185ddda76530a83741453046">&#9670;&#160;</a></span>invulnerabilidad()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void FisicaSystem::invulnerabilidad </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>tiempo</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Actualiza el tiempo de invulnerabilidad de todos los personajes. </p>
+<p>Reduce el tiempo de invulnarabilidad de los jugadores que tienen invulnerabilidad porque les han estuneado hace poco Cuando el tiempo llega a cero, se desactiva la invulnerabilidad.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td><a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </td></tr>
+    <tr><td class="paramname">tiempo</td><td>Tiempo transcurrido desde la última actualización (deltaTime). </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/d4d/classFisicaSystem_ae1586abb185ddda76530a83741453046_cgraph.png" border="0" usemap="#adc/d4d/classFisicaSystem_ae1586abb185ddda76530a83741453046_cgraph" alt=""/></div>
+<map name="adc/d4d/classFisicaSystem_ae1586abb185ddda76530a83741453046_cgraph" id="adc/d4d/classFisicaSystem_ae1586abb185ddda76530a83741453046_cgraph">
+<area shape="rect" title="Actualiza el tiempo de invulnerabilidad de todos los personajes." alt="" coords="5,14,226,42"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#ac62f1107f287028debc62738faa6605d" title="Te busca todos las entidades de la partida." alt="" coords="274,5,485,50"/>
+<area shape="poly" title=" " alt="" coords="226,25,258,25,258,30,226,30"/>
+</map>
+</div>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dc/d4d/classFisicaSystem_ae1586abb185ddda76530a83741453046_icgraph.png" border="0" usemap="#adc/d4d/classFisicaSystem_ae1586abb185ddda76530a83741453046_icgraph" alt=""/></div>
+<map name="adc/d4d/classFisicaSystem_ae1586abb185ddda76530a83741453046_icgraph" id="adc/d4d/classFisicaSystem_ae1586abb185ddda76530a83741453046_icgraph">
+<area shape="rect" title="Actualiza el tiempo de invulnerabilidad de todos los personajes." alt="" coords="214,5,434,33"/>
+<area shape="rect" href="../../dc/d4d/classFisicaSystem.html#ab243d0b024f2075f8d1616f49a5e2c4f" title="Actualiza todas las físicas." alt="" coords="5,5,166,33"/>
+<area shape="poly" title=" " alt="" coords="198,22,166,22,166,16,198,16"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a24c4cc03ff4850a9b0595ff7cca293c6" name="a24c4cc03ff4850a9b0595ff7cca293c6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a24c4cc03ff4850a9b0595ff7cca293c6">&#9670;&#160;</a></span>saveIaSystem()</h2>
 
@@ -489,18 +605,38 @@ Gráfico de llamadas de esta función:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dc/d4d/classFisicaSystem_ab243d0b024f2075f8d1616f49a5e2c4f_cgraph.png" border="0" usemap="#adc/d4d/classFisicaSystem_ab243d0b024f2075f8d1616f49a5e2c4f_cgraph" alt=""/></div>
 <map name="adc/d4d/classFisicaSystem_ab243d0b024f2075f8d1616f49a5e2c4f_cgraph" id="adc/d4d/classFisicaSystem_ab243d0b024f2075f8d1616f49a5e2c4f_cgraph">
-<area shape="rect" title="Actualiza todas las físicas." alt="" coords="5,114,166,142"/>
+<area shape="rect" title="Actualiza todas las físicas." alt="" coords="5,202,166,230"/>
 <area shape="rect" href="../../dc/d4d/classFisicaSystem.html#a871f452ee33c82c80e39b8b6841ffda0" title="Actualiza el estado de estuneo de los NPCs." alt="" coords="246,5,425,50"/>
-<area shape="poly" title=" " alt="" coords="110,111,157,86,213,60,232,53,234,58,215,65,159,90,112,116"/>
-<area shape="rect" href="../../dc/d4d/classFisicaSystem.html#a9ba99b0362ca615899e1012d41f25393" title="Comprueba si un foco ha estuneado a un NPC." alt="" coords="217,75,454,119"/>
-<area shape="poly" title=" " alt="" coords="166,115,201,111,201,116,166,120"/>
-<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="239,143,432,171"/>
-<area shape="poly" title=" " alt="" coords="166,134,224,141,223,147,166,140"/>
-<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#a72aa86ef86ef42f74dcb7feb03793bbc" title="Devuelve el deltaTime fijo para cálculos constantes." alt="" coords="214,195,457,223"/>
-<area shape="poly" title=" " alt="" coords="117,140,162,160,215,180,244,188,243,193,213,185,160,165,115,145"/>
-<area shape="rect" href="../../dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="505,40,699,85"/>
-<area shape="poly" title=" " alt="" coords="426,37,490,45,490,50,425,42"/>
-<area shape="poly" title=" " alt="" coords="454,79,489,74,490,80,455,84"/>
+<area shape="poly" title=" " alt="" coords="92,200,137,133,171,94,212,60,230,50,233,55,215,65,175,98,141,136,97,203"/>
+<area shape="rect" href="../../d1/d94/classInputSystem.html#a93c62fd0f0ba7e8fc4dd27b0056be78d" title="Actualiza el mapa de entradas para un jugador determinado." alt="" coords="217,227,454,255"/>
+<area shape="poly" title=" " alt="" coords="166,221,202,225,201,230,166,226"/>
+<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#a42d05cb78704617587b21b45faca3eb9" title="Método estático para inicializar una instancia única de la fachada del motor gráfico." alt="" coords="514,123,707,151"/>
+<area shape="poly" title=" " alt="" coords="114,199,159,178,213,161,286,147,361,139,498,132,498,138,362,144,287,153,214,166,161,183,116,204"/>
+<area shape="rect" href="../../dc/d4d/classFisicaSystem.html#a9a2042660e45691226db1d90e9867417" title="Estunea al personaje que tiene como objetivo." alt="" coords="518,398,704,426"/>
+<area shape="poly" title=" " alt="" coords="98,229,142,289,176,322,215,349,266,367,339,381,503,401,502,406,338,386,265,372,212,354,173,326,138,292,93,232"/>
+<area shape="rect" href="../../dc/d4d/classFisicaSystem.html#a30a6cc970ef8cc2f08596350de526c65" title="Controla el tiempo de carga del ataque de estuneo de los NPCs." alt="" coords="245,312,426,340"/>
+<area shape="poly" title=" " alt="" coords="120,228,289,303,287,308,118,233"/>
+<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#a72aa86ef86ef42f74dcb7feb03793bbc" title="Devuelve el deltaTime fijo para cálculos constantes." alt="" coords="214,414,457,442"/>
+<area shape="poly" title=" " alt="" coords="95,229,111,263,137,308,172,354,215,394,237,405,234,410,212,398,168,358,133,310,107,265,90,231"/>
+<area shape="rect" href="../../d1/d94/classInputSystem.html#a6e59f9b02641277668da45fe9a651cc0" title="Obtiene el mapa de entradas del jugador." alt="" coords="239,175,432,203"/>
+<area shape="poly" title=" " alt="" coords="166,204,223,198,224,204,166,210"/>
+<area shape="rect" href="../../dc/d4d/classFisicaSystem.html#ae1586abb185ddda76530a83741453046" title="Actualiza el tiempo de invulnerabilidad de todos los personajes." alt="" coords="225,74,446,102"/>
+<area shape="poly" title=" " alt="" coords="100,199,148,159,179,136,213,117,246,104,248,109,215,122,182,141,151,163,103,203"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#ac62f1107f287028debc62738faa6605d" title="Te busca todos las entidades de la partida." alt="" coords="505,31,716,75"/>
+<area shape="poly" title=" " alt="" coords="426,33,490,39,489,45,425,39"/>
+<area shape="poly" title=" " alt="" coords="428,224,456,212,470,200,479,188,488,174,504,161,517,155,519,159,506,166,492,178,483,191,474,204,458,217,430,229"/>
+<area shape="rect" href="../../d3/db3/structEntity.html#a6cb5ba93ecc7c9cb85c71af69b5aeff8" title="Obtiene el identificador de la entidad." alt="" coords="561,175,660,203"/>
+<area shape="poly" title=" " alt="" coords="412,224,545,199,546,204,413,229"/>
+<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#a63157c3e2dbcfabda8b16fbbdaf333f4" title="Devuelve una referencia al motor de juego (BellotaEngine)." alt="" coords="512,279,709,323"/>
+<area shape="poly" title=" " alt="" coords="403,253,498,274,496,279,402,258"/>
+<area shape="rect" href="../../d5/dcc/classBellotaEngine.html#ab97f16692d770368856810a631cfc40c" title="Obtiene el puntero a la ventana GLFW." alt="" coords="514,227,707,255"/>
+<area shape="poly" title=" " alt="" coords="454,238,499,238,499,244,454,244"/>
+<area shape="rect" href="../../dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="764,364,959,409"/>
+<area shape="poly" title=" " alt="" coords="704,400,749,395,749,400,705,405"/>
+<area shape="poly" title=" " alt="" coords="399,338,458,356,506,377,545,390,543,395,504,382,456,361,398,343"/>
+<area shape="poly" title=" " alt="" coords="427,334,749,371,748,376,426,339"/>
+<area shape="poly" title=" " alt="" coords="432,186,545,186,545,192,432,192"/>
+<area shape="poly" title=" " alt="" coords="446,71,489,66,490,71,446,76"/>
 </map>
 </div>
 

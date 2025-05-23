@@ -1,0 +1,5 @@
+<map id="CollisionController::getPosicionesCubosBordes" name="CollisionController::getPosicionesCubosBordes">
+<area shape="rect" id="Node000001" title="Obtiene posiciones de los bordes del mapa." alt="" coords="5,5,210,50"/>
+<area shape="rect" id="Node000002" href="$d3/d9f/classMapSystem.html#a313118a40420890a16c09d9ba245d067" title="Devuelve una referencia al mapa completo (matriz de celdas)." alt="" coords="258,14,413,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,25,242,25,242,30,210,30"/>
+</map>

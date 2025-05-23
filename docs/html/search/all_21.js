@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['🛠_20tecnologías_20utilizadas_0',['🛠 Tecnologías Utilizadas',['../index.html#autotoc_md11',1,'']]]
+  ['📚_20documentación_20técnica_0',['📚 Documentación Técnica',['../index.html#autotoc_md12',1,'']]]
 ];

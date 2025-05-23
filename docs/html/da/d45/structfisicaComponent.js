@@ -16,6 +16,7 @@ var structfisicaComponent =
     [ "estaMuerto", "da/d45/structfisicaComponent.html#a6c54501389de20d5e951ed1cb779d962", null ],
     [ "estuneo", "da/d45/structfisicaComponent.html#a7f36f63b62102c6121207f9a87b507dc", null ],
     [ "gana", "da/d45/structfisicaComponent.html#a05d9af1410cedf39771299f61ebef61f", null ],
+    [ "invulnerabilidad", "da/d45/structfisicaComponent.html#a5fbdf6ead3a601e7567414f16ff84ce7", null ],
     [ "maxBombs", "da/d45/structfisicaComponent.html#abcaf08242c06057b3630741fe1f4dccc", null ],
     [ "maxSpeed", "da/d45/structfisicaComponent.html#a98099940f2b693e9483ac3c08ac11807", null ],
     [ "nextZ", "da/d45/structfisicaComponent.html#a8989474568b3a14bdb757fc1b0eef575", null ],

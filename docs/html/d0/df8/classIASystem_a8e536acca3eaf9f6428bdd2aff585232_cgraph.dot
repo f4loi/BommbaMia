@@ -7,5 +7,17 @@ digraph "IASystem::noQuieroMorir"
   rankdir="LR";
   Node1 [id="Node000001",label="IASystem::noQuieroMorir",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="No Quiero Morir Comprueba si la casilla en la que se encuentra es suficientemente segura El objetivo ..."];
   Node1 -> Node2 [id="edge1_Node000001_Node000002",color="steelblue1",style="solid",tooltip=" "];
-  Node2 [id="Node000002",label="IASystem::casillaEstaRodeada",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/df8/classIASystem.html#aaf2240dca7226341a9969e65f3af9ec0",tooltip="Casilla esta Rodeada Comprueba si la casilla que estamos observando tiene algun bloqoue libre sus 4 d..."];
+  Node2 [id="Node000002",label="IASystem::casillaAtravesable",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/df8/classIASystem.html#a6f7702fadbe1ffada4ec59808eb5ee49",tooltip="Determina si una casilla del mapa es atravesable por el NPC."];
+  Node1 -> Node3 [id="edge2_Node000001_Node000003",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="IASystem::casillaEstaRodeada",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/df8/classIASystem.html#aaf2240dca7226341a9969e65f3af9ec0",tooltip="Casilla esta Rodeada Comprueba si la casilla que estamos observando tiene algun bloqoue libre sus 4 d..."];
+  Node3 -> Node2 [id="edge3_Node000003_Node000002",color="steelblue1",style="solid",tooltip=" "];
+  Node1 -> Node4 [id="edge4_Node000001_Node000004",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="IASystem::enRangoMapa",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/df8/classIASystem.html#afbfd5ca3ce557f7fad552e6fdec8f09e",tooltip="Verifica si una posición dada está dentro de los límites del mapa."];
+  Node1 -> Node5 [id="edge5_Node000001_Node000005",color="steelblue1",style="solid",tooltip=" "];
+  Node5 [id="Node000005",label="IASystem::puntosSeguridad\lCasilla",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/df8/classIASystem.html#ab24f0978017a77e5107fd7dfc8f464aa",tooltip="Calcula el nivel de peligro o inseguridad de una casilla específica del mapa."];
+  Node5 -> Node6 [id="edge6_Node000005_Node000006",color="steelblue1",style="solid",tooltip=" "];
+  Node6 [id="Node000006",label="IASystem::bloqueRompible",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/df8/classIASystem.html#a93b17812f4700f24101c1b12e42eae12",tooltip="Determina si el bloque en la posición dada del mapa es rompible."];
+  Node5 -> Node7 [id="edge7_Node000005_Node000007",color="steelblue1",style="solid",tooltip=" "];
+  Node7 [id="Node000007",label="IASystem::distanciaNormalizada",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/df8/classIASystem.html#ae2c5b00fe60774998ce89ed06d4a1365",tooltip="Distancia Normalizada Calcula la distancia entre dos puntos+ Devuelve un valor entre 0-1."];
+  Node5 -> Node4 [id="edge8_Node000005_Node000004",color="steelblue1",style="solid",tooltip=" "];
 }

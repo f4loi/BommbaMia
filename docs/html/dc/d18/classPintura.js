@@ -7,6 +7,7 @@ var classPintura =
     [ "buscarSonido", "dc/d18/classPintura.html#a469fcf8212985be9aef066d061a67ee5", null ],
     [ "comprobarEscena", "dc/d18/classPintura.html#af87aeffd7a6ba10155d6f2ccbbc43abc", null ],
     [ "configurarEventos", "dc/d18/classPintura.html#a2d2aa7553c7de4fac05f05408eedd99d", null ],
+    [ "contadorHud", "dc/d18/classPintura.html#a36511d36782fb7f9cf649da8c65b26b4", null ],
     [ "game", "dc/d18/classPintura.html#a7358755e2e1ea2697ed4eb72703d8563", null ],
     [ "getTiempo", "dc/d18/classPintura.html#ac0c64ea6a897fe855f076f26be73d203", null ],
     [ "iniciarEntidades", "dc/d18/classPintura.html#aee2b4f49420015a9cab85a2b15b78a15", null ],

@@ -4,4 +4,6 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,47,190,41,191,47,159,52"/>
 <area shape="rect" id="Node000003" href="$db/d60/classCollisionController.html#adafbf931f4cfa1c1f6ebabda064b96d2" title="Obtiene las posiciones de los cubos irrompibles del mapa." alt="" coords="207,75,366,119"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="159,73,192,78,191,84,158,78"/>
+<area shape="rect" id="Node000004" href="$d3/d9f/classMapSystem.html#a313118a40420890a16c09d9ba245d067" title="Devuelve una referencia al mapa completo (matriz de celdas)." alt="" coords="416,83,571,111"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="367,94,401,94,401,100,367,100"/>
 </map>

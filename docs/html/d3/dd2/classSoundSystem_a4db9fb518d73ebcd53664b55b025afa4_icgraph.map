@@ -1,0 +1,5 @@
+<map id="SoundSystem::init" name="SoundSystem::init">
+<area shape="rect" id="Node000001" title="Inicializa el sistema de sonido con un archivo de configuración." alt="" coords="143,5,282,33"/>
+<area shape="rect" id="Node000002" href="$d9/dd0/classIntro.html#a39875a338e68b4e2fba74693131ae498" title="Constructor por defecto." alt="" coords="5,5,95,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,22,95,22,95,16,127,16"/>
+</map>

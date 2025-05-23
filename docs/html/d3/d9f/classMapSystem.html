@@ -32,7 +32,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v0.9.0</span>
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v1.0.0</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -108,60 +108,554 @@ $(function(){initNavTree('d3/d9f/classMapSystem.html','../../'); initResizable(t
   <div class="headertitle"><div class="title">Referencia de la clase MapSystem</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Clase encargada de manejar la lógica del mapa del juego y operaciones sobre sus celdas.  
+ <a href="#details">Más...</a></p>
+
+<p><code>#include &lt;<a class="el" href="../../df/d93/MapSystem_8h_source.html">MapSystem.h</a>&gt;</code></p>
 <div class="dynheader">
 Diagrama de colaboración de MapSystem:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d6/d71/classMapSystem__coll__graph.png" border="0" usemap="#aMapSystem_coll__map" alt="Collaboration graph"/></div>
 <map name="aMapSystem_coll__map" id="aMapSystem_coll__map">
-<area shape="rect" title=" " alt="" coords="5,5,137,368"/>
+<area shape="rect" title="Clase encargada de manejar la lógica del mapa del juego y operaciones sobre sus celdas." alt="" coords="5,5,137,368"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
-<tr class="memitem:aa09c38801af7640dc4b3a63416e3f6fd" id="r_aa09c38801af7640dc4b3a63416e3f6fd"><td class="memItemLeft" align="right" valign="top"><a id="aa09c38801af7640dc4b3a63416e3f6fd" name="aa09c38801af7640dc4b3a63416e3f6fd"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>MapSystem</b> (int width, int height)</td></tr>
+<tr class="memitem:aa09c38801af7640dc4b3a63416e3f6fd" id="r_aa09c38801af7640dc4b3a63416e3f6fd"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa09c38801af7640dc4b3a63416e3f6fd">MapSystem</a> (int width, int height)</td></tr>
+<tr class="memdesc:aa09c38801af7640dc4b3a63416e3f6fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor del mapa.  <br /></td></tr>
 <tr class="separator:aa09c38801af7640dc4b3a63416e3f6fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a805063b2ef1941c7b0de0c6cf73f531e" id="r_a805063b2ef1941c7b0de0c6cf73f531e"><td class="memItemLeft" align="right" valign="top"><a id="a805063b2ef1941c7b0de0c6cf73f531e" name="a805063b2ef1941c7b0de0c6cf73f531e"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>setTile</b> (int x, int y, int value)</td></tr>
+<tr class="memitem:a805063b2ef1941c7b0de0c6cf73f531e" id="r_a805063b2ef1941c7b0de0c6cf73f531e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a805063b2ef1941c7b0de0c6cf73f531e">setTile</a> (int x, int y, int value)</td></tr>
+<tr class="memdesc:a805063b2ef1941c7b0de0c6cf73f531e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica el valor de una celda del mapa.  <br /></td></tr>
 <tr class="separator:a805063b2ef1941c7b0de0c6cf73f531e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4121315ff52824fc2e272f4e0fbe2a9a" id="r_a4121315ff52824fc2e272f4e0fbe2a9a"><td class="memItemLeft" align="right" valign="top"><a id="a4121315ff52824fc2e272f4e0fbe2a9a" name="a4121315ff52824fc2e272f4e0fbe2a9a"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>getTile</b> (int x, int y) const</td></tr>
+<tr class="memitem:a4121315ff52824fc2e272f4e0fbe2a9a" id="r_a4121315ff52824fc2e272f4e0fbe2a9a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4121315ff52824fc2e272f4e0fbe2a9a">getTile</a> (int x, int y) const</td></tr>
+<tr class="memdesc:a4121315ff52824fc2e272f4e0fbe2a9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene el valor de una celda del mapa.  <br /></td></tr>
 <tr class="separator:a4121315ff52824fc2e272f4e0fbe2a9a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a313118a40420890a16c09d9ba245d067" id="r_a313118a40420890a16c09d9ba245d067"><td class="memItemLeft" align="right" valign="top"><a id="a313118a40420890a16c09d9ba245d067" name="a313118a40420890a16c09d9ba245d067"></a>
-std::vector&lt; std::vector&lt; int &gt; &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>getMap</b> ()</td></tr>
+<tr class="memitem:a313118a40420890a16c09d9ba245d067" id="r_a313118a40420890a16c09d9ba245d067"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::vector&lt; int &gt; &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a313118a40420890a16c09d9ba245d067">getMap</a> ()</td></tr>
+<tr class="memdesc:a313118a40420890a16c09d9ba245d067"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve una referencia al mapa completo (matriz de celdas).  <br /></td></tr>
 <tr class="separator:a313118a40420890a16c09d9ba245d067"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a80074dac86a1aef90176b599bdf7e636" id="r_a80074dac86a1aef90176b599bdf7e636"><td class="memItemLeft" align="right" valign="top"><a id="a80074dac86a1aef90176b599bdf7e636" name="a80074dac86a1aef90176b599bdf7e636"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>setPowerUp</b> (int x, int y, int powerUp)</td></tr>
+<tr class="memitem:a80074dac86a1aef90176b599bdf7e636" id="r_a80074dac86a1aef90176b599bdf7e636"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a80074dac86a1aef90176b599bdf7e636">setPowerUp</a> (int x, int y, int powerUp)</td></tr>
+<tr class="memdesc:a80074dac86a1aef90176b599bdf7e636"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asigna un power-up a una celda.  <br /></td></tr>
 <tr class="separator:a80074dac86a1aef90176b599bdf7e636"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa5bba215ada99c581068968d5176360b" id="r_aa5bba215ada99c581068968d5176360b"><td class="memItemLeft" align="right" valign="top"><a id="aa5bba215ada99c581068968d5176360b" name="aa5bba215ada99c581068968d5176360b"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>getPowerUp</b> (int x, int y) const</td></tr>
+<tr class="memitem:aa5bba215ada99c581068968d5176360b" id="r_aa5bba215ada99c581068968d5176360b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa5bba215ada99c581068968d5176360b">getPowerUp</a> (int x, int y) const</td></tr>
+<tr class="memdesc:aa5bba215ada99c581068968d5176360b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene el power-up de una celda.  <br /></td></tr>
 <tr class="separator:aa5bba215ada99c581068968d5176360b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aac04bd916f2b7b32dc0e8e5e875281f3" id="r_aac04bd916f2b7b32dc0e8e5e875281f3"><td class="memItemLeft" align="right" valign="top"><a id="aac04bd916f2b7b32dc0e8e5e875281f3" name="aac04bd916f2b7b32dc0e8e5e875281f3"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>printMap</b> () const</td></tr>
+<tr class="memdesc:aac04bd916f2b7b32dc0e8e5e875281f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imprime la matriz del mapa en consola (para depuración). <br /></td></tr>
 <tr class="separator:aac04bd916f2b7b32dc0e8e5e875281f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6a12a9fecf6b8fb30fca4693b8b5528f" id="r_a6a12a9fecf6b8fb30fca4693b8b5528f"><td class="memItemLeft" align="right" valign="top"><a id="a6a12a9fecf6b8fb30fca4693b8b5528f" name="a6a12a9fecf6b8fb30fca4693b8b5528f"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>getWidth</b> () const</td></tr>
+<tr class="memitem:a6a12a9fecf6b8fb30fca4693b8b5528f" id="r_a6a12a9fecf6b8fb30fca4693b8b5528f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a12a9fecf6b8fb30fca4693b8b5528f">getWidth</a> () const</td></tr>
+<tr class="memdesc:a6a12a9fecf6b8fb30fca4693b8b5528f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene el ancho del mapa.  <br /></td></tr>
 <tr class="separator:a6a12a9fecf6b8fb30fca4693b8b5528f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a537e3fbf571d85b7ae9503c7d0b1a6a6" id="r_a537e3fbf571d85b7ae9503c7d0b1a6a6"><td class="memItemLeft" align="right" valign="top"><a id="a537e3fbf571d85b7ae9503c7d0b1a6a6" name="a537e3fbf571d85b7ae9503c7d0b1a6a6"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>getHeight</b> () const</td></tr>
+<tr class="memitem:a537e3fbf571d85b7ae9503c7d0b1a6a6" id="r_a537e3fbf571d85b7ae9503c7d0b1a6a6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a537e3fbf571d85b7ae9503c7d0b1a6a6">getHeight</a> () const</td></tr>
+<tr class="memdesc:a537e3fbf571d85b7ae9503c7d0b1a6a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene el alto del mapa.  <br /></td></tr>
 <tr class="separator:a537e3fbf571d85b7ae9503c7d0b1a6a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7af5b6a6457d8361e7094cde3c9f4eba" id="r_a7af5b6a6457d8361e7094cde3c9f4eba"><td class="memItemLeft" align="right" valign="top"><a id="a7af5b6a6457d8361e7094cde3c9f4eba" name="a7af5b6a6457d8361e7094cde3c9f4eba"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>setTileColor</b> (int x, int y, int value)</td></tr>
+<tr class="memitem:a7af5b6a6457d8361e7094cde3c9f4eba" id="r_a7af5b6a6457d8361e7094cde3c9f4eba"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7af5b6a6457d8361e7094cde3c9f4eba">setTileColor</a> (int x, int y, int value)</td></tr>
+<tr class="memdesc:a7af5b6a6457d8361e7094cde3c9f4eba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asigna un color a una celda del mapa.  <br /></td></tr>
 <tr class="separator:a7af5b6a6457d8361e7094cde3c9f4eba"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acfa92406b801d76eeb05fb7ded7feb1a" id="r_acfa92406b801d76eeb05fb7ded7feb1a"><td class="memItemLeft" align="right" valign="top"><a id="acfa92406b801d76eeb05fb7ded7feb1a" name="acfa92406b801d76eeb05fb7ded7feb1a"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>getTileColor</b> (int x, int y) const</td></tr>
+<tr class="memitem:acfa92406b801d76eeb05fb7ded7feb1a" id="r_acfa92406b801d76eeb05fb7ded7feb1a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acfa92406b801d76eeb05fb7ded7feb1a">getTileColor</a> (int x, int y) const</td></tr>
+<tr class="memdesc:acfa92406b801d76eeb05fb7ded7feb1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene el color asignado a una celda.  <br /></td></tr>
 <tr class="separator:acfa92406b801d76eeb05fb7ded7feb1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1f6fc3e8af020c6d144d1725f01af272" id="r_a1f6fc3e8af020c6d144d1725f01af272"><td class="memItemLeft" align="right" valign="top"><a id="a1f6fc3e8af020c6d144d1725f01af272" name="a1f6fc3e8af020c6d144d1725f01af272"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>printColorMap</b> () const</td></tr>
+<tr class="memdesc:a1f6fc3e8af020c6d144d1725f01af272"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imprime la matriz de colores del mapa (para depuración visual). <br /></td></tr>
 <tr class="separator:a1f6fc3e8af020c6d144d1725f01af272"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8956a0f3a43d4d669fc51d9b9b02c176" id="r_a8956a0f3a43d4d669fc51d9b9b02c176"><td class="memItemLeft" align="right" valign="top"><a id="a8956a0f3a43d4d669fc51d9b9b02c176" name="a8956a0f3a43d4d669fc51d9b9b02c176"></a>
-const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>getColorMap</b> () const</td></tr>
+<tr class="memitem:a8956a0f3a43d4d669fc51d9b9b02c176" id="r_a8956a0f3a43d4d669fc51d9b9b02c176"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; std::vector&lt; int &gt; &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8956a0f3a43d4d669fc51d9b9b02c176">getColorMap</a> () const</td></tr>
+<tr class="memdesc:a8956a0f3a43d4d669fc51d9b9b02c176"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene una referencia constante a la matriz de colores del mapa.  <br /></td></tr>
 <tr class="separator:a8956a0f3a43d4d669fc51d9b9b02c176"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aca846495a08abc5c1584d5d81947982b" id="r_aca846495a08abc5c1584d5d81947982b"><td class="memItemLeft" align="right" valign="top"><a id="aca846495a08abc5c1584d5d81947982b" name="aca846495a08abc5c1584d5d81947982b"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>resetColorMap</b> ()</td></tr>
+<tr class="memdesc:aca846495a08abc5c1584d5d81947982b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resetea la matriz de colores a valores por defecto (por ejemplo, ceros). <br /></td></tr>
 <tr class="separator:aca846495a08abc5c1584d5d81947982b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Clase encargada de manejar la lógica del mapa del juego y operaciones sobre sus celdas. </p>
+<p>Administra una matriz de enteros que representa el estado de cada celda del mapa, así como una matriz de colores adicional para visualización o efectos. </p>
+</div><h2 class="groupheader">Documentación de constructores y destructores</h2>
+<a id="aa09c38801af7640dc4b3a63416e3f6fd" name="aa09c38801af7640dc4b3a63416e3f6fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa09c38801af7640dc4b3a63416e3f6fd">&#9670;&#160;</a></span>MapSystem()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MapSystem::MapSystem </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>width</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>height</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Constructor del mapa. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">width</td><td>Ancho del mapa (número de columnas). </td></tr>
+    <tr><td class="paramname">height</td><td>Alto del mapa (número de filas). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">Documentación de funciones miembro</h2>
+<a id="a8956a0f3a43d4d669fc51d9b9b02c176" name="a8956a0f3a43d4d669fc51d9b9b02c176"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8956a0f3a43d4d669fc51d9b9b02c176">&#9670;&#160;</a></span>getColorMap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; std::vector&lt; int &gt; &gt; &amp; MapSystem::getColorMap </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene una referencia constante a la matriz de colores del mapa. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Referencia constante a la matriz de colores. </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d3/d9f/classMapSystem_a8956a0f3a43d4d669fc51d9b9b02c176_icgraph.png" border="0" usemap="#ad3/d9f/classMapSystem_a8956a0f3a43d4d669fc51d9b9b02c176_icgraph" alt=""/></div>
+<map name="ad3/d9f/classMapSystem_a8956a0f3a43d4d669fc51d9b9b02c176_icgraph" id="ad3/d9f/classMapSystem_a8956a0f3a43d4d669fc51d9b9b02c176_icgraph">
+<area shape="rect" title="Obtiene una referencia constante a la matriz de colores del mapa." alt="" coords="532,5,721,33"/>
+<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#a27b4ae3a980f78e281d570de7330fdb7" title="Pinta los tiles del mapa en el modo pintura, carga los modelos al arbol dependiendo del mapa." alt="" coords="257,5,484,33"/>
+<area shape="poly" title=" " alt="" coords="516,22,484,22,484,16,516,16"/>
+<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#ab560a86ca378741c2eee692ff35e2ecc" title="Inicializa todos los elementos del juego, incluyendo mapa, entidades, HUD y efectos visuales...." alt="" coords="5,5,209,33"/>
+<area shape="poly" title=" " alt="" coords="241,22,209,22,209,16,241,16"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a537e3fbf571d85b7ae9503c7d0b1a6a6" name="a537e3fbf571d85b7ae9503c7d0b1a6a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a537e3fbf571d85b7ae9503c7d0b1a6a6">&#9670;&#160;</a></span>getHeight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int MapSystem::getHeight </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene el alto del mapa. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Número de filas del mapa. </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d3/d9f/classMapSystem_a537e3fbf571d85b7ae9503c7d0b1a6a6_icgraph.png" border="0" usemap="#ad3/d9f/classMapSystem_a537e3fbf571d85b7ae9503c7d0b1a6a6_icgraph" alt=""/></div>
+<map name="ad3/d9f/classMapSystem_a537e3fbf571d85b7ae9503c7d0b1a6a6_icgraph" id="ad3/d9f/classMapSystem_a537e3fbf571d85b7ae9503c7d0b1a6a6_icgraph">
+<area shape="rect" title="Obtiene el alto del mapa." alt="" coords="259,48,429,76"/>
+<area shape="rect" href="../../d2/d3b/classGameplaySystem.html#a885857bcff685b01fe4baf602211b2a3" title="Recoloca los power&#45;ups previamente recogidos en nuevas posiciones del mapa." alt="" coords="5,5,211,50"/>
+<area shape="poly" title=" " alt="" coords="243,50,211,45,212,40,244,45"/>
+<area shape="rect" href="../../d2/d3b/classGameplaySystem.html#af65f3f6ab7f0f2a125c52e5cf02965c0" title="Rellena aleatoriamente el mapa con bloques destruibles según un porcentaje." alt="" coords="10,75,206,119"/>
+<area shape="poly" title=" " alt="" coords="244,80,206,85,206,80,243,74"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a313118a40420890a16c09d9ba245d067" name="a313118a40420890a16c09d9ba245d067"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a313118a40420890a16c09d9ba245d067">&#9670;&#160;</a></span>getMap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::vector&lt; int &gt; &gt; &amp; MapSystem::getMap </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Devuelve una referencia al mapa completo (matriz de celdas). </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Referencia a la matriz bidimensional del mapa. </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d3/d9f/classMapSystem_a313118a40420890a16c09d9ba245d067_icgraph.png" border="0" usemap="#ad3/d9f/classMapSystem_a313118a40420890a16c09d9ba245d067_icgraph" alt=""/></div>
+<map name="ad3/d9f/classMapSystem_a313118a40420890a16c09d9ba245d067_icgraph" id="ad3/d9f/classMapSystem_a313118a40420890a16c09d9ba245d067_icgraph">
+<area shape="rect" title="Devuelve una referencia al mapa completo (matriz de celdas)." alt="" coords="1393,276,1549,304"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#a5afd698dcef8d681a33d669688c600fb" title="Maneja la explosión de una bomba y su efecto en bloques destructibles." alt="" coords="708,135,890,179"/>
+<area shape="poly" title=" " alt="" coords="1447,266,1403,222,1375,201,1344,185,1286,165,1226,152,1164,143,1103,138,987,139,890,146,890,141,987,133,1103,133,1165,138,1227,146,1288,160,1346,180,1378,197,1407,218,1451,263"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#a4c67cf54a90f1026efcbdd004d21c715" title="Calcula los bloques afectados por la explosión de una bomba." alt="" coords="940,288,1088,333"/>
+<area shape="poly" title=" " alt="" coords="1438,315,1395,339,1346,357,1289,368,1243,371,1196,367,1138,357,1102,348,1067,336,1068,331,1103,343,1140,352,1197,361,1243,366,1288,363,1345,352,1393,334,1435,311"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#ab98a10ecafcc3707d8e4825fd3a64cfe" title="Verifica y aplica colisión de personaje con power&#45;ups." alt="" coords="1140,75,1345,119"/>
+<area shape="poly" title=" " alt="" coords="1452,265,1407,203,1377,170,1344,141,1312,122,1315,118,1347,136,1381,166,1411,200,1456,262"/>
+<area shape="rect" href="../../df/d4d/classBombSystem.html#a9997e6ffef57061c87b5b16c857f01a0" title="Crea una bomba asociada a una entidad jugador." alt="" coords="1144,194,1340,222"/>
+<area shape="poly" title=" " alt="" coords="1427,272,1344,237,1305,225,1306,220,1346,232,1429,267"/>
+<area shape="rect" href="../../d0/d4c/classElMotorRaylib.html#ab560a86ca378741c2eee692ff35e2ecc" title="Inicializa todos los elementos del juego, incluyendo mapa, entidades, HUD y efectos visuales...." alt="" coords="1140,246,1344,274"/>
+<area shape="poly" title=" " alt="" coords="1378,281,1344,276,1345,271,1379,275"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#adafbf931f4cfa1c1f6ebabda064b96d2" title="Obtiene las posiciones de los cubos irrompibles del mapa." alt="" coords="1162,417,1322,462"/>
+<area shape="poly" title=" " alt="" coords="1448,317,1403,359,1347,401,1310,419,1308,414,1344,396,1399,355,1444,313"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#adfd4b0068dffc2fcfefdc72d9c0762ba" title="Obtiene las posiciones de los cubos irrompibles del mapa." alt="" coords="1162,297,1322,342"/>
+<area shape="poly" title=" " alt="" coords="1379,305,1323,312,1322,307,1378,300"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a067b74b5b1768b5432ae152c51e89001" title="Obtiene posiciones de los bordes del mapa." alt="" coords="1140,487,1344,531"/>
+<area shape="poly" title=" " alt="" coords="1460,319,1443,355,1418,397,1386,440,1347,476,1328,488,1325,484,1344,472,1382,436,1413,394,1438,352,1455,317"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#ad4c9f5e3358361d9f0a687d50c651170" title="Procesa la aparición de un power&#45;up tras la destrucción de un bloque." alt="" coords="940,5,1088,50"/>
+<area shape="poly" title=" " alt="" coords="1461,262,1447,216,1424,162,1390,108,1368,84,1344,65,1314,48,1282,35,1215,21,1148,17,1089,20,1089,14,1149,12,1216,16,1284,30,1317,43,1347,60,1372,80,1394,105,1428,159,1452,215,1466,260"/>
+<area shape="rect" href="../../df/d4d/classBombSystem.html#aec5cb9cc0166170571ffa266ed9654a5" title="Actualiza todas las bombas en el sistema." alt="" coords="1139,555,1345,583"/>
+<area shape="poly" title=" " alt="" coords="1466,320,1453,369,1430,430,1395,493,1373,521,1347,546,1329,557,1326,552,1344,542,1369,518,1391,490,1425,428,1448,368,1461,319"/>
+<area shape="poly" title=" " alt="" coords="968,281,830,182,834,178,971,277"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a8e8bd3c55c40115a5cd7d93f31bda1b1" title="Verifica colisiones de personajes con power&#45;ups y llama a las funciones para que se le aplique." alt="" coords="944,75,1085,119"/>
+<area shape="poly" title=" " alt="" coords="1124,100,1086,100,1086,94,1124,94"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#aa94614e8ab622e42f58e36e5d0e6cef3" title="Empuja la bomba en una dirección hasta que colisiona." alt="" coords="944,427,1085,471"/>
+<area shape="poly" title=" " alt="" coords="1147,446,1085,449,1085,443,1147,441"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a69c085cfa7503005771715d8e48f5b67" title="Verifica si una bounding box colisiona con bloques irrompibles." alt="" coords="938,357,1090,402"/>
+<area shape="poly" title=" " alt="" coords="1147,417,1090,402,1092,397,1148,412"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#ae41e9f7d359a8145af7db2b552da094b" title="Verifica si hay colisión entre jugador y bombas." alt="" coords="717,427,881,471"/>
+<area shape="poly" title=" " alt="" coords="928,452,881,452,881,446,928,446"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a3f2ec28450687559edeaa7a27984b49f" title="Verifica si una entidad colisiona con bloques (bloques destruibles, indetsruibles y bombas) del mapa." alt="" coords="500,397,660,442"/>
+<area shape="poly" title=" " alt="" coords="702,439,661,433,661,428,703,433"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a93e94e03403a3931128bef20ada610f2" title="Ajusta el movimiento lateral del Player cuando choca (divide la siguienteBB en mitades izquierda/dere..." alt="" coords="235,337,450,382"/>
+<area shape="poly" title=" " alt="" coords="485,398,433,385,434,380,486,393"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a633c1f1d76294f37fe02a8a04d728790" title="Mueve al Player por teclado (Arriba, abajo, izquierda, derecha)" alt="" coords="5,397,185,442"/>
+<area shape="poly" title=" " alt="" coords="485,422,185,422,185,417,485,417"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a8ccbb46d8295eb3e2a5fc407104b11c3" title="Ajusta el movimiento vertical del Player cuando choca (divide la siguienteBB en mitades arriba/abajo)..." alt="" coords="233,457,452,502"/>
+<area shape="poly" title=" " alt="" coords="486,446,434,459,433,454,485,441"/>
+<area shape="poly" title=" " alt="" coords="234,389,186,401,184,395,232,384"/>
+<area shape="poly" title=" " alt="" coords="232,456,184,444,186,439,234,451"/>
+<area shape="poly" title=" " alt="" coords="923,391,661,415,661,410,923,385"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#afb6fc330b42f05c8c607d94086b805f2" title="Verifica si una bounding box colisiona con bloques del mapa (bloques destruibles, indetsruibles y bom..." alt="" coords="719,307,879,351"/>
+<area shape="poly" title=" " alt="" coords="923,361,879,350,880,345,924,356"/>
+<area shape="poly" title=" " alt="" coords="1147,318,1089,316,1089,311,1147,313"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a9ada9d1db609fc270c57227f58ee9244" title="Verifica si el jugador colisiona con los bordes del mapa." alt="" coords="938,496,1091,541"/>
+<area shape="poly" title=" " alt="" coords="1124,516,1092,518,1091,513,1124,511"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#ab9b48898f8d2f869b9eee20b47420232" title="Mueve el foco o entidad actualizando velocidades y posiciones con input." alt="" coords="721,496,877,541"/>
+<area shape="poly" title=" " alt="" coords="922,521,877,521,877,516,922,516"/>
+<area shape="poly" title=" " alt="" coords="948,60,939,65,881,101,832,136,829,132,878,97,936,60,945,55"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="aa5bba215ada99c581068968d5176360b" name="aa5bba215ada99c581068968d5176360b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5bba215ada99c581068968d5176360b">&#9670;&#160;</a></span>getPowerUp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int MapSystem::getPowerUp </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene el power-up de una celda. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>Coordenada X. </td></tr>
+    <tr><td class="paramname">y</td><td>Coordenada Y. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Valor del power-up en esa celda. </dd></dl>
+
+</div>
+</div>
+<a id="a4121315ff52824fc2e272f4e0fbe2a9a" name="a4121315ff52824fc2e272f4e0fbe2a9a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4121315ff52824fc2e272f4e0fbe2a9a">&#9670;&#160;</a></span>getTile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int MapSystem::getTile </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene el valor de una celda del mapa. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>Coordenada X. </td></tr>
+    <tr><td class="paramname">y</td><td>Coordenada Y. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Valor almacenado en la celda especificada. </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d3/d9f/classMapSystem_a4121315ff52824fc2e272f4e0fbe2a9a_icgraph.png" border="0" usemap="#ad3/d9f/classMapSystem_a4121315ff52824fc2e272f4e0fbe2a9a_icgraph" alt=""/></div>
+<map name="ad3/d9f/classMapSystem_a4121315ff52824fc2e272f4e0fbe2a9a_icgraph" id="ad3/d9f/classMapSystem_a4121315ff52824fc2e272f4e0fbe2a9a_icgraph">
+<area shape="rect" title="Obtiene el valor de una celda del mapa." alt="" coords="512,116,663,144"/>
+<area shape="rect" href="../../df/d4d/classBombSystem.html#a101bfe726e795eff118f06f085543acf" title="Busca una celda libre en el mapa para posicionar una bomba." alt="" coords="249,5,464,33"/>
+<area shape="poly" title=" " alt="" coords="554,109,512,80,463,54,415,36,417,31,465,49,515,76,557,104"/>
+<area shape="rect" href="../../df/d4d/classBombSystem.html#a9997e6ffef57061c87b5b16c857f01a0" title="Crea una bomba asociada a una entidad jugador." alt="" coords="5,31,201,58"/>
+<area shape="poly" title=" " alt="" coords="526,114,463,98,326,74,201,57,201,52,327,68,465,93,527,108"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#a4c67cf54a90f1026efcbdd004d21c715" title="Calcula los bloques afectados por la explosión de una bomba." alt="" coords="282,108,430,152"/>
+<area shape="poly" title=" " alt="" coords="497,132,431,132,431,127,497,127"/>
+<area shape="rect" href="../../d2/d3b/classGameplaySystem.html#a885857bcff685b01fe4baf602211b2a3" title="Recoloca los power&#45;ups previamente recogidos en nuevas posiciones del mapa." alt="" coords="254,177,459,222"/>
+<area shape="poly" title=" " alt="" coords="525,151,434,179,433,174,524,146"/>
+<area shape="rect" href="../../d2/d3b/classGameplaySystem.html#af65f3f6ab7f0f2a125c52e5cf02965c0" title="Rellena aleatoriamente el mapa con bloques destruibles según un porcentaje." alt="" coords="259,246,454,291"/>
+<area shape="poly" title=" " alt="" coords="565,157,521,197,465,236,440,248,438,243,463,232,517,193,561,153"/>
+<area shape="poly" title=" " alt="" coords="233,34,201,37,201,32,233,29"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#a5afd698dcef8d681a33d669688c600fb" title="Maneja la explosión de una bomba y su efecto en bloques destructibles." alt="" coords="12,108,194,152"/>
+<area shape="poly" title=" " alt="" coords="267,132,194,132,194,127,267,127"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="acfa92406b801d76eeb05fb7ded7feb1a" name="acfa92406b801d76eeb05fb7ded7feb1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfa92406b801d76eeb05fb7ded7feb1a">&#9670;&#160;</a></span>getTileColor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int MapSystem::getTileColor </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene el color asignado a una celda. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>Coordenada X. </td></tr>
+    <tr><td class="paramname">y</td><td>Coordenada Y. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Valor de color de la celda. </dd></dl>
+
+</div>
+</div>
+<a id="a6a12a9fecf6b8fb30fca4693b8b5528f" name="a6a12a9fecf6b8fb30fca4693b8b5528f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a12a9fecf6b8fb30fca4693b8b5528f">&#9670;&#160;</a></span>getWidth()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int MapSystem::getWidth </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene el ancho del mapa. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Número de columnas del mapa. </dd></dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d3/d9f/classMapSystem_a6a12a9fecf6b8fb30fca4693b8b5528f_icgraph.png" border="0" usemap="#ad3/d9f/classMapSystem_a6a12a9fecf6b8fb30fca4693b8b5528f_icgraph" alt=""/></div>
+<map name="ad3/d9f/classMapSystem_a6a12a9fecf6b8fb30fca4693b8b5528f_icgraph" id="ad3/d9f/classMapSystem_a6a12a9fecf6b8fb30fca4693b8b5528f_icgraph">
+<area shape="rect" title="Obtiene el ancho del mapa." alt="" coords="259,48,424,76"/>
+<area shape="rect" href="../../d2/d3b/classGameplaySystem.html#a885857bcff685b01fe4baf602211b2a3" title="Recoloca los power&#45;ups previamente recogidos en nuevas posiciones del mapa." alt="" coords="5,5,211,50"/>
+<area shape="poly" title=" " alt="" coords="242,50,211,46,212,40,243,45"/>
+<area shape="rect" href="../../d2/d3b/classGameplaySystem.html#af65f3f6ab7f0f2a125c52e5cf02965c0" title="Rellena aleatoriamente el mapa con bloques destruibles según un porcentaje." alt="" coords="10,75,206,119"/>
+<area shape="poly" title=" " alt="" coords="244,80,206,85,206,80,243,74"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a80074dac86a1aef90176b599bdf7e636" name="a80074dac86a1aef90176b599bdf7e636"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80074dac86a1aef90176b599bdf7e636">&#9670;&#160;</a></span>setPowerUp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MapSystem::setPowerUp </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>powerUp</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Asigna un power-up a una celda. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>Coordenada X. </td></tr>
+    <tr><td class="paramname">y</td><td>Coordenada Y. </td></tr>
+    <tr><td class="paramname">powerUp</td><td>Valor asociado al tipo de power-up. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a805063b2ef1941c7b0de0c6cf73f531e" name="a805063b2ef1941c7b0de0c6cf73f531e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a805063b2ef1941c7b0de0c6cf73f531e">&#9670;&#160;</a></span>setTile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MapSystem::setTile </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Modifica el valor de una celda del mapa. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>Coordenada X (columna). </td></tr>
+    <tr><td class="paramname">y</td><td>Coordenada Y (fila). </td></tr>
+    <tr><td class="paramname">value</td><td>Valor a asignar a la celda. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d3/d9f/classMapSystem_a805063b2ef1941c7b0de0c6cf73f531e_icgraph.png" border="0" usemap="#ad3/d9f/classMapSystem_a805063b2ef1941c7b0de0c6cf73f531e_icgraph" alt=""/></div>
+<map name="ad3/d9f/classMapSystem_a805063b2ef1941c7b0de0c6cf73f531e_icgraph" id="ad3/d9f/classMapSystem_a805063b2ef1941c7b0de0c6cf73f531e_icgraph">
+<area shape="rect" title="Modifica el valor de una celda del mapa." alt="" coords="1192,290,1342,318"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#a4c67cf54a90f1026efcbdd004d21c715" title="Calcula los bloques afectados por la explosión de una bomba." alt="" coords="967,75,1115,119"/>
+<area shape="poly" title=" " alt="" coords="1251,277,1209,206,1178,167,1142,134,1114,118,1117,113,1146,130,1182,163,1213,203,1255,275"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#ab98a10ecafcc3707d8e4825fd3a64cfe" title="Verifica y aplica colisión de personaje con power&#45;ups." alt="" coords="938,5,1144,50"/>
+<area shape="poly" title=" " alt="" coords="1256,276,1242,230,1219,173,1186,115,1166,88,1142,64,1125,53,1128,48,1146,60,1170,84,1191,112,1224,171,1247,228,1262,274"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#a63efceb9238ec80129ac728f7638e22a" title="Verifica colisiones entre personajes (jugador o NPC) y rastros de explosión." alt="" coords="946,144,1136,205"/>
+<area shape="poly" title=" " alt="" coords="1234,282,1192,251,1143,221,1118,208,1120,203,1145,216,1195,247,1237,278"/>
+<area shape="rect" href="../../df/d4d/classBombSystem.html#a9997e6ffef57061c87b5b16c857f01a0" title="Crea una bomba asociada a una entidad jugador." alt="" coords="943,230,1138,258"/>
+<area shape="poly" title=" " alt="" coords="1201,288,1143,272,1101,261,1102,255,1145,266,1203,283"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#aa94614e8ab622e42f58e36e5d0e6cef3" title="Empuja la bomba en una dirección hasta que colisiona." alt="" coords="970,351,1112,395"/>
+<area shape="poly" title=" " alt="" coords="1206,325,1113,354,1111,349,1204,320"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#ad4c9f5e3358361d9f0a687d50c651170" title="Procesa la aparición de un power&#45;up tras la destrucción de un bloque." alt="" coords="967,281,1115,326"/>
+<area shape="poly" title=" " alt="" coords="1176,306,1116,306,1116,301,1176,301"/>
+<area shape="rect" href="../../d2/d3b/classGameplaySystem.html#a885857bcff685b01fe4baf602211b2a3" title="Recoloca los power&#45;ups previamente recogidos en nuevas posiciones del mapa." alt="" coords="938,420,1144,465"/>
+<area shape="poly" title=" " alt="" coords="1244,330,1200,371,1145,410,1121,422,1119,417,1143,405,1197,367,1241,327"/>
+<area shape="rect" href="../../d2/d3b/classGameplaySystem.html#af65f3f6ab7f0f2a125c52e5cf02965c0" title="Rellena aleatoriamente el mapa con bloques destruibles según un porcentaje." alt="" coords="943,489,1138,534"/>
+<area shape="poly" title=" " alt="" coords="1256,333,1213,405,1182,445,1146,479,1126,491,1123,487,1142,475,1179,441,1209,402,1251,330"/>
+<area shape="rect" href="../../df/d4d/classBombSystem.html#aec5cb9cc0166170571ffa266ed9654a5" title="Actualiza todas las bombas en el sistema." alt="" coords="938,558,1144,586"/>
+<area shape="poly" title=" " alt="" coords="1262,333,1249,381,1226,439,1192,498,1170,525,1146,548,1128,560,1125,555,1142,544,1167,521,1188,495,1221,437,1244,379,1257,332"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#a5afd698dcef8d681a33d669688c600fb" title="Maneja la explosión de una bomba y su efecto en bloques destructibles." alt="" coords="708,177,890,222"/>
+<area shape="poly" title=" " alt="" coords="955,128,939,134,844,179,842,174,937,129,953,123"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a8e8bd3c55c40115a5cd7d93f31bda1b1" title="Verifica colisiones de personajes con power&#45;ups y llama a las funciones para que se le aplique." alt="" coords="728,5,870,50"/>
+<area shape="poly" title=" " alt="" coords="923,30,870,30,870,25,923,25"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#ae41e9f7d359a8145af7db2b552da094b" title="Verifica si hay colisión entre jugador y bombas." alt="" coords="717,351,881,395"/>
+<area shape="poly" title=" " alt="" coords="954,376,881,376,881,370,954,370"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a3f2ec28450687559edeaa7a27984b49f" title="Verifica si una entidad colisiona con bloques (bloques destruibles, indetsruibles y bombas) del mapa." alt="" coords="500,351,660,395"/>
+<area shape="poly" title=" " alt="" coords="702,376,661,376,661,370,702,370"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a93e94e03403a3931128bef20ada610f2" title="Ajusta el movimiento lateral del Player cuando choca (divide la siguienteBB en mitades izquierda/dere..." alt="" coords="235,291,450,335"/>
+<area shape="poly" title=" " alt="" coords="485,352,433,339,434,333,486,347"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a633c1f1d76294f37fe02a8a04d728790" title="Mueve al Player por teclado (Arriba, abajo, izquierda, derecha)" alt="" coords="5,351,185,395"/>
+<area shape="poly" title=" " alt="" coords="485,376,185,376,185,370,485,370"/>
+<area shape="rect" href="../../d0/d78/classMovementController.html#a8ccbb46d8295eb3e2a5fc407104b11c3" title="Ajusta el movimiento vertical del Player cuando choca (divide la siguienteBB en mitades arriba/abajo)..." alt="" coords="233,411,452,455"/>
+<area shape="poly" title=" " alt="" coords="486,399,434,413,433,407,485,394"/>
+<area shape="poly" title=" " alt="" coords="234,342,186,354,184,349,232,337"/>
+<area shape="poly" title=" " alt="" coords="232,409,184,397,186,392,234,404"/>
+<area shape="poly" title=" " alt="" coords="952,278,937,271,841,225,843,220,939,267,954,273"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a7af5b6a6457d8361e7094cde3c9f4eba" name="a7af5b6a6457d8361e7094cde3c9f4eba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7af5b6a6457d8361e7094cde3c9f4eba">&#9670;&#160;</a></span>setTileColor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MapSystem::setTileColor </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Asigna un color a una celda del mapa. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>Coordenada X. </td></tr>
+    <tr><td class="paramname">y</td><td>Coordenada Y. </td></tr>
+    <tr><td class="paramname">value</td><td>Valor del color (por ejemplo, para visualización). </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d3/d9f/classMapSystem_a7af5b6a6457d8361e7094cde3c9f4eba_icgraph.png" border="0" usemap="#ad3/d9f/classMapSystem_a7af5b6a6457d8361e7094cde3c9f4eba_icgraph" alt=""/></div>
+<map name="ad3/d9f/classMapSystem_a7af5b6a6457d8361e7094cde3c9f4eba_icgraph" id="ad3/d9f/classMapSystem_a7af5b6a6457d8361e7094cde3c9f4eba_icgraph">
+<area shape="rect" title="Asigna un color a una celda del mapa." alt="" coords="489,44,673,72"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#a4c67cf54a90f1026efcbdd004d21c715" title="Calcula los bloques afectados por la explosión de una bomba." alt="" coords="264,5,412,50"/>
+<area shape="poly" title=" " alt="" coords="473,47,412,40,413,34,474,42"/>
+<area shape="rect" href="../../df/d4d/classBombSystem.html#aec5cb9cc0166170571ffa266ed9654a5" title="Actualiza todas las bombas en el sistema." alt="" coords="235,74,441,102"/>
+<area shape="poly" title=" " alt="" coords="474,74,442,78,441,73,473,69"/>
+<area shape="rect" href="../../d4/d06/classExplosionController.html#a5afd698dcef8d681a33d669688c600fb" title="Maneja la explosión de una bomba y su efecto en bloques destructibles." alt="" coords="5,5,187,50"/>
+<area shape="poly" title=" " alt="" coords="248,30,187,30,187,25,248,25"/>
+</map>
+</div>
+
+</div>
+</div>
 <hr/>La documentación de esta clase está generada de los siguientes archivos:<ul>
 <li>src/Sys/<a class="el" href="../../df/d93/MapSystem_8h_source.html">MapSystem.h</a></li>
 <li>src/Sys/<b>MapSystem.cpp</b></li>

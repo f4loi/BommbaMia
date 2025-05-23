@@ -1,0 +1,5 @@
+<map id="FisicaSystem::invulnerabilidad" name="FisicaSystem::invulnerabilidad">
+<area shape="rect" id="Node000001" title="Actualiza el tiempo de invulnerabilidad de todos los personajes." alt="" coords="5,14,226,42"/>
+<area shape="rect" id="Node000002" href="$dd/d5f/classEntityManager.html#ac62f1107f287028debc62738faa6605d" title="Te busca todos las entidades de la partida." alt="" coords="274,5,485,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="226,25,258,25,258,30,226,30"/>
+</map>

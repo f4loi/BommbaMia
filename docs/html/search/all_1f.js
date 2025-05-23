@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['📚_20escenas_20implementadas_0',['📚 Escenas Implementadas',['../index.html#autotoc_md9',1,'']]]
+  ['💣_20bommbamia_20v1_200_200_20—_20documentación_20técnica_0',['💣 BommbaMia! v1.0.0 — Documentación Técnica',['../index.html',1,'']]]
 ];

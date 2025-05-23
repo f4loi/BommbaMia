@@ -1,0 +1,33 @@
+<map id="IASystem::enRangoMapa" name="IASystem::enRangoMapa">
+<area shape="rect" id="Node000001" title="Verifica si una posición dada está dentro de los límites del mapa." alt="" coords="767,185,952,213"/>
+<area shape="rect" id="Node000002" href="$d0/df8/classIASystem.html#a24e9ce0f4e2b0805fa282405c0a2453b" title="Calcular Espacio Libre." alt="" coords="502,57,695,102"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="822,179,773,151,718,123,672,104,674,100,720,118,776,146,824,175"/>
+<area shape="rect" id="Node000007" href="$d0/df8/classIASystem.html#ac9e0b7ed085403e109e77dd01af01be4" title="Calcula el nivel de peligro debido a fuego cercano alrededor de una entidad." alt="" coords="484,5,713,33"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="840,174,790,109,757,75,718,47,694,36,696,31,721,42,760,71,794,105,844,170"/>
+<area shape="rect" id="Node000008" href="$d0/df8/classIASystem.html#a8e536acca3eaf9f6428bdd2aff585232" title="No Quiero Morir Comprueba si la casilla en la que se encuentra es suficientemente segura El objetivo ..." alt="" coords="244,156,428,184"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="797,183,719,167,643,161,566,159,429,164,429,159,566,154,643,156,720,162,798,178"/>
+<area shape="rect" id="Node000009" href="$d0/df8/classIASystem.html#a7660f54bb9afb9cb6f0c57afbb5cc8c9" title="Calcula la utilidad de colocar una bomba en una celda específica para atacar." alt="" coords="492,245,706,273"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="788,220,720,236,671,247,670,242,719,231,787,215"/>
+<area shape="rect" id="Node000011" href="$d0/df8/classIASystem.html#acb4faaa703bee618dfbe8b444b21c81d" title="Calcula la puntuación potencial por pintar en una ubicación específica del mapa." alt="" coords="504,297,694,325"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="829,224,779,257,720,287,682,299,681,294,718,282,777,252,826,220"/>
+<area shape="rect" id="Node000012" href="$d0/df8/classIASystem.html#a7d07df96c2a212e6253de64338f28384" title="Puntos destruccion Cruz Valora una casilla por la detruccion que puede ocasionar Si rompe un bloque s..." alt="" coords="478,349,719,377"/>
+<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="841,227,791,284,758,314,721,339,691,351,689,346,718,334,754,310,787,281,837,224"/>
+<area shape="rect" id="Node000013" href="$d0/df8/classIASystem.html#ab24f0978017a77e5107fd7dfc8f464aa" title="Calcula el nivel de peligro o inseguridad de una casilla específica del mapa." alt="" coords="498,177,699,222"/>
+<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="752,202,699,202,699,196,752,196"/>
+<area shape="rect" id="Node000003" href="$d0/df8/classIASystem.html#a96cab227a1a8b50d36bb880f8d554c26" title="Ejecuta un paso individual de la actualización de la IA del NPC. Parte del Scheduling." alt="" coords="270,5,402,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="487,56,399,36,400,31,488,51"/>
+<area shape="rect" id="Node000005" href="$d0/df8/classIASystem.html#a53d2bb061b9f86d5e58f1b22445c35ee" title="Ejecuta un paso individual de la actualización de la IA del NPC. Parte del Scheduling." alt="" coords="247,65,425,93"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="487,82,426,82,426,76,487,76"/>
+<area shape="rect" id="Node000004" href="$d0/df8/classIASystem.html#a9730048e7d7487779077896cb7d7aa2c" title="Ejecuta la IA del NPC en un intervalo de tiempo limitado (slice). Parte del Scheduling." alt="" coords="5,5,194,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="254,22,194,22,194,16,254,16"/>
+<area shape="rect" id="Node000006" href="$d0/df8/classIASystem.html#a6ccb266b1f7a28409129e7891034dc18" title="Ejecuta la IA del NPC en un intervalo de tiempo limitado (slice). Parte del Scheduling para el modo p..." alt="" coords="5,57,194,102"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="231,82,194,82,194,76,231,76"/>
+<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="469,22,402,22,402,16,469,16"/>
+<area shape="poly" id="edge8_Node000007_Node000005" title=" " alt="" coords="513,39,479,47,395,67,393,62,477,42,512,34"/>
+<area shape="rect" id="Node000010" href="$d0/df8/classIASystem.html#a838039b7e8d038186456f020a3e091bf" title="Evalúa las casillas del mapa en función de un objetivo determinado y selecciona la mejor ruta mediant..." alt="" coords="242,271,430,298"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="476,274,431,278,430,273,476,268"/>
+<area shape="poly" id="edge13_Node000011_Node000010" title=" " alt="" coords="488,303,430,297,431,291,488,297"/>
+<area shape="poly" id="edge15_Node000012_Node000010" title=" " alt="" coords="510,348,477,339,371,301,373,296,479,334,512,343"/>
+<area shape="poly" id="edge17_Node000013_Node000008" title=" " alt="" coords="482,189,428,183,429,177,483,184"/>
+<area shape="poly" id="edge18_Node000013_Node000010" title=" " alt="" coords="503,229,479,236,376,273,374,268,477,231,501,224"/>
+</map>

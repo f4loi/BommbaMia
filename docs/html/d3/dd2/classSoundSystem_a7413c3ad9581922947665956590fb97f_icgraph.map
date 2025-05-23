@@ -1,0 +1,15 @@
+<map id="SoundSystem::playSoundEffect" name="SoundSystem::playSoundEffect">
+<area shape="rect" id="Node000001" title="Reproduce un efecto de sonido específico (distinto de música)." alt="" coords="730,36,954,64"/>
+<area shape="rect" id="Node000002" href="$d6/d29/classAjustes.html#a99c5d5c745fc4b550835bf94302a006e" title="Maneja las acciones derivadas de clics en botones del menú." alt="" coords="489,5,682,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="714,37,683,33,683,28,715,32"/>
+<area shape="rect" id="Node000005" href="$d7/d0d/classSelecPersonajes.html#af378a94c7c862a38021b283b0b9197ee" title="Maneja los clics en los botones del menú." alt="" coords="491,57,680,102"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="715,67,681,71,680,66,714,62"/>
+<area shape="rect" id="Node000003" href="$d6/d29/classAjustes.html#a114815fd5d67d99d70352be8575036ba" title="Actualiza el estado del menú de ajustes (input, lógica, etc.)." alt="" coords="234,5,441,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="474,22,441,22,441,16,474,16"/>
+<area shape="rect" id="Node000004" href="$d6/d29/classAjustes.html#a3e205b8305a46df2e0c7f66637ba5e54" title="Actualiza la lógica de la escena." alt="" coords="34,5,157,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="218,22,157,22,157,16,218,16"/>
+<area shape="rect" id="Node000006" href="$d7/d0d/classSelecPersonajes.html#a89d5fe7dd619cf1a44f590e2223eede6" title="Actualiza la lógica interna de la escena cada frame." alt="" coords="235,57,440,102"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="475,82,440,82,440,76,475,76"/>
+<area shape="rect" id="Node000007" href="$d7/d0d/classSelecPersonajes.html#a129e90448568334d688f69e6164ffdb5" title="Lógica de actualización de la escena." alt="" coords="5,65,186,93"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="219,82,186,82,186,76,219,76"/>
+</map>

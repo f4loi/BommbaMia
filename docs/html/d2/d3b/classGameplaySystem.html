@@ -32,7 +32,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v0.9.0</span>
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v1.0.0</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -108,42 +108,328 @@ $(function(){initNavTree('d2/d3b/classGameplaySystem.html','../../'); initResiza
   <div class="headertitle"><div class="title">Referencia de la clase GameplaySystem</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>&lt; Incluye la definición de <a class="el" href="../../df/d88/PowerupComponent_8h.html#af9ebd8dbeeabe9e4ae7deff6a184fa7d" title="Enumeración de tipos de power-up disponibles en el juego.">PowerUpType</a>.  
+ <a href="#details">Más...</a></p>
+
+<p><code>#include &lt;<a class="el" href="../../d9/dc0/GameplaySystem_8h_source.html">GameplaySystem.h</a>&gt;</code></p>
 <div class="dynheader">
 Diagrama de colaboración de GameplaySystem:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d6/d45/classGameplaySystem__coll__graph.png" border="0" usemap="#aGameplaySystem_coll__map" alt="Collaboration graph"/></div>
 <map name="aGameplaySystem_coll__map" id="aGameplaySystem_coll__map">
-<area shape="rect" title=" " alt="" coords="5,5,218,234"/>
+<area shape="rect" title="&lt; Incluye la definición de PowerUpType." alt="" coords="5,5,218,234"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
-<tr class="memitem:ae698fb49308362921938ba511050e1e5" id="r_ae698fb49308362921938ba511050e1e5"><td class="memItemLeft" align="right" valign="top"><a id="ae698fb49308362921938ba511050e1e5" name="ae698fb49308362921938ba511050e1e5"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>GameplaySystem</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em)</td></tr>
+<tr class="memitem:ae698fb49308362921938ba511050e1e5" id="r_ae698fb49308362921938ba511050e1e5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae698fb49308362921938ba511050e1e5">GameplaySystem</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em)</td></tr>
+<tr class="memdesc:ae698fb49308362921938ba511050e1e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor que recibe una referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>.  <br /></td></tr>
 <tr class="separator:ae698fb49308362921938ba511050e1e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6a225214f65e681e6ebeeaaf30e7f696" id="r_a6a225214f65e681e6ebeeaaf30e7f696"><td class="memItemLeft" align="right" valign="top"><a id="a6a225214f65e681e6ebeeaaf30e7f696" name="a6a225214f65e681e6ebeeaaf30e7f696"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>aplicarPowerUp</b> (<a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;jugador, <a class="el" href="../../df/d88/PowerupComponent_8h.html#af9ebd8dbeeabe9e4ae7deff6a184fa7d">PowerUpType</a> tipo)</td></tr>
+<tr class="memitem:a6a225214f65e681e6ebeeaaf30e7f696" id="r_a6a225214f65e681e6ebeeaaf30e7f696"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a225214f65e681e6ebeeaaf30e7f696">aplicarPowerUp</a> (<a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;jugador, <a class="el" href="../../df/d88/PowerupComponent_8h.html#af9ebd8dbeeabe9e4ae7deff6a184fa7d">PowerUpType</a> tipo)</td></tr>
+<tr class="memdesc:a6a225214f65e681e6ebeeaaf30e7f696"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aplica un power-up a una entidad jugador.  <br /></td></tr>
 <tr class="separator:a6a225214f65e681e6ebeeaaf30e7f696"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af65f3f6ab7f0f2a125c52e5cf02965c0" id="r_af65f3f6ab7f0f2a125c52e5cf02965c0"><td class="memItemLeft" align="right" valign="top"><a id="af65f3f6ab7f0f2a125c52e5cf02965c0" name="af65f3f6ab7f0f2a125c52e5cf02965c0"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>rellenarBloquesDestruibles</b> (<a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem, float porcentaje)</td></tr>
+<tr class="memitem:af65f3f6ab7f0f2a125c52e5cf02965c0" id="r_af65f3f6ab7f0f2a125c52e5cf02965c0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af65f3f6ab7f0f2a125c52e5cf02965c0">rellenarBloquesDestruibles</a> (<a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem, float porcentaje)</td></tr>
+<tr class="memdesc:af65f3f6ab7f0f2a125c52e5cf02965c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rellena aleatoriamente el mapa con bloques destruibles según un porcentaje.  <br /></td></tr>
 <tr class="separator:af65f3f6ab7f0f2a125c52e5cf02965c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a885857bcff685b01fe4baf602211b2a3" id="r_a885857bcff685b01fe4baf602211b2a3"><td class="memItemLeft" align="right" valign="top"><a id="a885857bcff685b01fe4baf602211b2a3" name="a885857bcff685b01fe4baf602211b2a3"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>recolocarPowerUps</b> (<a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem, std::vector&lt; <a class="el" href="../../df/d88/PowerupComponent_8h.html#af9ebd8dbeeabe9e4ae7deff6a184fa7d">PowerUpType</a> &gt; collectedPowerUps)</td></tr>
+<tr class="memitem:a885857bcff685b01fe4baf602211b2a3" id="r_a885857bcff685b01fe4baf602211b2a3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a885857bcff685b01fe4baf602211b2a3">recolocarPowerUps</a> (<a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem, std::vector&lt; <a class="el" href="../../df/d88/PowerupComponent_8h.html#af9ebd8dbeeabe9e4ae7deff6a184fa7d">PowerUpType</a> &gt; collectedPowerUps)</td></tr>
+<tr class="memdesc:a885857bcff685b01fe4baf602211b2a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recoloca los power-ups previamente recogidos en nuevas posiciones del mapa.  <br /></td></tr>
 <tr class="separator:a885857bcff685b01fe4baf602211b2a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af2cd18de840a0afff3dca3afdafd2c75" id="r_af2cd18de840a0afff3dca3afdafd2c75"><td class="memItemLeft" align="right" valign="top"><a id="af2cd18de840a0afff3dca3afdafd2c75" name="af2cd18de840a0afff3dca3afdafd2c75"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>setRondas</b> (int rondas)</td></tr>
+<tr class="memitem:af2cd18de840a0afff3dca3afdafd2c75" id="r_af2cd18de840a0afff3dca3afdafd2c75"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af2cd18de840a0afff3dca3afdafd2c75">setRondas</a> (int rondas)</td></tr>
+<tr class="memdesc:af2cd18de840a0afff3dca3afdafd2c75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Establece la cantidad total de rondas a jugar.  <br /></td></tr>
 <tr class="separator:af2cd18de840a0afff3dca3afdafd2c75"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abfdbfc0d55bbe74244bcc6af89093690" id="r_abfdbfc0d55bbe74244bcc6af89093690"><td class="memItemLeft" align="right" valign="top"><a id="abfdbfc0d55bbe74244bcc6af89093690" name="abfdbfc0d55bbe74244bcc6af89093690"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>determinarGanadorNPC</b> (int rondasNPC)</td></tr>
+<tr class="memitem:abfdbfc0d55bbe74244bcc6af89093690" id="r_abfdbfc0d55bbe74244bcc6af89093690"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abfdbfc0d55bbe74244bcc6af89093690">determinarGanadorNPC</a> (int rondasNPC)</td></tr>
+<tr class="memdesc:abfdbfc0d55bbe74244bcc6af89093690"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determina si un NPC ha ganado según la cantidad de rondas.  <br /></td></tr>
 <tr class="separator:abfdbfc0d55bbe74244bcc6af89093690"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0a204b4a2e8ff1ffb0d3a4ea91ef8edd" id="r_a0a204b4a2e8ff1ffb0d3a4ea91ef8edd"><td class="memItemLeft" align="right" valign="top"><a id="a0a204b4a2e8ff1ffb0d3a4ea91ef8edd" name="a0a204b4a2e8ff1ffb0d3a4ea91ef8edd"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>getRondasTotales</b> ()</td></tr>
+<tr class="memitem:a0a204b4a2e8ff1ffb0d3a4ea91ef8edd" id="r_a0a204b4a2e8ff1ffb0d3a4ea91ef8edd"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a204b4a2e8ff1ffb0d3a4ea91ef8edd">getRondasTotales</a> ()</td></tr>
+<tr class="memdesc:a0a204b4a2e8ff1ffb0d3a4ea91ef8edd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene el número total de rondas configuradas.  <br /></td></tr>
 <tr class="separator:a0a204b4a2e8ff1ffb0d3a4ea91ef8edd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2af914cd2305fa2a63275d729a45d434" id="r_a2af914cd2305fa2a63275d729a45d434"><td class="memItemLeft" align="right" valign="top"><a id="a2af914cd2305fa2a63275d729a45d434" name="a2af914cd2305fa2a63275d729a45d434"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>aplicarModoFantasma</b> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad)</td></tr>
+<tr class="memitem:a2af914cd2305fa2a63275d729a45d434" id="r_a2af914cd2305fa2a63275d729a45d434"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2af914cd2305fa2a63275d729a45d434">aplicarModoFantasma</a> (<a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entidad)</td></tr>
+<tr class="memdesc:a2af914cd2305fa2a63275d729a45d434"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aplica el modo fantasma a una entidad, permitiéndole atravesar obstáculos.  <br /></td></tr>
 <tr class="separator:a2af914cd2305fa2a63275d729a45d434"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>&lt; Incluye la definición de <a class="el" href="../../df/d88/PowerupComponent_8h.html#af9ebd8dbeeabe9e4ae7deff6a184fa7d" title="Enumeración de tipos de power-up disponibles en el juego.">PowerUpType</a>. </p>
+<p>Sistema responsable de la lógica de juego relacionada con power-ups, rondas y eventos especiales. </p>
+</div><h2 class="groupheader">Documentación de constructores y destructores</h2>
+<a id="ae698fb49308362921938ba511050e1e5" name="ae698fb49308362921938ba511050e1e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae698fb49308362921938ba511050e1e5">&#9670;&#160;</a></span>GameplaySystem()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">GameplaySystem::GameplaySystem </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructor que recibe una referencia al <a class="el" href="../../dd/d5f/classEntityManager.html" title="Gestor de entidades del motor de juego ECS.">EntityManager</a>. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td>Referencia al gestor de entidades. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">Documentación de funciones miembro</h2>
+<a id="a2af914cd2305fa2a63275d729a45d434" name="a2af914cd2305fa2a63275d729a45d434"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2af914cd2305fa2a63275d729a45d434">&#9670;&#160;</a></span>aplicarModoFantasma()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void GameplaySystem::aplicarModoFantasma </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>em</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>entidad</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Aplica el modo fantasma a una entidad, permitiéndole atravesar obstáculos. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">em</td><td>Gestor de entidades. </td></tr>
+    <tr><td class="paramname">entidad</td><td>Entidad que activará el modo fantasma. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a6a225214f65e681e6ebeeaaf30e7f696" name="a6a225214f65e681e6ebeeaaf30e7f696"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a225214f65e681e6ebeeaaf30e7f696">&#9670;&#160;</a></span>aplicarPowerUp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void GameplaySystem::aplicarPowerUp </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>jugador</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../df/d88/PowerupComponent_8h.html#af9ebd8dbeeabe9e4ae7deff6a184fa7d">PowerUpType</a></td>          <td class="paramname"><span class="paramname"><em>tipo</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Aplica un power-up a una entidad jugador. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">jugador</td><td>Entidad del jugador que recibe el power-up. </td></tr>
+    <tr><td class="paramname">tipo</td><td>Tipo de power-up a aplicar. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas a esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d2/d3b/classGameplaySystem_a6a225214f65e681e6ebeeaaf30e7f696_icgraph.png" border="0" usemap="#ad2/d3b/classGameplaySystem_a6a225214f65e681e6ebeeaaf30e7f696_icgraph" alt=""/></div>
+<map name="ad2/d3b/classGameplaySystem_a6a225214f65e681e6ebeeaaf30e7f696_icgraph" id="ad2/d3b/classGameplaySystem_a6a225214f65e681e6ebeeaaf30e7f696_icgraph">
+<area shape="rect" title="Aplica un power&#45;up a una entidad jugador." alt="" coords="448,14,695,42"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#ab98a10ecafcc3707d8e4825fd3a64cfe" title="Verifica y aplica colisión de personaje con power&#45;ups." alt="" coords="195,5,400,50"/>
+<area shape="poly" title=" " alt="" coords="432,30,401,30,401,25,432,25"/>
+<area shape="rect" href="../../db/d60/classCollisionController.html#a8e8bd3c55c40115a5cd7d93f31bda1b1" title="Verifica colisiones de personajes con power&#45;ups y llama a las funciones para que se le aplique." alt="" coords="5,5,147,50"/>
+<area shape="poly" title=" " alt="" coords="179,30,147,30,147,25,179,25"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="abfdbfc0d55bbe74244bcc6af89093690" name="abfdbfc0d55bbe74244bcc6af89093690"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abfdbfc0d55bbe74244bcc6af89093690">&#9670;&#160;</a></span>determinarGanadorNPC()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int GameplaySystem::determinarGanadorNPC </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>rondasNPC</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Determina si un NPC ha ganado según la cantidad de rondas. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rondasNPC</td><td>Rondas ganadas por el NPC. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>1 si gana el NPC, 0 si no. </dd></dl>
+
+</div>
+</div>
+<a id="a0a204b4a2e8ff1ffb0d3a4ea91ef8edd" name="a0a204b4a2e8ff1ffb0d3a4ea91ef8edd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a204b4a2e8ff1ffb0d3a4ea91ef8edd">&#9670;&#160;</a></span>getRondasTotales()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int GameplaySystem::getRondasTotales </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Obtiene el número total de rondas configuradas. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Número total de rondas. </dd></dl>
+
+</div>
+</div>
+<a id="a885857bcff685b01fe4baf602211b2a3" name="a885857bcff685b01fe4baf602211b2a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a885857bcff685b01fe4baf602211b2a3">&#9670;&#160;</a></span>recolocarPowerUps()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void GameplaySystem::recolocarPowerUps </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>mapSystem</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="../../df/d88/PowerupComponent_8h.html#af9ebd8dbeeabe9e4ae7deff6a184fa7d">PowerUpType</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>collectedPowerUps</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Recoloca los power-ups previamente recogidos en nuevas posiciones del mapa. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mapSystem</td><td>Sistema de mapas que controla las ubicaciones disponibles. </td></tr>
+    <tr><td class="paramname">collectedPowerUps</td><td>Vector de tipos de power-ups recogidos por los jugadores. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d2/d3b/classGameplaySystem_a885857bcff685b01fe4baf602211b2a3_cgraph.png" border="0" usemap="#ad2/d3b/classGameplaySystem_a885857bcff685b01fe4baf602211b2a3_cgraph" alt=""/></div>
+<map name="ad2/d3b/classGameplaySystem_a885857bcff685b01fe4baf602211b2a3_cgraph" id="ad2/d3b/classGameplaySystem_a885857bcff685b01fe4baf602211b2a3_cgraph">
+<area shape="rect" title="Recoloca los power&#45;ups previamente recogidos en nuevas posiciones del mapa." alt="" coords="5,76,211,120"/>
+<area shape="rect" href="../../d3/d9f/classMapSystem.html#a537e3fbf571d85b7ae9503c7d0b1a6a6" title="Obtiene el alto del mapa." alt="" coords="259,5,429,33"/>
+<area shape="poly" title=" " alt="" coords="173,72,258,43,281,36,283,41,260,48,175,77"/>
+<area shape="rect" href="../../d3/d9f/classMapSystem.html#a4121315ff52824fc2e272f4e0fbe2a9a" title="Obtiene el valor de una celda del mapa." alt="" coords="268,57,420,85"/>
+<area shape="poly" title=" " alt="" coords="211,84,252,79,253,84,212,89"/>
+<area shape="rect" href="../../d3/d9f/classMapSystem.html#a6a12a9fecf6b8fb30fca4693b8b5528f" title="Obtiene el ancho del mapa." alt="" coords="261,109,426,137"/>
+<area shape="poly" title=" " alt="" coords="212,106,246,110,245,115,211,112"/>
+<area shape="rect" href="../../d3/d9f/classMapSystem.html#a805063b2ef1941c7b0de0c6cf73f531e" title="Modifica el valor de una celda del mapa." alt="" coords="269,161,419,189"/>
+<area shape="poly" title=" " alt="" coords="177,118,260,146,283,154,282,159,258,151,175,123"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="af65f3f6ab7f0f2a125c52e5cf02965c0" name="af65f3f6ab7f0f2a125c52e5cf02965c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af65f3f6ab7f0f2a125c52e5cf02965c0">&#9670;&#160;</a></span>rellenarBloquesDestruibles()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void GameplaySystem::rellenarBloquesDestruibles </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>mapSystem</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>porcentaje</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Rellena aleatoriamente el mapa con bloques destruibles según un porcentaje. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mapSystem</td><td>Sistema de mapas que administra las celdas del nivel. </td></tr>
+    <tr><td class="paramname">porcentaje</td><td>Porcentaje de celdas que se llenarán con bloques destruibles (valor entre 0 y 100). </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Gráfico de llamadas de esta función:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d2/d3b/classGameplaySystem_af65f3f6ab7f0f2a125c52e5cf02965c0_cgraph.png" border="0" usemap="#ad2/d3b/classGameplaySystem_af65f3f6ab7f0f2a125c52e5cf02965c0_cgraph" alt=""/></div>
+<map name="ad2/d3b/classGameplaySystem_af65f3f6ab7f0f2a125c52e5cf02965c0_cgraph" id="ad2/d3b/classGameplaySystem_af65f3f6ab7f0f2a125c52e5cf02965c0_cgraph">
+<area shape="rect" title="Rellena aleatoriamente el mapa con bloques destruibles según un porcentaje." alt="" coords="5,76,201,120"/>
+<area shape="rect" href="../../d3/d9f/classMapSystem.html#a537e3fbf571d85b7ae9503c7d0b1a6a6" title="Obtiene el alto del mapa." alt="" coords="249,5,419,33"/>
+<area shape="poly" title=" " alt="" coords="165,72,248,43,270,36,272,41,250,48,167,77"/>
+<area shape="rect" href="../../d3/d9f/classMapSystem.html#a4121315ff52824fc2e272f4e0fbe2a9a" title="Obtiene el valor de una celda del mapa." alt="" coords="258,57,410,85"/>
+<area shape="poly" title=" " alt="" coords="201,84,242,79,243,84,201,89"/>
+<area shape="rect" href="../../d3/d9f/classMapSystem.html#a6a12a9fecf6b8fb30fca4693b8b5528f" title="Obtiene el ancho del mapa." alt="" coords="251,109,416,137"/>
+<area shape="poly" title=" " alt="" coords="201,106,236,110,235,115,201,111"/>
+<area shape="rect" href="../../d3/d9f/classMapSystem.html#a805063b2ef1941c7b0de0c6cf73f531e" title="Modifica el valor de una celda del mapa." alt="" coords="259,161,409,189"/>
+<area shape="poly" title=" " alt="" coords="169,118,250,146,273,154,271,159,248,151,168,123"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="af2cd18de840a0afff3dca3afdafd2c75" name="af2cd18de840a0afff3dca3afdafd2c75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2cd18de840a0afff3dca3afdafd2c75">&#9670;&#160;</a></span>setRondas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void GameplaySystem::setRondas </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>rondas</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Establece la cantidad total de rondas a jugar. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rondas</td><td>Número de rondas totales. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <hr/>La documentación de esta clase está generada de los siguientes archivos:<ul>
 <li>src/Sys/<a class="el" href="../../d9/dc0/GameplaySystem_8h_source.html">GameplaySystem.h</a></li>
 <li>src/Sys/<b>GameplaySystem.cpp</b></li>

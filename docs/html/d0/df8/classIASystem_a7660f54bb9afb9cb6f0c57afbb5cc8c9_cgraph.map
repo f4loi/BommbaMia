@@ -1,0 +1,5 @@
+<map id="IASystem::puntosAtacarCelda" name="IASystem::puntosAtacarCelda">
+<area shape="rect" id="Node000001" title="Calcula la utilidad de colocar una bomba en una celda específica para atacar." alt="" coords="5,5,220,33"/>
+<area shape="rect" id="Node000002" href="$d0/df8/classIASystem.html#afbfd5ca3ce557f7fad552e6fdec8f09e" title="Verifica si una posición dada está dentro de los límites del mapa." alt="" coords="268,5,452,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="220,16,252,16,252,22,220,22"/>
+</map>

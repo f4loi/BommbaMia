@@ -1,0 +1,5 @@
+<map id="BombSystem::buscarTileLibre" name="BombSystem::buscarTileLibre">
+<area shape="rect" id="Node000001" title="Busca una celda libre en el mapa para posicionar una bomba." alt="" coords="5,5,221,33"/>
+<area shape="rect" id="Node000002" href="$d3/d9f/classMapSystem.html#a4121315ff52824fc2e272f4e0fbe2a9a" title="Obtiene el valor de una celda del mapa." alt="" coords="269,5,420,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="221,16,253,16,253,22,221,22"/>
+</map>

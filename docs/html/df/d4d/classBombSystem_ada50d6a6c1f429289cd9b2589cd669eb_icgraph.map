@@ -1,0 +1,5 @@
+<map id="BombSystem::removeBombs" name="BombSystem::removeBombs">
+<area shape="rect" id="Node000001" title="Elimina bombas que ya han explotado." alt="" coords="260,5,471,33"/>
+<area shape="rect" id="Node000002" href="$df/d4d/classBombSystem.html#aec5cb9cc0166170571ffa266ed9654a5" title="Actualiza todas las bombas en el sistema." alt="" coords="5,5,212,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="244,22,212,22,212,16,244,16"/>
+</map>

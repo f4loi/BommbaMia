@@ -1,7 +1,7 @@
 <map id="AtacarPintura" name="AtacarPintura">
-<area shape="rect" id="Node000001" title=" " alt="" coords="17,536,153,631"/>
-<area shape="rect" id="Node000002" href="$db/ddf/classNodoPrimerNivel.html" title=" " alt="" coords="5,282,164,488"/>
+<area shape="rect" id="Node000001" title="Nodo de comportamiento que representa una acción ofensiva en el árbol de decisiones exlusivo para el ..." alt="" coords="17,536,153,631"/>
+<area shape="rect" id="Node000002" href="$db/ddf/classNodoPrimerNivel.html" title="Nodo del primer nivel en el árbol de comportamiento, hereda de NodoUB." alt="" coords="5,282,164,488"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,503,88,536,82,536,82,503"/>
-<area shape="rect" id="Node000003" href="$d1/df3/classNodoUB.html" title=" " alt="" coords="9,5,160,234"/>
+<area shape="rect" id="Node000003" href="$d1/df3/classNodoUB.html" title="Clase base abstracta que representa un nodo de comportamiento en un árbol de decisión." alt="" coords="9,5,160,234"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="88,249,88,282,82,282,82,249"/>
 </map>

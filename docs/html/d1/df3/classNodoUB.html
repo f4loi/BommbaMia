@@ -32,7 +32,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v0.9.0</span>
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v1.0.0</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -108,41 +108,46 @@ $(function(){initNavTree('d1/df3/classNodoUB.html','../../'); initResizable(true
   <div class="headertitle"><div class="title">Referencia de la clase NodoUB<span class="mlabels"><span class="mlabel abstract">abstract</span></span></div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Clase base abstracta que representa un nodo de comportamiento en un árbol de decisión.  
+ <a href="#details">Más...</a></p>
+
+<p><code>#include &lt;<a class="el" href="../../d5/d47/utility_8h_source.html">utility.h</a>&gt;</code></p>
 <div class="dynheader">
 Diagrama de herencia de NodoUB</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dd/dfd/classNodoUB__inherit__graph.png" border="0" usemap="#aNodoUB_inherit__map" alt="Inheritance graph"/></div>
 <map name="aNodoUB_inherit__map" id="aNodoUB_inherit__map">
-<area shape="rect" title=" " alt="" coords="491,5,642,234"/>
-<area shape="rect" href="../../dc/d03/classAtacarFoco.html" title=" " alt="" coords="5,338,114,432"/>
+<area shape="rect" title="Clase base abstracta que representa un nodo de comportamiento en un árbol de decisión." alt="" coords="491,5,642,234"/>
+<area shape="rect" href="../../dc/d03/classAtacarFoco.html" title="Nodo de comportamiento que realiza un ataque cuando se encuentra en modo foco." alt="" coords="5,338,114,432"/>
 <area shape="poly" title=" " alt="" coords="477,139,397,159,306,188,213,230,169,255,128,284,103,310,84,339,79,336,99,307,125,280,166,251,211,225,304,183,396,154,476,134"/>
-<area shape="rect" href="../../d2/da5/classColocarBomba.html" title=" " alt="" coords="138,338,270,432"/>
+<area shape="rect" href="../../d2/da5/classColocarBomba.html" title="Nodo de comportamiento que representa la acción de colocar una bomba por parte del NPC." alt="" coords="138,338,270,432"/>
 <area shape="poly" title=" " alt="" coords="479,162,381,214,330,247,283,284,257,311,235,340,231,336,253,307,279,280,327,243,378,210,477,157"/>
-<area shape="rect" href="../../d7/d9b/classCrearCamino.html" title=" " alt="" coords="294,338,416,432"/>
+<area shape="rect" href="../../d7/d9b/classCrearCamino.html" title="Nodo de comportamiento que genera o actualiza una ruta de navegación para el NPC." alt="" coords="294,338,416,432"/>
 <area shape="poly" title=" " alt="" coords="483,219,430,284,388,340,384,337,426,280,479,215"/>
-<area shape="rect" href="../../df/d9c/classEscogerFoco.html" title=" " alt="" coords="440,338,558,432"/>
+<area shape="rect" href="../../df/d9c/classEscogerFoco.html" title="Nodo de comportamiento exlusivo del modo foco encargado de seleccionar el enemigo principal del NPC." alt="" coords="440,338,558,432"/>
 <area shape="poly" title=" " alt="" coords="536,249,513,339,508,338,531,248"/>
-<area shape="rect" href="../../d3/d77/classMoverFoco.html" title=" " alt="" coords="582,338,690,432"/>
+<area shape="rect" href="../../d3/d77/classMoverFoco.html" title="Nodo de comportamiento que mueve al NPC cuando esta en modo foco." alt="" coords="582,338,690,432"/>
 <area shape="poly" title=" " alt="" coords="603,248,626,338,621,339,598,249"/>
-<area shape="rect" href="../../da/d6c/classMoverNPC.html" title=" " alt="" coords="714,338,819,432"/>
+<area shape="rect" href="../../da/d6c/classMoverNPC.html" title="Nodo de comportamiento que implementa el movimiento físico del NPC en el entorno." alt="" coords="714,338,819,432"/>
 <area shape="poly" title=" " alt="" coords="654,216,705,280,742,337,738,340,700,284,649,219"/>
-<area shape="rect" href="../../db/ddf/classNodoPrimerNivel.html" title=" " alt="" coords="843,282,1002,488"/>
+<area shape="rect" href="../../db/ddf/classNodoPrimerNivel.html" title="Nodo del primer nivel en el árbol de comportamiento, hereda de NodoUB." alt="" coords="843,282,1002,488"/>
 <area shape="poly" title=" " alt="" coords="656,164,744,216,832,280,845,291,841,295,829,284,741,221,653,169"/>
-<area shape="rect" href="../../d3/d38/classPararNPC.html" title=" " alt="" coords="1026,338,1123,432"/>
+<area shape="rect" href="../../d3/d38/classPararNPC.html" title="Nodo de comportamiento que detiene el movimiento del NPC o lo mantiene en su posición actual." alt="" coords="1026,338,1123,432"/>
 <area shape="poly" title=" " alt="" coords="657,132,739,151,833,180,929,223,974,249,1016,280,1040,307,1058,336,1054,339,1036,310,1013,284,971,254,927,227,832,185,738,156,656,137"/>
-<area shape="rect" href="../../d7/d30/classAtacar.html" title=" " alt="" coords="374,536,510,631"/>
+<area shape="rect" href="../../d7/d30/classAtacar.html" title="Nodo de comportamiento que representa una acción ofensiva en el árbol de decisiones." alt="" coords="374,536,510,631"/>
 <area shape="poly" title=" " alt="" coords="831,490,787,508,747,518,711,521,677,521,606,521,567,527,523,539,511,544,509,539,522,534,566,521,606,516,677,516,711,516,746,513,785,503,829,485"/>
-<area shape="rect" href="../../d2/d01/classAtacarPintura.html" title=" " alt="" coords="534,536,670,631"/>
+<area shape="rect" href="../../d2/d01/classAtacarPintura.html" title="Nodo de comportamiento que representa una acción ofensiva en el árbol de decisiones exlusivo para el ..." alt="" coords="534,536,670,631"/>
 <area shape="poly" title=" " alt="" coords="833,490,832,491,793,510,759,519,725,525,683,539,671,545,669,540,682,534,723,520,758,513,791,505,829,486,830,486"/>
-<area shape="rect" href="../../d4/de3/classCamino.html" title=" " alt="" coords="694,536,830,631"/>
+<area shape="rect" href="../../d4/de3/classCamino.html" title="Nodo de comportamiento que representa una acción de desplazamiento o movimiento." alt="" coords="694,536,830,631"/>
 <area shape="poly" title=" " alt="" coords="836,497,802,538,798,535,832,493"/>
-<area shape="rect" href="../../de/d13/classFoco.html" title=" " alt="" coords="854,536,990,631"/>
+<area shape="rect" href="../../de/d13/classFoco.html" title="Nodo de comportamiento reservado exclusivamente a ejecutar el modo Foco." alt="" coords="854,536,990,631"/>
 <area shape="poly" title=" " alt="" coords="925,503,925,536,920,536,920,503"/>
-<area shape="rect" href="../../dd/df1/classHuir.html" title=" " alt="" coords="1014,536,1150,631"/>
+<area shape="rect" href="../../dd/df1/classHuir.html" title="Nodo de comportamiento que representa una acción de huida en el árbol de decisiones." alt="" coords="1014,536,1150,631"/>
 <area shape="poly" title=" " alt="" coords="1013,493,1047,535,1043,538,1009,497"/>
 <area shape="rect" href="../../db/d69/classRecogerPowerup.html" title=" " alt="" coords="1175,536,1321,631"/>
 <area shape="poly" title=" " alt="" coords="1015,486,1016,486,1054,505,1087,514,1121,520,1163,534,1176,540,1174,544,1162,539,1120,525,1086,519,1052,510,1013,491,1012,490"/>
-<area shape="rect" href="../../d7/dee/classWait.html" title=" " alt="" coords="1345,536,1481,631"/>
+<area shape="rect" href="../../d7/dee/classWait.html" title="Nodo de comportamiento que representa una acción de espera o inactividad controlada." alt="" coords="1345,536,1481,631"/>
 <area shape="poly" title=" " alt="" coords="1016,485,1061,504,1102,513,1138,517,1174,516,1247,516,1288,521,1334,534,1346,539,1344,544,1332,539,1287,526,1246,521,1174,522,1138,522,1101,518,1060,509,1014,490"/>
 </map>
 </div>
@@ -151,7 +156,7 @@ Diagrama de colaboración de NodoUB:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dd/d14/classNodoUB__coll__graph.png" border="0" usemap="#aNodoUB_coll__map" alt="Collaboration graph"/></div>
 <map name="aNodoUB_coll__map" id="aNodoUB_coll__map">
-<area shape="rect" title=" " alt="" coords="5,5,156,234"/>
+<area shape="rect" title="Clase base abstracta que representa un nodo de comportamiento en un árbol de decisión." alt="" coords="5,5,156,234"/>
 </map>
 </div>
 <table class="memberdecls">
@@ -179,7 +184,16 @@ TaskStatus&#160;</td><td class="memItemRight" valign="bottom"><b>invoke</b> (std
 virtual TaskStatus&#160;</td><td class="memItemRight" valign="bottom"><b>run</b> (std::vector&lt; std::vector&lt; int &gt; &gt; mapa, <a class="el" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;e, <a class="el" href="../../d0/df8/classIASystem.html">IASystem</a> &amp;iaSystem, <a class="el" href="../../df/d4d/classBombSystem.html">BombSystem</a> &amp;<a class="el" href="../../df/d4d/classBombSystem.html">BombSystem</a>, <a class="el" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapsystem, std::chrono::high_resolution_clock::time_point &amp;end)=0</td></tr>
 <tr class="separator:ae5e5bc5a3aea9c18c0776a4d2adddc4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<hr/>La documentación de esta clase está generada de los siguientes archivos:<ul>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Clase base abstracta que representa un nodo de comportamiento en un árbol de decisión. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">TaskStatus</td><td>Define el estado en la que se encuentra el nodo</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cada nodo mantiene un estado asociado (TaskStatus) y debe implementar el método <code>run</code>, que define su lógica principal. Tambien un invoke que mide el tiempo de ejecucion, si tiene tiempo sigue y si no sale del arbol Dentro del codigo no existe ningun <a class="el" href="../../d1/df3/classNodoUB.html" title="Clase base abstracta que representa un nodo de comportamiento en un árbol de decisión.">NodoUB</a>, sino que varias clases heredan de <a class="el" href="../../d1/df3/classNodoUB.html" title="Clase base abstracta que representa un nodo de comportamiento en un árbol de decisión.">NodoUB</a>. Tiene diversos seters y un get para gestionar TaskStatus </p>
+</div><hr/>La documentación de esta clase está generada de los siguientes archivos:<ul>
 <li>src/utils/<a class="el" href="../../d5/d47/utility_8h_source.html">utility.h</a></li>
 <li>src/utils/<b>utility.cpp</b></li>
 </ul>

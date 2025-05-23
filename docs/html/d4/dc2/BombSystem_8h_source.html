@@ -32,7 +32,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v0.9.0</span>
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v1.0.0</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -105,50 +105,61 @@ $(function(){initNavTree('d4/dc2/BombSystem_8h_source.html','../../'); initResiz
   <div class="headertitle"><div class="title">BombSystem.h</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef BOMBSYSTEM_H</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define BOMBSYSTEM_H</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="../../da/d37/EntityManager_8h.html">../AlmondGE/EntityManager.h</a>&quot;</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;../ENGINES/AlmondSE/FmodSoundEngine.h&quot;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;../../Sys/SoundSystem.h&quot;</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;../utils/Const.h&quot;</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;../Sys/MapSystem.h&quot;</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;IAsystem.h&quot;</span></div>
+<a href="../../d4/dc2/BombSystem_8h.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#ifndef BOMBSYSTEM_H</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#define BOMBSYSTEM_H</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="foldopen" id="foldopen00011" data-start="{" data-end="};">
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="../../df/d4d/classBombSystem.html">   11</a></span><span class="keyword">class </span>BombSystem {</div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    </div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <a class="code hl_class" href="../../d0/df8/classIASystem.html">IASystem</a>* iaSystemPtr;</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <a class="code hl_class" href="../../dd/d5f/classEntityManager.html">EntityManager</a> em;</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    BombSystem();</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    ~BombSystem();</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="comment">// Creación de bomba</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keywordtype">void</span> crearBomba(<span class="keyword">const</span> <a class="code hl_struct" href="../../d3/db3/structEntity.html">Entity</a> &amp;jugador, <a class="code hl_class" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="code hl_class" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem);</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="comment">// Actualización general de bombas: reduce lifetime, explota, etc.</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keywordtype">void</span> updateBombs(<a class="code hl_class" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em,  <span class="keywordtype">float</span> deltaTime, <a class="code hl_class" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem);</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="comment">// Eliminación de bombas explotadas</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keywordtype">void</span> removeBombs(<a class="code hl_class" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <span class="keyword">const</span> std::vector&lt;int&gt; &amp;ids);</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="comment">//Buscar la celda libre</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keywordtype">void</span> buscarTileLibre(<a class="code hl_struct" href="../../da/d45/structfisicaComponent.html">fisicaComponent</a> &amp;fisica, <a class="code hl_class" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem);</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="comment">//Guarda IASystem como referencia</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keywordtype">void</span> saveIaSystem(<a class="code hl_class" href="../../d0/df8/classIASystem.html">IASystem</a>&amp; iaSystem) {</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        iaSystemPtr = &amp;iaSystem;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    }</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>};</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="../../da/d37/EntityManager_8h.html">../AlmondGE/EntityManager.h</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;../ENGINES/AlmondSE/FmodSoundEngine.h&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;../../Sys/SoundSystem.h&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;../utils/Const.h&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="../../df/d93/MapSystem_8h.html">../Sys/MapSystem.h</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;IAsystem.h&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span></div>
+<div class="foldopen" id="foldopen00022" data-start="{" data-end="};">
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="../../df/d4d/classBombSystem.html">   22</a></span><span class="keyword">class </span><a class="code hl_function" href="../../df/d4d/classBombSystem.html#ab3cbcc3e5b12918aa5f968dc14391cba">BombSystem</a></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>{</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <a class="code hl_class" href="../../d0/df8/classIASystem.html">IASystem</a> *iaSystemPtr;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <a class="code hl_class" href="../../dd/d5f/classEntityManager.html">EntityManager</a> em;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <a class="code hl_function" href="../../df/d4d/classBombSystem.html#ab3cbcc3e5b12918aa5f968dc14391cba">BombSystem</a>();</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <a class="code hl_function" href="../../df/d4d/classBombSystem.html#a145d1e65eb7ff0c6535362b4cbd2c41d">~BombSystem</a>();</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../df/d4d/classBombSystem.html#a9997e6ffef57061c87b5b16c857f01a0">crearBomba</a>(<span class="keyword">const</span> <a class="code hl_struct" href="../../d3/db3/structEntity.html">Entity</a> &amp;jugador, <a class="code hl_class" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <a class="code hl_class" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../df/d4d/classBombSystem.html#aec5cb9cc0166170571ffa266ed9654a5">updateBombs</a>(<a class="code hl_class" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <span class="keywordtype">float</span> deltaTime, <a class="code hl_class" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../df/d4d/classBombSystem.html#ada50d6a6c1f429289cd9b2589cd669eb">removeBombs</a>(<a class="code hl_class" href="../../dd/d5f/classEntityManager.html">EntityManager</a> &amp;em, <span class="keyword">const</span> std::vector&lt;int&gt; &amp;ids);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../df/d4d/classBombSystem.html#a101bfe726e795eff118f06f085543acf">buscarTileLibre</a>(<a class="code hl_struct" href="../../da/d45/structfisicaComponent.html">fisicaComponent</a> &amp;fisica, <a class="code hl_class" href="../../d3/d9f/classMapSystem.html">MapSystem</a> &amp;mapSystem);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span></div>
+<div class="foldopen" id="foldopen00085" data-start="{" data-end="}">
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="../../df/d4d/classBombSystem.html#a5a0ae0e86f2ce7787bdc70969d6c35cc">   85</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../df/d4d/classBombSystem.html#a5a0ae0e86f2ce7787bdc70969d6c35cc">saveIaSystem</a>(<a class="code hl_class" href="../../d0/df8/classIASystem.html">IASystem</a> &amp;iaSystem)</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    {</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        iaSystemPtr = &amp;iaSystem;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    }</div>
 </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>};</div>
+</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="preprocessor">#endif </span><span class="comment">// BOMBSYSTEM_H</span></div>
 <div class="ttc" id="aEntityManager_8h_html"><div class="ttname"><a href="../../da/d37/EntityManager_8h.html">EntityManager.h</a></div><div class="ttdoc">Declaración de la clase EntityManager, responsable de gestionar entidades y sus componentes en el jue...</div></div>
+<div class="ttc" id="aMapSystem_8h_html"><div class="ttname"><a href="../../df/d93/MapSystem_8h.html">MapSystem.h</a></div><div class="ttdoc">Sistema que gestiona la representación lógica del mapa del juego.</div></div>
+<div class="ttc" id="aclassBombSystem_html_a101bfe726e795eff118f06f085543acf"><div class="ttname"><a href="../../df/d4d/classBombSystem.html#a101bfe726e795eff118f06f085543acf">BombSystem::buscarTileLibre</a></div><div class="ttdeci">void buscarTileLibre(fisicaComponent &amp;fisica, MapSystem &amp;mapSystem)</div><div class="ttdoc">Busca una celda libre en el mapa para posicionar una bomba.</div><div class="ttdef"><b>Definition</b> BombSystem.cpp:134</div></div>
+<div class="ttc" id="aclassBombSystem_html_a145d1e65eb7ff0c6535362b4cbd2c41d"><div class="ttname"><a href="../../df/d4d/classBombSystem.html#a145d1e65eb7ff0c6535362b4cbd2c41d">BombSystem::~BombSystem</a></div><div class="ttdeci">~BombSystem()</div><div class="ttdoc">Destructor.</div><div class="ttdef"><b>Definition</b> BombSystem.cpp:12</div></div>
+<div class="ttc" id="aclassBombSystem_html_a5a0ae0e86f2ce7787bdc70969d6c35cc"><div class="ttname"><a href="../../df/d4d/classBombSystem.html#a5a0ae0e86f2ce7787bdc70969d6c35cc">BombSystem::saveIaSystem</a></div><div class="ttdeci">void saveIaSystem(IASystem &amp;iaSystem)</div><div class="ttdoc">Guarda una referencia al sistema de IA.</div><div class="ttdef"><b>Definition</b> BombSystem.h:85</div></div>
+<div class="ttc" id="aclassBombSystem_html_a9997e6ffef57061c87b5b16c857f01a0"><div class="ttname"><a href="../../df/d4d/classBombSystem.html#a9997e6ffef57061c87b5b16c857f01a0">BombSystem::crearBomba</a></div><div class="ttdeci">void crearBomba(const Entity &amp;jugador, EntityManager &amp;em, MapSystem &amp;mapSystem)</div><div class="ttdoc">Crea una bomba asociada a una entidad jugador.</div><div class="ttdef"><b>Definition</b> BombSystem.cpp:16</div></div>
+<div class="ttc" id="aclassBombSystem_html_ab3cbcc3e5b12918aa5f968dc14391cba"><div class="ttname"><a href="../../df/d4d/classBombSystem.html#ab3cbcc3e5b12918aa5f968dc14391cba">BombSystem::BombSystem</a></div><div class="ttdeci">BombSystem()</div><div class="ttdoc">Constructor por defecto.</div><div class="ttdef"><b>Definition</b> BombSystem.cpp:9</div></div>
+<div class="ttc" id="aclassBombSystem_html_ada50d6a6c1f429289cd9b2589cd669eb"><div class="ttname"><a href="../../df/d4d/classBombSystem.html#ada50d6a6c1f429289cd9b2589cd669eb">BombSystem::removeBombs</a></div><div class="ttdeci">void removeBombs(EntityManager &amp;em, const std::vector&lt; int &gt; &amp;ids)</div><div class="ttdoc">Elimina bombas que ya han explotado.</div><div class="ttdef"><b>Definition</b> BombSystem.cpp:121</div></div>
+<div class="ttc" id="aclassBombSystem_html_aec5cb9cc0166170571ffa266ed9654a5"><div class="ttname"><a href="../../df/d4d/classBombSystem.html#aec5cb9cc0166170571ffa266ed9654a5">BombSystem::updateBombs</a></div><div class="ttdeci">void updateBombs(EntityManager &amp;em, float deltaTime, MapSystem &amp;mapSystem)</div><div class="ttdoc">Actualiza todas las bombas en el sistema.</div><div class="ttdef"><b>Definition</b> BombSystem.cpp:79</div></div>
 <div class="ttc" id="aclassEntityManager_html"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html">EntityManager</a></div><div class="ttdoc">Gestor de entidades del motor de juego ECS.</div><div class="ttdef"><b>Definition</b> EntityManager.h:29</div></div>
-<div class="ttc" id="aclassIASystem_html"><div class="ttname"><a href="../../d0/df8/classIASystem.html">IASystem</a></div><div class="ttdef"><b>Definition</b> IAsystem.h:24</div></div>
-<div class="ttc" id="aclassMapSystem_html"><div class="ttname"><a href="../../d3/d9f/classMapSystem.html">MapSystem</a></div><div class="ttdef"><b>Definition</b> MapSystem.h:8</div></div>
+<div class="ttc" id="aclassIASystem_html"><div class="ttname"><a href="../../d0/df8/classIASystem.html">IASystem</a></div><div class="ttdef"><b>Definition</b> IAsystem.h:15</div></div>
+<div class="ttc" id="aclassMapSystem_html"><div class="ttname"><a href="../../d3/d9f/classMapSystem.html">MapSystem</a></div><div class="ttdoc">Clase encargada de manejar la lógica del mapa del juego y operaciones sobre sus celdas.</div><div class="ttdef"><b>Definition</b> MapSystem.h:23</div></div>
 <div class="ttc" id="astructEntity_html"><div class="ttname"><a href="../../d3/db3/structEntity.html">Entity</a></div><div class="ttdoc">Representa una entidad dentro del sistema ECS.</div><div class="ttdef"><b>Definition</b> Entity.h:43</div></div>
 <div class="ttc" id="astructfisicaComponent_html"><div class="ttname"><a href="../../da/d45/structfisicaComponent.html">fisicaComponent</a></div><div class="ttdoc">Componente que contiene los datos físicos de una entidad.</div><div class="ttdef"><b>Definition</b> FisicaComponent.h:38</div></div>
 </div><!-- fragment --></div><!-- contents -->
@@ -156,7 +167,7 @@ $(function(){initNavTree('d4/dc2/BombSystem_8h_source.html','../../'); initResiz
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a class="el" href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="../../dir_d9288036f85b4a180b399c65e74ffbb3.html">Sys</a></li><li class="navelem"><b>BombSystem.h</b></li>
+    <li class="navelem"><a class="el" href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="../../dir_d9288036f85b4a180b399c65e74ffbb3.html">Sys</a></li><li class="navelem"><a class="el" href="../../d4/dc2/BombSystem_8h.html">BombSystem.h</a></li>
     <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>

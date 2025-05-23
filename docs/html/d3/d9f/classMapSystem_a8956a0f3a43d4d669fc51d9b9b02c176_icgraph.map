@@ -1,0 +1,7 @@
+<map id="MapSystem::getColorMap" name="MapSystem::getColorMap">
+<area shape="rect" id="Node000001" title="Obtiene una referencia constante a la matriz de colores del mapa." alt="" coords="532,5,721,33"/>
+<area shape="rect" id="Node000002" href="$d0/d4c/classElMotorRaylib.html#a27b4ae3a980f78e281d570de7330fdb7" title="Pinta los tiles del mapa en el modo pintura, carga los modelos al arbol dependiendo del mapa." alt="" coords="257,5,484,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="516,22,484,22,484,16,516,16"/>
+<area shape="rect" id="Node000003" href="$d0/d4c/classElMotorRaylib.html#ab560a86ca378741c2eee692ff35e2ecc" title="Inicializa todos los elementos del juego, incluyendo mapa, entidades, HUD y efectos visuales...." alt="" coords="5,5,209,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="241,22,209,22,209,16,241,16"/>
+</map>

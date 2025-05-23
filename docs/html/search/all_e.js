@@ -1,16 +1,11 @@
 var searchData=
 [
-  ['nextz_0',['nextZ',['../da/d45/structfisicaComponent.html#a8989474568b3a14bdb757fc1b0eef575',1,'fisicaComponent']]],
-  ['nodibujaentidad_1',['noDibujaEntidad',['../d0/d4c/classElMotorRaylib.html#a9b1c1c8350b2f2d511111b5d5233652b',1,'ElMotorRaylib']]],
-  ['nodo_2',['Nodo',['../d0/d52/classNodo.html',1,'Nodo'],['../d0/d52/classNodo.html#a0ffc05f5c93d2c44ecfbf40057d4bd59',1,'Nodo::Nodo()']]],
-  ['nodo_3',['nodo',['../d7/d17/structNodoRecord.html#ae880b75df65af6feff21014dc91815cc',1,'NodoRecord']]],
-  ['nodoinnido_4',['nodoInNido',['../de/d64/classGrafo.html#a8bad9d678c3d67436e4f2175018aecd8',1,'Grafo']]],
-  ['nodoprimernivel_5',['NodoPrimerNivel',['../db/ddf/classNodoPrimerNivel.html',1,'']]],
-  ['nodorecord_6',['NodoRecord',['../d7/d17/structNodoRecord.html',1,'']]],
-  ['nodosjuego_7',['nodosJuego',['../d5/dcc/classBellotaEngine.html#a0dcec696b29918c4d5755277fdc6b27b',1,'BellotaEngine']]],
-  ['nodoub_8',['NodoUB',['../d1/df3/classNodoUB.html',1,'']]],
-  ['nombre_9',['nombre',['../db/d82/classAlmondRecurso.html#ab7d120bf65ecdd7a1682815858df55e4',1,'AlmondRecurso']]],
-  ['noquieromorir_10',['noQuieroMorir',['../d0/df8/classIASystem.html#a8e536acca3eaf9f6428bdd2aff585232',1,'IASystem']]],
-  ['normal_11',['Normal',['../db/d3c/structAlmondVertex.html#a365a02a7e32ad0d7ab7d9681dc5ef51b',1,'AlmondVertex']]],
-  ['npc_12',['NPC',['../d4/da0/Entity_8h.html#ad79a57ed3105eb60d991a1aeb4a9dc44a2bda99597da06a11feafd8760b68aec6',1,'Entity.h']]]
+  ['obsoletos_0',['Lista de obsoletos',['../da/d58/deprecated.html',1,'']]],
+  ['obtenernodoporid_1',['obtenerNodoPorId',['../d0/df8/classIASystem.html#a851644d6d8066bc8b71b5db98e262463',1,'IASystem']]],
+  ['obtenerposicionmouse_2',['ObtenerPosicionMouse',['../d0/d4c/classElMotorRaylib.html#a2830f307cc7476662c14613906a9e3dd',1,'ElMotorRaylib']]],
+  ['opcionesrender_3',['opcionesRender',['../d0/d4c/classElMotorRaylib.html#ae714dac8d54b477a13c57530b421dbce',1,'ElMotorRaylib']]],
+  ['operator_3c_4',['operator&lt;',['../d7/d17/structNodoRecord.html#a78466441efdc76ac86fbceea8f71c021',1,'NodoRecord']]],
+  ['operator_3d_5',['operator=',['../d3/dd2/classSoundSystem.html#a09efe7bbf77bfc19bb913359d222dbbb',1,'SoundSystem::operator=(const SoundSystem &amp;)=delete'],['../d3/dd2/classSoundSystem.html#af201f4fe8ca33ef4cd13fe34684668bc',1,'SoundSystem::operator=(SoundSystem &amp;&amp;)=delete']]],
+  ['operator_3d_3d_6',['operator==',['../d7/d17/structNodoRecord.html#ad0f902f2736cd2c62871c395c79abdd6',1,'NodoRecord']]],
+  ['ownerid_7',['ownerId',['../d3/da8/structbombaComponent.html#a31deebc89675790231a96686a9d101ce',1,'bombaComponent']]]
 ];

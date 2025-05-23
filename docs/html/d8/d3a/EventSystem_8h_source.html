@@ -32,7 +32,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v0.9.0</span>
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v1.0.0</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -105,58 +105,68 @@ $(function(){initNavTree('d8/d3a/EventSystem_8h_source.html','../../'); initResi
   <div class="headertitle"><div class="title">EventSystem.h</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef EVENTSYSTEM_H</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define EVENTSYSTEM_H</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;unordered_map&gt;</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;functional&gt;</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;<a class="code" href="../../da/d37/EntityManager_8h.html">../AlmondGE/EntityManager.h</a>&quot;</span></div>
+<a href="../../d8/d3a/EventSystem_8h.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">// Define los tipos de evento según las necesidades del juego</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">enum class</span> EventType {</div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    MOVE_RIGHT,</div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    MOVE_LEFT,</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    MOVE_UP,</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    MOVE_DOWN,</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    PLACE_BOMB,</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    PAUSE,</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    ENTER</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>};</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
-<div class="foldopen" id="foldopen00020" data-start="{" data-end="};">
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="../../d1/d30/classEventSystem.html">   20</a></span><span class="keyword">class </span><a class="code hl_class" href="../../d1/d30/classEventSystem.html">EventSystem</a> {</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="comment">// Tipo de callback: recibe la entidad afectada por el evento</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keyword">using </span>EventCallback = std::function&lt;void(<a class="code hl_struct" href="../../d3/db3/structEntity.html">Entity</a>&amp;)&gt;;</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="comment">// Registra una función callback para un tipo de evento</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keywordtype">void</span> subscribe(EventType eventType, EventCallback callback);</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="comment">// Dispara el evento de forma inmediata: se invocan todos los callbacks registrados</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keywordtype">void</span> triggerEvent(EventType eventType, <a class="code hl_struct" href="../../d3/db3/structEntity.html">Entity</a>&amp; entity);</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="comment">// Método opcional para limpiar todas las suscripciones</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordtype">void</span> clear();</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="comment">// Mapa de eventos a vectores de callbacks</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    std::unordered_map&lt;EventType, std::vector&lt;EventCallback&gt;&gt; listeners;</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>};</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#ifndef EVENTSYSTEM_H</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#define EVENTSYSTEM_H</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;unordered_map&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;functional&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="../../da/d37/EntityManager_8h.html">../AlmondGE/EntityManager.h</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="foldopen" id="foldopen00021" data-start="{" data-end="};">
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6fa">   21</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6fa">EventType</a></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>{</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6faa3dc5ed1f827e8c9a6392edb90af992d5">   23</a></span>    <a class="code hl_enumvalue" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6faa3dc5ed1f827e8c9a6392edb90af992d5">MOVE_RIGHT</a>, </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6faad7aa835d76fc894935ade13f4d0624f8">   24</a></span>    <a class="code hl_enumvalue" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6faad7aa835d76fc894935ade13f4d0624f8">MOVE_LEFT</a>,  </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6faae397b4fa67c25cc1c9eae980cfdd43eb">   25</a></span>    <a class="code hl_enumvalue" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6faae397b4fa67c25cc1c9eae980cfdd43eb">MOVE_UP</a>,    </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6faa8b32429247158c80deab773f4e04e1c2">   26</a></span>    <a class="code hl_enumvalue" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6faa8b32429247158c80deab773f4e04e1c2">MOVE_DOWN</a>,  </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6faa8d00c7f1627f5d1d8e5189c14338c096">   27</a></span>    <a class="code hl_enumvalue" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6faa8d00c7f1627f5d1d8e5189c14338c096">PLACE_BOMB</a>, </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6faa291554596c183e837f0a6bec3767c891">   28</a></span>    <a class="code hl_enumvalue" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6faa291554596c183e837f0a6bec3767c891">PAUSE</a>,      </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6faa331b3100a485d8cacff1d3df8e9b0c13">   29</a></span>    <a class="code hl_enumvalue" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6faa331b3100a485d8cacff1d3df8e9b0c13">ENTER</a>       </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>};</div>
 </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="preprocessor">#endif </span><span class="comment">// EVENTSYSTEM_H</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span></div>
+<div class="foldopen" id="foldopen00038" data-start="{" data-end="};">
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="../../d1/d30/classEventSystem.html">   38</a></span><span class="keyword">class </span><a class="code hl_class" href="../../d1/d30/classEventSystem.html">EventSystem</a></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>{</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="../../d1/d30/classEventSystem.html#a138e028e51d846259fd622afb51898bd">   46</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="../../d1/d30/classEventSystem.html#a138e028e51d846259fd622afb51898bd">EventCallback</a> = std::function&lt;void(<a class="code hl_struct" href="../../d3/db3/structEntity.html">Entity</a> &amp;)&gt;;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/d30/classEventSystem.html#a36acb876097114073c80eaab2843b9c3">subscribe</a>(<a class="code hl_enumeration" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6fa">EventType</a> eventType, <a class="code hl_typedef" href="../../d1/d30/classEventSystem.html#a138e028e51d846259fd622afb51898bd">EventCallback</a> callback);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/d30/classEventSystem.html#a0810dd593468abeb2355b8ed56a410a2">triggerEvent</a>(<a class="code hl_enumeration" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6fa">EventType</a> eventType, <a class="code hl_struct" href="../../d3/db3/structEntity.html">Entity</a> &amp;entity);</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d1/d30/classEventSystem.html#a1d78f3151d6ce8b4f6ca4e01dd4a9784">clear</a>();</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    std::unordered_map&lt;EventType, std::vector&lt;EventCallback&gt;&gt; listeners;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>};</div>
+</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="preprocessor">#endif </span><span class="comment">// EVENTSYSTEM_H</span></div>
 <div class="ttc" id="aEntityManager_8h_html"><div class="ttname"><a href="../../da/d37/EntityManager_8h.html">EntityManager.h</a></div><div class="ttdoc">Declaración de la clase EntityManager, responsable de gestionar entidades y sus componentes en el jue...</div></div>
-<div class="ttc" id="aclassEventSystem_html"><div class="ttname"><a href="../../d1/d30/classEventSystem.html">EventSystem</a></div><div class="ttdef"><b>Definition</b> EventSystem.h:20</div></div>
+<div class="ttc" id="aEventSystem_8h_html_a2628ea8d12e8b2563c32f05dc7fff6fa"><div class="ttname"><a href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6fa">EventType</a></div><div class="ttdeci">EventType</div><div class="ttdoc">Enumeración de tipos de eventos disponibles en el juego.</div><div class="ttdef"><b>Definition</b> EventSystem.h:22</div></div>
+<div class="ttc" id="aEventSystem_8h_html_a2628ea8d12e8b2563c32f05dc7fff6faa291554596c183e837f0a6bec3767c891"><div class="ttname"><a href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6faa291554596c183e837f0a6bec3767c891">EventType::PAUSE</a></div><div class="ttdeci">@ PAUSE</div><div class="ttdoc">Evento de pausa del juego.</div><div class="ttdef"><b>Definition</b> EventSystem.h:28</div></div>
+<div class="ttc" id="aEventSystem_8h_html_a2628ea8d12e8b2563c32f05dc7fff6faa331b3100a485d8cacff1d3df8e9b0c13"><div class="ttname"><a href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6faa331b3100a485d8cacff1d3df8e9b0c13">EventType::ENTER</a></div><div class="ttdeci">@ ENTER</div><div class="ttdoc">Evento de entrada (por ejemplo, menú o confirmación).</div><div class="ttdef"><b>Definition</b> EventSystem.h:29</div></div>
+<div class="ttc" id="aEventSystem_8h_html_a2628ea8d12e8b2563c32f05dc7fff6faa3dc5ed1f827e8c9a6392edb90af992d5"><div class="ttname"><a href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6faa3dc5ed1f827e8c9a6392edb90af992d5">EventType::MOVE_RIGHT</a></div><div class="ttdeci">@ MOVE_RIGHT</div><div class="ttdoc">Movimiento hacia la derecha.</div><div class="ttdef"><b>Definition</b> EventSystem.h:23</div></div>
+<div class="ttc" id="aEventSystem_8h_html_a2628ea8d12e8b2563c32f05dc7fff6faa8b32429247158c80deab773f4e04e1c2"><div class="ttname"><a href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6faa8b32429247158c80deab773f4e04e1c2">EventType::MOVE_DOWN</a></div><div class="ttdeci">@ MOVE_DOWN</div><div class="ttdoc">Movimiento hacia abajo.</div><div class="ttdef"><b>Definition</b> EventSystem.h:26</div></div>
+<div class="ttc" id="aEventSystem_8h_html_a2628ea8d12e8b2563c32f05dc7fff6faa8d00c7f1627f5d1d8e5189c14338c096"><div class="ttname"><a href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6faa8d00c7f1627f5d1d8e5189c14338c096">EventType::PLACE_BOMB</a></div><div class="ttdeci">@ PLACE_BOMB</div><div class="ttdoc">Acción de colocar una bomba.</div><div class="ttdef"><b>Definition</b> EventSystem.h:27</div></div>
+<div class="ttc" id="aEventSystem_8h_html_a2628ea8d12e8b2563c32f05dc7fff6faad7aa835d76fc894935ade13f4d0624f8"><div class="ttname"><a href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6faad7aa835d76fc894935ade13f4d0624f8">EventType::MOVE_LEFT</a></div><div class="ttdeci">@ MOVE_LEFT</div><div class="ttdoc">Movimiento hacia la izquierda.</div><div class="ttdef"><b>Definition</b> EventSystem.h:24</div></div>
+<div class="ttc" id="aEventSystem_8h_html_a2628ea8d12e8b2563c32f05dc7fff6faae397b4fa67c25cc1c9eae980cfdd43eb"><div class="ttname"><a href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6faae397b4fa67c25cc1c9eae980cfdd43eb">EventType::MOVE_UP</a></div><div class="ttdeci">@ MOVE_UP</div><div class="ttdoc">Movimiento hacia arriba.</div><div class="ttdef"><b>Definition</b> EventSystem.h:25</div></div>
+<div class="ttc" id="aclassEventSystem_html"><div class="ttname"><a href="../../d1/d30/classEventSystem.html">EventSystem</a></div><div class="ttdoc">Sistema encargado de la gestión y propagación de eventos.</div><div class="ttdef"><b>Definition</b> EventSystem.h:39</div></div>
+<div class="ttc" id="aclassEventSystem_html_a0810dd593468abeb2355b8ed56a410a2"><div class="ttname"><a href="../../d1/d30/classEventSystem.html#a0810dd593468abeb2355b8ed56a410a2">EventSystem::triggerEvent</a></div><div class="ttdeci">void triggerEvent(EventType eventType, Entity &amp;entity)</div><div class="ttdoc">Dispara un evento de forma inmediata.</div><div class="ttdef"><b>Definition</b> EventSystem.cpp:7</div></div>
+<div class="ttc" id="aclassEventSystem_html_a138e028e51d846259fd622afb51898bd"><div class="ttname"><a href="../../d1/d30/classEventSystem.html#a138e028e51d846259fd622afb51898bd">EventSystem::EventCallback</a></div><div class="ttdeci">std::function&lt; void(Entity &amp;)&gt; EventCallback</div><div class="ttdoc">Tipo de función callback que maneja eventos.</div><div class="ttdef"><b>Definition</b> EventSystem.h:46</div></div>
+<div class="ttc" id="aclassEventSystem_html_a1d78f3151d6ce8b4f6ca4e01dd4a9784"><div class="ttname"><a href="../../d1/d30/classEventSystem.html#a1d78f3151d6ce8b4f6ca4e01dd4a9784">EventSystem::clear</a></div><div class="ttdeci">void clear()</div><div class="ttdoc">Limpia todas las suscripciones registradas.</div><div class="ttdef"><b>Definition</b> EventSystem.cpp:16</div></div>
+<div class="ttc" id="aclassEventSystem_html_a36acb876097114073c80eaab2843b9c3"><div class="ttname"><a href="../../d1/d30/classEventSystem.html#a36acb876097114073c80eaab2843b9c3">EventSystem::subscribe</a></div><div class="ttdeci">void subscribe(EventType eventType, EventCallback callback)</div><div class="ttdoc">Suscribe una función callback a un tipo de evento.</div><div class="ttdef"><b>Definition</b> EventSystem.cpp:3</div></div>
 <div class="ttc" id="astructEntity_html"><div class="ttname"><a href="../../d3/db3/structEntity.html">Entity</a></div><div class="ttdoc">Representa una entidad dentro del sistema ECS.</div><div class="ttdef"><b>Definition</b> Entity.h:43</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a class="el" href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="../../dir_d9288036f85b4a180b399c65e74ffbb3.html">Sys</a></li><li class="navelem"><b>EventSystem.h</b></li>
+    <li class="navelem"><a class="el" href="../../dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="../../dir_d9288036f85b4a180b399c65e74ffbb3.html">Sys</a></li><li class="navelem"><a class="el" href="../../d8/d3a/EventSystem_8h.html">EventSystem.h</a></li>
     <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>

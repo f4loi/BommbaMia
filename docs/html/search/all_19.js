@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['y_0',['y',['../df/d5c/structbuttonComponent.html#aeba4904e0532084dc480d86196d48d92',1,'buttonComponent::y'],['../d5/de0/classMiVector2.html#a8d189fa340306126fea597388fb4865b',1,'MiVector2::y']]]
+  ['z_0',['z',['../da/d45/structfisicaComponent.html#abae7734be43e39bc0b7f6b2a66b10177',1,'fisicaComponent::z'],['../dd/dd4/classMiVector3.html#a6a029e54ac045c1d46c81981da273ff1',1,'MiVector3::z']]]
 ];

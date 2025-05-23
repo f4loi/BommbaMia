@@ -1,10 +1,13 @@
 var index =
 [
-    [ "🎮 ¿Qué es Bombma Mia?", "index.html#autotoc_md2", null ],
-    [ "🧠 Arquitectura del Proyecto", "index.html#autotoc_md4", [
-      [ "Estructura de carpetas", "index.html#autotoc_md5", null ]
+    [ "🎮 ¿Qué es BommbaMia?", "index.html#autotoc_md2", null ],
+    [ "🛠 Tecnologías Utilizadas", "index.html#autotoc_md4", null ],
+    [ "🎮 Controles", "index.html#autotoc_md6", [
+      [ "🖥️ Teclado", "index.html#autotoc_md7", null ],
+      [ "🎮 Mando", "index.html#autotoc_md8", null ]
     ] ],
-    [ "🔧 Sistemas Principales", "index.html#autotoc_md7", null ],
-    [ "📚 Escenas Implementadas", "index.html#autotoc_md9", null ],
-    [ "🛠 Tecnologías Utilizadas", "index.html#autotoc_md11", null ]
+    [ "⛓️ Dependencias", "index.html#autotoc_md10", null ],
+    [ "📚 Documentación Técnica", "index.html#autotoc_md12", null ],
+    [ "💻 Releases", "index.html#autotoc_md14", null ],
+    [ "📬 Contacto", "index.html#autotoc_md16", null ]
 ];

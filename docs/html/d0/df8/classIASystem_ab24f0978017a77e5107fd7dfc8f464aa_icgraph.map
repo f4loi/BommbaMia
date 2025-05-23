@@ -1,0 +1,7 @@
+<map id="IASystem::puntosSeguridadCasilla" name="IASystem::puntosSeguridadCasilla">
+<area shape="rect" id="Node000001" title="Calcula el nivel de peligro o inseguridad de una casilla específica del mapa." alt="" coords="242,24,442,68"/>
+<area shape="rect" id="Node000002" href="$d0/df8/classIASystem.html#a8e536acca3eaf9f6428bdd2aff585232" title="No Quiero Morir Comprueba si la casilla en la que se encuentra es suficientemente segura El objetivo ..." alt="" coords="7,5,192,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="226,36,192,32,193,27,227,30"/>
+<area shape="rect" id="Node000003" href="$d0/df8/classIASystem.html#a838039b7e8d038186456f020a3e091bf" title="Evalúa las casillas del mapa en función de un objetivo determinado y selecciona la mejor ruta mediant..." alt="" coords="5,57,194,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="226,61,194,64,194,59,226,55"/>
+</map>

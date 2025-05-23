@@ -1,0 +1,10 @@
+<map id="EntityManager::getAllEntitiesInGame" name="EntityManager::getAllEntitiesInGame">
+<area shape="rect" id="Node000001" title="Te busca todos las entidades de la partida." alt="" coords="482,36,693,81"/>
+<area shape="rect" id="Node000002" href="$dc/d4d/classFisicaSystem.html#a871f452ee33c82c80e39b8b6841ffda0" title="Actualiza el estado de estuneo de los NPCs." alt="" coords="234,5,414,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="466,47,414,41,414,35,467,42"/>
+<area shape="rect" id="Node000004" href="$dc/d4d/classFisicaSystem.html#ae1586abb185ddda76530a83741453046" title="Actualiza el tiempo de invulnerabilidad de todos los personajes." alt="" coords="214,74,434,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="467,74,435,78,434,73,466,69"/>
+<area shape="rect" id="Node000003" href="$dc/d4d/classFisicaSystem.html#ab243d0b024f2075f8d1616f49a5e2c4f" title="Actualiza todas las físicas." alt="" coords="5,44,166,72"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="219,44,167,51,166,45,219,38"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="198,75,166,71,166,66,199,70"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="InputSystem::getInputMap" name="InputSystem::getInputMap">
+<area shape="rect" id="Node000001" title="Obtiene el mapa de entradas del jugador." alt="" coords="5,5,199,33"/>
+<area shape="rect" id="Node000002" href="$d3/db3/structEntity.html#a6cb5ba93ecc7c9cb85c71af69b5aeff8" title="Obtiene el identificador de la entidad." alt="" coords="247,5,346,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="199,16,231,16,231,22,199,22"/>
+</map>

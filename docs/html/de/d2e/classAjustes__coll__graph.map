@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="Escena del menú de ajustes del juego." alt="" coords="5,254,172,572"/>
 <area shape="rect" id="Node000002" href="$df/db9/classEscena.html" title="Clase base abstracta para una escena del juego." alt="" coords="60,5,206,189"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,204,110,214,104,255,99,254,105,213,106,204"/>
-<area shape="rect" id="Node000003" href="$d5/d9e/classSceneManager.html" title="Declaración de la clase SceneManager, que controla las escenas del juego." alt="" coords="213,299,357,528"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="118,189,122,210,131,229,142,239,155,242,170,244,186,252,217,284,213,287,183,256,169,249,154,247,140,244,126,232,117,211,113,190"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="291,300,285,256,270,215,247,181,217,153,221,149,251,178,275,212,290,255,296,299"/>
+<area shape="rect" id="Node000003" href="$d5/d9e/classSceneManager.html" title="Declaración de la clase SceneManager, que controla las escenas del juego." alt="" coords="213,288,357,539"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="118,189,122,210,131,229,142,239,155,242,170,244,186,252,208,273,204,277,183,256,169,249,154,247,140,244,126,232,117,211,113,190"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="290,289,284,250,270,215,247,181,217,153,221,149,251,178,275,212,289,249,296,288"/>
 </map>

@@ -32,7 +32,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v0.9.0</span>
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v1.0.0</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -110,7 +110,7 @@ $(function(){initNavTree('de/db2/ajustes_8h_source.html','../../'); initResizabl
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;escena.h&quot;</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;sceneManager.h&quot;</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;../../ENGINES/GraphicEngine/motorGrafico.h&quot;</span> <span class="comment">// Motor gráfico</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;../../Sys/SoundSystem.h&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="../../d7/d00/SoundSystem_8h.html">../../Sys/SoundSystem.h</a>&quot;</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;../../Sys/FisicaSystem.h&quot;</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span></div>
 <div class="foldopen" id="foldopen00015" data-start="{" data-end="};">
@@ -162,15 +162,16 @@ $(function(){initNavTree('de/db2/ajustes_8h_source.html','../../'); initResizabl
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keywordtype">float</span> valor_sfx = 1.0f;</div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>};</div>
 </div>
+<div class="ttc" id="aSoundSystem_8h_html"><div class="ttname"><a href="../../d7/d00/SoundSystem_8h.html">SoundSystem.h</a></div><div class="ttdoc">Sistema de sonido basado en el patrón Singleton que encapsula la lógica de audio del juego.</div></div>
 <div class="ttc" id="aclassAjustes_html_a0933ccadfc31f24ea17f906f86f9cc20"><div class="ttname"><a href="../../d6/d29/classAjustes.html#a0933ccadfc31f24ea17f906f86f9cc20">Ajustes::~Ajustes</a></div><div class="ttdeci">~Ajustes()</div><div class="ttdoc">Destructor.</div><div class="ttdef"><b>Definition</b> ajustes.cpp:10</div></div>
-<div class="ttc" id="aclassAjustes_html_a114815fd5d67d99d70352be8575036ba"><div class="ttname"><a href="../../d6/d29/classAjustes.html#a114815fd5d67d99d70352be8575036ba">Ajustes::bucleAjustesUpdate</a></div><div class="ttdeci">void bucleAjustesUpdate()</div><div class="ttdoc">Actualiza el estado del menú de ajustes (input, lógica, etc.).</div><div class="ttdef"><b>Definition</b> ajustes.cpp:97</div></div>
+<div class="ttc" id="aclassAjustes_html_a114815fd5d67d99d70352be8575036ba"><div class="ttname"><a href="../../d6/d29/classAjustes.html#a114815fd5d67d99d70352be8575036ba">Ajustes::bucleAjustesUpdate</a></div><div class="ttdeci">void bucleAjustesUpdate()</div><div class="ttdoc">Actualiza el estado del menú de ajustes (input, lógica, etc.).</div><div class="ttdef"><b>Definition</b> ajustes.cpp:117</div></div>
 <div class="ttc" id="aclassAjustes_html_a3915f29aee199df48a2e83cef8c008e1"><div class="ttname"><a href="../../d6/d29/classAjustes.html#a3915f29aee199df48a2e83cef8c008e1">Ajustes::Ajustes</a></div><div class="ttdeci">Ajustes()</div><div class="ttdoc">Constructor por defecto.</div><div class="ttdef"><b>Definition</b> ajustes.cpp:6</div></div>
 <div class="ttc" id="aclassAjustes_html_a3e205b8305a46df2e0c7f66637ba5e54"><div class="ttname"><a href="../../d6/d29/classAjustes.html#a3e205b8305a46df2e0c7f66637ba5e54">Ajustes::update</a></div><div class="ttdeci">void update() override</div><div class="ttdoc">Actualiza la lógica de la escena.</div><div class="ttdef"><b>Definition</b> ajustes.h:50</div></div>
 <div class="ttc" id="aclassAjustes_html_a48a65cbb80177c1c64a0c5352b680f2d"><div class="ttname"><a href="../../d6/d29/classAjustes.html#a48a65cbb80177c1c64a0c5352b680f2d">Ajustes::iniciarAjustes</a></div><div class="ttdeci">void iniciarAjustes()</div><div class="ttdoc">Inicializa las variables y estados del menú de ajustes.</div><div class="ttdef"><b>Definition</b> ajustes.cpp:14</div></div>
 <div class="ttc" id="aclassAjustes_html_a638aa3ba1281e0d3b3436b7a5d22294d"><div class="ttname"><a href="../../d6/d29/classAjustes.html#a638aa3ba1281e0d3b3436b7a5d22294d">Ajustes::init</a></div><div class="ttdeci">void init() override</div><div class="ttdoc">Inicializa la escena.</div><div class="ttdef"><b>Definition</b> ajustes.h:45</div></div>
 <div class="ttc" id="aclassAjustes_html_a740ca35ca8927bdbd81d332861047d13"><div class="ttname"><a href="../../d6/d29/classAjustes.html#a740ca35ca8927bdbd81d332861047d13">Ajustes::render</a></div><div class="ttdeci">void render() override</div><div class="ttdoc">Renderiza la escena.</div><div class="ttdef"><b>Definition</b> ajustes.h:55</div></div>
-<div class="ttc" id="aclassAjustes_html_a99c5d5c745fc4b550835bf94302a006e"><div class="ttname"><a href="../../d6/d29/classAjustes.html#a99c5d5c745fc4b550835bf94302a006e">Ajustes::manejarClicBoton</a></div><div class="ttdeci">void manejarClicBoton()</div><div class="ttdoc">Maneja las acciones derivadas de clics en botones del menú.</div><div class="ttdef"><b>Definition</b> ajustes.cpp:117</div></div>
-<div class="ttc" id="aclassAjustes_html_ad00b5dfa429194b458487d970184ec96"><div class="ttname"><a href="../../d6/d29/classAjustes.html#ad00b5dfa429194b458487d970184ec96">Ajustes::bucleAjustesRender</a></div><div class="ttdeci">void bucleAjustesRender()</div><div class="ttdoc">Renderiza el menú de ajustes en pantalla.</div><div class="ttdef"><b>Definition</b> ajustes.cpp:103</div></div>
+<div class="ttc" id="aclassAjustes_html_a99c5d5c745fc4b550835bf94302a006e"><div class="ttname"><a href="../../d6/d29/classAjustes.html#a99c5d5c745fc4b550835bf94302a006e">Ajustes::manejarClicBoton</a></div><div class="ttdeci">void manejarClicBoton()</div><div class="ttdoc">Maneja las acciones derivadas de clics en botones del menú.</div><div class="ttdef"><b>Definition</b> ajustes.cpp:132</div></div>
+<div class="ttc" id="aclassAjustes_html_ad00b5dfa429194b458487d970184ec96"><div class="ttname"><a href="../../d6/d29/classAjustes.html#ad00b5dfa429194b458487d970184ec96">Ajustes::bucleAjustesRender</a></div><div class="ttdeci">void bucleAjustesRender()</div><div class="ttdoc">Renderiza el menú de ajustes en pantalla.</div><div class="ttdef"><b>Definition</b> ajustes.cpp:123</div></div>
 <div class="ttc" id="aclassEntityManager_html"><div class="ttname"><a href="../../dd/d5f/classEntityManager.html">EntityManager</a></div><div class="ttdoc">Gestor de entidades del motor de juego ECS.</div><div class="ttdef"><b>Definition</b> EntityManager.h:29</div></div>
 <div class="ttc" id="aclassEscena_html"><div class="ttname"><a href="../../df/db9/classEscena.html">Escena</a></div><div class="ttdoc">Clase base abstracta para una escena del juego.</div><div class="ttdef"><b>Definition</b> escena.h:14</div></div>
 <div class="ttc" id="aclassFisicaSystem_html"><div class="ttname"><a href="../../dc/d4d/classFisicaSystem.html">FisicaSystem</a></div><div class="ttdef"><b>Definition</b> FisicaSystem.h:19</div></div>

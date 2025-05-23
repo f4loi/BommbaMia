@@ -1,0 +1,11 @@
+digraph "IASystem::casillaEstaRodeada"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  rankdir="LR";
+  Node1 [id="Node000001",label="IASystem::casillaEstaRodeada",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Casilla esta Rodeada Comprueba si la casilla que estamos observando tiene algun bloqoue libre sus 4 d..."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="IASystem::casillaAtravesable",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/df8/classIASystem.html#a6f7702fadbe1ffada4ec59808eb5ee49",tooltip="Determina si una casilla del mapa es atravesable por el NPC."];
+}

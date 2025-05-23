@@ -1,0 +1,51 @@
+digraph "EntityManager::getEntities"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  rankdir="RL";
+  Node1 [id="Node000001",label="EntityManager::getEntities",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Devuelve todas las entidades."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="CollisionController\l::bombPlayerCollision",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/d60/classCollisionController.html#ae41e9f7d359a8145af7db2b552da094b",tooltip="Verifica si hay colisión entre jugador y bombas."];
+  Node2 -> Node3 [id="edge2_Node000002_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="CollisionController\l::collisionConBloques",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/d60/classCollisionController.html#a3f2ec28450687559edeaa7a27984b49f",tooltip="Verifica si una entidad colisiona con bloques (bloques destruibles, indetsruibles y bombas) del mapa."];
+  Node3 -> Node4 [id="edge3_Node000003_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="MovementController\l::desplazarMovimientoLateral",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/d78/classMovementController.html#a93e94e03403a3931128bef20ada610f2",tooltip="Ajusta el movimiento lateral del Player cuando choca (divide la siguienteBB en mitades izquierda/dere..."];
+  Node4 -> Node5 [id="edge4_Node000004_Node000005",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node5 [id="Node000005",label="MovementController\l::moverEntityPorTeclado",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/d78/classMovementController.html#a633c1f1d76294f37fe02a8a04d728790",tooltip="Mueve al Player por teclado (Arriba, abajo, izquierda, derecha)"];
+  Node3 -> Node6 [id="edge5_Node000003_Node000006",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node6 [id="Node000006",label="MovementController\l::desplazarMovimientoVertical",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/d78/classMovementController.html#a8ccbb46d8295eb3e2a5fc407104b11c3",tooltip="Ajusta el movimiento vertical del Player cuando choca (divide la siguienteBB en mitades arriba/abajo)..."];
+  Node6 -> Node5 [id="edge6_Node000006_Node000005",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node3 -> Node5 [id="edge7_Node000003_Node000005",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node1 -> Node7 [id="edge8_Node000001_Node000007",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node7 [id="Node000007",label="CollisionController\l::collisionPersonajePowerUp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/d60/classCollisionController.html#ab98a10ecafcc3707d8e4825fd3a64cfe",tooltip="Verifica y aplica colisión de personaje con power-ups."];
+  Node7 -> Node8 [id="edge9_Node000007_Node000008",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node8 [id="Node000008",label="CollisionController\l::recogerPowerUp",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/d60/classCollisionController.html#a8e8bd3c55c40115a5cd7d93f31bda1b1",tooltip="Verifica colisiones de personajes con power-ups y llama a las funciones para que se le aplique."];
+  Node1 -> Node9 [id="edge10_Node000001_Node000009",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node9 [id="Node000009",label="ExplosionController\l::collisionPersonajeRastro\lExplosion",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d4/d06/classExplosionController.html#a63efceb9238ec80129ac728f7638e22a",tooltip="Verifica colisiones entre personajes (jugador o NPC) y rastros de explosión."];
+  Node1 -> Node10 [id="edge11_Node000001_Node000010",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node10 [id="Node000010",label="MovementController\l::moverNPC",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/d78/classMovementController.html#af227c08e2760a31d02524885deb9596b",tooltip="Actualiza la posición del NPC basándose en las velocidades."];
+  Node1 -> Node11 [id="edge12_Node000001_Node000011",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node11 [id="Node000011",label="SoundSystem::update",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d3/dd2/classSoundSystem.html#a5cf16390cf97018ba80fe011a9e164fe",tooltip="Actualiza el estado interno del sistema de sonido. Debe llamarse cada frame."];
+  Node11 -> Node12 [id="edge13_Node000011_Node000012",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node12 [id="Node000012",label="Ajustes::bucleAjustesUpdate",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d6/d29/classAjustes.html#a114815fd5d67d99d70352be8575036ba",tooltip="Actualiza el estado del menú de ajustes (input, lógica, etc.)."];
+  Node12 -> Node13 [id="edge14_Node000012_Node000013",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node13 [id="Node000013",label="Ajustes::update",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d6/d29/classAjustes.html#a3e205b8305a46df2e0c7f66637ba5e54",tooltip="Actualiza la lógica de la escena."];
+  Node11 -> Node14 [id="edge15_Node000011_Node000014",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node14 [id="Node000014",label="Juego::bucleJuegoUpdate",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/d46/classJuego.html#a6db57f3a38e5119333feb5cdb1d1dbdf",tooltip="Actualiza la lógica del juego en cada frame."];
+  Node14 -> Node15 [id="edge16_Node000014_Node000015",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node15 [id="Node000015",label="Juego::update",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/d46/classJuego.html#a74a8689a0513f13a8dfa6729bae77ada",tooltip="Implementación del método virtual de Escena para actualización."];
+  Node11 -> Node16 [id="edge17_Node000011_Node000016",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node16 [id="Node000016",label="Menu::bucleMenuUpdate",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d8/ddb/classMenu.html#abe04cb8607d9459d122e355054511cb2",tooltip="Actualiza la lógica del menú, como la navegación, selección y entradas. Se llama en cada frame."];
+  Node16 -> Node17 [id="edge18_Node000016_Node000017",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node17 [id="Node000017",label="Menu::update",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d8/ddb/classMenu.html#a0878f621aa4501fe0e8f388c2222ead6",tooltip="Método virtual sobrescrito de Escena. Actualiza el menú en cada frame."];
+  Node11 -> Node18 [id="edge19_Node000011_Node000018",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node18 [id="Node000018",label="Pintura::buclePinturaUpdate",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dc/d18/classPintura.html#a487ca07d018dc57f85d412269c60c200",tooltip="Actualiza la lógica de la escena cada frame."];
+  Node18 -> Node19 [id="edge20_Node000018_Node000019",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node19 [id="Node000019",label="Pintura::update",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dc/d18/classPintura.html#ab540044881c291826aff5745d2523e2a",tooltip="Actualiza la escena en cada frame."];
+  Node11 -> Node20 [id="edge21_Node000011_Node000020",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node20 [id="Node000020",label="SelecPersonajes::bucleSelec\lPersonajesUpdate",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d7/d0d/classSelecPersonajes.html#a89d5fe7dd619cf1a44f590e2223eede6",tooltip="Actualiza la lógica interna de la escena cada frame."];
+  Node20 -> Node21 [id="edge22_Node000020_Node000021",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node21 [id="Node000021",label="SelecPersonajes::update",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d7/d0d/classSelecPersonajes.html#a129e90448568334d688f69e6164ffdb5",tooltip="Lógica de actualización de la escena."];
+}

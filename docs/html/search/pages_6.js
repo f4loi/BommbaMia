@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['obsoletos_0',['Lista de obsoletos',['../da/d58/deprecated.html',1,'']]]
+  ['v1_200_200_20—_20documentación_20técnica_0',['💣 BommbaMia! v1.0.0 — Documentación Técnica',['../index.html',1,'']]]
 ];

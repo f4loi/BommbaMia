@@ -1,0 +1,5 @@
+<map id="FisicaSystem::invulnerabilidad" name="FisicaSystem::invulnerabilidad">
+<area shape="rect" id="Node000001" title="Actualiza el tiempo de invulnerabilidad de todos los personajes." alt="" coords="214,5,434,33"/>
+<area shape="rect" id="Node000002" href="$dc/d4d/classFisicaSystem.html#ab243d0b024f2075f8d1616f49a5e2c4f" title="Actualiza todas las físicas." alt="" coords="5,5,166,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,22,166,22,166,16,198,16"/>
+</map>

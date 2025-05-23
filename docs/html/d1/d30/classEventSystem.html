@@ -32,7 +32,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v0.9.0</span>
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v1.0.0</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -109,33 +109,142 @@ $(function(){initNavTree('d1/d30/classEventSystem.html','../../'); initResizable
   <div class="headertitle"><div class="title">Referencia de la clase EventSystem</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Sistema encargado de la gestión y propagación de eventos.  
+ <a href="#details">Más...</a></p>
+
+<p><code>#include &lt;<a class="el" href="../../d8/d3a/EventSystem_8h_source.html">EventSystem.h</a>&gt;</code></p>
 <div class="dynheader">
 Diagrama de colaboración de EventSystem:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../df/df2/classEventSystem__coll__graph.png" border="0" usemap="#aEventSystem_coll__map" alt="Collaboration graph"/></div>
 <map name="aEventSystem_coll__map" id="aEventSystem_coll__map">
-<area shape="rect" title=" " alt="" coords="5,5,122,122"/>
+<area shape="rect" title="Sistema encargado de la gestión y propagación de eventos." alt="" coords="5,5,122,122"/>
 </map>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
 Tipos públicos</h2></td></tr>
-<tr class="memitem:ab03b7471206b3722ca75dd5ace11d23c" id="r_ab03b7471206b3722ca75dd5ace11d23c"><td class="memItemLeft" align="right" valign="top"><a id="ab03b7471206b3722ca75dd5ace11d23c" name="ab03b7471206b3722ca75dd5ace11d23c"></a>
-using&#160;</td><td class="memItemRight" valign="bottom"><b>EventCallback</b> = std::function&lt;void(<a class="el" href="../../d3/db3/structEntity.html">Entity</a>&amp;)&gt;</td></tr>
-<tr class="separator:ab03b7471206b3722ca75dd5ace11d23c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a138e028e51d846259fd622afb51898bd" id="r_a138e028e51d846259fd622afb51898bd"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a138e028e51d846259fd622afb51898bd">EventCallback</a> = std::function&lt;void(<a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;)&gt;</td></tr>
+<tr class="memdesc:a138e028e51d846259fd622afb51898bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipo de función callback que maneja eventos.  <br /></td></tr>
+<tr class="separator:a138e028e51d846259fd622afb51898bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Métodos públicos</h2></td></tr>
-<tr class="memitem:a36acb876097114073c80eaab2843b9c3" id="r_a36acb876097114073c80eaab2843b9c3"><td class="memItemLeft" align="right" valign="top"><a id="a36acb876097114073c80eaab2843b9c3" name="a36acb876097114073c80eaab2843b9c3"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>subscribe</b> (EventType eventType, EventCallback callback)</td></tr>
+<tr class="memitem:a36acb876097114073c80eaab2843b9c3" id="r_a36acb876097114073c80eaab2843b9c3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a36acb876097114073c80eaab2843b9c3">subscribe</a> (<a class="el" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6fa">EventType</a> eventType, <a class="el" href="#a138e028e51d846259fd622afb51898bd">EventCallback</a> callback)</td></tr>
+<tr class="memdesc:a36acb876097114073c80eaab2843b9c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Suscribe una función callback a un tipo de evento.  <br /></td></tr>
 <tr class="separator:a36acb876097114073c80eaab2843b9c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0810dd593468abeb2355b8ed56a410a2" id="r_a0810dd593468abeb2355b8ed56a410a2"><td class="memItemLeft" align="right" valign="top"><a id="a0810dd593468abeb2355b8ed56a410a2" name="a0810dd593468abeb2355b8ed56a410a2"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>triggerEvent</b> (EventType eventType, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entity)</td></tr>
+<tr class="memitem:a0810dd593468abeb2355b8ed56a410a2" id="r_a0810dd593468abeb2355b8ed56a410a2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0810dd593468abeb2355b8ed56a410a2">triggerEvent</a> (<a class="el" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6fa">EventType</a> eventType, <a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;entity)</td></tr>
+<tr class="memdesc:a0810dd593468abeb2355b8ed56a410a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dispara un evento de forma inmediata.  <br /></td></tr>
 <tr class="separator:a0810dd593468abeb2355b8ed56a410a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1d78f3151d6ce8b4f6ca4e01dd4a9784" id="r_a1d78f3151d6ce8b4f6ca4e01dd4a9784"><td class="memItemLeft" align="right" valign="top"><a id="a1d78f3151d6ce8b4f6ca4e01dd4a9784" name="a1d78f3151d6ce8b4f6ca4e01dd4a9784"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>clear</b> ()</td></tr>
+<tr class="memitem:a1d78f3151d6ce8b4f6ca4e01dd4a9784" id="r_a1d78f3151d6ce8b4f6ca4e01dd4a9784"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d78f3151d6ce8b4f6ca4e01dd4a9784">clear</a> ()</td></tr>
+<tr class="memdesc:a1d78f3151d6ce8b4f6ca4e01dd4a9784"><td class="mdescLeft">&#160;</td><td class="mdescRight">Limpia todas las suscripciones registradas.  <br /></td></tr>
 <tr class="separator:a1d78f3151d6ce8b4f6ca4e01dd4a9784"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Sistema encargado de la gestión y propagación de eventos. </p>
+<p>Permite suscribirse a tipos de eventos y ejecutar funciones asociadas cuando dichos eventos son disparados. </p>
+</div><h2 class="groupheader">Documentación de los «Typedef» miembros de la clase</h2>
+<a id="a138e028e51d846259fd622afb51898bd" name="a138e028e51d846259fd622afb51898bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a138e028e51d846259fd622afb51898bd">&#9670;&#160;</a></span>EventCallback</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#a138e028e51d846259fd622afb51898bd">EventSystem::EventCallback</a> = std::function&lt;void(<a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tipo de función callback que maneja eventos. </p>
+<p>Cada callback recibe una referencia a una entidad afectada por el evento. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Documentación de funciones miembro</h2>
+<a id="a1d78f3151d6ce8b4f6ca4e01dd4a9784" name="a1d78f3151d6ce8b4f6ca4e01dd4a9784"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d78f3151d6ce8b4f6ca4e01dd4a9784">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void EventSystem::clear </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Limpia todas las suscripciones registradas. </p>
+<p>Elimina todos los callbacks asociados a los eventos. Útil para reiniciar o limpiar el sistema. </p>
+
+</div>
+</div>
+<a id="a36acb876097114073c80eaab2843b9c3" name="a36acb876097114073c80eaab2843b9c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36acb876097114073c80eaab2843b9c3">&#9670;&#160;</a></span>subscribe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void EventSystem::subscribe </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6fa">EventType</a></td>          <td class="paramname"><span class="paramname"><em>eventType</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a138e028e51d846259fd622afb51898bd">EventCallback</a></td>          <td class="paramname"><span class="paramname"><em>callback</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Suscribe una función callback a un tipo de evento. </p>
+<p>Cuando el evento especificado ocurra, la función callback será invocada.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">eventType</td><td>Tipo de evento al que se quiere suscribir. </td></tr>
+    <tr><td class="paramname">callback</td><td>Función que se ejecutará cuando el evento ocurra. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a0810dd593468abeb2355b8ed56a410a2" name="a0810dd593468abeb2355b8ed56a410a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0810dd593468abeb2355b8ed56a410a2">&#9670;&#160;</a></span>triggerEvent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void EventSystem::triggerEvent </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d8/d3a/EventSystem_8h.html#a2628ea8d12e8b2563c32f05dc7fff6fa">EventType</a></td>          <td class="paramname"><span class="paramname"><em>eventType</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d3/db3/structEntity.html">Entity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>entity</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Dispara un evento de forma inmediata. </p>
+<p>Ejecuta todas las funciones callback registradas para el tipo de evento especificado.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">eventType</td><td>Tipo de evento a disparar. </td></tr>
+    <tr><td class="paramname">entity</td><td>Referencia a la entidad afectada por el evento. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <hr/>La documentación de esta clase está generada de los siguientes archivos:<ul>
 <li>src/Sys/<a class="el" href="../../d8/d3a/EventSystem_8h_source.html">EventSystem.h</a></li>
 <li>src/Sys/<b>EventSystem.cpp</b></li>

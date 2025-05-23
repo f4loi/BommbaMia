@@ -32,7 +32,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v0.9.0</span>
+   <div id="projectname">Bommba Mia!<span id="projectnumber">&#160;v1.0.0</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -108,15 +108,20 @@ $(function(){initNavTree('d7/d30/classAtacar.html','../../'); initResizable(true
   <div class="headertitle"><div class="title">Referencia de la clase Atacar</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p><a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> de comportamiento que representa una acción ofensiva en el árbol de decisiones.  
+ <a href="#details">Más...</a></p>
+
+<p><code>#include &lt;<a class="el" href="../../d5/d47/utility_8h_source.html">utility.h</a>&gt;</code></p>
 <div class="dynheader">
 Diagrama de herencia de Atacar</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d9/d64/classAtacar__inherit__graph.png" border="0" usemap="#aAtacar_inherit__map" alt="Inheritance graph"/></div>
 <map name="aAtacar_inherit__map" id="aAtacar_inherit__map">
-<area shape="rect" title=" " alt="" coords="17,536,153,631"/>
-<area shape="rect" href="../../db/ddf/classNodoPrimerNivel.html" title=" " alt="" coords="5,282,164,488"/>
+<area shape="rect" title="Nodo de comportamiento que representa una acción ofensiva en el árbol de decisiones." alt="" coords="17,536,153,631"/>
+<area shape="rect" href="../../db/ddf/classNodoPrimerNivel.html" title="Nodo del primer nivel en el árbol de comportamiento, hereda de NodoUB." alt="" coords="5,282,164,488"/>
 <area shape="poly" title=" " alt="" coords="88,503,88,536,82,536,82,503"/>
-<area shape="rect" href="../../d1/df3/classNodoUB.html" title=" " alt="" coords="9,5,160,234"/>
+<area shape="rect" href="../../d1/df3/classNodoUB.html" title="Clase base abstracta que representa un nodo de comportamiento en un árbol de decisión." alt="" coords="9,5,160,234"/>
 <area shape="poly" title=" " alt="" coords="88,249,88,282,82,282,82,249"/>
 </map>
 </div>
@@ -125,10 +130,10 @@ Diagrama de colaboración de Atacar:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d8/df4/classAtacar__coll__graph.png" border="0" usemap="#aAtacar_coll__map" alt="Collaboration graph"/></div>
 <map name="aAtacar_coll__map" id="aAtacar_coll__map">
-<area shape="rect" title=" " alt="" coords="17,536,153,631"/>
-<area shape="rect" href="../../db/ddf/classNodoPrimerNivel.html" title=" " alt="" coords="5,282,164,488"/>
+<area shape="rect" title="Nodo de comportamiento que representa una acción ofensiva en el árbol de decisiones." alt="" coords="17,536,153,631"/>
+<area shape="rect" href="../../db/ddf/classNodoPrimerNivel.html" title="Nodo del primer nivel en el árbol de comportamiento, hereda de NodoUB." alt="" coords="5,282,164,488"/>
 <area shape="poly" title=" " alt="" coords="88,503,88,536,82,536,82,503"/>
-<area shape="rect" href="../../d1/df3/classNodoUB.html" title=" " alt="" coords="9,5,160,234"/>
+<area shape="rect" href="../../d1/df3/classNodoUB.html" title="Clase base abstracta que representa un nodo de comportamiento en un árbol de decisión." alt="" coords="9,5,160,234"/>
 <area shape="poly" title=" " alt="" coords="88,249,88,282,82,282,82,249"/>
 </map>
 </div>
@@ -179,7 +184,11 @@ NodoClass&#160;</td><td class="memItemRight" valign="bottom"><b>nodoClass</b></t
 std::vector&lt; std::shared_ptr&lt; <a class="el" href="../../d1/df3/classNodoUB.html">NodoUB</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>childs</b></td></tr>
 <tr class="separator:a331b2f7c627d52eb72ea1de37d95fe3c inherit pro_attribs_classNodoPrimerNivel"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Documentación de funciones miembro</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p><a class="el" href="../../d0/d52/classNodo.html" title="Declaración adelantada de la clase Conexion.">Nodo</a> de comportamiento que representa una acción ofensiva en el árbol de decisiones. </p>
+<p>Esta clase hereda de <code><a class="el" href="../../db/ddf/classNodoPrimerNivel.html" title="Nodo del primer nivel en el árbol de comportamiento, hereda de NodoUB.">NodoPrimerNivel</a></code> y define un comportamiento orientado al ataque. Es utilizada cuando la IA considera que atacar es la acción más efectiva según la situación actual.</p>
+<p>Se inicializa con el tipo <code>NodoClass::ATACAR</code> y debe implementar el método <code>calculateUtility</code> para evaluar si el ataque es conveniente en el contexto dado. </p>
+</div><h2 class="groupheader">Documentación de funciones miembro</h2>
 <a id="af66f74e9a13d9ee5b08cce00be3f2687" name="af66f74e9a13d9ee5b08cce00be3f2687"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af66f74e9a13d9ee5b08cce00be3f2687">&#9670;&#160;</a></span>calculateUtility()</h2>
 

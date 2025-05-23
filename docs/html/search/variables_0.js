@@ -7,6 +7,7 @@ var searchData=
   ['ancho_4',['ancho',['../df/d5c/structbuttonComponent.html#abe2b00cfee5b873ac5676e5eab84fb9b',1,'buttonComponent']]],
   ['animacion_5',['animacion',['../dd/d0f/structrenderComponent.html#ab944765649e96514aeed7ffca5d58d19',1,'renderComponent']]],
   ['animacionyainiciada_6',['animacionYaIniciada',['../dd/d0f/structrenderComponent.html#a08b21ec6f1804ed70c450ab9d4d09983',1,'renderComponent']]],
-  ['auxiliararenderear_7',['auxiliarArenderear',['../df/d5c/structbuttonComponent.html#a4be65e3986a3d06f41e55b385e271b62',1,'buttonComponent']]],
-  ['az_8',['az',['../da/d45/structfisicaComponent.html#aded8d98c54328d76fea20a5ca3a2ccf8',1,'fisicaComponent']]]
+  ['areanidos_7',['areaNidos',['../d9/d44/structiaComponent.html#a84a4ad87677d03e827871433643a5826',1,'iaComponent']]],
+  ['auxiliararenderear_8',['auxiliarArenderear',['../df/d5c/structbuttonComponent.html#a4be65e3986a3d06f41e55b385e271b62',1,'buttonComponent']]],
+  ['az_9',['az',['../da/d45/structfisicaComponent.html#aded8d98c54328d76fea20a5ca3a2ccf8',1,'fisicaComponent']]]
 ];

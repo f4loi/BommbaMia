@@ -7,7 +7,14 @@ digraph "IASystem::distanciaNormalizada"
   rankdir="RL";
   Node1 [id="Node000001",label="IASystem::distanciaNormalizada",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Distancia Normalizada Calcula la distancia entre dos puntos+ Devuelve un valor entre 0-1."];
   Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
-  Node2 [id="Node000002",label="IASystem::takeFocoTarget",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/df8/classIASystem.html#aaae2be62a30f3ecd2d4578309d5b90e6",tooltip="Take Foco Target Segun su posicion obtiene el objetivo para atacar con el foco El objetivo sera siemp..."];
+  Node2 [id="Node000002",label="IASystem::puntosSeguridad\lCasilla",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/df8/classIASystem.html#ab24f0978017a77e5107fd7dfc8f464aa",tooltip="Calcula el nivel de peligro o inseguridad de una casilla específica del mapa."];
   Node2 -> Node3 [id="edge2_Node000002_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
-  Node3 [id="Node000003",label="IASystem::moverFocoNpc",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/df8/classIASystem.html#a43cf978d982ca93b3b74a917d870f7a8",tooltip="Mover Foco NPC Calcula la distancia entre el mismo y su objetivo y con el vector se lo pasa a las fis..."];
+  Node3 [id="Node000003",label="IASystem::noQuieroMorir",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/df8/classIASystem.html#a8e536acca3eaf9f6428bdd2aff585232",tooltip="No Quiero Morir Comprueba si la casilla en la que se encuentra es suficientemente segura El objetivo ..."];
+  Node2 -> Node4 [id="edge3_Node000002_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="IASystem::valorarCasillas",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/df8/classIASystem.html#a838039b7e8d038186456f020a3e091bf",tooltip="Evalúa las casillas del mapa en función de un objetivo determinado y selecciona la mejor ruta mediant..."];
+  Node1 -> Node5 [id="edge4_Node000001_Node000005",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node5 [id="Node000005",label="IASystem::takeFocoTarget",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/df8/classIASystem.html#aaae2be62a30f3ecd2d4578309d5b90e6",tooltip="Take Foco Target Segun su posicion obtiene el objetivo para atacar con el foco El objetivo sera siemp..."];
+  Node5 -> Node6 [id="edge5_Node000005_Node000006",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node6 [id="Node000006",label="IASystem::moverFocoNpc",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/df8/classIASystem.html#a43cf978d982ca93b3b74a917d870f7a8",tooltip="Mover Foco NPC Calcula la distancia entre el mismo y su objetivo y con el vector se lo pasa a las fis..."];
+  Node1 -> Node4 [id="edge6_Node000001_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
 }

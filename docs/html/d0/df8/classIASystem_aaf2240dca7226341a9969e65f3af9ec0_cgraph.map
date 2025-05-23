@@ -1,0 +1,5 @@
+<map id="IASystem::casillaEstaRodeada" name="IASystem::casillaEstaRodeada">
+<area shape="rect" id="Node000001" title="Casilla esta Rodeada Comprueba si la casilla que estamos observando tiene algun bloqoue libre sus 4 d..." alt="" coords="5,5,224,33"/>
+<area shape="rect" id="Node000002" href="$d0/df8/classIASystem.html#a6f7702fadbe1ffada4ec59808eb5ee49" title="Determina si una casilla del mapa es atravesable por el NPC." alt="" coords="272,5,483,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="224,16,256,16,256,22,224,22"/>
+</map>

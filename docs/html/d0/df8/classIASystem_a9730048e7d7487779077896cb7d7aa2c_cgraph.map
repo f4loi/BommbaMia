@@ -1,0 +1,54 @@
+<map id="IASystem::ejecutarIASlice" name="IASystem::ejecutarIASlice">
+<area shape="rect" id="Node000001" title="Ejecuta la IA del NPC en un intervalo de tiempo limitado (slice). Parte del Scheduling." alt="" coords="5,411,194,438"/>
+<area shape="rect" id="Node000002" href="$d0/df8/classIASystem.html#a96cab227a1a8b50d36bb880f8d554c26" title="Ejecuta un paso individual de la actualización de la IA del NPC. Parte del Scheduling." alt="" coords="242,411,374,438"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,422,226,422,226,427,194,427"/>
+<area shape="rect" id="Node000003" href="$d0/df8/classIASystem.html#a0f1b595304878df6b3e005a186fcb847" title="Alcanza un PW Busca en todo el mapa si es posible alcanzar al menos un powerup con un camino habil Me..." alt="" coords="446,187,627,214"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="310,410,323,372,345,322,377,270,397,246,420,225,431,218,434,223,424,229,401,249,381,273,349,325,328,374,315,411"/>
+<area shape="rect" id="Node000014" href="$d0/df8/classIASystem.html#af8773fbbc6f3c1ab6966d7b601a4dc5e" title="Bloques Totales Calcula el total de bloques rompibles en el mapa Devuelve un valor entre 0&#45;1." alt="" coords="442,239,631,266"/>
+<area shape="poly" id="edge13_Node000002_Node000014" title=" " alt="" coords="314,409,352,344,383,307,420,276,429,271,432,275,424,280,387,311,357,347,318,412"/>
+<area shape="rect" id="Node000016" href="$d0/df8/classIASystem.html#a854ac48c777afd7a72081dd02919ba77" title="Bombas cercanas Calcula la peligrosidad en cuanto a las bombas cercanas. Devuelve un valor entre 0&#45;1." alt="" coords="705,496,909,524"/>
+<area shape="poly" id="edge15_Node000002_Node000016" title=" " alt="" coords="370,436,422,447,690,491,689,496,422,452,369,442"/>
+<area shape="rect" id="Node000017" href="$d0/df8/classIASystem.html#a24e9ce0f4e2b0805fa282405c0a2453b" title="Calcular Espacio Libre." alt="" coords="440,290,633,335"/>
+<area shape="poly" id="edge16_Node000002_Node000017" title=" " alt="" coords="325,408,367,377,421,345,435,338,437,343,423,350,370,381,328,412"/>
+<area shape="rect" id="Node000020" href="$d0/df8/classIASystem.html#ac9e0b7ed085403e109e77dd01af01be4" title="Calcula el nivel de peligro debido a fuego cercano alrededor de una entidad." alt="" coords="422,359,651,386"/>
+<area shape="poly" id="edge19_Node000002_Node000020" title=" " alt="" coords="372,407,457,388,458,393,373,413"/>
+<area shape="rect" id="Node000021" href="$d0/df8/classIASystem.html#abf6b2705d9cd5813e50053d2eba664e5" title="Calcula una medida de influencia de los power&#45;ups cercanos sobre una entidad." alt="" coords="432,411,641,438"/>
+<area shape="poly" id="edge21_Node000002_Node000021" title=" " alt="" coords="375,422,417,422,417,427,375,427"/>
+<area shape="rect" id="Node000023" href="$d0/df8/classIASystem.html#a570a6abe36cc9c7305eb45caed8d0c90" title="Enemigos Cercanos Recoge los enemigos y calcula lo peligroso en funcion de su cercania." alt="" coords="699,552,915,580"/>
+<area shape="poly" id="edge23_Node000002_Node000023" title=" " alt="" coords="317,438,332,467,354,504,385,540,423,567,462,583,504,593,546,598,589,599,670,593,739,581,740,586,671,599,589,605,546,603,503,598,461,588,421,572,381,544,350,507,327,470,313,440"/>
+<area shape="rect" id="Node000024" href="$d0/df8/classIASystem.html#a56474c78386ca149443ea1c0b35f4463" title="Peligrosidad en un Punto Utiliza el calculo de bombas cercanas y enemigos cercanos para calcular la p..." alt="" coords="443,513,630,558"/>
+<area shape="poly" id="edge24_Node000002_Node000024" title=" " alt="" coords="331,437,373,464,423,491,452,504,450,509,421,496,370,468,328,441"/>
+<area shape="rect" id="Node000025" href="$d0/df8/classIASystem.html#ac066157b23648652ae2595c53b903976" title="PW Obtenidos Recoge el numero de powerUps que tiene un NPC. Devuelve un valor entre 0&#45;1." alt="" coords="448,632,625,660"/>
+<area shape="poly" id="edge27_Node000002_Node000025" title=" " alt="" coords="316,438,329,473,351,521,383,570,402,592,424,612,442,623,439,628,420,616,398,596,378,573,347,523,324,476,311,440"/>
+<area shape="rect" id="Node000004" href="$d2/da6/classAStar.html#a001c6f7d541949eee038a0548e884630" title="Ejecuta el algoritmo A* para encontrar el camino más corto entre dos nodos en un grafo." alt="" coords="731,187,883,214"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="627,198,715,198,715,203,627,203"/>
+<area shape="rect" id="Node000005" href="$d8/d55/classPathFindingList.html#ab6a7bf423ccf78a5f3358f2b97e23bfa" title="Agrega un nuevo NodoRecord a la lista." alt="" coords="979,5,1130,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="817,184,873,117,914,78,961,44,974,37,976,42,964,48,918,82,877,121,821,188"/>
+<area shape="rect" id="Node000006" href="$d8/d55/classPathFindingList.html#a6e0b9c357b25ee8555b6755e30781534" title="Verifica si un nodo ya está en la lista." alt="" coords="967,57,1142,85"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="824,184,883,141,961,95,979,88,981,93,964,100,886,145,827,188"/>
+<area shape="rect" id="Node000007" href="$d8/d55/classPathFindingList.html#a3d13fe0b7b27a48faf2d72521da8a80c" title="Verifica si la lista está vacía." alt="" coords="970,109,1139,137"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="850,184,962,147,988,139,989,144,963,152,852,189"/>
+<area shape="rect" id="Node000008" href="$d8/d55/classPathFindingList.html#a8215217356f8fd0b8cdbd75151df64ac" title="Busca un NodoRecord asociado a un nodo específico." alt="" coords="979,161,1130,189"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="883,190,963,182,963,187,884,195"/>
+<area shape="rect" id="Node000009" href="$de/d64/classGrafo.html#ae765c2870b429b1d43fe3f93299c34ed" title="Obtiene las conexiones de un nodo." alt="" coords="973,213,1136,241"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="884,206,958,214,957,219,883,211"/>
+<area shape="rect" id="Node000011" href="$d5/db0/classConexion.html#a5baf509ee1e1baa2e6fe999ee3ccd60e" title="Obtiene el nodo origen." alt="" coords="982,265,1126,293"/>
+<area shape="poly" id="edge10_Node000004_Node000011" title=" " alt="" coords="877,212,916,225,940,237,964,250,984,258,983,263,962,255,937,242,914,230,875,217"/>
+<area shape="rect" id="Node000012" href="$d8/d55/classPathFindingList.html#a27ec40f42b60a66d425009d97cf37bdc" title="Elimina un NodoRecord de la lista." alt="" coords="966,317,1143,345"/>
+<area shape="poly" id="edge11_Node000004_Node000012" title=" " alt="" coords="885,209,916,225,934,244,941,265,948,284,964,303,972,308,969,312,961,306,944,287,936,267,929,247,913,229,882,214"/>
+<area shape="rect" id="Node000013" href="$d8/d55/classPathFindingList.html#adecc166c060f5f1f14a1c2126444079c" title="Obtiene el NodoRecord con menor costo estimado." alt="" coords="963,369,1146,414"/>
+<area shape="poly" id="edge12_Node000004_Node000013" title=" " alt="" coords="885,207,916,225,930,241,938,258,942,291,946,323,952,339,965,355,968,357,964,361,961,358,948,341,941,324,937,291,933,259,926,244,913,229,882,212"/>
+<area shape="rect" id="Node000010" href="$d0/d52/classNodo.html#ae21bcd948e2bec3529d79fb236a47a17" title="Devuelve todas las conexiones salientes." alt="" coords="1194,213,1354,241"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="1136,224,1178,224,1178,230,1136,230"/>
+<area shape="rect" id="Node000015" href="$d0/df8/classIASystem.html#a93b17812f4700f24101c1b12e42eae12" title="Determina si el bloque en la posición dada del mapa es rompible." alt="" coords="708,239,906,266"/>
+<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="631,250,693,250,693,255,631,255"/>
+<area shape="rect" id="Node000018" href="$d0/df8/classIASystem.html#a6f7702fadbe1ffada4ec59808eb5ee49" title="Determina si una casilla del mapa es atravesable por el NPC." alt="" coords="701,299,913,326"/>
+<area shape="poly" id="edge17_Node000017_Node000018" title=" " alt="" coords="633,310,686,310,686,315,633,315"/>
+<area shape="rect" id="Node000019" href="$d0/df8/classIASystem.html#afbfd5ca3ce557f7fad552e6fdec8f09e" title="Verifica si una posición dada está dentro de los límites del mapa." alt="" coords="715,351,899,378"/>
+<area shape="poly" id="edge18_Node000017_Node000019" title=" " alt="" coords="634,328,717,344,716,350,633,334"/>
+<area shape="poly" id="edge20_Node000020_Node000019" title=" " alt="" coords="652,366,699,365,699,370,652,372"/>
+<area shape="rect" id="Node000022" href="$dd/d5f/classEntityManager.html#a0ff6a4d59d9c6e7bf8d08e1ef1cc2129" title="Devuelve todas las entidades de un tipo específico." alt="" coords="710,402,904,447"/>
+<area shape="poly" id="edge22_Node000021_Node000022" title=" " alt="" coords="641,422,694,422,694,427,641,427"/>
+<area shape="poly" id="edge25_Node000024_Node000016" title=" " alt="" coords="631,524,690,518,690,523,631,529"/>
+<area shape="poly" id="edge26_Node000024_Node000023" title=" " alt="" coords="631,543,684,549,684,555,631,548"/>
+</map>

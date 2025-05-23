@@ -1,0 +1,24 @@
+digraph "src/Sys/SoundSystem.h"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  Node1 [id="Node000001",label="src/Sys/SoundSystem.h",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Sistema de sonido basado en el patrón Singleton que encapsula la lógica de audio del juego."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="src/GAME/Scenes/ajustes.h",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$de/db2/ajustes_8h_source.html",tooltip=" "];
+  Node1 -> Node3 [id="edge2_Node000001_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="src/GAME/Scenes/controles.h",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dd/dc5/controles_8h_source.html",tooltip=" "];
+  Node1 -> Node4 [id="edge3_Node000001_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="src/GAME/Scenes/intro.h",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$da/d2f/intro_8h_source.html",tooltip=" "];
+  Node1 -> Node5 [id="edge4_Node000001_Node000005",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node5 [id="Node000005",label="src/GAME/Scenes/juego.h",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d0/dff/juego_8h_source.html",tooltip=" "];
+  Node1 -> Node6 [id="edge5_Node000001_Node000006",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node6 [id="Node000006",label="src/GAME/Scenes/menu.h",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d3/d54/menu_8h_source.html",tooltip=" "];
+  Node1 -> Node7 [id="edge6_Node000001_Node000007",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node7 [id="Node000007",label="src/GAME/Scenes/pintura.h",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d8/d0c/pintura_8h_source.html",tooltip=" "];
+  Node1 -> Node8 [id="edge7_Node000001_Node000008",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node8 [id="Node000008",label="src/GAME/Scenes/selecPersonajes.h",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d7/ddb/selecPersonajes_8h_source.html",tooltip=" "];
+  Node1 -> Node9 [id="edge8_Node000001_Node000009",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node9 [id="Node000009",label="src/GAME/Scenes/seleccion\lJuego.h",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d3/df6/seleccionJuego_8h.html",tooltip="Declaración de la clase Seleccion, que representa la escena de selección dentro del juego."];
+}
