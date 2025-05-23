@@ -314,7 +314,7 @@ void Grafo::actualizarZonaInfluencia(int x, int y, const std::vector<std::vector
     float valor = 0.0f;
     float multiplicador = 0.0f;
 
-    if(valorTile > 109 && valorTile <118) { //POWER_UP
+    if(valorTile > 9 && valorTile <18) { //POWER_UP
         suma_o_resta = -1;
         radio = K_radio_PowerUp;
         valor = K_valor_PowerUp;
@@ -323,7 +323,7 @@ void Grafo::actualizarZonaInfluencia(int x, int y, const std::vector<std::vector
         radio = K_radio_Bomba;
         valor = K_valor_Bomba;
         multiplicador = K_multiplicador_Bomba;
-    } else if(valorTile == 30) {   //FUEGO
+    } else if(valorTile == 8) {   //FUEGO
         radio = K_radio_Fuego;
         valor = K_valor_Fuego;
         multiplicador = K_multiplicador_Fuego;
